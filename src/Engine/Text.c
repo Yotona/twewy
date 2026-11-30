@@ -86,8 +86,49 @@ void func_0200fa28(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {
     return;
 }
 
-void func_0200fa2c(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {
-    // Not yet implemented
+void func_0200fa2c(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5, u32* arg6, u32* arg7) {
+    u32  temp_r6;
+    s32  temp_r5;
+    s32  temp_r7;
+    u32  temp_r8;
+    u32* temp_r10;
+    u32  temp_r11;
+    u32  temp_r9;
+    arg3 *= 4;
+    temp_r7 = 0;
+    if (arg4 <= 0) {
+        return;
+    }
+    temp_r9 = temp_r7;
+
+    do {
+
+        temp_r6  = 0x0;
+        temp_r5  = arg1[temp_r9];
+        temp_r8  = temp_r6;
+        temp_r10 = arg7;
+        if (arg3 > 0) {
+            do {
+                temp_r11 = arg2[temp_r5 & 0x1];
+                temp_r5 >>= 1;
+                temp_r6 |= temp_r11 << temp_r8;
+                temp_r8 += 0x4;
+            } while ((s32)temp_r8 < arg3);
+        }
+        temp_r11 = arg0[temp_r7];
+        temp_r11 &= *arg6;
+        arg0[temp_r7] = temp_r11;
+        arg0[temp_r7] |= temp_r6 << *temp_r10;
+        temp_r11 = arg0[temp_r7 + 8];
+        temp_r8  = arg6[1];
+        temp_r11 &= temp_r8;
+        arg0[temp_r7 + 8] = temp_r11;
+        temp_r8           = arg7[1];
+        temp_r6           = temp_r11 | temp_r6 >> temp_r8;
+        arg0[temp_r7 + 8] = temp_r6;
+        temp_r9 += arg5;
+        temp_r7 += 1;
+    } while (temp_r7 < arg4);
 }
 
 void func_0200fad4(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {
