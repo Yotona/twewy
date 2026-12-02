@@ -1,12 +1,15 @@
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Partner/Shiki.h"
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlEff.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Field/FieldRegion.h"
 #include "SndMgr.h"
+#include "SpriteMgr.h"
 #include "main_02026528.h"
 
 typedef struct BtlFeat00_Multi {

@@ -1,8 +1,17 @@
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlObsMgr.h"
+#include "Battle/Core/BtlSe.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/BtlEnm/BtlEnm026.h"
-#include "Combat/Core/Combat.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Engine/EasyTask.h"
+#include "Engine/File/BinMgr.h"
 #include "SndMgr.h"
+#include "SndMgrSeIdx.h"
+#include "SpriteMgr.h"
 
-#include "Combat/Core/CombatApi.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnm026Icon {

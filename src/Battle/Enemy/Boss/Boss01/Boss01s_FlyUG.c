@@ -1,7 +1,13 @@
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/Boss/Boss01.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Enemy/Tasks/BossExp1.h"
+#include "Engine/EasyTask.h"
+#include "Engine/File/BinMgr.h"
+#include "Field/FieldRegion.h"
+#include "FixedPoint.h"
 #include "main_02026528.h"
 #include <nitro/fx.h>
 

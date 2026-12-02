@@ -1,7 +1,12 @@
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/Boss/Boss01.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
+#include "Battle/Enemy/BtlEnmAi.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Engine/EasyTask.h"
+#include "SpriteMgr.h"
 #include <nitro/fx.h>
 
 typedef struct {

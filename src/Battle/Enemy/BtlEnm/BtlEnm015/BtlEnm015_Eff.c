@@ -1,6 +1,11 @@
 #include "Battle/Enemy/BtlEnm/BtlEnm015.h"
 
-#include "Combat/Core/CombatApi.h"
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Engine/EasyTask.h"
+#include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnm015Eff {

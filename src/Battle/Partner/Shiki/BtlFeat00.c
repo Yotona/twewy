@@ -1,11 +1,15 @@
+#include "Battle/Core/BtlList.h"
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Partner/Shiki.h"
 #include "Battle/Tasks/BtlCutIn.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
+#include "Display.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/File/DatMgr.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/BgResMgr.h"
+#include "Engine/Resources/PaletteMgr.h"
 #include "SndMgr.h"
 
 typedef struct {

@@ -1,10 +1,12 @@
+#include "Battle/Core/BtlCmdDeck.h"
+#include "Battle/Core/BtlList.h"
+#include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Partner/Shiki.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "SndMgr.h"
+#include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct {

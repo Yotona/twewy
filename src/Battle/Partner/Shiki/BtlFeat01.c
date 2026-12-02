@@ -1,12 +1,18 @@
+#include "Battle/Core/BtlList.h"
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlFeat.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
+#include "Display.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/File/DatMgr.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/BgResMgr.h"
+#include "Engine/Resources/PaletteMgr.h"
+#include "FixedPoint.h"
 #include "SndMgr.h"
+#include "SndMgrSeIdx.h"
 
 typedef struct BtlFeat01 {
     /* 0x000 */ s32 (**unk_000)(struct BtlFeat01*);

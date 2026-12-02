@@ -1,13 +1,17 @@
 #include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlList.h"
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/Boss/Boss01.h"
+#include "Battle/Enemy/BtlEnmAi.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Enemy/Tasks/BtlEnmShot.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
 #include "EasyFade.h"
 #include "Engine/Core/OamMgr.h"
+#include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "FixedPoint.h"
 #include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>
 

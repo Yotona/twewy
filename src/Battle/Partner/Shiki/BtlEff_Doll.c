@@ -1,10 +1,12 @@
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Partner/Shiki.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "SndMgr.h"
+#include "SpriteMgr.h"
 
 typedef struct {
     /* 0x00 */ char unk_00[0x24];

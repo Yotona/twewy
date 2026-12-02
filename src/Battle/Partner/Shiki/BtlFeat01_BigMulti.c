@@ -1,8 +1,9 @@
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlCutIn.h"
-#include "Combat/Core/Combat.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "FixedPoint.h"
 #include "SndMgr.h"
 
 typedef enum {

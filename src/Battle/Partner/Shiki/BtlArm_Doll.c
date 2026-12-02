@@ -1,12 +1,21 @@
 #include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlHit.h"
+#include "Battle/Core/BtlList.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlObsMgr.h"
+#include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Partner/Shiki.h"
+#include "Battle/Psych/BtlAbility.h"
 #include "Battle/Tasks/BtlEff.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Field/FieldRegion.h"
 #include "SndMgr.h"
+#include "SndMgrSeIdx.h"
+#include "SpriteMgr.h"
 
 typedef struct BtlArm_Doll {
     /* 0x000 */ BattleActor       actor;

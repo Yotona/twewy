@@ -1,12 +1,19 @@
+#include "Battle/Core/BtlList.h"
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlFeat.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
+#include "Display.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/File/DatMgr.h"
+#include "Engine/Resources/BgResMgr.h"
+#include "Engine/Resources/PaletteMgr.h"
+#include "Engine/Resources/ScreenMapper.h"
 #include "SndMgr.h"
+#include "SndMgrSeIdx.h"
+#include "SpriteMgr.h"
 
 /// MARK: BtlFeat02
 

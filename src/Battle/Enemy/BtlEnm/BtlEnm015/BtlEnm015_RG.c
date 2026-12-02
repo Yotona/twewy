@@ -1,8 +1,15 @@
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlHit.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlObsMgr.h"
+#include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/BtlEnm/BtlEnm015.h"
-#include "Combat/Core/Combat.h"
+#include "Battle/Enemy/BtlEnmAi.h"
+#include "Battle/Enemy/Tasks/BtlEnmShot.h"
+#include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "SpriteMgr.h"
 
-#include "Combat/Core/CombatApi.h"
 #include <nitro/mi/cpumem.h>
 static s32  func_ov013_02126dd8(TaskPool* pool, Task* task, void* args, s32 stage);
 static void func_ov013_02126b30(BtlEnm015*);

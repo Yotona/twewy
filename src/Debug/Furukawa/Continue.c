@@ -21,7 +21,16 @@
 #include "common_data.h"
 #include "main_02026528.h"
 
-#include "Combat/Core/CombatApi.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Engine/Color.h"
+#include "Engine/Core/Memory.h"
+#include "Engine/EasyTask.h"
+#include "Engine/File/BinMgr.h"
+#include "Engine/File/DatMgr.h"
+#include "Engine/Resources/BgResMgr.h"
+#include "Engine/Resources/ResourceMgr.h"
+#include "SndMgrSeIdx.h"
 #include <nitro/mi/cpumem.h>
 
 static void func_ov025_020e7f90(ContinueObject* contObj);

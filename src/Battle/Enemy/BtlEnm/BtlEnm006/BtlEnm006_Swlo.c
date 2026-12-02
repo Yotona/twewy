@@ -1,7 +1,11 @@
 #include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlCollision.h"
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Enemy/BtlEnm/BtlEnm006.h"
-#include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatApi.h"
+#include "Battle/Enemy/BtlEnmAi.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Enemy/Tasks/BtlEnmShot.h"
+#include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
 
 #include <nitro/mi/cpumem.h>

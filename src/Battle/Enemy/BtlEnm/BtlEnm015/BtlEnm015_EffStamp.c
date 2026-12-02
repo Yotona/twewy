@@ -1,7 +1,10 @@
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Enemy/BtlEnm/BtlEnm015.h"
-#include "Combat/Core/Combat.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Enemy/Tasks/BtlEnmShot.h"
+#include "Engine/EasyTask.h"
 
-#include "Combat/Core/CombatApi.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnm015Stamp {

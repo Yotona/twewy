@@ -1,7 +1,10 @@
+#include "Battle/Core/BtlObsMgr.h"
+#include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/BtlEnm/BtlEnm010.h"
-#include "Combat/Core/Combat.h"
+#include "Battle/Enemy/Tasks/BtlEnmShot.h"
+#include "Engine/EasyTask.h"
+#include "Engine/File/BinMgr.h"
 
-#include "Combat/Core/CombatApi.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnm010Bss {

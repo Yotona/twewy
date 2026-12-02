@@ -1,4 +1,4 @@
-#include "Combat/Core/CombatApi.h"
+#include "Battle/Core/BtlMgr.h"
 #include "Field/FieldRegion.h"
 
 #include "CriSndMgr.h"

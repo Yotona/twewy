@@ -1,10 +1,13 @@
 #include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/BtlEnm/BtlEnm003.h"
+#include "Battle/Enemy/BtlEnmAi.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
-#include "Combat/Core/CombatApi.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "SndMgrSeIdx.h"
+#include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnm003_RG {
