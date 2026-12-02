@@ -1,5 +1,5 @@
-#ifndef COMBAT_TUTORIAL_BTLTUTORIAL_H
-#define COMBAT_TUTORIAL_BTLTUTORIAL_H
+#ifndef TWEWY_BATTLE_PARTNER_NONE_H
+#define TWEWY_BATTLE_PARTNER_NONE_H
 
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
@@ -39,4 +39,4 @@ typedef struct BtlTutorialVariant {
 extern const TaskHandle Tsk_BtlPlayerNone;
 extern const TaskHandle Tsk_BtlTutorial;
 
-#endif // COMBAT_TUTORIAL_BTLTUTORIAL_H
+#endif // TWEWY_BATTLE_PARTNER_NONE_H

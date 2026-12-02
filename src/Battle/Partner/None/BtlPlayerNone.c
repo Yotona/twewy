@@ -1,7 +1,7 @@
 #include "Battle/Core/BtlActor.h"
+#include "Battle/Partner/None.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Tutorial/BtlTutorial.h"
 #include "Engine/EasyTask.h"
 
 #include <nitro/mi/cpumem.h>

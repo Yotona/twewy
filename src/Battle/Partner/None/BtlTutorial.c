@@ -1,5 +1,5 @@
-#include "Combat/Tutorial/BtlTutorial.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Partner/None.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
 #include "Display.h"

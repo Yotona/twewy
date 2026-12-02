@@ -1,5 +1,5 @@
-#ifndef COMBAT_FUSION_BTLFUSION_H
-#define COMBAT_FUSION_BTLFUSION_H
+#ifndef TWEWY_BATTLE_PARTNER_LAST_H
+#define TWEWY_BATTLE_PARTNER_LAST_H
 
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlList.h"
@@ -48,4 +48,4 @@ s32  func_ov021_020f1174(void);
 void func_ov021_020f11bc(s32, s32*, s32*, s32*);
 void func_ov021_020f13b0(void);
 
-#endif // COMBAT_FUSION_BTLFUSION_H
+#endif // TWEWY_BATTLE_PARTNER_LAST_H

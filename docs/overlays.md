@@ -83,7 +83,7 @@ Speculated purpose: main battle system logic
 ## Overlay 04 - Shiki
 
 **Files:**
-[Shiki](../src/Combat/Friend/Shiki/)
+[Shiki](../src/Battle/Partner/Shiki/)
 
 TODO: Document
 
@@ -106,7 +106,7 @@ Speculated purpose: Beat
 ## Overlay 07 - Fusion / Last Attacks
 
 **Files:**
-[BtlFusion](../src/Combat/Fusion/BtlFusion.c)
+[BtlFusion](../src/Battle/Partner/Last/BtlFusion.c)
 
 Provides the `Tsk_BtlPlayerLast` and `Tsk_BtlAuraLast` combat tasks. `Tsk_BtlPlayerLast` drives the
 player's finishing attack (screen-space reprojection plus an actor update callback); `Tsk_BtlAuraLast`
@@ -120,7 +120,7 @@ marked `complete` until those are resolved.
 ## Overlay 08 - Tutorial Battles
 
 **Files:**
-[BtlTutorial](../src/Combat/Tutorial/BtlTutorial.c)
+[BtlTutorial](../src/Battle/Partner/None/BtlTutorial.c)
 
 Provides the `Tsk_BtlPlayerNone` and `Tsk_BtlTutorial` combat tasks. `Tsk_BtlTutorial` loads the tutorial
 graphics pack (`Apl_Fur/Grp_Tutorial.bin`), configures sub-engine BG1/BG2 for the tutorial overlay, and

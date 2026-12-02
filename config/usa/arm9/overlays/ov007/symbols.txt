@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Fusion/BtlPlayerLast.c
+// src/Battle/Partner/Last/BtlPlayerLast.c
 //////////////////////////////////////////////////////////////////////
 func_ov007_020e7360 kind:function(arm,size=0x14) addr:0x020e7360 local
 func_ov007_020e7374 kind:function(arm,size=0x64) addr:0x020e7374 local
@@ -10,7 +10,7 @@ func_ov007_020e756c kind:function(arm,size=0x8) addr:0x020e756c local
 func_ov007_020e7574 kind:function(arm,size=0x8) addr:0x020e7574 local
 func_ov007_020e757c kind:function(arm,size=0x68) addr:0x020e757c local
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Fusion/BtlAuraLast.c
+// src/Battle/Partner/Last/BtlAuraLast.c
 //////////////////////////////////////////////////////////////////////
 func_ov007_020e75e4 kind:function(arm,size=0x18) addr:0x020e75e4 local
 func_ov007_020e75fc kind:function(arm,size=0x50) addr:0x020e75fc local

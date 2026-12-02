@@ -39,8 +39,5 @@
 #include "Field/FieldRegion.h"
 
 void func_0202fbf4(s32 arg0);
-void func_ov005_020e740c(s32, s32);
-s32  func_ov005_020e74fc(void* queue, s32 capacity, s32 arg2);
-void func_ov005_020eb29c(s32, s32, s32);
 
 #endif // COMBAT_CORE_COMBATAPI_H

@@ -1,7 +1,7 @@
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Partner/Shiki.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Friend/Private/Shiki.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "SndMgr.h"

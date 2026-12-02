@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlPlayer01.c
+// src/Battle/Partner/Shiki/BtlPlayer01.c
 //////////////////////////////////////////////////////////////////////
 func_ov004_020e7360 kind:function(arm,size=0x1c) addr:0x020e7360
 func_ov004_020e737c kind:function(arm,size=0x20) addr:0x020e737c
@@ -36,7 +36,7 @@ BtlPlayer01_Destroy kind:function(arm,size=0x20) addr:0x020e91f4
 BtlPlayer01_RunTask kind:function(arm,size=0x68) addr:0x020e9214
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlArm_Doll.c
+// src/Battle/Partner/Shiki/BtlArm_Doll.c
 //////////////////////////////////////////////////////////////////////
 func_ov004_020e927c kind:function(arm,size=0x20) addr:0x020e927c
 func_ov004_020e929c kind:function(arm,size=0x68) addr:0x020e929c
@@ -61,7 +61,7 @@ BtlArm_Doll_Destroy kind:function(arm,size=0x20) addr:0x020ea5ac
 func_ov004_020ea5cc kind:function(arm,size=0x68) addr:0x020ea5cc
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlCmd_Esp.c
+// src/Battle/Partner/Shiki/BtlCmd_Esp.c
 //////////////////////////////////////////////////////////////////////
 func_ov004_020ea634 kind:function(arm,size=0x14) addr:0x020ea634 local
 func_ov004_020ea648 kind:function(arm,size=0xa8) addr:0x020ea648 local
@@ -80,7 +80,7 @@ BtlCmd_Esp_RunTask kind:function(arm,size=0x48) addr:0x020eab68 local
 BtlCmd_Esp_CreateTask kind:function(arm,size=0x50) addr:0x020eabb0
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlCard_Esp.c
+// src/Battle/Partner/Shiki/BtlCard_Esp.c
 //////////////////////////////////////////////////////////////////////
 func_ov004_020eac00 kind:function(arm,size=0xcc) addr:0x020eac00 local
 func_ov004_020eaccc kind:function(arm,size=0xdc) addr:0x020eaccc local
@@ -97,7 +97,7 @@ BtlCard_Esp_Destroy kind:function(arm,size=0x28) addr:0x020eb224 local
 BtlCard_Esp_RunTask kind:function(arm,size=0x68) addr:0x020eb24c local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlEff_Doll.c
+// src/Battle/Partner/Shiki/BtlEff_Doll.c
 //////////////////////////////////////////////////////////////////////
 BtlEff_Doll_Init kind:function(arm,size=0x78) addr:0x020eb2b4
 BtlEff_Doll_Update kind:function(arm,size=0x40) addr:0x020eb32c
@@ -107,7 +107,7 @@ BtlEff_Doll_RunTask kind:function(arm,size=0x68) addr:0x020eb408
 BtlEff_Doll_CreateTask kind:function(arm,size=0x4c) addr:0x020eb470
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat00.c
+// src/Battle/Partner/Shiki/BtlFeat00.c
 //////////////////////////////////////////////////////////////////////
 func_ov004_020eb4bc kind:function(arm,size=0x14) addr:0x020eb4bc
 func_ov004_020eb4d0 kind:function(arm,size=0x2d4) addr:0x020eb4d0
@@ -122,7 +122,7 @@ BtlFeat00_Destroy kind:function(arm,size=0x14) addr:0x020ebbd0
 BtlFeat00_RunTask kind:function(arm,size=0x48) addr:0x020ebbe4
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat00_Multi.c
+// src/Battle/Partner/Shiki/BtlFeat00_Multi.c
 //////////////////////////////////////////////////////////////////////
 func_ov004_020ebc2c kind:function(arm,size=0x14) addr:0x020ebc2c
 func_ov004_020ebc40 kind:function(arm,size=0xc4) addr:0x020ebc40
@@ -138,7 +138,7 @@ BtlFeat00_Multi_RunTask kind:function(arm,size=0x48) addr:0x020ec094
 BtlFeat00_Multi_CreateTask kind:function(arm,size=0x5c) addr:0x020ec0dc
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/Feat00_Sword.c
+// src/Battle/Partner/Shiki/Feat00_Sword.c
 //////////////////////////////////////////////////////////////////////
 Feat00_Sword_Init kind:function(arm,size=0x94) addr:0x020ec138
 Feat00_Sword_Update kind:function(arm,size=0x40) addr:0x020ec1cc
@@ -148,7 +148,7 @@ Feat00_Sword_RunTask kind:function(arm,size=0x48) addr:0x020ec280
 Feat00_Sword_CreateTask kind:function(arm,size=0x5c) addr:0x020ec2c8
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/Feat00_EffDoll.c
+// src/Battle/Partner/Shiki/Feat00_EffDoll.c
 //////////////////////////////////////////////////////////////////////
 Feat00_EffDoll_Init kind:function(arm,size=0x94) addr:0x020ec324
 Feat00_EffDoll_Update kind:function(arm,size=0x40) addr:0x020ec3b8
@@ -158,7 +158,7 @@ Feat00_EffDoll_RunTask kind:function(arm,size=0x48) addr:0x020ec46c
 Feat00_EffDoll_CreateTask kind:function(arm,size=0x5c) addr:0x020ec4b4
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat01.c
+// src/Battle/Partner/Shiki/BtlFeat01.c
 //////////////////////////////////////////////////////////////////////
 func_ov004_020ec510 kind:function(arm,size=0x28) addr:0x020ec510
 func_ov004_020ec538 kind:function(arm,size=0xc) addr:0x020ec538
@@ -180,7 +180,7 @@ BtlFeat01_Destroy kind:function(arm,size=0x14) addr:0x020ed19c
 BtlFeat01_RunTask kind:function(arm,size=0x48) addr:0x020ed1b0
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat01_Multi.c
+// src/Battle/Partner/Shiki/BtlFeat01_Multi.c
 //////////////////////////////////////////////////////////////////////
 func_ov004_020ed1f8 kind:function(arm,size=0x24) addr:0x020ed1f8
 func_ov004_020ed21c kind:function(arm,size=0x8) addr:0x020ed21c
@@ -197,7 +197,7 @@ BtlFeat01_Multi_RunTask kind:function(arm,size=0x48) addr:0x020ed5a8
 BtlFeat01_Multi_CreateTask kind:function(arm,size=0x84) addr:0x020ed5f0
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat01_BigMulti.c
+// src/Battle/Partner/Shiki/BtlFeat01_BigMulti.c
 //////////////////////////////////////////////////////////////////////
 BtlFeat01_BigMulti_NextStep kind:function(arm,size=0x20) addr:0x020ed674
 BtlFeat01_BigMulti_SetStepTable kind:function(arm,size=0x8) addr:0x020ed694
@@ -216,7 +216,7 @@ BtlFeat01_BigMulti_RunTask kind:function(arm,size=0x48) addr:0x020edb48
 BtlFeat01_BigMulti_CreateTask kind:function(arm,size=0x48) addr:0x020edb90
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat02.c
+// src/Battle/Partner/Shiki/BtlFeat02.c
 //////////////////////////////////////////////////////////////////////
 BtlFeat02_NextState kind:function(arm,size=0x24) addr:0x020edbd8
 BtlFeat02_SetStateTable kind:function(arm,size=0x8) addr:0x020edbfc
@@ -257,7 +257,7 @@ BtlFeat02_Destroy kind:function(arm,size=0x14) addr:0x020f000c
 BtlFeat02_RunTask kind:function(arm,size=0x48) addr:0x020f0020
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlPlayer01.c
+// src/Battle/Partner/Shiki/BtlPlayer01.c
 //////////////////////////////////////////////////////////////////////
 data_ov004_020f0068 kind:data(any) addr:0x020f0068
 Tsk_BtlPlayer01 kind:data(any) addr:0x020f0070
@@ -265,34 +265,34 @@ Tsk_BtlPlayer01 kind:data(any) addr:0x020f0070
 data_ov004_020f008c kind:data(any) addr:0x020f008c
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlArm_Doll.c
+// src/Battle/Partner/Shiki/BtlArm_Doll.c
 //////////////////////////////////////////////////////////////////////
 Tsk_BtlArm_Doll kind:data(any) addr:0x020f01b4
 @1415 kind:data(any) addr:0x020f01c0 local
 data_ov004_020f01d0 kind:data(any) addr:0x020f01d0 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlCmd_Esp.c
+// src/Battle/Partner/Shiki/BtlCmd_Esp.c
 //////////////////////////////////////////////////////////////////////
 Tsk_BtlCmd_Esp kind:data(any) addr:0x020f0258 local
 @1515 kind:data(any) addr:0x020f0264 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlCard_Esp.c
+// src/Battle/Partner/Shiki/BtlCard_Esp.c
 //////////////////////////////////////////////////////////////////////
 Tsk_BtlCard_Esp kind:data(any) addr:0x020f0274
 @1216 kind:data(any) addr:0x020f0280 local
 data_ov004_020f0290 kind:data(any) addr:0x020f0290 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlEff_Doll.c
+// src/Battle/Partner/Shiki/BtlEff_Doll.c
 //////////////////////////////////////////////////////////////////////
 Tsk_BtlEff_Doll kind:data(any) addr:0x020f0358 local
 @1408 kind:data(any) addr:0x020f0364 local
 data_ov004_020f0374 kind:data(any) addr:0x020f0374 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat00.c
+// src/Battle/Partner/Shiki/BtlFeat00.c
 //////////////////////////////////////////////////////////////////////
 Tsk_BtlFeat00 kind:data(any) addr:0x020f039c
 data_ov004_020f03a8 kind:data(any) addr:0x020f03a8 local
@@ -300,34 +300,34 @@ data_ov004_020f03a8 kind:data(any) addr:0x020f03a8 local
 data_ov004_020f03c4 kind:data(any) addr:0x020f03c4 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat00_Multi.c
+// src/Battle/Partner/Shiki/BtlFeat00_Multi.c
 //////////////////////////////////////////////////////////////////////
 Tsk_BtlFeat00_Multi kind:data(any) addr:0x020f03e4 local
 @1465 kind:data(any) addr:0x020f03f0 local
 data_ov004_020f0400 kind:data(any) addr:0x020f0400 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/Feat00_Sword.c
+// src/Battle/Partner/Shiki/Feat00_Sword.c
 //////////////////////////////////////////////////////////////////////
 Tsk_Feat00_Sword kind:data(any) addr:0x020f0430
 @1389 kind:data(any) addr:0x020f043c local
 data_ov004_020f044c kind:data(any) addr:0x020f044c local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/Feat00_EffDoll.c
+// src/Battle/Partner/Shiki/Feat00_EffDoll.c
 //////////////////////////////////////////////////////////////////////
 Tsk_Feat00_EffDoll kind:data(any) addr:0x020f0464 local
 @1389 kind:data(any) addr:0x020f0470 local
 data_ov004_020f0480 kind:data(any) addr:0x020f0480 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat01.c
+// src/Battle/Partner/Shiki/BtlFeat01.c
 //////////////////////////////////////////////////////////////////////
 Tsk_BtlFeat01 kind:data(any) addr:0x020f0498
 @1223 kind:data(any) addr:0x020f04a4 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat01_Multi.c
+// src/Battle/Partner/Shiki/BtlFeat01_Multi.c
 //////////////////////////////////////////////////////////////////////
 Tsk_BtlFeat01_Multi kind:data(any) addr:0x020f04b4
 data_ov004_020f04c0 kind:data(any) addr:0x020f04c0
@@ -337,14 +337,14 @@ data_ov004_020f04d4 kind:data(any) addr:0x020f04d4
 data_ov004_020f04d6 kind:data(any) addr:0x020f04d6
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat01_BigMulti.c
+// src/Battle/Partner/Shiki/BtlFeat01_BigMulti.c
 //////////////////////////////////////////////////////////////////////
 Tsk_BtlFeat01_BigMulti kind:data(any) addr:0x020f04e8 local
 @1170 kind:data(any) addr:0x020f04f4 local
 data_ov004_020f0504 kind:data(any) addr:0x020f0504 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat02.c
+// src/Battle/Partner/Shiki/BtlFeat02.c
 //////////////////////////////////////////////////////////////////////
 data_ov004_020f051c kind:data(any) addr:0x020f051c
 Tsk_BtlFeat02 kind:data(any) addr:0x020f0524
@@ -358,53 +358,53 @@ data_ov004_020f0576 kind:data(any) addr:0x020f0576
 data_ov004_020f05a0 kind:data(any) addr:0x020f05a0
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlPlayer01.c
+// src/Battle/Partner/Shiki/BtlPlayer01.c
 //////////////////////////////////////////////////////////////////////
 @1175 kind:data(any) addr:0x020f06e0 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlArm_Doll.c
+// src/Battle/Partner/Shiki/BtlArm_Doll.c
 //////////////////////////////////////////////////////////////////////
 @1468 kind:data(any) addr:0x020f06f0 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlCmd_Esp.c
+// src/Battle/Partner/Shiki/BtlCmd_Esp.c
 //////////////////////////////////////////////////////////////////////
 @1364 kind:data(any) addr:0x020f0700 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlCard_Esp.c
+// src/Battle/Partner/Shiki/BtlCard_Esp.c
 //////////////////////////////////////////////////////////////////////
 @1362 kind:data(any) addr:0x020f0710 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlEff_Doll.c
+// src/Battle/Partner/Shiki/BtlEff_Doll.c
 //////////////////////////////////////////////////////////////////////
 @1362 kind:data(any) addr:0x020f0720 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat00.c
+// src/Battle/Partner/Shiki/BtlFeat00.c
 //////////////////////////////////////////////////////////////////////
 data_ov004_020f0730 kind:data(any) addr:0x020f0730
 @1081 kind:data(any) addr:0x020f0734 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat00_Multi.c
+// src/Battle/Partner/Shiki/BtlFeat00_Multi.c
 //////////////////////////////////////////////////////////////////////
 @1364 kind:data(any) addr:0x020f0744 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/Feat00_Sword.c
+// src/Battle/Partner/Shiki/Feat00_Sword.c
 //////////////////////////////////////////////////////////////////////
 @1344 kind:data(byte[17]) addr:0x020f0758 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/Feat00_EffDoll.c
+// src/Battle/Partner/Shiki/Feat00_EffDoll.c
 //////////////////////////////////////////////////////////////////////
 @1344 kind:data(byte[19]) addr:0x020f076c local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat01.c
+// src/Battle/Partner/Shiki/BtlFeat01.c
 //////////////////////////////////////////////////////////////////////
 @1074 kind:data(any) addr:0x020f0780 local
 data_ov004_020f0790 kind:data(any) addr:0x020f0790
@@ -413,19 +413,19 @@ data_ov004_020f07c8 kind:data(any) addr:0x020f07c8
 data_ov004_020f07dc kind:data(any) addr:0x020f07dc
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat01_Multi.c
+// src/Battle/Partner/Shiki/BtlFeat01_Multi.c
 //////////////////////////////////////////////////////////////////////
 @1063 kind:data(any) addr:0x020f07f0 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat01_BigMulti.c
+// src/Battle/Partner/Shiki/BtlFeat01_BigMulti.c
 //////////////////////////////////////////////////////////////////////
 @1057 kind:data(any) addr:0x020f0804 local
 data_ov004_020f081c kind:data(any) addr:0x020f081c local
 data_ov004_020f0834 kind:data(any) addr:0x020f0834 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Friend/Shiki/BtlFeat02.c
+// src/Battle/Partner/Shiki/BtlFeat02.c
 //////////////////////////////////////////////////////////////////////
 data_ov004_020f0850 kind:data(any) addr:0x020f0850
 BtlFeat02_StepTable kind:data(any) addr:0x020f0860
