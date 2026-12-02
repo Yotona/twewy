@@ -1,10 +1,10 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/Boss/Boss01.h"
+#include "Battle/Enemy/BtlEnm/BtlEnm000.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Noise/BtlEnm.h"
 #include "Engine/Math/Random.h"
 #include <nitro/mi/cpumem.h>
 

@@ -132,11 +132,11 @@ TODO: Document the exact tutorial variants (`data_ov008_020e7a38`).
 ## Overlay 09 - Noise
 
 **Files:**
-[BtlEnm003](../src/Combat/Noise/BtlEnm003),
-[BtlEnm012](../src/Combat/Noise/BtlEnm012),
-[BtlEnm019](../src/Combat/Noise/BtlEnm019),
-[BtlEnm028](../src/Combat/Noise/BtlEnm028),
-[BtlEnm044](../src/Combat/Noise/BtlEnm044),
+[BtlEnm003](../src/Battle/Enemy/BtlEnm/BtlEnm003),
+[BtlEnm012](../src/Battle/Enemy/BtlEnm/BtlEnm012),
+[BtlEnm019](../src/Battle/Enemy/BtlEnm/BtlEnm019),
+[BtlEnm028](../src/Battle/Enemy/BtlEnm/BtlEnm028),
+[BtlEnm044](../src/Battle/Enemy/BtlEnm/BtlEnm044),
 
 TODO: Decompile and document
 
