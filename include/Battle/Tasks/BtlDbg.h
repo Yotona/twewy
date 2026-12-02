@@ -1,7 +1,7 @@
 #ifndef TWEWY_BATTLE_TASKS_BTLDBG_H
 #define TWEWY_BATTLE_TASKS_BTLDBG_H
 
-/** Battle debug overlay for visualizing hitboxes and other combat-related rectangles. */
+/** Battle debug overlay for visualizing hitboxes and other battle rectangles. */
 
 #include <nitro/types.h>
 
