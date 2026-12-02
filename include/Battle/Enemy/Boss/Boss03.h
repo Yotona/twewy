@@ -1,5 +1,5 @@
-#ifndef COMBAT_NOISE_BOSS03_H
-#define COMBAT_NOISE_BOSS03_H
+#ifndef TWEWY_BATTLE_ENEMY_BOSS_BOSS03_H
+#define TWEWY_BATTLE_ENEMY_BOSS_BOSS03_H
 
 #include "Engine/EasyTask.h"
 #include "SndMgr.h"
@@ -250,4 +250,4 @@ struct Boss03 {
 void func_ov017_021302f0(void*);
 s32  func_ov017_02137bd0(TaskPool* pool, Task* task, void* args, s32 stage);
 
-#endif /* COMBAT_NOISE_BOSS03_H */
+#endif /* TWEWY_BATTLE_ENEMY_BOSS_BOSS03_H */

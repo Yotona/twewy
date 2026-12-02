@@ -1,8 +1,7 @@
-#ifndef COMBAT_NOISE_BOSS02_H
-#define COMBAT_NOISE_BOSS02_H
+#ifndef TWEWY_BATTLE_ENEMY_BOSS_BOSS02_H
+#define TWEWY_BATTLE_ENEMY_BOSS_BOSS02_H
 
 #include "Battle/Enemy/BtlEnmMgr.h"
-#include "Combat/Core/Combat.h"
 #include "Engine/EasyTask.h"
 #include "SpriteMgr.h"
 
@@ -125,4 +124,4 @@ void func_ov017_0213015c(void);
 void func_ov017_02130178(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_ov017_021301e0(void);
 
-#endif // COMBAT_NOISE_BOSS02_H
+#endif // TWEWY_BATTLE_ENEMY_BOSS_BOSS02_H

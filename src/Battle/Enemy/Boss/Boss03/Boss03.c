@@ -1,4 +1,4 @@
-#include "Combat/Noise/Boss03.h"
+#include "Battle/Enemy/Boss/Boss03.h"
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/BtlEnmMgr.h"

@@ -1,8 +1,8 @@
-#ifndef COMBAT_NOISE_PRIVATE_BOSS01_H
-#define COMBAT_NOISE_PRIVATE_BOSS01_H
+#ifndef TWEWY_BATTLE_ENEMY_BOSS_BOSS01_H
+#define TWEWY_BATTLE_ENEMY_BOSS_BOSS01_H
 
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Noise/Boss01.h"
+#include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
 
 typedef struct {
@@ -76,6 +76,9 @@ typedef struct {
     /* 0x06 */ u16 unk6;
 } Ov016SpriteParams;
 
+extern const TaskHandle Tsk_Boss01_RG;
+extern const TaskHandle Tsk_Boss01_UG;
+
 extern const BinIdentifier data_ov016_02128f88;
 extern const BinIdentifier data_ov016_02128f90;
 struct Boss01_UG;
@@ -97,4 +100,4 @@ void  Boss01s_FlyUG_CreateTask(void);
 void  Boss01s_LandRG_CreateTask(void);
 void  Boss01s_LandUG_CreateTask(void);
 
-#endif // COMBAT_NOISE_PRIVATE_BOSS01_H
+#endif // TWEWY_BATTLE_ENEMY_BOSS_BOSS01_H

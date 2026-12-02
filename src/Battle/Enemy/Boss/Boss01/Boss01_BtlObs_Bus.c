@@ -1,9 +1,8 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Enemy/Boss/Boss01.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Noise/Boss01.h"
-#include "Combat/Noise/Private/Boss01.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlObs_Bus {

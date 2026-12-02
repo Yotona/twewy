@@ -198,15 +198,15 @@ Contains logic for "Boss01". TODO: Determine which boss this is and document its
 ## Overlay 17 - Boss02 and Boss03
 
 **Files:**
-[Boss02](../src/Combat/Noise/Boss02.c),
-[Boss03](../src/Combat/Noise/Boss03.c)
+[Boss02](../src/Battle/Enemy/Boss/Boss02/Boss02.c),
+[Boss03](../src/Battle/Enemy/Boss/Boss03/Boss03.c)
 
 TODO: Document
 
 ## Overlay 18 - Boss00
 
 **Files:**
-[Boss00](../src/Combat/Noise/Boss00/)
+[Boss00](../src/Battle/Enemy/Boss/Boss00/)
 
 TODO: Decompile and document
 
@@ -253,8 +253,8 @@ Speculated purpose: Boss fight
 ## Overlay 24 - Boss15 and Boss16
 
 **Files:**
-[Boss15](../src/Combat/Noise/Boss15),
-[Boss16](../src/Combat/Noise/Boss16)
+[Boss15](../src/Battle/Enemy/Boss/Boss15),
+[Boss16](../src/Battle/Enemy/Boss/Boss16)
 
 TODO: Decompile and document
 

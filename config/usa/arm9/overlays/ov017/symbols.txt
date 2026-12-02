@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Noise/Boss02/BtlBoss02_00_RG.c
+// src/Battle/Enemy/Boss/Boss02/BtlBoss02_00_RG.c
 //////////////////////////////////////////////////////////////////////
 BtlBoss02_00_RG_SetState kind:function(arm,size=0x24) addr:0x021256c0 local
 func_ov017_021256e4 kind:function(arm,size=0x24) addr:0x021256e4 local
@@ -322,7 +322,7 @@ func_ov017_0213021c kind:function(arm,size=0x64) addr:0x0213021c local
 func_ov017_02130280 kind:function(arm,size=0x1c) addr:0x02130280 local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Noise/Boss03.c
+// src/Battle/Enemy/Boss/Boss03/Boss03.c
 //////////////////////////////////////////////////////////////////////
 Boss03_BeginFadeOut kind:function(arm,size=0x1c) addr:0x0213029c local
 func_ov017_021302b8 kind:function(arm,size=0x38) addr:0x021302b8 local
@@ -646,7 +646,7 @@ BtlBoss03_ThrwBdge_Render kind:function(arm,size=0x8c) addr:0x02141470 local
 BtlBoss03_ThrwBdge_Destroy kind:function(arm,size=0x14) addr:0x021414fc local
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Noise/Boss02/BtlBoss02_00_RG.c
+// src/Battle/Enemy/Boss/Boss02/BtlBoss02_00_RG.c
 //////////////////////////////////////////////////////////////////////
 data_ov017_02141510 kind:data(any) addr:0x02141510
 data_ov017_02141518 kind:data(any) addr:0x02141518

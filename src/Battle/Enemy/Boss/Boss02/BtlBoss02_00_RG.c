@@ -1,11 +1,11 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Enemy/Boss/Boss02.h"
+#include "Battle/Enemy/Boss/Boss03.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Tasks/BtlPop.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Noise/Boss02.h"
-#include "Combat/Noise/Boss03.h"
 #include "Engine/Math/Random.h"
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
