@@ -33,3 +33,7 @@ void func_ov018_020fb6bc(void) {
 void func_ov018_020fb704(void) {
     // Not yet implemented
 }
+
+void func_ov018_020fb73c(void) {
+    // Not yet implemented
+}

@@ -203,14 +203,10 @@ src/Battle/Enemy/BtlEnm/BtlEnm022/BtlEnm022_Eff.c:
     .data       start:0x02124f38 end:0x02124fc8
 
 src/Battle/Enemy/BtlEnm/BtlEnm022/BtlEnm022_Hole.c:
-    .text       start:0x0210a3f4 end:0x0210a78c
+    .text       start:0x0210a3f4 end:0x0210aa5c
     .rodata     start:0x0212379c end:0x021238d8
     .data       start:0x02124fc8 end:0x02124fdc
-    .bss        start:0x0212564c end:0x02125650
-
-src/Battle/Enemy/BtlEnm/ov009_0210a78c.c:
-    .text       start:0x0210a78c end:0x0210aa5c
-    .bss        start:0x02125650 end:0x02125690
+    .bss        start:0x0212564c end:0x02125690
 
 src/Battle/Enemy/BtlEnm/BtlEnm012/BtlEnm012_Attack0_Wave.c:
     .text       start:0x0210aa5c end:0x0210afc8

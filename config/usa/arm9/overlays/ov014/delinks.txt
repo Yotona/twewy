@@ -5,24 +5,21 @@
     .data       start:0x02134e00 end:0x02135300 kind:data align:32
     .bss        start:0x02135300 end:0x02135320 kind:bss align:32
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_021256c0.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Form.c:
     .text       start:0x021256c0 end:0x021262b4
     .rodata     start:0x02133af4 end:0x02133bdc
     .data       start:0x02134e00 end:0x02134e6c
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_021262b4.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023.c:
     .text       start:0x021262b4 end:0x02126648
     .rodata     start:0x02133bdc end:0x02134018
     .data       start:0x02134e6c end:0x02134ec0
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_02126648.c:
-    .text       start:0x02126648 end:0x02127318
-    .bss        start:0x02135300 end:0x02135304
-
 src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_CutBHMT.c:
-    .text       start:0x02127318 end:0x02127b4c
+    .text       start:0x02126648 end:0x02127b4c
     .rodata     start:0x02134018 end:0x02134724
     .data       start:0x02134ec0 end:0x02134fb4
+    .bss        start:0x02135300 end:0x02135304
 
 src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Dmy.c:
     .text       start:0x02127b4c end:0x02127c2c
@@ -65,17 +62,17 @@ src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_UG.c:
     .rodata     start:0x0213493c end:0x02134968
     .data       start:0x0213506c end:0x02135080
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_0212d868.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Dead.c:
     .text       start:0x0212d868 end:0x0212dd00
     .rodata     start:0x02134968 end:0x0213499c
     .data       start:0x02135080 end:0x021350a0
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_0212dd00.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Gasya.c:
     .text       start:0x0212dd00 end:0x0212dfc0
     .rodata     start:0x0213499c end:0x021349d8
     .data       start:0x021350a0 end:0x021350c0
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_0212dfc0.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Itachi1.c:
     .text       start:0x0212dfc0 end:0x0212dfd4
     .rodata     start:0x021349d8 end:0x02134a1c
     .data       start:0x021350c0 end:0x021350e4
@@ -85,10 +82,10 @@ src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffAtkKama.c:
     .rodata     start:0x02134a1c end:0x02134a28
     .data       start:0x021350e4 end:0x02135100
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_0212e2f0.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Itachi1Act.c:
     .text       start:0x0212e2f0 end:0x0212e480
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_0212e480.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kaeru1.c:
     .text       start:0x0212e480 end:0x0212e494
     .rodata     start:0x02134a28 end:0x02134a8c
     .data       start:0x02135100 end:0x02135124
@@ -103,15 +100,15 @@ src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffBubbleUG.c:
     .rodata     start:0x02134a98 end:0x02134aa4
     .data       start:0x02135140 end:0x0213515c
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_0212f238.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kaeru1Act.c:
     .text       start:0x0212f238 end:0x0212f5fc
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_0212f5fc.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kangaru1.c:
     .text       start:0x0212f5fc end:0x0212fb8c
     .rodata     start:0x02134aa4 end:0x02134af0
     .data       start:0x0213515c end:0x02135180
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_0212fb8c.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Karasu1.c:
     .text       start:0x0212fb8c end:0x0212fba0
     .rodata     start:0x02134af0 end:0x02134b3c
     .data       start:0x02135180 end:0x021351a4
@@ -121,25 +118,25 @@ src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffAtkKarasu.c:
     .rodata     start:0x02134b3c end:0x02134b48
     .data       start:0x021351a4 end:0x021351c0
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_0212fef8.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Karasu1Act.c:
     .text       start:0x0212fef8 end:0x02130220
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_02130220.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kinoko.c:
     .text       start:0x02130220 end:0x02130364
     .rodata     start:0x02134b48 end:0x02134b74
     .data       start:0x021351c0 end:0x021351e4
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_02130364.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kurage1.c:
     .text       start:0x02130364 end:0x02130dc8
     .rodata     start:0x02134b74 end:0x02134bb0
     .data       start:0x021351e4 end:0x02135208
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_02130dc8.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Moyai.c:
     .text       start:0x02130dc8 end:0x021310b0
     .rodata     start:0x02134bb0 end:0x02134bd4
     .data       start:0x02135208 end:0x02135228
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_021310b0.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Neku.c:
     .text       start:0x021310b0 end:0x021310c4
     .rodata     start:0x02134bd4 end:0x02134cf8
     .data       start:0x02135228 end:0x02135248
@@ -159,7 +156,7 @@ src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffAtkMtrTip.c:
     .rodata     start:0x02134d3c end:0x02134d48
     .data       start:0x02135278 end:0x02135294
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_02131d88.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_NekuActRG.c:
     .text       start:0x02131d88 end:0x02132654
     .rodata     start:0x02134d48 end:0x02134d58
 
@@ -168,16 +165,16 @@ src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_nekuShake.c:
     .rodata     start:0x02134d58 end:0x02134d64
     .data       start:0x02135294 end:0x021352ac
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_02132804.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_NekuActUG.c:
     .text       start:0x02132804 end:0x021330a4
     .rodata     start:0x02134d64 end:0x02134d74
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_021330a4.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Okami1.c:
     .text       start:0x021330a4 end:0x02133670
     .rodata     start:0x02134d74 end:0x02134dc0
     .data       start:0x021352ac end:0x021352d0
 
-src/Battle/Enemy/BtlEnm/BtlEnm023/ov014_02133670.c:
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Pengin1.c:
     .text       start:0x02133670 end:0x02133af4
     .rodata     start:0x02134dc0 end:0x02134dfc
     .data       start:0x021352d0 end:0x02135300
