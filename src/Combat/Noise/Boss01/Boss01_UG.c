@@ -1,11 +1,11 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlEff.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Enemy/Tasks/BtlEnmShot.h"
+#include "Battle/Tasks/BtlEff.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Core/CombatEnemyActor.h"
-#include "Combat/Core/CombatEnemyShot.h"
 #include "Combat/Noise/Boss01.h"
 #include "Combat/Noise/BtlEnm.h"
 #include "Combat/Noise/Private/Boss01.h"
@@ -18,11 +18,11 @@
 /// MARK: Boss01_UG
 
 typedef struct Boss01_UG {
-    /* 0x000 */ Ov003EnemyActor base;
-    /* 0x1C0 */ s16             unk_1C0;
-    /* 0x1C2 */ char            unk_1C2[0x1C4 - 0x1C2];
-    /* 0x1C4 */ s16             unk_1C4;
-    /* 0x1C6 */ s16             unk_1C6;
+    /* 0x000 */ BattleEnemyActor base;
+    /* 0x1C0 */ s16              unk_1C0;
+    /* 0x1C2 */ char             unk_1C2[0x1C4 - 0x1C2];
+    /* 0x1C4 */ s16              unk_1C4;
+    /* 0x1C6 */ s16              unk_1C6;
     /* 0x1C8 */ void (*unk_1C8)(struct Boss01_UG*);
     /* 0x1CC */ s32              unk_1CC;
     /* 0x1D0 */ s32              unk_1D0;
@@ -123,8 +123,8 @@ static s32 func_ov016_02126468(Boss01_UG* bossUG) {
 static void func_ov016_021264d8(void*) {
     u8 subroutine[0x14];
 
-    func_ov003_020c3c44((Ov003CutinScript*)subroutine, 7, 3);
-    func_ov003_020c3cec((const TaskHandle*)&data_ov009_02123540, (const TaskHandle*)&data_ov009_021234cc, subroutine,
+    BtlEnmMgr_InitScript((BattleEnemyScript*)subroutine, 7, 3);
+    BtlEnmMgr_SpawnPair((const TaskHandle*)&data_ov009_02123540, (const TaskHandle*)&data_ov009_021234cc, subroutine,
                         subroutine);
 }
 
@@ -186,7 +186,7 @@ static BattleObsActor* func_ov016_02126638(Boss01_UG* bossUG) {
 }
 
 static void Boss01_UG_SetState(Boss01_UG* bossUG, void (*arg1)(Boss01_UG*)) {
-    ((void (*)())func_ov003_020c427c)();
+    ((void (*)())BtlEnmAi_ResetState)();
     bossUG->unk_1C8 = arg1;
     bossUG->unk_1C4 = 0;
     bossUG->unk_1C0 = 0;
@@ -229,7 +229,7 @@ static void func_ov016_021266f4(Boss01_UG* bossUG) {
         case 4: {
             if (bossUG->unk_1C0 == 0) {
                 EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x400);
-                func_ov003_020c3ec0(&bossUG->base.actor);
+                BtlEnmMgr_SpawnBossBar(&bossUG->base.actor);
                 Boss01s_LandRG_CreateTask();
                 Boss01s_LandUG_CreateTask();
                 Boss01s_FlyRG_Curve_CreateTask();
@@ -263,7 +263,7 @@ static void func_ov016_02126854(Boss01_UG* bossUG) {
     BattleActor* temp_r4 = gBattle->player;
 
     if (bossUG->unk_1C0 == 0) {
-        func_ov003_020c4c5c(&bossUG->base);
+        BtlEnmAi_FaceMainCentre(&bossUG->base);
         bossUG->base.actor.flags |= ACTOR_FLAG_INTANGIBLE;
         bossUG->unk_1DC               = 0x666;
         bossUG->base.actor.position.y = temp_r4->position.y;
@@ -297,10 +297,10 @@ static void func_ov016_02126854(Boss01_UG* bossUG) {
             (((temp_r3_2 = bossUG->unk_1D0, (temp_r3_2 > 0)) &&
               ((s32)bossUG->base.actor.position.x > (s32)(temp_r4->position.x - bossUG->unk_1F0))) ||
              ((temp_r3_2 < 0) && ((s32)bossUG->base.actor.position.x < (s32)(temp_r4->position.x + bossUG->unk_1F0)))) &&
-            (func_ov003_020c3960(&sp8, bossUG->unk_1E0->actor.radius << 0xC) == 0))
+            (BtlEnmMgr_ClampToStageX(&sp8, bossUG->unk_1E0->actor.radius << 0xC) == 0))
         {
             s32 var_r3 = (bossUG->base.actor.isFlipped != 0) ? 0x2800 : -0x2800;
-            func_ov003_020c5ac0(&bossUG->base, 0xE5, &bossUG->unk_1E0->actor, var_r3, 0, 0);
+            BtlEnmAi_Throw(&bossUG->base, 0xE5, &bossUG->unk_1E0->actor, var_r3, 0, 0);
 
             if (bossUG->unk_1E0 == bossUG->unk_1E4) {
                 BtlEff_Fall_CreateTask((UnkStruct_Boss01*)bossUG->unk_1E0, (Boss01*)bossUG, 231);
@@ -356,7 +356,7 @@ static void func_ov016_02126c24(Boss01_UG* bossUG) {
     BattleActor* temp_r5 = gBattle->player;
 
     if (bossUG->unk_1C0 == 0) {
-        func_ov003_020c4c5c(&bossUG->base);
+        BtlEnmAi_FaceMainCentre(&bossUG->base);
         bossUG->base.actor.flags      = (s32)(bossUG->base.actor.flags | ACTOR_FLAG_INTANGIBLE);
         bossUG->unk_1DC               = 0xCCD;
         bossUG->base.actor.position.y = temp_r5->position.y;
@@ -367,7 +367,7 @@ static void func_ov016_02126c24(Boss01_UG* bossUG) {
             bossUG->unk_1D0 = 0x4000;
         }
         if (*data_ov016_021292c0 == 1) {
-            func_ov003_020c4cc4(&bossUG->base, 498);
+            BtlEnmAi_PlaySe(&bossUG->base, 498);
         }
     }
     bossUG->base.actor.position.x += bossUG->unk_1D0;
@@ -389,7 +389,7 @@ static void func_ov016_02126d38(Boss01_UG* bossUG) {
 
     if (bossUG->unk_1C0 == 0) {
         bossUG->unk_1E0 = func_ov016_02126638(bossUG);
-        func_ov003_020c4c5c(&bossUG->base);
+        BtlEnmAi_FaceMainCentre(&bossUG->base);
         bossUG->base.actor.flags &= ~ACTOR_FLAG_INTANGIBLE;
         bossUG->unk_1DC = 0x1000;
         bossUG->unk_1D4 = 0;
@@ -411,7 +411,7 @@ static void func_ov016_02126d38(Boss01_UG* bossUG) {
 
         bossUG->unk_1D0 = (bossUG->base.actor.isFlipped != 0) ? 0x4000 : -0x4000;
 
-        func_ov003_020c4cc4(&bossUG->base, 0x1F2);
+        BtlEnmAi_PlaySe(&bossUG->base, 0x1F2);
     }
     bossUG->base.actor.position.x += bossUG->unk_1D0;
     if (bossUG->unk_1E0 != NULL) {
@@ -425,11 +425,11 @@ static void func_ov016_02126d38(Boss01_UG* bossUG) {
             (bossUG->base.actor.position.x < (s32)(bossUG->unk_1E0->actor.position.x + 0x4000)) &&
             (func_ov016_02126514(bossUG, bossUG->unk_1E0) != 0))
         {
-            func_ov003_020c5a00(&bossUG->unk_1E0->actor);
+            BtlEnmAi_SetHeld(&bossUG->unk_1E0->actor);
             bossUG->unk_1E0->actor.holderId = 6;
             bossUG->unk_1E8                 = 1;
             bossUG->base.unk_188            = (void*)bossUG->unk_1E0;
-            func_ov003_020c4cc4(&bossUG->base, 0x1F3);
+            BtlEnmAi_PlaySe(&bossUG->base, 0x1F3);
 
             s32 temp_r2_3 = bossUG->unk_1E0->actor.height * (bossUG->unk_1E0->actor.radius << 0xD);
             s32 temp_r1_2 = (s32)(temp_r2_3 + ((u32)(temp_r2_3 >> 5) >> 0x1A)) >> 6;
@@ -446,8 +446,8 @@ static void func_ov016_02126d38(Boss01_UG* bossUG) {
         }
     }
     if (bossUG->unk_1D4 == 0) {
-        bossUG->unk_1D4 = func_ov003_020c5b2c(0xE4, &bossUG->base, bossUG->base.actor.position.x,
-                                              bossUG->base.actor.position.y, bossUG->base.actor.position.z);
+        bossUG->unk_1D4 = BtlEnmAi_AttackAt(0xE4, &bossUG->base, bossUG->base.actor.position.x, bossUG->base.actor.position.y,
+                                            bossUG->base.actor.position.z);
     }
     Boss01_Eff_CreateTask((Boss01*)bossUG);
     if (func_ov016_02126468(bossUG) != 0) {
@@ -468,19 +468,19 @@ static void func_ov016_02126d38(Boss01_UG* bossUG) {
 }
 
 static void func_ov016_02126ff0(Boss01_UG* bossUG) {
-    SpriteAnimationEx subroutine;
+    BattleSpriteAnimation subroutine;
 
     if (bossUG->unk_1C0 == 0) {
         func_ov016_021256c0(&subroutine, 0, bossUG->base.sprite.flags & BTL_SPRITE_FLAG_FLIPPED);
-        func_ov003_020c9064(&subroutine);
+        BossExp1_SetAllAnims(&subroutine);
     }
-    s32 temp_r5 = func_ov003_020c9338(&bossUG->base);
-    if ((func_ov003_020c9008() != 0) && (data_ov016_021291d8 != 0)) {
+    s32 temp_r5 = BossExp1_Play(&bossUG->base);
+    if ((BossExp1_IsRunning() != 0) && (data_ov016_021291d8 != 0)) {
         BtlSprite_Release(&bossUG->base.sprite);
         data_ov016_021291d8 = 0;
     }
     if (temp_r5 == 0) {
-        func_ov003_020c50bc();
+        BtlEnmAi_DefeatAll();
     }
     if ((temp_r5 == 0) && (EasyFade_IsFading() == 0)) {
         bossUG->unk_1CC = NULL;
@@ -490,19 +490,19 @@ static void func_ov016_02126ff0(Boss01_UG* bossUG) {
 }
 
 static s32 Boss01_UG_Init(TaskPool* pool, Task* task, void* args) {
-    SpriteAnimationEx subroutine;
-    Boss01_UG*        bossUG = task->data;
+    BattleSpriteAnimation subroutine;
+    Boss01_UG*            bossUG = task->data;
 
     MI_CpuSet(bossUG, 0, 0x1F4);
 
     void* src       = Data_GetPackEntryData(gBattle->menuData, 66);
     bossUG->unk_1D8 = PaletteMgr_AcquireContiguous(g_PaletteManagers[DISPLAY_EXTENDED], src, 5, 1);
 
-    func_ov003_020c3efc(&bossUG->base, args);
+    BtlEnmMgr_InitActor(&bossUG->base, args);
     func_ov016_021256c0(&subroutine, 2, 0);
     BtlSprite_Load(&bossUG->base.sprite, &subroutine);
-    func_ov003_020c49c8(&bossUG->base);
-    func_ov003_020c4c5c(&bossUG->base);
+    BtlEnmAi_AddToMainList(&bossUG->base);
+    BtlEnmAi_FaceMainCentre(&bossUG->base);
     bossUG->base.actor.flags |= ACTOR_FLAG_INTANGIBLE | ACTOR_FLAG_UNCLAMPED_X;
     bossUG->base.actor.zGravity   = 0;
     bossUG->base.actor.position.x = -0x80000;
@@ -519,7 +519,7 @@ static s32 Boss01_UG_Init(TaskPool* pool, Task* task, void* args) {
 static s32 Boss01_UG_Update(TaskPool* pool, Task* task, void* args) {
     Boss01_UG* bossUG = task->data;
 
-    if (func_ov003_020c3bf0(bossUG) != 0) {
+    if (BtlEnmMgr_IsPausedForSpecial(bossUG) != 0) {
         return 1;
     }
 
@@ -569,7 +569,7 @@ static s32 Boss01_UG_Destroy(TaskPool* pool, Task* task, void* args) {
 
     PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_EXTENDED], bossUG->unk_1D8);
     BtlSprite_Release(&bossUG->base.sprite);
-    func_ov003_020c4a74(&bossUG->base);
+    BtlEnmAi_RemoveFromMainList(&bossUG->base);
     return 1;
 }
 

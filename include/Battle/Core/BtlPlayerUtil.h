@@ -1,15 +1,16 @@
 #ifndef TWEWY_BATTLE_CORE_BTLPLAYERUTIL_H
 #define TWEWY_BATTLE_CORE_BTLPLAYERUTIL_H
 
+#include "Display.h"
 #include "nitro/types.h"
 
 /// The idle pose a player character shows, picked by BtlPlayerUtil_UpdateIdlePose.
-typedef enum BtlIdlePose {
+typedef enum BattleIdlePose {
     BTL_IDLE_POSE_UNCHANGED = 0, // returned when the pose did not change
     BTL_IDLE_POSE_NORMAL    = 1,
     BTL_IDLE_POSE_HURT      = 2, // the side has taken at least half the team's maximum HP in damage
     BTL_IDLE_POSE_BORED     = 3, // idle for 240 frames or more
-} BtlIdlePose;
+} BattleIdlePose;
 
 /**
  * @brief Ticks the regeneration ability, healing the team every 300 frames while it is active
@@ -31,10 +32,10 @@ void BtlPlayerUtil_UpdateAuraInvincibility(s32 side);
 /**
  * @brief Picks the idle pose for a player character
  *
- * @param pose The character's current pose (BtlIdlePose), updated in place
+ * @param pose The character's current pose (BattleIdlePose), updated in place
  * @param damageTaken Team HP lost to hits on this side
  * @param idleFrames Frames the character has been idle, 0 on the first idle frame
- * @return The new pose (BtlIdlePose), or BTL_IDLE_POSE_UNCHANGED if it did not change after the first idle frame
+ * @return The new pose (BattleIdlePose), or BTL_IDLE_POSE_UNCHANGED if it did not change after the first idle frame
  */
 u16 BtlPlayerUtil_UpdateIdlePose(u16* pose, s32 damageTaken, s32 idleFrames);
 
@@ -62,11 +63,11 @@ void BtlPlayerUtil_PlayAttackVoice(BOOL finisher);
 /**
  * @brief Moves a character to a new position, turning it to face the way it moved, and plays the warp effect
  *
- * @param side 0 = the player, 1 = the partner
+ * @param engine DISPLAY_MAIN = the player, DISPLAY_SUB = the partner
  * @param x New field x position, 20.12 fixed point
  * @param y New field y position, 20.12 fixed point
  * @param z New height, 20.12 fixed point
  */
-void BtlPlayerUtil_WarpCharacter(s32 side, s32 x, s32 y, s32 z);
+void BtlPlayerUtil_WarpCharacter(DisplayEngine engine, s32 x, s32 y, s32 z);
 
 #endif // TWEWY_BATTLE_CORE_BTLPLAYERUTIL_H

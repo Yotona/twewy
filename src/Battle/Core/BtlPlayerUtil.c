@@ -4,9 +4,9 @@
 #include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlStage.h"
 #include "Battle/Core/BtlTouch.h"
-#include "Combat/Core/BtlEff.h"
-#include "Combat/Core/BtlPop.h"
-#include "Combat/Core/CombatAbility.h"
+#include "Battle/Psych/BtlAbility.h"
+#include "Battle/Tasks/BtlEff.h"
+#include "Battle/Tasks/BtlPop.h"
 #include "Engine/Math/Random.h"
 
 #include <nitro/fx.h>
@@ -29,7 +29,7 @@ void BtlPlayerUtil_UpdateRegen(s32 side, s16* timer) {
             } else {
                 actor = gBattle->partner;
             }
-            func_ov003_0209b564(side, amount, actor, 1);
+            BtlPop_Num_Spawn(side, amount, actor, 1);
         }
     }
 }
@@ -45,16 +45,14 @@ void BtlPlayerUtil_UpdateAuraInvincibility(s32 side) {
     }
     ready = FALSE;
     if (side != 1) {
-        if (gBattle->auraOnPlayer && CombatAbility_IsActiveForPlayer(0x41) && CombatAbility_IsActiveForPlayer(0x42) &&
-            CombatAbility_IsActiveForPlayer(0x43) && CombatAbility_IsActiveForPlayer(0x44) &&
-            CombatAbility_IsActiveForPlayer(0x45))
+        if (gBattle->auraOnPlayer && BtlAbility_IsActiveForPlayer(0x41) && BtlAbility_IsActiveForPlayer(0x42) &&
+            BtlAbility_IsActiveForPlayer(0x43) && BtlAbility_IsActiveForPlayer(0x44) && BtlAbility_IsActiveForPlayer(0x45))
         {
             ready = TRUE;
         }
     } else {
-        if (gBattle->auraOnPartner && CombatAbility_IsActiveForPartner(0x41) && CombatAbility_IsActiveForPartner(0x42) &&
-            CombatAbility_IsActiveForPartner(0x43) && CombatAbility_IsActiveForPartner(0x44) &&
-            CombatAbility_IsActiveForPartner(0x45))
+        if (gBattle->auraOnPartner && BtlAbility_IsActiveForPartner(0x41) && BtlAbility_IsActiveForPartner(0x42) &&
+            BtlAbility_IsActiveForPartner(0x43) && BtlAbility_IsActiveForPartner(0x44) && BtlAbility_IsActiveForPartner(0x45))
         {
             ready = TRUE;
         }
@@ -176,13 +174,13 @@ void BtlPlayerUtil_PlayAttackVoice(BOOL finisher) {
     }
 }
 
-void BtlPlayerUtil_WarpCharacter(s32 side, s32 x, s32 y, s32 z) {
+void BtlPlayerUtil_WarpCharacter(DisplayEngine engine, s32 x, s32 y, s32 z) {
     BattleActor* actor;
     s32          oldY;
     s32          oldZ;
     s32          oldX;
 
-    if (side != 1) {
+    if (engine != DISPLAY_SUB) {
         actor = gBattle->player;
     } else {
         actor = gBattle->partner;
@@ -199,5 +197,5 @@ void BtlPlayerUtil_WarpCharacter(s32 side, s32 x, s32 y, s32 z) {
     actor->position.x = x;
     actor->position.y = y;
     actor->position.z = z;
-    func_ov003_0209f770(side, oldX, oldY, oldZ);
+    BtlEff_Warp_Spawn(engine, oldX, oldY, oldZ);
 }

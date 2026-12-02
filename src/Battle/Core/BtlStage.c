@@ -1,14 +1,13 @@
 #include "Battle/Core/BtlStage.h"
 #include "Battle/Core/BtlObsMgr.h"
-#include "Combat/Core/BtlField.h"
-#include "Combat/Core/BtlFieldData.h"
+#include "Battle/Tasks/BtlField.h"
+#include "Battle/Tasks/BtlSandstorm.h"
 #include "Engine/EasyTask.h"
 #include "FixedPoint.h"
 #include "Player/Inventory.h"
 #include "Save.h"
 #include <nitro/fx.h>
 
-extern const TaskHandle Tsk_BtlSandstorm;
 extern const TaskHandle data_ov018_020feb70;
 extern const TaskHandle data_ov018_020fec54;
 extern const TaskHandle data_ov017_021416f4;
@@ -27,11 +26,11 @@ extern const TaskHandle data_ov021_020f798c;
 extern const TaskHandle data_ov008_020e7a68;
 
 void BtlStage_InitMain(void) {
-    const BtlFieldRect* rect  = BtlField_UG_Defs[gBattle->stages[0].fieldId].rect;
-    BattleStage*        stage = &gBattle->stages[0];
-    s16                 rightHeight;
-    s16                 topHeight;
-    s16                 margin;
+    const BtlFieldRectUG* rect  = BtlField_UG_Defs[gBattle->stages[0].fieldId].rect;
+    BattleStage*          stage = &gBattle->stages[0];
+    s16                   rightHeight;
+    s16                   topHeight;
+    s16                   margin;
 
     margin      = (512 - rect->width) / 2;
     rightHeight = rect->floorTopRight;

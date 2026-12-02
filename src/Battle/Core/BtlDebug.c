@@ -1,9 +1,9 @@
 #include "Battle/Core/BtlDebug.h"
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlObsMgr.h"
-#include "Combat/Core/BtlDbg.h"
-#include "Combat/Core/BtlInf.h"
-#include "Combat/Core/CombatEnemyActor.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Tasks/BtlDbg.h"
+#include "Battle/Tasks/BtlInf.h"
 #include "FixedPoint.h"
 #include "Player/Stats.h"
 #include <nitro/mi/cpumem.h>
@@ -117,7 +117,7 @@ static void BtlDebug_DrawFootprints(void) {
     BtlDbg_PostRect(BTLDBG_KIND_FOOTPRINT, 0, player->position.x - I2F(radius), player->position.y - I2F(radius / 2),
                     radius * 2, radius);
 
-    Ov003EnemyActor* unit = BtlList_GetHead(&gBattle->enemiesMain);
+    BattleEnemyActor* unit = BtlList_GetHead(&gBattle->enemiesMain);
     while (unit != NULL) {
         radius = unit->actor.radius;
         BtlDbg_PostRect(BTLDBG_KIND_FOOTPRINT, 0, unit->actor.position.x - I2F(radius),
@@ -143,7 +143,7 @@ static void BtlDebug_DrawHitboxes(void) {
     BtlDbg_PostRect(BTLDBG_KIND_HITBOX, 0, player->position.x - I2F(radius + 24),
                     player->position.z + (player->position.y - I2F(height + 18)), (radius + 24) * 2, height + 48);
 
-    Ov003EnemyActor* unit = BtlList_GetHead(&gBattle->enemiesMain);
+    BattleEnemyActor* unit = BtlList_GetHead(&gBattle->enemiesMain);
     while (unit != NULL) {
         radius = unit->actor.radius;
         height = unit->actor.height;
@@ -183,7 +183,7 @@ void BtlDebug_ShowSyncValues(void) {
         BattleActor* player  = global->player;
         BattleActor* partner = global->partner;
 
-        func_ov003_020a2f7c(&global->commonPool, &partner->defense, &player->defense, &partner->attack, &player->attack, 0,
-                            &global->teamMaxHp, 0, 0);
+        BtlInf_ShowVal_Spawn(&global->commonPool, &partner->defense, &player->defense, &partner->attack, &player->attack, 0,
+                             &global->teamMaxHp, 0, 0);
     }
 }

@@ -21,7 +21,7 @@ typedef struct BtlEnm010LserEmit {
 } BtlEnm010LserEmit;
 
 typedef struct BtlEnm010Lser {
-    /* 0x000 */ Ov003EnemyActor*  unk_00;
+    /* 0x000 */ BattleEnemyActor* unk_00;
     /* 0x004 */ BattleActor       copy; // the owner's actor, refreshed every frame
     /* 0x080 */ BattleSprite      sprite[4];
     /* 0x200 */ BtlEnm010LserEmit emit;
@@ -39,10 +39,10 @@ typedef struct BtlEnm010Lser {
 } BtlEnm010Lser;
 
 typedef struct BtlEnm010LserArgs {
-    /* 0x00 */ Ov003EnemyActor* unk_00;
-    /* 0x04 */ s32              pad_04[3];
-    /* 0x10 */ s32              unk_10;
-    /* 0x14 */ s32              unk_14;
+    /* 0x00 */ BattleEnemyActor* unk_00;
+    /* 0x04 */ s32               pad_04[3];
+    /* 0x10 */ s32               unk_10;
+    /* 0x14 */ s32               unk_14;
 } BtlEnm010LserArgs;
 
 static char data_ov011_0212cbe8[20];
@@ -64,11 +64,11 @@ static const s32 data_ov011_0212c124[3] = {-32768, -65536, 0};
 static char data_ov011_0212cbe8[20] = {0x54, 0x73, 0x6B, 0x5F, 0x42, 0x74, 0x6C, 0x45, 0x6E, 0x6D,
                                        0x30, 0x31, 0x30, 0x5F, 0x4C, 0x73, 0x65, 0x72, 0x00, 0x00};
 
-s32 func_ov011_02125b98(Ov003EnemyActor* owner, s32 arg1) {
+s32 func_ov011_02125b98(BattleEnemyActor* owner, s32 arg1) {
     BtlEnm010LserArgs args;
     TaskPool*         pool;
 
-    if (func_ov003_020c37f8(&owner->sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&owner->sprite) == 0) {
         pool = &gBattle->mainPool;
     } else {
         pool = &gBattle->subPool;
@@ -150,7 +150,7 @@ static s32 func_ov011_02125d48(BtlEnm010Lser* data, BtlEnm010LserArgs* args) {
     } else {
         data->emit.unk_28 = 1;
     }
-    if (func_ov003_020c37f8(&args->unk_00->sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&args->unk_00->sprite) != 0) {
         data->unk_250 |= 8;
     } else {
         data->unk_250 &= ~8;
@@ -163,7 +163,7 @@ static s32 func_ov011_02125e14(BtlEnm010Lser* data) {
     s32           i;
     BattleSprite* sp;
 
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 0;
     }
     if (data->unk_00 != NULL) {
@@ -302,7 +302,7 @@ static s32 func_ov011_021260e8(BtlEnm010Lser* data) {
         s32              x;
         s32              idx;
 
-        if (func_ov003_020c37f8(&data->sprite[0]) != 0) {
+        if (BtlEnmMgr_IsSubScreen(&data->sprite[0]) != 0) {
             idx = 0x5E;
         } else {
             idx = 0x56;
@@ -342,10 +342,10 @@ static s32 func_ov011_02126354(BtlEnm010Lser* data) {
     BattleSprite*     sp;
     s32               mode;
 
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 0;
     }
-    if (func_ov003_020c37f8(&data->sprite[0]) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->sprite[0]) != 0) {
         mode = 1;
     } else {
         mode = 0;

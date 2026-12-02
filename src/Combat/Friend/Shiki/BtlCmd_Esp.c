@@ -1,7 +1,7 @@
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Enemy/Tasks/BtlEnmShot.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Core/CombatEnemyShot.h"
 #include "Combat/Friend/Private/Shiki.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
@@ -53,7 +53,7 @@ static void func_ov004_020ea634(BtlCmd_Esp* cmd, void (*arg1)(BtlCmd_Esp*)) {
 }
 
 static void func_ov004_020ea648(BattleSprite* arg0, u16 arg1) {
-    SpriteAnimationEx sp0;
+    BattleSpriteAnimation sp0;
 
     BtlSprite_InitAnim(&sp0.anim, 1, &Iden_BtlCmd);
     sp0.anim.bits_10_11 = 0;

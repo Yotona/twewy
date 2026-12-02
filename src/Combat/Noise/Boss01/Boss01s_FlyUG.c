@@ -20,8 +20,8 @@ s32 Boss01s_FlyUG_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 extern const BinIdentifier data_ov016_02128f98;
 
-static const TaskHandle      Tsk_Boss01s_FlyUG     = {"Tsk_Boss01s_FlyUG", Boss01s_FlyUG_RunTask, sizeof(Boss01s_FlyUG)};
-static const SpriteAnimEntry data_ov016_0212903c[] = {1, 3, 2, 4, 1, 3, 2, 5, 1, 3, 2, 6};
+static const TaskHandle       Tsk_Boss01s_FlyUG     = {"Tsk_Boss01s_FlyUG", Boss01s_FlyUG_RunTask, sizeof(Boss01s_FlyUG)};
+static const BattleSpriteAnim data_ov016_0212903c[] = {1, 3, 2, 4, 1, 3, 2, 5, 1, 3, 2, 6};
 
 void Boss01s_FlyUG_GetSpawnPos(Boss01s_FlyUG* arg0, Vec* arg1) {
     s32 width = F2I(gBattle->stages[0].width);
@@ -49,10 +49,10 @@ s32 Boss01s_FlyUG_Init(TaskPool* pool, Task* task, void* args) {
 s32 Boss01s_FlyUG_Update(TaskPool* pool, Task* task, void* args) {
     Boss01s_FlyUG* flyUG = task->data;
 
-    if (func_ov003_020c9008() != 0) {
+    if (BossExp1_IsRunning() != 0) {
         return 0;
     }
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
     switch (flyUG->unk_7C) {
@@ -132,10 +132,10 @@ s32 Boss01s_FlyUG_Render(TaskPool* pool, Task* task, void* args) {
     s16            spA, sp8;
     Boss01s_FlyUG* flyUG = task->data;
 
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
-    BtlStage_WorldToScreen(func_ov003_020c3908((BattleSprite*)flyUG), &spA, &sp8, flyUG->unk_60.x, flyUG->unk_60.y,
+    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex((BattleSprite*)flyUG), &spA, &sp8, flyUG->unk_60.x, flyUG->unk_60.y,
                            flyUG->unk_60.z);
     BtlSprite_SetPosition(&flyUG->sprite, spA, sp8);
     BtlSprite_SetSortKey(&flyUG->sprite, 0x7FFFFFFF);

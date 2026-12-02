@@ -204,7 +204,7 @@ data_ov024_020f69fc kind:data(any) addr:0x020f69fc
 data_ov024_020f6abc kind:data(any) addr:0x020f6abc
 data_ov024_020f6abe kind:data(any) addr:0x020f6abe
 data_ov024_020f6ac0 kind:data(any) addr:0x020f6ac0
-data_ov024_020f6b7c kind:data(any) addr:0x020f6b7c
+Tsk_BtlFeat30 kind:data(any) addr:0x020f6b7c
 
 //////////////////////////////////////////////////////////////////////
 // src/Combat/Noise/Boss15/BtlBoss15_RG.c

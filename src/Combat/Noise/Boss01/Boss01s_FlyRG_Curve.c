@@ -21,8 +21,8 @@ typedef struct {
 
 s32 Boss01s_FlyRG_Curve_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-extern const BinIdentifier   data_ov016_02128f98;
-static const SpriteAnimEntry data_ov016_02129010[] = {1, 3, 2, 0, 1, 3, 2, 3};
+extern const BinIdentifier    data_ov016_02128f98;
+static const BattleSpriteAnim data_ov016_02129010[] = {1, 3, 2, 0, 1, 3, 2, 3};
 
 static const TaskHandle Tsk_Boss01s_FlyRG_Curve = {"Tsk_Boss01s_FlyRG_Curve", Boss01s_FlyRG_Curve_RunTask, 0x8C};
 
@@ -74,10 +74,10 @@ s32 Boss01s_FlyRG_Curve_Init(TaskPool* pool, Task* task, void* args) {
 s32 Boss01s_FlyRG_Curve_Update(TaskPool* pool, Task* task, void* args) {
     Boss01s_FlyRG_Curve* curve = task->data;
 
-    if (func_ov003_020c9008() != 0) {
+    if (BossExp1_IsRunning() != 0) {
         return 0;
     }
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
     switch (curve->unk_88) {
@@ -112,10 +112,10 @@ s32 Boss01s_FlyRG_Curve_Render(TaskPool* pool, Task* task, void* args) {
     s16                  spA, sp8;
     Boss01s_FlyRG_Curve* curve = task->data;
 
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
-    BtlStage_WorldToScreen(func_ov003_020c3908((BattleSprite*)curve), &spA, &sp8, curve->unk_60.x, curve->unk_60.y,
+    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex((BattleSprite*)curve), &spA, &sp8, curve->unk_60.x, curve->unk_60.y,
                            curve->unk_60.z);
     BtlSprite_SetPosition(&curve->sprite, spA, sp8);
     BtlSprite_SetSortKey(&curve->sprite, 0x7FFFFFFF);

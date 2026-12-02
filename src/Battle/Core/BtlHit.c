@@ -3,9 +3,10 @@
 #include "Battle/Core/BtlAttackInfo.h"
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlDbg.h"
-#include "Combat/Core/BtlEff.h"
-#include "Combat/Core/BtlPop.h"
+#include "Battle/Tasks/BtlCutIn.h"
+#include "Battle/Tasks/BtlDbg.h"
+#include "Battle/Tasks/BtlEff.h"
+#include "Battle/Tasks/BtlPop.h"
 #include "Engine/Math/Random.h"
 #include "Save.h"
 
@@ -53,8 +54,6 @@ typedef struct BattleKnockback {
 } BattleKnockback;         // Size: 0x8
 
 /// The running special attack's level and character
-extern u8 data_ov003_020e71d8;
-extern u8 data_ov003_020e71d9;
 
 /// Damage percentages per difficulty.
 static const BattleDifficultyDamage BtlHit_DifficultyDamagePercents[4] = {
@@ -182,9 +181,9 @@ BOOL BtlHit_CanDrawSpark(void) {
     BOOL result = TRUE;
 
     if (gBattle->flags & BATTLE_FLAG_SPECIAL) {
-        switch (data_ov003_020e71d9) {
+        switch (BtlActSp00_Character) {
             case 0:
-                if (data_ov003_020e71d8 == 1 || data_ov003_020e71d8 == 2) {
+                if (BtlActSp00_Level == 1 || BtlActSp00_Level == 2) {
                     result = FALSE;
                 }
                 break;
@@ -192,7 +191,7 @@ BOOL BtlHit_CanDrawSpark(void) {
                 result = FALSE;
                 break;
             case 2:
-                if (data_ov003_020e71d8 == 2) {
+                if (BtlActSp00_Level == 2) {
                     result = FALSE;
                 }
                 break;
@@ -452,11 +451,11 @@ static void BtlHit_PassAura(const BattleAttackInfo* info) {
     if (info->flags.bits.finisher != 0) {
         if (info->flags.bits.screen == 0) {
             if (gBattle->auraPasses == 0 || gBattle->auraOnPlayer != 0) {
-                gBattle->auraPass = 1;
+                gBattle->auraPassRequest = 1;
                 gBattle->flags |= BATTLE_FLAG_AURA_SPLASH;
             }
         } else if (gBattle->auraPasses == 0 || gBattle->auraOnPartner != 0) {
-            gBattle->auraPass = 2;
+            gBattle->auraPassRequest = 2;
             gBattle->flags |= BATTLE_FLAG_AURA_SPLASH;
         }
     }
@@ -517,8 +516,8 @@ static void BtlHit_RollStatusEffect(BattleSide side, BattleActor* actor, u16 sta
 
     const BattleStatusEffect* effect = &BtlHit_StatusEffects[statusEffect];
     if (actor->kind == ACTOR_KIND_ENEMY) {
-        Ov003EnemyActor* enemy  = (Ov003EnemyActor*)actor;
-        BOOL             immune = FALSE;
+        BattleEnemyActor* enemy  = (BattleEnemyActor*)actor;
+        BOOL              immune = FALSE;
 
         switch (effect->kind) {
             default:
@@ -654,7 +653,7 @@ static void BtlHit_SpawnHitEffect(BattleActor* actor, BattleHit* hit) {
     s32 jitterX = pos.x + (I2F(RNG_Next(17) - 8));
     s32 jitterZ = pos.z + (I2F(RNG_Next(17) - 8));
     s32 flipped = (actor->position.x >= targetX) ? 1 : 0;
-    func_ov003_0209ed70(hit->info->flags.bits.effect, jitterX, pos.y, jitterZ, flipped);
+    BtlEff_Hit_Spawn(hit->info->flags.bits.effect, jitterX, pos.y, jitterZ, flipped);
 }
 
 /// If the actor is guarding, blocks the attack: turns to face it, starts its invincibility, plays the guard effect
@@ -669,15 +668,15 @@ static BOOL BtlHit_TryGuard(BattleActor* actor, const BattleAttackInfo* info, s3
     }
     actor->invincibleTimer = info->invincibleFrames;
     if (info->flags.bits.screen == 0) {
-        func_ov003_0209e9f8(0, 0, actor->position.x, actor->position.y, actor->position.z - (actor->centerHeight << 12),
-                            (actor->isFlipped != 0) ? 1 : 0);
-        func_ov003_0209c984(DISPLAY_MAIN, 0, actor->position.x, actor->position.y,
-                            actor->position.z - ((actor->height / 2) << 12));
+        BtlEff_Spawn(DISPLAY_MAIN, 0, actor->position.x, actor->position.y, actor->position.z - (actor->centerHeight << 12),
+                     (actor->isFlipped != 0) ? 1 : 0);
+        BtlPop_Message_Spawn(DISPLAY_MAIN, 0, actor->position.x, actor->position.y,
+                             actor->position.z - ((actor->height / 2) << 12));
     } else {
-        func_ov003_0209e9f8(1, 0, actor->position.x, actor->position.y, actor->position.z - (actor->centerHeight << 12),
-                            (actor->isFlipped != 0) ? 1 : 0);
-        func_ov003_0209c984(DISPLAY_SUB, 0, actor->position.x, actor->position.y,
-                            actor->position.z - ((actor->height / 2) << 12));
+        BtlEff_Spawn(DISPLAY_SUB, 0, actor->position.x, actor->position.y, actor->position.z - (actor->centerHeight << 12),
+                     (actor->isFlipped != 0) ? 1 : 0);
+        BtlPop_Message_Spawn(DISPLAY_SUB, 0, actor->position.x, actor->position.y,
+                             actor->position.z - ((actor->height / 2) << 12));
     }
     BtlHit_ApplyKnockback(actor, info, originX);
     if (info->flags.bits.screen == 0) {
@@ -690,7 +689,7 @@ static BOOL BtlHit_TryGuard(BattleActor* actor, const BattleAttackInfo* info, s3
 
 /// The enemy's damage percentage against the attack's variant, recording the variant and the resulting affinity in
 /// its hit state.
-static s32 BtlHit_GetAffinityPercent(Ov003EnemyActor* enemy, const BattleAttackInfo* info) {
+static s32 BtlHit_GetAffinityPercent(BattleEnemyActor* enemy, const BattleAttackInfo* info) {
     s16 multiplier = 100;
 
     enemy->actor.hit.variant = info->flags.bits.variant;
@@ -711,7 +710,7 @@ static s32 BtlHit_GetAffinityPercent(Ov003EnemyActor* enemy, const BattleAttackI
 }
 
 /// The damage an attack deals to an enemy, after its affinity, the aura, abilities and difficulty.
-static s16 BtlHit_CalcEnemyDamage(Ov003EnemyActor* enemy, const BattleAttackInfo* info, const BattleAttackArgs* args) {
+static s16 BtlHit_CalcEnemyDamage(BattleEnemyActor* enemy, const BattleAttackInfo* info, const BattleAttackArgs* args) {
     s16 damage = BTL_HIT_PERCENT(args->power, info->power);
     s32 bonus;
 
@@ -726,7 +725,7 @@ static s16 BtlHit_CalcEnemyDamage(Ov003EnemyActor* enemy, const BattleAttackInfo
         damage = BTL_HIT_PERCENT(damage, multiplier);
         if (info->flags.bits.finisher == 1 && gBattle->auraOnPlayer != 0) {
             damage = BTL_HIT_PERCENT(damage, gBattle->auraRate);
-            func_ov003_0209c568(DISPLAY_MAIN);
+            BtlPop_Rate_Spawn(DISPLAY_MAIN);
             enemy->actor.hit.critical = TRUE;
         }
         BtlHit_ApplyPinchAttackUp(BATTLE_SIDE_PLAYER, &damage);
@@ -736,7 +735,7 @@ static s16 BtlHit_CalcEnemyDamage(Ov003EnemyActor* enemy, const BattleAttackInfo
         }
         if (info->flags.bits.finisher == 1 && gBattle->auraOnPartner != 0) {
             damage = BTL_HIT_PERCENT(damage, gBattle->auraRate);
-            func_ov003_0209c568(DISPLAY_SUB);
+            BtlPop_Rate_Spawn(DISPLAY_SUB);
             enemy->actor.hit.critical = TRUE;
         }
         BtlHit_ApplyPinchAttackUp(BATTLE_SIDE_PARTNER, &damage);
@@ -772,21 +771,21 @@ static s16 BtlHit_CalcTeamDamage(BattleActor* actor, const BattleAttackInfo* inf
 }
 
 /// Deals damage to an enemy, defeating it at 0 HP, otherwise giving it its hit reaction.
-static void BtlHit_DamageEnemy(Ov003EnemyActor* enemy, const BattleAttackInfo* info, s32 damage, s16 comboFrames) {
+static void BtlHit_DamageEnemy(BattleEnemyActor* enemy, const BattleAttackInfo* info, s32 damage, s16 comboFrames) {
     if (damage < 0) {
         enemy->actor.hit.affinity = HIT_AFFINITY_ABSORB;
     }
     if (info->flags.bits.screen == 0) {
         BtlMgr_AddUnitHp(BATTLE_SIDE_PLAYER, &enemy->actor, -damage);
-        func_ov003_0209b61c(DISPLAY_MAIN, damage, &enemy->actor);
+        BtlPop_Num_SpawnDamage(DISPLAY_MAIN, damage, &enemy->actor);
         if (damage > 0) {
             BtlMgr_RecordDamageDealt(BATTLE_SIDE_PLAYER, damage);
-            func_ov003_0209c150(comboFrames);
+            BtlPop_Combo_Post(comboFrames);
             BtlHit_AddAirComboBonus(&enemy->actor);
         }
     } else {
         BtlMgr_AddUnitHp(BATTLE_SIDE_PARTNER, &enemy->actor, -damage);
-        func_ov003_0209b61c(DISPLAY_SUB, damage, &enemy->actor);
+        BtlPop_Num_SpawnDamage(DISPLAY_SUB, damage, &enemy->actor);
         if (damage > 0) {
             BtlMgr_RecordDamageDealt(BATTLE_SIDE_PARTNER, damage);
         }
@@ -806,11 +805,11 @@ static void BtlHit_DamageTeam(BattleActor* actor, const BattleAttackInfo* info, 
     if (info->flags.bits.screen == 0) {
         BtlHit_RollDamageNegate(BATTLE_SIDE_PLAYER, &damage);
         BtlMgr_AddTeamHp(BATTLE_SIDE_PLAYER, -damage);
-        func_ov003_0209b564(DISPLAY_MAIN, damage, actor, 3);
+        BtlPop_Num_Spawn(DISPLAY_MAIN, damage, actor, 3);
     } else {
         BtlHit_RollDamageNegate(BATTLE_SIDE_PARTNER, &damage);
         BtlMgr_AddTeamHp(BATTLE_SIDE_PARTNER, -damage);
-        func_ov003_0209b564(DISPLAY_SUB, damage, actor, 3);
+        BtlPop_Num_Spawn(DISPLAY_SUB, damage, actor, 3);
     }
     actor->invincibleTimer = info->invincibleFrames;
     if (actor->currentHp <= 0) {
@@ -830,7 +829,7 @@ static void BtlHit_ApplyDamage(BattleActor* actor, const BattleAttackInfo* info,
     actor->hit.affinity = HIT_AFFINITY_NORMAL;
     actor->hit.variant  = 0;
     if (info->flags.bits.hitsPlayers == 0) {
-        Ov003EnemyActor* enemy = (Ov003EnemyActor*)actor;
+        BattleEnemyActor* enemy = (BattleEnemyActor*)actor;
 
         BtlHit_DamageEnemy(enemy, info, BtlHit_CalcEnemyDamage(enemy, info, args), args->comboFrames);
         BtlHit_PassAura(info);
@@ -868,8 +867,8 @@ static BattleHitResult BtlHit_ResolveOnActor(BattleHit* hit) {
 
 /// Resolves a player's BTL_HIT_KIND_POINT hit against every enemy on the attacker's screen.
 static BattleHitResult BtlHit_ResolvePointOnEnemies(BattleHit* hit) {
-    BattleHitResult  result = BTL_HIT_RESULT_MISSED;
-    Ov003EnemyActor* enemy;
+    BattleHitResult   result = BTL_HIT_RESULT_MISSED;
+    BattleEnemyActor* enemy;
 
     BtlHit_PostDebugBox(hit);
 
@@ -949,9 +948,9 @@ static BattleHitResult BtlHit_ResolvePointOnCharacter(BattleHit* hit) {
 
 /// Resolves a player's BTL_HIT_KIND_SCREEN hit against every enemy on the attacker's screen.
 static BattleHitResult BtlHit_ResolveScreenOnEnemies(BattleHit* hit) {
-    Ov003EnemyActor* enemy;
-    s32              originX;
-    BattleHitResult  result = BTL_HIT_RESULT_MISSED;
+    BattleEnemyActor* enemy;
+    s32               originX;
+    BattleHitResult   result = BTL_HIT_RESULT_MISSED;
 
     BtlHit_PostDebugBox(hit);
     if (hit->info->flags.bits.screen == 0) {
@@ -1053,7 +1052,7 @@ static void BtlHit_StartStatusEffect(BattleSide side, BattleActor* actor, u16 ki
             break;
     }
     if (previous == 0) {
-        func_ov003_0209ccc0(side, actor);
+        BtlPop_State_Spawn(side, actor);
     }
 }
 

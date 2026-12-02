@@ -6,9 +6,9 @@
 #include "Battle/Core/BtlObsSpawn.h"
 #include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlStage.h"
-#include "Combat/Core/BtlField.h"
-#include "Combat/Core/BtlFieldData.h"
-#include "Combat/Core/CombatAbility.h"
+#include "Battle/Psych/BtlAbility.h"
+#include "Battle/Tasks/BtlField.h"
+#include "Battle/Tasks/BtlObs.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
 #include "SndMgrSeIdx.h"
@@ -20,12 +20,12 @@ Battle* gBattle;
 
 /// The sprite pack, animations and OBJ allocation of one field-object config.
 typedef struct BattleObsAnimSet {
-    /* 0x00 */ const SpriteAnimEntry* entries;
-    /* 0x04 */ u16                    packIndex;
-    /* 0x06 */ u16                    unk_06; // copied to SpriteAnimation.unk_20
-    /* 0x08 */ u16                    unk_08; // copied to SpriteAnimation.unk_1E, in 32-byte units
-    /* 0x0A */ u16                    unk_0A;
-} BattleObsAnimSet;                           // Size: 0xC
+    /* 0x00 */ const BattleSpriteAnim* entries;
+    /* 0x04 */ u16                     packIndex;
+    /* 0x06 */ u16                     unk_06; // copied to SpriteAnimation.unk_20
+    /* 0x08 */ u16                     unk_08; // copied to SpriteAnimation.unk_1E, in 32-byte units
+    /* 0x0A */ u16                     unk_0A;
+} BattleObsAnimSet;                            // Size: 0xC
 
 /// The settings of one field-object config.
 typedef struct BattleObsConfig {
@@ -42,138 +42,138 @@ typedef struct BattleObsConfig {
     /* 0x1E */ s16         impactPercent; // damage of the object's impact attack, percent
 } BattleObsConfig;                        // Size: 0x20
 
-static const SpriteAnimEntry BtlObsMgr_Anims11[2] = {
+static const BattleSpriteAnim BtlObsMgr_Anims11[2] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims12[2] = {
+static const BattleSpriteAnim BtlObsMgr_Anims12[2] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims10[2] = {
+static const BattleSpriteAnim BtlObsMgr_Anims10[2] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims13[2] = {
+static const BattleSpriteAnim BtlObsMgr_Anims13[2] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims14[2] = {
+static const BattleSpriteAnim BtlObsMgr_Anims14[2] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims23[2] = {
+static const BattleSpriteAnim BtlObsMgr_Anims23[2] = {
     {1, 3, 2, 0},
     {1, 3, 2, 0},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims22[2] = {
+static const BattleSpriteAnim BtlObsMgr_Anims22[2] = {
     {1, 3, 2, 0},
     {1, 3, 2, 0},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims06[3] = {
-    {1, 3, 2, 0},
-    {1, 3, 2, 1},
-    {1, 3, 2, 2},
-};
-
-static const SpriteAnimEntry BtlObsMgr_Anims18[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims06[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims09[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims18[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims05[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims09[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims03[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims05[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims02[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims03[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims16[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims02[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims00[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims16[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims01[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims00[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims15[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims01[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims07[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims15[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims17[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims07[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims04[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims17[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims19[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims04[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims20[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims19[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims21[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims20[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
 };
 
-static const SpriteAnimEntry BtlObsMgr_Anims08[3] = {
+static const BattleSpriteAnim BtlObsMgr_Anims21[3] = {
+    {1, 3, 2, 0},
+    {1, 3, 2, 1},
+    {1, 3, 2, 2},
+};
+
+static const BattleSpriteAnim BtlObsMgr_Anims08[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
@@ -312,27 +312,27 @@ void BtlObsMgr_DropGroup(s32 group, s32 count) {
 
 // Nonmatching: regswaps
 s32 BtlObsMgr_LoadSprite(DisplayEngine engine, BattleSprite* sprite, u32 configId) {
-    SpriteAnimationEx anim;
-    int               packIndex;
+    BattleSpriteAnimation anim;
+    int                   packIndex;
     if (configId >= 24) {
         return 0;
     }
     const BattleObsAnimSet* set = &BtlObsMgr_AnimSets[configId];
     BtlSprite_InitAnim(&anim.anim, engine, &Iden_BtlObs);
-    packIndex                     = set->packIndex;
-    anim.anim.bits_10_11          = 1;
-    anim.anim.packIndex           = packIndex;
-    anim.anim.unk_18              = 2;
-    u16                    unk_20 = set->unk_06;
-    const SpriteAnimEntry* entry  = set->entries;
-    anim.anim.unk_1C              = entry->charDataIndex;
-    anim.anim.unk_1E              = set->unk_08 << 5;
-    anim.anim.unk_26              = entry->cellDataIndex;
-    u16 animData                  = entry->animDataIndex;
-    anim.anim.unk_20              = unk_20;
-    anim.anim.unk_28              = animData;
-    anim.anim.animIndex           = entry->animIndex + 1;
-    anim.animTable                = set->entries;
+    packIndex                      = set->packIndex;
+    anim.anim.bits_10_11           = 1;
+    anim.anim.packIndex            = packIndex;
+    anim.anim.unk_18               = 2;
+    u16                     unk_20 = set->unk_06;
+    const BattleSpriteAnim* entry  = set->entries;
+    anim.anim.unk_1C               = entry->charDataIndex;
+    anim.anim.unk_1E               = set->unk_08 << 5;
+    anim.anim.unk_26               = entry->cellDataIndex;
+    u16 animData                   = entry->animDataIndex;
+    anim.anim.unk_20               = unk_20;
+    anim.anim.unk_28               = animData;
+    anim.anim.animIndex            = entry->animIndex + 1;
+    anim.animTable                 = set->entries;
     return BtlSprite_Load(sprite, &anim);
 }
 
@@ -455,7 +455,7 @@ void BtlObsMgr_RollDrop(void) {
     const BattleObsSpawnCmd* commands = NULL;
     BattleStage*             stage    = &gBattle->stages[0];
 
-    if (CombatAbility_IsActive(5)) {
+    if (BtlAbility_IsActive(5)) {
         return;
     }
 

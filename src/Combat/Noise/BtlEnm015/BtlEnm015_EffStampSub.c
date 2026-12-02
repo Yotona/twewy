@@ -19,7 +19,7 @@ static s32 func_ov013_02126a30(TaskPool* pool, Task* task, void* args, s32 stage
 const TaskHandle Tsk_BtlEnm015_EffStampSub = {"Tsk_BtlEnm015_EffStampSub", func_ov013_02126a30, 0x74};
 
 static s32 func_ov013_02126788(BtlEnm015StampSub* data) {
-    s32          engine = func_ov003_020c37f8(&data->unk_00->base.sprite) != 0;
+    s32          engine = BtlEnmMgr_IsSubScreen(&data->unk_00->base.sprite) != 0;
     BattleActor* base;
     s32          se;
 
@@ -45,7 +45,7 @@ static s32 func_ov013_02126788(BtlEnm015StampSub* data) {
                 h = BtlHit_GetAttackInfo(se);
                 r = BtlHit_AttackAt(h, &data->unk_00->base.actor.baseArgs, data->unk_68, data->unk_6C, data->unk_70);
                 if (r == BTL_HIT_RESULT_LANDED) {
-                    func_ov003_020c4cc4(&data->unk_00->base, 0x228);
+                    BtlEnmAi_PlaySe(&data->unk_00->base, 0x228);
                 } else if (r != BTL_HIT_RESULT_GUARDED) {
                     if (BtlHit_Stagger(engine, base, 0) != 0) {
                         base->hit.stunTimer = 1;
@@ -73,7 +73,7 @@ static void func_ov013_021268d8(BtlEnm015StampSub* data) {
     s16 x;
     s16 y;
 
-    BtlStage_WorldToScreen(func_ov003_020c37f8(&data->unk_00->base.sprite) != 0, &x, &y, data->unk_68, data->unk_6C, 0);
+    BtlStage_WorldToScreen(BtlEnmMgr_IsSubScreen(&data->unk_00->base.sprite) != 0, &x, &y, data->unk_68, data->unk_6C, 0);
     BtlSprite_SetPosition(&data->sprite, x, y);
     BtlSprite_SetSortKey(&data->sprite, 0x7FFFFFFF - data->unk_6C);
     BtlSprite_Render(&data->sprite);
@@ -95,7 +95,7 @@ static void func_ov013_02126960(BtlEnm015StampSub* data, Enm015Spawn* args) {
     u16* table  = (u16*)func_ov013_021256e4();
     s32  engine = owner->base.sprite.sprite.bits_0_1;
 
-    SpriteAnimationEx anim;
+    BattleSpriteAnimation anim;
     BtlSprite_InitAnim(&anim.anim, engine, func_ov013_021256c0(owner->base.spriteIndex));
     u16 animData         = table[3];
     anim.anim.unk_20     = func_ov013_021256d0(owner->base.spriteIndex);
@@ -118,7 +118,7 @@ static s32 func_ov013_02126a30(TaskPool* pool, Task* task, void* args, s32 stage
             func_ov013_02126960(data, (Enm015Spawn*)args);
             break;
         case 1:
-            if ((owner->base.actor.flags & ACTOR_FLAG_DEFEATED) || func_ov003_020c3c28() != 0) {
+            if ((owner->base.actor.flags & ACTOR_FLAG_DEFEATED) || BtlEnmMgr_IsSpecialActive() != 0) {
                 return 0;
             }
             return func_ov013_02126788(data);

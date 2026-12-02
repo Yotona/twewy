@@ -32,7 +32,7 @@ static s32 func_ov010_02127094(Enm006Swirl* data);
 static const s16 data_ov010_021292b0[4] = {0x17, 0x17, 0x17, 0};
 const TaskHandle Tsk_BtlEnm006_Swirl    = {"Tsk_BtlEnm006_Swirl", func_ov010_02126d04, sizeof(Enm006Swirl)};
 
-static const SpriteAnimEntry data_ov010_021292c4[3] = {
+static const BattleSpriteAnim data_ov010_021292c4[3] = {
     {16, 18, 17, 4},
     {16, 18, 17, 4},
     {16, 18, 17, 4},
@@ -41,7 +41,7 @@ static const SpriteAnimEntry data_ov010_021292c4[3] = {
 void func_ov010_02126c38(BtlEnm006* arg0) {
     BtlEnm006* self = arg0;
     TaskPool*  pool;
-    if (func_ov003_020c37f8(&self->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&self->base.sprite) == 0) {
         pool = &gBattle->mainPool;
     } else {
         pool = &gBattle->subPool;
@@ -99,7 +99,7 @@ static s32 func_ov010_02126d54(Enm006Swirl* data, Enm006Spawn* args) {
 
 static s32 func_ov010_02126e58(Enm006Swirl* data) {
     s32 count = 0;
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 0;
     }
     if (data->unk_64 == 0) {
@@ -136,14 +136,14 @@ static s32 func_ov010_02126e58(Enm006Swirl* data) {
         if (x - 0x10 < 0 || x + 0x10 >= w || y - 0x10 < 0 || y + 0x10 >= h) {
             data->unk_80[i] = 0;
         }
-        func_ov003_020c5b2c(0x50, &data->unk_00->base, x, y, 0);
+        BtlEnmAi_AttackAt(0x50, &data->unk_00->base, x, y, 0);
         count++;
     }
     return count != 0;
 }
 
 static s32 func_ov010_02126fdc(Enm006Swirl* data) {
-    s32 flag = func_ov003_020c37f8(&data->sprite) != 0;
+    s32 flag = BtlEnmMgr_IsSubScreen(&data->sprite) != 0;
     s32 i;
     for (i = 0; i < 8; i++) {
         if (data->unk_80[i] == 0) {

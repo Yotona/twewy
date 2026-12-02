@@ -136,7 +136,7 @@ static void Tutorial_UnregisterVBlank(void) {
 }
 
 static void func_ov026_020e7728(void* state, s16 arg1) {
-    SpriteAnimationEx anim;
+    BattleSpriteAnimation anim;
 
     BtlSprite_InitAnim(&anim.anim, 0, &data_ov026_020e7fd8);
     anim.anim.unk_18     = 2;
@@ -147,7 +147,7 @@ static void func_ov026_020e7728(void* state, s16 arg1) {
     anim.anim.unk_28     = 5;
     anim.anim.unk_20     = 6;
     anim.anim.animIndex  = 0;
-    anim.animTable       = (const SpriteAnimEntry*)(arg1 + 1);
+    anim.animTable       = (const BattleSpriteAnim*)(arg1 + 1);
     BtlSprite_Load(state, &anim);
     BtlSprite_SetPosition(state, 0x80, 0x60);
 }

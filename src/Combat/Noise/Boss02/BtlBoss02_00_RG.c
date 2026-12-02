@@ -1,9 +1,9 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlPop.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Tasks/BtlPop.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Core/CombatEnemyActor.h"
 #include "Combat/Noise/Boss02.h"
 #include "Combat/Noise/Boss03.h"
 #include "Engine/Math/Random.h"
@@ -12,10 +12,10 @@
 #include <nitro/types.h>
 
 typedef struct BtlBoss02_00_RG {
-    /* 0x000 */ Ov003EnemyActor base;
-    /* 0x1C0 */ s32             unk_1C0;
-    /* 0x1C4 */ s32             unk_1C4;
-    /* 0x1C8 */ s32             unk_1C8;
+    /* 0x000 */ BattleEnemyActor base;
+    /* 0x1C0 */ s32              unk_1C0;
+    /* 0x1C4 */ s32              unk_1C4;
+    /* 0x1C8 */ s32              unk_1C8;
     /* 0x1CC */ void (*unk_1CC)(struct BtlBoss02_00_RG*);
     /* 0x1D0 */ BattleAttackArgs attackArgs;
     /* 0x1D8 */ BattleSprite     unk_1D8;
@@ -50,14 +50,14 @@ const Vec data_ov017_02141538[4] = {
 };
 
 extern const BinIdentifier data_ov017_02141520;
-extern SpriteAnimEntry     data_ov017_021415a8;
+extern BattleSpriteAnim    data_ov017_021415a8;
 extern s16                 data_ov017_0214398c[];
 extern s16                 data_ov017_0214399c[];
 extern const TaskHandle    data_ov017_02141f30;
 extern u16                 data_ov017_02143980;
 
 static void BtlBoss02_00_RG_SetState(BtlBoss02_00_RG* rg, void (*callback)(BtlBoss02_00_RG*)) {
-    ((void (*)())func_ov003_020c427c)();
+    ((void (*)())BtlEnmAi_ResetState)();
     rg->unk_1CC = callback;
     rg->unk_1C8 = 0;
     rg->unk_1C0 = 0;
@@ -69,9 +69,9 @@ static s16 func_ov017_021256e4(BtlBoss02_00_RG* rg) {
 }
 
 static void func_ov017_02125708(BtlBoss02_00_RG* rg) {
-    rg->base.unk_1AC = rg->base.actor.position.x = gBattle->stages[1].centerX + data_ov017_02141538[rg->unk_260].x;
-    rg->base.unk_1B0 = rg->base.actor.position.y = gBattle->stages[1].centerY + data_ov017_02141538[rg->unk_260].y;
-    rg->base.unk_1B4 = rg->base.actor.position.z = data_ov017_02141538[rg->unk_260].z;
+    rg->base.homeX = rg->base.actor.position.x = gBattle->stages[1].centerX + data_ov017_02141538[rg->unk_260].x;
+    rg->base.homeY = rg->base.actor.position.y = gBattle->stages[1].centerY + data_ov017_02141538[rg->unk_260].y;
+    rg->base.homeZ = rg->base.actor.position.z = data_ov017_02141538[rg->unk_260].z;
 }
 
 static void func_ov017_02125794(BtlBoss02_00_RG* rg) {
@@ -80,7 +80,7 @@ static void func_ov017_02125794(BtlBoss02_00_RG* rg) {
     rg->unk_23C = gBattle->stages[1].width / 2;
     rg->unk_240 = gBattle->stages[1].height / 2;
     rg->unk_244 = 0x40000;
-    func_ov003_020c3acc(1, 762, rg->unk_23C);
+    BtlEnmMgr_PlaySe(1, 762, rg->unk_23C);
     rg->unk_248 = 1;
 }
 
@@ -126,7 +126,7 @@ static void func_ov017_02125984(BtlBoss02_00_RG* rg) {
         s16 temp_r5 = rg->base.actor.maxHp * 3 / 100;
         func_ov017_02130178(1, 1254, 1388, rg->base.actor.position.x);
         BtlMgr_AddUnitHp(1, &rg->base.actor, temp_r5);
-        func_ov003_0209b564(1, temp_r5, &rg->base.actor, 1);
+        BtlPop_Num_Spawn(1, temp_r5, &rg->base.actor, 1);
     }
 }
 
@@ -171,7 +171,7 @@ static void func_ov017_02125a58(BtlBoss02_00_RG* rg) {
 }
 
 static void func_ov017_02125b30(BtlBoss02_00_RG* rg) {
-    if (func_ov003_020c5bfc(&rg->base) == 0) {
+    if (BtlEnmAi_UpdateEntrance(&rg->base) == 0) {
         BtlBoss02_00_RG_SetState(rg, func_ov017_02125c6c);
     }
 }
@@ -198,14 +198,14 @@ static void func_ov017_02125b58(BtlBoss02_00_RG* rg) {
 }
 
 static void func_ov017_02125c6c(BtlBoss02_00_RG* rg) {
-    func_ov003_020c4b1c(&rg->base);
+    BtlEnmAi_FacePartner(&rg->base);
     if (rg->unk_1C0 == 0) {
         BtlSprite_SetAnimFromTable(&rg->base.sprite, 0, 0);
-        rg->unk_1C4 = func_ov003_020c42ec(&rg->base);
+        rg->unk_1C4 = BtlEnmAi_RollIdleTime(&rg->base);
     }
     rg->unk_1C0++;
     if (rg->unk_1C0 >= rg->unk_1C4) {
-        if (func_ov003_020c4348(&rg->base) != 0) {
+        if (BtlEnmAi_RollAttack(&rg->base) != 0) {
             BtlBoss02_00_RG_SetState(rg, func_ov017_02125b58);
         } else {
             rg->unk_260 = func_ov017_021256e4(rg);
@@ -237,7 +237,7 @@ static void func_ov017_02125d6c(BtlBoss02_00_RG* rg) {
     }
     rg->unk_1C0++;
     if (rg->unk_24C == 0) {
-        if (func_ov003_020c62c4(&rg->base, 3) == 0) {
+        if (BtlEnmAi_UpdateSubStagger(&rg->base, 3) == 0) {
             BtlBoss02_00_RG_SetState(rg, func_ov017_02125c6c);
             rg->unk_262 = 0;
             rg->base.actor.flags |= ACTOR_FLAG_IGNORES_HITS;
@@ -258,7 +258,7 @@ static void func_ov017_02125e5c(BtlBoss02_00_RG* rg) {
     switch (rg->unk_1C8) {
         case 0: {
             BtlSprite_SetAnimFromTable(&rg->base.sprite, 3, 1);
-            func_ov003_020c4b1c(&rg->base);
+            BtlEnmAi_FacePartner(&rg->base);
             rg->unk_1C8++;
         } break;
 
@@ -294,7 +294,7 @@ static void func_ov017_02125f48(BtlBoss02_00_RG* rg) {
     rg->base.actor.flags |= ACTOR_FLAG_INTANGIBLE;
     rg->base.flags18C |= 1;
     BtlBoss02_00_RG_SetState(rg, func_ov017_02125fb4);
-    func_ov003_020c3acc(1, 0x2FF, rg->base.actor.position.x);
+    BtlEnmMgr_PlaySe(1, 0x2FF, rg->base.actor.position.x);
 }
 
 static void func_ov017_02125fb4(BtlBoss02_00_RG* rg) {
@@ -303,7 +303,7 @@ static void func_ov017_02125fb4(BtlBoss02_00_RG* rg) {
     }
     rg->unk_1C0++;
     if (rg->unk_1C0 > 30) {
-        func_ov003_020c3acc(1, 0x300, rg->base.actor.position.x);
+        BtlEnmMgr_PlaySe(1, 0x300, rg->base.actor.position.x);
         rg->base.actor.flags &= ~ACTOR_FLAG_INTANGIBLE;
         rg->base.flags18C &= ~1;
         BtlBoss02_00_RG_SetState(rg, func_ov017_02125c6c);
@@ -315,7 +315,7 @@ static void func_ov017_0212602c(BtlBoss02_00_RG* rg) {
         rg->unk_1C0++;
     }
 
-    void* temp_r0_2 = func_ov003_020c72b4(&rg->base, 0, 3);
+    void* temp_r0_2 = BtlEnmAi_UpdateSpecialWait(&rg->base, 0, 3);
     rg->base.actor.flags &= ~ACTOR_FLAG_IGNORES_HITS;
     rg->base.actor.zVelocity = 0;
     rg->base.actor.zGravity  = 0;
@@ -330,7 +330,7 @@ static s32 BtlBoss02_00_RG_Init(TaskPool* pool, Task* task, void* args) {
     BtlBoss02_00_RG* rg = task->data;
 
     MI_CpuSet(rg, 0, sizeof(BtlBoss02_00_RG));
-    func_ov003_020c3efc(&rg->base, args);
+    BtlEnmMgr_InitActor(&rg->base, args);
     data_ov017_02143980          = rg->base.group;
     rg->unk_254                  = 1;
     rg->unk_25C                  = 1;
@@ -342,14 +342,14 @@ static s32 BtlBoss02_00_RG_Init(TaskPool* pool, Task* task, void* args) {
     rg->attackArgs.powerPercent  = 100;
     rg->attackArgs.effectPercent = 100;
 
-    rg->base.unk_1AC = rg->base.actor.position.x = gBattle->stages[1].centerX + data_ov017_02141538[0].x;
-    rg->base.unk_1B0 = rg->base.actor.position.y = gBattle->stages[1].centerY + data_ov017_02141538[0].y;
-    rg->base.unk_1B4 = rg->base.actor.position.z = data_ov017_02141538[0].z;
+    rg->base.homeX = rg->base.actor.position.x = gBattle->stages[1].centerX + data_ov017_02141538[0].x;
+    rg->base.homeY = rg->base.actor.position.y = gBattle->stages[1].centerY + data_ov017_02141538[0].y;
+    rg->base.homeZ = rg->base.actor.position.z = data_ov017_02141538[0].z;
 
     rg->base.actor.zVelocity = 0;
     rg->base.actor.zGravity  = 0;
-    func_ov003_020c44ac(&rg->base);
-    func_ov003_020c4b1c(&rg->base);
+    BtlEnmAi_LoadSubSprite(&rg->base);
+    BtlEnmAi_FacePartner(&rg->base);
     BtlBoss02_00_RG_SetState(rg, func_ov017_02125b30);
     data_ov017_0214398c[0] = -1;
 
@@ -405,7 +405,7 @@ static s32 BtlBoss02_00_RG_Update(TaskPool* pool, Task* task, void* args) {
     }
     rg->unk_24C = 0;
     func_ov017_02125a58(rg);
-    func_ov003_020c4628(&rg->base);
+    BtlEnmAi_UpdateSub(&rg->base);
     func_ov017_0213015c();
     return rg->unk_254;
 }
@@ -414,7 +414,7 @@ static s32 BtlBoss02_00_RG_Render(TaskPool* pool, Task* task, void* args) {
     BtlBoss02_00_RG* rg = task->data;
 
     func_ov017_02125908(rg);
-    func_ov003_020c4878(rg);
+    BtlEnmAi_RenderNoise(rg);
     return 1;
 }
 
@@ -422,7 +422,7 @@ static s32 BtlBoss02_00_RG_Destroy(TaskPool* pool, Task* task, void* args) {
     BtlBoss02_00_RG* rg = task->data;
 
     func_ov017_0212596c(rg);
-    func_ov003_020c48fc(rg);
+    BtlEnmAi_ReleaseNoise(rg);
     return 1;
 }
 

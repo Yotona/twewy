@@ -17,9 +17,9 @@ typedef struct BattleObsSpawn {
 
 /// A field object's collision body.
 typedef struct BattleObsBody {
-    /* 0x00 */ BtlCollider collider;
-    /* 0x34 */ u16         flags;
-    /* 0x36 */ u16         unk_36;
+    /* 0x00 */ BattleCollider collider;
+    /* 0x34 */ u16            flags;
+    /* 0x36 */ u16            unk_36;
 } BattleObsBody; // Size: 0x38
 
 /// A field object (bin, sign, bus, ...) that can be picked up, thrown and broken; kept in `Battle.obsList`.

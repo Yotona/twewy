@@ -52,32 +52,34 @@ static BOOL BtlPsyInstant_IsVerticalStroke(s32 direction) {
 }
 
 /// Queues the player's attack on the tapped enemy.
-static void BtlPsyInstant_FirePierce(BattleInstantAttack* data) {
+static void BtlPsyInstant_FirePierce(void* arg) {
+    BattleInstantAttack* data = arg;
     BtlAttackQueue_Push(data->effect, data->target, 0);
 }
 
-s32 BtlPsyInstant_StartPierce(BattleInstantAttackCmd* cmd, Ov003EffectState* effect) {
+s32 BtlPsyInstant_StartPierce(BattlePsychStart* cmd, BattlePsych* effect) {
     BattleInstantAttack* data;
     BattleActor*         target = BtlTouch_GetTapped(ACTOR_KIND_ENEMY);
 
     if (target == NULL) {
         return 0;
     }
-    data         = func_ov003_020a5d2c(sizeof(BattleInstantAttack), "Sword_Pierce_T");
-    data->effect = effect;
-    data->target = target;
-    cmd->fire    = BtlPsyInstant_FirePierce;
-    cmd->data    = data;
+    data          = BtlPsyMgr_Alloc(sizeof(BattleInstantAttack), "Sword_Pierce_T");
+    data->effect  = effect;
+    data->target  = target;
+    cmd->callback = BtlPsyInstant_FirePierce;
+    cmd->arg      = data;
     return 1;
 }
 
 /// Queues the player's attack on the slashed enemy and signals the psych's badge.
-static void BtlPsyInstant_FireSyoryu(BattleInstantAttack* data) {
+static void BtlPsyInstant_FireSyoryu(void* arg) {
+    BattleInstantAttack* data = arg;
     BtlAttackQueue_Push(data->effect, data->target, 0);
-    func_ov003_020a5a94(data->effect);
+    BtlPsyMgr_StartUseFlash(data->effect);
 }
 
-s32 BtlPsyInstant_StartSyoryu(BattleInstantAttackCmd* cmd, Ov003EffectState* effect) {
+s32 BtlPsyInstant_StartSyoryu(BattlePsychStart* cmd, BattlePsych* effect) {
     BattleInstantAttack* data;
     BattleActor*         target;
 
@@ -88,21 +90,22 @@ s32 BtlPsyInstant_StartSyoryu(BattleInstantAttackCmd* cmd, Ov003EffectState* eff
     if (target == NULL) {
         return 0;
     }
-    data         = func_ov003_020a5d2c(sizeof(BattleInstantAttack), "ARG_Sword_Syoryu_S");
-    data->effect = effect;
-    data->target = target;
-    cmd->fire    = BtlPsyInstant_FireSyoryu;
-    cmd->data    = data;
+    data          = BtlPsyMgr_Alloc(sizeof(BattleInstantAttack), "ARG_Sword_Syoryu_S");
+    data->effect  = effect;
+    data->target  = target;
+    cmd->callback = BtlPsyInstant_FireSyoryu;
+    cmd->arg      = data;
     return 1;
 }
 
 /// Queues the player's attack on the slashed enemy and signals the psych's badge.
-static void BtlPsyInstant_FireKabuto(BattleInstantAttack* data) {
+static void BtlPsyInstant_FireKabuto(void* arg) {
+    BattleInstantAttack* data = arg;
     BtlAttackQueue_Push(data->effect, data->target, 0);
-    func_ov003_020a5a94(data->effect);
+    BtlPsyMgr_StartUseFlash(data->effect);
 }
 
-s32 BtlPsyInstant_StartKabuto(BattleInstantAttackCmd* cmd, Ov003EffectState* effect) {
+s32 BtlPsyInstant_StartKabuto(BattlePsychStart* cmd, BattlePsych* effect) {
     BattleInstantAttack* data;
     BattleActor*         target;
 
@@ -116,30 +119,31 @@ s32 BtlPsyInstant_StartKabuto(BattleInstantAttackCmd* cmd, Ov003EffectState* eff
     if (target == NULL) {
         return 0;
     }
-    data         = func_ov003_020a5d2c(sizeof(BattleInstantAttack), "ARG_Sword_Kabuto_S");
-    data->effect = effect;
-    data->target = target;
-    cmd->fire    = BtlPsyInstant_FireKabuto;
-    cmd->data    = data;
+    data          = BtlPsyMgr_Alloc(sizeof(BattleInstantAttack), "ARG_Sword_Kabuto_S");
+    data->effect  = effect;
+    data->target  = target;
+    cmd->callback = BtlPsyInstant_FireKabuto;
+    cmd->arg      = data;
     return 1;
 }
 
 /// Warps the player to the tapped point and signals the psych's badge.
-static void BtlPsyInstant_FireTeleport(BattleInstantAttack* data) {
-    s32 x;
-    s32 y;
+static void BtlPsyInstant_FireTeleport(void* arg) {
+    BattleInstantAttack* data = arg;
+    s32                  x;
+    s32                  y;
 
     BtlSe_PlayAtMainX(SEIDX_SE_PSY_TELEPORT01_01, gBattle->player->position.x);
     x = BtlStage_ToWorldX(0, gBattle->touchWork.x);
     y = BtlStage_ToWorldY(0, gBattle->touchWork.y, 0);
     BtlStage_ClampToFloor(&x, &y, 0x8000, 0x8000);
     BtlSe_PlayAtMainX(SEIDX_SE_PSY_TELEPORT01_02, x);
-    BtlPlayerUtil_WarpCharacter(0, x, y, 0);
-    func_ov003_020a5aa4(data->effect);
-    func_ov003_020a5a94(data->effect);
+    BtlPlayerUtil_WarpCharacter(DISPLAY_MAIN, x, y, 0);
+    BtlPsyMgr_UseOnce(data->effect);
+    BtlPsyMgr_StartUseFlash(data->effect);
 }
 
-s32 BtlPsyInstant_StartTeleport(BattleInstantAttackCmd* cmd, Ov003EffectState* effect) {
+s32 BtlPsyInstant_StartTeleport(BattlePsychStart* cmd, BattlePsych* effect) {
     BattleInstantAttack* data;
 
     if (gBattle->moveSpeed < 100) {
@@ -151,9 +155,9 @@ s32 BtlPsyInstant_StartTeleport(BattleInstantAttackCmd* cmd, Ov003EffectState* e
     if (!BtlTouch_IsTargetKind(BTL_TOUCH_TARGET_NONE)) {
         return 0;
     }
-    data         = func_ov003_020a5d2c(sizeof(Ov003EffectState*), "ARG_Teleport_T");
-    data->effect = effect;
-    cmd->fire    = BtlPsyInstant_FireTeleport;
-    cmd->data    = data;
+    data          = BtlPsyMgr_Alloc(sizeof(BattlePsych*), "ARG_Teleport_T");
+    data->effect  = effect;
+    cmd->callback = BtlPsyInstant_FireTeleport;
+    cmd->arg      = data;
     return 1;
 }

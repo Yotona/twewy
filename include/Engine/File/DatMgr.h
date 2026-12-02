@@ -27,16 +27,16 @@ typedef struct Data {
         u32 _pad         : 5;
         u32 refCount     : 16;
     };
-    /* 0x08 */ void*          buffer; // Pointer to loaded data
-    /* 0x0C */ s32            dataSize;
-    /* 0x10 */ s32            unk_10;
-    /* 0x14 */ BinIdentifier* binIden;
-    /* 0x18 */ s32            offset;
-    /* 0x1C */ Bin*           bin;
-    /* 0x20 */ Pack*          pack;
-    /* 0x24 */ s32            packIndex; // Index within a pack
-    /* 0x28 */ s32            unk_28;
-    /* 0x2C */ s32            unk_2C;
+    /* 0x08 */ void*                buffer; // Pointer to loaded data
+    /* 0x0C */ s32                  dataSize;
+    /* 0x10 */ s32                  unk_10;
+    /* 0x14 */ const BinIdentifier* binIden;
+    /* 0x18 */ s32                  offset;
+    /* 0x1C */ Bin*                 bin;
+    /* 0x20 */ Pack*                pack;
+    /* 0x24 */ s32                  packIndex; // Index within a pack
+    /* 0x28 */ s32                  unk_28;
+    /* 0x2C */ s32                  unk_2C;
 } Data;
 
 typedef struct DatMgr {
@@ -70,7 +70,7 @@ DatMgr* DatMgr_Init(DatMgr* mgr, s32 count);
  * @param iden Identifier for the binary file.
  * @return Pointer to the loaded Data entry.
  */
-Data* DatMgr_LoadRawData(s32 dataType, void* buffer, s32 dataSize, BinIdentifier* iden);
+Data* DatMgr_LoadRawData(s32 dataType, void* buffer, s32 dataSize, const BinIdentifier* iden);
 
 /**
  * @brief Loads raw data from a binary file with an offset.
@@ -93,7 +93,7 @@ Data* DatMgr_LoadRawDataWithOffset(s32 dataType, void* buffer, s32 dataSize, con
  * @param iden Identifier for the binary file.
  * @return Pointer to the loaded Data entry.
  */
-Data* DatMgr_LoadCompressedBin(s32 dataType, void* buffer, s32 dataSize, BinIdentifier* iden);
+Data* DatMgr_LoadCompressedBin(s32 dataType, void* buffer, s32 dataSize, const BinIdentifier* iden);
 
 /**
  * @brief Loads an entry from a pack file.
@@ -106,7 +106,8 @@ Data* DatMgr_LoadCompressedBin(s32 dataType, void* buffer, s32 dataSize, BinIden
  * @param isCompressed Whether the entry is compressed.
  * @return Pointer to the loaded Data entry.
  */
-Data* DatMgr_LoadPackEntry(s32 dataType, void* buffer, s32 dataSize, BinIdentifier* iden, s32 packIndex, BOOL isCompressed);
+Data* DatMgr_LoadPackEntry(s32 dataType, void* buffer, s32 dataSize, const BinIdentifier* iden, s32 packIndex,
+                           BOOL isCompressed);
 
 /**
  * @brief Loads an uncompressed binary file.
@@ -117,7 +118,7 @@ Data* DatMgr_LoadPackEntry(s32 dataType, void* buffer, s32 dataSize, BinIdentifi
  * @param iden Identifier for the binary file.
  * @return Pointer to the loaded Data entry.
  */
-Data* DatMgr_LoadUncompressedBin(s32 dataType, BinIdentifier* iden);
+Data* DatMgr_LoadUncompressedBin(s32 dataType, const BinIdentifier* iden);
 
 /**
  * @brief Loads a resource file.
@@ -128,7 +129,7 @@ Data* DatMgr_LoadUncompressedBin(s32 dataType, BinIdentifier* iden);
  * @param iden Identifier for the resource file.
  * @return Pointer to the loaded Data entry.
  */
-Data* DatMgr_LoadResource(s32 dataType, BinIdentifier* iden);
+Data* DatMgr_LoadResource(s32 dataType, const BinIdentifier* iden);
 
 /**
  * @brief Loads a pack entry directly, potentially pointing to mapped data.
@@ -139,7 +140,7 @@ Data* DatMgr_LoadResource(s32 dataType, BinIdentifier* iden);
  * @param arg3 Mode: 0 for direct pointer, 1 for processing/copying.
  * @return Pointer to the loaded Data entry.
  */
-Data* DatMgr_LoadPackEntryDirect(s32 dataType, BinIdentifier* iden, s32 packIndex, s32 arg3);
+Data* DatMgr_LoadPackEntryDirect(s32 dataType, const BinIdentifier* iden, s32 packIndex, s32 arg3);
 
 /**
  * @brief Generates packed data.
@@ -151,7 +152,7 @@ Data* DatMgr_LoadPackEntryDirect(s32 dataType, BinIdentifier* iden, s32 packInde
  * @param arg4 Argument passed to PacMgr_GenPack (cast to s32*).
  * @return Pointer to the loaded Data entry.
  */
-Data* DatMgr_GeneratePackedData(s32 dataType, void* buffer, void* arg2, BinIdentifier* iden, s32 arg4);
+Data* DatMgr_GeneratePackedData(s32 dataType, void* buffer, void* arg2, const BinIdentifier* iden, s32 arg4);
 
 /**
  * @brief Releases a Data entry.

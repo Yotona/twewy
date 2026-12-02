@@ -26,7 +26,7 @@ static const BinIdentifier data_ov015_02128228 = {3, data_ov015_021284a0};
 
 static const BinIdentifier data_ov015_02128230 = {3, data_ov015_02128480};
 
-static const SpriteAnimEntry data_ov015_02128238[13] = {
+static const BattleSpriteAnim data_ov015_02128238[13] = {
     {0x1, 0x3, 0x2, 0x0},
     {0x1, 0x3, 0x2, 0x1},
     {0x1, 0x3, 0x2, 0x2},
@@ -61,7 +61,7 @@ static s32 func_ov015_021261d8(BtlEnm026Icon* data, Enm026IconSpawn* args) {
 
     switch (args->unk_04) {
         case 0: {
-            SpriteAnimationEx anim;
+            BattleSpriteAnimation anim;
             BtlSprite_InitAnim(&anim.anim, r5, &data_ov015_02128230);
             r5                   = 0x11;
             anim.anim.unk_18     = 2;
@@ -178,14 +178,14 @@ static s32 func_ov015_02126464(BtlEnm026Icon* data) {
 
 static s32 func_ov015_02126660(BtlEnm026Icon* data) {
     BtlEnm026* owner  = data->unk_120;
-    s32        engine = (func_ov003_020c37f8(&data->unk_00) != 0);
+    s32        engine = (BtlEnmMgr_IsSubScreen(&data->unk_00) != 0);
     s32        px;
     s32        pz;
     s32        py;
     s16        sx;
     s16        sy;
 
-    if (func_ov003_020c37f8(&data->unk_00) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->unk_00) != 0) {
         if (owner->base.flags18C & 0x10) {
             return 1;
         }

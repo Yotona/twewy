@@ -37,7 +37,7 @@ typedef struct {
     u32   unk_C;
 } BtlEff_Fall_Args;
 
-static const SpriteAnimEntry data_ov016_021290e4[] = {1, 3, 2, 0, 1, 3, 2, 1, 1, 3, 2, 2};
+static const BattleSpriteAnim data_ov016_021290e4[] = {1, 3, 2, 0, 1, 3, 2, 1, 1, 3, 2, 2};
 
 static s32 BtlEff_Fall_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
@@ -74,7 +74,7 @@ static s32 BtlEff_Fall_Init(TaskPool* pool, Task* task, void* args) {
     }
     if (temp_r1 != 25) {
     escape:
-        func_ov003_020c38e8((BattleSprite*)temp_r4);
+        BtlEnmMgr_StopAnim((BattleSprite*)temp_r4);
     }
 
     BtlSe_PlayAtMainX(500, ((Boss01*)temp_r4->unk_64)->unk_28);
@@ -126,7 +126,7 @@ static s32 BtlEff_Fall_Render(TaskPool* pool, Task* task, void* args) {
     BtlEff_Fall* temp_r4 = task->data;
     s16          spA, sp8;
 
-    BtlStage_WorldToScreen(func_ov003_020c3908((BattleSprite*)temp_r4), &spA, &sp8, temp_r4->unk_64->position.x,
+    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex((BattleSprite*)temp_r4), &spA, &sp8, temp_r4->unk_64->position.x,
                            temp_r4->unk_64->position.y, temp_r4->unk_64->position.z);
     BtlSprite_SetPosition((BattleSprite*)temp_r4, spA, sp8);
     BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFEFFF - temp_r4->unk_64->position.y);

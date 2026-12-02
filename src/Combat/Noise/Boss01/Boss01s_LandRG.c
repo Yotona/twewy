@@ -13,7 +13,7 @@ typedef struct {
 
 s32 Boss01s_LandRG_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const SpriteAnimEntry data_ov016_02129054 = {1, 3, 2, 1};
+static const BattleSpriteAnim data_ov016_02129054 = {1, 3, 2, 1};
 
 extern const BinIdentifier data_ov016_02128f98;
 static const TaskHandle    Tsk_Boss01s_LandRG = {"Tsk_Boss01s_LandRG", Boss01s_LandRG_RunTask, 0x70};
@@ -32,10 +32,10 @@ s32 Boss01s_LandRG_Init(TaskPool* pool, Task* task, void* args) {
 s32 Boss01s_LandRG_Update(TaskPool* pool, Task* task, void* args) {
     Boss01s_LandRG* rg = task->data;
 
-    if (func_ov003_020c9008() != 0) {
+    if (BossExp1_IsRunning() != 0) {
         return 0;
     }
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
     BtlSprite_Update(&rg->sprite);
@@ -46,10 +46,10 @@ s32 Boss01s_LandRG_Render(TaskPool* pool, Task* task, void* args) {
     Boss01s_LandRG* rg = task->data;
     s16             spA, sp8;
 
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
-    BtlStage_WorldToScreen(func_ov003_020c3908((BattleSprite*)rg), &spA, &sp8, rg->unk_60, rg->unk_64, rg->unk_68);
+    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex((BattleSprite*)rg), &spA, &sp8, rg->unk_60, rg->unk_64, rg->unk_68);
     BtlSprite_SetPosition(&rg->sprite, spA, sp8);
     BtlSprite_SetSortKey(&rg->sprite, 0x7FFFFFFF);
     BtlSprite_Render(&rg->sprite);

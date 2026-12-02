@@ -3,7 +3,7 @@
 
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/CombatEnemyActor.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
 #include "Engine/EasyTask.h"
 
 typedef struct Enm026IconSpawn {
@@ -14,9 +14,9 @@ typedef struct Enm026IconSpawn {
 } Enm026IconSpawn; // Size: 0x0C
 
 typedef struct BtlEnm026 {
-    /* 0x000 */ Ov003EnemyActor base;
-    /* 0x1C0 */ s16             unk_1C0;
-    /* 0x1C2 */ s16             unk_1C2;
+    /* 0x000 */ BattleEnemyActor base;
+    /* 0x1C0 */ s16              unk_1C0;
+    /* 0x1C2 */ s16              unk_1C2;
     /* 0x1C4 */ void (*unk_1C4)(struct BtlEnm026*);
     /* 0x1C8 */ s32 unk_1C8;
     /* 0x1CC */ s32 unk_1CC;

@@ -1,11 +1,10 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Tasks/BtlCutIn.h"
 #include "Combat/Core/Combat.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "SndMgr.h"
-
-extern s32 data_ov003_020e71e0;
 
 typedef struct {
     /* 0x00 */ BattleSprite sprite;
@@ -24,7 +23,7 @@ typedef struct {
 
 s32 Feat00_EffDoll_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const SpriteAnimEntry data_ov004_020f0480[3] = {
+static const BattleSpriteAnim data_ov004_020f0480[3] = {
     {0x2D, 0x2F, 0x2E, 0},
     {0x2D, 0x2F, 0x2E, 1},
     {0x2D, 0x2F, 0x2E, 2}
@@ -57,7 +56,7 @@ s32 Feat00_EffDoll_Update(TaskPool* pool, Task* task, void* args) {
 
     BtlSprite_Update(&doll->sprite);
 
-    if (data_ov003_020e71e0 != 1) {
+    if (BtlActSp00_Released != TRUE) {
         return 1;
     }
     return 0;

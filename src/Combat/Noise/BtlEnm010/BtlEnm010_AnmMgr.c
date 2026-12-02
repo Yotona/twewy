@@ -251,8 +251,8 @@ void func_ov011_02125750(s32 arg0, BattleSprite* arg1, s32 arg2) {
     if (data->unk_38 != 3) {
         phase = phase + data->unk_38;
     }
-    BtlSprite_LoadFromTable(arg0, arg1, (const BinIdentifier*)bin, (const SpriteAnimEntry*)data_ov011_0212caf4[arg2], 0, phase,
-                            data_ov011_0212bfe0[arg2]);
+    BtlSprite_LoadFromTable(arg0, arg1, (const BinIdentifier*)bin, (const BattleSpriteAnim*)data_ov011_0212caf4[arg2], 0,
+                            phase, data_ov011_0212bfe0[arg2]);
     if (flag == 1) {
         arg1->flags |= BTL_SPRITE_FLAG_FLIPPED;
     }
@@ -288,7 +288,7 @@ void func_ov011_021258b4(s32 arg0, BattleSprite* arg1, s32 arg2) {
     }
     elem = data_ov011_0212bf78[arg2];
     pal  = data_ov011_0212bf7e[arg2];
-    BtlSprite_LoadFromTable(arg0, arg1, (const BinIdentifier*)bin, (const SpriteAnimEntry*)data_ov011_0212cadc[arg2], 0, elem,
+    BtlSprite_LoadFromTable(arg0, arg1, (const BinIdentifier*)bin, (const BattleSpriteAnim*)data_ov011_0212cadc[arg2], 0, elem,
                             pal);
 }
 

@@ -1,7 +1,7 @@
 #ifndef TWEWY_BATTLE_CORE_BTLBGSCRIPT_H
 #define TWEWY_BATTLE_CORE_BTLBGSCRIPT_H
 
-#include "Combat/Core/CombatBgAnimSlot.h"
+#include "Battle/Enemy/BtlEnmAnim.h"
 #include "Display.h"
 #include "Engine/File/BinMgr.h"
 #include "Engine/File/DatMgr.h"
@@ -26,9 +26,9 @@ typedef s32 (*BattleBgScriptCmdFunc)(struct BattleBgScriptState* state);
  * BattleBgScriptSlotCmd).
  */
 typedef union BattleBgScriptWord {
-    u32                     value;
-    BattleBgScriptCmdFunc   run;
-    const Ov003BgAnimFrame* anims;
+    u32                      value;
+    BattleBgScriptCmdFunc    run;
+    const BattleBgAnimFrame* anims;
 } BattleBgScriptWord; // Size: 0x4
 
 /**
@@ -50,18 +50,18 @@ typedef struct BattleBgScriptCmd {
  * slot's animation table as well as its packed operands.
  */
 typedef struct BattleBgScriptSlotCmd {
-    /* 0x00 */ BattleBgScriptCmdFunc   run;
-    /* 0x04 */ const Ov003BgAnimFrame* anims;
-    /* 0x08 */ u32                     bg;      // 1 = BG1, otherwise BG2; the high halfword is unused
-    /* 0x0C */ u32                     slot;    // slot index | first char tile << 16
-    /* 0x10 */ u32                     palette; // palette count | first palette << 16, both read as u8
-} BattleBgScriptSlotCmd;                        // Size: 0x14
+    /* 0x00 */ BattleBgScriptCmdFunc    run;
+    /* 0x04 */ const BattleBgAnimFrame* anims;
+    /* 0x08 */ u32                      bg;      // 1 = BG1, otherwise BG2; the high halfword is unused
+    /* 0x0C */ u32                      slot;    // slot index | first char tile << 16
+    /* 0x10 */ u32                      palette; // palette count | first palette << 16, both read as u8
+} BattleBgScriptSlotCmd;                         // Size: 0x14
 
 /// The interpreter state for the background scripts of one screen engine, and what those scripts
 /// left loaded: the palettes, the last pack entry they read, and up to two animated tile slots.
 typedef struct BattleBgScriptState {
-    /* 0x00 */ DisplayEngine  engine;
-    /* 0x04 */ BinIdentifier* iden; // pack the graphics come from
+    /* 0x00 */ DisplayEngine        engine;
+    /* 0x04 */ const BinIdentifier* iden; // pack the graphics come from
     /* 0x08 */ union {
         const BattleBgScriptWord*    word;
         const BattleBgScriptCmd*     cmd;
@@ -72,7 +72,7 @@ typedef struct BattleBgScriptState {
     /* 0x10 */ Data*            data;         // pack entry the last palette/char command loaded
     /* 0x14 */ BgResource*      charRes[6];   // released by BtlBgScript_Release, but no command fills them
     /* 0x2C */ PaletteResource* palettes[3];  // filled in load order, see `paletteCount`
-    /* 0x38 */ Ov003BgAnimSlot  slots[2];     // animated BG tiles, unused while `anims` is NULL
+    /* 0x38 */ BattleBgAnimSlot slots[2];     // animated BG tiles, unused while `anims` is NULL
     /* 0x88 */ s16              unk_88;
     /* 0x8A */ s16              paletteCount; // palettes loaded so far, at most 3
 } BattleBgScriptState;                        // Size: 0x8C
@@ -84,7 +84,7 @@ typedef struct BattleBgScriptState {
  * @param engine The screen engine its scripts load into (DISPLAY_MAIN or DISPLAY_SUB)
  * @param iden The pack the scripts load their graphics from
  */
-void BtlBgScript_Init(BattleBgScriptState* state, DisplayEngine engine, BinIdentifier* iden);
+void BtlBgScript_Init(BattleBgScriptState* state, DisplayEngine engine, const BinIdentifier* iden);
 
 /**
  * @brief Runs a background script to its end

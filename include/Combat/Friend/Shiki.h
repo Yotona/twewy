@@ -5,6 +5,11 @@
 #include "Engine/EasyTask.h"
 #include <nitro/types.h>
 
+/// Shiki's fusion features, by fusion level.
+extern const TaskHandle Tsk_BtlFeat00;
+extern const TaskHandle Tsk_BtlFeat01;
+extern const TaskHandle Tsk_BtlFeat02;
+
 u16 func_ov004_020e737c(void);
 s32 func_ov004_020e7360(void);
 

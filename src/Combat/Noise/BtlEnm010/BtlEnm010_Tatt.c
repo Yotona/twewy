@@ -21,7 +21,7 @@ static void              func_ov011_02129188(BtlEnm010Tatt* p, BtlEnm010TattRec*
 static void              func_ov011_021293a8(BtlEnm010Tatt* arg0, BtlEnm010TattRec* p);
 static void              func_ov011_02129410(BtlEnm010Tatt* p, BtlEnm010TattRec* rec);
 static s32               func_ov011_02129934(TaskPool* pool, Task* task, void* args, s32 stage);
-static s32               func_ov011_02129994(BtlEnm010Tatt* data, Ov003EnemyActor** arg1);
+static s32               func_ov011_02129994(BtlEnm010Tatt* data, BattleEnemyActor** arg1);
 static s32               func_ov011_02129b84(BtlEnm010Tatt* data);
 static s32               func_ov011_02129cec(BtlEnm010Tatt* data);
 static s32               func_ov011_02129ea4(BtlEnm010Tatt* p);
@@ -68,12 +68,12 @@ static const BtlEnm010ArmFrame data_ov011_0212c28c[16] = {
 static char data_ov011_0212cc68[20] = {0x54, 0x73, 0x6B, 0x5F, 0x42, 0x74, 0x6C, 0x45, 0x6E, 0x6D,
                                        0x30, 0x31, 0x30, 0x5F, 0x54, 0x61, 0x74, 0x74, 0x00, 0x00};
 
-s32 func_ov011_02128c44(Ov003EnemyActor* owner) {
-    Ov003EnemyActor* arg0;
-    TaskPool*        pool;
+s32 func_ov011_02128c44(BattleEnemyActor* owner) {
+    BattleEnemyActor* arg0;
+    TaskPool*         pool;
 
     arg0 = owner;
-    if (func_ov003_020c37f8(&arg0->sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&arg0->sprite) == 0) {
         pool = &gBattle->mainPool;
     } else {
         pool = &gBattle->subPool;
@@ -444,14 +444,14 @@ static s32 func_ov011_02129934(TaskPool* pool, Task* task, void* args, s32 stage
     return r;
 }
 
-static s32 func_ov011_02129994(BtlEnm010Tatt* data, Ov003EnemyActor** arg1) {
+static s32 func_ov011_02129994(BtlEnm010Tatt* data, BattleEnemyActor** arg1) {
     s32               r;
     s32               i;
     BtlEnm010TattRec* q;
     u16*              p;
 
     MI_CpuSet(data, 0, 0x250);
-    r             = (func_ov003_020c37f8(&(*arg1)->sprite) != 0) ? 1 : 0;
+    r             = (BtlEnmMgr_IsSubScreen(&(*arg1)->sprite) != 0) ? 1 : 0;
     data->unk_000 = *arg1;
     data->unk_230 = (*arg1)->actor.position.x;
     data->unk_234 = (*arg1)->actor.position.y;
@@ -479,13 +479,13 @@ static s32 func_ov011_02129994(BtlEnm010Tatt* data, Ov003EnemyActor** arg1) {
     } else {
         data->unk_24C = (u8)((data->unk_24C & ~1) | 1);
     }
-    if (func_ov003_020c37f8(&(*arg1)->sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&(*arg1)->sprite) != 0) {
         data->unk_24C = data->unk_24C | 2;
     } else {
         data->unk_24C = data->unk_24C & ~2;
     }
     {
-        Ov003EnemyActor* owner = *arg1;
+        BattleEnemyActor* owner = *arg1;
 
         data->args = owner->actor.baseArgs;
     }
@@ -500,11 +500,11 @@ static s32 func_ov011_02129b84(BtlEnm010Tatt* data) {
     BtlEnm010TattRec* q;
 
     r = 0;
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return r;
     }
     {
-        Ov003EnemyActor* owner = data->unk_000;
+        BattleEnemyActor* owner = data->unk_000;
 
         if (owner != NULL && (owner->actor.flags & ACTOR_FLAG_DEFEATED) != 0) {
             return r;

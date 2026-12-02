@@ -92,7 +92,7 @@ DatMgr* DatMgr_Init(DatMgr* mgr, s32 count) {
     return prevMgr;
 }
 
-Data* DatMgr_LoadRawData(s32 dataType, void* buffer, s32 dataSize, BinIdentifier* iden) {
+Data* DatMgr_LoadRawData(s32 dataType, void* buffer, s32 dataSize, const BinIdentifier* iden) {
     DatMgr* datMgr = g_activeDatMgr;
     if (datMgr == NULL) {
         return NULL;
@@ -181,7 +181,7 @@ Data* DatMgr_LoadRawDataWithOffset(s32 dataType, void* buffer, s32 dataSize, con
     return loadedData;
 }
 
-Data* DatMgr_LoadCompressedBin(s32 dataType, void* buffer, s32 dataSize, BinIdentifier* iden) {
+Data* DatMgr_LoadCompressedBin(s32 dataType, void* buffer, s32 dataSize, const BinIdentifier* iden) {
     DatMgr* datMgr = g_activeDatMgr;
     if (datMgr == NULL) {
         return NULL;
@@ -227,7 +227,8 @@ Data* DatMgr_LoadCompressedBin(s32 dataType, void* buffer, s32 dataSize, BinIden
     return loadedData;
 }
 
-Data* DatMgr_LoadPackEntry(s32 dataType, void* buffer, s32 dataSize, BinIdentifier* iden, s32 packIndex, BOOL isCompressed) {
+Data* DatMgr_LoadPackEntry(s32 dataType, void* buffer, s32 dataSize, const BinIdentifier* iden, s32 packIndex,
+                           BOOL isCompressed) {
     DatMgr* datMgr = g_activeDatMgr;
     if (datMgr == NULL) {
         return NULL;
@@ -284,7 +285,7 @@ Data* DatMgr_LoadPackEntry(s32 dataType, void* buffer, s32 dataSize, BinIdentifi
     return loadedData;
 }
 
-Data* DatMgr_LoadUncompressedBin(s32 dataType, BinIdentifier* iden) {
+Data* DatMgr_LoadUncompressedBin(s32 dataType, const BinIdentifier* iden) {
     DatMgr* datMgr = g_activeDatMgr;
     if (datMgr == NULL) {
         return NULL;
@@ -323,7 +324,7 @@ Data* DatMgr_LoadUncompressedBin(s32 dataType, BinIdentifier* iden) {
     return data;
 }
 
-Data* DatMgr_LoadResource(s32 dataType, BinIdentifier* iden) {
+Data* DatMgr_LoadResource(s32 dataType, const BinIdentifier* iden) {
     DatMgr* datMgr = g_activeDatMgr;
     if (datMgr == NULL) {
         return NULL;
@@ -361,7 +362,7 @@ Data* DatMgr_LoadResource(s32 dataType, BinIdentifier* iden) {
     return data;
 }
 
-Data* DatMgr_LoadPackEntryDirect(s32 dataType, BinIdentifier* iden, s32 packIndex, s32 arg3) {
+Data* DatMgr_LoadPackEntryDirect(s32 dataType, const BinIdentifier* iden, s32 packIndex, s32 arg3) {
     DatMgr* datMgr = g_activeDatMgr;
     if (datMgr == NULL) {
         return NULL;
@@ -436,7 +437,7 @@ static s32 func_02008c10(Data* data, s32* arg2) {
     return ret;
 }
 
-Data* DatMgr_GeneratePackedData(s32 dataType, void* buffer, void* arg2, BinIdentifier* iden, s32 arg4) {
+Data* DatMgr_GeneratePackedData(s32 dataType, void* buffer, void* arg2, const BinIdentifier* iden, s32 arg4) {
     DatMgr* datMgr = g_activeDatMgr;
     if (datMgr == NULL) {
         return NULL;

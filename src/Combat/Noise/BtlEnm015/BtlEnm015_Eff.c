@@ -30,20 +30,20 @@ static void func_ov013_02125fd0(BtlEnm015Eff* data, Enm015Spawn* args) {
     }
     s32 engine = owner->base.sprite.sprite.bits_0_1;
 
-    SpriteAnimationEx anim;
+    BattleSpriteAnimation anim;
     BtlSprite_InitAnim(&anim.anim, engine, func_ov013_021256c0(owner->base.spriteIndex));
-    s16              unk20 = func_ov013_021256d0(owner->base.spriteIndex);
-    SpriteAnimEntry* table = func_ov013_021256e4();
-    SpriteAnimEntry* entry = &table[args->unk_04];
-    anim.anim.bits_10_11   = 1;
-    anim.anim.unk_1C       = entry->charDataIndex;
-    anim.anim.unk_1E       = (s16)(flag << 5);
-    anim.anim.unk_26       = entry->cellDataIndex;
-    anim.anim.unk_28       = entry->animDataIndex;
-    anim.anim.unk_20       = unk20;
-    anim.anim.unk_22       = 2;
-    anim.anim.animIndex    = entry->animIndex + 1;
-    anim.animTable         = table;
+    s16               unk20 = func_ov013_021256d0(owner->base.spriteIndex);
+    BattleSpriteAnim* table = func_ov013_021256e4();
+    BattleSpriteAnim* entry = &table[args->unk_04];
+    anim.anim.bits_10_11    = 1;
+    anim.anim.unk_1C        = entry->charDataIndex;
+    anim.anim.unk_1E        = (s16)(flag << 5);
+    anim.anim.unk_26        = entry->cellDataIndex;
+    anim.anim.unk_28        = entry->animDataIndex;
+    anim.anim.unk_20        = unk20;
+    anim.anim.unk_22        = 2;
+    anim.anim.animIndex     = entry->animIndex + 1;
+    anim.animTable          = table;
     BtlSprite_Load(&data->sprite, &anim);
     BtlSprite_SetAnimFromTable(&data->sprite, args->unk_04, 1);
     BtlSprite_SetFlip(&data->sprite, data->unk_6C->base.sprite.flags & BTL_SPRITE_FLAG_FLIPPED);
@@ -58,7 +58,7 @@ static s32 func_ov013_021260e8(TaskPool* pool, Task* task, void* args, s32 stage
             func_ov013_02125fd0(data, (Enm015Spawn*)args);
             break;
         case 1:
-            if (func_ov003_020c3c28() != 0) {
+            if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 0;
             }
             if (owner->base.actor.flags & ACTOR_FLAG_DEFEATED) {
@@ -72,7 +72,7 @@ static s32 func_ov013_021260e8(TaskPool* pool, Task* task, void* args, s32 stage
         case 2: {
             s16 x;
             s16 y;
-            BtlStage_WorldToScreen(func_ov003_020c37f8(&data->sprite) ? 1 : 0, &x, &y, data->unk_60, data->unk_64,
+            BtlStage_WorldToScreen(BtlEnmMgr_IsSubScreen(&data->sprite) ? 1 : 0, &x, &y, data->unk_60, data->unk_64,
                                    data->unk_68);
             BtlSprite_SetPosition(&data->sprite, x, y);
             BtlSprite_SetSortKey(&data->sprite, 0x7FFFFFFF - data->unk_64);

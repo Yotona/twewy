@@ -1,8 +1,8 @@
 #ifndef COMBAT_NOISE_PRIVATE_BOSS15_H
 #define COMBAT_NOISE_PRIVATE_BOSS15_H
 
-#include "Combat/Core/CombatCutin.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
 
-s32 func_ov024_020f10d8(Ov003CutinActor*);
+s32 func_ov024_020f10d8(BattleNoiseActor*);
 
 #endif // COMBAT_NOISE_PRIVATE_BOSS15_H

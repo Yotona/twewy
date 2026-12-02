@@ -8,16 +8,6 @@
 #include <nitro/math.h>
 #include <nitro/mi/cpumem.h>
 
-/// An element of the `unk3D8BC` list.
-typedef struct Ov003Node3D8BC {
-    /* 0x000 */ u32            unk_000;
-    /* 0x004 */ u8             unk_004[0x44 - 0x04];
-    /* 0x044 */ s16            unk_044;
-    /* 0x046 */ s16            unk_046;
-    /* 0x048 */ u8             unk_048[0x108 - 0x48];
-    /* 0x108 */ BattleListNode node;
-} Ov003Node3D8BC;
-
 static void func_ov015_0212736c(BtlEnm026*);
 static void func_ov015_02127594(BtlEnm026*);
 static s32  func_ov015_021275fc(TaskPool* pool, Task* task, void* args, s32 stage);
@@ -33,7 +23,7 @@ static void func_ov015_02126fd8(BtlEnm026* data) {
     switch (data->unk_1C2) {
         case 0:
             BtlSprite_SetAnimFromTable(&data->base.sprite, 2, 0);
-            func_ov003_020c4cc4(&data->base, 0x27F);
+            BtlEnmAi_PlaySe(&data->base, 0x27F);
             data->unk_1C2 = data->unk_1C2 + 1;
             return;
 
@@ -54,7 +44,7 @@ static void func_ov015_02126fd8(BtlEnm026* data) {
             data->unk_1EC               = FX_Mul(cos, mag);
             data->base.actor.position.x = data->base.actor.position.x + data->unk_1E8;
             data->base.actor.position.y = data->base.actor.position.y + data->unk_1EC;
-            func_ov003_020c4ab4(&data->base, (data->unk_1E8 > 0) ? 1 : 0);
+            BtlEnmAi_SetFacing(&data->base, (data->unk_1E8 > 0) ? 1 : 0);
             if (data->base.actor.position.x < player->position.x - 0x5A000 ||
                 data->base.actor.position.x > player->position.x + 0x5A000 ||
                 data->base.actor.position.y < player->position.y - 0xA000 ||
@@ -71,7 +61,7 @@ static void func_ov015_02126fd8(BtlEnm026* data) {
         case 2: {
             s32 dx;
 
-            func_ov003_020c4b5c(&data->base);
+            BtlEnmAi_FacePlayer(&data->base);
             if (SpriteMgr_IsAnimationFinished(&data->base.sprite.sprite) == 0) {
                 return;
             }
@@ -84,7 +74,7 @@ static void func_ov015_02126fd8(BtlEnm026* data) {
             data->unk_1C2 = data->unk_1C2 + 1;
             dx            = player->position.x - data->base.actor.position.x;
             data->unk_1C0 = ABS(dx) / 0x8000 + 5;
-            func_ov003_020c4cc4(&data->base, 0x280);
+            BtlEnmAi_PlaySe(&data->base, 0x280);
             return;
         }
 
@@ -144,7 +134,7 @@ static void func_ov015_0212736c(BtlEnm026* data) {
     }
     if (data_ov015_02128500.flag08 != 0 || data_ov015_02128500.result10 == -1) {
         if (data->unk_1D4 == 1 && data->unk_1E4 == 0) {
-            func_ov003_020c4cc4(&data->base, 0x27A);
+            BtlEnmAi_PlaySe(&data->base, 0x27A);
             data->unk_1E4 = 1;
         }
         func_ov015_02125a64(data, (s32)func_ov015_02127594);
@@ -157,7 +147,7 @@ static void func_ov015_0212736c(BtlEnm026* data) {
         case 0:
             BtlSprite_SetAnimFromTable(&data->base.sprite, 0, 0);
             data->unk_1C2 = data->unk_1C2 + 1;
-            data->unk_1C0 = func_ov003_020c42ec(&data->base);
+            data->unk_1C0 = BtlEnmAi_RollIdleTime(&data->base);
             break;
 
         case 1: {
@@ -175,9 +165,9 @@ static void func_ov015_0212736c(BtlEnm026* data) {
             cos           = SIN2(FX_SinCosTable_, r);
             data->unk_1E8 = FX_Mul(sin, data->unk_1D0);
             data->unk_1EC = FX_Mul(cos, data->unk_1D0) >> 1;
-            func_ov003_020c4ab4(&data->base, (data->unk_1E8 > 0) ? 1 : 0);
+            BtlEnmAi_SetFacing(&data->base, (data->unk_1E8 > 0) ? 1 : 0);
             data->unk_1C2 = data->unk_1C2 + 1;
-            data->unk_1C0 = RNG_Next(data->base.unk_198);
+            data->unk_1C0 = RNG_Next(data->base.idleBase);
             break;
         }
 
@@ -199,7 +189,7 @@ static void func_ov015_02127594(BtlEnm026* data) {
         BtlSprite_SetAnimFromTable(&data->base.sprite, 3, 0);
     }
     data->base.actor.position.x += data->unk_1D0;
-    func_ov003_020c4ab4(&data->base, (data->unk_1D0 > 0) ? 1 : 0);
+    BtlEnmAi_SetFacing(&data->base, (data->unk_1D0 > 0) ? 1 : 0);
 }
 
 static s32 func_ov015_021275fc(TaskPool* pool, Task* task, void* args, s32 stage) {
@@ -217,19 +207,19 @@ static s32 func_ov015_021275fc(TaskPool* pool, Task* task, void* args, s32 stage
             break;
 
         case 2:
-            func_ov003_020c48b0(&data->base);
+            BtlEnmAi_Render(&data->base);
             break;
 
         case 3:
             data_ov015_02128500.initialized = 0;
-            func_ov003_020c492c(&data->base);
+            BtlEnmAi_ReleaseMain(&data->base);
             break;
     }
     return ret;
 }
 
 void func_ov015_02127690(BtlEnm026* data) {
-    if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
         if (data->unk_1D4 == 1) {
             data_ov015_02128500.unk_28 = data->base.spriteIndex;
         }
@@ -240,17 +230,17 @@ void func_ov015_021276c4() {}
 
 void func_ov015_021276c8(void) {
     if (data_ov015_02128500.unk_24 == 0) {
-        Ov003Node3D8BC* node = BtlList_GetHead(&gBattle->unk3D8BC);
-        node                 = BtlList_GetNext(&node->node);
-        while (node != 0) {
-            if (node->unk_044 < node->unk_046) {
-                u32 id = node->unk_000;
-                if (id != 4) {
-                    data_ov015_02128500.unk_24 = (u32)node;
+        BattleBadgeActor* badge = BtlList_GetHead(&gBattle->badges);
+        badge                   = BtlList_GetNext(&badge->node);
+        while (badge != 0) {
+            if (badge->remaining < badge->total) {
+                u32 state = badge->state;
+                if (state != 4) {
+                    data_ov015_02128500.unk_24 = (u32)badge;
                     return;
                 }
             }
-            node = BtlList_GetNext(&node->node);
+            badge = BtlList_GetNext(&badge->node);
         }
         return;
     }
@@ -262,7 +252,7 @@ void func_ov015_02127758(BtlEnm026* data) {
     data_ov015_02128500.flag08 = 0;
     data_ov015_02128500.unk_1E = 5;
     data_ov015_02128500.unk_20 = 0;
-    if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
         return;
     }
     func_ov003_020ccec0(&data->base.actor, 1);
@@ -270,7 +260,7 @@ void func_ov015_02127758(BtlEnm026* data) {
 }
 
 void func_ov015_021277a4(BtlEnm026* data) {
-    if (func_ov003_020c37f8(&data->base.sprite) == 0 && data_ov015_02128500.flag08 == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0 && data_ov015_02128500.flag08 == 0) {
         if (data_ov015_02128500.unk_20 != 0) {
             if (gBattle->comboCount != 0) {
                 return;
@@ -299,7 +289,7 @@ void func_ov015_021277a4(BtlEnm026* data) {
 void func_ov015_0212786c(BtlEnm026* data) {
     BtlEnm026* twin;
 
-    if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
         return;
     }
     twin = data->base.partner->unk_188;
@@ -309,7 +299,7 @@ void func_ov015_0212786c(BtlEnm026* data) {
 }
 
 void func_ov015_021278b0(BtlEnm026* data) {
-    if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
         return;
     }
     if (data->unk_1D4 != 1) {
@@ -336,14 +326,14 @@ void func_ov015_02127974(BtlEnm026* data) {
     if ((u32)(data_ov015_02128500.unk14 - 1) > 1) {
         return;
     }
-    if (func_ov003_020c37f8(&data->base.sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) != 0) {
         data->base.flags196.raw |= 0x2;
     }
     data->unk_1D8 = 1;
 }
 
 void func_ov015_021279c0(BtlEnm026* data) {
-    if (func_ov003_020c37f8(&data->base.sprite) == 0 && data->unk_1D4 == 1) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0 && data->unk_1D4 == 1) {
         data->base.actor.flags |= ACTOR_FLAG_NO_TARGET_MARKER | ACTOR_FLAG_HIDDEN;
         data->base.flags18C |= 0x1;
         return;
@@ -354,7 +344,7 @@ void func_ov015_021279c0(BtlEnm026* data) {
 void func_ov015_02127a14(BtlEnm026* data) {
     BtlEnm026* twin;
 
-    if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
         return;
     }
     twin = data->base.partner->unk_188;
@@ -370,7 +360,7 @@ void func_ov015_02127a60(BtlEnm026* data) {
 
 void func_ov015_02127a74(BtlEnm026* data) {
     BtlCollision_SetDisabled(&data->base.collider, 1);
-    if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
         return;
     }
     if (data->unk_1D4 != 1) {
@@ -388,7 +378,7 @@ void func_ov015_02127ac4(BtlEnm026* data) {
             data->unk_1CC = 0;
         }
     }
-    if (func_ov003_020c37f8(&data->base.sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) != 0) {
         twin = data->base.partner->unk_188;
         BtlSprite_SetPaletteMode(&twin->base.sprite, BTL_SPRITE_PALETTE_OWN);
         if ((u32)(data_ov015_02128500.unk14 - 1) <= 1) {
@@ -397,7 +387,7 @@ void func_ov015_02127ac4(BtlEnm026* data) {
         if (data->unk_1C4 != (void (*)(BtlEnm026*))data->unk_1C8) {
             return;
         }
-        if (RNG_Next(data->base.unk_19E) == 0) {
+        if (RNG_Next(data->base.subIdleBase) == 0) {
             func_ov015_02125a64(data, (s32)func_ov015_02125f48);
         }
     }
@@ -406,7 +396,7 @@ void func_ov015_02127ac4(BtlEnm026* data) {
     }
     node = BtlList_GetHead(&gBattle->enemiesMain);
     while (node != 0) {
-        func_ov003_020c4fc8(&node->base);
+        BtlEnmAi_Defeat(&node->base);
         node = BtlList_GetNext(&node->base.node);
     }
 }
@@ -416,7 +406,7 @@ void func_ov015_02127bc0(BtlEnm026* data) {
 }
 
 void func_ov015_02127bd0(BtlEnm026* data) {
-    if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
         return;
     }
     if (data->unk_1D4 != 1) {
@@ -429,7 +419,7 @@ void func_ov015_02127c18(BtlEnm026* data) {
     if (data->base.actor.pendingCommand != ACTOR_CMD_DEFEAT) {
         return;
     }
-    if (func_ov003_020c37f8(&data->base.sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) != 0) {
         return;
     }
     if (data->unk_1D4 == data_ov015_02128500.counter1C + 1) {
@@ -463,7 +453,7 @@ void func_ov015_02127ca0(BtlEnm026* data) {
         return;
     }
     BtlActor_SetPendingCommand(&data->base.actor, ACTOR_CMD_DEFEAT);
-    if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
         data->base.actor.flags |= ACTOR_FLAG_KILLED;
     }
     if (SndMgr_IsSEPlaying(SEIDX_SE_026_VOC_IBIKI) == 0) {
@@ -481,7 +471,7 @@ void func_ov015_02127d64(void) {
 void func_ov015_02127da4(BtlEnm026* data) {
     s32 q;
 
-    if (func_ov003_020c37f8(&data->base.sprite) != 0 || data->unk_1D4 != 1) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) != 0 || data->unk_1D4 != 1) {
         return;
     }
     if (gBattle->state != BATTLE_STATE_FIGHT) {

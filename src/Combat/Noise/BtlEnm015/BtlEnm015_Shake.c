@@ -44,7 +44,7 @@ static s32 func_ov013_02126f8c(BtlEnm015Shake* data, BtlEnm015* args) {
     MI_CpuSet(data, 0, sizeof(BtlEnm015Shake));
     data->unk_00 = args;
 
-    if (func_ov003_020c37f8(&args->base.sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&args->base.sprite) != 0) {
         data->unk_04 = &gBattle->stages[1];
     } else {
         data->unk_04 = &gBattle->stages[0];
@@ -63,17 +63,17 @@ static s32 func_ov013_02126ff4(TaskPool* pool, Task* task, void* args, s32 stage
             func_ov013_02126f8c(data, (BtlEnm015*)args);
             break;
         case 1:
-            if ((owner->base.actor.flags & ACTOR_FLAG_DEFEATED) || func_ov003_020c3c28() != 0) {
+            if ((owner->base.actor.flags & ACTOR_FLAG_DEFEATED) || BtlEnmMgr_IsSpecialActive() != 0) {
                 return 0;
             }
             return func_ov013_02126ef0(data);
         case 2:
             break;
         case 3:
-            *((func_ov003_020c37f8(&owner->base.sprite) != 0) ? &data_ov013_02127640 : &data_ov013_02127644) = -1;
-            data->unk_04->shakeX                                                                             = 0;
-            data->unk_04->shakeY                                                                             = 0;
-            data->unk_04->shakeZ                                                                             = 0;
+            *((BtlEnmMgr_IsSubScreen(&owner->base.sprite) != 0) ? &data_ov013_02127640 : &data_ov013_02127644) = -1;
+            data->unk_04->shakeX                                                                               = 0;
+            data->unk_04->shakeY                                                                               = 0;
+            data->unk_04->shakeZ                                                                               = 0;
             break;
     }
     return 1;

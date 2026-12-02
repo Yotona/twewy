@@ -1,7 +1,5 @@
 #include "Battle/Core/BtlBgScript.h"
-#include "Combat/Core/CombatAnim.h"
-#include "Combat/Core/CombatBgAnimSlot.h"
-#include "Combat/Core/CombatBgTiles.h"
+#include "Battle/Enemy/BtlEnmAnim.h"
 #include "Engine/Core/DMA.h"
 #include "Engine/File/DatMgr.h"
 #include "Engine/Resources/BgResMgr.h"
@@ -9,7 +7,7 @@
 
 #include <nitro/g2.h>
 
-void BtlBgScript_Init(BattleBgScriptState* state, DisplayEngine engine, BinIdentifier* iden) {
+void BtlBgScript_Init(BattleBgScriptState* state, DisplayEngine engine, const BinIdentifier* iden) {
     s32 i;
 
     state->engine       = engine;
@@ -40,7 +38,7 @@ void BtlBgScript_Update(BattleBgScriptState* state) {
 
     for (i = 0; i < 2; i++) {
         if (state->slots[i].anims != NULL) {
-            CombatAnim_SlotUpdate(&state->slots[i]);
+            BtlEnmAnim_SlotUpdate(&state->slots[i]);
         }
     }
 }
@@ -59,7 +57,7 @@ void BtlBgScript_Release(BattleBgScriptState* state) {
     }
     for (i = 0; i < 2; i++) {
         if (state->slots[i].anims != NULL) {
-            CombatAnim_SlotRelease(&state->slots[i]);
+            BtlEnmAnim_SlotRelease(&state->slots[i]);
         }
     }
 }
@@ -125,11 +123,11 @@ s32 BtlBgScript_CmdLoadChar(BattleBgScriptState* state) {
             charDest = func_02036974() + (charTile << 6);
         }
     }
-    size = (((const CombatBgTiles*)source)->header & ~0xFF) >> 8;
-    if ((((const CombatBgTiles*)source)->format & 0xF0) == 0) {
+    size = (((const BattleBgTiles*)source)->header & ~0xFF) >> 8;
+    if ((((const BattleBgTiles*)source)->format & 0xF0) == 0) {
         size -= 4;
     }
-    func_02001b44(7, (s32)charDest, ((const CombatBgTiles*)source)->pixels, size);
+    func_02001b44(7, (s32)charDest, ((const BattleBgTiles*)source)->pixels, size);
     state->cursor.cmd++;
     return 1;
 }
@@ -141,7 +139,7 @@ s32 BtlBgScript_CmdLoadSlot(BattleBgScriptState* state) {
     u16                          bgIndex   = cmd->bg;
     u16                          slotIndex = cmd->slot;
     u16                          charTile  = (slotWord & 0xFFFF0000) >> 16;
-    const Ov003BgAnimFrame*      anims     = cmd->anims;
+    const BattleBgAnimFrame*     anims     = cmd->anims;
     u8                           palStart;
     u8                           palCount = palWord;
     void*                        charDest;
@@ -159,10 +157,10 @@ s32 BtlBgScript_CmdLoadSlot(BattleBgScriptState* state) {
         charDest = func_02036974() + (charTile << 6);
     }
 
-    Ov003BgAnimSlot* slot = &state->slots[slotIndex];
-    CombatAnim_SlotInit(slot, state->iden, anims, charDest, 1, 0);
+    BattleBgAnimSlot* slot = &state->slots[slotIndex];
+    BtlEnmAnim_SlotInit(slot, state->iden, anims, charDest, 1, 0);
     if (palCount != 0) {
-        CombatAnim_SlotSetPalette(slot, 0, state->iden, state->engine, palStart, palCount);
+        BtlEnmAnim_SlotSetPalette(slot, 0, state->iden, state->engine, palStart, palCount);
     }
     state->cursor.slotCmd++;
     return 1;

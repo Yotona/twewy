@@ -13,12 +13,12 @@ typedef enum {
     BTLCOLLISION_LIST_ENEMY  = 1, // enemies and effects
     BTLCOLLISION_LIST_BOSS   = 2, // large boss hitboxes
     BTLCOLLISION_LIST_COUNT  = 3
-} BtlCollisionList;
+} BattleCollisionList;
 
 static BattleList BtlCollision_LayerLists[BTLCOLLISION_LIST_COUNT];
 
 /// The list colliders of a layer are stored in.
-static BattleList* BtlCollision_FindList(BtlCollisionLayer layer) {
+static BattleList* BtlCollision_FindList(BattleCollisionLayer layer) {
     switch (layer) {
         case BTLCOLLISION_LAYER_PLAYER:
             return &BtlCollision_LayerLists[BTLCOLLISION_LIST_PLAYER];
@@ -36,7 +36,7 @@ static BattleList* BtlCollision_FindList(BtlCollisionLayer layer) {
 
 /// Clears the hit layers of every collider in a list.
 static void BtlCollision_ClearHits(BattleList* list) {
-    BtlCollider* collider = BtlList_GetHead(list);
+    BattleCollider* collider = BtlList_GetHead(list);
 
     while (collider != NULL) {
         collider->hitLayers = 0;
@@ -46,7 +46,7 @@ static void BtlCollision_ClearHits(BattleList* list) {
 }
 
 /// Pushes two overlapping colliders apart and records the hit on both.
-static void BtlCollision_CollidePair(BtlCollider* a, BtlCollider* b) {
+static void BtlCollision_CollidePair(BattleCollider* a, BattleCollider* b) {
     s32 radii = a->radius + b->radius;
     s32 dx    = a->x - b->x;
     s32 dy    = a->y - b->y;
@@ -72,7 +72,7 @@ static void BtlCollision_CollidePair(BtlCollider* a, BtlCollider* b) {
     }
 }
 
-void BtlCollision_Add(BtlCollider* collider, BtlCollisionLayer layer, s32 radius, s32 height) {
+void BtlCollision_Add(BattleCollider* collider, BattleCollisionLayer layer, s32 radius, s32 height) {
     collider->radius    = I2F(radius);
     collider->height    = I2F(height);
     collider->layer     = layer;
@@ -82,11 +82,11 @@ void BtlCollision_Add(BtlCollider* collider, BtlCollisionLayer layer, s32 radius
     BtlList_Append(BtlCollision_FindList(collider->layer), &collider->node, collider);
 }
 
-void BtlCollision_Remove(BtlCollider* collider) {
+void BtlCollision_Remove(BattleCollider* collider) {
     BtlList_Remove(BtlCollision_FindList(collider->layer), &collider->node);
 }
 
-void BtlCollision_SetDisabled(BtlCollider* collider, BOOL disabled) {
+void BtlCollision_SetDisabled(BattleCollider* collider, BOOL disabled) {
     if (disabled) {
         collider->flags |= BTLCOLLIDER_FLAG_DISABLED;
     } else {
@@ -94,28 +94,28 @@ void BtlCollision_SetDisabled(BtlCollider* collider, BOOL disabled) {
     }
 }
 
-void BtlCollision_SetPosition(BtlCollider* collider, s32 x, s32 y, s32 z) {
+void BtlCollision_SetPosition(BattleCollider* collider, s32 x, s32 y, s32 z) {
     collider->x = x;
     collider->y = y << 1;
     collider->z = z;
 }
 
-void BtlCollision_ApplyPush(BtlCollider* collider, s32* x, s32* y, s32* z) {
+void BtlCollision_ApplyPush(BattleCollider* collider, s32* x, s32* y, s32* z) {
     if ((collider->flags & BTLCOLLIDER_FLAG_DISABLED) == 0) {
         *x += collider->pushX >> 1;
         *y += collider->pushY >> 1;
     }
 }
 
-BattleList* BtlCollision_GetLayerList(BtlCollisionLayer layer) {
+BattleList* BtlCollision_GetLayerList(BattleCollisionLayer layer) {
     return BtlCollision_FindList(layer);
 }
 
 void BtlCollision_CollideAll(BattleList* listA, BattleList* listB) {
-    BtlCollider* a = BtlList_GetHead(listA);
+    BattleCollider* a = BtlList_GetHead(listA);
 
     while (a != NULL) {
-        BtlCollider* b = BtlList_GetTail(listB);
+        BattleCollider* b = BtlList_GetTail(listB);
 
         while (b != NULL) {
             if (a == b) {
@@ -130,13 +130,13 @@ void BtlCollision_CollideAll(BattleList* listA, BattleList* listB) {
 
 /// Collides every enabled collider in listA with every enabled one in listB, each pair once.
 static void BtlCollision_CollideEnabled(BattleList* listA, BattleList* listB) {
-    BtlCollider* a = BtlList_GetHead(listA);
+    BattleCollider* a = BtlList_GetHead(listA);
 
     while (a != NULL) {
         if (a->flags & BTLCOLLIDER_FLAG_DISABLED) {
             a = BtlList_GetNext(&a->node);
         } else {
-            BtlCollider* b = BtlList_GetTail(listB);
+            BattleCollider* b = BtlList_GetTail(listB);
 
             while (b != NULL) {
                 if (a == b) {

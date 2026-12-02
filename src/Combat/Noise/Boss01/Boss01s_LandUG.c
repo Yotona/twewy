@@ -15,8 +15,8 @@ typedef struct {
 
 s32 Boss01s_LandUG_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const TaskHandle      Tsk_Boss01s_LandUG = {"Tsk_Boss01s_LandUG", Boss01s_LandUG_RunTask, 0x78};
-static const SpriteAnimEntry LandUG_Anim        = {1, 3, 2, 2};
+static const TaskHandle       Tsk_Boss01s_LandUG = {"Tsk_Boss01s_LandUG", Boss01s_LandUG_RunTask, 0x78};
+static const BattleSpriteAnim LandUG_Anim        = {1, 3, 2, 2};
 
 extern const BinIdentifier data_ov016_02128f98;
 
@@ -34,10 +34,10 @@ s32 Boss01s_LandUG_Init(TaskPool* pool, Task* task, void* args) {
 s32 Boss01s_LandUG_Update(TaskPool* pool, Task* task, void* args) {
     Boss01s_LandUG* landUG = task->data;
 
-    if (func_ov003_020c9008() != 0) {
+    if (BossExp1_IsRunning() != 0) {
         return 0;
     }
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
     BtlSprite_Update(&landUG->sprite);
@@ -48,10 +48,10 @@ s32 Boss01s_LandUG_Render(TaskPool* pool, Task* task, void* args) {
     s16             spA, sp8;
     Boss01s_LandUG* landUG = task->data;
 
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
-    BtlStage_WorldToScreen(func_ov003_020c3908((BattleSprite*)landUG), &spA, &sp8, landUG->unk_60, landUG->unk_64,
+    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex((BattleSprite*)landUG), &spA, &sp8, landUG->unk_60, landUG->unk_64,
                            landUG->unk_68);
     BtlSprite_SetPosition(&landUG->sprite, spA, sp8);
     BtlSprite_SetSortKey(&landUG->sprite, 0x7FFFFFFF);

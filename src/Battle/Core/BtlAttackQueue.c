@@ -2,7 +2,7 @@
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlObsMgr.h"
 
-void BtlAttackQueue_Push(Ov003EffectState* state, BattleActor* target, s32 variant) {
+void BtlAttackQueue_Push(BattlePsych* state, BattleActor* target, s32 variant) {
     BattleAttackQueue* queue = &gBattle->attackQueue;
 
     if (target != NULL) {

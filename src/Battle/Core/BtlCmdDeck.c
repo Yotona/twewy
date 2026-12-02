@@ -1,14 +1,20 @@
 #include "Battle/Core/BtlCmdDeck.h"
+#include "Battle/Core/BtlAttackInfo.h"
+#include "Battle/Core/BtlBgScript.h"
 #include "Battle/Core/BtlObsMgr.h"
-#include "Combat/Core/BtlPop.h"
-#include "Combat/Core/CombatAbility.h"
-#include "Combat/Core/CombatApi.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Battle/Psych/BtlAbility.h"
+#include "Battle/Tasks/BtlCutIn.h"
+#include "Battle/Tasks/BtlPop.h"
 #include "Combat/Friend/Private/Beat.h"
 #include "Combat/Friend/Private/Shiki.h"
 #include "Combat/Friend/Shiki.h"
 #include "Engine/Math/Random.h"
 #include "Player/Inventory.h"
+#include "Player/Inventory/Items.h"
+#include "Player/Stats.h"
 #include "Save.h"
+#include "SpriteMgr.h"
 
 #include <nitro/fx.h>
 #include <nitro/math.h>
@@ -170,7 +176,7 @@ BOOL BtlCmdDeck_AddProgress(s32 amount, s32 x) {
     if (deck->stars >= deck->maxStars) {
         return FALSE;
     }
-    func_ov003_0209d038(amount, x + 7, 18);
+    BtlPop_Star_Spawn(amount, x + 7, 18);
     deck->progress += amount;
     return BtlCmdDeck_AdvanceStars(deck);
 }
@@ -211,7 +217,7 @@ void BtlCmdDeck_StartFusion(void) {
     deck->progress  = 0;
     deck->threshold = deck->fusionsUsed + BtlCmdDeck_StarThresholds[deck->partner][deck->stars];
     BtlCmdDeck_DealBoard(TRUE);
-    func_ov003_020c1f18(&gBattle->specialPool, level);
+    BtlActSp00_Spawn(&gBattle->specialPool, level);
 }
 
 void BtlCmdDeck_Init(BattleCmdDeck* deck, u8 partner, void* partnerData) {
@@ -224,8 +230,8 @@ void BtlCmdDeck_Init(BattleCmdDeck* deck, u8 partner, void* partnerData) {
     deck->fusionsUsed = gSaveData.battleChargeStage;
     deck->progress    = gSaveData.battleChargeProgress;
     deck->threshold   = deck->fusionsUsed + BtlCmdDeck_StarThresholds[deck->partner][deck->stars];
-    if (gBattle->chainIndex == 0 && gSaveData.battleTimer == 0 && CombatAbility_IsActive(7)) {
-        deck->progress += (s8)CombatAbility_GetValue(7);
+    if (gBattle->chainIndex == 0 && gSaveData.battleTimer == 0 && BtlAbility_IsActive(7)) {
+        deck->progress += (s8)BtlAbility_GetValue(7);
     }
     BtlCmdDeck_AdvanceStars(deck);
     switch (deck->partner) {

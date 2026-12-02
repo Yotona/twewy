@@ -1694,7 +1694,7 @@ const u8 BtlObsSpawn_EncounterWeights[1275][4] = {
     { 10,  15,  20,  55},
 };
 
-/// The spawn lists of each field's object group (`BtlFieldDef.obsGroup`), one per weighted roll.
+/// The spawn lists of each field's object group (`BtlFieldDefUG.obsGroup`), one per weighted roll.
 const BattleObsSpawnCmd* BtlObsSpawn_FieldLists[23][4] = {
     {BtlObsSpawn_List00_0, BtlObsSpawn_List00_1, BtlObsSpawn_List00_2, BtlObsSpawn_List00_3},
     {BtlObsSpawn_List01_0, BtlObsSpawn_List01_1, BtlObsSpawn_List01_2, BtlObsSpawn_List01_3},

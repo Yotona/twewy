@@ -16,13 +16,13 @@ const TaskHandle Tsk_BtlEnm014_RG = {"Tsk_BtlEnm014_RG", func_ov012_02126968, 0x
 static const s32 data_ov012_0212794c[4] = {0x64, 0x32, 0x32, 0x41};
 
 static s32 func_ov012_02125c48(BtlEnm014* data) {
-    s32 flag = (RNG_Next(data->base.unk_1A0) == 0);
+    s32 flag = (RNG_Next(data->base.subIdleRange) == 0);
 
     data->unk_1E0.half.lo = data->unk_1E0.half.lo - 1;
     data->unk_1E0.half.hi = data->unk_1E0.half.hi - 1;
 
-    if (func_ov003_020c4e0c(data) != 0 && data->unk_1E0.half.hi < 0 && flag != 0) {
-        data->unk_1E0.half.hi = data->base.unk_19E + RNG_Next(data->base.unk_1A2);
+    if (BtlEnmAi_ClaimSubAttackSlot(data) != 0 && data->unk_1E0.half.hi < 0 && flag != 0) {
+        data->unk_1E0.half.hi = data->base.subIdleBase + RNG_Next(data->base.subAttackChance);
         if (RNG_Next(0x64) < data_ov012_0212794c[data->base.spriteIndex]) {
             func_ov012_02125768(data, func_ov012_02125de4);
         } else {
@@ -32,9 +32,9 @@ static s32 func_ov012_02125c48(BtlEnm014* data) {
     }
 
     if (data->unk_1E0.half.lo < 0 && flag != 0) {
-        data->unk_1E0.half.lo = func_ov003_020c42ec(&data->base);
+        data->unk_1E0.half.lo = BtlEnmAi_RollIdleTime(&data->base);
         if ((u16)(data->base.spriteIndex + 0xFFFE) <= 1) {
-            data->unk_1E0.half.lo = func_ov003_020c42ec(&data->base);
+            data->unk_1E0.half.lo = BtlEnmAi_RollIdleTime(&data->base);
         }
         func_ov012_02125768(data, func_ov012_0212684c);
         return 1;
@@ -43,7 +43,7 @@ static s32 func_ov012_02125c48(BtlEnm014* data) {
 }
 
 static void func_ov012_02125d84(BtlEnm014* data) {
-    func_ov003_020c4b1c(&data->base);
+    BtlEnmAi_FacePartner(&data->base);
     switch (data->unk_1C2) {
         case 0:
             BtlSprite_SetAnimFromTable(&data->base.sprite, 0, 0);
@@ -62,7 +62,7 @@ static void func_ov012_02125de4(BtlEnm014* data) {
 
     switch (data->unk_1C2) {
         case 0:
-            if (func_ov003_020c6230(&data->base) != 0) {
+            if (BtlEnmAi_UpdateFlash(&data->base) != 0) {
                 return;
             }
             data->unk_1C2 = data->unk_1C2 + 1;
@@ -100,7 +100,7 @@ static void func_ov012_02125de4(BtlEnm014* data) {
                 return;
             }
             if (data->unk_1C0 == 0x1E) {
-                func_ov003_020c4cc4(&data->base, 0x218);
+                BtlEnmAi_PlaySe(&data->base, 0x218);
             }
             data->unk_1C0 = data->unk_1C0 - 1;
             if (data->unk_1C0 > 0) {
@@ -141,7 +141,7 @@ static void func_ov012_02125de4(BtlEnm014* data) {
                 return;
             }
             if (data->unk_1C0 == 0x1E) {
-                func_ov003_020c4cc4(&data->base, 0x218);
+                BtlEnmAi_PlaySe(&data->base, 0x218);
             }
             data->unk_1C0 = data->unk_1C0 - 1;
             if (data->unk_1C0 > 0) {
@@ -177,7 +177,7 @@ static void func_ov012_02125de4(BtlEnm014* data) {
             s32 h;
             data->unk_1C0 = data->unk_1C0 + 1;
             if (data->unk_1C0 == 0x28) {
-                func_ov003_020c4cc4(&data->base, 0x219);
+                BtlEnmAi_PlaySe(&data->base, 0x219);
             }
             if (data->unk_1C0 > 0x28 && data->unk_1C0 < 0x32 && data->unk_1D0 == 0) {
                 d             = FX32_CONVERT(func_ov003_020cd11c(0x85));
@@ -186,7 +186,7 @@ static void func_ov012_02125de4(BtlEnm014* data) {
                 data->unk_1D0 = BtlHit_AttackAt(h, &data->base.actor.baseArgs, data->base.actor.position.x + d,
                                                 data->base.actor.position.y, data->base.actor.position.z);
                 if (data->unk_1D0 == 1) {
-                    func_ov003_020c4cc4(&data->base, 0x21A);
+                    BtlEnmAi_PlaySe(&data->base, 0x21A);
                     partner->zVelocity = FX_Mul(partner->zVelocity, 0x1800);
                     partner->yVelocity = FX_Mul(partner->yVelocity, 0x1800);
                 }
@@ -205,9 +205,9 @@ static void func_ov012_02125de4(BtlEnm014* data) {
             if (SpriteMgr_IsAnimationFinished(&data->base.sprite.sprite) == 0) {
                 return;
             }
-            func_ov003_020c4ee0(&data->base);
+            BtlEnmAi_ReleaseSubAttackSlot(&data->base);
             BtlSprite_SetAnimFromTable(&data->base.sprite, 2, 1);
-            vel           = data->base.unk_1AC - data->base.actor.position.x;
+            vel           = data->base.homeX - data->base.actor.position.x;
             data->unk_1DC = vel;
             data->unk_1D8 = vel;
             if (vel > 0x800) {
@@ -229,15 +229,15 @@ static void func_ov012_02125de4(BtlEnm014* data) {
             s32 vel;
             data->base.actor.position.x = data->base.actor.position.x + data->unk_1D8;
             if (data->base.sprite.flags & BTL_SPRITE_FLAG_FLIPPED) {
-                if (data->base.actor.position.x >= data->base.unk_1AC) {
-                    func_ov003_020c4b1c(&data->base);
-                    data->base.unk_1AC = data->base.actor.position.x;
+                if (data->base.actor.position.x >= data->base.homeX) {
+                    BtlEnmAi_FacePartner(&data->base);
+                    data->base.homeX = data->base.actor.position.x;
                     func_ov012_02125768(data, func_ov012_02125d84);
                     return;
                 }
-            } else if (data->base.actor.position.x <= data->base.unk_1AC) {
-                func_ov003_020c4b1c(&data->base);
-                data->base.unk_1AC = data->base.actor.position.x;
+            } else if (data->base.actor.position.x <= data->base.homeX) {
+                BtlEnmAi_FacePartner(&data->base);
+                data->base.homeX = data->base.actor.position.x;
                 func_ov012_02125768(data, func_ov012_02125d84);
                 return;
             }
@@ -246,13 +246,13 @@ static void func_ov012_02125de4(BtlEnm014* data) {
                 return;
             }
             if (data->unk_1C0 == 0x1E) {
-                func_ov003_020c4cc4(&data->base, 0x218);
+                BtlEnmAi_PlaySe(&data->base, 0x218);
             }
             data->unk_1C0 = data->unk_1C0 - 1;
             if (data->unk_1C0 > 0) {
                 return;
             }
-            vel           = data->base.unk_1AC - data->base.actor.position.x;
+            vel           = data->base.homeX - data->base.actor.position.x;
             data->unk_1DC = vel;
             data->unk_1D8 = vel;
             vel           = data->unk_1DC;
@@ -272,15 +272,15 @@ static void func_ov012_02125de4(BtlEnm014* data) {
             s32 vel;
             data->base.actor.position.x = data->base.actor.position.x + data->unk_1D8;
             if (data->base.sprite.flags & BTL_SPRITE_FLAG_FLIPPED) {
-                if (data->base.actor.position.x >= data->base.unk_1AC) {
-                    func_ov003_020c4b1c(&data->base);
-                    data->base.unk_1AC = data->base.actor.position.x;
+                if (data->base.actor.position.x >= data->base.homeX) {
+                    BtlEnmAi_FacePartner(&data->base);
+                    data->base.homeX = data->base.actor.position.x;
                     func_ov012_02125768(data, func_ov012_02125d84);
                     return;
                 }
-            } else if (data->base.actor.position.x <= data->base.unk_1AC) {
-                func_ov003_020c4b1c(&data->base);
-                data->base.unk_1AC = data->base.actor.position.x;
+            } else if (data->base.actor.position.x <= data->base.homeX) {
+                BtlEnmAi_FacePartner(&data->base);
+                data->base.homeX = data->base.actor.position.x;
                 func_ov012_02125768(data, func_ov012_02125d84);
                 return;
             }
@@ -289,13 +289,13 @@ static void func_ov012_02125de4(BtlEnm014* data) {
                 return;
             }
             if (data->unk_1C0 == 0x1E) {
-                func_ov003_020c4cc4(&data->base, 0x218);
+                BtlEnmAi_PlaySe(&data->base, 0x218);
             }
             data->unk_1C0 = data->unk_1C0 - 1;
             if (data->unk_1C0 > 0) {
                 return;
             }
-            vel           = data->base.unk_1AC - data->base.actor.position.x;
+            vel           = data->base.homeX - data->base.actor.position.x;
             data->unk_1DC = vel;
             data->unk_1D8 = vel;
             vel           = data->unk_1DC;
@@ -316,7 +316,7 @@ static void func_ov012_02125de4(BtlEnm014* data) {
 static void func_ov012_021265a4(BtlEnm014* data) {
     switch (data->unk_1C2) {
         case 0: {
-            if (func_ov003_020c6230(&data->base) != 0) {
+            if (BtlEnmAi_UpdateFlash(&data->base) != 0) {
                 return;
             }
             data->unk_1E4 = 0;
@@ -353,8 +353,8 @@ static void func_ov012_021265a4(BtlEnm014* data) {
             s32 se;
             data->unk_1C0 = data->unk_1C0 + 1;
             if (data->unk_1C0 == 0x31) {
-                func_ov003_020c4cc4(&data->base, 0x21B);
-                func_ov003_020c4cc4(&data->base, (data->base.spriteIndex == 3) ? 0x21D : 0x21C);
+                BtlEnmAi_PlaySe(&data->base, 0x21B);
+                BtlEnmAi_PlaySe(&data->base, (data->base.spriteIndex == 3) ? 0x21D : 0x21C);
             }
             if (data->unk_1C0 > 0x31 && data->unk_1C0 < 0x3C && data->unk_1D0 == 0) {
                 s32 d;
@@ -385,14 +385,14 @@ static void func_ov012_021265a4(BtlEnm014* data) {
                 data->unk_1C0 = 0;
                 return;
             }
-            func_ov003_020c4ee0(&data->base);
+            BtlEnmAi_ReleaseSubAttackSlot(&data->base);
             func_ov012_02125768(data, func_ov012_02125d84);
             return;
     }
 }
 
 static void func_ov012_0212684c(BtlEnm014* data) {
-    if (func_ov003_020c5e98(&data->base) != 0) {
+    if (BtlEnmAi_UpdateWarp(&data->base) != 0) {
         return;
     }
     if (data->base.flags18C & 0x20) {
@@ -433,7 +433,7 @@ static s32 func_ov012_02126898(BtlEnm014* data) {
     if (data->unk_1C4 != NULL) {
         data->unk_1C4(data);
     }
-    func_ov003_020c4628(&data->base);
+    BtlEnmAi_UpdateSub(&data->base);
     func_ov003_020ccea8(&data->base.actor, &data->base.sprite);
     return data->unk_1CC;
 }
@@ -445,17 +445,17 @@ static s32 func_ov012_02126968(TaskPool* pool, Task* task, void* args, s32 stage
         case 0:
             MI_CpuSet(data, 0, 0x1E8);
             func_ov012_02125790(1, data, args, func_ov012_02125d84);
-            data->unk_1E0.half.lo = func_ov003_020c42ec(&data->base);
-            data->unk_1E0.half.hi = data->base.unk_19E + RNG_Next(data->base.unk_1A2);
+            data->unk_1E0.half.lo = BtlEnmAi_RollIdleTime(&data->base);
+            data->unk_1E0.half.hi = data->base.subIdleBase + RNG_Next(data->base.subAttackChance);
             func_ov012_02125768(data, func_ov012_021257c4);
             break;
         case 1:
             return func_ov012_02126898(data);
         case 2:
-            func_ov003_020c4878(data);
+            BtlEnmAi_RenderNoise(data);
             break;
         case 3:
-            func_ov003_020c48fc(data);
+            BtlEnmAi_ReleaseNoise(data);
             break;
     }
     return 1;

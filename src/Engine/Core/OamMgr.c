@@ -45,9 +45,6 @@ extern u16          data_02059a84[];
 extern Vec          data_02059a8c;
 extern s32          data_02059a98[];
 extern Vec          data_02059aa4;
-extern VtxXY        data_02059ab0[4];
-extern u8           data_02059ad4[];
-extern TexCoordQuad data_02059b14[];
 extern OamCellFrame data_02059b94[];
 extern OamCellPiece data_02059d1c;
 
@@ -975,7 +972,7 @@ u16 func_02003ef4(s32 arg0, s32 arg1, s32 arg2, OamCellPiece* arg3, u16 arg4, vo
         if (((u32)(temp_r0_3 << 0x1F) >> 0x1F) == 1) {
             var_r4 = data_02069c24 + ((temp_r0_4 >> 0x1B) * 0x10);
         } else {
-            var_r4 = data_02059ad4 + (((s32)(temp_r0_4 >> 0x1B) >> 3) * 0x10);
+            var_r4 = (u8*)data_02059ad4 + (((s32)(temp_r0_4 >> 0x1B) >> 3) * 0x10);
         }
     }
     rcmd.unk_10       = ((u16*)data_02059a84)[0];

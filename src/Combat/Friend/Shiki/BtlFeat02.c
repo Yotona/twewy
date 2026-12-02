@@ -1,9 +1,9 @@
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlFeat.h"
-#include "Combat/Core/BtlSpecial.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Tasks/BtlCutIn.h"
+#include "Battle/Tasks/BtlFeat.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Core/CombatCutin.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "SndMgr.h"
@@ -161,12 +161,12 @@ s32 (*BtlFeat02_StepTable[25])(BtlFeat02*) = {
     BtlFeat02_Step_EndTask,
 };
 
-const SpriteAnimEntry data_ov004_020f0540[2] = {
+const BattleSpriteAnim data_ov004_020f0540[2] = {
     { 0xE, 0x10,  0xF, 0},
     {0x16, 0x18, 0x17, 0}
 };
 
-const SpriteAnimEntry data_ov004_020f0550[4] = {
+const BattleSpriteAnim data_ov004_020f0550[4] = {
     {0x12, 0x14, 0x13, 0},
     {0x1A, 0x1C, 0x1B, 0},
     {0x12, 0x14, 0x13, 1},
@@ -854,7 +854,7 @@ s32 BtlFeat02_Step_LoadFinalPhaseResources(BtlFeat02* feat) {
     feat->verticalAcceleration = feat->pairedSpriteBaseY;
     feat->stateTimer           = 180;
     feat->subStateInterval     = 0;
-    func_ov003_020bc690(4, 35, 351);
+    BtlFeat_SplashEnm_Spawn(4, 35, 351);
 
     g_DisplaySettings.controls[0].layers |= 2;
     g_DisplaySettings.controls[1].layers |= 2;
@@ -863,8 +863,8 @@ s32 BtlFeat02_Step_LoadFinalPhaseResources(BtlFeat02* feat) {
     Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0x8000);
 
     Display_Commit();
-    func_ov003_020bce18(0, 0, 2, 180);
-    func_ov003_020bce18(1, 0, 2, 180);
+    BtlFeat_SplashBg_Spawn(0, 0, 2, 180);
+    BtlFeat_SplashBg_Spawn(1, 0, 2, 180);
     BtlSprite_SetAnimFromTable(&feat->companionSpriteA, 0, 0);
     BtlSprite_SetAnimFromTable(&feat->companionSpriteB, 1, 0);
     SndMgr_StartPlayingSE(SEIDX_SE_GIRL_SP_LV3_06);
@@ -882,7 +882,7 @@ s32 BtlFeat02_Step_UpdateFinalPhaseShakeAndTimeout(BtlFeat02* feat) {
     feat->bgLayerBOffsetV += 0xB000;
 
     if (feat->shakeCallbackCooldown == 0) {
-        BtlFeat_ForEachEnmSnapshot(0, (Ov003SnapshotCallback)BtlFeat02_ApplyRandomScreenShakeCallback, feat);
+        BtlFeat_ForEachEnmSnapshot(0, (BtlFeatEnmSnapshotCallback)BtlFeat02_ApplyRandomScreenShakeCallback, feat);
         feat->shakeCallbackCooldown = 2;
     } else {
         feat->shakeCallbackCooldown--;
@@ -991,7 +991,7 @@ s32 BtlFeat02_Update(TaskPool* pool, Task* task, void* args) {
         return 0;
     }
 
-    BtlFeat_ForEachEnmSnapshot(1, (Ov003SnapshotCallback)func_ov004_020efab8, feat);
+    BtlFeat_ForEachEnmSnapshot(1, (BtlFeatEnmSnapshotCallback)func_ov004_020efab8, feat);
     BtlSprite_Update(&feat->phaseSpriteMainLeft);
     BtlSprite_Update(&feat->phaseSpriteMainRight);
     if (SpriteMgr_IsAnimationFinished(&feat->phaseSpriteSubLeft.sprite) == 0) {

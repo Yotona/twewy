@@ -131,10 +131,10 @@ static s32 func_ov013_02126700(TaskPool* pool, Task* task, void* args, s32 stage
             func_ov013_021266c8(data, (Enm015Spawn*)args);
             break;
         case 1:
-            if ((owner->base.actor.flags & ACTOR_FLAG_DEFEATED) || func_ov003_020c3c28() != 0) {
+            if ((owner->base.actor.flags & ACTOR_FLAG_DEFEATED) || BtlEnmMgr_IsSpecialActive() != 0) {
                 return 0;
             }
-            if (func_ov003_020c37f8(&data->unk_00->base.sprite) != 0) {
+            if (BtlEnmMgr_IsSubScreen(&data->unk_00->base.sprite) != 0) {
                 return func_ov013_021265b0(data);
             }
             return func_ov013_02126254(data);

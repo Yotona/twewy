@@ -1,8 +1,8 @@
 #include "Battle/Core/BtlTouch.h"
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlObsMgr.h"
-#include "Combat/Core/BtlTch.h"
-#include "Combat/Core/CombatEnemyActor.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Tasks/BtlTch.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
 #include "FixedPoint.h"
@@ -256,7 +256,7 @@ static void BtlTouch_PickPointTarget(BattleActor** best, s32* bestDistance, Batt
 
 /// Keeps the closest touched enemy as the best candidate (see BtlTouch_PickPointTarget).
 static void BtlTouch_PickEnemyAtPoint(BattleActor** best, s32* bestDistance) {
-    Ov003EnemyActor* unit = BtlList_GetHead(&gBattle->enemiesMain);
+    BattleEnemyActor* unit = BtlList_GetHead(&gBattle->enemiesMain);
 
     while (unit != NULL) {
         BtlTouch_PickPointTarget(best, bestDistance, &unit->actor);
@@ -455,7 +455,7 @@ BattleActor* BtlTouch_GetSlashed(BattleActorKind kind) {
         }
     }
     if (kind == ACTOR_KIND_ENEMY) {
-        Ov003EnemyActor* unit;
+        BattleEnemyActor* unit;
 
         best     = NULL;
         distance = 0x7FFFFFFF;

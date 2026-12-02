@@ -3,7 +3,7 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlStage.h"
-#include "Combat/Core/BtlPop.h"
+#include "Battle/Tasks/BtlPop.h"
 #include "FixedPoint.h"
 #include <nitro/fx.h>
 
@@ -53,7 +53,7 @@ static void BtlActor_ApplyPeriodicEffectTick(s32 engine, BattleActor* actor) {
 
         if (actor->kind == ACTOR_KIND_PLAYER) {
             BtlMgr_AddTeamHp(engine, -damage);
-            func_ov003_0209b564(engine, damage, actor, 3);
+            BtlPop_Num_Spawn(engine, damage, actor, 3);
             if (actor->currentHp <= 0) {
                 actor->flags |= ACTOR_FLAG_KILLED;
                 BtlActor_ForceDefeat(gBattle->player);
@@ -62,7 +62,7 @@ static void BtlActor_ApplyPeriodicEffectTick(s32 engine, BattleActor* actor) {
             }
         } else {
             BtlMgr_AddUnitHp(engine, actor, -damage);
-            func_ov003_0209b61c(engine, damage, actor);
+            BtlPop_Num_SpawnDamage(engine, damage, actor);
             if (actor->currentHp <= 0) {
                 actor->flags |= ACTOR_FLAG_KILLED;
                 BtlActor_ForceDefeat(actor);

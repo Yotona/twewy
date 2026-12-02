@@ -1,8 +1,8 @@
 #ifndef COMBAT_NOISE_BOSS02_H
 #define COMBAT_NOISE_BOSS02_H
 
+#include "Battle/Enemy/BtlEnmMgr.h"
 #include "Combat/Core/Combat.h"
-#include "Combat/Core/CombatEnemyActor.h"
 #include "Engine/EasyTask.h"
 #include "SpriteMgr.h"
 

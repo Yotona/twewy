@@ -1,5 +1,6 @@
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlEff.h"
+#include "Battle/Tasks/BtlCutIn.h"
+#include "Battle/Tasks/BtlEff.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
 #include "Combat/Friend/Private/Shiki.h"
@@ -7,8 +8,6 @@
 #include "Engine/EasyTask.h"
 #include "SndMgr.h"
 #include "main_02026528.h"
-
-extern s32 data_ov003_020e71e0;
 
 typedef struct BtlFeat00_Multi {
     /* 0x00 */ BattleSprite sprite;
@@ -37,7 +36,7 @@ void func_ov004_020ebe28(BtlFeat00_Multi* multi);
 void func_ov004_020ebe64(BtlFeat00_Multi* multi);
 s32  BtlFeat00_Multi_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const SpriteAnimEntry data_ov004_020f0400[6] = {
+static const BattleSpriteAnim data_ov004_020f0400[6] = {
     {0x19, 0x1B, 0x1A, 1},
     {0x1C, 0x1E, 0x1D, 1},
     {0x1F, 0x21, 0x20, 1},
@@ -64,9 +63,9 @@ void func_ov004_020ebc40(BtlFeat00_Multi* multi) {
     }
 
     if (multi->sprite.sprite.bits_0_1 != 0) {
-        func_ov003_0209fc88(1, BtlStage_ToWorldX(1, temp_r5), BtlStage_ToWorldY(1, multi->unk_62, 0), 0, 4, 1);
+        BtlEff_Splash_Spawn(1, BtlStage_ToWorldX(1, temp_r5), BtlStage_ToWorldY(1, multi->unk_62, 0), 0, 4, 1);
     } else {
-        func_ov003_0209fc88(2, BtlStage_ToWorldX(0, temp_r5), BtlStage_ToWorldY(0, multi->unk_62, 0), 0, 4, 1);
+        BtlEff_Splash_Spawn(2, BtlStage_ToWorldX(0, temp_r5), BtlStage_ToWorldY(0, multi->unk_62, 0), 0, 4, 1);
     }
 }
 
@@ -161,7 +160,7 @@ s32 BtlFeat00_Multi_Update(TaskPool* pool, Task* task, void* args) {
     if (multi->unk_74 != NULL) {
         multi->unk_74(multi);
     }
-    if (data_ov003_020e71e0 == 1) {
+    if (BtlActSp00_Released == TRUE) {
         return 0;
     }
     BtlSprite_Update(&multi->sprite);

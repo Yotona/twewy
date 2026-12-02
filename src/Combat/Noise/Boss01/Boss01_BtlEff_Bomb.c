@@ -24,8 +24,8 @@ typedef struct {
 
 s32 BtlEff_Bomb_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const SpriteAnimEntry data_ov016_021290a4 = {4, 6, 5, 0};
-static const TaskHandle      Task_BtlEff_Bomb    = {"Task_BtlEff_Bomb", BtlEff_Bomb_RunTask, sizeof(BtlEff_Bomb)};
+static const BattleSpriteAnim data_ov016_021290a4 = {4, 6, 5, 0};
+static const TaskHandle       Task_BtlEff_Bomb    = {"Task_BtlEff_Bomb", BtlEff_Bomb_RunTask, sizeof(BtlEff_Bomb)};
 
 s32 BtlEff_Bomb_Init(TaskPool* pool, Task* task, void* args) {
     BtlEff_Bomb_Args* bombArgs = (BtlEff_Bomb_Args*)args;
@@ -38,9 +38,9 @@ s32 BtlEff_Bomb_Init(TaskPool* pool, Task* task, void* args) {
     eff->unk_7C = bombArgs->unk_14;
     eff->unk_6C = *bombArgs->unk_0C;
 
-    BtlSprite_LoadFromTable(func_ov003_020c3aac(eff->unk_74), &eff->sprite, &data_ov016_0212909c, &data_ov016_021290a4, 0, 7,
-                            0);
-    func_ov003_020c38e8((BattleSprite*)eff);
+    BtlSprite_LoadFromTable(BtlEnmMgr_GetAttackScreen(eff->unk_74), &eff->sprite, &data_ov016_0212909c, &data_ov016_021290a4,
+                            0, 7, 0);
+    BtlEnmMgr_StopAnim((BattleSprite*)eff);
     return 1;
 }
 
@@ -64,7 +64,8 @@ s32 BtlEff_Bomb_Update(TaskPool* pool, Task* task, void* args) {
                 BtlSe_PlayAtMainX(501, eff->unk_60.x);
             }
             if (eff->unk_78 == 0) {
-                eff->unk_78 = func_ov003_020c5bc4(eff->unk_74, &eff->unk_6C, eff->unk_60.x, eff->unk_60.y, eff->unk_60.z);
+                eff->unk_78 =
+                    BtlEnmAi_AttackAtWithArgs(eff->unk_74, &eff->unk_6C, eff->unk_60.x, eff->unk_60.y, eff->unk_60.z);
             }
             if (SpriteMgr_IsAnimationFinished(&eff->sprite.sprite) != 0) {
                 var_r5 = 0;
@@ -82,10 +83,10 @@ s32 BtlEff_Bomb_Render(TaskPool* pool, Task* task, void* args) {
     s16          sp8;
     BtlEff_Bomb* temp_r4 = task->data;
 
-    BtlStage_WorldToScreen(func_ov003_020c3908((BattleSprite*)temp_r4), &spA, &sp8, temp_r4->unk_60.x, temp_r4->unk_60.y,
-                           temp_r4->unk_60.z);
+    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex((BattleSprite*)temp_r4), &spA, &sp8, temp_r4->unk_60.x,
+                           temp_r4->unk_60.y, temp_r4->unk_60.z);
     BtlSprite_SetPosition((BattleSprite*)temp_r4, spA, sp8);
-    if (func_ov003_020c37f8((BattleSprite*)temp_r4) != 0) {
+    if (BtlEnmMgr_IsSubScreen((BattleSprite*)temp_r4) != 0) {
         BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FDFFFFF);
     } else {
         BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFDFFF - temp_r4->unk_60.y);
@@ -122,6 +123,6 @@ void BtlEff_Bomb_CreateTask(s32 arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4, 
     args.unk_10   = arg0;
     args.unk_14   = arg5;
 
-    s32 val = func_ov003_020c3aac(arg0);
-    EasyTask_CreateTask(func_ov003_020c3a10(val), &Task_BtlEff_Bomb, NULL, 0, NULL, &args);
+    s32 val = BtlEnmMgr_GetAttackScreen(arg0);
+    EasyTask_CreateTask(BtlEnmMgr_GetPool(val), &Task_BtlEff_Bomb, NULL, 0, NULL, &args);
 }

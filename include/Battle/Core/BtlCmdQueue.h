@@ -19,10 +19,10 @@ typedef struct BattleCmdQueueEntry {
 /// The actions the partner command UI has queued for the partner to act out. The 16 entries move between
 /// the free list and the queued list.
 typedef struct BattleCmdQueue {
-    /* 0x000 */ u16                 direction; // direction of the chain the player picked, 0 = none
-    /* 0x002 */ u16                 flags;     // BattleCmdQueueFlag
+    /* 0x000 */ u16                 direction;    // direction of the chain the player picked, 0 = none
+    /* 0x002 */ u16                 flags;        // BattleCmdQueueFlag
     /* 0x004 */ u16                 unk_04;
-    /* 0x006 */ u16                 unk_06;
+    /* 0x006 */ s16                 timer;        // frames the player has left to answer the command display
     /* 0x008 */ BOOL                partnerReady; // the partner has finished its action and can take another
     /* 0x00C */ BattleList          free;
     /* 0x014 */ BattleList          queued;

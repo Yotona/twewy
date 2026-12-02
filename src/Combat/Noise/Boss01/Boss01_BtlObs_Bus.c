@@ -102,8 +102,8 @@ static s32 BtlObs_Bus_Init(TaskPool* pool, Task* task, void* args) {
     obs->actor.height            = 100;
     obs->actor.zGravity          = 0xCD;
     obs->actor.linearDampingStep = 0xE66;
-    BtlSprite_LoadFromTable(0, &obs->unk_0C4, &Iden_BtlObs_Bus, (SpriteAnimEntry*)data_ov016_02129120, 0, 10, 0x180);
-    BtlSprite_LoadFromTable(0, &obs->unk_124, &Iden_BtlObs_Bus, (SpriteAnimEntry*)data_ov016_02129120, 1, 10, 0);
+    BtlSprite_LoadFromTable(0, &obs->unk_0C4, &Iden_BtlObs_Bus, (BattleSpriteAnim*)data_ov016_02129120, 0, 10, 0x180);
+    BtlSprite_LoadFromTable(0, &obs->unk_124, &Iden_BtlObs_Bus, (BattleSpriteAnim*)data_ov016_02129120, 1, 10, 0);
     BtlSprite_SetAnimFromTable(&obs->unk_0C4, 0, 0);
     BtlSprite_SetAnimFromTable(&obs->unk_124, 1, 0);
     BtlObs_Bus_SetState(obs, BtlObs_Bus_StateIdle);

@@ -47,7 +47,7 @@ const TaskHandle Tsk_BtlPlayer01 = {"Tsk_BtlPlayer01", BtlPlayer01_RunTask, 0x15
 
 static const u16 data_ov004_020f0068[4] = {3, 3, 4, 5};
 
-static const SpriteAnimEntry data_ov004_020f008c[18] = {
+static const BattleSpriteAnim data_ov004_020f008c[18] = {
     {1, 3, 2,  0},
     {1, 3, 2,  3},
     {1, 3, 2,  1},
@@ -369,8 +369,8 @@ void func_ov004_020e7a84(BtlPlayer01* player) {
     switch (player->unk_150) {
         case 0: {
             if (player->unk_152 == 0) {
-                gBattle->unk3D8E0 = 1;
-                player->unk_140   = 8;
+                gBattle->cmdCancelRequest = 1;
+                player->unk_140           = 8;
                 player->actor.flags |= ACTOR_FLAG_STAGGERED;
                 func_ov004_020e7490(player, 0);
                 func_ov004_020e750c(player, 0);
@@ -416,8 +416,8 @@ void func_ov004_020e7c14(BtlPlayer01* player) {
     switch (player->unk_150) {
         case 0: {
             if (player->unk_152 == 0) {
-                gBattle->unk3D8E0 = 1;
-                player->unk_140   = 8;
+                gBattle->cmdCancelRequest = 1;
+                player->unk_140           = 8;
                 player->actor.flags |= ACTOR_FLAG_STAGGERED | ACTOR_FLAG_LAUNCHED;
 
                 s32 val = player->actor.hit.sourceX;
@@ -612,8 +612,8 @@ void func_ov004_020e81d0(BtlPlayer01* player) {
 void func_ov004_020e8270(BtlPlayer01* player) {
     switch (player->unk_150) {
         case 0: {
-            gBattle->unk3D8E0 = 1;
-            player->unk_140   = 8;
+            gBattle->cmdCancelRequest = 1;
+            player->unk_140           = 8;
             player->actor.flags |= ACTOR_FLAG_INTANGIBLE;
             BtlSprite_SetPaletteMode(&player->unk_07C, BTL_SPRITE_PALETTE_FLICKER);
             BtlSprite_SetAnimFromTable(&player->unk_07C, 0x24, 1);
@@ -942,8 +942,8 @@ void func_ov004_020e8d00(BtlPlayer01* player) {
     switch (player->unk_150) {
         case 0: {
             if (player->unk_152 == 0) {
-                gBattle->unk3D8E0 = 1;
-                player->unk_140   = 8;
+                gBattle->cmdCancelRequest = 1;
+                player->unk_140           = 8;
                 BtlCmdQueue_SetPartnerJumping(0);
                 BtlSprite_SetAnimFromTable(&player->unk_07C, 34, 1);
                 player->unk_152++;
@@ -989,11 +989,11 @@ s32 BtlPlayer01_Init(TaskPool* pool, Task* task, void* args) {
     player->actor.centerHeight = 0x18;
     player->actor.attack       = BtlMgr_GetAttack(1);
     player->actor.defense      = BtlMgr_GetDefense(1);
-    if (CombatAbility_IsActiveForPartner(1) != 0) {
-        player->actor.attack += (s16)CombatAbility_GetPartnerValue(1);
+    if (BtlAbility_IsActiveForPartner(1) != 0) {
+        player->actor.attack += (s16)BtlAbility_GetPartnerValue(1);
     }
-    if (CombatAbility_IsActiveForPartner(2) != 0) {
-        player->actor.defense += (s16)CombatAbility_GetPartnerValue(2);
+    if (BtlAbility_IsActiveForPartner(2) != 0) {
+        player->actor.defense += (s16)BtlAbility_GetPartnerValue(2);
     }
     player->actor.baseArgs.power = player->actor.attack;
     player->unk_140              = 0;
@@ -1016,7 +1016,7 @@ s32 BtlPlayer01_Update(TaskPool* pool, Task* task, void* args) {
 
     switch (BtlActor_PopPendingCommand(&player->actor)) {
         case ACTOR_CMD_HIT:
-            if (CombatAbility_IsActiveForPartner(55) != 0) {
+            if (BtlAbility_IsActiveForPartner(55) != 0) {
                 player->actor.zVelocity = -0x3800;
                 player->unk_14C         = func_ov004_020e7c14;
                 player->unk_150         = 0;
@@ -1030,7 +1030,7 @@ s32 BtlPlayer01_Update(TaskPool* pool, Task* task, void* args) {
 
         case ACTOR_CMD_KNOCKDOWN:
             if (!(player->actor.flags & ACTOR_FLAG_NO_RECOVERY) && !(player->actor.flags & ACTOR_FLAG_LAUNCHED) &&
-                (CombatAbility_IsActiveForPartner(54) != 0))
+                (BtlAbility_IsActiveForPartner(54) != 0))
             {
                 player->actor.zVelocity = 0;
                 player->unk_14C         = func_ov004_020e7a84;

@@ -17,10 +17,10 @@ s32 BtlSprite_SetAnimFromTable(BattleSprite* cSprite, u16 animTableIndex, s32 pl
         cSprite->sprite.animationMode = ANIM_MODE_LOOPED;
     }
 
-    Data*            data      = cSprite->sprite.resourceData;
-    SpriteAnimEntry* animEntry = &cSprite->animTable[animTableIndex];
-    void*            animData  = Data_GetPackEntryData(data, animEntry->animDataIndex);
-    SpriteCell*      cellTable = Data_GetPackEntryData(data, animEntry->cellDataIndex);
+    Data*             data      = cSprite->sprite.resourceData;
+    BattleSpriteAnim* animEntry = &cSprite->animTable[animTableIndex];
+    void*             animData  = Data_GetPackEntryData(data, animEntry->animDataIndex);
+    SpriteCell*       cellTable = Data_GetPackEntryData(data, animEntry->cellDataIndex);
 
     Sprite_ChangeAnimation(&cSprite->sprite, animData, (s16)(animEntry->animIndex + 1), cellTable);
 
@@ -161,9 +161,9 @@ void BtlSprite_InitAnim(SpriteAnimation* anim, DisplayEngine engine, const BinId
     anim->binIden  = iden;
 }
 
-s32 BtlSprite_Load(BattleSprite* cSprite, SpriteAnimationEx* anim) {
+s32 BtlSprite_Load(BattleSprite* cSprite, BattleSpriteAnimation* anim) {
     anim->anim.owner        = cSprite;
-    cSprite->animTable      = (SpriteAnimEntry*)anim->animTable;
+    cSprite->animTable      = (BattleSpriteAnim*)anim->animTable;
     cSprite->animTableIndex = -1;
     cSprite->sortKey        = -1;
     cSprite->flags          = 0;
@@ -180,9 +180,9 @@ s32 BtlSprite_Load(BattleSprite* cSprite, SpriteAnimationEx* anim) {
 }
 
 s32 BtlSprite_LoadFromTable(DisplayEngine engine, BattleSprite* cSprite, const BinIdentifier* iden,
-                            const SpriteAnimEntry* table, u16 entry, u16 paletteEntry, u16 charTiles) {
-    SpriteAnimationEx      anim;
-    const SpriteAnimEntry* animEntry;
+                            const BattleSpriteAnim* table, u16 entry, u16 paletteEntry, u16 charTiles) {
+    BattleSpriteAnimation   anim;
+    const BattleSpriteAnim* animEntry;
 
     BtlSprite_InitAnim(&anim.anim, engine, iden);
     anim.anim.bits_10_11 = 1;
@@ -199,7 +199,7 @@ s32 BtlSprite_LoadFromTable(DisplayEngine engine, BattleSprite* cSprite, const B
 
 void BtlSprite_LoadDirect(DisplayEngine engine, BattleSprite* cSprite, const BinIdentifier* iden, s32 charEntry, u16 animEntry,
                           u16 cellEntry, u16 paletteEntry, u16 animIndex) {
-    SpriteAnimationEx anim;
+    BattleSpriteAnimation anim;
 
     BtlSprite_InitAnim(&anim.anim, engine, iden);
     anim.anim.bits_10_11 = 0;

@@ -1,15 +1,15 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Core/CombatEnemyActor.h"
 #include "Combat/Noise/BtlEnm.h"
 #include "Combat/Noise/Private/Boss01.h"
 #include "Engine/Math/Random.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlObs_RG {
-    /* 0x000 */ Ov003EnemyActor  base;
+    /* 0x000 */ BattleEnemyActor base;
     /* 0x1C0 */ u16              unk_1C0;
     /* 0x1C2 */ u16              unk_1C2;
     /* 0x1C4 */ char             unk_1C4[0x284 - 0x1C4];
@@ -45,7 +45,7 @@ static void BtlObs_RG_StateIdle(BtlObs_RG* obs) {
 
 static void BtlObs_RG_StateHit(BtlObs_RG* obs) {
     obs->base.actor.flags |= ACTOR_FLAG_STAGGERED | ACTOR_FLAG_DEFEATED;
-    func_ov003_020c4a34(&obs->base);
+    BtlEnmAi_RemoveFromSubList(&obs->base);
 
     if (gBattle->lockOnTarget == obs) {
         gBattle->lockOnTarget = NULL;
@@ -100,7 +100,7 @@ static s32 BtlObs_RG_Init(TaskPool* pool, Task* task, void* args) {
         BtlSprite_SetFlip(&obs->base.sprite, 1);
     }
 
-    func_ov003_020c4988(&obs->base);
+    BtlEnmAi_AddToSubList(&obs->base);
     obs->unk_294 = 1;
     BtlObs_RG_SetState(obs, BtlObs_RG_StateIdle);
     return 1;
@@ -141,7 +141,7 @@ static s32 BtlObs_RG_Destroy(TaskPool* pool, Task* task, void* args) {
     BtlObs_RG* obs = task->data;
 
     BtlSprite_Release(&obs->base.sprite);
-    func_ov003_020c4a34(&obs->base);
+    BtlEnmAi_RemoveFromSubList(&obs->base);
     if (gBattle->lockOnTarget == obs) {
         gBattle->lockOnTarget = NULL;
     }

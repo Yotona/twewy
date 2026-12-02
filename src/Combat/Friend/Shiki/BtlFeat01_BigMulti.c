@@ -1,5 +1,5 @@
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlSpecial.h"
+#include "Battle/Tasks/BtlCutIn.h"
 #include "Combat/Core/Combat.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
@@ -56,7 +56,7 @@ static s32 (*data_ov004_020f0834[7])(BtlFeat01_BigMulti*) = {
     BtlFeat01_BigMulti_Step_EndTask,
 };
 
-static const SpriteAnimEntry data_ov004_020f0504[3] = {
+static const BattleSpriteAnim data_ov004_020f0504[3] = {
     {  5,   7,   6, 0},
     {  8, 0xA,   9, 0},
     {0xB, 0xD, 0xC, 3}

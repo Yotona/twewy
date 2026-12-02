@@ -1,6 +1,6 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlEff.h"
+#include "Battle/Tasks/BtlEff.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
 #include "Combat/Friend/Private/Shiki.h"
@@ -9,25 +9,25 @@
 #include "SndMgr.h"
 
 typedef struct BtlArm_Doll {
-    /* 0x000 */ BattleActor      actor;
-    /* 0x07C */ BattleSprite     unk_07C;
-    /* 0x0DC */ BattleSprite     unk_0DC;
-    /* 0x13C */ s16              unk_13C;
-    /* 0x13E */ char             unk_13E[0x140 - 0x13E];
-    /* 0x140 */ s32              unk_140;
-    /* 0x144 */ s32              unk_144;
-    /* 0x148 */ Ov003EnemyActor* unk_148;
-    /* 0x14C */ u16*             unk_14C;
-    /* 0x150 */ s16              unk_150;
-    /* 0x152 */ char             unk_152[0x154 - 0x152];
-    /* 0x154 */ s32              unk_154;
-    /* 0x158 */ s32              unk_158;
-    /* 0x15C */ s32              unk_15C;
-    /* 0x160 */ s32              unk_160;
-    /* 0x164 */ s32              unk_164;
-    /* 0x168 */ s32              unk_168;
-    /* 0x16C */ char             unk_16C[0x174 - 0x16C];
-    /* 0x174 */ s32              unk_174;
+    /* 0x000 */ BattleActor       actor;
+    /* 0x07C */ BattleSprite      unk_07C;
+    /* 0x0DC */ BattleSprite      unk_0DC;
+    /* 0x13C */ s16               unk_13C;
+    /* 0x13E */ char              unk_13E[0x140 - 0x13E];
+    /* 0x140 */ s32               unk_140;
+    /* 0x144 */ s32               unk_144;
+    /* 0x148 */ BattleEnemyActor* unk_148;
+    /* 0x14C */ u16*              unk_14C;
+    /* 0x150 */ s16               unk_150;
+    /* 0x152 */ char              unk_152[0x154 - 0x152];
+    /* 0x154 */ s32               unk_154;
+    /* 0x158 */ s32               unk_158;
+    /* 0x15C */ s32               unk_15C;
+    /* 0x160 */ s32               unk_160;
+    /* 0x164 */ s32               unk_164;
+    /* 0x168 */ s32               unk_168;
+    /* 0x16C */ char              unk_16C[0x174 - 0x16C];
+    /* 0x174 */ s32               unk_174;
     /* 0x178 */ void (*unk_178)(struct BtlArm_Doll*);
     /* 0x17C */ s16 unk_17C;
     /* 0x17E */ s16 unk_17E;
@@ -43,7 +43,7 @@ void func_ov004_020ea1ac(BtlArm_Doll* doll);
 void func_ov004_020ea304(BtlArm_Doll* doll);
 s32  func_ov004_020ea5cc(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const SpriteAnimEntry data_ov004_020f01d0[17] = {
+static const BattleSpriteAnim data_ov004_020f01d0[17] = {
     {0x27, 0x29, 0x28, 0},
     {0x2A, 0x2C, 0x2B, 0},
     {0x2A, 0x2C, 0x2B, 4},
@@ -129,7 +129,7 @@ s32 func_ov004_020e9304(BtlArm_Doll* doll, s32 arg1, s32 arg2) {
 }
 
 void func_ov004_020e9430(BtlArm_Doll* doll) {
-    Ov003EnemyActor* var_r0;
+    BattleEnemyActor* var_r0;
 
     if (doll->unk_158 != 0) {
         var_r0 = BtlMgr_FindNearestTarget(doll->actor.position.x, doll->unk_15C, 1);
@@ -205,8 +205,8 @@ s32 func_ov004_020e95ec(BtlArm_Doll* doll, u16 arg1, s32 arg2, s32 arg3) {
     s32 temp_r4 = doll->actor.position.z + (arg3 << 0xC);
     Vec vec     = *(const Vec*)BtlHit_GetAttackInfo(arg1);
 
-    if (CombatAbility_IsActive(0x21) != 0) {
-        vec.z = (vec.z & ~0xF80000) | ((u32)(CombatAbility_GetValue(0x21) << 0x1B) >> 8);
+    if (BtlAbility_IsActive(0x21) != 0) {
+        vec.z = (vec.z & ~0xF80000) | ((u32)(BtlAbility_GetValue(0x21) << 0x1B) >> 8);
     }
 
     if (BtlHit_AttackAt((void*)&vec, &gBattle->partner->baseArgs, var_r5, doll->actor.position.y, temp_r4) ==
@@ -225,7 +225,7 @@ void func_ov004_020e9694(BtlArm_Doll* doll, s32 arg1, s32 arg2) {
     } else {
         var_r1 = doll->actor.position.x + (arg1 << 0xC);
     }
-    func_ov003_0209fc88(1, var_r1, doll->actor.position.y, doll->actor.position.z + (arg2 << 0xC), 0x10, 0);
+    BtlEff_Splash_Spawn(1, var_r1, doll->actor.position.y, doll->actor.position.z + (arg2 << 0xC), 0x10, 0);
 }
 
 void func_ov004_020e96e0(BtlArm_Doll* doll) {
@@ -336,7 +336,7 @@ void func_ov004_020e9a34(BtlArm_Doll* doll) {
     }
     if (doll->unk_17E <= 0) {
         if (doll->unk_148 == NULL) {
-            gBattle->unk3D8E0 = 1;
+            gBattle->cmdCancelRequest = 1;
             func_ov004_020e927c(doll, func_ov004_020ea1ac);
         } else if (doll->unk_154 != 0) {
             func_ov004_020e927c(doll, func_ov004_020e9ce0);
@@ -378,7 +378,7 @@ void func_ov004_020e9b54(BtlArm_Doll* doll) {
             }
         }
         if (var_r4 != 1) {
-            gBattle->unk3D8E0 = 1;
+            gBattle->cmdCancelRequest = 1;
         }
     }
     if ((doll->unk_17E < 8) || (func_ov004_020e9304(doll, doll->unk_158, 0) == 0)) {

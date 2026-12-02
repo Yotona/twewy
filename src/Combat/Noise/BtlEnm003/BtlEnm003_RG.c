@@ -1,20 +1,20 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Core/CombatEnemyActor.h"
 #include "Combat/Noise/BtlEnm.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnm003_RG {
-    /* 0x000 */ Ov003EnemyActor base;
-    /* 0x1C0 */ s16             frameCount;    // Number of frames this actor has been in its current state
-    /* 0x1C2 */ char            unk_1C2[0x1C4 - 0x1C2];
-    /* 0x1C4 */ u16             lifetime;      // Total number of frames this actor has been alive for
-    /* 0x1C6 */ s16             stateDuration; // Frames until next state transition
-    /* 0x1C8 */ s16             statePhase;    // Sub-state used within the current state
-    /* 0x1CA */ char            unk_1CA[0x1CC - 0x1CA];
+    /* 0x000 */ BattleEnemyActor base;
+    /* 0x1C0 */ s16              frameCount;    // Number of frames this actor has been in its current state
+    /* 0x1C2 */ char             unk_1C2[0x1C4 - 0x1C2];
+    /* 0x1C4 */ u16              lifetime;      // Total number of frames this actor has been alive for
+    /* 0x1C6 */ s16              stateDuration; // Frames until next state transition
+    /* 0x1C8 */ s16              statePhase;    // Sub-state used within the current state
+    /* 0x1CA */ char             unk_1CA[0x1CC - 0x1CA];
     /* 0x1CC */ void (*unk_1CC)(struct BtlEnm003_RG*);
     /* 0x1D0 */ BOOL isAlive;
     /* 0x1D4 */ s16  unk_1D4;
@@ -41,7 +41,7 @@ static const s32 data_ov009_021247b4[2] = {1966125, 25};
 static const s32 data_ov009_021247cc[5] = {2621500, 3932160, 40, 1966125, 25};
 
 static s16 func_ov009_02120b94(BtlEnm003_RG* rg) {
-    s32 var_r0 = ((s16(*)())func_ov003_020c42ec)();
+    s32 var_r0 = ((s16(*)())BtlEnmAi_RollIdleTime)();
 
     if (rg->lifetime > 600) {
         var_r0 *= 3;
@@ -53,7 +53,7 @@ static s16 func_ov009_02120b94(BtlEnm003_RG* rg) {
 }
 
 static void BtlEnm003_RG_SetState(BtlEnm003_RG* rg, void (*callback)(BtlEnm003_RG*)) {
-    ((void (*)())func_ov003_020c427c)();
+    ((void (*)())BtlEnmAi_ResetState)();
     rg->unk_1CC    = callback;
     rg->statePhase = 0;
     rg->frameCount = 0;
@@ -67,7 +67,7 @@ static void func_ov009_02120c18(BtlEnm003_RG* rg) {
 }
 
 static void func_ov009_02120c48(BtlEnm003_RG* rg) {
-    if (((s32(*)())func_ov003_020c5bfc)() == 0) {
+    if (((s32(*)())BtlEnmAi_UpdateEntrance)() == 0) {
         BtlEnm003_RG_SetState(rg, func_ov009_02120c70);
     }
 }
@@ -78,8 +78,8 @@ static void func_ov009_02120c70(BtlEnm003_RG* rg) {
         rg->stateDuration = func_ov009_02120b94(rg);
     }
     if (rg->frameCount > rg->stateDuration) {
-        if (func_ov003_020c4348(&rg->base) != 0) {
-            if (func_ov003_020c4e0c(rg) != 0) {
+        if (BtlEnmAi_RollAttack(&rg->base) != 0) {
+            if (BtlEnmAi_ClaimSubAttackSlot(rg) != 0) {
                 BtlEnm003_RG_SetState(rg, func_ov009_02120d64);
             }
         } else {
@@ -92,7 +92,7 @@ static void func_ov009_02120c70(BtlEnm003_RG* rg) {
 }
 
 static void func_ov009_02120d18(BtlEnm003_RG* rg) {
-    if (((s32(*)())func_ov003_020c5e98)() == 0) {
+    if (((s32(*)())BtlEnmAi_UpdateWarp)() == 0) {
         if (rg->base.flags18C & 0x20) {
             BtlEnm003_RG_SetState(rg, func_ov009_021212a8);
         } else {
@@ -110,13 +110,13 @@ static void func_ov009_02120d64(BtlEnm003_RG* rg) {
             var_r0 = (s32)&data_ov009_021247b4;
         }
     }
-    BtlEnm003_RG_SetState(rg, data_ov009_021255d8[func_ov003_020c3b30(var_r0, 3, temp_r2)]);
+    BtlEnm003_RG_SetState(rg, data_ov009_021255d8[BtlEnmMgr_PickWeighted(var_r0, 3, temp_r2)]);
 }
 
 static void func_ov009_02120dd0(BtlEnm003_RG* rg) {
     switch (rg->statePhase) {
         case 0: {
-            if (func_ov003_020c6230(&rg->base) == 0) {
+            if (BtlEnmAi_UpdateFlash(&rg->base) == 0) {
                 rg->frameCount = 0;
                 rg->statePhase++;
             }
@@ -139,17 +139,17 @@ static void func_ov009_02120dd0(BtlEnm003_RG* rg) {
             if (rg->frameCount == 0) {
                 BtlSprite_SetAnimFromTable(&rg->base.sprite, 8U, 1);
                 func_ov009_02120b5c(rg, 0);
-                if (func_ov003_020c5b2c(68, &rg->base, rg->base.actor.position.x, rg->base.actor.position.y,
-                                        rg->base.actor.position.z) == 1)
+                if (BtlEnmAi_AttackAt(68, &rg->base, rg->base.actor.position.x, rg->base.actor.position.y,
+                                      rg->base.actor.position.z) == 1)
                 {
                     BtlSe_PlayAtSubX(SEIDX_SE_BEAR_ATTACKHIT, rg->base.actor.position.x);
                 }
                 BtlSe_PlayAtSubX(SEIDX_SE_BEAR_ATTACK, rg->base.actor.position.x);
             }
             if (SpriteMgr_IsAnimationFinished(&rg->base.sprite.sprite) != 0) {
-                rg->base.actor.position.x = rg->base.unk_1AC;
-                rg->base.actor.position.y = rg->base.unk_1B0;
-                func_ov003_020c4ee0(&rg->base);
+                rg->base.actor.position.x = rg->base.homeX;
+                rg->base.actor.position.y = rg->base.homeY;
+                BtlEnmAi_ReleaseSubAttackSlot(&rg->base);
                 BtlEnm003_RG_SetState(rg, func_ov009_02120c70);
             } else {
                 rg->frameCount++;
@@ -161,7 +161,7 @@ static void func_ov009_02120dd0(BtlEnm003_RG* rg) {
 static void func_ov009_02120f64(BtlEnm003_RG* rg) {
     switch (rg->statePhase) {
         case 0: {
-            if (func_ov003_020c6230(&rg->base) == 0) {
+            if (BtlEnmAi_UpdateFlash(&rg->base) == 0) {
                 rg->frameCount = 0;
                 rg->statePhase++;
             }
@@ -184,17 +184,17 @@ static void func_ov009_02120f64(BtlEnm003_RG* rg) {
             if (rg->frameCount == 0) {
                 BtlSprite_SetAnimFromTable(&rg->base.sprite, 10, 1);
                 func_ov009_02120b5c(rg, 1);
-                if (func_ov003_020c5b2c(69, &rg->base, rg->base.actor.position.x, rg->base.actor.position.y,
-                                        rg->base.actor.position.z) == 1)
+                if (BtlEnmAi_AttackAt(69, &rg->base, rg->base.actor.position.x, rg->base.actor.position.y,
+                                      rg->base.actor.position.z) == 1)
                 {
                     BtlSe_PlayAtSubX(SEIDX_SE_BEAR_ATTACKHIT, rg->base.actor.position.x);
                 }
                 BtlSe_PlayAtSubX(SEIDX_SE_BEAR_ATTACK, rg->base.actor.position.x);
             }
             if (SpriteMgr_IsAnimationFinished(&rg->base.sprite.sprite) != 0) {
-                rg->base.actor.position.x = rg->base.unk_1AC;
-                rg->base.actor.position.y = rg->base.unk_1B0;
-                func_ov003_020c4ee0(&rg->base);
+                rg->base.actor.position.x = rg->base.homeX;
+                rg->base.actor.position.y = rg->base.homeY;
+                BtlEnmAi_ReleaseSubAttackSlot(&rg->base);
                 BtlEnm003_RG_SetState(rg, func_ov009_02120c70);
             } else {
                 rg->frameCount++;
@@ -251,19 +251,19 @@ static void func_ov009_021210f8(BtlEnm003_RG* rg) {
 }
 
 static void func_ov009_0212127c(BtlEnm003_RG* rg) {
-    if (func_ov003_020c62c4(&rg->base, 2) == 0) {
+    if (BtlEnmAi_UpdateSubStagger(&rg->base, 2) == 0) {
         BtlEnm003_RG_SetState(rg, func_ov009_02120c70);
     }
 }
 
 static void func_ov009_021212a8(BtlEnm003_RG* rg) {
-    if (((s32(*)())func_ov003_020c703c)() == 0) {
+    if (((s32(*)())BtlEnmAi_UpdateSubDefeat)() == 0) {
         rg->isAlive = FALSE;
     }
 }
 
 static void func_ov009_021212c4(BtlEnm003_RG* rg) {
-    if (func_ov003_020c72b4(&rg->base, 0, 5) == 0) {
+    if (BtlEnmAi_UpdateSpecialWait(&rg->base, 0, 5) == 0) {
         BtlEnm003_RG_SetState(rg, func_ov009_02120c70);
     }
 }
@@ -272,9 +272,9 @@ static s32 BtlEnm003_RG_Init(TaskPool* pool, Task* task, void* args) {
     BtlEnm003_RG* rg = task->data;
 
     MI_CpuSet(rg, 0, sizeof(BtlEnm003_RG));
-    func_ov003_020c3efc(&rg->base, args);
-    func_ov003_020c44ac(&rg->base);
-    func_ov003_020c4b1c(&rg->base);
+    BtlEnmMgr_InitActor(&rg->base, args);
+    BtlEnmAi_LoadSubSprite(&rg->base);
+    BtlEnmAi_FacePartner(&rg->base);
     rg->base.actor.flags |= ACTOR_FLAG_NO_FLINCH;
     rg->isAlive = TRUE;
     BtlEnm003_RG_SetState(rg, func_ov009_02120c48);
@@ -305,7 +305,7 @@ static s32 BtlEnm003_RG_Update(TaskPool* pool, Task* task, void* args) {
     if (rg->unk_1CC != NULL) {
         rg->unk_1CC(rg);
     }
-    func_ov003_020c4628(&rg->base);
+    BtlEnmAi_UpdateSub(&rg->base);
     if (rg->unk_1D4 > 0) {
         rg->unk_1D4--;
         if (rg->unk_1D4 == 0) {
@@ -319,14 +319,14 @@ static s32 BtlEnm003_RG_Update(TaskPool* pool, Task* task, void* args) {
 static s32 BtlEnm003_RG_Render(TaskPool* pool, Task* task, void* args) {
     BtlEnm003_RG* rg = task->data;
 
-    func_ov003_020c4878(rg);
+    BtlEnmAi_RenderNoise(rg);
     return 1;
 }
 
 static s32 BtlEnm003_RG_Destroy(TaskPool* pool, Task* task, void* args) {
     BtlEnm003_RG* rg = task->data;
 
-    func_ov003_020c48fc(rg);
+    BtlEnmAi_ReleaseNoise(rg);
     return 1;
 }
 

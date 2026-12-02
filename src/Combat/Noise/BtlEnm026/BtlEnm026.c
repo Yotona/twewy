@@ -45,16 +45,16 @@ static char data_ov015_021283dc[20];
 
 static const BinIdentifier data_ov015_02128078;
 
-static const BinIdentifier   data_ov015_02128080;
-static const BinIdentifier   data_ov015_02128088;
-static const BinIdentifier   data_ov015_02128090;
-static const BinIdentifier   data_ov015_02128098;
-static const BinIdentifier   data_ov015_021280a0;
-static const BinIdentifier   data_ov015_021280a8;
-static const BinIdentifier   data_ov015_021280b0;
-static const BinIdentifier   data_ov015_021280b8;
-static const BinIdentifier   data_ov015_021280c0;
-static const SpriteAnimEntry data_ov015_021280c8[13];
+static const BinIdentifier    data_ov015_02128080;
+static const BinIdentifier    data_ov015_02128088;
+static const BinIdentifier    data_ov015_02128090;
+static const BinIdentifier    data_ov015_02128098;
+static const BinIdentifier    data_ov015_021280a0;
+static const BinIdentifier    data_ov015_021280a8;
+static const BinIdentifier    data_ov015_021280b0;
+static const BinIdentifier    data_ov015_021280b8;
+static const BinIdentifier    data_ov015_021280c0;
+static const BattleSpriteAnim data_ov015_021280c8[13];
 
 static const BattleSpriteDesc data_ov015_02127fd8 = {&data_ov015_02128078, data_ov015_021280c8, 0, 0x0D, 0x40};
 
@@ -96,7 +96,7 @@ static const BinIdentifier data_ov015_021280b8 = {3, data_ov015_021283a4};
 
 static const BinIdentifier data_ov015_021280c0 = {3, data_ov015_021283c0};
 
-static const SpriteAnimEntry data_ov015_021280c8[13] = {
+static const BattleSpriteAnim data_ov015_021280c8[13] = {
     {0x1, 0x3, 0x2, 0},
     {0x1, 0x3, 0x2, 1},
     {0x4, 0x6, 0x5, 0},
@@ -207,15 +207,15 @@ static void func_ov015_021256f8(BtlEnm026* data) {
     }
     BtlSprite_Release(&data->base.sprite);
     func_ov003_020ccf94(engine, &data->base.sprite, data_ov015_02128424[data_ov015_02128500.variant]);
-    func_ov003_020c4af0(&data->base);
-    if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+    BtlEnmAi_FaceTarget(&data->base);
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
         data_ov015_02128500.counter0C = data_ov015_02128500.counter0C + 1;
     }
     data->unk_1D4 = data_ov015_02128500.counter0C;
     if (data_ov015_02128198[data_ov015_02128500.variant].unk_00 != NULL) {
         data_ov015_02128198[data_ov015_02128500.variant].unk_00(data);
     }
-    if (func_ov003_020c37f8(&data->base.sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) != 0) {
         data->base.flags196.raw &= ~0x2;
     }
 }
@@ -245,7 +245,7 @@ static void func_ov015_021257f8(BtlEnm026* data) {
     }
     if (data_ov015_02128500.result10 == -1) {
         if (data_ov015_02128500.variant == 0xB) {
-            if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+            if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
                 pool = &gBattle->mainPool;
             } else {
                 pool = &gBattle->subPool;
@@ -267,7 +267,7 @@ static void func_ov015_021257f8(BtlEnm026* data) {
             gBattle->flags |= BATTLE_FLAG_SCRIPTED_GOAL_MET;
         }
     } else {
-        if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+        if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
             return;
         }
         if ((u32)(data->base.actor.pendingCommand - 1) > 1) {
@@ -286,7 +286,7 @@ static s32 func_ov015_021259f4(BtlEnm026* owner, s32 kind, void* params) {
     TaskPool*       pool;
     Enm026IconSpawn spawn;
 
-    if (func_ov003_020c37f8(&owner->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&owner->base.sprite) == 0) {
         pool = &gBattle->mainPool;
     } else {
         pool = &gBattle->subPool;
@@ -298,14 +298,14 @@ static s32 func_ov015_021259f4(BtlEnm026* owner, s32 kind, void* params) {
 }
 
 void func_ov015_02125a64(BtlEnm026* data, s32 stateFn) {
-    func_ov003_020c427c(&data->base);
+    BtlEnmAi_ResetState(&data->base);
     data->unk_1C4 = (void (*)(BtlEnm026*))stateFn;
     data->unk_1C2 = 0;
     data->unk_1C0 = 0;
 }
 
 void func_ov015_02125a8c(s32 engine, BtlEnm026* data, void* args, s32 stateFn) {
-    func_ov003_020c3efc(&data->base, args);
+    BtlEnmMgr_InitActor(&data->base, args);
     func_ov003_020ccf58(engine, &data->base);
     data->base.unk_188 = data;
     func_ov015_02125a64(data, (s32)func_ov015_02126070);
@@ -351,27 +351,27 @@ s32 func_ov015_02125b08(BtlEnm026* data) {
     if (data->unk_1C4 != NULL) {
         data->unk_1C4(data);
     }
-    if (func_ov003_020c37f8(&data->base.sprite) != 0) {
-        func_ov003_020c4628(&data->base);
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) != 0) {
+        BtlEnmAi_UpdateSub(&data->base);
     } else {
-        func_ov003_020c4668(&data->base);
+        BtlEnmAi_UpdateMain(&data->base);
     }
     func_ov003_020ccea8(&data->base.actor, &data->base.sprite);
 
     if (data->base.sprite.animTableIndex == 2) {
         if (data->base.sprite.sprite.cellIndex == 1 && data->base.sprite.sprite.frameTimer == 1 && data->unk_1D4 == 1) {
-            func_ov003_020c4cc4(&data->base, 0x27B);
+            BtlEnmAi_PlaySe(&data->base, 0x27B);
         }
     } else if (data->base.sprite.animTableIndex == 3) {
         if (data->base.sprite.sprite.cellIndex == 4 && data->base.sprite.sprite.frameTimer == 1 && data->unk_1D4 == 1) {
-            func_ov003_020c4cc4(&data->base, 0x27C);
+            BtlEnmAi_PlaySe(&data->base, 0x27C);
         }
     }
     return data->unk_1CC;
 }
 
 s32 func_ov015_02125c94(BtlEnm026* data) {
-    s32 engine = (func_ov003_020c37f8(&data->base.sprite) != 0);
+    s32 engine = (BtlEnmMgr_IsSubScreen(&data->base.sprite) != 0);
     if (data_ov015_02128500.variant == 0x11) {
         return 0;
     }
@@ -403,14 +403,14 @@ void func_ov015_02125d0c(BtlEnm026* data, s32 count, const TaskHandle* handleA, 
         blockB.unk_0C = RNG_Next(gBattle->stages[0].height >> 12) << 12;
         blockA.unk_08 = RNG_Next(gBattle->stages[1].width >> 12) << 12;
         blockA.unk_0C = RNG_Next(gBattle->stages[1].height >> 12) << 12;
-        func_ov003_020c3cec(handleA, handleB, (handleA != 0) ? &blockB : NULL, (handleB != 0) ? &blockA : NULL);
+        BtlEnmMgr_SpawnPair(handleA, handleB, (handleA != 0) ? &blockB : NULL, (handleB != 0) ? &blockA : NULL);
     }
 }
 
 void func_ov015_02125e5c(BtlEnm026* data) {
     s32 ret;
 
-    if (func_ov003_020c37f8(&data->base.sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) != 0) {
         ret = func_ov003_020ccfc8(&data->base, 4);
     } else if (data_ov015_02128500.variant != 7) {
         if (data->unk_1C0 == 0) {
@@ -430,10 +430,10 @@ void func_ov015_02125e5c(BtlEnm026* data) {
 static void func_ov015_02125f00(BtlEnm026* data) {
     s32 ret;
 
-    if (func_ov003_020c37f8(&data->base.sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->base.sprite) != 0) {
         ret = func_ov003_020ccfc8(&data->base, 4);
     } else {
-        ret = func_ov003_020c6b8c(&data->base, 7);
+        ret = BtlEnmAi_UpdateLaunch(&data->base, 7);
     }
     if (ret != 0) {
         return;
@@ -442,19 +442,19 @@ static void func_ov015_02125f00(BtlEnm026* data) {
 }
 
 void func_ov015_02125f48(BtlEnm026* data) {
-    if (func_ov003_020c5e98(&data->base) != 0) {
+    if (BtlEnmAi_UpdateWarp(&data->base) != 0) {
         return;
     }
     func_ov015_02125a64(data, (data->base.flags18C & 0x20) ? (s32)func_ov015_021260c4 : data->unk_1C8);
 }
 
 static void func_ov015_02125f80(BtlEnm026* data) {
-    if (data->base.unk_1A8 != 3 || data->unk_1E0 != -1) {
+    if (data->base.seqPhase != 3 || data->unk_1E0 != -1) {
         return;
     }
     switch (data_ov015_02128500.variant) {
         case 2:
-            if (func_ov003_020c37f8(&data->base.sprite) == 0) {
+            if (BtlEnmMgr_IsSubScreen(&data->base.sprite) == 0) {
                 data->unk_1E0 = func_ov015_021259f4(data, 0, NULL);
             }
             break;
@@ -481,13 +481,13 @@ static void func_ov015_02125f80(BtlEnm026* data) {
 }
 
 static void func_ov015_02126070(BtlEnm026* data) {
-    s32 r4 = func_ov003_020c5bfc(&data->base);
+    s32 r4 = BtlEnmAi_UpdateEntrance(&data->base);
     func_ov015_02125f80(data);
     if (r4 != 0) {
         return;
     }
     if (data_ov015_02128500.variant == 9) {
-        func_ov003_020c4cc4(&data->base, 0x281);
+        BtlEnmAi_PlaySe(&data->base, 0x281);
     }
     func_ov015_02125a64(data, data->unk_1C8);
 }
@@ -515,21 +515,21 @@ static void func_ov015_021260c4(BtlEnm026* data) {
 }
 
 static void func_ov015_02126158(BtlEnm026* data) {
-    if (func_ov003_020c6bc8(&data->base, 7) != 0) {
+    if (BtlEnmAi_UpdateHeld(&data->base, 7) != 0) {
         return;
     }
     func_ov015_02125a64(data, (s32)func_ov015_02126184);
 }
 
 static void func_ov015_02126184(BtlEnm026* data) {
-    if (func_ov003_020c6c2c(&data->base, 7) != 0) {
+    if (BtlEnmAi_UpdateThrown(&data->base, 7) != 0) {
         return;
     }
     func_ov015_02125a64(data, data->unk_1C8);
 }
 
 static void func_ov015_021261ac(BtlEnm026* data) {
-    if (func_ov003_020c72b4(&data->base, 0, 7) != 0) {
+    if (BtlEnmAi_UpdateSpecialWait(&data->base, 0, 7) != 0) {
         return;
     }
     func_ov015_02125a64(data, data->unk_1C8);

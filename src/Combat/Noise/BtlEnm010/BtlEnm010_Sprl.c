@@ -6,21 +6,21 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnm010Sprl {
-    /* 0x00 */ Ov003EnemyActor* unk_000;
-    /* 0x04 */ BattleSprite     sprite;
-    /* 0x64 */ s16              unk_064;    // launch SE played
-    /* 0x66 */ u8               unk_066[0x70 - 0x66];
-    /* 0x70 */ s32              unk_070[5]; // x of each link, head first
-    /* 0x84 */ s32              unk_084[5]; // y of each link
-    /* 0x98 */ s32              unk_098;    // z
-    /* 0x9C */ s32              unk_09C;    // spiral centre
-    /* 0xA0 */ s32              unk_0A0;
-    /* 0xA4 */ s32              unk_0A4;    // radius
-    /* 0xA8 */ s32              unk_0A8;    // radius step
-    /* 0xAC */ u16              unk_0AC;    // angle
-    /* 0xAE */ u16              unk_0AE;    // angle step
-    /* 0xB0 */ BattleAttackArgs args;       // copy of the owner's baseArgs
-} BtlEnm010Sprl;                            // Size: 0xB8
+    /* 0x00 */ BattleEnemyActor* unk_000;
+    /* 0x04 */ BattleSprite      sprite;
+    /* 0x64 */ s16               unk_064;    // launch SE played
+    /* 0x66 */ u8                unk_066[0x70 - 0x66];
+    /* 0x70 */ s32               unk_070[5]; // x of each link, head first
+    /* 0x84 */ s32               unk_084[5]; // y of each link
+    /* 0x98 */ s32               unk_098;    // z
+    /* 0x9C */ s32               unk_09C;    // spiral centre
+    /* 0xA0 */ s32               unk_0A0;
+    /* 0xA4 */ s32               unk_0A4;    // radius
+    /* 0xA8 */ s32               unk_0A8;    // radius step
+    /* 0xAC */ u16               unk_0AC;    // angle
+    /* 0xAE */ u16               unk_0AE;    // angle step
+    /* 0xB0 */ BattleAttackArgs  args;       // copy of the owner's baseArgs
+} BtlEnm010Sprl;                             // Size: 0xB8
 
 static char data_ov011_0212cc54[20];
 
@@ -35,7 +35,7 @@ static char data_ov011_0212cc54[20];
 /// `BtlHit_AttackAt` -- five arguments (r0-r3 plus one stack word), returning 1 on success.
 
 static s32 func_ov011_02128758(TaskPool* pool, Task* task, void* args, s32 stage);
-static s32 func_ov011_021287b8(BtlEnm010Sprl* data, Ov003EnemyActor** arg1);
+static s32 func_ov011_021287b8(BtlEnm010Sprl* data, BattleEnemyActor** arg1);
 static s32 func_ov011_02128b80(BtlEnm010Sprl* data);
 static s32 func_ov011_02128c30(BtlEnm010Sprl* p);
 
@@ -62,8 +62,8 @@ static char data_ov011_0212cc54[20] = {0x54, 0x73, 0x6B, 0x5F, 0x42, 0x74, 0x6C,
 /// `sp + 8` into the outgoing slot only make sense if the caller gets a pointer to a pointer.
 /// It has to be a **local** copy: address-taken on the parameter itself makes MWCC push r0-r3
 /// and the function comes out 8 bytes long.
-s32 func_ov011_02128718(Ov003EnemyActor* owner) {
-    Ov003EnemyActor* arg0;
+s32 func_ov011_02128718(BattleEnemyActor* owner) {
+    BattleEnemyActor* arg0;
 
     arg0 = owner;
     return EasyTask_CreateTask(&gBattle->mainPool, &data_ov011_0212c210, 0, 0, 0, &arg0);
@@ -105,7 +105,7 @@ static s32 func_ov011_02128758(TaskPool* pool, Task* task, void* args, s32 stage
 /// Open (51 bytes): the `+0x24`/arm block runs one register higher than the reference (chain in
 /// r1/v in r2 vs r0/r1) with the same live-value count -- the scratch rotation, not a
 /// declaration. Scoping `i` did not move it.
-static s32 func_ov011_021287b8(BtlEnm010Sprl* data, Ov003EnemyActor** arg1) {
+static s32 func_ov011_021287b8(BtlEnm010Sprl* data, BattleEnemyActor** arg1) {
     s32 v;
 
     MI_CpuSet(data, 0, 0xB8);
@@ -171,7 +171,7 @@ static s32 func_ov011_021288c8(BtlEnm010Sprl* p) {
     s32              t;
     s16              v;
 
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 0;
     }
     if (p->unk_000 != NULL && (p->unk_000->actor.flags & ACTOR_FLAG_DEFEATED) != 0) {
@@ -184,7 +184,7 @@ static s32 func_ov011_021288c8(BtlEnm010Sprl* p) {
     p->unk_084[0] = p->unk_084[0] + p->unk_0A0;
     if (p->unk_064 == 0) {
         p->unk_064 = p->unk_064 + 1;
-        if (func_ov003_020c37f8(&p->sprite) != 0) {
+        if (BtlEnmMgr_IsSubScreen(&p->sprite) != 0) {
             pan = BtlStage_ToScreenX(1, p->unk_000->actor.position.x);
         } else {
             pan = BtlStage_ToScreenX(0, p->unk_000->actor.position.x);
@@ -211,7 +211,7 @@ static s32 func_ov011_021288c8(BtlEnm010Sprl* p) {
         fx.halfDepth  = (u8)v;
         if (BtlHit_AttackAt(&fx, &p->args, p->unk_070[i], p->unk_084[i], p->unk_098) == BTL_HIT_RESULT_LANDED) {
             s32 pan;
-            if (func_ov003_020c37f8(&p->sprite) != 0) {
+            if (BtlEnmMgr_IsSubScreen(&p->sprite) != 0) {
                 pan = BtlStage_ToScreenX(1, p->unk_070[i]);
             } else {
                 pan = BtlStage_ToScreenX(0, p->unk_070[i]);

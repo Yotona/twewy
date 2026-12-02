@@ -75,7 +75,7 @@ static s32 func_ov008_020e7580(void) {
 }
 
 static void func_ov008_020e75f8(BattleSprite* cSprite, s32 variant) {
-    SpriteAnimationEx anim;
+    BattleSpriteAnimation anim;
 
     BtlSprite_InitAnim(&anim.anim, 1, &data_ov008_020e7a20);
     anim.anim.unk_18     = 2;

@@ -1,5 +1,5 @@
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlAura.h"
+#include "Battle/Tasks/BtlAura.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
 #include "Combat/Fusion/BtlFusion.h"
@@ -24,7 +24,7 @@ static const TaskStages data_ov007_020e7f70 = {
     .cleanup    = func_ov007_020e7eb0,
 };
 
-static const SpriteAnimEntry data_ov007_020e7f80[2] = {
+static const BattleSpriteAnim data_ov007_020e7f80[2] = {
     {0x10, 0x12, 0x11, 0},
     {0x10, 0x12, 0x11, 2},
 };
@@ -184,13 +184,13 @@ static void func_ov007_020e7a54(BtlAuraLast* data) {
 }
 
 static void func_ov007_020e7a8c(BtlAuraLast* data) {
-    if (gBattle->auraPass == 1) {
+    if (gBattle->auraPassRequest == 1) {
         return;
     }
-    if (gBattle->auraPass == 2) {
-        gBattle->auraPass = 0;
-        data->unk_804     = gBattle->partner->screenX << 12;
-        data->unk_808     = (gBattle->partner->screenY - 0x20) << 12;
+    if (gBattle->auraPassRequest == 2) {
+        gBattle->auraPassRequest = 0;
+        data->unk_804            = gBattle->partner->screenX << 12;
+        data->unk_808            = (gBattle->partner->screenY - 0x20) << 12;
         BtlSe_PlayAtSubX(SEIDX_SE_GREEN_LIGHT02, data->unk_804);
         gBattle->auraOnPartner = 0;
         func_ov007_020e769c(&data->unk_80C);
@@ -228,7 +228,7 @@ static void func_ov007_020e7b54(BtlAuraLast* data) {
         case 1:
             data->unk_7FC = 0;
             data->unk_800 = 1;
-            func_ov003_020974f8(posX, posY);
+            BtlAuraSub_CreateTask(posX, posY);
             gBattle->auraRate     = data->unk_80C;
             gBattle->auraOnPlayer = 1;
             func_ov007_020e764c();

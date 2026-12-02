@@ -1,9 +1,9 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Enemy/Tasks/BtlEnmShot.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
-#include "Combat/Core/CombatEnemyActor.h"
-#include "Combat/Core/CombatEnemyShot.h"
 #include "Combat/Noise/Boss01.h"
 #include "Combat/Noise/Private/Boss01.h"
 #include "EasyFade.h"
@@ -13,11 +13,11 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct Boss01_RG {
-    /* 0x000 */ Ov003EnemyActor base;
-    /* 0x1C0 */ s16             unk_1C0;
-    /* 0x1C2 */ char            unk_1C2[0x1C8 - 0x1C2];
-    /* 0x1C8 */ s16             unk_1C8;
-    /* 0x1CA */ char            unk_1CA[0x1CC - 0x1CA];
+    /* 0x000 */ BattleEnemyActor base;
+    /* 0x1C0 */ s16              unk_1C0;
+    /* 0x1C2 */ char             unk_1C2[0x1C8 - 0x1C2];
+    /* 0x1C8 */ s16              unk_1C8;
+    /* 0x1CA */ char             unk_1CA[0x1CC - 0x1CA];
     /* 0x1CC */ void (*unk_1CC)(struct Boss01_RG*);
     /* 0x1D0 */ s32 unk_1D0;
     /* 0x1D4 */ s32 unk_1D4;
@@ -57,7 +57,7 @@ static void func_ov016_02125bb8(Boss01_RG* rg) {
 }
 
 static void Boss01_RG_SetState(Boss01_RG* rg, void (*callback)(Boss01_RG*)) {
-    ((void (*)())func_ov003_020c427c)();
+    ((void (*)())BtlEnmAi_ResetState)();
     rg->unk_1CC = callback;
     rg->unk_1C8 = 0;
     rg->unk_1C0 = 0;
@@ -126,8 +126,8 @@ static void Boss01_MoveState_FlyAcross(Boss01_RG* rg) {
 
         rg->base.actor.position.y = temp_r4->position.y;
         rg->base.actor.position.z = -0x40000;
-        func_ov003_020c4c1c(&rg->base);
-        func_ov003_020c4988(&rg->base);
+        BtlEnmAi_FaceSubCentre(&rg->base);
+        BtlEnmAi_AddToSubList(&rg->base);
         if (temp_r5 != NULL) {
             rg->unk_1DC  = BtlObs_RG_CreateTask(temp_r5->unk_002, &gBattle->partner->baseArgs);
             s32 var_r0_2 = FX32_CONVERT(temp_r5->unk_76);
@@ -183,18 +183,18 @@ static void Boss01_MoveState_FlyAcross(Boss01_RG* rg) {
         var_r1_2 = -var_r1_2;
     }
     if (var_r0_6 < var_r1_2) {
-        ((s32(*)())func_ov003_020c5b0c)(232, rg);
+        ((s32(*)())BtlEnmAi_AttackCharacter)(232, rg);
     }
     Boss01_Eff_CreateTask((Boss01*)rg);
     if (Boss01_RG_IsInBounds(rg) != 0) {
-        func_ov003_020c4a34(&rg->base);
+        BtlEnmAi_RemoveFromSubList(&rg->base);
         if (EasyTask_ValidateTaskId(&gBattle->subPool, &rg->unk_1DC) != 0) {
             Boss01* temp_r0_5 = EasyTask_GetTaskData(&gBattle->subPool, rg->unk_1DC);
             if (temp_r0_5->unk_54 & 2) {
                 rg->base.unk_188 = NULL;
             } else {
                 temp_r0_5->unk_18C |= 0x1000;
-                ((s32(*)())func_ov003_020c4ff4)();
+                ((s32(*)())BtlEnmAi_DefeatSub)();
             }
         } else {
             rg->base.unk_188 = NULL;
@@ -210,20 +210,20 @@ static void Boss01_MoveState_FlyAcross(Boss01_RG* rg) {
 }
 
 static void func_ov016_021260b4(Boss01_RG* bossRG) {
-    if (((s32(*)())func_ov003_020c6f40)() == 0) {
+    if (((s32(*)())BtlEnmAi_UpdateSubDeath)() == 0) {
         bossRG->unk_1D0 = 0;
     }
 }
 
 static s32 Boss01_RG_Init(TaskPool* pool, Task* task, void* args) {
-    SpriteAnimationEx anim;
-    Boss01_RG*        bossRG = task->data;
+    BattleSpriteAnimation anim;
+    Boss01_RG*            bossRG = task->data;
 
     MI_CpuSet(bossRG, 0, sizeof(Boss01_RG));
-    func_ov003_020c3efc(&bossRG->base, args);
+    BtlEnmMgr_InitActor(&bossRG->base, args);
     func_ov016_021256c0(&anim, 1, 0);
     BtlSprite_Load(&bossRG->base.sprite, &anim);
-    func_ov003_020c4c1c(&bossRG->base);
+    BtlEnmAi_FaceSubCentre(&bossRG->base);
     bossRG->base.actor.flags |= ACTOR_FLAG_UNCLAMPED_X;
     bossRG->base.actor.zGravity   = 0;
     bossRG->base.actor.position.x = -0x80000;
@@ -238,7 +238,7 @@ static s32 Boss01_RG_Init(TaskPool* pool, Task* task, void* args) {
 static s32 Boss01_RG_Update(TaskPool* pool, Task* task, void* args) {
     Boss01_RG* bossRG = task->data;
 
-    if (func_ov003_020c3bf0(bossRG) != 0) {
+    if (BtlEnmMgr_IsPausedForSpecial(bossRG) != 0) {
         return 1;
     }
 
@@ -274,7 +274,7 @@ static s32 Boss01_RG_Destroy(TaskPool* pool, Task* task, void* args) {
     Boss01_RG* bossRG = task->data;
 
     BtlSprite_Release(&bossRG->base.sprite);
-    func_ov003_020c4a34(&bossRG->base);
+    BtlEnmAi_RemoveFromSubList(&bossRG->base);
     return 1;
 }
 

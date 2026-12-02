@@ -13,28 +13,28 @@ typedef struct BtlEnm010Shot {
 } BtlEnm010Shot;           // Size: 0x10
 
 typedef struct BtlEnm010SingleShot {
-    /* 0x00 */ Ov003EnemyActor* unk_000;
-    /* 0x04 */ BattleSprite     sprite;
-    /* 0x64 */ s16              unk_064; // launch SE played
-    /* 0x66 */ u16              unk_066;
-    /* 0x68 */ BtlEnm010Shot    shot[3];
-    /* 0x98 */ s32              unk_098; // owner x at launch
-    /* 0x9C */ s32              unk_09C; // origin
-    /* 0xA0 */ s32              unk_0A0;
-    /* 0xA4 */ s32              unk_0A4;
-    /* 0xA8 */ s16              unk_0A8; // launch delay
-    /* 0xAA */ u16              unk_0AA; // heading
-    /* 0xAC */ BattleAttackArgs args;    // copy of the owner's baseArgs
-} BtlEnm010SingleShot;                   // Size: 0xB4
+    /* 0x00 */ BattleEnemyActor* unk_000;
+    /* 0x04 */ BattleSprite      sprite;
+    /* 0x64 */ s16               unk_064; // launch SE played
+    /* 0x66 */ u16               unk_066;
+    /* 0x68 */ BtlEnm010Shot     shot[3];
+    /* 0x98 */ s32               unk_098; // owner x at launch
+    /* 0x9C */ s32               unk_09C; // origin
+    /* 0xA0 */ s32               unk_0A0;
+    /* 0xA4 */ s32               unk_0A4;
+    /* 0xA8 */ s16               unk_0A8; // launch delay
+    /* 0xAA */ u16               unk_0AA; // heading
+    /* 0xAC */ BattleAttackArgs  args;    // copy of the owner's baseArgs
+} BtlEnm010SingleShot;                    // Size: 0xB4
 
 typedef struct BtlEnm010SingleShotArgs {
-    /* 0x00 */ Ov003EnemyActor* field_00;
-    /* 0x04 */ s32              field_04; // offset from the owner
-    /* 0x08 */ s32              field_08;
-    /* 0x0C */ s32              field_0C;
-    /* 0x10 */ s32              field_10; // speed
-    /* 0x14 */ u16              field_14; // heading
-    /* 0x16 */ s16              field_16; // launch delay
+    /* 0x00 */ BattleEnemyActor* field_00;
+    /* 0x04 */ s32               field_04; // offset from the owner
+    /* 0x08 */ s32               field_08;
+    /* 0x0C */ s32               field_0C;
+    /* 0x10 */ s32               field_10; // speed
+    /* 0x14 */ u16               field_14; // heading
+    /* 0x16 */ s16               field_16; // launch delay
 } BtlEnm010SingleShotArgs;
 
 static char data_ov011_0212cc38[28];
@@ -55,11 +55,11 @@ static const s32 data_ov011_0212c204[3] = {4096, 3277, 2458};
 static char data_ov011_0212cc38[28] = {0x54, 0x73, 0x6B, 0x5F, 0x42, 0x74, 0x6C, 0x45, 0x6E, 0x6D, 0x30, 0x31, 0x30, 0x5F,
                                        0x53, 0x69, 0x6E, 0x67, 0x6C, 0x65, 0x53, 0x68, 0x6F, 0x74, 0x00, 0x00, 0x00, 0x00};
 
-s32 func_ov011_021282b8(Ov003EnemyActor* owner, s32 arg1, s32 arg2, s32 arg3, u16 arg4, s32 arg5, s16 arg6) {
+s32 func_ov011_021282b8(BattleEnemyActor* owner, s32 arg1, s32 arg2, s32 arg3, u16 arg4, s32 arg5, s16 arg6) {
     BtlEnm010SingleShotArgs t;
     TaskPool*               pool;
 
-    if (func_ov003_020c37f8(&owner->sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&owner->sprite) == 0) {
         pool = &gBattle->mainPool;
     } else {
         pool = &gBattle->subPool;
@@ -98,9 +98,9 @@ static s32 func_ov011_02128348(TaskPool* pool, Task* task, void* args, s32 stage
 }
 
 static s32 func_ov011_021283a8(BtlEnm010SingleShot* data, BtlEnm010SingleShotArgs* arg1) {
-    s32              i;
-    s32              v;
-    Ov003EnemyActor* o;
+    s32               i;
+    s32               v;
+    BattleEnemyActor* o;
 
     MI_CpuSet(data, 0, 0xB4);
     func_ov011_021258b4(arg1->field_00->sprite.sprite.bits_0_1, &data->sprite, 2);
@@ -135,14 +135,14 @@ static s32 func_ov011_021284bc(BtlEnm010SingleShot* p) {
     BtlEnm010Shot* rec;
 
     r = 0;
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return r;
     }
     if (p->unk_000 != NULL && (p->unk_000->actor.flags & ACTOR_FLAG_DEFEATED) != 0) {
         return r;
     }
     BtlSprite_Update(&p->sprite);
-    if (func_ov003_020c37f8(&p->sprite) != 0) {
+    if (BtlEnmMgr_IsSubScreen(&p->sprite) != 0) {
         mode = 1;
         id   = 0x5C;
         pan  = BtlStage_ToScreenX(mode, p->unk_098);

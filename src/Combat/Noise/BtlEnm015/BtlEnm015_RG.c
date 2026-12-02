@@ -14,13 +14,13 @@ static void func_ov013_02126ab0(BtlEnm015* arg0) {
     switch (arg0->unk_1C2) {
         case 0:
             BtlSprite_SetAnimFromTable(&arg0->base.sprite, 0, 0);
-            func_ov003_020c4ee0(&arg0->base);
+            BtlEnmAi_ReleaseSubAttackSlot(&arg0->base);
             arg0->unk_1C2 = arg0->unk_1C2 + 1;
             arg0->unk_1C0 = RNG_Next(0x3C) + 0x3C;
             break;
 
         case 1:
-            func_ov013_02125a04(arg0, (s32)func_ov013_02126c64, (s32)func_ov013_02126b30, arg0->base.unk_1A2);
+            func_ov013_02125a04(arg0, (s32)func_ov013_02126c64, (s32)func_ov013_02126b30, arg0->base.subAttackChance);
             break;
     }
 }
@@ -30,7 +30,7 @@ static void func_ov013_02126b30(BtlEnm015* arg0) {
 
     switch (arg0->unk_1C2) {
         case 0:
-            if (func_ov003_020c6230(&arg0->base) != 0) {
+            if (BtlEnmAi_UpdateFlash(&arg0->base) != 0) {
                 return;
             }
             arg0->unk_1C2 = arg0->unk_1C2 + 1;
@@ -39,7 +39,7 @@ static void func_ov013_02126b30(BtlEnm015* arg0) {
 
         case 1:
             BtlSprite_SetAnimFromTable(&arg0->base.sprite, 7, 1);
-            func_ov003_020c4cc4(&arg0->base, 0x220);
+            BtlEnmAi_PlaySe(&arg0->base, 0x220);
             arg0->unk_1C2 = arg0->unk_1C2 + 1;
             arg0->unk_1C0 = 0;
             break;
@@ -49,7 +49,7 @@ static void func_ov013_02126b30(BtlEnm015* arg0) {
                 return;
             }
             BtlSprite_SetAnimFromTable(&arg0->base.sprite, 8, 1);
-            func_ov003_020c4cc4(&arg0->base, 0x226);
+            BtlEnmAi_PlaySe(&arg0->base, 0x226);
             func_ov013_021257a4(arg0, 0);
             BtlHit_Stagger(BATTLE_SIDE_PARTNER, partner, 0);
             func_ov013_02125838(arg0);
@@ -71,7 +71,7 @@ static void func_ov013_02126c64(BtlEnm015* arg0) {
 
     switch (arg0->unk_1C2) {
         case 0:
-            if (func_ov003_020c6230(&arg0->base) != 0) {
+            if (BtlEnmAi_UpdateFlash(&arg0->base) != 0) {
                 return;
             }
             arg0->unk_1C2 = arg0->unk_1C2 + 1;
@@ -91,18 +91,18 @@ static void func_ov013_02126c64(BtlEnm015* arg0) {
             s32 h;
 
             if (arg0->unk_1C0 == 0) {
-                func_ov003_020c4cc4(&arg0->base, 0x220);
+                BtlEnmAi_PlaySe(&arg0->base, 0x220);
             }
             if (arg0->unk_1C0 == 0x2B) {
                 func_ov013_021256f0(arg0, 1, arg0->unk_1DC, arg0->unk_1E0, arg0->unk_1E4);
             }
             if (arg0->unk_1C0 == 0x2C) {
-                func_ov003_020c4cc4(&arg0->base, 0x224);
+                BtlEnmAi_PlaySe(&arg0->base, 0x224);
                 h = BtlHit_GetAttackInfo(0x8B);
                 if (BtlHit_AttackAt(h, &arg0->base.actor.baseArgs, arg0->unk_1DC, arg0->unk_1E0, arg0->unk_1E4) ==
                     BTL_HIT_RESULT_LANDED)
                 {
-                    func_ov003_020c4cc4(&arg0->base, 0x225);
+                    BtlEnmAi_PlaySe(&arg0->base, 0x225);
                 }
             }
             arg0->unk_1C0 = arg0->unk_1C0 + 1;
@@ -127,11 +127,11 @@ static s32 func_ov013_02126dd8(TaskPool* pool, Task* task, void* args, s32 stage
             MI_CpuSet(data, 0, 0x1E8);
             func_ov013_02125b8c(1, data, (s32)args, (s32)func_ov013_02126ab0);
             func_ov013_02125b64(data, (s32)func_ov013_02125e90);
-            data->base.unk_1AC          = func_ov003_020ccedc(1) >> 2;
-            data->base.actor.position.x = data->base.unk_1AC;
-            data->base.unk_1B0          = (func_ov003_020ccefc(1) >> 1) + 1;
-            data->base.actor.position.y = data->base.unk_1B0;
-            data->base.unk_1B4          = 0;
+            data->base.homeX            = func_ov003_020ccedc(1) >> 2;
+            data->base.actor.position.x = data->base.homeX;
+            data->base.homeY            = (func_ov003_020ccefc(1) >> 1) + 1;
+            data->base.actor.position.y = data->base.homeY;
+            data->base.homeZ            = 0;
             data->base.actor.position.z = 0;
             partner                     = gBattle->partner;
             x                           = (func_ov003_020ccedc(1) >> 1) + 0x40000;
@@ -150,7 +150,7 @@ static s32 func_ov013_02126dd8(TaskPool* pool, Task* task, void* args, s32 stage
             break;
 
         case 3:
-            func_ov003_020c48fc(data);
+            BtlEnmAi_ReleaseNoise(data);
             break;
     }
     return ret;

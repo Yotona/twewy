@@ -6,12 +6,12 @@
 #include "SpriteMgr.h"
 
 /// One animation of a battle sprite: the pack entries of the sprite's file it is drawn from.
-typedef struct SpriteAnimEntry {
+typedef struct BattleSpriteAnim {
     u16 charDataIndex; // char data entry
     u16 animDataIndex; // animation data entry
     u16 cellDataIndex; // cell table entry
     s16 animIndex;     // animation within the animation data
-} SpriteAnimEntry;
+} BattleSpriteAnim;
 
 typedef enum BattleSpriteFlags {
     BTL_SPRITE_FLAG_FLIPPED       = (1 << 0),  // facing mirrored: OAM h-flip, negated affine scaleX
@@ -31,7 +31,7 @@ typedef enum BattleSpritePaletteMode {
 /// A sprite drawn in battle: actors, effects, shots and the HUD.
 typedef struct {
     /* 0x00 */ Sprite                 sprite;
-    /* 0x40 */ SpriteAnimEntry*       animTable;         // animations for BtlSprite_SetAnimFromTable, NULL for direct loads
+    /* 0x40 */ BattleSpriteAnim*      animTable;         // animations for BtlSprite_SetAnimFromTable, NULL for direct loads
     /* 0x44 */ s16                    animTableIndex;    // animation being shown, -1 = none yet
     /* 0x46 */ u16                    flags;             // BattleSpriteFlags
     /* 0x48 */ s32                    sortKey;           // frame info sortKey: lower draws in front, -1 = unsorted
@@ -44,17 +44,17 @@ typedef struct {
 
 /// Load arguments of a battle sprite.
 typedef struct {
-    SpriteAnimation        anim;
-    const SpriteAnimEntry* animTable; // 0x2C, becomes BattleSprite.animTable
-} SpriteAnimationEx;
+    SpriteAnimation         anim;
+    const BattleSpriteAnim* animTable; // 0x2C, becomes BattleSprite.animTable
+} BattleSpriteAnimation;
 
 /// Which file, animation table, first animation and palette a battle sprite is loaded from
 typedef struct BattleSpriteDesc {
-    /* 0x0 */ const BinIdentifier*   iden;
-    /* 0x4 */ const SpriteAnimEntry* table;
-    /* 0x8 */ u16                    entry;        // first animation
-    /* 0xA */ u16                    paletteEntry; // palette data entry
-    /* 0xC */ u16                    charTiles;    // char VRAM to reserve, in 32-byte units
+    /* 0x0 */ const BinIdentifier*    iden;
+    /* 0x4 */ const BattleSpriteAnim* table;
+    /* 0x8 */ u16                     entry;        // first animation
+    /* 0xA */ u16                     paletteEntry; // palette data entry
+    /* 0xC */ u16                     charTiles;    // char VRAM to reserve, in 32-byte units
 } BattleSpriteDesc;
 
 /**
@@ -180,7 +180,7 @@ void BtlSprite_InitAnim(SpriteAnimation* anim, DisplayEngine engine, const BinId
  * @param anim The load arguments; its owner is set to `cSprite` and its animTable becomes the sprite's
  * @return 1 on success; 0 on failure, with BTL_SPRITE_FLAG_LOAD_FAILED set
  */
-s32 BtlSprite_Load(BattleSprite* cSprite, SpriteAnimationEx* anim);
+s32 BtlSprite_Load(BattleSprite* cSprite, BattleSpriteAnimation* anim);
 
 /**
  * @brief Loads a sprite whose animations come from an animation table
@@ -198,7 +198,7 @@ s32 BtlSprite_Load(BattleSprite* cSprite, SpriteAnimationEx* anim);
  * @return 1 on success; 0 on failure, with BTL_SPRITE_FLAG_LOAD_FAILED set
  */
 s32 BtlSprite_LoadFromTable(DisplayEngine engine, BattleSprite* cSprite, const BinIdentifier* iden,
-                            const SpriteAnimEntry* table, u16 entry, u16 paletteEntry, u16 charTiles);
+                            const BattleSpriteAnim* table, u16 entry, u16 paletteEntry, u16 charTiles);
 
 /**
  * @brief Loads a sprite with all its char data at once and no animation table
@@ -217,8 +217,8 @@ s32 BtlSprite_LoadFromTable(DisplayEngine engine, BattleSprite* cSprite, const B
 void BtlSprite_LoadDirect(DisplayEngine engine, BattleSprite* cSprite, const BinIdentifier* iden, s32 charEntry, u16 animEntry,
                           u16 cellEntry, u16 paletteEntry, u16 animIndex);
 
-#define BtlSprite_LoadFromTableNoProto                                                                                   \
-    ((void (*)(s32, BattleSprite*, const BinIdentifier*, const SpriteAnimEntry*, s32, s32, s32))BtlSprite_LoadFromTable)
+#define BtlSprite_LoadFromTableNoProto                                                                                    \
+    ((void (*)(s32, BattleSprite*, const BinIdentifier*, const BattleSpriteAnim*, s32, s32, s32))BtlSprite_LoadFromTable)
 
 #define BtlSprite_LoadDirectNoProto                                                                     \
     ((void (*)(s32, BattleSprite*, const BinIdentifier*, s32, s32, s32, s32, s32))BtlSprite_LoadDirect)

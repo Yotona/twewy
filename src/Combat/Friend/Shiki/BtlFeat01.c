@@ -1,6 +1,6 @@
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlFeat.h"
-#include "Combat/Core/BtlSpecial.h"
+#include "Battle/Tasks/BtlCutIn.h"
+#include "Battle/Tasks/BtlFeat.h"
 #include "Combat/Core/Combat.h"
 #include "Combat/Core/CombatApi.h"
 #include "EasyFade.h"
@@ -239,9 +239,9 @@ s32 func_ov004_020ecb44(BtlFeat01* feat) {
 
     feat->unk_11A = RNG_Next(10);
     if (feat->unk_10E == 5) {
-        func_ov003_020bc690(4, 47, 345);
-        func_ov003_020bce18(0, 0, 1, 218);
-        func_ov003_020bce18(1, 0, 1, 218);
+        BtlFeat_SplashEnm_Spawn(4, 47, 345);
+        BtlFeat_SplashBg_Spawn(0, 0, 1, 218);
+        BtlFeat_SplashBg_Spawn(1, 0, 1, 218);
     }
     if (feat->unk_10E == 20) {
         BtlFeat01_BigMulti_CreateTask(0);

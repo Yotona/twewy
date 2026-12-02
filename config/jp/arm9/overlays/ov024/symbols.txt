@@ -157,7 +157,7 @@ data_ov024_020f6e9c kind:data(any) addr:0x020f6e9c
 data_ov024_020f6f5c kind:data(any) addr:0x020f6f5c
 data_ov024_020f6f5e kind:data(any) addr:0x020f6f5e
 data_ov024_020f6f60 kind:data(any) addr:0x020f6f60
-data_ov024_020f701c kind:data(any) addr:0x020f701c ambiguous
+Tsk_BtlFeat30 kind:data(any) addr:0x020f701c ambiguous
 data_ov024_020f7040 kind:data(any) addr:0x020f7040
 data_ov024_020f704c kind:data(any) addr:0x020f704c
 data_ov024_020f7060 kind:data(any) addr:0x020f7060

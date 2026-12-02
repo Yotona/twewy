@@ -41,7 +41,7 @@ typedef struct {
 
 static s32 BtlCard_Esp_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const SpriteAnimEntry data_ov004_020f0290[25] = {
+static const BattleSpriteAnim data_ov004_020f0290[25] = {
     {1, 3, 2,  0},
     {1, 3, 2, 24},
     {1, 3, 2,  2},
@@ -72,7 +72,7 @@ static const SpriteAnimEntry data_ov004_020f0290[25] = {
 const TaskHandle Tsk_BtlCard_Esp = {"Tsk_BtlCard_Esp", BtlCard_Esp_RunTask, 0x35C};
 
 static void func_ov004_020eac00(BattleSprite* arg0, s32 arg1, s32 arg2) {
-    SpriteAnimationEx anim;
+    BattleSpriteAnimation anim;
 
     BtlSprite_InitAnim(&anim.anim, 1, &Iden_BtlCmd);
     anim.anim.bits_10_11 = 1;

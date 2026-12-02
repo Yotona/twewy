@@ -8,10 +8,10 @@
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlStage.h"
 #include "Battle/Core/BtlTouch.h"
-#include "Combat/Core/CombatAbility.h"
-#include "Combat/Core/CombatEnemyActor.h"
-#include "Combat/Core/CombatMic.h"
-#include "Combat/Core/CombatPsych.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Psych/BtlAbility.h"
+#include "Battle/Psych/BtlMic.h"
+#include "Battle/Psych/BtlPsyMgr.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
@@ -87,92 +87,92 @@ typedef enum {
 /// The battle's shared state: task pools, the team, the enemy lists and the battle's progress. Allocated by
 /// `BtlMgr` for each battle; see `gBattle`.
 typedef struct Battle {
-    /* 0x00000 */ TaskPool          mainPool; // the player and the main screen's actors, paused by hit stop
-    /* 0x00080 */ Heap              mainHeap;
-    /* 0x0008C */ u8                mainHeapData[0x8000];
-    /* 0x0808C */ TaskPool          subPool; // the partner and the sub screen's actors, paused by hit stop
-    /* 0x0810C */ Heap              subHeap;
-    /* 0x08118 */ u8                subHeapData[0x8000];
-    /* 0x10118 */ TaskPool          commonPool; // fields, the interface, auras and phase banners
-    /* 0x10198 */ Heap              commonHeap;
-    /* 0x101A4 */ u8                commonHeapData[0x10000];
-    /* 0x201A4 */ TaskPool          psychPool; // psych effects
-    /* 0x20224 */ Heap              psychHeap;
-    /* 0x20230 */ u8                psychHeapData[0x14000];
-    /* 0x34230 */ TaskPool          specialPool; // fusion, special attacks and boss finales
-    /* 0x342B0 */ Heap              specialHeap;
-    /* 0x342BC */ u8                specialHeapData[0x8000];
-    /* 0x3C2BC */ TaskPool          controlPool; // touch input, the pause menu and the game over; always runs
-    /* 0x3C33C */ Heap              controlHeap;
-    /* 0x3C348 */ u8                controlHeapData[0x1000];
-    /* 0x3D348 */ PaletteResource*  menuPalettes[2]; // battle interface palettes, per display engine
-    /* 0x3D350 */ Data*             menuData;        // the `Iden_BtlMenu` pack
-    /* 0x3D354 */ Data*             effectData;      // the `Iden_BtlEffect` pack
-    /* 0x3D358 */ Ov003EffectSlots  effectSlots;
-    /* 0x3D370 */ BattleTouch       touchWork;
-    /* 0x3D3CC */ BattleAttackQueue attackQueue;
-    /* 0x3D4BC */ Ov003TouchEvent   touchEvents[14];
-    /* 0x3D75C */ u8                unk_3D75C[4];
-    /* 0x3D760 */ BtlMicInput       microphone;
-    /* 0x3D7A4 */ u8                unk_3D7A4[0x3D7C0 - 0x3D7A4];
-    /* 0x3D7C0 */ BattleStage       stages[2];     // [0] main engine, [1] sub engine
-    /* 0x3D870 */ s32               bgmHandle;     // sound handle of the battle music
-    /* 0x3D874 */ u8                state;         // BattleState
-    /* 0x3D875 */ u8                goal;          // BattleGoal
-    /* 0x3D876 */ char              unk_3D876[0x2];
-    /* 0x3D878 */ u32               flags;         // BattleFlags
-    /* 0x3D87C */ s32               paused;        // the pause menu is open
-    /* 0x3D880 */ s32               lrHeld;        // L or R was held last frame
-    /* 0x3D884 */ s32               specialFreeze; // special attack or boss finale: other pools stop
-    /* 0x3D888 */ s32               unk3D888;
-    /* 0x3D88C */ s8                chainIndex;    // battle index within the chain, 0-based
-    /* 0x3D88D */ u8                partnerId;     // PARTNER_*, 3 = none, 4 = the final battle
-    /* 0x3D88E */ u16               encounterId;   // encounter of the current battle
-    /* 0x3D890 */ u8                musicId;       // battle track index
-    /* 0x3D892 */ s16               dropRate;
-    /* 0x3D894 */ s16               moveSpeed;     // the player's movement speed, percent
-    /* 0x3D896 */ s16               partnerSync;   // the partner's sync rate
-    /* 0x3D898 */ BattleActor*      player;        // Neku (BtlPlayer00), on the main engine
-    /* 0x3D89C */ BattleActor*      partner;       // the partner, on the sub engine
-    /* 0x3D8A0 */ void*             lockOnTarget;  // the enemy the target marker follows
-    /* 0x3D8A4 */ BattleList        enemiesMain;   // enemies on the main screen, attacked by the player
-    /* 0x3D8AC */ BattleList        enemiesSub;    // enemies on the sub screen, attacked by the partner
-    /* 0x3D8B4 */ BattleList        obsList;       // field objects (BattleObsActor)
-    /* 0x3D8BC */ BattleList        unk3D8BC;
-    /* 0x3D8C4 */ u16               touchActorCount;
-    /* 0x3D8C6 */ u8                unk_3D8C6[0x2];
-    /* 0x3D8C8 */ s32               unk3D8C8;
-    /* 0x3D8CC */ s32               unk3D8CC;
-    /* 0x3D8D0 */ s16               teamHp;              // HP shared by the player and the partner
-    /* 0x3D8D2 */ s16               teamMaxHp;
-    /* 0x3D8D4 */ s16               partnerDamage;       // team HP lost to hits on the partner
-    /* 0x3D8D6 */ s16               playerDamage;        // team HP lost to hits on the player
-    /* 0x3D8D8 */ s16               bossHp;              // HP shared by the parts of a boss (ACTOR_FLAG_BOSS_GAUGE_HP)
-    /* 0x3D8DA */ s16               bossMaxHp;
-    /* 0x3D8DC */ s16               bossDamageByPartner; // boss HP taken by the partner's attacks
-    /* 0x3D8DE */ s16               bossDamageByPlayer;  // boss HP taken by the player's attacks
-    /* 0x3D8E0 */ s32               unk3D8E0;
-    /* 0x3D8E4 */ BattleCmdQueue*   cmdQueue;
-    /* 0x3D8E8 */ BattleCmdDeck*    cmdDeck;
-    /* 0x3D8EC */ u8                auraPass;      // finisher's aura pass: 1 = to the partner, 2 = to the player
-    /* 0x3D8ED */ s8                auraPasses;
-    /* 0x3D8EE */ s16               auraRate;      // damage multiplier of the aura, percent
-    /* 0x3D8F0 */ s32               auraOnPartner; // the partner holds the aura
-    /* 0x3D8F4 */ s32               auraOnPlayer;  // the player holds the aura
-    /* 0x3D8F8 */ s16               comboCount;
-    /* 0x3D8FA */ s16               techBonus;
-    /* 0x3D8FC */ s8                popupCountMain; // live message popups, main screen
-    /* 0x3D8FD */ s8                popupCountSub;  // live message popups, sub screen
-    /* 0x3D8FE */ u8                unk3D8FE;
-    /* 0x3D8FF */ u8                unk3D8FF;
-    /* 0x3D900 */ u16               unk3D900;
-    /* 0x3D902 */ u16               unk3D902;
-    /* 0x3D904 */ s16               hitStopMain;     // frames the main screen tasks stay frozen
-    /* 0x3D906 */ s16               hitStopMainNext; // hit stop to apply to the main screen next frame
-    /* 0x3D908 */ s16               hitStopSub;      // frames the sub screen tasks stay frozen
-    /* 0x3D90A */ s16               hitStopSubNext;  // hit stop to apply to the sub screen next frame
-    /* 0x3D90C */ s32               unk3D90C;
-} Battle;                                            // Size: 0x3D910
+    /* 0x00000 */ TaskPool            mainPool; // the player and the main screen's actors, paused by hit stop
+    /* 0x00080 */ Heap                mainHeap;
+    /* 0x0008C */ u8                  mainHeapData[0x8000];
+    /* 0x0808C */ TaskPool            subPool; // the partner and the sub screen's actors, paused by hit stop
+    /* 0x0810C */ Heap                subHeap;
+    /* 0x08118 */ u8                  subHeapData[0x8000];
+    /* 0x10118 */ TaskPool            commonPool; // fields, the interface, auras and phase banners
+    /* 0x10198 */ Heap                commonHeap;
+    /* 0x101A4 */ u8                  commonHeapData[0x10000];
+    /* 0x201A4 */ TaskPool            psychPool; // psych effects
+    /* 0x20224 */ Heap                psychHeap;
+    /* 0x20230 */ u8                  psychHeapData[0x14000];
+    /* 0x34230 */ TaskPool            specialPool; // fusion, special attacks and boss finales
+    /* 0x342B0 */ Heap                specialHeap;
+    /* 0x342BC */ u8                  specialHeapData[0x8000];
+    /* 0x3C2BC */ TaskPool            controlPool; // touch input, the pause menu and the game over; always runs
+    /* 0x3C33C */ Heap                controlHeap;
+    /* 0x3C348 */ u8                  controlHeapData[0x1000];
+    /* 0x3D348 */ PaletteResource*    menuPalettes[2]; // battle interface palettes, per display engine
+    /* 0x3D350 */ Data*               menuData;        // the `Iden_BtlMenu` pack
+    /* 0x3D354 */ Data*               effectData;      // the `Iden_BtlEffect` pack
+    /* 0x3D358 */ BattlePsychAbsorber psychAbsorber;
+    /* 0x3D370 */ BattleTouch         touchWork;
+    /* 0x3D3CC */ BattleAttackQueue   attackQueue;
+    /* 0x3D4BC */ BattleActiveAbility abilities[14]; // threads and pins in effect
+    /* 0x3D75C */ u8                  unk_3D75C[4];
+    /* 0x3D760 */ BtlMicInput         microphone;
+    /* 0x3D7A4 */ u8                  unk_3D7A4[0x3D7C0 - 0x3D7A4];
+    /* 0x3D7C0 */ BattleStage         stages[2];     // [0] main engine, [1] sub engine
+    /* 0x3D870 */ s32                 bgmHandle;     // sound handle of the battle music
+    /* 0x3D874 */ u8                  state;         // BattleState
+    /* 0x3D875 */ u8                  goal;          // BattleGoal
+    /* 0x3D876 */ char                unk_3D876[0x2];
+    /* 0x3D878 */ u32                 flags;         // BattleFlags
+    /* 0x3D87C */ s32                 paused;        // the pause menu is open
+    /* 0x3D880 */ s32                 lrHeld;        // L or R was held last frame
+    /* 0x3D884 */ s32                 specialFreeze; // special attack or boss finale: other pools stop
+    /* 0x3D888 */ s32                 unk3D888;
+    /* 0x3D88C */ s8                  chainIndex;    // battle index within the chain, 0-based
+    /* 0x3D88D */ u8                  partnerId;     // PARTNER_*, 3 = none, 4 = the final battle
+    /* 0x3D88E */ u16                 encounterId;   // encounter of the current battle
+    /* 0x3D890 */ u8                  musicId;       // battle track index
+    /* 0x3D892 */ s16                 dropRate;
+    /* 0x3D894 */ s16                 moveSpeed;     // the player's movement speed, percent
+    /* 0x3D896 */ s16                 partnerSync;   // the partner's sync rate
+    /* 0x3D898 */ BattleActor*        player;        // Neku (BtlPlayer00), on the main engine
+    /* 0x3D89C */ BattleActor*        partner;       // the partner, on the sub engine
+    /* 0x3D8A0 */ void*               lockOnTarget;  // the enemy the target marker follows
+    /* 0x3D8A4 */ BattleList          enemiesMain;   // enemies on the main screen, attacked by the player
+    /* 0x3D8AC */ BattleList          enemiesSub;    // enemies on the sub screen, attacked by the partner
+    /* 0x3D8B4 */ BattleList          obsList;       // field objects (BattleObsActor)
+    /* 0x3D8BC */ BattleList          badges;        // badge touch actors (BattleBadgeActor)
+    /* 0x3D8C4 */ u16                 touchActorCount;
+    /* 0x3D8C6 */ u8                  unk_3D8C6[0x2];
+    /* 0x3D8C8 */ s32                 psychCasting;
+    /* 0x3D8CC */ s32                 psychFacingX;
+    /* 0x3D8D0 */ s16                 teamHp;              // HP shared by the player and the partner
+    /* 0x3D8D2 */ s16                 teamMaxHp;
+    /* 0x3D8D4 */ s16                 partnerDamage;       // team HP lost to hits on the partner
+    /* 0x3D8D6 */ s16                 playerDamage;        // team HP lost to hits on the player
+    /* 0x3D8D8 */ s16                 bossHp;              // HP shared by the parts of a boss (ACTOR_FLAG_BOSS_GAUGE_HP)
+    /* 0x3D8DA */ s16                 bossMaxHp;
+    /* 0x3D8DC */ s16                 bossDamageByPartner; // boss HP taken by the partner's attacks
+    /* 0x3D8DE */ s16                 bossDamageByPlayer;  // boss HP taken by the player's attacks
+    /* 0x3D8E0 */ s32                 cmdCancelRequest;    // set by the partner to end the current command chain
+    /* 0x3D8E4 */ BattleCmdQueue*     cmdQueue;
+    /* 0x3D8E8 */ BattleCmdDeck*      cmdDeck;
+    /* 0x3D8EC */ u8  auraPassRequest; // a finisher asks to pass the aura: 1 = to the partner, 2 = to the player
+    /* 0x3D8ED */ s8  auraPasses;      // passes in the current aura chain
+    /* 0x3D8EE */ s16 auraRate;        // multiplier of the aura holder's finishers, percent; 100 = no aura
+    /* 0x3D8F0 */ s32 auraOnPartner;   // the partner holds the aura
+    /* 0x3D8F4 */ s32 auraOnPlayer;    // the player holds the aura
+    /* 0x3D8F8 */ s16 comboCount;
+    /* 0x3D8FA */ s16 techBonus;
+    /* 0x3D8FC */ s8  popupCountMain;  // live message popups, main screen
+    /* 0x3D8FD */ s8  popupCountSub;   // live message popups, sub screen
+    /* 0x3D8FE */ s8  liveEffectsMain; // generic and hit effects alive on the main screen (at most 10)
+    /* 0x3D8FF */ s8  liveEffectsSub;  // generic and hit effects alive on the sub screen (at most 10)
+    /* 0x3D900 */ s16 shownRateMain;   // light puck rate the main screen's rate popup last showed
+    /* 0x3D902 */ s16 shownRateSub;    // light puck rate the sub screen's rate popup last showed
+    /* 0x3D904 */ s16 hitStopMain;     // frames the main screen tasks stay frozen
+    /* 0x3D906 */ s16 hitStopMainNext; // hit stop to apply to the main screen next frame
+    /* 0x3D908 */ s16 hitStopSub;      // frames the sub screen tasks stay frozen
+    /* 0x3D90A */ s16 hitStopSubNext;  // hit stop to apply to the sub screen next frame
+    /* 0x3D90C */ s32 unk3D90C;
+} Battle;                              // Size: 0x3D910
 
 /// The battle's graphics packs.
 extern const BinIdentifier Iden_BtlPly00;   // the player
@@ -250,7 +250,7 @@ BOOL BtlMgr_IsStageFrozen(u16 stage);
  * @param airborne TRUE to look only at enemies at least 64 pixels up, FALSE only at the others
  * @return The enemy, or NULL if there is none
  */
-Ov003EnemyActor* BtlMgr_FindFarthestTarget(s32 x, s32 side, s32 airborne);
+BattleEnemyActor* BtlMgr_FindFarthestTarget(s32 x, s32 side, s32 airborne);
 
 /**
  * @brief Awards experience to the team, raised by ability 0x1C, unless ability 0x1F blocks it
@@ -355,7 +355,7 @@ void BtlMgr_AddUnitHp(s32 side, BattleActor* actor, s16 delta);
  * @param side 0 = right of the sub screen's centre, otherwise left of it
  * @return TRUE if it is not defeated or intangible and is on that side
  */
-BOOL BtlMgr_IsTargetOnSide(Ov003EnemyActor* unit, s32 side);
+BOOL BtlMgr_IsTargetOnSide(BattleEnemyActor* unit, s32 side);
 
 /**
  * @brief Finds the sub-screen enemy nearest a position on one side of the partner's field, within 256 pixels
@@ -365,7 +365,7 @@ BOOL BtlMgr_IsTargetOnSide(Ov003EnemyActor* unit, s32 side);
  * @param airborne TRUE to look only at enemies at least 64 pixels up, FALSE only at the others
  * @return The enemy, or NULL if there is none
  */
-Ov003EnemyActor* BtlMgr_FindNearestTarget(s32 x, s32 side, s32 airborne);
+BattleEnemyActor* BtlMgr_FindNearestTarget(s32 x, s32 side, s32 airborne);
 
 /**
  * @brief The battle overlay's process callback (Init, Main, Exit)

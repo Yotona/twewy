@@ -5,10 +5,10 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnm010Rnge {
-    /* 0x00 */ BattleSprite     sprite;
-    /* 0x60 */ Ov003EnemyActor* unk_060;
-    /* 0x64 */ s32              unk_064;
-    /* 0x68 */ s32              unk_068;
+    /* 0x00 */ BattleSprite      sprite;
+    /* 0x60 */ BattleEnemyActor* unk_060;
+    /* 0x64 */ s32               unk_064;
+    /* 0x68 */ s32               unk_068;
 } BtlEnm010Rnge;
 
 static char data_ov011_0212cc10[20];
@@ -19,12 +19,12 @@ static const TaskHandle data_ov011_0212c1d4 = {(const char*)data_ov011_0212cc10,
 static char data_ov011_0212cc10[20] = {0x54, 0x73, 0x6B, 0x5F, 0x42, 0x74, 0x6C, 0x45, 0x6E, 0x6D,
                                        0x30, 0x31, 0x30, 0x5F, 0x52, 0x6E, 0x67, 0x65, 0x00, 0x00};
 
-s32 func_ov011_02127c84(Ov003EnemyActor* owner) {
-    Ov003EnemyActor* data;
-    TaskPool*        pool;
+s32 func_ov011_02127c84(BattleEnemyActor* owner) {
+    BattleEnemyActor* data;
+    TaskPool*         pool;
 
     data = owner;
-    if (func_ov003_020c37f8(&data->sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&data->sprite) == 0) {
         pool = &gBattle->mainPool;
     } else {
         pool = &gBattle->subPool;
@@ -33,13 +33,13 @@ s32 func_ov011_02127c84(Ov003EnemyActor* owner) {
 }
 
 static s32 func_ov011_02127ce0(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BtlEnm010Rnge*    data;
-    Ov003EnemyActor** spawn;
-    s32               r;
-    s32               snd;
-    s32               pan;
-    s32               bias;
-    s32               y;
+    BtlEnm010Rnge*     data;
+    BattleEnemyActor** spawn;
+    s32                r;
+    s32                snd;
+    s32                pan;
+    s32                bias;
+    s32                y;
 
     data  = task->data;
     spawn = args;
@@ -57,7 +57,7 @@ static s32 func_ov011_02127ce0(TaskPool* pool, Task* task, void* args, s32 stage
             }
             break;
         case 1:
-            if (func_ov003_020c3c28() != 0) {
+            if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 0;
             }
             if (func_ov003_020cc354(&data->unk_060->actor) != 0 || (data->unk_060->actor.flags & ACTOR_FLAG_HELD) != 0 ||
@@ -66,7 +66,7 @@ static s32 func_ov011_02127ce0(TaskPool* pool, Task* task, void* args, s32 stage
                 return 0;
             }
             BtlSprite_Update(&data->sprite);
-            if (func_ov003_020c37f8(&data->sprite) != 0) {
+            if (BtlEnmMgr_IsSubScreen(&data->sprite) != 0) {
                 snd = 0x5B;
                 pan = BtlStage_ToScreenX(r, data->unk_060->actor.position.x);
             } else {
@@ -81,8 +81,8 @@ static s32 func_ov011_02127ce0(TaskPool* pool, Task* task, void* args, s32 stage
                 BtlSe_PlayPanned(SEIDX_SE_010_FIREATTACK, pan);
             }
             if (data->sprite.sprite.cellIndex >= 4 && data->sprite.sprite.cellIndex <= 6) {
-                if (func_ov003_020c5b2c((u16)snd, data->unk_060->actor.position.x + bias, data->unk_060->actor.position.y,
-                                        data->unk_060->actor.position.z, data->unk_060->actor.position.z) == 1)
+                if (BtlEnmAi_AttackAt((u16)snd, data->unk_060->actor.position.x + bias, data->unk_060->actor.position.y,
+                                      data->unk_060->actor.position.z, data->unk_060->actor.position.z) == 1)
                 {
                     BtlSe_PlayPanned(SEIDX_SE_010_FIREATTACK_HIT, pan);
                 }

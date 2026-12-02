@@ -103,7 +103,7 @@ void BtlCmdQueue_Init(BattleCmdQueue* queue) {
     gBattle->cmdQueue   = queue;
     queue->flags        = 0;
     queue->unk_04       = 0;
-    queue->unk_06       = 0;
+    queue->timer        = 0;
     queue->partnerReady = FALSE;
     queue->direction    = 0;
     BtlList_Init(&queue->free);

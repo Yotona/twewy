@@ -358,6 +358,8 @@ static inline void Display_SetEngineBGOffset(DisplayEngineState* engineState, Di
         case DISPLAY_BGMODE_BMPLARGE:
             engineState->bgAffines[layer].unk_14 = 1;
             break;
+        default:
+            break;
     }
 
     engineState->bgOffsets[layer].hOffset = hOffset;

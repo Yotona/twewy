@@ -1,11 +1,9 @@
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/BtlSpecial.h"
+#include "Battle/Tasks/BtlCutIn.h"
 #include "Combat/Core/Combat.h"
 #include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "SndMgr.h"
-
-extern s32 data_ov003_020e71e0;
 
 typedef struct BtlFeat01_Multi {
     /* 0x000 */ s32 (**unk_000)(struct BtlFeat01_Multi*);
@@ -43,7 +41,7 @@ typedef struct {
 
 s32 BtlFeat01_Multi_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-SpriteAnimEntry data_ov004_020f04d0[];
+BattleSpriteAnim data_ov004_020f04d0[];
 
 static s32 (*data_ov004_020f07c8[])(BtlFeat01_Multi*);
 static s32 (*data_ov004_020f07dc[])(BtlFeat01_Multi*);
@@ -132,13 +130,13 @@ s32 BtlFeat01_Multi_Init(TaskPool* pool, Task* task, void* args) {
     multi->unk_0D4 = 0x1000;
 
     if (multi->unk_004 == 1) {
-        SpriteAnimEntry* animEntry = &data_ov004_020f04d0[multiArgs->unk_DC];
+        BattleSpriteAnim* animEntry = &data_ov004_020f04d0[multiArgs->unk_DC];
 
         BtlSprite_LoadDirect(multiArgs->unk_00, &multi->unk_008, &Iden_BtlSpecialSiki, animEntry->charDataIndex,
                              animEntry->animDataIndex, animEntry->cellDataIndex, 3, animEntry->animIndex);
         BtlSprite_SetAnim(&multi->unk_008, animEntry->animIndex, 0);
     } else {
-        SpriteAnimEntry* animEntry = &data_ov004_020f04d0[multiArgs->unk_DC];
+        BattleSpriteAnim* animEntry = &data_ov004_020f04d0[multiArgs->unk_DC];
 
         BtlSprite_LoadDirect(multiArgs->unk_00, &multi->unk_008, &Iden_BtlSpecialSiki, animEntry->charDataIndex,
                              animEntry->animDataIndex, animEntry->cellDataIndex, 4, animEntry->animIndex);
@@ -167,7 +165,7 @@ s32 BtlFeat01_Multi_Update(TaskPool* pool, Task* task, void* args) {
     if (temp_r0 == 1) {
         return 0;
     }
-    if (data_ov003_020e71e0 == 1) {
+    if (BtlActSp00_Released == TRUE) {
         return 0;
     }
     BtlSprite_Update(&multi->unk_008);

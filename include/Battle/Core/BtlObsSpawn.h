@@ -12,7 +12,7 @@ typedef struct BattleObsSpawnCmd {
 /// Per encounter, the weights (in percent) of the four spawn lists it may roll; the remainder drops nothing.
 extern const u8 BtlObsSpawn_EncounterWeights[1275][4];
 
-/// The spawn lists of each field's object group (`BtlFieldDef.obsGroup`), one per weighted roll.
+/// The spawn lists of each field's object group (`BtlFieldDefUG.obsGroup`), one per weighted roll.
 extern const BattleObsSpawnCmd* BtlObsSpawn_FieldLists[23][4];
 
 #endif // TWEWY_BATTLE_CORE_BTLOBSSPAWN_H

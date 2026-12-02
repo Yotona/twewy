@@ -11,8 +11,8 @@ typedef struct Enm006DeadEff {
 } Enm006DeadEff; // Size: 0x6C (from the Tsk_BtlEnm006_DeadEff TaskHandle)
 
 typedef struct Enm006AnimEntryPad2 {
-    /* 0x00 */ SpriteAnimEntry entry;
-    /* 0x08 */ u8              pad[2];
+    /* 0x00 */ BattleSpriteAnim entry;
+    /* 0x08 */ u8               pad[2];
 } Enm006AnimEntryPad2; // Size: 0xA
 
 static s32  func_ov010_02125730(TaskPool* pool, Task* task, void* args, s32 stage);
@@ -24,11 +24,11 @@ static s32  func_ov010_02125900(Enm006DeadEff* data);
 
 static const s16 data_ov010_02129200[3] = {0x17, 0x17, 0x17};
 
-static const SpriteAnimEntry data_ov010_02129206[1] = {
+static const BattleSpriteAnim data_ov010_02129206[1] = {
     {16, 18, 17, 0},
 };
 
-static const SpriteAnimEntry data_ov010_0212920e[1] = {
+static const BattleSpriteAnim data_ov010_0212920e[1] = {
     {16, 18, 17, 0},
 };
 
@@ -39,8 +39,8 @@ static const Enm006AnimEntryPad2 data_ov010_02129216 = {
 
 static const TaskHandle Tsk_BtlEnm006_DeadEff = {data_ov010_0212938c, func_ov010_02125730, 0x6C};
 
-static SpriteAnimEntry* data_ov010_02129380[3] = {
-    (SpriteAnimEntry*)&data_ov010_02129216.entry,
+static BattleSpriteAnim* data_ov010_02129380[3] = {
+    (BattleSpriteAnim*)&data_ov010_02129216.entry,
     &data_ov010_0212920e[0],
     &data_ov010_02129206[0],
 };
@@ -52,7 +52,7 @@ void func_ov010_021256d0(BtlEnm006* owner, BtlEnm006* target) {
     TaskPool*  pool;
     args[0] = owner;
     args[1] = target;
-    if (func_ov003_020c37f8(&target->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&target->base.sprite) == 0) {
         pool = &gBattle->mainPool;
     } else {
         pool = &gBattle->subPool;
@@ -96,12 +96,12 @@ static s32 func_ov010_02125854(Enm006DeadEff* data) {
 }
 
 static s32 func_ov010_02125878(Enm006DeadEff* data) {
-    if (func_ov003_020c3c28() != 0) {
+    if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 0;
     }
     s16 x;
     s16 y;
-    s32 flag = func_ov003_020c37f8(&data->sprite) != 0;
+    s32 flag = BtlEnmMgr_IsSubScreen(&data->sprite) != 0;
     BtlStage_WorldToScreen(flag, &x, &y, data->position.x, data->position.y, data->position.z);
     BtlSprite_SetPosition(&data->sprite, x, y);
     BtlSprite_SetSortKey(&data->sprite, 0x80000000 - data->position.y);

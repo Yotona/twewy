@@ -19,7 +19,7 @@ static void func_ov013_021270a0(BtlEnm015* arg0) {
             break;
 
         case 1:
-            func_ov013_02125a04(arg0, (s32)func_ov013_02127230, (s32)func_ov013_0212710c, arg0->base.unk_19C);
+            func_ov013_02125a04(arg0, (s32)func_ov013_02127230, (s32)func_ov013_0212710c, arg0->base.attackChance);
             break;
     }
 }
@@ -30,7 +30,7 @@ static void func_ov013_0212710c(BtlEnm015* arg0) {
     switch (arg0->unk_1C2) {
         case 0:
             BtlSprite_SetAnimFromTable(&arg0->base.sprite, 7, 1);
-            func_ov003_020c4cc4(&arg0->base, 0x220);
+            BtlEnmAi_PlaySe(&arg0->base, 0x220);
             arg0->unk_1C2 = arg0->unk_1C2 + 1;
             arg0->unk_1C0 = 0;
             break;
@@ -40,7 +40,7 @@ static void func_ov013_0212710c(BtlEnm015* arg0) {
                 return;
             }
             BtlSprite_SetAnimFromTable(&arg0->base.sprite, 8, 1);
-            func_ov003_020c4cc4(&arg0->base, 0x226);
+            BtlEnmAi_PlaySe(&arg0->base, 0x226);
             func_ov013_021257a4(arg0, arg0->unk_1E8 & 1);
             arg0->unk_1E8 = arg0->unk_1E8 + 1;
             BtlHit_Stagger(BATTLE_SIDE_PLAYER, player, 0);
@@ -75,18 +75,18 @@ static void func_ov013_02127230(BtlEnm015* arg0) {
             s32 h;
 
             if (arg0->unk_1C0 == 0) {
-                func_ov003_020c4cc4(&arg0->base, 0x220);
+                BtlEnmAi_PlaySe(&arg0->base, 0x220);
             }
             if (arg0->unk_1C0 == 0x2B) {
                 func_ov013_021256f0(arg0, 1, arg0->unk_1DC, arg0->unk_1E0, arg0->unk_1E4);
             }
             if (arg0->unk_1C0 == 0x2C) {
-                func_ov003_020c4cc4(&arg0->base, 0x224);
+                BtlEnmAi_PlaySe(&arg0->base, 0x224);
                 h = BtlHit_GetAttackInfo(0x89);
                 if (BtlHit_AttackAt(h, &arg0->base.actor.baseArgs, arg0->unk_1DC, arg0->unk_1E0, arg0->unk_1E4) ==
                     BTL_HIT_RESULT_LANDED)
                 {
-                    func_ov003_020c4cc4(&arg0->base, 0x225);
+                    BtlEnmAi_PlaySe(&arg0->base, 0x225);
                 }
             }
             arg0->unk_1C0 = arg0->unk_1C0 + 1;
@@ -127,7 +127,7 @@ s32 func_ov013_02127370(TaskPool* pool, Task* task, void* args, s32 stage) {
             break;
 
         case 3:
-            func_ov003_020c492c(&data->base);
+            BtlEnmAi_ReleaseMain(&data->base);
             break;
     }
     return ret;

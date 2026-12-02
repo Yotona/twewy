@@ -52,11 +52,11 @@ static s32 func_ov012_02125ab4(TaskPool* pool, Task* task, void* args, s32 stage
             func_ov012_021259bc(data, (Enm014Spawn*)args);
             break;
         case 1:
-            if (func_ov003_020c3c28() != 0) {
+            if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 0;
             }
             if (data->sprite.animTableIndex == 1) {
-                if (func_ov003_020c59a0(&data->unk_70->base) != 0) {
+                if (BtlEnmAi_IsBusy(&data->unk_70->base) != 0) {
                     return 0;
                 }
                 data->unk_60 = data->unk_60 + 1;
@@ -82,7 +82,8 @@ static s32 func_ov012_02125ab4(TaskPool* pool, Task* task, void* args, s32 stage
         case 2: {
             s16 x;
             s16 y;
-            BtlStage_WorldToScreen(func_ov003_020c37f8(&data->sprite) != 0, &x, &y, data->unk_64, data->unk_68, data->unk_6C);
+            BtlStage_WorldToScreen(BtlEnmMgr_IsSubScreen(&data->sprite) != 0, &x, &y, data->unk_64, data->unk_68,
+                                   data->unk_6C);
             BtlSprite_SetPosition(&data->sprite, x, y);
             BtlSprite_SetSortKey(&data->sprite, 0x7FFFFFFF - data->unk_68);
             BtlSprite_Render(&data->sprite);

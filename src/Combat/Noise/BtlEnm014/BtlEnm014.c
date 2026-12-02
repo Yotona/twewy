@@ -7,20 +7,20 @@
 
 static char data_ov012_02127990[28];
 
-static char                  data_ov012_021279ac[28];
-static char                  data_ov012_021279c8[28];
-static char                  data_ov012_021279e4[28];
-static const BinIdentifier   data_ov012_02127894;
-static const BinIdentifier   data_ov012_0212789c;
-static const BinIdentifier   data_ov012_021278a4;
-static const BinIdentifier   data_ov012_021278ac;
-static SpriteAnimEntry const data_ov012_021278b4[8][2];
+static char                   data_ov012_021279ac[28];
+static char                   data_ov012_021279c8[28];
+static char                   data_ov012_021279e4[28];
+static const BinIdentifier    data_ov012_02127894;
+static const BinIdentifier    data_ov012_0212789c;
+static const BinIdentifier    data_ov012_021278a4;
+static const BinIdentifier    data_ov012_021278ac;
+static BattleSpriteAnim const data_ov012_021278b4[8][2];
 
 static const u16 data_ov012_0212783c[4] = {0x10, 0x16, 0x16, 0x16};
 
 static const BattleSpriteDesc data_ov012_02127844 = {&data_ov012_02127894, &data_ov012_021278b4[0][0], 0, 0x10, 0xD8};
 
-static const SpriteAnimEntry data_ov012_02127854[2] = {
+static const BattleSpriteAnim data_ov012_02127854[2] = {
     {   4,    6,    5, 0},
     {0x13, 0x15, 0x14, 0},
 };
@@ -39,7 +39,7 @@ static const BinIdentifier data_ov012_021278a4 = {3, data_ov012_021279c8};
 
 static const BinIdentifier data_ov012_021278ac = {3, data_ov012_021279e4};
 
-static const SpriteAnimEntry data_ov012_021278b4[8][2] = {
+static const BattleSpriteAnim data_ov012_021278b4[8][2] = {
     {         {1, 3, 2, 0},          {1, 3, 2, 1}},
     {         {7, 9, 8, 0},          {7, 9, 8, 1}},
     {   {0xA, 0xC, 0xB, 0},    {0xA, 0xC, 0xB, 1}},
@@ -69,7 +69,7 @@ BinIdentifier* func_ov012_021256c0(s32 index) {
     return (BinIdentifier*)&data_ov012_02127894 + index;
 }
 
-const SpriteAnimEntry* func_ov012_021256d0(void) {
+const BattleSpriteAnim* func_ov012_021256d0(void) {
     return data_ov012_02127854;
 }
 
@@ -94,7 +94,7 @@ void func_ov012_021256f0(s32 engine, BtlEnm014* data, s32 arg2) {
 }
 
 void func_ov012_02125768(BtlEnm014* data, void (*fn)(BtlEnm014*)) {
-    func_ov003_020c427c(&data->base);
+    BtlEnmAi_ResetState(&data->base);
     data->unk_1C4 = fn;
     data->unk_1C2 = 0;
     data->unk_1C0 = 0;
@@ -103,12 +103,12 @@ void func_ov012_02125768(BtlEnm014* data, void (*fn)(BtlEnm014*)) {
 void func_ov012_02125790(s32 engine, BtlEnm014* data, void* args, void (*next)(BtlEnm014*)) {
     data->unk_1CC = 1;
     data->unk_1C8 = next;
-    func_ov003_020c3efc(&data->base, args);
+    BtlEnmMgr_InitActor(&data->base, args);
     func_ov003_020ccf58(engine, &data->base);
 }
 
 void func_ov012_021257c4(BtlEnm014* data) {
-    if (func_ov003_020c5bfc(&data->base) != 0) {
+    if (BtlEnmAi_UpdateEntrance(&data->base) != 0) {
         return;
     }
     func_ov012_02125768(data, data->unk_1C8);
@@ -128,7 +128,7 @@ void func_ov012_02125810(BtlEnm014* data) {
 }
 
 void func_ov012_0212582c(BtlEnm014* data) {
-    if (func_ov003_020c72b4(&data->base, 0, 7) != 0) {
+    if (BtlEnmAi_UpdateSpecialWait(&data->base, 0, 7) != 0) {
         return;
     }
     func_ov012_02125768(data, data->unk_1C8);
@@ -177,7 +177,7 @@ void func_ov012_021258e8(void) {
 void func_ov012_02125958(BtlEnm014* data) {
     if (data->unk_1D4 == 0 && data->base.actor.invincibleTimer != 0 && data->base.actor.damageTakenPercent != 0x64) {
         func_ov012_021256f0(data->base.sprite.sprite.bits_0_1, data, 0);
-        func_ov003_020c4cc4(&data->base, 0x21E);
+        BtlEnmAi_PlaySe(&data->base, 0x21E);
     }
     data->unk_1D4 = data->base.actor.invincibleTimer;
 }

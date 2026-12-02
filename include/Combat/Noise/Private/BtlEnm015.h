@@ -3,7 +3,7 @@
 
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
-#include "Combat/Core/CombatEnemyActor.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
 
@@ -19,9 +19,9 @@ typedef struct Enm015Spawn {
 } Enm015Spawn; // Size: 0x18
 
 typedef struct BtlEnm015 {
-    /* 0x000 */ Ov003EnemyActor base;
-    /* 0x1C0 */ s16             unk_1C0;
-    /* 0x1C2 */ s16             unk_1C2;
+    /* 0x000 */ BattleEnemyActor base;
+    /* 0x1C0 */ s16              unk_1C0;
+    /* 0x1C2 */ s16              unk_1C2;
     /* 0x1C4 */ void (*unk_1C4)(struct BtlEnm015*);
     /* 0x1C8 */ s32 unk_1C8;
     /* 0x1CC */ s32 unk_1CC;
@@ -45,19 +45,19 @@ extern const TaskHandle Tsk_BtlEnm015_EffStamp;
 extern const TaskHandle Tsk_BtlEnm015_EffStampSub;
 extern const TaskHandle Tsk_BtlEnm015_Shake;
 
-BinIdentifier*   func_ov013_021256c0(s32 index);
-u16              func_ov013_021256d0(s32 index);
-SpriteAnimEntry* func_ov013_021256e4(void);
-void             func_ov013_021256f0(BtlEnm015* arg0, u16 arg1, void* arg2, void* arg3, void* arg4);
-void             func_ov013_021257a4(BtlEnm015* arg0, s32 arg1);
-void             func_ov013_02125838(BtlEnm015* arg0);
-s32              func_ov013_02125a04(BtlEnm015*, s32, s32, s32);
-void             func_ov013_02125b64(BtlEnm015*, s32);
-void             func_ov013_02125b8c(s32, BtlEnm015*, s32, s32);
-s32              func_ov013_02125d24(BtlEnm015*);
-void             func_ov013_02125e90(BtlEnm015*);
-void             func_ov013_02125ed0(BtlEnm015*);
-void             func_ov013_02125efc(BtlEnm015*);
+BinIdentifier*    func_ov013_021256c0(s32 index);
+u16               func_ov013_021256d0(s32 index);
+BattleSpriteAnim* func_ov013_021256e4(void);
+void              func_ov013_021256f0(BtlEnm015* arg0, u16 arg1, void* arg2, void* arg3, void* arg4);
+void              func_ov013_021257a4(BtlEnm015* arg0, s32 arg1);
+void              func_ov013_02125838(BtlEnm015* arg0);
+s32               func_ov013_02125a04(BtlEnm015*, s32, s32, s32);
+void              func_ov013_02125b64(BtlEnm015*, s32);
+void              func_ov013_02125b8c(s32, BtlEnm015*, s32, s32);
+s32               func_ov013_02125d24(BtlEnm015*);
+void              func_ov013_02125e90(BtlEnm015*);
+void              func_ov013_02125ed0(BtlEnm015*);
+void              func_ov013_02125efc(BtlEnm015*);
 
 s32 func_ov013_02127370(TaskPool* pool, Task* task, void* args, s32 stage);
 

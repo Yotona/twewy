@@ -29,7 +29,7 @@ typedef struct {
 
 s32 BtlEff_Doll_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const SpriteAnimEntry data_ov004_020f0374[5] = {
+static const BattleSpriteAnim data_ov004_020f0374[5] = {
     {0x2D, 0x2F, 0x2E, 0},
     {0x2D, 0x2F, 0x2E, 1},
     {0x2D, 0x2F, 0x2E, 2},

@@ -19,9 +19,9 @@ static void func_ov007_020e7360(BtlPlayerLast* data, void (*callback)(BtlPlayerL
 
 static void func_ov007_020e7374(BtlPlayerLast* data, u16 arg) {
     func_ov021_020f11bc((s16)arg, &data->actor.position.x, &data->actor.position.y, &data->actor.position.z);
-    data->actor.screenX = BtlStage_ToScreenX(1, data->actor.position.x);
-    data->actor.screenY = BtlStage_ToScreenY(1, data->actor.position.y, data->actor.position.z);
-    gBattle->auraPass   = 2;
+    data->actor.screenX      = BtlStage_ToScreenX(1, data->actor.position.x);
+    data->actor.screenY      = BtlStage_ToScreenY(1, data->actor.position.y, data->actor.position.z);
+    gBattle->auraPassRequest = 2;
     func_ov021_020f13b0();
 }
 

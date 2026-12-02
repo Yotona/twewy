@@ -3,17 +3,17 @@
 
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlList.h"
-#include "Combat/Core/CombatPsych.h"
+#include "Battle/Psych/BtlPsyMgr.h"
 
 /// One psych attack queued for the player to play out.
 typedef struct BattleQueuedAttack {
-    /* 0x00 */ u16               unk_00;
-    /* 0x02 */ u16               unk_02;
-    /* 0x04 */ Ov003EffectState* state;   // the psych that queued the attack
-    /* 0x08 */ BattleActor*      target;  // the actor to attack
-    /* 0x0C */ s32               variant; // psych-specific variant, picks the player's attack animation
-    /* 0x10 */ BattleListNode    node;
-} BattleQueuedAttack;                     // Size: 0x1C
+    /* 0x00 */ u16            unk_00;
+    /* 0x02 */ u16            unk_02;
+    /* 0x04 */ BattlePsych*   state;   // the psych that queued the attack
+    /* 0x08 */ BattleActor*   target;  // the actor to attack
+    /* 0x0C */ s32            variant; // psych-specific variant, picks the player's attack animation
+    /* 0x10 */ BattleListNode node;
+} BattleQueuedAttack;                  // Size: 0x1C
 
 /// The player's queued attacks: a pool of 8 entries moving between a free list and an active list.
 typedef struct BattleAttackQueue {
@@ -31,7 +31,7 @@ typedef struct BattleAttackQueue {
  * @param target The actor to attack
  * @param variant Psych-specific variant, picks the player's attack animation
  */
-void BtlAttackQueue_Push(Ov003EffectState* state, BattleActor* target, s32 variant);
+void BtlAttackQueue_Push(BattlePsych* state, BattleActor* target, s32 variant);
 
 /**
  * @brief Removes a queued attack, returning its entry to the free list

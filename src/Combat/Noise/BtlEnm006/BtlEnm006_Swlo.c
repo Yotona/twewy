@@ -37,7 +37,7 @@ s32 func_ov010_021270a8(BtlEnm006* owner, BtlEnm006* target) {
     args.unk_04 = owner;
     args.unk_00 = NULL;
     args.unk_08 = target;
-    if (func_ov003_020c37f8(&owner->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&owner->base.sprite) == 0) {
         pool = &gBattle->mainPool;
     } else {
         pool = &gBattle->subPool;
@@ -51,7 +51,7 @@ void func_ov010_02127110(BtlEnm006* owner, BtlEnm006* target) {
     args.unk_04 = owner;
     args.unk_00 = (BtlEnm006*)1;
     args.unk_0C = target;
-    if (func_ov003_020c37f8(&owner->base.sprite) == 0) {
+    if (BtlEnmMgr_IsSubScreen(&owner->base.sprite) == 0) {
         pool = &gBattle->mainPool;
     } else {
         pool = &gBattle->subPool;
@@ -80,8 +80,8 @@ static s32 func_ov010_021271c0(Enm006Swlo* data, Enm006Spawn* args) {
     if (data->unk_00 == NULL) {
         target       = args->unk_08;
         data->unk_08 = target;
-        if (func_ov003_020c5b0c(func_ov003_020c37f8(&data->unk_04->base.sprite) != 0 ? 0x52 : 0x4D, &data->unk_04->base,
-                                data->unk_08->base.actor.position.x) != 1)
+        if (BtlEnmAi_AttackCharacter(BtlEnmMgr_IsSubScreen(&data->unk_04->base.sprite) != 0 ? 0x52 : 0x4D, &data->unk_04->base,
+                                     data->unk_08->base.actor.position.x) != 1)
         {
             return 0;
         }
@@ -141,7 +141,7 @@ static s32 func_ov010_021272e0(Enm006Swlo* data) {
         } else {
             self = data->unk_0C;
             self->base.flags18C |= 0x1000;
-            func_ov003_020c4fc8(&data->unk_0C->base);
+            BtlEnmAi_Defeat(&data->unk_0C->base);
         }
         self->base.actor.flags &= ~ACTOR_FLAG_UNCLAMPED_X;
     }

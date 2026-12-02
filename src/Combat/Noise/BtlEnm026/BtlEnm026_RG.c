@@ -20,10 +20,10 @@ static void func_ov015_021268b0(BtlEnm026* data) {
         case 0:
             BtlSprite_SetAnimFromTable(&data->base.sprite, 0, 0);
             data->base.actor.flags &= ~ACTOR_FLAG_UNCLAMPED_X;
-            func_ov003_020c4b1c(&data->base);
+            BtlEnmAi_FacePartner(&data->base);
             data->base.flags196.raw &= ~0x2;
             data->unk_1C2 = data->unk_1C2 + 1;
-            data->unk_1C0 = func_ov003_020c42ec(&data->base);
+            data->unk_1C0 = BtlEnmAi_RollIdleTime(&data->base);
             /* fallthrough */
         case 1:
             data->unk_1C0 = data->unk_1C0 - 1;
@@ -56,7 +56,7 @@ static void func_ov015_0212699c(BtlEnm026* data) {
         case 1: {
             s32 dx;
 
-            func_ov003_020c4b1c(&data->base);
+            BtlEnmAi_FacePartner(&data->base);
             if (SpriteMgr_IsAnimationFinished(&data->base.sprite.sprite) == 0) {
                 return;
             }
@@ -69,7 +69,7 @@ static void func_ov015_0212699c(BtlEnm026* data) {
             data->unk_1C2 = data->unk_1C2 + 1;
             dx            = partner->position.x - data->base.actor.position.x;
             data->unk_1C0 = ABS(dx) / 0x8000 + 5;
-            func_ov003_020c4cc4(&data->base, 0x280);
+            BtlEnmAi_PlaySe(&data->base, 0x280);
             if (partner->position.z < -0x1E000) {
                 data->base.actor.zVelocity = -0x1E000 + 0x19000;
             }
@@ -115,18 +115,18 @@ static void func_ov015_0212699c(BtlEnm026* data) {
             if (data->unk_1E8 != 0) {
                 return;
             }
-            func_ov003_020c5924(&data->base, target);
-            data->base.unk_1AC = target[0];
-            data->base.unk_1B0 = target[1];
+            BtlEnmAi_FindSubSpotFromHome(&data->base, target);
+            data->base.homeX = target[0];
+            data->base.homeY = target[1];
             BtlSprite_SetAnimFromTable(&data->base.sprite, 2, 0);
             data->unk_1C2 = data->unk_1C2 + 1;
             return;
         }
 
         case 4: {
-            s32 angle = FX_Atan2Idx(data->base.unk_1B0 - data->base.actor.position.y,
-                                    data->base.unk_1AC - data->base.actor.position.x) >>
-                        4;
+            s32 angle =
+                FX_Atan2Idx(data->base.homeY - data->base.actor.position.y, data->base.homeX - data->base.actor.position.x) >>
+                4;
             s16 sin                     = FX_SinCosTable_[angle * 2 + 1];
             s16 cos                     = FX_SinCosTable_[angle * 2];
             s32 mag                     = FX_Mul(ABS(sin) + 0x1000, 0x2000);
@@ -134,26 +134,26 @@ static void func_ov015_0212699c(BtlEnm026* data) {
             data->unk_1EC               = FX_Mul(cos, mag);
             data->base.actor.position.x = data->base.actor.position.x + data->unk_1E8;
             if (data->unk_1E8 > 0) {
-                if (data->base.actor.position.x > data->base.unk_1AC) {
-                    data->base.actor.position.x = data->base.unk_1AC;
+                if (data->base.actor.position.x > data->base.homeX) {
+                    data->base.actor.position.x = data->base.homeX;
                 }
-            } else if (data->base.actor.position.x < data->base.unk_1AC) {
-                data->base.actor.position.x = data->base.unk_1AC;
+            } else if (data->base.actor.position.x < data->base.homeX) {
+                data->base.actor.position.x = data->base.homeX;
             }
             data->base.actor.position.y = data->base.actor.position.y + data->unk_1EC;
             if (data->unk_1EC > 0) {
-                if (data->base.actor.position.y > data->base.unk_1B0) {
-                    data->base.actor.position.y = data->base.unk_1B0;
+                if (data->base.actor.position.y > data->base.homeY) {
+                    data->base.actor.position.y = data->base.homeY;
                 }
-            } else if (data->base.actor.position.y < data->base.unk_1B0) {
-                data->base.actor.position.y = data->base.unk_1B0;
+            } else if (data->base.actor.position.y < data->base.homeY) {
+                data->base.actor.position.y = data->base.homeY;
             }
-            func_ov003_020c4ab4(&data->base, (data->unk_1E8 > 0) ? 1 : 0);
-            if (data->base.unk_1AC != data->base.actor.position.x || data->base.unk_1B0 != data->base.actor.position.y) {
+            BtlEnmAi_SetFacing(&data->base, (data->unk_1E8 > 0) ? 1 : 0);
+            if (data->base.homeX != data->base.actor.position.x || data->base.homeY != data->base.actor.position.y) {
                 return;
             }
             data->unk_1F0 = data->unk_1F0 - 1;
-            func_ov003_020c4b1c(&data->base);
+            BtlEnmAi_FacePartner(&data->base);
             if (data->unk_1F0 <= 0) {
                 func_ov015_02125a64(data, (s32)func_ov015_021268b0);
             } else {
@@ -171,7 +171,7 @@ static void func_ov015_02126db8(BtlEnm026* data) {
     }
     if ((data_ov015_02128500.flag08 != 0 && data_ov015_02128500.variant == 3) || data_ov015_02128500.result10 == -1) {
         if (data->unk_1D4 == 1 && data->unk_1E4 == 0) {
-            func_ov003_020c4cc4(&data->base, 0x27A);
+            BtlEnmAi_PlaySe(&data->base, 0x27A);
             data->unk_1E4 = 1;
         }
         func_ov015_02125a64(data, (s32)func_ov015_02126ec4);
@@ -187,7 +187,7 @@ static void func_ov015_02126db8(BtlEnm026* data) {
                 break;
 
             case 1:
-                if (RNG_Next(data->base.unk_19E) != 0) {
+                if (RNG_Next(data->base.subIdleBase) != 0) {
                     return;
                 }
                 func_ov015_02125a64(data, (s32)func_ov015_02125f48);
@@ -203,10 +203,10 @@ static void func_ov015_02126ec4(BtlEnm026* data) {
         BtlSprite_SetAnimFromTable(&data->base.sprite, 3, 0);
     }
     data->base.actor.position.x += data->unk_1D0 >> 1;
-    func_ov003_020c4ab4(&data->base, (data->unk_1D0 > 0) ? 1 : 0);
-    data->base.unk_1AC = data->base.actor.position.x;
-    data->base.unk_1B0 = data->base.actor.position.y;
-    data->base.unk_1B4 = data->base.actor.position.z;
+    BtlEnmAi_SetFacing(&data->base, (data->unk_1D0 > 0) ? 1 : 0);
+    data->base.homeX = data->base.actor.position.x;
+    data->base.homeY = data->base.actor.position.y;
+    data->base.homeZ = data->base.actor.position.z;
 }
 
 static s32 func_ov015_02126f44(TaskPool* pool, Task* task, void* args, s32 stage) {
@@ -224,12 +224,12 @@ static s32 func_ov015_02126f44(TaskPool* pool, Task* task, void* args, s32 stage
             break;
 
         case 2:
-            func_ov003_020c4878(data);
+            BtlEnmAi_RenderNoise(data);
             break;
 
         case 3:
             data_ov015_02128500.initialized = 0;
-            func_ov003_020c48fc(data);
+            BtlEnmAi_ReleaseNoise(data);
             break;
     }
     return ret;

@@ -1,21 +1,38 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlAttackInfo.h"
+#include "Battle/Core/BtlAttackQueue.h"
+#include "Battle/Core/BtlBgScript.h"
+#include "Battle/Core/BtlCollision.h"
+#include "Battle/Core/BtlDebug.h"
 #include "Battle/Core/BtlEnmOverlay.h"
+#include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlObsMgr.h"
+#include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Core/BtlTouch.h"
-#include "Combat/Core/BtlAura.h"
-#include "Combat/Core/BtlBar.h"
-#include "Combat/Core/BtlCmd.h"
-#include "Combat/Core/BtlDbg.h"
-#include "Combat/Core/BtlEff.h"
-#include "Combat/Core/BtlPhase.h"
-#include "Combat/Core/BtlTch.h"
-#include "Combat/Core/CombatApi.h"
-#include "Combat/Core/CombatAttack.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Psych/BtlAbility.h"
+#include "Battle/Psych/BtlBadgeActor.h"
+#include "Battle/Psych/BtlBadgeMgr.h"
+#include "Battle/Psych/BtlMic.h"
+#include "Battle/Psych/BtlPsyUtil.h"
+#include "Battle/Tasks/BtlAura.h"
+#include "Battle/Tasks/BtlBar.h"
+#include "Battle/Tasks/BtlCmd.h"
+#include "Battle/Tasks/BtlDbg.h"
+#include "Battle/Tasks/BtlEff.h"
+#include "Battle/Tasks/BtlInf.h"
+#include "Battle/Tasks/BtlPhase.h"
+#include "Battle/Tasks/BtlPop.h"
+#include "Battle/Tasks/BtlPrizeItem.h"
+#include "Battle/Tasks/BtlTarget.h"
+#include "Battle/Tasks/BtlTch.h"
 #include "Combat/Fusion/BtlFusion.h"
 #include "Combat/Tutorial/BtlTutorial.h"
 #include "CriSndMgr.h"
+#include "Display.h"
 #include "EasyFade.h"
 #include "Engine/Color.h"
 #include "Engine/Core/DMA.h"
@@ -37,12 +54,12 @@
 #include "Engine/Resources/ScreenMapper.h"
 #include "Field/Scene/FieldSeq.h"
 #include "Player/Inventory.h"
+#include "Player/Stats.h"
 #include "Save.h"
 #include "SndMgr.h"
+#include "SndMgrSeIdx.h"
+#include "SpriteMgr.h"
 #include "common_data.h"
-
-#include "Combat/Core/BtlInf.h"
-#include "Combat/Core/BtlPop.h"
 
 #include <nitro/fx.h>
 #include <nitro/g3.h>
@@ -57,8 +74,7 @@ extern const TaskHandle data_ov005_020f0394;
 extern const TaskHandle data_ov005_020f07a0;
 extern const TaskHandle data_ov005_020f0a94;
 extern const TaskHandle Tsk_BtlPlayer00;
-extern const TaskHandle Tsk_BtlTarget;
-extern const TaskHandle data_ov003_020dc614;
+extern const TaskHandle Tsk_BtlPsyAbsorb;
 extern const TaskHandle data_ov003_020d4f74;
 
 static void BtlMgr_Init(BattleMgrWork* work);
@@ -142,8 +158,8 @@ static s32 BtlMgr_CalcMaxHp(void) {
     }
 
     s32 maxHealth = Stats_GetMaxHealth(partner, gSaveData.battleLevel);
-    if (CombatAbility_IsActive(3) != 0) {
-        maxHealth = (s16)(maxHealth + (s16)CombatAbility_GetValue(3));
+    if (BtlAbility_IsActive(3) != 0) {
+        maxHealth = (s16)(maxHealth + (s16)BtlAbility_GetValue(3));
     }
     return maxHealth;
 }
@@ -379,15 +395,15 @@ static void BtlMgr_InitTeam(s32 isContinuation) {
     }
 
     gBattle->partnerSync = (partner == 0xff) ? 0 : gSaveData.friendStats[partner].sync;
-    gBattle->moveSpeed   = (CombatAbility_IsActive(0x12) != 0) ? 30 : 100;
+    gBattle->moveSpeed   = (BtlAbility_IsActive(0x12) != 0) ? 30 : 100;
 
-    if (CombatAbility_IsActive(0x40) != 0) {
+    if (BtlAbility_IsActive(0x40) != 0) {
         gSaveData.unk_3140 |= 2;
     }
 
     gBattle->dropRate = gSaveData.battleDropRate;
-    if (CombatAbility_IsActive(0) != 0) {
-        gBattle->dropRate += (s16)CombatAbility_GetValue(0);
+    if (BtlAbility_IsActive(0) != 0) {
+        gBattle->dropRate += (s16)BtlAbility_GetValue(0);
     }
 
     gBattle->teamMaxHp = BtlMgr_CalcMaxHp();
@@ -423,13 +439,13 @@ static void BtlMgr_InitTeam(s32 isContinuation) {
     gBattle->playerDamage  = 0;
     gBattle->partnerDamage = 0;
 
-    if (CombatAbility_IsActiveForPlayer(9) != 0) {
+    if (BtlAbility_IsActiveForPlayer(9) != 0) {
         s32 half = (gBattle->teamMaxHp + (gBattle->teamMaxHp >> 31)) * 0x8000 >> 16;
 
         gBattle->teamHp -= (s16)half;
         gBattle->playerDamage = (s16)half;
     }
-    if (CombatAbility_IsActiveForPartner(9) != 0) {
+    if (BtlAbility_IsActiveForPartner(9) != 0) {
         s32 half = (gBattle->teamMaxHp + (gBattle->teamMaxHp >> 31)) * 0x8000 >> 16;
 
         gBattle->teamHp -= (s16)half;
@@ -495,8 +511,8 @@ static void BtlMgr_InitBadges(u16 encounterId) {
 static void BtlMgr_InitThreads(s32 partner) {
     s32 slot;
 
-    func_ov003_020a300c();
-    func_ov003_020a303c(&gSaveData.playerStats.equippedThreads[0], -1);
+    BtlAbility_Clear();
+    BtlAbility_AddThreads(&gSaveData.playerStats.equippedThreads[0], -1);
 
     switch (partner) {
         case 0:
@@ -514,7 +530,7 @@ static void BtlMgr_InitThreads(s32 partner) {
     }
 
     if (slot != 0xFF) {
-        func_ov003_020a303c(&gSaveData.friendStats[slot].equippedThreads[0], slot);
+        BtlAbility_AddThreads(&gSaveData.friendStats[slot].equippedThreads[0], slot);
     }
 }
 
@@ -530,8 +546,8 @@ static void BtlMgr_StartLevelUp(BattleActor* actor) {
 
 /// Whether every enemy on both screens is defeated.
 static BOOL BtlMgr_AreEnemiesDefeated(void) {
-    Ov003EnemyActor* unit;
-    BOOL             result = TRUE;
+    BattleEnemyActor* unit;
+    BOOL              result = TRUE;
 
     for (unit = BtlList_GetHead(&gBattle->enemiesMain); unit != NULL; unit = BtlList_GetNext(&unit->node)) {
         if (unit->flags196.bits.b8 == 1 || (unit->actor.flags & ACTOR_FLAG_DEFEATED) == 0) {
@@ -772,8 +788,8 @@ static void BtlMgr_StartReady(void) {
 /// Checks whether the battle's goal is met (enemies, boss HP or a scripted flag, per `goal`). Once it is, makes
 /// the characters intangible and starts the victory (or the scripted end).
 static void BtlMgr_CheckVictory(void) {
-    BOOL             finished = FALSE;
-    Ov003EnemyActor* unit;
+    BOOL              finished = FALSE;
+    BattleEnemyActor* unit;
 
     if (gBattle->state != BATTLE_STATE_FIGHT) {
         return;
@@ -876,10 +892,10 @@ static void BtlMgr_StartBattle(u16 encounterId, s32 isContinuation) {
     gBattle->techBonus           = 0;
     gBattle->popupCountMain      = 0;
     gBattle->popupCountSub       = 0;
-    gBattle->unk3D8FE            = 0;
-    gBattle->unk3D8FF            = 0;
-    gBattle->unk3D900            = 0;
-    gBattle->unk3D902            = 0;
+    gBattle->liveEffectsMain     = 0;
+    gBattle->liveEffectsSub      = 0;
+    gBattle->shownRateMain       = 0;
+    gBattle->shownRateSub        = 0;
     gBattle->lockOnTarget        = NULL;
     gBattle->chainIndex          = gSaveData.unk_3142 - 1;
 
@@ -940,7 +956,7 @@ static void BtlMgr_StartBattle(u16 encounterId, s32 isContinuation) {
             break;
     }
 
-    func_ov003_020c2a34(gBattle->encounterId);
+    BtlEnmMgr_StartFormation(gBattle->encounterId);
     BtlStage_StartFieldTasks(0);
     BtlObsMgr_RollDrop();
     BtlMic_CreateTask();
@@ -955,9 +971,9 @@ static void BtlMgr_StartBattle(u16 encounterId, s32 isContinuation) {
     EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlPop_Combo, NULL, 0, NULL, NULL);
     EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlInf_Exp, NULL, 0, NULL, NULL);
     EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlInf_Auto, NULL, 0, NULL, NULL);
-    EasyTask_CreateTask(&gBattle->commonPool, &data_ov003_020dc614, NULL, 0, NULL, NULL);
+    EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlPsyAbsorb, NULL, 0, NULL, NULL);
 
-    if (CombatAbility_IsActive(4) != 0) {
+    if (BtlAbility_IsActive(4) != 0) {
         EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlInf_Timer, NULL, 0, NULL, NULL);
     }
 
@@ -1058,7 +1074,7 @@ static void BtlMgr_EndBattle(s32 keepOverlays) {
     gSaveData.battleHpGaugeSub0 = gBattle->playerDamage;
     gSaveData.battleHpGaugeSub1 = gBattle->partnerDamage;
 
-    BtlBadgeMgr_PublishSlots();
+    BtlBadgeMgr_SaveSlots();
 
     EasyTask_DestroyPool(&gBattle->mainPool);
     EasyTask_DestroyPool(&gBattle->subPool);
@@ -1108,7 +1124,7 @@ static s32 BtlMgr_GetDefenseBoost(void) {
     }
 }
 
-BOOL BtlMgr_IsTargetOnSide(Ov003EnemyActor* unit, s32 side) {
+BOOL BtlMgr_IsTargetOnSide(BattleEnemyActor* unit, s32 side) {
     if ((unit->actor.flags & ACTOR_FLAG_DEFEATED) || (unit->actor.flags & ACTOR_FLAG_INTANGIBLE)) {
         return FALSE;
     }
@@ -1121,11 +1137,11 @@ BOOL BtlMgr_IsTargetOnSide(Ov003EnemyActor* unit, s32 side) {
     return unit->actor.position.x > gBattle->stages[1].centerX;
 }
 
-Ov003EnemyActor* BtlMgr_FindNearestTarget(s32 x, s32 side, s32 airborne) {
-    Battle*          g        = gBattle;
-    Ov003EnemyActor* best     = NULL;
-    s32              bestDist = 0x100000;
-    Ov003EnemyActor* unit;
+BattleEnemyActor* BtlMgr_FindNearestTarget(s32 x, s32 side, s32 airborne) {
+    Battle*           g        = gBattle;
+    BattleEnemyActor* best     = NULL;
+    s32               bestDist = 0x100000;
+    BattleEnemyActor* unit;
 
     for (unit = BtlList_GetHead(&g->enemiesSub); unit != NULL; unit = BtlList_GetNext(&unit->node)) {
         s32 dist;
@@ -1148,11 +1164,11 @@ Ov003EnemyActor* BtlMgr_FindNearestTarget(s32 x, s32 side, s32 airborne) {
     return best;
 }
 
-Ov003EnemyActor* BtlMgr_FindFarthestTarget(s32 x, s32 side, s32 airborne) {
-    Battle*          g        = gBattle;
-    Ov003EnemyActor* best     = NULL;
-    s32              bestDist = 0;
-    Ov003EnemyActor* unit;
+BattleEnemyActor* BtlMgr_FindFarthestTarget(s32 x, s32 side, s32 airborne) {
+    Battle*           g        = gBattle;
+    BattleEnemyActor* best     = NULL;
+    s32               bestDist = 0;
+    BattleEnemyActor* unit;
 
     for (unit = BtlList_GetHead(&g->enemiesSub); unit != NULL; unit = BtlList_GetNext(&unit->node)) {
         s32 dist;
@@ -1176,7 +1192,7 @@ Ov003EnemyActor* BtlMgr_FindFarthestTarget(s32 x, s32 side, s32 airborne) {
 }
 
 void BtlMgr_GainExp(s32 side, s16 exp) {
-    if (CombatAbility_IsActive(0x1F) != 0) {
+    if (BtlAbility_IsActive(0x1F) != 0) {
         return;
     }
     if (BtlMgr_HasAbility(side, 0x1C) != 0) {
@@ -1188,7 +1204,7 @@ void BtlMgr_GainExp(s32 side, s16 exp) {
 }
 
 void BtlMgr_GainPP(s32 side, s16 pp) {
-    if (CombatAbility_IsActive(0x1E) != 0) {
+    if (BtlAbility_IsActive(0x1E) != 0) {
         return;
     }
     BtlMgr_AddPP(pp);
@@ -1196,16 +1212,16 @@ void BtlMgr_GainPP(s32 side, s16 pp) {
 
 BOOL BtlMgr_HasAbility(s32 side, u32 effect) {
     if (side != 1) {
-        return CombatAbility_IsActiveForPlayer(effect);
+        return BtlAbility_IsActiveForPlayer(effect);
     }
-    return CombatAbility_IsActiveForPartner(effect);
+    return BtlAbility_IsActiveForPartner(effect);
 }
 
 s16 BtlMgr_GetAbilityValue(s32 side, u32 effect) {
     if (side != 1) {
-        return (s16)CombatAbility_GetPlayerValue(effect);
+        return (s16)BtlAbility_GetPlayerValue(effect);
     }
-    return (s16)CombatAbility_GetPartnerValue(effect);
+    return (s16)BtlAbility_GetPartnerValue(effect);
 }
 
 s32 BtlMgr_GetAttack(s32 side) {
@@ -1276,8 +1292,8 @@ void BtlMgr_CountTeamHit(void) {
 
 void BtlMgr_CountAuraPass(void) {
     gBattle->auraPasses++;
-    if (gSaveData.unk_317C < gBattle->auraPasses) {
-        gSaveData.unk_317C = gBattle->auraPasses;
+    if (gSaveData.battleMaxAuraPasses < gBattle->auraPasses) {
+        gSaveData.battleMaxAuraPasses = gBattle->auraPasses;
     }
 }
 
@@ -1285,8 +1301,8 @@ void BtlMgr_CountAuraPass(void) {
 static void BtlMgr_CalcBonuses(void) {
     Battle* g = gBattle;
 
-    if (CombatAbility_IsActive(0x4B) != 0) {
-        s32 pp = gSaveData.battleBasePP * CombatAbility_GetValue(0x4B);
+    if (BtlAbility_IsActive(0x4B) != 0) {
+        s32 pp = gSaveData.battleBasePP * BtlAbility_GetValue(0x4B);
 
         gSaveData.battleBasePP = (s16)((pp / 100) - (pp >> 31));
     }
@@ -1319,16 +1335,16 @@ static void BtlMgr_CalcBonuses(void) {
     if (gSaveData.battleMaxHits >= 10) {
         gSaveData.battleBonusFlags |= 2;
     }
-    if (gSaveData.unk_317C >= 100) {
+    if (gSaveData.battleMaxAuraPasses >= 100) {
         gSaveData.battleBonusFlags |= 0x800;
     }
-    if (gSaveData.unk_317C >= 50) {
+    if (gSaveData.battleMaxAuraPasses >= 50) {
         gSaveData.battleBonusFlags |= 0x400;
     }
-    if (gSaveData.unk_317C >= 30) {
+    if (gSaveData.battleMaxAuraPasses >= 30) {
         gSaveData.battleBonusFlags |= 0x200;
     }
-    if (gSaveData.unk_317C >= 10) {
+    if (gSaveData.battleMaxAuraPasses >= 10) {
         gSaveData.battleBonusFlags |= 0x100;
     }
     if ((gSaveData.unk_317D & 2) == 0) {
@@ -2294,7 +2310,7 @@ static void BtlMgr_Init(BattleMgrWork* work) {
         gSaveData.battleExpToNextLevel = gSaveData.playerStats.expToNextLevel;
         gSaveData.battleChargeProgress = 0;
         gSaveData.battleChargeStage    = 0;
-        gSaveData.unk_317C             = 0;
+        gSaveData.battleMaxAuraPasses  = 0;
         gSaveData.unk_317D             = 0;
         gSaveData.unk_317E             = 0;
         gSaveData.battleBasePP         = 0;
