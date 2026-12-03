@@ -9,7 +9,7 @@
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Enemy/Tasks/BtlEnmShot.h"
 #include "Engine/EasyTask.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 
 #include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>

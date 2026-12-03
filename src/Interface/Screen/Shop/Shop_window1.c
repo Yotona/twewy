@@ -1,5 +1,5 @@
 #include "Interface/Screen/Shop.h"
-#include "Player/Inventory.h"
+#include "Save/Inventory.h"
 #include "Util/SysFont.h"
 #include "common_data.h"
 

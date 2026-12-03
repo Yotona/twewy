@@ -3,9 +3,9 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Partner/Shiki.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
-#include "SndMgr.h"
+#include "Engine/IO/EasyFade.h"
+#include "Engine/Sound/SndMgr.h"
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 

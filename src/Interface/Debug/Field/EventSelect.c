@@ -1,4 +1,3 @@
-#include "BgText.h"
 #include "Display.h"
 #include "Engine/Core/Interrupts.h"
 #include "Engine/Core/Memory.h"
@@ -8,12 +7,13 @@
 #include "Engine/IO/Str.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Engine/Resources/PaletteMgr.h"
+#include "Engine/Text/BgText.h"
 #include "Field/Scene/FieldSeq.h"
 #include "Field/Tasks/Fld_Wall.h"
 #include "Interface/Debug/Field/FieldDebug.h"
 #include "common_data.h"
 
-#include "Save.h"
+#include "Save/Savefile.h"
 
 extern void func_02010b50(TextObject* textObj);
 extern void BgText_Init(void* textObj, UnkStruct_usedby_02025b68* params);

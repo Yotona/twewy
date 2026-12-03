@@ -15,7 +15,7 @@ src/Engine/Core/UnknownFlag.c:
     categories: Engine
     .bss        start:0x02066a58 end:0x02066a5c
 
-src/main.c:
+src/Engine/Core/main.c:
     categories: Engine
     complete
     .text       start:0x02000bdc end:0x02001254
@@ -191,7 +191,7 @@ src/Engine/IO/main_0200f86c.c:
     complete
     .text       start:0x0200f86c end:0x0200f94c
 
-src/Engine/Text.c:
+src/Engine/Text/Text.c:
     categories: Engine
     .text       start:0x0200f94c end:0x02011f00
     .rodata     start:0x0205ae64 end:0x0205b754
@@ -472,27 +472,26 @@ libs/cri/src/criss.c:
     .data       start:0x020659e0 end:0x02065b74
     .bss        start:0x02071b00 end:0x02071cf0
 
-src/Inventory.c:
-    categories: Engine
-    .text       start:0x02021fcc end:0x020246d4
+src/Save/Savefile.c:
+    categories: Save
+    .text       start:0x02021fcc end:0x02025b68
+    .rodata     start:0x0205c120 end:0x0205c988
+    .data       start:0x02065b74 end:0x02065c08
+    .bss        start:0x02071cf0 end:0x02075130
 
-src/Savefile.c:
-    categories: Engine
-    .text       start:0x020246d4 end:0x02025b68
-    .rodata     start:0x0205c96c end:0x0205c988
-    .data       start:0x02065be4 end:0x02065c08
-
-src/BgText.c:
+src/Engine/Text/BgText.c:
     categories: Engine
     .text       start:0x02025b68 end:0x02025e74
     .rodata     start:0x0205c988 end:0x0205ca88
     .data       start:0x02065c08 end:0x02065c74
 
-src/CellText.c:
+src/Engine/Text/CellText.c:
     categories: Engine
     .text       start:0x02025e74 end:0x0202614c
+    .rodata     start:0x0205ca88 end:0x0205cb10
+    .data       start:0x02065c74 end:0x02065c94
 
-src/EasyFade.c:
+src/Engine/IO/EasyFade.c:
     categories: Engine
     complete
     .text       start:0x0202614c end:0x02026528
@@ -500,21 +499,21 @@ src/EasyFade.c:
     .data       start:0x02065c94 end:0x02065ca0
     .bss        start:0x020751dc end:0x02075204
 
-src/main_02026528.c:
+src/Engine/Resources/TexVram.c:
     categories: Engine
     complete
     .text       start:0x02026528 end:0x020268f0
     .data       start:0x02065ca0 end:0x02065cb0
     .bss        start:0x02075204 end:0x02075214
 
-src/SndMgr.c:
+src/Engine/Sound/SndMgr.c:
     categories: Engine
     complete
     .text       start:0x020268f0 end:0x02027294
     .data       start:0x02065cb0 end:0x02065cd0
     .bss        start:0x02075214 end:0x020768f0
 
-src/CriSndMgr.c:
+src/Engine/Sound/CriSndMgr.c:
     categories: Engine
     .text       start:0x02027294 end:0x020274ac
     .rodata     start:0x0205e0ec end:0x0205e324

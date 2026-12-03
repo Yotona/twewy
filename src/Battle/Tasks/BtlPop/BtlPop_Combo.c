@@ -2,9 +2,9 @@
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlPop.h"
 #include "Engine/File/BinMgr.h"
+#include "Engine/Resources/TexVram.h"
 #include "FixedPoint.h"
-#include "Save.h"
-#include "main_02026528.h"
+#include "Save/Savefile.h"
 
 #include <nitro/mi/cpumem.h>
 

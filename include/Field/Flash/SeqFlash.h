@@ -1,8 +1,8 @@
 #ifndef FIELD_FLASH_SEQFLASH_H
 #define FIELD_FLASH_SEQFLASH_H
 
-#include "CriSndMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
+#include "Engine/Sound/CriSndMgr.h"
 
 typedef struct {
     /* 0x0 */ const char*    path;

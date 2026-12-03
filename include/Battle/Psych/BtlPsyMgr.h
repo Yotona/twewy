@@ -6,7 +6,7 @@
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Engine/EasyTask.h"
-#include "Player/Inventory/Pins.h"
+#include "Save/Inventory/Pins.h"
 #include <nitro/fx/fx_vector.h>
 
 /// Hit counter, payload and configured maximum consecutive hits (0xFF = unlimited).

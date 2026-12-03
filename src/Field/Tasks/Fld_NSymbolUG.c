@@ -3,6 +3,8 @@
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Battle/FieldBattleTransition.h"
 #include "Field/Event/EventFlags.h"
@@ -13,10 +15,8 @@
 #include "Field/Tasks/Fld_NSymbolUG.h"
 #include "Field/Tasks/Fld_NSymbolUGAppear.h"
 #include "Field/Tasks/Fld_NSymbolUGEffect.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 #include <nitro/fx.h>
 #include <nitro/fx/fx_vector.h>
 

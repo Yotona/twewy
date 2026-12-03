@@ -1,6 +1,6 @@
 #include "Field/Event/EventFlags.h"
 #include "Field/Scene/FieldArea.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 
 void FldGate_Set(EventGate gate) {
     s32 word_idx = gate / 32;

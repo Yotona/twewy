@@ -10,7 +10,7 @@
 #include "Battle/Psych/Tasks/BtlPsy.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "SpriteMgr.h"
 #include <nitro/math.h>
 #include <nitro/mi/cpumem.h>

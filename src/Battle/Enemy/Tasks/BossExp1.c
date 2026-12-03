@@ -12,17 +12,17 @@
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Tasks/BtlSandstorm.h"
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
 #include "Engine/File/DatMgr.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Field/FieldRegion.h"
-#include "SndMgrSeIdx.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 
 #include <nitro/g2.h>
 #include <nitro/mi/cpumem.h>

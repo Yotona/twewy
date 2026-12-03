@@ -2,7 +2,6 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/Color.h"
 #include "Engine/Core/DMA.h"
 #include "Engine/Core/HBlank.h"
@@ -13,6 +12,7 @@
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
 #include "Engine/File/DatMgr.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/IO/Input.h"
 #include "Engine/IO/TouchInput.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
@@ -20,9 +20,9 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
-#include "Save.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
+#include "Save/Savefile.h"
 #include "common_data.h"
 #include <nitro/gx.h>
 #include <nitro/mi/cpumem.h>

@@ -1,9 +1,9 @@
 #include "Field/FieldRegion.h"
 
 #include "Display.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Tasks/Fld_UGFade.h"
-#include "main_02026528.h"
 
 typedef struct {
     /* 0x00 */ s32  blendCoeff0;

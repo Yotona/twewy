@@ -1,7 +1,7 @@
 #include "Field/Scene/FieldAmbientSound.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldEncounter.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Savefile.h"
 
 SndMgrSeIdx data_ov030_02109d7c;
 

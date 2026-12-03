@@ -1,4 +1,4 @@
-#include "CriSndMgr.h"
+#include "Engine/Sound/CriSndMgr.h"
 #include "Engine/Core/Memory.h"
 #include "common_data.h"
 #include <cri/adxt.h>

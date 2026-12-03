@@ -8,8 +8,8 @@
 #include "Battle/Psych/BtlPsyUtil.h"
 #include "Battle/Psych/Tasks/BtlPsy.h"
 #include "Engine/EasyTask.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsy_ObjectBomb_S {

@@ -1,6 +1,6 @@
 #include "Engine/EasyTask.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Interface/Phone/Top.h"
-#include "SndMgr.h"
 
 // Single-digit numbers shift left to stay centred
 #ifdef REGION_USA

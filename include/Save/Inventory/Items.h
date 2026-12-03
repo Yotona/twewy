@@ -1,5 +1,5 @@
-#ifndef INVENTORY_ITEMS_H
-#define INVENTORY_ITEMS_H
+#ifndef SAVE_INVENTORY_ITEMS_H
+#define SAVE_INVENTORY_ITEMS_H
 
 #include <nitro/types.h>
 
@@ -597,4 +597,4 @@ typedef enum {
 
 #define LOCALITEMID(x) ((x) - 304)
 
-#endif // INVENTORY_ITEMS_H
+#endif // SAVE_INVENTORY_ITEMS_H

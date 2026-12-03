@@ -1345,11 +1345,11 @@ func_02026538 kind:function(arm,size=0x30) addr:0x02026538
 func_02026568 kind:function(arm,size=0x14) addr:0x02026568
 func_0202657c kind:function(arm,size=0x34) addr:0x0202657c
 func_020265b0 kind:function(arm,size=0x70) addr:0x020265b0
-func_02026620 kind:function(arm,size=0x38) addr:0x02026620
-func_02026658 kind:function(arm,size=0xac) addr:0x02026658
-func_02026704 kind:function(arm,size=0x84) addr:0x02026704
-func_02026788 kind:function(arm,size=0xac) addr:0x02026788
-func_02026834 kind:function(arm,size=0x64) addr:0x02026834
+TexVram_FindFreeSlot kind:function(arm,size=0x38) addr:0x02026620
+TexVram_Alloc kind:function(arm,size=0xac) addr:0x02026658
+TexVram_Free kind:function(arm,size=0x84) addr:0x02026704
+TexVram_Init kind:function(arm,size=0xac) addr:0x02026788
+TexVram_Shutdown kind:function(arm,size=0x64) addr:0x02026834
 SndMgr_ClearSeqArcTracking kind:function(arm,size=0x38) addr:0x02026898
 SndMgr_IsSeqArcAlreadyTracked kind:function(arm,size=0x50) addr:0x020268d0
 SndMgr_Init kind:function(arm,size=0x11c) addr:0x02026920
@@ -3836,7 +3836,7 @@ data_020759bc kind:bss addr:0x020759bc
 data_020759c0 kind:bss addr:0x020759c0
 gFaders kind:bss addr:0x02075a34
 data_02075a48 kind:bss addr:0x02075a48
-data_02075a5c kind:bss addr:0x02075a5c
+sTexVramPool kind:bss(size=0x10) addr:0x02075a5c local
 sndMgr kind:bss addr:0x02075a6c
 data_02075ad0 kind:bss addr:0x02075ad0
 data_02075ad4 kind:bss addr:0x02075ad4

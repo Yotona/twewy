@@ -4,10 +4,10 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Interface/Phone/Save.h"
-#include "Player/Inventory.h"
-#include "Player/Inventory/Items.h"
-#include "Player/Inventory/Pins.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Inventory/Items.h"
+#include "Save/Inventory/Pins.h"
+#include "Save/Savefile.h"
 #include <nitro/mi/cpumem.h>
 #include <nitro/os/os_owner.h>
 #include <nitro/rtc.h>

@@ -4,10 +4,10 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Interface/Phone/TusinSet.h"
-#include "Player/Inventory.h"
-#include "Player/Inventory/Items.h"
-#include "Player/Inventory/Pins.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Inventory/Items.h"
+#include "Save/Inventory/Pins.h"
+#include "Save/Savefile.h"
 #include <nitro/math.h>
 
 void func_02047ec8(void* head, u32 num, u32 width, s32 (*compare)(u16*, u16*), void* buffer);

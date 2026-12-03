@@ -12,7 +12,6 @@
 #include "Battle/Psych/BtlMic.h"
 #include "Battle/Psych/BtlPsyUtil.h"
 #include "Battle/Psych/Tasks/BtlPsy.h"
-#include "EasyFade.h"
 #include "Engine/Color.h"
 #include "Engine/Core/DMA.h"
 #include "Engine/Core/Interrupts.h"
@@ -22,6 +21,7 @@
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
 #include "Engine/File/DatMgr.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/IO/Input.h"
 #include "Engine/IO/Str.h"
 #include "Engine/IO/TouchInput.h"
@@ -30,7 +30,7 @@
 #include "Engine/Overlay/OverlayManager.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include "common_data.h"
 
 #include <nitro/fx.h>

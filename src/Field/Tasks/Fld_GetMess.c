@@ -1,12 +1,12 @@
 #include "Field/FieldRegion.h"
 
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Event/EventTables.h"
 #include "Field/Tasks/Fld_GetMess.h"
 #include "Field/Tasks/Fld_MapJumpName.h"
 #include "SpriteMgr.h"
 #include "Util/SysFont.h"
-#include "main_02026528.h"
 #include <nitro/types.h>
 
 typedef struct {

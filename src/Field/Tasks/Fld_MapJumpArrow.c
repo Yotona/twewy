@@ -6,7 +6,7 @@
 #include "Field/Scene/FieldArea.h"
 #include "Field/Scene/FieldSeq.h"
 #include "Field/Tasks/Fld_MapJumpName.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 
 // Map-jump code remap entry.

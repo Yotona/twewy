@@ -1,6 +1,6 @@
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Interface/Screen/Shop.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
 
 extern s32 func_ov043_020b18e4(s16, s16);

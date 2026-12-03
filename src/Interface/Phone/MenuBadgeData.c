@@ -4,8 +4,8 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Interface/Phone/MenuBadge.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 #include "common_data.h"
 #include <nitro/math.h>

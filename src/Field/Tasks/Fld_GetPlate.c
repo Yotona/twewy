@@ -2,13 +2,13 @@
 
 #include "Engine/Core/Memory.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Event/EventTables.h"
 #include "Field/Tasks/Fld_GetPlate.h"
 #include "Field/Tasks/Fld_MapJumpName.h"
 #include "SpriteMgr.h"
 #include "Util/SysFont.h"
 #include "Util/SysFontMsgs.h"
-#include "main_02026528.h"
 
 typedef struct {
     /* 0x00 */ Sprite  sprite;

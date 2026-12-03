@@ -9,10 +9,10 @@
 #include "Battle/Psych/BtlPsyUtil.h"
 #include "Battle/Psych/Tasks/BtlPsy.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/FieldRegion.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsyPsychoUnitArgs {

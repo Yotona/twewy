@@ -2,7 +2,7 @@
 #define FIELD_FLASH_SEQFLASHSEL_H
 
 #include "Engine/Resources/ResourceMgr.h"
-#include "Engine/Text.h"
+#include "Engine/Text/Text.h"
 
 typedef struct {
     /* 0x00000 */ ResourceManager  resources;

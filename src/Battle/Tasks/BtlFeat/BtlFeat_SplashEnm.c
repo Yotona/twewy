@@ -9,8 +9,8 @@
 #include "Battle/Tasks/BtlFeat.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Sound/SndMgr.h"
 #include "FixedPoint.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 

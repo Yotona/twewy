@@ -1,11 +1,11 @@
 #include "Engine/Core/Memory.h"
 #include "Engine/Math/Random.h"
 #include "Interface/Screen/Result.h"
-#include "Player/Inventory.h"
-#include "Player/Inventory/Items.h"
-#include "Player/Inventory/Pins.h"
-#include "Player/Stats.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Inventory/Items.h"
+#include "Save/Inventory/Pins.h"
+#include "Save/Savefile.h"
+#include "Save/Stats.h"
 #include "common_data.h"
 
 s32                 FX_Divide(s32, s32);

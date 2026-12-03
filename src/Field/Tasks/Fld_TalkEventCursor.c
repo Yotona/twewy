@@ -1,7 +1,7 @@
 #include "Field/Tasks/Fld_TalkEventCursor.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Event/EventTables.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
 
 typedef struct {

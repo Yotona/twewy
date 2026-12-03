@@ -1,11 +1,13 @@
 #include "Field/FieldRegion.h"
 
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/Core/System.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Engine/Resources/BgResMgr.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Battle/FieldBattleTransition.h"
 #include "Field/Battle/FieldEncounter.h"
@@ -26,10 +28,8 @@
 #include "Field/Tasks/Fld_Raster.h"
 #include "Field/Tasks/Fld_ScanArea.h"
 #include "Field/Tasks/Fld_Shinigami.h"
-#include "Player/Inventory.h"
-#include "Save.h"
-#include "SndMgr.h"
-#include "main_02026528.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include <nitro/fx.h>
 
 extern const u32 data_0205a124[];

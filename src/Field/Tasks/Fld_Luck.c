@@ -1,6 +1,7 @@
 #include "Field/Tasks/Fld_Luck.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleTransition.h"
 #include "Field/Battle/FieldNoiseEncounter.h"
 #include "Field/Battle/FieldNoiseQuota.h"
@@ -11,9 +12,8 @@
 #include "Field/Tasks/Fld_NSymbolUG.h"
 #include "Field/Tasks/Fld_NSymbolUGMgr.h"
 #include "Field/Tasks/Fld_Piranha.h"
-#include "Player/Inventory.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 
 // Fixed symbol placement of an area (FldLuckEntry::spawns).

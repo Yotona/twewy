@@ -4,7 +4,7 @@
 #include "Battle/Psych/BtlPsyMgr.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
-#include "Player/Inventory/Pins.h"
+#include "Save/Inventory/Pins.h"
 
 enum {
     BTL_BADGE_DECK_EQUIPPED = 13,     ///< Deck index of the pins equipped in the save data

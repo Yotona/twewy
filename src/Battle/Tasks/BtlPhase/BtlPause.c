@@ -7,14 +7,14 @@
 #include "Battle/Core/BtlTouch.h"
 #include "Battle/Psych/BtlBadgeMgr.h"
 #include "Battle/Tasks/BtlPhase.h"
-#include "CriSndMgr.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/Input.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/CriSndMgr.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "FixedPoint.h"
-#include "Save.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
+#include "Save/Savefile.h"
 
 typedef struct BtlPause {
     /* 0x000 */ BattleSprite sprites[3];

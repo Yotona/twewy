@@ -11,7 +11,7 @@
 #include "Battle/Tasks/BtlObs.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 
 /// The special effect task, owned by overlay 18.
 extern const TaskHandle data_ov018_020ff3a0;

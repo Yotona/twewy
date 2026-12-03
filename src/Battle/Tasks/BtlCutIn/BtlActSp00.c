@@ -16,13 +16,13 @@
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlFeat.h"
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Resources/PaletteMgr.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "FixedPoint.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
 #include "SpriteMgr.h"
 #include <nitro/gx.h>
 #include <nitro/mi/cpumem.h>

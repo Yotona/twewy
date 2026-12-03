@@ -1,8 +1,8 @@
 #include "Field/Tasks/Fld_TouchShine.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Event/EventTables.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
 
 typedef struct {

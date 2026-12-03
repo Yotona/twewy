@@ -5,12 +5,12 @@
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/Tasks/BtlEnmShot.h"
 #include "Battle/Partner/Shiki.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/FieldRegion.h"
 #include "FixedPoint.h"
-#include "SndMgr.h"
-#include "main_02026528.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct {

@@ -1,8 +1,8 @@
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlPop.h"
+#include "Engine/Resources/TexVram.h"
 #include "FixedPoint.h"
-#include "main_02026528.h"
 
 #include <nitro/mi/cpumem.h>
 

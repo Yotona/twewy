@@ -1,7 +1,7 @@
 #ifndef SNDMGR_H
 #define SNDMGR_H
 
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include <nitro/types.h>
 
 extern struct {

@@ -1,7 +1,7 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlInf.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 
 typedef struct BtlInf_Exp {
     /* 0x000 */ BattleSprite label;

@@ -4,9 +4,9 @@
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
 #include "Interface/MenuCommon.h"
-#include "Player/Inventory/Items.h"
-#include "Player/Inventory/Pins.h"
 #include "Save/FriendData.h"
+#include "Save/Inventory/Items.h"
+#include "Save/Inventory/Pins.h"
 #include "Save/MainData.h"
 #include "SpriteMgr.h"
 

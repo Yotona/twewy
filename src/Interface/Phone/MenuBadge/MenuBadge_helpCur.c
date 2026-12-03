@@ -1,5 +1,5 @@
 #include "Interface/Phone/MenuBadge.h"
-#include "Player/Inventory.h"
+#include "Save/Inventory.h"
 
 typedef struct {
     /* 0x00 */ Sprite           sprites[3];

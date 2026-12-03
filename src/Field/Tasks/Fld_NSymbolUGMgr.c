@@ -5,7 +5,7 @@
 #include "Field/Tasks/Fld_Chain.h"
 #include "Field/Tasks/Fld_Luck.h"
 #include "Field/Tasks/Fld_NSymbolUG.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 static s32 Fld_NSymbolUGMgr_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 NsymUGMgr* Fld_NSymbolUGMgr_Instance;

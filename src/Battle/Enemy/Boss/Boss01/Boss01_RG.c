@@ -7,9 +7,9 @@
 #include "Battle/Enemy/BtlEnmAi.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Enemy/Tasks/BtlEnmShot.h"
-#include "EasyFade.h"
 #include "Engine/Core/OamMgr.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Math/Random.h"
 #include "FixedPoint.h"
 #include <nitro/fx.h>

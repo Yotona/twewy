@@ -2,10 +2,10 @@
 
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Sqrt.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Event/EventFlags.h"
 #include "Field/FieldTypes.h"
 #include "Field/Tasks/Fld_ScanArea.h"
-#include "main_02026528.h"
 #include <nitro/reg.h>
 
 typedef struct {

@@ -4,7 +4,7 @@
 #include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlEff.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include <nitro/mi/cpumem.h>
 
 /// One screen's half of the effect.

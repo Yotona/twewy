@@ -2,11 +2,11 @@
 
 #include "Engine/Core/OamMgr.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Event/EventTables.h"
 #include "Field/Tasks/Fld_MapJumpName.h"
 #include "Field/Tasks/Fld_TalkEventStringPlate.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 
 typedef struct {
     /* 0x00 */ Sprite sprite;

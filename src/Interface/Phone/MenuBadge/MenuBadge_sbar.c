@@ -1,6 +1,6 @@
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Interface/Phone/MenuBadge.h"
-#include "SndMgr.h"
 #include <nitro/fx/fx_division.h>
 
 typedef struct {

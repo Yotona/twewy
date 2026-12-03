@@ -1,7 +1,8 @@
 #include "Field/Tasks/Fld_Shinigami.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/FieldTypes.h"
 #include "Field/Tasks/Fld_ShinigamiCoin.h"
@@ -9,8 +10,7 @@
 #include "Field/Tasks/Fld_TouchCommand.h"
 #include "Field/Tasks/Fld_TouchCursor.h"
 #include "Field/Tasks/Fld_TouchSeal.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Savefile.h"
 #include <nitro/fx.h>
 
 typedef struct {

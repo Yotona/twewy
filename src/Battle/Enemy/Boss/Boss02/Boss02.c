@@ -25,9 +25,9 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/FieldRegion.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 #include <nitro/fx.h>
 #include <nitro/g2.h>
 #include <nitro/mi/cpumem.h>

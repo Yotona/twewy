@@ -3,12 +3,12 @@
 #include "Engine/Core/OamMgr.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Tasks/Fld_GetItem.h"
-#include "Player/Inventory.h"
-#include "Player/Inventory/Items.h"
-#include "Player/Inventory/Pins.h"
+#include "Save/Inventory.h"
+#include "Save/Inventory/Items.h"
+#include "Save/Inventory/Pins.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct {

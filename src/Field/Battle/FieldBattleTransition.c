@@ -11,7 +11,7 @@
 #include "Field/Scene/FieldSeq.h"
 #include "Field/Tasks/Fld_Player.h"
 #include "Field/Tasks/Fld_ScanArea.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 extern s8*  func_ov030_020b0534(s16 area);
 extern void func_02011e94(void* dst, s32 arg1, s32 arg2, void* src);
 

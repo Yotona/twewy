@@ -1,4 +1,4 @@
-#include "main_02026528.h"
+#include "Engine/Resources/TexVram.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/Resources/ObjResMgr.h"
 
@@ -11,12 +11,6 @@ typedef struct {
 
 extern u32 (*data_02065fcc)(u32 size, BOOL flag, u32 opt);
 extern s32 (*data_02065fd0)(u32 key);
-
-s32  TexVram_FindFreeSlot(void);
-u32  TexVram_Alloc(u32 size, BOOL flag, u32 opt);
-s32  TexVram_Free(u32 key);
-void TexVram_Init(s32 count);
-void TexVram_Shutdown(void);
 
 static TexVramPool sTexVramPool;
 

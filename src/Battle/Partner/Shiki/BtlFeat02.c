@@ -5,14 +5,14 @@
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlFeat.h"
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "SpriteMgr.h"
 
 /// MARK: BtlFeat02

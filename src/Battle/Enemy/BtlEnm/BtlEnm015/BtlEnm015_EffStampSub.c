@@ -8,9 +8,9 @@
 #include "Battle/Enemy/BtlEnmAi.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Engine/EasyTask.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 
-#include "SndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnm015StampSub {

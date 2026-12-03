@@ -1,7 +1,7 @@
 #include "Engine/Core/Memory.h"
 #include "Interface/Phone/Save.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include "Util/SysFont.h"
 
 typedef struct {

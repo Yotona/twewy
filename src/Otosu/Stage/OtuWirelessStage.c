@@ -1,5 +1,5 @@
 #include "Engine/Core/System.h"
-#include "Engine/Text.h"
+#include "Engine/Text/Text.h"
 #include "Otosu/OtosuGame.h"
 
 static void OtuScene_Disconnect_Enter(void);

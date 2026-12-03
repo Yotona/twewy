@@ -6,7 +6,7 @@
     .data       start:0x02063c40 end:0x02067280 kind:data align:32
     .bss        start:0x02067280 end:0x02082e80 kind:bss align:32
 
-src/main.c:
+src/Engine/Core/main.c:
     .text       start:0x02000ba4 end:0x02001208
     .data       start:0x02063c40 end:0x02063c6c
 
@@ -172,7 +172,7 @@ src/Engine/EasyTask.c:
     .text       start:0x0200f134 end:0x0200f808
     .data       start:0x02063dc8 end:0x02063de4
 
-src/Engine/Text.c:
+src/Engine/Text/Text.c:
     categories: Engine
     .text       start:0x0200f8e8 end:0x02011e9c
     .rodata     start:0x0205b4f0 end:0x0205bde0
@@ -427,40 +427,43 @@ libs/cri/src/criss.c:
     .data       start:0x02065f80 end:0x02066114
     .bss        start:0x02072358 end:0x02072548
 
-src/Inventory.c:
-    .text       start:0x02021f50 end:0x02024648
+src/Save/Savefile.c:
+    .text       start:0x02021f50 end:0x02025b10
+    .rodata     start:0x0205c7ac end:0x0205d014
+    .data       start:0x02066114 end:0x020661a8
+    .bss        start:0x02072548 end:0x02075988
 
-src/Savefile.c:
-    .text       start:0x02024648 end:0x02025b10
-    .rodata     start:0x0205cff8 end:0x0205d014
-    .data       start:0x02066184 end:0x020661a8
-
-src/BgText.c:
+src/Engine/Text/BgText.c:
     .text       start:0x02025b10 end:0x02025e1c
+    .rodata     start:0x0205d014 end:0x0205d114
+    .data       start:0x020661a8 end:0x02066214
 
-src/CellText.c:
+src/Engine/Text/CellText.c:
     .text       start:0x02025e1c end:0x020260f4
+    .rodata     start:0x0205d114 end:0x0205d19c
+    .data       start:0x02066214 end:0x02066234
 
-src/EasyFade.c:
+src/Engine/IO/EasyFade.c:
     .text       start:0x020260f4 end:0x020264d0
     .rodata     start:0x0205d19c end:0x0205d1c8
     .data       start:0x02066234 end:0x02066240
     .bss        start:0x02075a34 end:0x02075a5c
 
-src/SndMgr.c:
+src/Engine/Resources/TexVram.c:
+    .text       start:0x020264d0 end:0x02026898
+    .data       start:0x02066240 end:0x02066250
+    .bss        start:0x02075a5c end:0x02075a6c
+
+src/Engine/Sound/SndMgr.c:
     .text       start:0x02026898 end:0x0202723c
     .data       start:0x02066250 end:0x02066270
     .bss        start:0x02075a6c end:0x02077148
 
-src/CriSndMgr.c:
+src/Engine/Sound/CriSndMgr.c:
     .text       start:0x0202723c end:0x02027454
     .rodata     start:0x0205e778 end:0x0205e9b0
     .data       start:0x02066270 end:0x0206656c
     .bss        start:0x02077148 end:0x0207726c
-
-src/unk_main_44.c:
-    .text       start:0x02027454 end:0x02033988
-    .data       start:0x0206656c end:0x020667d8
 
 libs/nitro/src/fx/fx_matrix.c:
     categories: Library, NitroSDK

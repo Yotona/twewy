@@ -23,8 +23,8 @@
 #include "Field/Tasks/Fld_Partner.h"
 #include "Field/Tasks/Fld_Player.h"
 #include "Field/Tasks/Fld_Wall.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include <nitro/types.h>
 
 extern s32 data_02059d24;

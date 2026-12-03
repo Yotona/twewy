@@ -19,11 +19,11 @@
 #include "Engine/File/BinMgr.h"
 #include "Engine/File/DatMgr.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "FixedPoint.h"
-#include "Player/Inventory/Pins.h"
-#include "Save.h"
+#include "Save/Inventory/Pins.h"
 #include "Save/MainData.h"
-#include "SndMgrSeIdx.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 
 #include <nitro/fx.h>

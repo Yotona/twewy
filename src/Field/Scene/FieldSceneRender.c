@@ -10,19 +10,18 @@
 #include "Engine/Overlay/OverlayManager.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Flash/FO3DRes.h"
 #include "Field/Flash/FOAllocator.h"
 #include "Field/Scene/FieldSceneLoad.h"
 #include "Field/Scene/FieldSceneRender.h"
 #include "Field/Tasks/Fld_Human.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include "common_data.h"
 
 #include <nitro/fx/fx_matrix.h>
 #include <nitro/g3.h>
 
-extern void TexVram_Init(s32 arg0);
-extern void TexVram_Shutdown(void);
 extern void func_02027b0c(s32 arg0, s32 arg1);
 extern void func_02028a44(void);
 extern void func_02028ad0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

@@ -4,13 +4,13 @@
 #include "Battle/Partner/Shiki.h"
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Math/Random.h"
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
-#include "SndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 
 typedef struct {
     /* 0x0 */ s16 x;

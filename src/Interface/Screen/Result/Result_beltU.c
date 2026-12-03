@@ -1,10 +1,10 @@
 #include "Engine/Core/Memory.h"
 #include "Engine/IO/Input.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Interface/Screen/Result.h"
-#include "Save.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
+#include "Save/Savefile.h"
 #include "Util/SysFont.h"
 
 typedef struct {

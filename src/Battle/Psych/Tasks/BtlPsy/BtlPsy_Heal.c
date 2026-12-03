@@ -13,7 +13,7 @@
 #include "Battle/Psych/Tasks/BtlPsy.h"
 #include "Battle/Tasks/BtlPop.h"
 #include "Engine/EasyTask.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 

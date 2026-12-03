@@ -2,12 +2,12 @@
 #include "Field/FieldRegion.h"
 
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/Color.h"
 #include "Engine/Core/OamMgr.h"
 #include "Engine/Core/System.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/IO/TouchInput.h"
 #include "Engine/Math/Random.h"
 #include "Engine/Math/Sqrt.h"
@@ -15,6 +15,7 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/ObjResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Battle/FieldEncounter.h"
 #include "Field/Event/EventFlags.h"
@@ -54,9 +55,8 @@
 #include "Field/Tasks/Fld_TouchCommand.h"
 #include "Field/Tasks/Fld_TouchShine.h"
 #include "Field/Tasks/Fld_Watch.h"
-#include "Player/Inventory.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include "common_data.h"
 #include <nitro/fx.h>
 #include <nitro/types.h>

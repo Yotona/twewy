@@ -3,10 +3,10 @@
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Display.h"
-#include "EasyFade.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Resources/ScreenMapper.h"
 #include "FixedPoint.h"
-#include "Player/Stats.h"
+#include "Save/Stats.h"
 #include <nitro/mi/cpumem.h>
 #include <nitro/reg.h>
 

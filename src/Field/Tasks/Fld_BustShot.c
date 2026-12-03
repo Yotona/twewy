@@ -4,15 +4,15 @@
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Battle/FieldBattleTransition.h"
 #include "Field/FieldTypes.h"
 #include "Field/Tasks/Fld_BustShot.h"
 #include "Field/Tasks/Fld_Player.h"
 #include "Field/Tasks/XFade.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 #include <nitro/fx.h>
 
 typedef struct {

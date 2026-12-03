@@ -4,8 +4,8 @@
 #include "Battle/Core/BtlTouch.h"
 #include "Battle/Tasks/BtlTch.h"
 #include "Engine/Core/OamMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "FixedPoint.h"
-#include "SndMgrSeIdx.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlTchSlash {

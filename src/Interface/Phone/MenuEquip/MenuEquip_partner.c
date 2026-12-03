@@ -1,6 +1,6 @@
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Interface/Phone/MenuEquip.h"
-#include "SndMgr.h"
 
 typedef struct {
     /* 0x000 */ Sprite           sprites[5];

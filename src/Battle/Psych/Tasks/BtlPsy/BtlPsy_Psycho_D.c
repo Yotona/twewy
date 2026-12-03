@@ -12,9 +12,9 @@
 #include "Battle/Psych/BtlPsyUtil.h"
 #include "Battle/Psych/Tasks/BtlPsy.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/FieldRegion.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsy_Psycho_D {

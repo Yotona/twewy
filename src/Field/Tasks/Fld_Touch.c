@@ -1,14 +1,14 @@
 #include "Field/Tasks/Fld_Touch.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Tasks/Fld_TouchCommand.h"
 #include "Field/Tasks/Fld_TouchCursor.h"
 #include "Field/Tasks/Fld_TouchSeal.h"
 #include "Field/Tasks/Fld_TouchShine.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Savefile.h"
 
 typedef struct {
     /* 0x00 */ s16 id;

@@ -2,8 +2,8 @@
 
 #include "Display.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Tasks/Fld_LargeGingo.h"
-#include "main_02026528.h"
 
 typedef struct {
     /* 0x00 */ u16 timer;

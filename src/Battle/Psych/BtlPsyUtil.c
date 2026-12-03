@@ -15,9 +15,9 @@
 #include "Battle/Tasks/BtlEff.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
 #include "Save/MainData.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 
 #include <nitro/fx.h>

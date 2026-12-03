@@ -12,11 +12,11 @@
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Field/FieldRegion.h"
 #include "FixedPoint.h"
-#include "SndMgrSeIdx.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 
 #include <nitro/mi/cpumem.h>
 

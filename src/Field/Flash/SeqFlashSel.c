@@ -1,6 +1,5 @@
 #include "Field/FieldRegion.h"
 
-#include "BgText.h"
 #include "Display.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/Core/OamMgr.h"
@@ -12,11 +11,12 @@
 #include "Engine/Overlay/OverlayManager.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
-#include "Engine/Text.h"
+#include "Engine/Text/BgText.h"
+#include "Engine/Text/Text.h"
 #include "Field/Flash/FlashGraphicsInit.h"
 #include "Field/Flash/SeqFlash.h"
 #include "Field/Flash/SeqFlashSel.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include "common_data.h"
 
 extern void func_02010b50(TextObject* textObj);

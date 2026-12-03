@@ -1,5 +1,5 @@
-#ifndef SAVE_H
-#define SAVE_H
+#ifndef SAVE_SAVEFILE_H
+#define SAVE_SAVEFILE_H
 
 #include "Save/FriendData.h"
 #include "Save/MainData.h"
@@ -64,4 +64,4 @@ void Savefile_ResetAllGameplay(MainData* arg0);
 
 s32 func_0202599c(s32 flagIndex);
 
-#endif // SAVE_H
+#endif // SAVE_SAVEFILE_H

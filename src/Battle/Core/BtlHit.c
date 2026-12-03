@@ -8,7 +8,7 @@
 #include "Battle/Tasks/BtlEff.h"
 #include "Battle/Tasks/BtlPop.h"
 #include "Engine/Math/Random.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 
 #include <nitro/fx.h>
 #include <nitro/gx.h>

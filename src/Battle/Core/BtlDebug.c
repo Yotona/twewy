@@ -5,7 +5,7 @@
 #include "Battle/Tasks/BtlDbg.h"
 #include "Battle/Tasks/BtlInf.h"
 #include "FixedPoint.h"
-#include "Player/Stats.h"
+#include "Save/Stats.h"
 #include <nitro/mi/cpumem.h>
 
 /// The value BattleDebugSettings::magic holds once the settings have been initialized

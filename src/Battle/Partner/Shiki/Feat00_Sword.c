@@ -2,9 +2,9 @@
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlCutIn.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
-#include "SndMgr.h"
+#include "Engine/IO/EasyFade.h"
+#include "Engine/Sound/SndMgr.h"
 #include "SpriteMgr.h"
 
 typedef struct {

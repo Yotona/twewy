@@ -2,7 +2,7 @@
 #define TWEWY_BATTLE_ENEMY_BOSS_BOSS03_H
 
 #include "Engine/EasyTask.h"
-#include "SndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 #include "SpriteMgr.h"
 #include <nitro/types.h>
 

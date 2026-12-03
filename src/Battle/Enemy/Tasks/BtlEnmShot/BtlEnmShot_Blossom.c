@@ -17,7 +17,7 @@
 #include "Engine/Core/Memory.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
-#include "SndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 #include "SpriteMgr.h"
 #include <nitro/fs/file.h>
 #include <nitro/fx.h>

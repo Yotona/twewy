@@ -1,7 +1,7 @@
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Interface/Phone/TusinSet.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
 #include <nitro/fx/fx_division.h>
 
 typedef struct {

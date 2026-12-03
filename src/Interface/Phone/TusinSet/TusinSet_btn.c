@@ -1,9 +1,9 @@
 #include "Engine/Core/System.h"
 #include "Engine/IO/TouchInput.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Interface/Phone/TusinSet.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
 
 typedef struct {
     /* 0x00 */ Sprite          sprite;

@@ -1,7 +1,7 @@
 #ifndef TWEWY_BATTLE_CORE_BTLSE_H
 #define TWEWY_BATTLE_CORE_BTLSE_H
 
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 
 /**
  * @brief Plays a sound effect unless the battle is muted

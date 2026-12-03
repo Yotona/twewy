@@ -1,8 +1,9 @@
 #include "Field/Tasks/Fld_Brush.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/IO/TouchInput.h"
 #include "Engine/Math/Sqrt.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Event/EventFlags.h"
 #include "Field/Tasks/Fld_BrushHati.h"
@@ -10,8 +11,7 @@
 #include "Field/Tasks/Fld_TouchCursor.h"
 #include "Field/Tasks/Fld_TouchSeal.h"
 #include "Field/Tasks/Fld_TouchShine.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Savefile.h"
 #include <nitro/types.h>
 
 struct BrushTouchTarget {

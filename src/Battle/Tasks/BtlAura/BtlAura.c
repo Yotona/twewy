@@ -6,11 +6,11 @@
 #include "Battle/Core/BtlSprite.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "FixedPoint.h"
-#include "Player/Stats.h"
-#include "SndMgrSeIdx.h"
+#include "Save/Stats.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 
 struct BtlAura;
 

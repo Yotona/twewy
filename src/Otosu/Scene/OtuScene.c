@@ -1,8 +1,8 @@
-#include "EasyFade.h"
 #include "Engine/Core/System.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Otosu/OtosuGame.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include "common_data.h"
 
 void OtuScene_LoadPlayerDeck(TinPinSlammer_Scene* scene) {

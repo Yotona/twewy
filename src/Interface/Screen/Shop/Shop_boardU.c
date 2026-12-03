@@ -1,5 +1,5 @@
 #include "Interface/Screen/Shop.h"
-#include "Player/Inventory.h"
+#include "Save/Inventory.h"
 #include "SpriteMgr.h"
 
 typedef struct {

@@ -4,7 +4,7 @@
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Psych/BtlPsyMgr.h"
 #include "Engine/EasyTask.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include <nitro/fx.h>
 
 /// A one-shot effect sprite at a world position.

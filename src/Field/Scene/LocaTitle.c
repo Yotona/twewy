@@ -2,9 +2,9 @@
 
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Scene/LocaTitle.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct LocaTitle {

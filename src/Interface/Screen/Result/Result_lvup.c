@@ -1,5 +1,5 @@
+#include "Engine/Sound/SndMgr.h"
 #include "Interface/Screen/Result.h"
-#include "SndMgr.h"
 
 typedef struct {
     /* 0x00 */ Sprite        sprite;

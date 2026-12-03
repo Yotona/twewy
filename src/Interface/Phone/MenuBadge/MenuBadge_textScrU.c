@@ -1,6 +1,6 @@
 #include "Engine/Core/Memory.h"
 #include "Interface/Phone/MenuBadge.h"
-#include "Player/Inventory.h"
+#include "Save/Inventory.h"
 #include "Util/SysFont.h"
 
 // JP has no Tin Pin stat readout (fonts 15-21).

@@ -1,8 +1,8 @@
 #include "Field/Tasks/Fld_Choice.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Tasks/Fld_TalkEventStringPlate.h"
 #include "Field/Tasks/Fld_WhichArrow.h"
-#include "SndMgr.h"
 
 typedef struct {
     /* 0x00 */ u32 unk_00;

@@ -2,6 +2,7 @@
 #include "Engine/Core/OamMgr.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Battle/FieldBattleTransition.h"
 #include "Field/Battle/FieldEncounter.h"
@@ -12,8 +13,7 @@
 #include "Field/Tasks/Fld_BattleIn.h"
 #include "Field/Tasks/Fld_Shinigami.h"
 #include "Field/Tasks/Fld_TalkIcon.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 
 #include <nitro/fx.h>

@@ -10,7 +10,7 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include <nitro/types.h>
 
 /// Bit view shared by the noise parameter flags (`flags16`) and the actor flags (`flags196`).

@@ -2,8 +2,8 @@
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Scene/FieldArea.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include <nitro/types.h>
 
 extern void func_ov030_020ae848(void*);

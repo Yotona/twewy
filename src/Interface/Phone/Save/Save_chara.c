@@ -1,6 +1,6 @@
 #include "Interface/Phone/Save.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 
 typedef struct {
     /* 0x000 */ Sprite          sprites[8];

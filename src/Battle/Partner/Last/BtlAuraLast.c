@@ -8,10 +8,10 @@
 #include "Battle/Tasks/BtlAura.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Field/FieldRegion.h"
-#include "SndMgrSeIdx.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 
 static s32  func_ov007_020e7c98(TaskPool* pool, Task* task, void* args);
 static s32  func_ov007_020e7d48(TaskPool* pool, Task* task, void* args);

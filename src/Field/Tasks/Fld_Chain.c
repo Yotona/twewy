@@ -1,12 +1,12 @@
 #include "Field/FieldRegion.h"
 
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Event/EventTables.h"
 #include "Field/Tasks/Fld_Chain.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 
 typedef struct {
     /* 0x000 */ Sprite sprites[4];

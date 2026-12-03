@@ -1,7 +1,7 @@
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Interface/Screen/OpenEnd.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
 
 typedef struct {

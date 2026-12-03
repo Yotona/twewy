@@ -6,8 +6,8 @@
 #include "Battle/Core/BtlTouch.h"
 #include "Battle/Psych/BtlPsyAnim.h"
 #include "Battle/Psych/BtlPsyUtil.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include <nitro/fx.h>
 
 void BtlPsyTrail_Init(BattlePsychTrail* effect) {

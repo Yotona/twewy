@@ -1,10 +1,10 @@
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlCutIn.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
+#include "Engine/Sound/SndMgr.h"
 #include "FixedPoint.h"
-#include "SndMgr.h"
 
 typedef struct BtlFeat01_Multi {
     /* 0x000 */ s32 (**unk_000)(struct BtlFeat01_Multi*);

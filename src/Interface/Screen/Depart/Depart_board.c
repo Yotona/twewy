@@ -1,5 +1,5 @@
 #include "Interface/Screen/Depart.h"
-#include "Player/Inventory.h"
+#include "Save/Inventory.h"
 
 extern BinIdentifier data_ov043_020cadb0;
 

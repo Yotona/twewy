@@ -1,8 +1,8 @@
-#ifndef PLAYER_INVENTORY_H
-#define PLAYER_INVENTORY_H
+#ifndef SAVE_INVENTORY_H
+#define SAVE_INVENTORY_H
 
-#include "Player/Inventory/Items.h"
-#include "Player/Inventory/Pins.h"
+#include "Save/Inventory/Items.h"
+#include "Save/Inventory/Pins.h"
 
 typedef enum {
     ITEM_CATEGORY_PIN     = 0,
@@ -125,4 +125,4 @@ s32  func_020243d4(u32 arg0);
 s32  func_02024434(s32 arg0);
 void func_02024558(void);
 
-#endif // PLAYER_INVENTORY_H
+#endif // SAVE_INVENTORY_H

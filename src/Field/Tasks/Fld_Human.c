@@ -14,7 +14,7 @@
 #include "Field/Tasks/Fld_ScanKirakira.h"
 #include "Field/Tasks/Fld_Shinigami.h"
 #include "Field/Tasks/Fld_TalkIcon.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 #include "common_data.h"
 #include <nitro/fx.h>

@@ -1,8 +1,8 @@
-#include "BgText.h"
+#include "Engine/Text/BgText.h"
 #include "Display.h"
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
-#include "Engine/Text.h"
+#include "Engine/Text/Text.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/mi/cpumem.h>

@@ -1,5 +1,5 @@
 #include "Interface/Screen/Shop.h"
-#include "Player/Inventory.h"
+#include "Save/Inventory.h"
 
 typedef struct {
     /* 0x000 */ Sprite      unk_000[4];

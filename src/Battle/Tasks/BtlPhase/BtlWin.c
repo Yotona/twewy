@@ -4,14 +4,14 @@
 #include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlPhase.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Field/FieldRegion.h"
 #include "FixedPoint.h"
-#include "SndMgrSeIdx.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 #include <nitro/mi/cpumem.h>
 
 struct BtlWin;

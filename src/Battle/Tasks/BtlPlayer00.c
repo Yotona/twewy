@@ -22,12 +22,12 @@
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Field/FieldRegion.h"
-#include "Player/Inventory.h"
-#include "Save.h"
-#include "SndMgrSeIdx.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 #include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>
 

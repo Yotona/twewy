@@ -1,8 +1,8 @@
 #include "Field/Tasks/Fld_ShinigamiCoin.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
 
 // A drop region of the coin minigame. Holding the coin inside it long enough

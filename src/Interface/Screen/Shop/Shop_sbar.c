@@ -1,7 +1,7 @@
 #include "Interface/Screen/Shop.h"
 
 #include "Engine/IO/TouchInput.h"
-#include "SndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 
 typedef struct {
     /* 0x00 */ Sprite      sprites[3];

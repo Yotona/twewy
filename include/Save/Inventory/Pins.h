@@ -1,5 +1,5 @@
-#ifndef INVENTORY_PIN_H
-#define INVENTORY_PIN_H
+#ifndef SAVE_INVENTORY_PINS_H
+#define SAVE_INVENTORY_PINS_H
 
 #include <nitro/types.h>
 
@@ -425,4 +425,4 @@ typedef enum {
 
 #define GLOBAL_ITEMID_PIN_OFFSET 0
 
-#endif // INVENTORY_PIN_H
+#endif // SAVE_INVENTORY_PINS_H

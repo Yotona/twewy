@@ -1,10 +1,10 @@
 #include "Field/FieldRegion.h"
 
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Event/EventTables.h"
 #include "Field/Tasks/Fld_TalkEventPlate.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 
 typedef struct {
     /* 0x00 */ Sprite sprite;

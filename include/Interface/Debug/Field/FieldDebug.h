@@ -2,7 +2,7 @@
 #define INTERFACE_DEBUG_FIELD_FIELDDEBUG_H
 
 #include "Engine/Resources/ResourceMgr.h"
-#include "Engine/Text.h"
+#include "Engine/Text/Text.h"
 
 // One selectable event inside an EventSelectCategory.
 typedef struct {

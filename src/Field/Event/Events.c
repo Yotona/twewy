@@ -1,6 +1,7 @@
 #include "Field/FieldRegion.h"
 
 #include "Engine/Overlay/OverlayDispatcher.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Battle/FieldBattleTransition.h"
 #include "Field/Battle/FieldEncounter.h"
@@ -15,10 +16,9 @@
 #include "Field/Scene/FieldSeq.h"
 #include "Field/Tasks/Fld_Luck.h"
 #include "Field/Tasks/Fld_Wall.h"
-#include "Player/Inventory.h"
-#include "Player/Stats.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
+#include "Save/Stats.h"
 #include <nitro/types.h>
 
 s32 func_ov030_02084a2c(FieldEventManager* arg0) {

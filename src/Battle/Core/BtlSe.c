@@ -1,6 +1,6 @@
 #include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlObsMgr.h"
-#include "SndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 
 void BtlSe_Play(SndMgrSeIdx seIdx) {
     if ((gBattle->flags & BATTLE_FLAG_SE_MUTED) == FALSE) {

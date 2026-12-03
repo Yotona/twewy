@@ -1,6 +1,6 @@
 #include "Interface/Phone/Top.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include "Util/SysFont.h"
 
 typedef struct {

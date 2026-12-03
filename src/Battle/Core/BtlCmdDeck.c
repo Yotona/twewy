@@ -10,10 +10,10 @@
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlPop.h"
 #include "Engine/Math/Random.h"
-#include "Player/Inventory.h"
-#include "Player/Inventory/Items.h"
-#include "Player/Stats.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Inventory/Items.h"
+#include "Save/Savefile.h"
+#include "Save/Stats.h"
 #include "SpriteMgr.h"
 
 #include <nitro/fx.h>

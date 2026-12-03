@@ -4,11 +4,11 @@
 #include "Battle/Enemy/BtlEnmAnim.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Tasks/BtlCutIn.h"
-#include "EasyFade.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Resources/ScreenMapper.h"
-#include "Player/Stats.h"
-#include "SndMgr.h"
-#include "main_02026528.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Save/Stats.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlCutIn00Background {

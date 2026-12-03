@@ -3,8 +3,8 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Interface/Phone/Top.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 
 s32 MenuTop_IsPointInRect(s32 x, s32 y, s32 left, s32 top, s16 width, s16 height) {

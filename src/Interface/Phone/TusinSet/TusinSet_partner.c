@@ -1,7 +1,7 @@
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Interface/Phone/TusinSet.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
 
 typedef struct {
     /* 0x000 */ Sprite          sprites[5];

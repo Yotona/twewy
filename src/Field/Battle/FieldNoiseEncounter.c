@@ -1,7 +1,7 @@
 #include "Field/Battle/FieldNoiseEncounter.h"
 #include "Engine/Math/Random.h"
 #include "Field/Tasks/Fld_Piranha.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 
 typedef struct {
     s16 encounter;

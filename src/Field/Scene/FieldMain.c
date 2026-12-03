@@ -1,10 +1,11 @@
 #include "Field/FieldRegion.h"
 
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Battle/FieldBattleTransition.h"
 #include "Field/Battle/FieldEncounter.h"
@@ -24,8 +25,7 @@
 #include "Field/Tasks/Fld_TalkEventTitle.h"
 #include "Field/Tasks/Fld_TouchShine.h"
 #include "Field/Tasks/Fld_UGFade.h"
-#include "Save.h"
-#include "main_02026528.h"
+#include "Save/Savefile.h"
 #include <nitro/types.h>
 
 static s32  FieldMain_GetAreaTitleKind(void);

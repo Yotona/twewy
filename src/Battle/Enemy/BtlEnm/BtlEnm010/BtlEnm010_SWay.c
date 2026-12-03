@@ -5,7 +5,7 @@
 #include "Battle/Enemy/BtlEnm/BtlEnm010.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Engine/EasyTask.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 
 #include <nitro/mi/cpumem.h>
 

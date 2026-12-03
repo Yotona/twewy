@@ -7,8 +7,8 @@
 #include "Battle/Tasks/BtlSandstorm.h"
 #include "Engine/EasyTask.h"
 #include "FixedPoint.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include <nitro/fx.h>
 
 extern const TaskHandle data_ov018_020feb70;

@@ -1,7 +1,7 @@
 #include "Field/Tasks/Fld_ShinigamiON.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Tasks/Fld_ShinigamiCoin.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
 
 typedef struct {

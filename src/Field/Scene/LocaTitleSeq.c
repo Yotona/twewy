@@ -2,10 +2,10 @@
 #include "Field/FieldRegion.h"
 
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/Core/OamMgr.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/IO/Input.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Engine/Resources/PaletteMgr.h"

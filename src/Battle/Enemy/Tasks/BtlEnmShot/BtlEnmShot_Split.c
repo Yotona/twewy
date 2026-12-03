@@ -5,8 +5,8 @@
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Battle/Enemy/Tasks/BtlEnmShot.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/FieldRegion.h"
-#include "main_02026528.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlEnmShotSplit {

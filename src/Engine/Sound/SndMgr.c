@@ -1,6 +1,6 @@
-#include "SndMgr.h"
-#include "CriSndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Engine/Core/Memory.h"
+#include "Engine/Sound/CriSndMgr.h"
 #include "common_data.h"
 
 SndMgr sndMgr = {};

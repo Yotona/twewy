@@ -1,5 +1,4 @@
 #include "Interface/Debug/STSample.h"
-#include "BgText.h"
 #include "Display.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/Core/OamMgr.h"
@@ -8,6 +7,7 @@
 #include "Engine/Overlay/OverlayManager.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
+#include "Engine/Text/BgText.h"
 #include "common_data.h"
 #include <nitro/os/cache.h>
 

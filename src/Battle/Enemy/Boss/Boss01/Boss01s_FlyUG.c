@@ -6,9 +6,9 @@
 #include "Battle/Enemy/Tasks/BossExp1.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
+#include "Engine/Resources/TexVram.h"
 #include "Field/FieldRegion.h"
 #include "FixedPoint.h"
-#include "main_02026528.h"
 #include <nitro/fx.h>
 
 /// MARK: Boss01s_FlyUG

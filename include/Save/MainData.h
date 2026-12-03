@@ -2,8 +2,8 @@
 #define SAVE_MAINDATA_H
 
 #include "Field/FieldTypes.h"
-#include "Player/Inventory.h"
-#include "Player/Stats.h"
+#include "Save/Inventory.h"
+#include "Save/Stats.h"
 
 typedef struct {
     /* 0x0 */ union {

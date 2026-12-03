@@ -1,6 +1,6 @@
 #include "Engine/Core/OamMgr.h"
 #include "Interface/Screen/Shop.h"
-#include "Player/Inventory.h"
+#include "Save/Inventory.h"
 #include <nitro/mi/cpumem.h>
 
 typedef struct {

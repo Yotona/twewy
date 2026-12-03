@@ -1,14 +1,14 @@
 #include "Field/Tasks/Fld_TalkEventKeywordMenu.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Tasks/Fld_Badge.h"
 #include "Field/Tasks/Fld_TalkEventCursor.h"
 #include "Field/Tasks/Fld_TalkEventPlate.h"
 #include "Field/Tasks/Fld_TalkEventStringPlate.h"
 #include "Field/Tasks/Fld_TalkEventTouch.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Savefile.h"
 #include <nitro/types.h>
 
 typedef struct {

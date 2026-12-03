@@ -10,11 +10,11 @@
 #include "Battle/Partner/Shiki.h"
 #include "Battle/Psych/BtlAbility.h"
 #include "Battle/Tasks/BtlEff.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "Field/FieldRegion.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
 #include "SpriteMgr.h"
 
 typedef struct BtlArm_Doll {

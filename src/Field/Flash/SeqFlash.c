@@ -1,7 +1,6 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Field/FieldRegion.h"
 
-#include "CriSndMgr.h"
 #include "Display.h"
 #include "Engine/Core/DMA.h"
 #include "Engine/Core/Interrupts.h"
@@ -11,13 +10,14 @@
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Engine/Overlay/OverlayManager.h"
 #include "Engine/Resources/ResourceMgr.h"
+#include "Engine/Sound/CriSndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Flash/FlashWrapper.h"
 #include "Field/Flash/SeqFlash.h"
 #include "Field/Flash/SeqFlashSel.h"
 #include "Field/Scene/FieldSeq.h"
-#include "Player/Inventory.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 #include <nitro/mi/cpumem.h>

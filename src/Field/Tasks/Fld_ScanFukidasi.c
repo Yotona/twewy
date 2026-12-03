@@ -1,6 +1,7 @@
 #include "Field/Tasks/Fld_ScanFukidasi.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/TouchInput.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Battle/FieldBattleTransition.h"
 #include "Field/FieldTypes.h"
@@ -11,7 +12,6 @@
 #include "Field/Tasks/Fld_NpcRG.h"
 #include "Field/Tasks/Fld_ScanMoya.h"
 #include "Field/Tasks/Task_Window.h"
-#include "SndMgr.h"
 
 // Follow-window spawn block: the window's screen position, then its params.
 typedef struct {

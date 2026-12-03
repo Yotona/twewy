@@ -2,8 +2,8 @@
 #include "Engine/EasyTask.h"
 #include "Field/Event/EventTables.h"
 #include "Field/FieldTypes.h"
-#include "Player/Inventory.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 
 typedef struct {

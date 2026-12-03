@@ -11,9 +11,9 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
+#include "Engine/Resources/TexVram.h"
 #include "FixedPoint.h"
-#include "Save.h"
-#include "main_02026528.h"
+#include "Save/Savefile.h"
 
 #include <nitro/g2.h>
 #include <nitro/math.h>

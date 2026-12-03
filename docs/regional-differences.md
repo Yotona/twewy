@@ -6,9 +6,9 @@ This file serves as a master list of regional differences, documenting all known
 
 The entirety of USA's overlay 36 is not present in the JP release, leaving it with 47 overlays versus USA's 48. Overlay 36 exclusively contains MsgXls.c
 
-### src/main.c
+### src/Engine/Core/main.c
 
-- **[USA only](../src/main.c#L160)**: Conditional call to `func_020218ec` depending on `SystemStatusFlags.unk_03` value.
+- **[USA only](../src/Engine/Core/main.c#L160)**: Conditional call to `func_020218ec` depending on `SystemStatusFlags.unk_03` value.
 
 ### src/Util/MsgXls.c
 

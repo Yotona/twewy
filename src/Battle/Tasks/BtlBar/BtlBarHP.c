@@ -4,11 +4,11 @@
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Tasks/BtlBar.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "FixedPoint.h"
-#include "Player/Stats.h"
-#include "Save.h"
-#include "SndMgrSeIdx.h"
-#include "main_02026528.h"
+#include "Save/Savefile.h"
+#include "Save/Stats.h"
 
 #include <nitro/mi/cpumem.h>
 

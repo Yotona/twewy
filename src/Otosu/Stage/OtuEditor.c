@@ -1,5 +1,5 @@
 #include "Engine/Core/System.h"
-#include "Engine/Text.h"
+#include "Engine/Text/Text.h"
 #include "Otosu/OtosuGame.h"
 
 static void OtuEditor_DrawKnockback(TinPinSlammer_Scene* scene);

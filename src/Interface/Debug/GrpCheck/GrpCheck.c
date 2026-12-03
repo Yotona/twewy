@@ -1,5 +1,4 @@
 #include "Interface/Debug/GrpCheck.h"
-#include "BgText.h"
 #include "Display.h"
 #include "Engine/Color.h"
 #include "Engine/Core/Interrupts.h"
@@ -12,6 +11,7 @@
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
+#include "Engine/Text/BgText.h"
 #include "FixedPoint.h"
 #include "common_data.h"
 #include <string.h>

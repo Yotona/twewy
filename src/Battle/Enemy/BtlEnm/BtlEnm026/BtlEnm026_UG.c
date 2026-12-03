@@ -14,8 +14,8 @@
 #include "Engine/Core/System.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "SpriteMgr.h"
 
 #include <nitro/math.h>

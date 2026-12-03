@@ -5,7 +5,7 @@
 #include "Engine/EasyTask.h"
 #include "Engine/IO/Input.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
-#include "Engine/Text.h"
+#include "Engine/Text/Text.h"
 #include "SpriteMgr.h"
 #include <nitro/gx.h>
 

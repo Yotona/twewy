@@ -2,8 +2,8 @@
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Psych/BtlPsyMgr.h"
 #include "Engine/File/DatMgr.h"
-#include "Player/Inventory.h"
-#include "Player/Inventory/Items.h"
+#include "Save/Inventory.h"
+#include "Save/Inventory/Items.h"
 
 static char Path_AbilityData[0x18] = "Data/AbilityData.bin";
 static char Path_ItemData[0x18]    = "Apl_Tak/ItemData.bin";

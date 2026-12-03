@@ -1,5 +1,6 @@
 #include "Field/FieldRegion.h"
 
+#include "Engine/Resources/TexVram.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/FieldTypes.h"
 #include "Field/Flash/FO3DViewer.h"
@@ -8,10 +9,9 @@
 #include "Field/Scene/FieldSeq.h"
 #include "Field/Scene/FieldShopName.h"
 #include "Field/Tasks/Fld_BustShot.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include <nitro/fx/fx_matrix.h>
 
-extern void TexVram_Shutdown(void);
 extern void func_02028a44(void);
 
 extern void func_02027c94(s32);

@@ -1,4 +1,3 @@
-#include "BgText.h"
 #include "Display.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/Core/OamMgr.h"
@@ -7,12 +6,13 @@
 #include "Engine/IO/Str.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Engine/Resources/PaletteMgr.h"
+#include "Engine/Text/BgText.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Event/EventFlags.h"
 #include "Field/Scene/FieldSeq.h"
 #include "Field/Tasks/Fld_Wall.h"
 #include "Interface/Debug/Field/FieldDebug.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include "common_data.h"
 
 extern void func_02010b84(TextObject* textObj, s32 x, s32 y, s32 width, s32 height);

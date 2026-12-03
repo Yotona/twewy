@@ -2,7 +2,7 @@
 #define INTERFACE_DEBUG_GRPCHECK_H
 
 #include "Engine/Resources/ResourceMgr.h"
-#include "Engine/Text.h"
+#include "Engine/Text/Text.h"
 #include "SpriteMgr.h"
 
 typedef enum {

@@ -20,10 +20,10 @@
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "FixedPoint.h"
-#include "Save.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 
 #include <fdlibm.h>

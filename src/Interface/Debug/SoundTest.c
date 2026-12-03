@@ -4,8 +4,6 @@
  */
 
 #include "Interface/Debug/SoundTest.h"
-#include "BgText.h"
-#include "CriSndMgr.h"
 #include "Display.h"
 #include "Engine/Core/Interrupts.h"
 #include "Engine/Core/Memory.h"
@@ -15,7 +13,9 @@
 #include "Engine/IO/Str.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Engine/Resources/PaletteMgr.h"
-#include "SndMgr.h"
+#include "Engine/Sound/CriSndMgr.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Text/BgText.h"
 #include "common_data.h"
 #include <nitro/reg.h>
 #include <nitro/types.h>

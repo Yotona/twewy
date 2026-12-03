@@ -4,15 +4,15 @@
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlFeat.h"
 #include "Display.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Math/Random.h"
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
 #include "FixedPoint.h"
-#include "SndMgr.h"
-#include "SndMgrSeIdx.h"
 
 typedef struct BtlFeat01 {
     /* 0x000 */ s32 (**unk_000)(struct BtlFeat01*);

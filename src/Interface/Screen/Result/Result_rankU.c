@@ -1,5 +1,5 @@
+#include "Engine/Sound/SndMgr.h"
 #include "Interface/Screen/Result.h"
-#include "SndMgr.h"
 
 // JP slides the rank badge in from the right and stops it further across.
 #ifdef REGION_USA

@@ -1,7 +1,7 @@
 #include "Field/Tasks/Fld_Phone.h"
 #include "Engine/EasyTask.h"
 #include "Field/Event/EventTables.h"
-#include "Player/Inventory.h"
+#include "Save/Inventory.h"
 #include "SpriteMgr.h"
 
 static SpriteFrameInfo* Fld_Phone_GetFrameInfo(Sprite* sprite, s32 arg1, s32 arg2);

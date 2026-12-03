@@ -1,12 +1,12 @@
 #include "Field/Scene/FieldMusic.h"
-#include "CriSndMgr.h"
 #include "Engine/IO/TouchInput.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Sound/CriSndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/FieldTypes.h"
 #include "Field/Flash/FO3DViewer.h"
 #include "FixedPoint.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Savefile.h"
 #include <nitro/fx/fx_vector.h>
 
 extern s32 CriSndMgr_Play(void);

@@ -1,5 +1,5 @@
-#ifndef PLAYER_STATS_H
-#define PLAYER_STATS_H
+#ifndef SAVE_STATS_H
+#define SAVE_STATS_H
 
 #include <nitro/types.h>
 
@@ -106,4 +106,4 @@ u32 Stats_GetMaxHealth(ActivePartner activePartner, u16 playerLevel);
  */
 s16 Stats_GetEffectiveFriendValue(ActivePartner activePartner, StatType statType);
 
-#endif // PLAYER_STATS_H
+#endif // SAVE_STATS_H

@@ -4,10 +4,10 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Interface/Phone/FriendList.h"
-#include "Player/Inventory.h"
-#include "Player/Inventory/Items.h"
-#include "Player/Inventory/Pins.h"
-#include "Save.h"
+#include "Save/Inventory.h"
+#include "Save/Inventory/Items.h"
+#include "Save/Inventory/Pins.h"
+#include "Save/Savefile.h"
 #include <nitro/mi/cpumem.h>
 
 s32 FriendList_IsPointInRect(s32 x, s32 y, s32 left, s32 top, s16 width, s16 height) {

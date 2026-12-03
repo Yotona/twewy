@@ -1,6 +1,5 @@
 #include "Field/FieldRegion.h"
 
-#include "BgText.h"
 #include "Display.h"
 #include "Engine/Color.h"
 #include "Engine/Core/DMA.h"
@@ -16,14 +15,16 @@
 #include "Engine/Overlay/OverlayManager.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
-#include "Engine/Text.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Text/BgText.h"
+#include "Engine/Text/Text.h"
 #include "Field/Battle/FieldBattleSetup.h"
 #include "Field/Flash/FO3DViewer.h"
 #include "Field/Scene/FieldBg.h"
 #include "Field/Scene/FieldSceneLoad.h"
 #include "Field/Scene/FieldSceneRender.h"
 #include "Interface/Debug/Field/FieldDebug.h"
-#include "Save.h"
+#include "Save/Savefile.h"
 #include "common_data.h"
 
 #include <nitro/fx/fx_matrix.h>
@@ -31,7 +32,6 @@
 #include <nitro/gx.h>
 #include <nitro/mi/cpumem.h>
 
-extern void TexVram_Init(s32 arg0);
 extern void func_02027b0c(s32 arg0, s32 arg1);
 extern void func_02028a44(void);
 extern void func_02028ad0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

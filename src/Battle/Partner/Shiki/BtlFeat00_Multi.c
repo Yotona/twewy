@@ -5,12 +5,12 @@
 #include "Battle/Partner/Shiki.h"
 #include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlEff.h"
-#include "EasyFade.h"
 #include "Engine/EasyTask.h"
+#include "Engine/IO/EasyFade.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/FieldRegion.h"
-#include "SndMgr.h"
 #include "SpriteMgr.h"
-#include "main_02026528.h"
 
 typedef struct BtlFeat00_Multi {
     /* 0x00 */ BattleSprite sprite;

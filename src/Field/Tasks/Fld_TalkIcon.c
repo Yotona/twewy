@@ -1,10 +1,10 @@
 #include "Field/Tasks/Fld_TalkIcon.h"
 #include "Engine/EasyTask.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Field/Battle/FieldBattleTransition.h"
 #include "Field/Event/EventTables.h"
 #include "Field/FieldTypes.h"
-#include "Save.h"
-#include "SndMgr.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 
 typedef struct {

@@ -2,10 +2,10 @@
 #include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/Boss/Boss01.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
-#include "EasyFade.h"
 #include "Engine/Core/OamMgr.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/BinMgr.h"
+#include "Engine/IO/EasyFade.h"
 #include "Engine/Math/Random.h"
 #include <nitro/fx.h>
 
