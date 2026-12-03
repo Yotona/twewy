@@ -343,25 +343,25 @@ EasyList_RemoveNode kind:function(arm,size=0xbc) addr:0x020091c0
 /////////////////////////////////////////////////////////////
 // src/Engine/Resources/BgResMgr.c
 /////////////////////////////////////////////////////////////
-func_0200927c kind:function(arm,size=0x240) addr:0x0200927c
-BgResMgr_AllocateVram kind:function(arm,size=0xf8) addr:0x020094bc
-BgResMgr_AllocateVramAligned kind:function(arm,size=0x74) addr:0x020095b4
-BgResMgr_FreeVram kind:function(arm,size=0xb8) addr:0x02009628
-BgResMgr_PopFree kind:function(arm,size=0x18) addr:0x020096e0
-BgResMgr_PushActive kind:function(arm,size=0x14) addr:0x020096f8
-BgResMgr_ResetResource kind:function(arm,size=0x44) addr:0x0200970c
-BgResMgr_RemoveActive kind:function(arm,size=0x4c) addr:0x02009750
-BgResMgr_RecycleResource kind:function(arm,size=0x20) addr:0x0200979c
+func_0200927c kind:function(arm,size=0x240) addr:0x0200927c local
+BgResMgr_AllocateVram kind:function(arm,size=0xf8) addr:0x020094bc local
+BgResMgr_AllocateVramAligned kind:function(arm,size=0x74) addr:0x020095b4 local
+BgResMgr_FreeVram kind:function(arm,size=0xb8) addr:0x02009628 local
+BgResMgr_PopFree kind:function(arm,size=0x18) addr:0x020096e0 local
+BgResMgr_PushActive kind:function(arm,size=0x14) addr:0x020096f8 local
+BgResMgr_ResetResource kind:function(arm,size=0x44) addr:0x0200970c local
+BgResMgr_RemoveActive kind:function(arm,size=0x4c) addr:0x02009750 local
+BgResMgr_RecycleResource kind:function(arm,size=0x20) addr:0x0200979c local
 BgResMgr_Init kind:function(arm,size=0x2b8) addr:0x020097bc
 BgResMgr_AllocChar32 kind:function(arm,size=0xe0) addr:0x02009a74
 BgResMgr_AllocChar64 kind:function(arm,size=0xf4) addr:0x02009b54
 BgResMgr_AllocCharExtended kind:function(arm,size=0xf4) addr:0x02009c48
 BgResMgr_AllocCharAligned kind:function(arm,size=0xe0) addr:0x02009d3c
 BgResMgr_ReleaseChar kind:function(arm,size=0x74) addr:0x02009e1c
-BgResMgr_LoadCharToVram kind:function(arm,size=0x88) addr:0x02009e90
+BgResMgr_LoadCharToVram kind:function(arm,size=0x88) addr:0x02009e90 local
 BgResMgr_AllocScreen kind:function(arm,size=0x114) addr:0x02009f18
 BgResMgr_ReleaseScreen kind:function(arm,size=0x74) addr:0x0200a02c
-BgResMgr_LoadScreenToVram kind:function(arm,size=0x88) addr:0x0200a0a0
+BgResMgr_LoadScreenToVram kind:function(arm,size=0x88) addr:0x0200a0a0 local
 
 /////////////////////////////////////////////////////////////
 // src/Engine/Resources/PaletteMgr.c
@@ -449,7 +449,7 @@ func_0200d858 kind:function(arm,size=0x40) addr:0x0200d858
 func_0200d898 kind:function(arm,size=0x58) addr:0x0200d898
 func_0200d8f0 kind:function(arm,size=0x1c) addr:0x0200d8f0
 func_0200d90c kind:function(arm,size=0x48) addr:0x0200d90c
-func_0200d954 kind:function(arm,size=0x18) addr:0x0200d954
+ScreenMapper_UnbindLayer kind:function(arm,size=0x18) addr:0x0200d954
 
 /////////////////////////////////////////////////////////////
 // src/SpriteMgr.c
@@ -1450,33 +1450,33 @@ func_02021f94 kind:function(arm,size=0x38) addr:0x02021f94
 /////////////////////////////////////////////////////////////
 // src/Inventory.c
 /////////////////////////////////////////////////////////////
-Stats_ResetPlayerStats kind:function(arm,size=0xdc) addr:0x02021fcc
-Stats_ResetFriendStats kind:function(arm,size=0x98) addr:0x020220a8
-Inventory_ResetEquippedPins kind:function(arm,size=0x54) addr:0x02022140
-Inventory_ResetStockpilePins kind:function(arm,size=0x50) addr:0x02022194
-Inventory_ResetMasteredPins kind:function(arm,size=0x58) addr:0x020221e4
-Inventory_ResetStoredItems kind:function(arm,size=0x48) addr:0x0202223c
-func_02022284 kind:function(arm,size=0x1a0) addr:0x02022284
-func_02022424 kind:function(arm,size=0x1c) addr:0x02022424
-Stats_ResetExperience kind:function(arm,size=0x48) addr:0x02022440
-func_02022488 kind:function(arm,size=0x6c) addr:0x02022488
-func_020224f4 kind:function(arm,size=0x40) addr:0x020224f4
-func_02022534 kind:function(arm,size=0x18) addr:0x02022534
-func_0202254c kind:function(arm,size=0x10) addr:0x0202254c
-func_0202255c kind:function(arm,size=0x30) addr:0x0202255c
-func_0202258c kind:function(arm,size=0x38) addr:0x0202258c
-func_020225c4 kind:function(arm,size=0x28) addr:0x020225c4
-func_020225ec kind:function(arm,size=0x1c) addr:0x020225ec
-Savefile_ResetSecretReports kind:function(arm,size=0x38) addr:0x02022608
-func_02022640 kind:function(arm,size=0xbc) addr:0x02022640
+Stats_ResetPlayerStats kind:function(arm,size=0xdc) addr:0x02021fcc local
+Stats_ResetFriendStats kind:function(arm,size=0x98) addr:0x020220a8 local
+Inventory_ResetEquippedPins kind:function(arm,size=0x54) addr:0x02022140 local
+Inventory_ResetStockpilePins kind:function(arm,size=0x50) addr:0x02022194 local
+Inventory_ResetMasteredPins kind:function(arm,size=0x58) addr:0x020221e4 local
+Inventory_ResetStoredItems kind:function(arm,size=0x48) addr:0x0202223c local
+func_02022284 kind:function(arm,size=0x1a0) addr:0x02022284 local
+func_02022424 kind:function(arm,size=0x1c) addr:0x02022424 local
+Stats_ResetExperience kind:function(arm,size=0x48) addr:0x02022440 local
+func_02022488 kind:function(arm,size=0x6c) addr:0x02022488 local
+func_020224f4 kind:function(arm,size=0x40) addr:0x020224f4 local
+func_02022534 kind:function(arm,size=0x18) addr:0x02022534 local
+func_0202254c kind:function(arm,size=0x10) addr:0x0202254c local
+func_0202255c kind:function(arm,size=0x30) addr:0x0202255c local
+func_0202258c kind:function(arm,size=0x38) addr:0x0202258c local
+func_020225c4 kind:function(arm,size=0x28) addr:0x020225c4 local
+func_020225ec kind:function(arm,size=0x1c) addr:0x020225ec local
+Savefile_ResetSecretReports kind:function(arm,size=0x38) addr:0x02022608 local
+func_02022640 kind:function(arm,size=0xbc) addr:0x02022640 local
 Savefile_ResetAllGameplay kind:function(arm,size=0x270) addr:0x020226fc
 Inventory_GetCategorizedIndex kind:function(arm,size=0x68) addr:0x0202296c
 Inventory_GetCategory kind:function(arm,size=0x44) addr:0x020229d4
 Inventory_GetOpenPinStockpileCapacity kind:function(arm,size=0x134) addr:0x02022a18
 Inventory_CanAddPin kind:function(arm,size=0x150) addr:0x02022b4c
-Inventory_AddStockpiledPin kind:function(arm,size=0x6c) addr:0x02022c9c
-Inventory_AddMasteredPin kind:function(arm,size=0x58) addr:0x02022d08
-Inventory_AddStockItem kind:function(arm,size=0x78) addr:0x02022d60
+Inventory_AddStockpiledPin kind:function(arm,size=0x6c) addr:0x02022c9c local
+Inventory_AddMasteredPin kind:function(arm,size=0x58) addr:0x02022d08 local
+Inventory_AddStockItem kind:function(arm,size=0x78) addr:0x02022d60 local
 Inventory_AddItem kind:function(arm,size=0x238) addr:0x02022dd8
 Inventory_GetOwnedCount kind:function(arm,size=0x1f8) addr:0x02023010
 Inventory_HasRequiredQuantity kind:function(arm,size=0x278) addr:0x02023208
@@ -1503,7 +1503,7 @@ func_02023dd4 kind:function(arm,size=0x84) addr:0x02023dd4
 func_02023e58 kind:function(arm,size=0x108) addr:0x02023e58
 func_02023f60 kind:function(arm,size=0x120) addr:0x02023f60
 Inventory_GetNoiseReportCount kind:function(arm,size=0x60) addr:0x02024080
-func_020240e0 kind:function(arm,size=0xd0) addr:0x020240e0
+func_020240e0 kind:function(arm,size=0xd0) addr:0x020240e0 local
 Inventory_GetMasteredPinCount kind:function(arm,size=0x94) addr:0x020241b0
 Inventory_GetCollectedItemCount kind:function(arm,size=0x68) addr:0x02024244
 func_020242ac kind:function(arm,size=0x4c) addr:0x020242ac
@@ -4590,6 +4590,8 @@ data_02071cac kind:bss addr:0x02071cac
 
 gSaveState kind:bss addr:0x02071cf0
 gSaveData kind:bss addr:0x02071d10
+gBattleEnemySave kind:bss addr:0x02075130
+gBattleDebugSettings kind:bss addr:0x02075164
 
 /////////////////////////////////////////////////////////////
 // src/EasyFade.c

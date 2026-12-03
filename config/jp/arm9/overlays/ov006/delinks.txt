@@ -1,5 +1,57 @@
+    categories: Battle
     .text       start:0x020e7800 end:0x020f0c34 kind:code align:32
     .rodata     start:0x020f0c34 end:0x020f12c8 kind:rodata align:4
     .ctor       start:0x020f12c8 end:0x020f12c8 kind:rodata align:4
     .data       start:0x020f12e0 end:0x020f1500 kind:data align:32
     .bss        start:0x020f1500 end:0x020f1520 kind:bss align:32
+
+src/Battle/Partner/Beat/BtlPlayer03.c:
+    .text       start:0x020e7800 end:0x020ea310
+    .rodata     start:0x020f0c34 end:0x020f0ec0
+    .data       start:0x020f12e0 end:0x020f12f0
+
+src/Battle/Partner/Beat/BtlEff_Board.c:
+    .text       start:0x020ea310 end:0x020ea5f4
+    .rodata     start:0x020f0ec0 end:0x020f0f0c
+    .data       start:0x020f12f0 end:0x020f1304
+
+src/Battle/Partner/Beat/BtlCmd_Suit.c:
+    .text       start:0x020ea5f4 end:0x020eab54
+    .rodata     start:0x020f0f0c end:0x020f0f28
+    .data       start:0x020f1304 end:0x020f1314
+
+src/Battle/Partner/Beat/BtlCard_Suit.c:
+    .text       start:0x020eab54 end:0x020ebab4
+    .rodata     start:0x020f0f28 end:0x020f0f54
+    .data       start:0x020f1314 end:0x020f1328
+
+src/Battle/Partner/Beat/BtlFeat20.c:
+    .text       start:0x020ebab4 end:0x020ec394
+    .rodata     start:0x020f0f54 end:0x020f0f98
+    .data       start:0x020f1328 end:0x020f1358
+
+src/Battle/Partner/Beat/BtlFeat20_Multi.c:
+    .text       start:0x020ec394 end:0x020ecad8
+    .rodata     start:0x020f0f98 end:0x020f0ff4
+    .data       start:0x020f1358 end:0x020f13b4
+
+src/Battle/Partner/Beat/BtlFeat21.c:
+    .text       start:0x020ecad8 end:0x020ed888
+    .rodata     start:0x020f0ff4 end:0x020f1058
+    .data       start:0x020f13b4 end:0x020f13fc
+
+src/Battle/Partner/Beat/BtlFeat21_Multi.c:
+    .text       start:0x020ed888 end:0x020ee050
+    .rodata     start:0x020f1058 end:0x020f1194
+    .data       start:0x020f13fc end:0x020f1438
+
+src/Battle/Partner/Beat/BtlFeat22.c:
+    .text       start:0x020ee050 end:0x020f08f8
+    .rodata     start:0x020f1194 end:0x020f12ac
+    .data       start:0x020f1438 end:0x020f14d4
+    .bss        start:0x020f1500 end:0x020f1520
+
+src/Battle/Partner/Beat/BtlFeat22_Awa.c:
+    .text       start:0x020f08f8 end:0x020f0c34
+    .rodata     start:0x020f12ac end:0x020f12c8
+    .data       start:0x020f14d4 end:0x020f1500

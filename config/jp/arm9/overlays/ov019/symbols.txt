@@ -221,7 +221,7 @@ data_ov019_020fa760 kind:data(any) addr:0x020fa760
 data_ov019_020fa770 kind:data(any) addr:0x020fa770
 data_ov019_020fa790 kind:data(any) addr:0x020fa790
 data_ov019_020fa798 kind:data(any) addr:0x020fa798
-data_ov019_020fa7a0 kind:data(any) addr:0x020fa7a0
+data_ov019_020fa7a0_jp kind:data(any) addr:0x020fa7a0
 data_ov019_020fa7a8 kind:data(any) addr:0x020fa7a8
 data_ov019_020fa7b0 kind:data(any) addr:0x020fa7b0
 data_ov019_020fa7b8 kind:data(any) addr:0x020fa7b8
@@ -271,11 +271,11 @@ data_ov019_020fab70 kind:data(any) addr:0x020fab70
 data_ov019_020fabb8 kind:data(any) addr:0x020fabb8
 data_ov019_020fabbc kind:data(any) addr:0x020fabbc
 data_ov019_020fabc8 kind:data(any) addr:0x020fabc8
-data_ov019_020fabec kind:data(any) addr:0x020fabec
+data_ov019_020fa764 kind:data(any) addr:0x020fabec
 data_ov019_020fabf8 kind:data(any) addr:0x020fabf8
-data_ov019_020fac08 kind:data(any) addr:0x020fac08
+data_ov019_020fa780 kind:data(any) addr:0x020fac08
 data_ov019_020fac14 kind:data(any) addr:0x020fac14
-data_ov019_020fac40 kind:data(any) addr:0x020fac40
+data_ov019_020fa7a0 kind:data(any) addr:0x020fac40
 data_ov019_020fac44 kind:data(any) addr:0x020fac44
 data_ov019_020fac64 kind:data(any) addr:0x020fac64
 data_ov019_020fac84 kind:data(any) addr:0x020fac84

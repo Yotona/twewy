@@ -136,6 +136,15 @@ typedef struct OamAffineParam {
     /* 0x0E */ u16 unk_0E;   ///< Unused / padding
 } OamAffineParam;            // Size: 0x10
 
+/// Shared affine parameter table.
+extern OamAffineParam data_02059ad4[];
+
+/// Vertex offsets of a sprite quad.
+extern VtxXY data_02059ab0[4];
+
+/// Texture coordinates of the sprite quads.
+extern TexCoordQuad data_02059b14[];
+
 /**
  * @brief Sprite render command node.
  *

@@ -13,6 +13,7 @@
     #define func_02023f60       func_02023eb8
     #define BgText_Init         func_02025b10
     #define BgText_Free         func_02025dd8
+    #define func_02026528       func_020264d0
     #define func_02026590       func_02026538
     #define func_020265d4       func_0202657c
     #define func_02026608       func_020265b0
@@ -40,7 +41,6 @@
     #define func_0203b958       func_0203c2bc
     #define func_02041134       func_02041a98
     #define func_020481e8       func_02049288
-    #define func_ov003_0208ec74 func_ov003_0208f4e0
     #define func_ov042_020824a0 func_ov041_02082e80
 #endif
 

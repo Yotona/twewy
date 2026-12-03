@@ -52,8 +52,18 @@ extern BgResMgr* g_BgResourceManagers[2];
 
 void BgResMgr_Init(BgResMgr* mgr, DisplayEngine engine);
 
-BOOL BgResMgr_ReleaseChar(BgResMgr* mgr, BgResource* resource);
+void*       BgResMgr_AllocChar32(BgResMgr* mgr, void* charData, s32 charBase, u32 offset, u32 size);
+BgResource* BgResMgr_AllocScreen(BgResMgr* mgr, void* screenData, s32 screenBase, GXBGScreenSizeText screenSize);
+BOOL        BgResMgr_ReleaseChar(BgResMgr* mgr, BgResource* resource);
 
 BOOL BgResMgr_ReleaseScreen(BgResMgr* mgr, BgResource* resource);
+
+// BgResMgr.c
+void*       BgResMgr_AllocChar64(BgResMgr* arg0, void* arg1, s32 arg2, u32 arg3, u32 arg4);
+BgResource* BgResMgr_AllocCharAligned(BgResMgr* mgr, UnkSmallStruct_DispBG* arg1, s32 arg2, u32 arg3, u32 arg4);
+void*       BgResMgr_AllocCharExtended(BgResMgr* arg0, void* arg1, s32 arg2, u32 arg3, u32 arg4);
+
+void BgResMgr_LoadCharToVram(BgResMgr* arg0, BgResource* arg1, UnkSmallStruct_DispBG* arg2);
+void BgResMgr_LoadScreenToVram(BgResMgr* arg0, BgResource* arg1, UnkSmallStruct_DispBG* arg2);
 
 #endif // ENGINE_BGRESMGR_H

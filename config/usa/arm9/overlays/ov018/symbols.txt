@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Noise/Boss15/BtlBoss15_RG.c
+// src/Battle/Enemy/Boss/Boss15/BtlBoss15_RG.c
 //////////////////////////////////////////////////////////////////////
 func_ov018_020f1080 kind:function(arm,size=0x98) addr:0x020f1080
 func_ov018_020f1118 kind:function(arm,size=0x5c8) addr:0x020f1118
@@ -162,7 +162,7 @@ func_ov018_020fd858 kind:function(arm,size=0x148) addr:0x020fd858
 func_ov018_020fd9a0 kind:function(arm,size=0x258) addr:0x020fd9a0
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Noise/Boss00/Boss00Light_RG.c
+// src/Battle/Enemy/Boss/Boss00/Boss00Light_RG.c
 //////////////////////////////////////////////////////////////////////
 func_ov018_020fdbf8 kind:function(arm,size=0x40) addr:0x020fdbf8
 func_ov018_020fdc38 kind:function(arm,size=0x218) addr:0x020fdc38
@@ -171,7 +171,7 @@ func_ov018_020fde58 kind:function(arm,size=0x18) addr:0x020fde58
 func_ov018_020fde70 kind:function(arm,size=0x48) addr:0x020fde70
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Noise/Boss00/Boss00OBJ.c
+// src/Battle/Enemy/Boss/Boss00/Boss00OBJ.c
 //////////////////////////////////////////////////////////////////////
 func_ov018_020fdeb8 kind:function(arm,size=0x14) addr:0x020fdeb8
 func_ov018_020fdecc kind:function(arm,size=0x1c4) addr:0x020fdecc
@@ -186,7 +186,7 @@ func_ov018_020fe3dc kind:function(arm,size=0x48) addr:0x020fe3dc
 func_ov018_020fe424 kind:function(arm,size=0x1b4) addr:0x020fe424
 
 //////////////////////////////////////////////////////////////////////
-// src/Combat/Noise/Boss00/BtlObsBoss00.c
+// src/Battle/Enemy/Boss/Boss00/BtlObsBoss00.c
 //////////////////////////////////////////////////////////////////////
 func_ov018_020fe5d8 kind:function(arm,size=0x28) addr:0x020fe5d8
 func_ov018_020fe600 kind:function(arm,size=0x2c) addr:0x020fe600

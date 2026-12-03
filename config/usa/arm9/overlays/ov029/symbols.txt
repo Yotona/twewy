@@ -34,7 +34,7 @@ soundEffects kind:data(any) addr:0x02083404
 @2355 kind:data(byte[9]) addr:0x02084a00 local
 @1276 kind:data(byte[9]) addr:0x02084a0c local
 @1479 kind:data(byte[9]) addr:0x02084a18 local
-@2647 kind:data(byte[9]) addr:0x02084a24 local
+@2667 kind:data(byte[9]) addr:0x02084a24 local
 @1302 kind:data(byte[9]) addr:0x02084a30 local
 @2356 kind:data(byte[9]) addr:0x02084a3c local
 @2357 kind:data(byte[9]) addr:0x02084a48 local
@@ -396,7 +396,7 @@ soundEffects kind:data(any) addr:0x02083404
 @1998 kind:data(byte[16]) addr:0x02085f8c local
 @2333 kind:data(byte[16]) addr:0x02085f9c local
 @2500 kind:data(byte[16]) addr:0x02085fac local
-@2580 kind:data(byte[16]) addr:0x02085fbc local
+@2600 kind:data(byte[16]) addr:0x02085fbc local
 @2501 kind:data(byte[16]) addr:0x02085fcc local
 @2214 kind:data(byte[16]) addr:0x02085fdc local
 @2218 kind:data(byte[16]) addr:0x02085fec local
@@ -453,9 +453,9 @@ soundEffects kind:data(any) addr:0x02083404
 @1855 kind:data(byte[17]) addr:0x02086338 local
 @1707 kind:data(byte[17]) addr:0x0208634c local
 @1718 kind:data(byte[17]) addr:0x02086360 local
-@2607 kind:data(byte[17]) addr:0x02086374 local
+@2627 kind:data(byte[17]) addr:0x02086374 local
 @1730 kind:data(byte[17]) addr:0x02086388 local
-@2608 kind:data(byte[17]) addr:0x0208639c local
+@2628 kind:data(byte[17]) addr:0x0208639c local
 @2205 kind:data(byte[17]) addr:0x020863b0 local
 @2207 kind:data(byte[17]) addr:0x020863c4 local
 @2209 kind:data(byte[17]) addr:0x020863d8 local
@@ -620,7 +620,7 @@ soundEffects kind:data(any) addr:0x02083404
 @1808 kind:data(byte[18]) addr:0x02087044 local
 @2559 kind:data(byte[18]) addr:0x02087058 local
 @1811 kind:data(byte[18]) addr:0x0208706c local
-@2613 kind:data(byte[18]) addr:0x02087080 local
+@2633 kind:data(byte[18]) addr:0x02087080 local
 @2560 kind:data(byte[18]) addr:0x02087094 local
 @1818 kind:data(byte[18]) addr:0x020870a8 local
 @1819 kind:data(byte[18]) addr:0x020870bc local
@@ -662,7 +662,7 @@ soundEffects kind:data(any) addr:0x02083404
 @1316 kind:data(byte[18]) addr:0x0208738c local
 @1798 kind:data(byte[18]) addr:0x020873a0 local
 @1983 kind:data(byte[18]) addr:0x020873b4 local
-@2581 kind:data(byte[18]) addr:0x020873c8 local
+@2601 kind:data(byte[18]) addr:0x020873c8 local
 @1988 kind:data(byte[18]) addr:0x020873dc local
 @1990 kind:data(byte[18]) addr:0x020873f0 local
 @2034 kind:data(byte[18]) addr:0x02087404 local
@@ -723,7 +723,7 @@ soundEffects kind:data(any) addr:0x02083404
 @2545 kind:data(byte[19]) addr:0x02087850 local
 @1699 kind:data(byte[19]) addr:0x02087864 local
 @2546 kind:data(byte[19]) addr:0x02087878 local
-@2606 kind:data(byte[19]) addr:0x0208788c local
+@2626 kind:data(byte[19]) addr:0x0208788c local
 @1710 kind:data(byte[19]) addr:0x020878a0 local
 @1714 kind:data(byte[19]) addr:0x020878b4 local
 @1715 kind:data(byte[19]) addr:0x020878c8 local
@@ -862,7 +862,7 @@ soundEffects kind:data(any) addr:0x02083404
 @2240 kind:data(byte[20]) addr:0x0208832c local
 @2241 kind:data(byte[20]) addr:0x02088340 local
 @2653 kind:data(byte[20]) addr:0x02088354 local
-@2640 kind:data(byte[20]) addr:0x02088368 local
+@2660 kind:data(byte[20]) addr:0x02088368 local
 @2615 kind:data(byte[20]) addr:0x0208837c local
 @2641 kind:data(byte[20]) addr:0x02088390 local
 @2616 kind:data(byte[20]) addr:0x020883a4 local
@@ -936,7 +936,7 @@ soundEffects kind:data(any) addr:0x02083404
 @2526 kind:data(byte[20]) addr:0x020888f4 local
 @2596 kind:data(byte[20]) addr:0x02088908 local
 @1545 kind:data(byte[20]) addr:0x0208891c local
-@2597 kind:data(byte[20]) addr:0x02088930 local
+@2617 kind:data(byte[20]) addr:0x02088930 local
 @2387 kind:data(byte[20]) addr:0x02088944 local
 @2388 kind:data(byte[20]) addr:0x02088958 local
 @1556 kind:data(byte[20]) addr:0x0208896c local
@@ -962,7 +962,7 @@ soundEffects kind:data(any) addr:0x02083404
 @2417 kind:data(byte[21]) addr:0x02088b04 local
 @2425 kind:data(byte[21]) addr:0x02088b1c local
 @2426 kind:data(byte[21]) addr:0x02088b34 local
-@2636 kind:data(byte[21]) addr:0x02088b4c local
+@2656 kind:data(byte[21]) addr:0x02088b4c local
 @1719 kind:data(byte[21]) addr:0x02088b64 local
 @1721 kind:data(byte[21]) addr:0x02088b7c local
 @2637 kind:data(byte[21]) addr:0x02088b94 local
@@ -998,7 +998,7 @@ soundEffects kind:data(any) addr:0x02083404
 @1932 kind:data(byte[21]) addr:0x02088e64 local
 @1934 kind:data(byte[21]) addr:0x02088e7c local
 @2621 kind:data(byte[21]) addr:0x02088e94 local
-@1935 kind:data(byte[21]) addr:0x02088eac local
+@1959 kind:data(byte[21]) addr:0x02088eac local
 @2306 kind:data(byte[21]) addr:0x02088ec4 local
 @2307 kind:data(byte[21]) addr:0x02088edc local
 @2622 kind:data(byte[21]) addr:0x02088ef4 local
@@ -1064,7 +1064,7 @@ soundEffects kind:data(any) addr:0x02083404
 @2402 kind:data(byte[21]) addr:0x02089494 local
 @2013 kind:data(byte[21]) addr:0x020894ac local
 @1634 kind:data(byte[21]) addr:0x020894c4 local
-@2635 kind:data(byte[22]) addr:0x020894dc local
+@2655 kind:data(byte[22]) addr:0x020894dc local
 @2413 kind:data(byte[22]) addr:0x020894f4 local
 @2414 kind:data(byte[22]) addr:0x0208950c local
 @2164 kind:data(byte[22]) addr:0x02089524 local
@@ -1417,7 +1417,7 @@ soundEffects kind:data(any) addr:0x02083404
 @2953 kind:data(byte[12]) addr:0x0208b830 local
 @2954 kind:data(byte[16]) addr:0x0208b83c local
 @2955 kind:data(byte[10]) addr:0x0208b84c local
-@2956 kind:data(byte[21]) addr:0x0208b858 local
+@1945 kind:data(byte[21]) addr:0x0208b858 local
 @2957 kind:data(byte[26]) addr:0x0208b870 local
 @2958 kind:data(byte[12]) addr:0x0208b88c local
 @2959 kind:data(byte[13]) addr:0x0208b898 local

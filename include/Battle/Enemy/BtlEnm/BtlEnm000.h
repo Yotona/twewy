@@ -1,0 +1,8 @@
+#ifndef TWEWY_BATTLE_ENEMY_BTLENM_BTLENM000_H
+#define TWEWY_BATTLE_ENEMY_BTLENM_BTLENM000_H
+
+#include <nitro/types.h>
+
+s32 func_ov009_020fa71c(s32 arg0);
+
+#endif // TWEWY_BATTLE_ENEMY_BTLENM_BTLENM000_H

@@ -6,7 +6,6 @@ extern void ProcessOverlay_OtosuGame_SinglePlayer();
 extern void ProcessOverlay_OtosuGame_Multiplayer();
 extern void ProcessOverlay_MenuTop();
 extern void ProcessOverlay_Result();
-extern void ProcessOverlay_OpenEnd();
 
 #ifdef REGION_USA
     #define OTOSU_OVL_GAME     OVERLAY_39_ID
@@ -930,12 +929,12 @@ void OtosuMenu_ReleaseScreens(OtosuMenuObj* menuObj) {
         menuObj->subChars[3] = NULL;
     }
 
-    func_0200d954(1, 0);
-    func_0200d954(1, 1);
-    func_0200d954(1, 2);
-    func_0200d954(1, 3);
-    func_0200d954(0, 2);
-    func_0200d954(0, 3);
+    ScreenMapper_UnbindLayer(1, 0);
+    ScreenMapper_UnbindLayer(1, 1);
+    ScreenMapper_UnbindLayer(1, 2);
+    ScreenMapper_UnbindLayer(1, 3);
+    ScreenMapper_UnbindLayer(0, 2);
+    ScreenMapper_UnbindLayer(0, 3);
 
     if (menuObj->packs[0] != NULL) {
         DatMgr_ReleaseData(menuObj->packs[0]);

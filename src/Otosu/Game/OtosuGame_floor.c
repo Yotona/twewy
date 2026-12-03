@@ -272,7 +272,7 @@ static s32 OtosuGame_floor_Render(TaskPool* pool, Task* task, void* args) {
 static s32 OtosuGame_floor_Destroy(TaskPool* pool, Task* task, void* args) {
     OtosuGame_floor* self = task->data;
 
-    func_0200d954(0, 1);
+    ScreenMapper_UnbindLayer(0, 1);
 
     Mem_Free(self->heap, self->tiles);
     Mem_Free(self->heap, self->tilePool);

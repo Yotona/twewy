@@ -1,4 +1,4 @@
-    categories: Combat
+    categories: Battle
     .text       start:0x020f1080 end:0x020f72e4 kind:code align:32
     .rodata     start:0x020f72e4 end:0x020f7920 kind:rodata align:4
     .ctor       start:0x020f7920 end:0x020f7920 kind:rodata align:4

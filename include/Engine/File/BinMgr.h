@@ -76,7 +76,8 @@ BinMgr* BinMgr_Init(BinMgr* binMgr, u32 nodeCount);
  * @param outSize Pointer to size variable (input: max size, output: actual size read)
  * @return Pointer to loaded raw data
  */
-void* BinMgr_LoadRawData(Bin* targetBuffer, FS_FileIdentifier* resIden, BinIdentifier* binIden, int offset, u32* outSize);
+void* BinMgr_LoadRawData(Bin* targetBuffer, FS_FileIdentifier* resIden, const BinIdentifier* binIden, int offset,
+                         u32* outSize);
 
 /**
  * Loads and decompresses data from a resource without creating a bin

@@ -49,7 +49,8 @@ typedef struct {
     /* 0x26 */ u8   evolveLevel[2];
     /* 0x28 */ u8   evolveCondition[2];
     /* 0x2A */ u16  evolvePinID[2];
-    /* 0x2E */ char unk_2E[0x30 - 0x2E];
+    /* 0x2E */ u8   unk_2E;
+    /* 0x2F */ u8   unk_2F;
     /* 0x30 */ u8   inputType; // 0 = touch the pin, 1 = slash Neku, ...; 0xFF = none
     /* 0x31 */ char unk_31[0x34 - 0x31];
 } RawPinData;                  // Size: 0x34

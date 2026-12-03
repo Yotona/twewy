@@ -85,6 +85,8 @@ ov003 0x020d73bc  # data_ov003_020d6f78+0x444: 0x02010302 (main) unrelocated
 ov003 0x020d7410  # data_ov003_020d6f78+0x498: 0x02040402 (main) unrelocated
 ov003 0x020d7418  # data_ov003_020d6f78+0x4a0: 0x02020404 (main) unrelocated
 ov003 0x020d7424  # data_ov003_020d6f78+0x4ac: 0x0202ffff (main) unrelocated
+ov003 0x020da16c  # BtlField_RG_Defs+0x14: 0x02016880 (main) unrelocated
+ov003 0x020da188  # BtlField_RG_Defs+0x30: 0x02016880 (main) unrelocated
 ov003 0x020da1a4  # data_ov003_020da15c+0x48: 0x02016c00 (main) unrelocated
 ov003 0x020da1c0  # data_ov003_020da15c+0x64: 0x02016800 (main) unrelocated
 ov003 0x020da1dc  # data_ov003_020da15c+0x80: 0x02017ac0 (main) unrelocated
@@ -122,6 +124,7 @@ ov003 0x020da540  # data_ov003_020da15c+0x3e4: 0x02018000 (main) unrelocated
 ov003 0x020da55c  # data_ov003_020da15c+0x400: 0x02017ac0 (main) unrelocated
 ov003 0x020da578  # data_ov003_020da15c+0x41c: 0x020162c0 (main) unrelocated
 ov003 0x020da594  # data_ov003_020da15c+0x438: 0x020175c0 (main) unrelocated
+ov003 0x020da5b0  # BtlField_RG_Defs+0x458: 0x02016880 (main) unrelocated
 ov003 0x020da5cc  # data_ov003_020da15c+0x470: 0x02016740 (main) unrelocated
 ov003 0x020da798  # data_ov003_020da788+0x10: 0x020158c0 (main) unrelocated
 ov003 0x020da7b4  # data_ov003_020da79f+0x15: 0x02018000 (main) unrelocated
@@ -129,9 +132,12 @@ ov003 0x020da7d0  # data_ov003_020da79f+0x31: 0x02014960 (main) unrelocated
 ov003 0x020da7ec  # data_ov003_020da79f+0x4d: 0x02015b40 (main) unrelocated
 ov003 0x020da808  # data_ov003_020da79f+0x69: 0x020162c0 (main) unrelocated
 ov003 0x020da824  # data_ov003_020da79f+0x85: 0x020158c0 (main) unrelocated
+ov003 0x020da840  # BtlField_UG_Defs+0xbc: 0x02016000 (main) unrelocated
 ov003 0x020da85c  # data_ov003_020da79f+0xbd: 0x02017020 (main) unrelocated
 ov003 0x020da878  # data_ov003_020da79f+0xd9: 0x02015800 (main) unrelocated
 ov003 0x020da894  # data_ov003_020da79f+0xf5: 0x02017fa0 (main) unrelocated
+ov003 0x020da8b0  # BtlField_UG_Defs+0x12c: 0x02015c60 (main) unrelocated
+ov003 0x020da8cc  # BtlField_UG_Defs+0x148: 0x02015c60 (main) unrelocated
 ov003 0x020da8e8  # data_ov003_020da79f+0x149: 0x02014bc0 (main) unrelocated
 ov003 0x020da904  # data_ov003_020da79f+0x165: 0x020164e0 (main) unrelocated
 ov003 0x020da920  # data_ov003_020da79f+0x181: 0x020166e0 (main) unrelocated
@@ -147,10 +153,12 @@ ov003 0x020daa1c  # data_ov003_020da79f+0x27d: 0x02017ea0 (main) unrelocated
 ov003 0x020daa38  # data_ov003_020da79f+0x299: 0x020157c0 (main) unrelocated
 ov003 0x020daa54  # data_ov003_020da79f+0x2b5: 0x020157c0 (main) unrelocated
 ov003 0x020daa70  # data_ov003_020da79f+0x2d1: 0x02015f60 (main) unrelocated
+ov003 0x020daa8c  # BtlField_UG_Defs+0x308: 0x02016000 (main) unrelocated
 ov003 0x020daaa8  # data_ov003_020da79f+0x309: 0x020164e0 (main) unrelocated
 ov003 0x020daac4  # data_ov003_020da79f+0x325: 0x02016d20 (main) unrelocated
 ov003 0x020daae0  # data_ov003_020da79f+0x341: 0x02014960 (main) unrelocated
 ov003 0x020daafc  # data_ov003_020da79f+0x35d: 0x020166e0 (main) unrelocated
+ov003 0x020dab18  # BtlField_UG_Defs+0x394: 0x02015c60 (main) unrelocated
 ov003 0x020dab34  # data_ov003_020da79f+0x395: 0x02014bc0 (main) unrelocated
 ov003 0x020dab50  # data_ov003_020da79f+0x3b1: 0x02017fa0 (main) unrelocated
 ov003 0x020dab6c  # data_ov003_020da79f+0x3cd: 0x02017ea0 (main) unrelocated
@@ -160,6 +168,12 @@ ov003 0x020dabc0  # data_ov003_020da79f+0x421: 0x020158c0 (main) unrelocated
 ov003 0x020dabdc  # data_ov003_020da79f+0x43d: 0x02018000 (main) unrelocated
 ov003 0x020dabf8  # data_ov003_020da79f+0x459: 0x02017760 (main) unrelocated
 ov003 0x020dfd30  # data_ov003_020dfd28+0x8: 0x0201847c (main) unrelocated
+ov003 0x020e1334  # BtlEnmParam_Group31_0+0x4: 0x02080030 (main) unrelocated
+ov003 0x020e1b2c  # BtlEnmParam_Group09_0+0x4: 0x02100020 (ov030/ov009) unrelocated
+ov003 0x020e1eb0  # BtlEnmParam_Group31_3+0x4: 0x02080030 (main) unrelocated
+ov003 0x020e1eb4  # BtlEnmParam_Group31_3+0x8: 0x0208003c (main) unrelocated
+ov003 0x020e3968  # BtlEnmParam_Group01_9+0x4: 0x020e001c (ov003/ov030) unrelocated
+ov003 0x020e3b48  # BtlEnmParam_Group01_1+0x4: 0x020e001c (ov003/ov030) unrelocated
 ov030 0x020d9384  # data_ov030_020d937e+0x6: 0x020e0000 (ov003/ov030) unrelocated
 ov030 0x020d93a8  # data_ov030_020d937e+0x2a: 0x020e0000 (ov003/ov030) unrelocated
 ov030 0x020db1c4  # data_ov030_020dbdd8+0x0: 0x02010101 (main) unrelocated

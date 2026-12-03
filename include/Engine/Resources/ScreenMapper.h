@@ -20,4 +20,16 @@ typedef struct ScreenMapEntry {
 s32  func_0200d1d8(ScreenMapEntry* entry, s32 engineId, s32 bgLayer, void* tilemap, void* tileData, s32 width, s32 height);
 void func_0200d8f0(void);
 
+// ScreenMapper.c
+s32  func_0200d244(ScreenMapEntry* entry);
+void func_0200d90c(void);
+/**
+ * @brief Detaches whatever screen map is bound to a BG layer, so it is no longer refreshed.
+ * @param engineId Display engine (0 = main, 1 = sub).
+ * @param bgLayer  BG layer, 0-3.
+ */
+void ScreenMapper_UnbindLayer(s32 engineId, s32 bgLayer);
+
+void func_0200d858(ScreenMapEntry* entry, s32 wrapH, s32 wrapV, void* defaultTile);
+
 #endif // ENGINE_SCREENMAPPER_H

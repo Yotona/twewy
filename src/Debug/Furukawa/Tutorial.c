@@ -1,31 +1,32 @@
 #include "Debug/Furukawa/Tutorial.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlSprite.h"
 #include "Display.h"
 #include "EasyFade.h"
+#include "Engine/Color.h"
 #include "Engine/Core/DMA.h"
+#include "Engine/Core/HBlank.h"
 #include "Engine/Core/Interrupts.h"
+#include "Engine/Core/Memory.h"
 #include "Engine/Core/OamMgr.h"
 #include "Engine/Core/System.h"
+#include "Engine/EasyTask.h"
+#include "Engine/File/BinMgr.h"
 #include "Engine/File/DatMgr.h"
 #include "Engine/IO/Input.h"
 #include "Engine/IO/TouchInput.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Engine/Overlay/OverlayManager.h"
+#include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
+#include "Engine/Resources/ResourceMgr.h"
 #include "Save.h"
+#include "SndMgr.h"
 #include "SndMgrSeIdx.h"
 #include "common_data.h"
 #include <nitro/gx.h>
+#include <nitro/mi/cpumem.h>
 #include <nitro/types.h>
-
-// Forward declarations of external functions
-extern void HBlank_Init(void);
-extern void GX_Init(void);
-extern void MI_CpuFill(s32, void*, s32);
-extern void SndMgr_StartPlayingSE(s32);
-
-extern InputState InputStatus;
-extern void*      func_ov003_0208ec74;
-extern Heap       gDebugHeap;
 
 // Local structures
 typedef struct {
@@ -85,8 +86,8 @@ static void Tutorial_InitHardware(void) {
 }
 
 static void Tutorial_InitDisplay(void) {
-    g_DisplaySettings.controls[0].brightness = 0x10;
-    g_DisplaySettings.controls[1].brightness = 0x10;
+    Display_SetMainBrightness(0x10);
+    Display_SetSubBrightness(0x10);
     Display_CommitSynced();
     g_DisplaySettings.unk_000 = 0;
     REG_POWER_CNT &= ~0x8000;
@@ -142,9 +143,9 @@ static void Tutorial_UnregisterVBlank(void) {
 }
 
 static void func_ov026_020e7728(void* state, s16 arg1) {
-    SpriteAnimationEx anim;
+    BattleSpriteAnimation anim;
 
-    CombatSprite_InitAnim(&anim.anim, 0, &data_ov026_020e7fd8);
+    BtlSprite_InitAnim(&anim.anim, 0, &data_ov026_020e7fd8);
     anim.anim.unk_18     = 2;
     anim.anim.packIndex  = 1;
     anim.anim.bits_10_11 = 0;
@@ -153,9 +154,9 @@ static void func_ov026_020e7728(void* state, s16 arg1) {
     anim.anim.unk_28     = 5;
     anim.anim.unk_20     = 6;
     anim.anim.animIndex  = 0;
-    anim.unk_2C          = arg1 + 1;
-    CombatSprite_Load(state, &anim);
-    CombatSprite_SetPosition(state, 0x80, 0x60);
+    anim.animTable       = (const BattleSpriteAnim*)(arg1 + 1);
+    BtlSprite_Load(state, &anim);
+    BtlSprite_SetPosition(state, 0x80, 0x60);
 }
 
 static s32 func_ov026_020e77bc(void) {
@@ -230,20 +231,20 @@ static void func_ov026_020e7ba0(TutorialObject* object) {
 }
 
 static void func_ov026_020e7bc0(TutorialObject* object) {
-    CombatSprite_Update(&object->sprite);
+    BtlSprite_Update(&object->sprite);
 }
 
 static void func_ov026_020e7bd4(TutorialObject* object) {
-    CombatSprite_Render(&object->sprite);
+    BtlSprite_Render(&object->sprite);
 }
 
 static void func_ov026_020e7be8(TutorialObject* object) {
-    CombatSprite_Release(&object->sprite);
+    BtlSprite_Release(&object->sprite);
 }
 
 static void func_ov026_020e7bfc(TutorialObject* object) {
     OverlayTag tag;
-    MainOvlDisp_ReplaceTop(&tag, &OVERLAY_3_ID, (OverlayCB)&func_ov003_0208ec74, NULL, 0);
+    MainOvlDisp_ReplaceTop(&tag, &OVERLAY_3_ID, (OverlayCB)&ProcessOverlay_Battle, NULL, 0);
 }
 
 static void func_ov026_020e7c2c(TutorialObject* object) {

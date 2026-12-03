@@ -80,183 +80,160 @@ TODO: Decompile and document
 
 Speculated purpose: main battle system logic
 
-## Overlay 04 - Shiki
+Overlays 04-08 share one load slot: `BtlMgr_LoadOverlays` loads exactly one of them as the partner overlay.
+Overlays 09 and 18-24 share the next slot (the common noise overlay or one boss overlay), and overlays 10-17
+share the slot after it (one larger noise, or a boss that runs alongside overlay 09).
+
+## Overlay 04 - Partner: Shiki
 
 **Files:**
-[Shiki](../src/Combat/Friend/Shiki/)
+[Shiki](../src/Battle/Partner/Shiki/)
 
 TODO: Document
 
-## Overlay 05
+## Overlay 05 - Partner: Joshua
 
-**Files:** N/A (Not yet decompiled)
+**Files:** N/A (Not yet delinked)
 
-TODO: Decompile and document
+TODO: Delink and document (`Tsk_BtlFeat10`-`12`, `Tsk_BtlArm_*`, `Tsk_BtlCard_Num`, `Tsk_BtlCmd_Num`)
 
-Speculated purpose: Joshua
-
-## Overlay 06
-
-**Files:** N/A (Not yet decompiled)
-
-TODO: Decompile and document
-
-Speculated purpose: Beat
-
-## Overlay 07 - Fusion / Last Attacks
+## Overlay 06 - Partner: Beat
 
 **Files:**
-[BtlFusion](../src/Combat/Fusion/BtlFusion.c)
+[Beat](../src/Battle/Partner/Beat/)
 
-Provides the `Tsk_BtlPlayerLast` and `Tsk_BtlAuraLast` combat tasks. `Tsk_BtlPlayerLast` drives the
+TODO: Document
+
+## Overlay 07 - Partner: Final Battle
+
+**Files:**
+[Last](../src/Battle/Partner/Last/)
+
+Provides the `Tsk_BtlPlayerLast` and `Tsk_BtlAuraLast` battle tasks. `Tsk_BtlPlayerLast` drives the
 player's finishing attack (screen-space reprojection plus an actor update callback); `Tsk_BtlAuraLast`
 manages a pool of 16 aura sprites used for the attack's visual effects, interpolating and spawning them
 from active/free lists.
 
-Status: 22 of 25 functions match byte-for-byte. `func_ov007_020e76dc`, `func_ov007_020e7a8c`, and
-`func_ov007_020e7da4` are Nonmatching due to MWCC register-allocation differences. The TU cannot be
-marked `complete` until those are resolved.
-
-## Overlay 08 - Tutorial Battles
+## Overlay 08 - Partner: None (Tutorial Battles)
 
 **Files:**
-[BtlTutorial](../src/Combat/Tutorial/BtlTutorial.c)
+[None](../src/Battle/Partner/None/)
 
-Provides the `Tsk_BtlPlayerNone` and `Tsk_BtlTutorial` combat tasks. `Tsk_BtlTutorial` loads the tutorial
+Provides the `Tsk_BtlPlayerNone` and `Tsk_BtlTutorial` battle tasks. `Tsk_BtlTutorial` loads the tutorial
 graphics pack (`Apl_Fur/Grp_Tutorial.bin`), configures sub-engine BG1/BG2 for the tutorial overlay, and
-draws a combat sprite; `Tsk_BtlPlayerNone` is the stub partner task used while the tutorial runs. The
-active variant is selected from the combat context.
+draws a battle sprite; `Tsk_BtlPlayerNone` is the stub partner task used while the tutorial runs. The
+active variant is selected from the battle context.
 
 TODO: Document the exact tutorial variants (`data_ov008_020e7a38`).
 
 ## Overlay 09 - Noise
 
 **Files:**
-[BtlEnm003](../src/Combat/Noise/BtlEnm003),
-[BtlEnm012](../src/Combat/Noise/BtlEnm012),
-[BtlEnm019](../src/Combat/Noise/BtlEnm019),
-[BtlEnm028](../src/Combat/Noise/BtlEnm028),
-[BtlEnm044](../src/Combat/Noise/BtlEnm044),
+[BtlEnm](../src/Battle/Enemy/BtlEnm/)
 
-TODO: Decompile and document
+The common noise overlay: BtlEnm000-004, 011-013, 019, 021, 022, 024, 028 and 044.
 
-## Overlay 10
+## Overlay 10 - Noise: BtlEnm006
 
-**Files:** N/A (Not yet decompiled)
+**Files:**
+[BtlEnm006](../src/Battle/Enemy/BtlEnm/BtlEnm006/)
 
-TODO: Decompile and document
+TODO: Document
 
-Speculated purpose: Noise
+## Overlay 11 - Noise: BtlEnm010
 
-## Overlay 11
+**Files:**
+[BtlEnm010](../src/Battle/Enemy/BtlEnm/BtlEnm010/)
 
-**Files:** N/A (Not yet decompiled)
+TODO: Document
 
-TODO: Decompile and document
+## Overlay 12 - Noise: BtlEnm014
 
-Speculated purpose: Noise
+**Files:**
+[BtlEnm014](../src/Battle/Enemy/BtlEnm/BtlEnm014/)
 
-## Overlay 12
+TODO: Document
 
-**Files:** N/A (Not yet decompiled)
+## Overlay 13 - Noise: BtlEnm015
 
-TODO: Decompile and document
+**Files:**
+[BtlEnm015](../src/Battle/Enemy/BtlEnm/BtlEnm015/)
 
-Speculated purpose: Noise
+TODO: Document
 
-## Overlay 13
+## Overlay 14 - Noise: BtlEnm023
 
-**Files:** N/A (Not yet decompiled)
+**Files:**
+[BtlEnm023](../src/Battle/Enemy/BtlEnm/BtlEnm023/)
 
-TODO: Decompile and document
+TODO: Document
 
-Speculated purpose: Noise
+## Overlay 15 - Noise: BtlEnm026
 
-## Overlay 14
+**Files:**
+[BtlEnm026](../src/Battle/Enemy/BtlEnm/BtlEnm026/)
 
-**Files:** N/A (Not yet decompiled)
-
-TODO: Decompile and document
-
-Speculated purpose: Noise
-
-## Overlay 15
-
-**Files:** N/A (Not yet decompiled)
-
-TODO: Decompile and document
-
-Speculated purpose: Noise
+TODO: Document
 
 ## Overlay 16 - Boss01
 
 **Files:**
-[Boss01](../src/Combat/Noise/Boss01.c)
+[Boss01](../src/Battle/Enemy/Boss/Boss01/)
 
 Contains logic for "Boss01". TODO: Determine which boss this is and document its functionality.
 
 ## Overlay 17 - Boss02 and Boss03
 
 **Files:**
-[Boss02](../src/Combat/Noise/Boss02.c),
-[Boss03](../src/Combat/Noise/Boss03.c)
+[Boss02](../src/Battle/Enemy/Boss/Boss02/),
+[Boss03](../src/Battle/Enemy/Boss/Boss03/)
 
 TODO: Document
 
 ## Overlay 18 - Boss00
 
 **Files:**
-[Boss00](../src/Combat/Noise/Boss00/)
+[Boss00](../src/Battle/Enemy/Boss/Boss00/)
 
-TODO: Decompile and document
+TODO: Document
 
-## Overlay 19
+## Overlay 19 - Boss04
 
-**Files:** N/A (Not yet decompiled)
+**Files:** N/A (Not yet delinked)
 
-TODO: Decompile and document
+TODO: Delink and document
 
-Speculated purpose: Boss fight
+## Overlay 20 - Boss05
 
-## Overlay 20
+**Files:** N/A (Not yet delinked)
 
-**Files:** N/A (Not yet decompiled)
+TODO: Delink and document
 
-TODO: Decompile and document
+## Overlay 21 - Boss06
 
-Speculated purpose: Boss fight
+**Files:** N/A (Not yet delinked)
 
-## Overlay 21
+TODO: Delink and document
 
-**Files:** N/A (Not yet decompiled)
+## Overlay 22 - Boss10
 
-TODO: Decompile and document
+**Files:** N/A (Not yet delinked)
 
-Speculated purpose: Boss fight
+TODO: Delink and document
 
-## Overlay 22
+## Overlay 23 - Boss11
 
-**Files:** N/A (Not yet decompiled)
+**Files:** N/A (Not yet delinked)
 
-TODO: Decompile and document
-
-Speculated purpose: Boss fight
-
-## Overlay 23
-
-**Files:** N/A (Not yet decompiled)
-
-TODO: Decompile and document
-
-Speculated purpose: Boss fight
+TODO: Delink and document
 
 ## Overlay 24 - Boss15 and Boss16
 
 **Files:**
-[Boss15](../src/Combat/Noise/Boss15),
-[Boss16](../src/Combat/Noise/Boss16)
+[Boss15](../src/Battle/Enemy/Boss/Boss15/),
+[Boss16](../src/Battle/Enemy/Boss/Boss16/)
 
-TODO: Decompile and document
+TODO: Document
 
 ## Overlay 25 - Continue
 

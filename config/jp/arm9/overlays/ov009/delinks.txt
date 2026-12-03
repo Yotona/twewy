@@ -1,61 +1,335 @@
+    categories: Battle
     .text       start:0x020f1520 end:0x02122b94 kind:code align:32
     .rodata     start:0x02122b94 end:0x02124b58 kind:rodata align:4
     .ctor       start:0x02124b58 end:0x02124b58 kind:rodata align:4
     .data       start:0x02124b60 end:0x02125940 kind:data align:32
     .bss        start:0x02125940 end:0x021259e0 kind:bss align:32
 
-src/Combat/Noise/BtlEnm012/BtlEnm012_RG.c:
+src/Battle/Enemy/BtlEnm/BtlEnm021/BtlEnm021.c:
+    complete
+    .rodata     start:0x02122b94 end:0x02122c7c
+    .data       start:0x02124b60 end:0x02124bc0
+
+src/Battle/Enemy/BtlEnm/BtlEnm021/BtlEnm021_RG.c:
+    .text       start:0x020f1520 end:0x020f2470
+    .rodata     start:0x02122c7c end:0x02122cac
+    .data       start:0x02124bc0 end:0x02124bec
+    .bss        start:0x02125940 end:0x02125944
+
+src/Battle/Enemy/BtlEnm/BtlEnm021/BtlEnm021_UG.c:
+    .text       start:0x020f2470 end:0x020f38e8
+    .rodata     start:0x02122cac end:0x02122cdc
+    .data       start:0x02124bec end:0x02124c18
+    .bss        start:0x02125944 end:0x02125948
+
+src/Battle/Enemy/BtlEnm/BtlEnm013/BtlEnm013.c:
+    .text       start:0x020f38e8 end:0x020f3ae4
+    .rodata     start:0x02122cdc end:0x02122e60
+    .data       start:0x02124c18 end:0x02124ce4
+
+src/Battle/Enemy/BtlEnm/BtlEnm013/BtlEnm013_EffBomb.c:
+    .text       start:0x020f3ae4 end:0x020f4090
+    .rodata     start:0x02122e60 end:0x02122f2c
+    .data       start:0x02124ce4 end:0x02124cfc
+
+src/Battle/Enemy/BtlEnm/BtlEnm013/BtlEnm013_RG.c:
+    .text       start:0x020f4090 end:0x020f4ddc
+    .rodata     start:0x02122f2c end:0x02122f50
+    .data       start:0x02124cfc end:0x02124d10
+
+src/Battle/Enemy/BtlEnm/BtlEnm013/BtlEnm013_RG_Eff.c:
+    .text       start:0x020f4ddc end:0x020f5718
+    .rodata     start:0x02122f50 end:0x02122f5c
+    .data       start:0x02124d10 end:0x02124d28
+    .bss        start:0x02125948 end:0x0212594c
+
+src/Battle/Enemy/BtlEnm/BtlEnm013/BtlEnm013_UG.c:
+    .text       start:0x020f5718 end:0x020f6d60
+    .rodata     start:0x02122f5c end:0x02122f78
+    .data       start:0x02124d28 end:0x02124d3c
+
+src/Battle/Enemy/BtlEnm/BtlEnm013/BtlEnm013_UG_Eff.c:
+    .text       start:0x020f6d60 end:0x020f7428
+    .rodata     start:0x02122f78 end:0x02122f84
+    .data       start:0x02124d3c end:0x02124d54
+    .bss        start:0x0212594c end:0x02125950
+
+src/Battle/Enemy/BtlEnm/BtlEnm024/BtlEnm024.c:
+    complete
+    .text       start:0x020f7428 end:0x020f7444
+    .rodata     start:0x02122f84 end:0x021230ec
+    .data       start:0x02124d54 end:0x02124db4
+
+src/Battle/Enemy/BtlEnm/BtlEnm024/BtlEnm024_Eff.c:
+    .text       start:0x020f7444 end:0x020f7724
+    .rodata     start:0x021230ec end:0x02123104
+    .data       start:0x02124db4 end:0x02124dc8
+
+src/Battle/Enemy/BtlEnm/BtlEnm024/BtlEnm024_RG.c:
+    .text       start:0x020f7724 end:0x020f9108
+    .rodata     start:0x02123104 end:0x02123130
+    .data       start:0x02124dc8 end:0x02124ddc
+
+src/Battle/Enemy/BtlEnm/BtlEnm024/BtlEnm024_UG.c:
+    .text       start:0x020f9108 end:0x020fab68
+    .rodata     start:0x02123130 end:0x02123150
+    .data       start:0x02124ddc end:0x02124e14
+
+src/Battle/Enemy/BtlEnm/BtlEnm000/BtlEnm000_UG.c:
+    .text       start:0x020fab68 end:0x020fb914
+    .rodata     start:0x02123150 end:0x021231d4
+    .data       start:0x02124e14 end:0x02124e68
+    .bss        start:0x02125950 end:0x02125954
+
+src/Battle/Enemy/BtlEnm/BtlEnm001/BtlEnm001.c:
+    complete
+    .rodata     start:0x021231d4 end:0x0212337c
+    .data       start:0x02124e68 end:0x02124f94
+
+src/Battle/Enemy/BtlEnm/BtlEnm001/BtlEnm001_Eff.c:
+    .text       start:0x020fb914 end:0x020fc0b8
+    .rodata     start:0x0212337c end:0x021233c0
+    .data       start:0x02124f94 end:0x02124fa8
+
+src/Battle/Enemy/BtlEnm/BtlEnm001/BtlEnm001_EffRG.c:
+    .text       start:0x020fc0b8 end:0x020fc68c
+    .rodata     start:0x021233c0 end:0x02123404
+    .data       start:0x02124fa8 end:0x02124fbc
+
+src/Battle/Enemy/BtlEnm/BtlEnm001/BtlEnm001_RG.c:
+    .text       start:0x020fc68c end:0x020fd220
+    .rodata     start:0x02123404 end:0x02123420
+    .data       start:0x02124fbc end:0x02124fd0
+    .bss        start:0x02125954 end:0x02125958
+
+src/Battle/Enemy/BtlEnm/BtlEnm001/BtlEnm001_UG.c:
+    .text       start:0x020fd220 end:0x020fe438
+    .rodata     start:0x02123420 end:0x021234ac
+    .data       start:0x02124fd0 end:0x02124fe4
+    .bss        start:0x02125958 end:0x0212595c
+
+src/Battle/Enemy/BtlEnm/BtlEnm002/BtlEnm002.c:
+    complete
+    .rodata     start:0x021234ac end:0x02123564
+    .data       start:0x02124fe4 end:0x02125028
+
+src/Battle/Enemy/BtlEnm/BtlEnm002/BtlEnm002_Eff.c:
+    .text       start:0x020fe438 end:0x020fe5a0
+    .rodata     start:0x02123564 end:0x02123578
+    .data       start:0x02125028 end:0x0212503c
+
+src/Battle/Enemy/BtlEnm/BtlEnm002/BtlEnm002_Eff1.c:
+    .text       start:0x020fe5a0 end:0x020fe788
+    .rodata     start:0x02123578 end:0x0212358c
+    .data       start:0x0212503c end:0x02125050
+
+src/Battle/Enemy/BtlEnm/BtlEnm002/BtlEnm002_RG.c:
+    .text       start:0x020fe788 end:0x020ff310
+    .rodata     start:0x0212358c end:0x021235b0
+    .data       start:0x02125050 end:0x02125064
+
+src/Battle/Enemy/BtlEnm/BtlEnm002/BtlEnm002_UG.c:
+    .text       start:0x020ff310 end:0x0210018c
+    .rodata     start:0x021235b0 end:0x021235e8
+    .data       start:0x02125064 end:0x02125078
+
+src/Battle/Enemy/BtlEnm/BtlEnm004/BtlEnm004.c:
+    complete
+    .rodata     start:0x021235e8 end:0x02123680
+    .data       start:0x02125078 end:0x021250b8
+
+src/Battle/Enemy/BtlEnm/BtlEnm004/BtlEnm004_RG.c:
+    .text       start:0x0210018c end:0x02101124
+    .rodata     start:0x02123680 end:0x021236a4
+    .data       start:0x021250b8 end:0x021250cc
+
+src/Battle/Enemy/BtlEnm/BtlEnm004/BtlEnm004_UG.c:
+    .text       start:0x02101124 end:0x021020cc
+    .rodata     start:0x021236a4 end:0x021236c0
+    .data       start:0x021250cc end:0x021250e0
+
+src/Battle/Enemy/BtlEnm/BtlEnm011/BtlEnm011.c:
+    complete
+    .rodata     start:0x021236c0 end:0x02123790
+    .data       start:0x021250e0 end:0x0212510c
+
+src/Battle/Enemy/BtlEnm/BtlEnm011/BtlEnm011_EffBadge.c:
+    .text       start:0x021020cc end:0x021022a0
+    .rodata     start:0x02123790 end:0x021237b4
+    .data       start:0x0212510c end:0x02125124
+
+src/Battle/Enemy/BtlEnm/BtlEnm011/BtlEnm011_EffBadgeHit.c:
+    .text       start:0x021022a0 end:0x02102484
+    .rodata     start:0x021237b4 end:0x021237e0
+    .data       start:0x02125124 end:0x02125140
+
+src/Battle/Enemy/BtlEnm/BtlEnm011/BtlEnm011_EffFeather.c:
+    .text       start:0x02102484 end:0x021028fc
+    .rodata     start:0x021237e0 end:0x021237fc
+    .data       start:0x02125140 end:0x0212515c
+
+src/Battle/Enemy/BtlEnm/BtlEnm011/BtlEnm011_RG.c:
+    .text       start:0x021028fc end:0x02104770
+    .rodata     start:0x021237fc end:0x02123830
+    .data       start:0x0212515c end:0x0212517c
+    .bss        start:0x0212595c end:0x02125960
+
+src/Battle/Enemy/BtlEnm/BtlEnm011/BtlEnm011_UG.c:
+    .text       start:0x02104770 end:0x02106c48
+    .rodata     start:0x02123830 end:0x0212387c
+    .data       start:0x0212517c end:0x021251a4
+    .bss        start:0x02125960 end:0x0212596c
+
+src/Battle/Enemy/BtlEnm/BtlEnm022/BtlEnm022.c:
+    complete
+    .rodata     start:0x0212387c end:0x0212397c
+    .data       start:0x021251a4 end:0x021251e4
+
+src/Battle/Enemy/BtlEnm/BtlEnm022/BtlEnm022_RG.c:
+    .text       start:0x02106c48 end:0x0210804c
+    .rodata     start:0x0212397c end:0x021239ac
+    .data       start:0x021251e4 end:0x021251f8
+
+src/Battle/Enemy/BtlEnm/BtlEnm022/BtlEnm022_UG.c:
+    .text       start:0x0210804c end:0x021097e4
+    .rodata     start:0x021239ac end:0x021239dc
+    .data       start:0x021251f8 end:0x0212520c
+
+src/Battle/Enemy/BtlEnm/BtlEnm022/BtlEnm022_EffClaw.c:
+    .text       start:0x021097e4 end:0x02109a34
+    .rodata     start:0x021239dc end:0x021239f0
+    .data       start:0x0212520c end:0x02125224
+
+src/Battle/Enemy/BtlEnm/BtlEnm022/BtlEnm022_Attack1.c:
+    .text       start:0x02109a34 end:0x0210a074
+    .rodata     start:0x021239f0 end:0x02123a60
+    .data       start:0x02125224 end:0x02125258
+
+src/Battle/Enemy/BtlEnm/BtlEnm022/BtlEnm022_Eff.c:
+    .text       start:0x0210a074 end:0x0210a890
+    .rodata     start:0x02123a60 end:0x02123acc
+    .data       start:0x02125258 end:0x021252e8
+
+src/Battle/Enemy/BtlEnm/BtlEnm022/BtlEnm022_Hole.c:
+    .text       start:0x0210a890 end:0x0210aef8
+    .rodata     start:0x02123acc end:0x02123c08
+    .data       start:0x021252e8 end:0x021252fc
+    .bss        start:0x0212596c end:0x021259b0
+
+src/Battle/Enemy/BtlEnm/BtlEnm012/BtlEnm012_Attack0_Wave.c:
+    .text       start:0x0210aef8 end:0x0210b464
+    .rodata     start:0x02123c08 end:0x02123dc8
+    .data       start:0x021252fc end:0x021253d4
+    .bss        start:0x021259b0 end:0x021259b8
+
+src/Battle/Enemy/BtlEnm/BtlEnm012/BtlEnm012_Attack0_Smoke.c:
+    .text       start:0x0210b464 end:0x0210b5f4
+    .rodata     start:0x02123dc8 end:0x02123e14
+    .data       start:0x021253d4 end:0x02125490
+
+src/Battle/Enemy/BtlEnm/BtlEnm012/BtlEnm012_RG.c:
     .text       start:0x0210b5f4 end:0x0210f558
+    .rodata     start:0x02123e14 end:0x02123e6c
+    .data       start:0x02125490 end:0x0212552c
+    .bss        start:0x021259b8 end:0x021259c8
 
-src/Combat/Noise/BtlEnm012/BtlEnm012_UG.c:
+src/Battle/Enemy/BtlEnm/BtlEnm012/BtlEnm012_UG.c:
     .text       start:0x0210f558 end:0x021128f8
+    .rodata     start:0x02123e6c end:0x02123ea8
+    .data       start:0x0212552c end:0x02125560
+    .bss        start:0x021259c8 end:0x021259d0
 
-src/Combat/Noise/BtlEnm019/BtlEnm019_Eff.c:
+src/Battle/Enemy/BtlEnm/BtlEnm019/BtlEnm019.c:
+    complete
+    .rodata     start:0x02123ea8 end:0x02124048
+    .data       start:0x02125560 end:0x021255e0
+
+src/Battle/Enemy/BtlEnm/BtlEnm019/BtlEnm019_Eff.c:
     .text       start:0x021128f8 end:0x021132cc
+    .rodata     start:0x02124048 end:0x0212408c
+    .data       start:0x021255e0 end:0x02125604
 
-src/Combat/Noise/BtlEnm019/BtlEnm019_RG.c:
+src/Battle/Enemy/BtlEnm/BtlEnm019/BtlEnm019_RG.c:
     .text       start:0x021132cc end:0x02114a20
+    .rodata     start:0x0212408c end:0x021240a8
+    .data       start:0x02125604 end:0x02125618
 
-src/Combat/Noise/BtlEnm019/BtlEnm019_UG.c:
+src/Battle/Enemy/BtlEnm/BtlEnm019/BtlEnm019_UG.c:
     .text       start:0x02114a20 end:0x02117400
+    .rodata     start:0x021240a8 end:0x021240b4
+    .data       start:0x02125618 end:0x0212563c
+    .bss        start:0x021259d0 end:0x021259d4
 
-src/Combat/Noise/BtlEnm028/BtlEnm028_EffBack.c:
+src/Battle/Enemy/BtlEnm/BtlEnm028/BtlEnm028_EffBack.c:
     .text       start:0x02117400 end:0x021177f0
+    .rodata     start:0x021240b4 end:0x02124390
+    .data       start:0x0212563c end:0x021256cc
 
-src/Combat/Noise/BtlEnm028/BtlEnm028_Intrude.c:
+src/Battle/Enemy/BtlEnm/BtlEnm028/BtlEnm028_Intrude.c:
     .text       start:0x021177f0 end:0x02117cbc
+    .rodata     start:0x02124390 end:0x0212439c
+    .data       start:0x021256cc end:0x021256e4
+    .bss        start:0x021259d4 end:0x021259d8
 
-src/Combat/Noise/BtlEnm028/BtlEnm028_RG.c:
+src/Battle/Enemy/BtlEnm/BtlEnm028/BtlEnm028_RG.c:
     .text       start:0x02117cbc end:0x02119784
+    .rodata     start:0x0212439c end:0x021243f4
+    .data       start:0x021256e4 end:0x021256f8
 
-src/Combat/Noise/BtlEnm028/BtlEnm028_UG.c:
+src/Battle/Enemy/BtlEnm/BtlEnm028/BtlEnm028_UG.c:
     .text       start:0x02119784 end:0x0211b414
+    .rodata     start:0x021243f4 end:0x02124434
+    .data       start:0x021256f8 end:0x0212570c
 
-src/Combat/Noise/BtlEnm044/BtlEnm044_EffBoom.c:
+src/Battle/Enemy/BtlEnm/BtlEnm044/BtlEnm044.c:
+    complete
+    .rodata     start:0x02124434 end:0x021247cc
+    .data       start:0x0212570c end:0x021257ac
+
+src/Battle/Enemy/BtlEnm/BtlEnm044/BtlEnm044_EffBoom.c:
     .text       start:0x0211b414 end:0x0211bb4c
+    .rodata     start:0x021247cc end:0x02124828
+    .data       start:0x021257ac end:0x021257e8
 
-src/Combat/Noise/BtlEnm044/BtlEnm044_EffGuard.c:
-    .text       start:0x0211bb4c end:0x0211bd74
+src/Battle/Enemy/BtlEnm/BtlEnm044/BtlEnm044_EffGuard.c:
+    .text       start:0x0211bb4c end:0x0211bd60
+    .rodata     start:0x02124828 end:0x02124844
+    .data       start:0x021257e8 end:0x02125824
 
-src/Combat/Noise/BtlEnm044/BtlEnm044_RG.c:
-    .text       start:0x0211bd74 end:0x0211e180
+src/Battle/Enemy/BtlEnm/BtlEnm044/BtlEnm044_RG.c:
+    .text       start:0x0211bd60 end:0x0211e180
+    .rodata     start:0x02124844 end:0x021248c0
+    .data       start:0x02125824 end:0x02125854
+    .bss        start:0x021259d8 end:0x021259dc
 
-src/Combat/Noise/BtlEnm044/BtlEnm044_Thrw.c:
+src/Battle/Enemy/BtlEnm/BtlEnm044/BtlEnm044_Thrw.c:
     .text       start:0x0211e180 end:0x0211e64c
+    .rodata     start:0x021248c0 end:0x021248cc
+    .data       start:0x02125854 end:0x02125868
 
-src/Combat/Noise/BtlEnm044/BtlEnm044_UG.c:
+src/Battle/Enemy/BtlEnm/BtlEnm044/BtlEnm044_UG.c:
     .text       start:0x0211e64c end:0x02120cb4
+    .rodata     start:0x021248cc end:0x02124910
+    .data       start:0x02125868 end:0x02125884
+    .bss        start:0x021259dc end:0x021259e0
 
-src/Combat/Noise/BtlEnm003/BtlEnm003_Eff.c:
+src/Battle/Enemy/BtlEnm/BtlEnm003/BtlEnm003.c:
+    complete
+    .rodata     start:0x02124910 end:0x02124aa8
+    .data       start:0x02125884 end:0x021258e4
+
+src/Battle/Enemy/BtlEnm/BtlEnm003/BtlEnm003_Eff.c:
     .text       start:0x02120cb4 end:0x02120ec4
+    .rodata     start:0x02124aa8 end:0x02124ae4
     .data       start:0x021258e4 end:0x021258f8
 
-src/Combat/Noise/BtlEnm003/BtlEnm003_RG.c:
+src/Battle/Enemy/BtlEnm/BtlEnm003/BtlEnm003_RG.c:
+    complete
     .text       start:0x02120ec4 end:0x021217e8
     .rodata     start:0x02124ae4 end:0x02124b1c
     .data       start:0x021258f8 end:0x02125918
 
-src/Combat/Noise/BtlEnm003/BtlEnm003_UG.c:
+src/Battle/Enemy/BtlEnm/BtlEnm003/BtlEnm003_UG.c:
     .text       start:0x021217e8 end:0x02122b94
     .rodata     start:0x02124b1c end:0x02124b58
     .data       start:0x02125918 end:0x02125940

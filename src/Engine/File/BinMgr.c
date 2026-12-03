@@ -67,7 +67,8 @@ BinMgr* BinMgr_Init(BinMgr* binMgr, u32 nodeCount) {
     return prevMgr;
 }
 
-void* BinMgr_LoadRawData(Bin* targetBuffer, FS_FileIdentifier* resIden, BinIdentifier* binIden, int offset, u32* outSize) {
+void* BinMgr_LoadRawData(Bin* targetBuffer, FS_FileIdentifier* resIden, const BinIdentifier* binIden, int offset,
+                         u32* outSize) {
     if (resIden == NULL) {
         FS_FileIdentifier localResourceDesc;
 
