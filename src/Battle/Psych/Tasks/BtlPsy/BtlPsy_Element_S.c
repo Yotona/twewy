@@ -64,5 +64,4 @@ static s32 BtlPsy_Element_S_RunTask(TaskPool* pool, Task* task, void* args, s32 
 // Descriptor words at 020dc7c0/020dc7c4/020dc7c8 belong to the unified array in
 // SubTsk_BtlPsy_Element.c rather than separate, cross-indexed C objects here.
 
-static char             BtlPsy_Element_S_TaskName[24] = "Tsk_BtlPsy_Element_S";
-static const TaskHandle Tsk_BtlPsy_Element_S = {BtlPsy_Element_S_TaskName, BtlPsy_Element_S_RunTask, sizeof(BattlePsychTimer)};
+static const TaskHandle Tsk_BtlPsy_Element_S = {"Tsk_BtlPsy_Element_S", BtlPsy_Element_S_RunTask, sizeof(BattlePsychTimer)};

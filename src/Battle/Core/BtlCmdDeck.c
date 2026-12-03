@@ -21,9 +21,15 @@
 
 /// Matched cards needed for each fusion star, on top of `fusionsUsed`, one row per partner.
 static const s8 BtlCmdDeck_StarThresholds[4][3] = {
+#ifdef REGION_USA
     {4, 8, 16},
     {4, 8, 16},
     {4, 8, 16},
+#else
+    {5, 10, 20},
+    {5, 10, 20},
+    {5, 10, 20},
+#endif
     {0, 0,  0},
 };
 

@@ -10,26 +10,26 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyTackle {
-    BattlePsych* effect;
-    s32          x;
-    s32          y;
-    void (*update)(struct BtlPsyTackle*);
-    s16 state;
-    s16 timer;
-    s32 active;
-    s32 handle;
-} BtlPsyTackle;
+typedef struct BtlPsy_Tackle {
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ s32          x;
+    /* 0x08 */ s32          y;
+    /* 0x0C */ void (*update)(struct BtlPsy_Tackle*);
+    /* 0x10 */ s16 state;
+    /* 0x12 */ s16 timer;
+    /* 0x14 */ s32 active;
+    /* 0x18 */ s32 handle;
+} BtlPsy_Tackle; // Size: 0x1C
 
-static void BtlPsy_Tackle_Follow(BtlPsyTackle*);
+static void BtlPsy_Tackle_Follow(BtlPsy_Tackle*);
 
-static void BtlPsy_Tackle_SetUpdate(BtlPsyTackle* self, void (*update)(BtlPsyTackle*)) {
+static void BtlPsy_Tackle_SetUpdate(BtlPsy_Tackle* self, void (*update)(BtlPsy_Tackle*)) {
     self->update = update;
     self->state  = 0;
     self->timer  = 0;
 }
 
-static void BtlPsy_Tackle_WaitCast(BtlPsyTackle* self) {
+static void BtlPsy_Tackle_WaitCast(BtlPsy_Tackle* self) {
     if (gBattle->psychCasting == 0) {
         return;
     }
@@ -37,22 +37,32 @@ static void BtlPsy_Tackle_WaitCast(BtlPsyTackle* self) {
     BtlPsy_Tackle_SetUpdate(self, BtlPsy_Tackle_Follow);
 }
 
-static void BtlPsy_Tackle_Follow(BtlPsyTackle* self) {
+static void BtlPsy_Tackle_Follow(BtlPsy_Tackle* self) {
     BattleActor* actor;
-    s32          x, y, oldX;
-    u16          angle;
+#ifdef REGION_USA
+    s32 x, y, oldX;
+#endif
+    u16 angle;
 
     if (gBattle->psychCasting == 0) {
         self->active = 0;
     }
     actor = gBattle->player;
-    x     = actor->position.x;
-    oldX  = self->x;
+#ifdef REGION_USA
+    x    = actor->position.x;
+    oldX = self->x;
     if (oldX == x && self->y == actor->position.y) {
         return;
     }
     y     = actor->position.y;
     angle = FX_Atan2Idx(y - self->y, actor->position.x - oldX);
+#else
+    // JP only follows diagonal movement: a purely horizontal or vertical step is skipped.
+    if (self->x == actor->position.x || self->y == actor->position.y) {
+        return;
+    }
+    angle = FX_Atan2Idx(actor->position.y - self->y, actor->position.x - self->x);
+#endif
     BtlPsy_Blur_CreateTask();
     BtlPsy_DragAttack_Effect_SetAngle(self->handle, angle);
     self->x = gBattle->player->position.x;
@@ -60,8 +70,8 @@ static void BtlPsy_Tackle_Follow(BtlPsyTackle* self) {
 }
 
 static s32 BtlPsy_Tackle_Init(TaskPool* pool, Task* task, void* args) {
-    BtlPsyTackle* self = task->data;
-    BattlePsych** arg  = args;
+    BtlPsy_Tackle* self = task->data;
+    BattlePsych**  arg  = args;
 
     MI_CpuSet(self, 0, sizeof(*self));
     self->effect = *arg;
@@ -74,7 +84,7 @@ static s32 BtlPsy_Tackle_Init(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Tackle_Update(TaskPool* pool, Task* task, void* args) {
-    BtlPsyTackle* self = task->data;
+    BtlPsy_Tackle* self = task->data;
 
     if (BtlPsyUtil_ShouldStop(self->effect) || BtlPsyMgr_UseOnce(self->effect) == FALSE) {
         return 0;
@@ -90,7 +100,7 @@ static s32 BtlPsy_Tackle_Render(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Tackle_Release(TaskPool* pool, Task* task, void* args) {
-    BtlPsyTackle* self = task->data;
+    BtlPsy_Tackle* self = task->data;
 
     if (self->handle != -1) {
         BtlPsy_DragAttack_Effect_Finish(self->handle);
@@ -99,8 +109,7 @@ static s32 BtlPsy_Tackle_Release(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32              BtlPsy_Tackle_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
-static char             BtlPsy_Tackle_TaskName[20] = "Tsk_BtlPsy_Tackle";
-static const TaskHandle Tsk_BtlPsy_Tackle          = {BtlPsy_Tackle_TaskName, BtlPsy_Tackle_RunTask, 28};
+static const TaskHandle Tsk_BtlPsy_Tackle = {"Tsk_BtlPsy_Tackle", BtlPsy_Tackle_RunTask, sizeof(BtlPsy_Tackle)};
 
 static s32 BtlPsy_Tackle_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {

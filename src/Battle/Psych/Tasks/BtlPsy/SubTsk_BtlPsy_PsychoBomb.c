@@ -130,6 +130,5 @@ static s32 SubTsk_BtlPsy_PsychoBomb_RunTask(TaskPool* pool, Task* task, void* ar
     }
 }
 
-static char             SubTsk_BtlPsy_PsychoBomb_TaskName[28] = "SubTsk_BtlPsy_PsychoBomb";
-static const TaskHandle SubTsk_BtlPsy_PsychoBomb = {SubTsk_BtlPsy_PsychoBomb_TaskName, SubTsk_BtlPsy_PsychoBomb_RunTask,
+static const TaskHandle SubTsk_BtlPsy_PsychoBomb = {"SubTsk_BtlPsy_PsychoBomb", SubTsk_BtlPsy_PsychoBomb_RunTask,
                                                     sizeof(BtlPsyPsychoBomb)};

@@ -1,3 +1,4 @@
+    categories: Battle
     .text       start:0x021259e0 end:0x02141674 kind:code align:32
     .rodata     start:0x02141674 end:0x02142e3c kind:rodata align:4
     .ctor       start:0x02142e3c end:0x02142e3c kind:rodata align:4

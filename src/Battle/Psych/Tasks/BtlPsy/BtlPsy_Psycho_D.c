@@ -17,7 +17,7 @@
 #include "main_02026528.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyPsychoD {
+typedef struct BtlPsy_Psycho_D {
     /* 0x00 */ BattlePsych*      effect;
     /* 0x04 */ BattleEnemyActor* unit;
     /* 0x08 */ u16               flags;
@@ -32,15 +32,15 @@ typedef struct BtlPsyPsychoD {
     /* 0x26 */ s16               timer;
     /* 0x28 */ BattleSprite      spriteA;
     /* 0x88 */ BattleSprite      spriteB;
-} BtlPsyPsychoD; // Size: 0xE8
+} BtlPsy_Psycho_D; // Size: 0xE8
 
 static const TaskHandle Tsk_BtlPsy_Psycho_D;
 
-static s32  BtlPsy_Psycho_D_Init(BtlPsyPsychoD* self);
-static s32  BtlPsy_Psycho_D_Update(BtlPsyPsychoD* self);
-static s32  BtlPsy_Psycho_D_Render(BtlPsyPsychoD* self);
-static s32  BtlPsy_Psycho_D_Release(BtlPsyPsychoD* self);
-static void BtlPsy_Psycho_D_SetPhase(BtlPsyPsychoD* self, s32 phase);
+static s32  BtlPsy_Psycho_D_Init(BtlPsy_Psycho_D* self);
+static s32  BtlPsy_Psycho_D_Update(BtlPsy_Psycho_D* self);
+static s32  BtlPsy_Psycho_D_Render(BtlPsy_Psycho_D* self);
+static s32  BtlPsy_Psycho_D_Release(BtlPsy_Psycho_D* self);
+static void BtlPsy_Psycho_D_SetPhase(BtlPsy_Psycho_D* self, s32 phase);
 
 s32 BtlPsy_Psycho_D_Start(BattlePsychStart* context, BattlePsych* effect) {
     BattleTouch* touch = BtlPsyUtil_GetTouch();
@@ -86,7 +86,7 @@ s32 BtlPsy_Psycho_D_Start(BattlePsychStart* context, BattlePsych* effect) {
 // Nonmatching: the stage-2 sprite x/y registers are swapped.
 static s32 BtlPsy_Psycho_D_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsychUnitArgs* arg = args;
-    BtlPsyPsychoD*       self;
+    BtlPsy_Psycho_D*     self;
 
     switch (stage) {
         default:
@@ -172,7 +172,7 @@ static s32 BtlPsy_Psycho_D_RunTask(TaskPool* pool, Task* task, void* args, s32 s
     }
 }
 
-static s32 BtlPsy_Psycho_D_Init(BtlPsyPsychoD* self) {
+static s32 BtlPsy_Psycho_D_Init(BtlPsy_Psycho_D* self) {
     BattleEnemyActor* unit = self->unit;
 
     if (BtlTouch_IsGesture(BTL_TOUCH_GESTURE_DRAG) == FALSE) {
@@ -209,7 +209,7 @@ static s32 BtlPsy_Psycho_D_Init(BtlPsyPsychoD* self) {
 }
 
 // Nonmatching: the `dy <= 4` result is if-converted.
-static s32 BtlPsy_Psycho_D_Update(BtlPsyPsychoD* self) {
+static s32 BtlPsy_Psycho_D_Update(BtlPsy_Psycho_D* self) {
     BattleEnemyActor* unit = self->unit;
 
     if (BtlTouch_IsGesture(BTL_TOUCH_GESTURE_DRAG) == FALSE) {
@@ -241,7 +241,7 @@ static s32 BtlPsy_Psycho_D_Update(BtlPsyPsychoD* self) {
 }
 
 // Nonmatching: the final flag is if-converted and `unit` is reloaded in a different order.
-static s32 BtlPsy_Psycho_D_Render(BtlPsyPsychoD* self) {
+static s32 BtlPsy_Psycho_D_Render(BtlPsy_Psycho_D* self) {
     BattleTouch*      touch = &gBattle->touchWork;
     BattleEnemyActor* unit  = self->unit;
 
@@ -312,7 +312,7 @@ static s32 BtlPsy_Psycho_D_Render(BtlPsyPsychoD* self) {
     return 1;
 }
 
-static s32 BtlPsy_Psycho_D_Release(BtlPsyPsychoD* self) {
+static s32 BtlPsy_Psycho_D_Release(BtlPsy_Psycho_D* self) {
     BattleEnemyActor* unit = self->unit;
 
     if (self->timer == 0) {
@@ -336,10 +336,10 @@ static s32 BtlPsy_Psycho_D_Release(BtlPsyPsychoD* self) {
     return 0;
 }
 
-static void BtlPsy_Psycho_D_SetPhase(BtlPsyPsychoD* self, s32 phase) {
+static void BtlPsy_Psycho_D_SetPhase(BtlPsy_Psycho_D* self, s32 phase) {
     self->phase    = phase;
     self->subPhase = 0;
     self->timer    = 0;
 }
 
-static const TaskHandle Tsk_BtlPsy_Psycho_D = {"Tsk_BtlPsy_Psycho_D", BtlPsy_Psycho_D_RunTask, sizeof(BtlPsyPsychoD)};
+static const TaskHandle Tsk_BtlPsy_Psycho_D = {"Tsk_BtlPsy_Psycho_D", BtlPsy_Psycho_D_RunTask, sizeof(BtlPsy_Psycho_D)};

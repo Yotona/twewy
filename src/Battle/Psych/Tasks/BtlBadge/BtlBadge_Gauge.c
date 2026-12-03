@@ -11,7 +11,7 @@
 #include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlBadgeGauge {
+typedef struct BtlBadge_Gauge {
     /* 0x000 */ BattleBadgeActor actor;
     /* 0x114 */ BattleSprite     frame;
     /* 0x174 */ BattleSprite     bar;    // scaled to the remaining share of the gauge
@@ -19,11 +19,11 @@ typedef struct BtlBadgeGauge {
     /* 0x234 */ BattleSprite     refill; // plays once when the gauge refills during the fight
     /* 0x294 */ BOOL             full;   // the bar shows its "full" animation
     /* 0x298 */ s32              unk_298;
-} BtlBadgeGauge;                         // Size: 0x29C
+} BtlBadge_Gauge;                        // Size: 0x29C
 
 static s32 BtlBadge_Gauge_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const TaskHandle Tsk_BtlBadge_Gauge = {"Tsk_BtlBadge_Gauge", BtlBadge_Gauge_RunTask, sizeof(BtlBadgeGauge)};
+static const TaskHandle Tsk_BtlBadge_Gauge = {"Tsk_BtlBadge_Gauge", BtlBadge_Gauge_RunTask, sizeof(BtlBadge_Gauge)};
 
 void BtlBadge_Gauge_Spawn(BattleBadgeSpawn* spawn) {
     BattleBadgeSpawn* args = spawn;
@@ -36,7 +36,7 @@ static s32 BtlBadge_Gauge_RunTask(TaskPool* pool, Task* task, void* args, s32 st
     switch (stage) {
         default:
         case 0: {
-            BtlBadgeGauge*        self  = task->data;
+            BtlBadge_Gauge*       self  = task->data;
             BattleBadgeActor*     actor = &self->actor;
             BattleSpriteAnimation anim;
 
@@ -68,7 +68,7 @@ static s32 BtlBadge_Gauge_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             return 1;
         }
         case 1: {
-            BtlBadgeGauge*    self  = task->data;
+            BtlBadge_Gauge*   self  = task->data;
             BattleBadgeActor* actor = &self->actor;
             s32               request;
 
@@ -139,7 +139,7 @@ static s32 BtlBadge_Gauge_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             return 1;
         }
         case 2: {
-            BtlBadgeGauge*    self  = task->data;
+            BtlBadge_Gauge*   self  = task->data;
             BattleBadgeActor* actor = &self->actor;
             s32               state;
             s32               posX;
@@ -188,7 +188,7 @@ static s32 BtlBadge_Gauge_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             return 1;
         }
         case 3: {
-            BtlBadgeGauge*    self  = task->data;
+            BtlBadge_Gauge*   self  = task->data;
             BattleBadgeActor* actor = &self->actor;
 
             BtlSprite_Release(&self->flash);

@@ -20,7 +20,11 @@ static s32 func_ov008_020e78f8(TaskPool* pool, Task* task, void* args);
 static s32 func_ov008_020e7910(TaskPool* pool, Task* task, void* args);
 static s32 func_ov008_020e799c(TaskPool* pool, Task* task, void* args, s32 stage);
 
+#ifdef REGION_USA
 static u16 data_ov008_020e7a94[6] = {1, 2, 2, 2, 4, 3};
+#else
+static u16 data_ov008_020e7a94[6] = {1, 2, 2, 2, 2, 3};
+#endif
 
 static const BinIdentifier data_ov008_020e7a20 = {8, "Apl_Fur/Grp_Tutorial.bin"};
 

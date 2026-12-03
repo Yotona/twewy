@@ -725,7 +725,11 @@ static s16 BtlHit_CalcEnemyDamage(BattleEnemyActor* enemy, const BattleAttackInf
         damage = BTL_HIT_PERCENT(damage, multiplier);
         if (info->flags.bits.finisher == 1 && gBattle->auraOnPlayer != 0) {
             damage = BTL_HIT_PERCENT(damage, gBattle->auraRate);
+#ifdef REGION_USA
             BtlPop_Rate_Spawn(DISPLAY_MAIN);
+#else
+            BtlPop_Rate_Spawn(DISPLAY_MAIN, gBattle->auraRate);
+#endif
             enemy->actor.hit.critical = TRUE;
         }
         BtlHit_ApplyPinchAttackUp(BATTLE_SIDE_PLAYER, &damage);
@@ -735,7 +739,11 @@ static s16 BtlHit_CalcEnemyDamage(BattleEnemyActor* enemy, const BattleAttackInf
         }
         if (info->flags.bits.finisher == 1 && gBattle->auraOnPartner != 0) {
             damage = BTL_HIT_PERCENT(damage, gBattle->auraRate);
+#ifdef REGION_USA
             BtlPop_Rate_Spawn(DISPLAY_SUB);
+#else
+            BtlPop_Rate_Spawn(DISPLAY_SUB, gBattle->auraRate);
+#endif
             enemy->actor.hit.critical = TRUE;
         }
         BtlHit_ApplyPinchAttackUp(BATTLE_SIDE_PARTNER, &damage);

@@ -9,7 +9,7 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyLockOnThunderT {
+typedef struct BtlPsy_LockOnThunder_T {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ BattleList   targets;
     /* 0x0C */ u8           timer;
@@ -18,11 +18,11 @@ typedef struct BtlPsyLockOnThunderT {
     /* 0x14 */ s32          launched;
     /* 0x18 */ s32          finished;
     /* 0x1C */ s32          cancelled;
-} BtlPsyLockOnThunderT; // Size: 0x20
+} BtlPsy_LockOnThunder_T; // Size: 0x20
 
 static const TaskHandle Tsk_BtlPsy_LockOnThunder_T;
-static s32              BtlPsy_LockOnThunder_T_UpdateMarking(BtlPsyLockOnThunderT* self);
-static s32              BtlPsy_LockOnThunder_T_UpdateStrike(BtlPsyLockOnThunderT* self);
+static s32              BtlPsy_LockOnThunder_T_UpdateMarking(BtlPsy_LockOnThunder_T* self);
+static s32              BtlPsy_LockOnThunder_T_UpdateStrike(BtlPsy_LockOnThunder_T* self);
 
 s32 BtlPsy_LockOnThunder_T_Start(BattlePsychStart* context, BattlePsych* effect) {
     BattleEnemyActor* unit = (BattleEnemyActor*)BtlTouch_GetTapped(ACTOR_KIND_ENEMY);
@@ -40,8 +40,8 @@ s32 BtlPsy_LockOnThunder_T_Start(BattlePsychStart* context, BattlePsych* effect)
 }
 
 static s32 BtlPsy_LockOnThunder_T_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsychUnitArgs*  arg = args;
-    BtlPsyLockOnThunderT* self;
+    BattlePsychUnitArgs*    arg = args;
+    BtlPsy_LockOnThunder_T* self;
 
     switch (stage) {
         default:
@@ -75,7 +75,7 @@ static s32 BtlPsy_LockOnThunder_T_RunTask(TaskPool* pool, Task* task, void* args
     }
 }
 
-static s32 BtlPsy_LockOnThunder_T_UpdateMarking(BtlPsyLockOnThunderT* self) {
+static s32 BtlPsy_LockOnThunder_T_UpdateMarking(BtlPsy_LockOnThunder_T* self) {
     if (self->ready == 0 || BtlPsyUtil_ShouldStop(self->effect)) {
         BtlPsyUtil_SetCasting(0);
         self->cancelled = 1;
@@ -99,7 +99,7 @@ static s32 BtlPsy_LockOnThunder_T_UpdateMarking(BtlPsyLockOnThunderT* self) {
     return 1;
 }
 
-static s32 BtlPsy_LockOnThunder_T_UpdateStrike(BtlPsyLockOnThunderT* self) {
+static s32 BtlPsy_LockOnThunder_T_UpdateStrike(BtlPsy_LockOnThunder_T* self) {
     if (self->cancelled == 0) {
         if (self->finished) {
             BtlPsyUtil_SetCasting(0);
@@ -121,6 +121,5 @@ static s32 BtlPsy_LockOnThunder_T_UpdateStrike(BtlPsyLockOnThunderT* self) {
     return 1;
 }
 
-static char             BtlPsy_LockOnThunder_T_TaskName[28] = "Tsk_BtlPsy_LockOnThunder_T";
-static const TaskHandle Tsk_BtlPsy_LockOnThunder_T          = {BtlPsy_LockOnThunder_T_TaskName, BtlPsy_LockOnThunder_T_RunTask,
-                                                               sizeof(BtlPsyLockOnThunderT)};
+static const TaskHandle Tsk_BtlPsy_LockOnThunder_T = {"Tsk_BtlPsy_LockOnThunder_T", BtlPsy_LockOnThunder_T_RunTask,
+                                                      sizeof(BtlPsy_LockOnThunder_T)};

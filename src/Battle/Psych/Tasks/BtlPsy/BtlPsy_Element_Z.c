@@ -74,6 +74,5 @@ static s32 BtlPsy_Element_Z_RunTask(TaskPool* pool, Task* task, void* args, s32 
     }
 }
 
-static char             BtlPsy_Element_Z_TaskName[24] = "Tsk_BtlPsy_Element_Z";
-static const TaskHandle Tsk_BtlPsy_Element_Z          = {BtlPsy_Element_Z_TaskName, BtlPsy_Element_Z_RunTask,
-                                                         sizeof(BattlePsychTrailTask)};
+static const TaskHandle Tsk_BtlPsy_Element_Z = {"Tsk_BtlPsy_Element_Z", BtlPsy_Element_Z_RunTask,
+                                                sizeof(BattlePsychTrailTask)};

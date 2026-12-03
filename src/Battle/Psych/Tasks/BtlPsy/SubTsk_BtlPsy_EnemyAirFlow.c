@@ -13,9 +13,9 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsyEnemyAirFlowArgs {
-    BattlePsych*      effect;
-    BattleEnemyActor* unit;
-    s32*              releaseFlag;
+    /* 0x00 */ BattlePsych*      effect;
+    /* 0x04 */ BattleEnemyActor* unit;
+    /* 0x08 */ s32*              releaseFlag;
 } BtlPsyEnemyAirFlowArgs; // Size: 0xC
 
 typedef struct BtlPsyEnemyAirFlow {
@@ -172,6 +172,5 @@ static s32 SubTsk_BtlPsy_EnemyAirFlow_Spin(BtlPsyEnemyAirFlow* self) {
     return 1;
 }
 
-static char             SubTsk_BtlPsy_EnemyAirFlow_TaskName[28] = "SubTsk_BtlPsy_EnemyAirFlow";
-static const TaskHandle SubTsk_BtlPsy_EnemyAirFlow = {SubTsk_BtlPsy_EnemyAirFlow_TaskName, SubTsk_BtlPsy_EnemyAirFlow_RunTask,
+static const TaskHandle SubTsk_BtlPsy_EnemyAirFlow = {"SubTsk_BtlPsy_EnemyAirFlow", SubTsk_BtlPsy_EnemyAirFlow_RunTask,
                                                       sizeof(BtlPsyEnemyAirFlow)};

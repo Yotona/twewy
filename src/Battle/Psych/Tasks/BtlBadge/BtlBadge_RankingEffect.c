@@ -10,23 +10,23 @@
 
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlBadgeRankingEffectArgs {
+typedef struct BtlBadge_RankingEffect_Args {
     /* 0x0 */ BattleBadgeActor* actor;
     /* 0x4 */ s16               anim; // 0..2 = ranked first..third, 3 = ranked last
-} BtlBadgeRankingEffectArgs;          // Size: 0x8
+} BtlBadge_RankingEffect_Args;        // Size: 0x8
 
-typedef struct BtlBadgeRankingEffect {
+typedef struct BtlBadge_RankingEffect {
     /* 0x00 */ BattleBadgeActor* actor;
     /* 0x04 */ BattleSprite      sprite;
-} BtlBadgeRankingEffect; // Size: 0x64
+} BtlBadge_RankingEffect; // Size: 0x64
 
 static s32 BtlBadge_RankingEffect_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_BtlBadge_RankingEffect = {"Tsk_BtlBadge_RankingEffect", BtlBadge_RankingEffect_RunTask,
-                                                      sizeof(BtlBadgeRankingEffect)};
+                                                      sizeof(BtlBadge_RankingEffect)};
 
 void BtlBadge_RankingEffect_Spawn(BattleBadgeActor* actor) {
-    BtlBadgeRankingEffectArgs args;
+    BtlBadge_RankingEffect_Args args;
 
     args.actor = actor;
     switch (BtlPsyUtil_GetBrandMode()) {
@@ -64,9 +64,9 @@ static s32 BtlBadge_RankingEffect_RunTask(TaskPool* pool, Task* task, void* args
     switch (stage) {
         default:
         case 0: {
-            BtlBadgeRankingEffect*     self   = task->data;
-            BtlBadgeRankingEffectArgs* params = args;
-            BattleSpriteAnimation      anim;
+            BtlBadge_RankingEffect*      self   = task->data;
+            BtlBadge_RankingEffect_Args* params = args;
+            BattleSpriteAnimation        anim;
 
             MI_CpuSet(self, 0, sizeof(*self));
             self->actor = params->actor;
@@ -87,7 +87,7 @@ static s32 BtlBadge_RankingEffect_RunTask(TaskPool* pool, Task* task, void* args
             return 1;
         }
         case 1: {
-            BtlBadgeRankingEffect* self = task->data;
+            BtlBadge_RankingEffect* self = task->data;
 
             if (gBattle->state == BATTLE_STATE_FIGHT) {
                 return 0;
@@ -96,9 +96,9 @@ static s32 BtlBadge_RankingEffect_RunTask(TaskPool* pool, Task* task, void* args
             return 1;
         }
         case 2: {
-            BtlBadgeRankingEffect* self = task->data;
-            s32                    x;
-            s32                    y;
+            BtlBadge_RankingEffect* self = task->data;
+            s32                     x;
+            s32                     y;
 
             if (BtlDebug_GetSetting(BTL_DEBUG_SETTING_MODE) == BTL_DEBUG_MODE_PLAYER_ONLY) {
                 return 1;
@@ -117,7 +117,7 @@ static s32 BtlBadge_RankingEffect_RunTask(TaskPool* pool, Task* task, void* args
             return 1;
         }
         case 3: {
-            BtlBadgeRankingEffect* self = task->data;
+            BtlBadge_RankingEffect* self = task->data;
 
             BtlSprite_Release(&self->sprite);
             return 1;

@@ -18,6 +18,7 @@ src/Battle/Core/BtlBgScript.c:
     .text       start:0x02083300 end:0x0208380c
 
 src/Battle/Core/BtlStage.c:
+    complete
     .text       start:0x0208380c end:0x02084498
 
 src/Battle/Core/BtlCollision.c:
@@ -38,6 +39,7 @@ src/Battle/Core/BtlAttackInfo.c:
     .rodata     start:0x020d422c end:0x020d54f8
 
 src/Battle/Core/BtlObsSpawn.c:
+    complete
     .rodata     start:0x020d54f8 end:0x020d6ab0
     .data       start:0x020e3780 end:0x020e38f0
 
@@ -150,6 +152,7 @@ src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Tackle.c:
     .data       start:0x020e3b70 end:0x020e3b84
 
 src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Invisble_D.c:
+    complete
     .text       start:0x02094da0 end:0x02095120
     .rodata     start:0x020d7dc8 end:0x020d7df4
     .data       start:0x020e3b84 end:0x020e3b9c
@@ -201,6 +204,7 @@ src/Battle/Tasks/BtlAura/BtlAuraSub.c:
     .data       start:0x020e3c44 end:0x020e3c54
 
 src/Battle/Tasks/BtlCmd.c:
+    complete
     .text       start:0x02097544 end:0x02098c28
     .rodata     start:0x020d7eec end:0x020d7f98
     .data       start:0x020e3c54 end:0x020e3c60
@@ -400,6 +404,7 @@ src/Battle/Psych/BtlPsyAnim.c:
     .data       start:0x020e4528 end:0x020e4868
 
 src/Battle/Psych/BtlBadgeMgr.c:
+    complete
     .text       start:0x020a35d8 end:0x020a3b9c
 
 src/Battle/Psych/BtlBadgeActor.c:
@@ -464,6 +469,7 @@ src/Battle/Psych/Tasks/BtlBadge/BtlBadge_TimeBoot.c:
     .data       start:0x020e4968 end:0x020e4980
 
 src/Battle/Psych/Tasks/BtlPsy/BtlPsy_FldShake.c:
+    complete
     .text       start:0x020a8718 end:0x020a88a8
     .rodata     start:0x020dc614 end:0x020dc62c
     .data       start:0x020e4980 end:0x020e49a8
@@ -941,6 +947,7 @@ src/Battle/Enemy/BtlEnmAi.c:
     .bss        start:0x020e7204 end:0x020e7254
 
 src/Battle/Enemy/BtlEnmGroup.c:
+    complete
     .rodata     start:0x020e09f8 end:0x020e0a38
     .data       start:0x020e6a30 end:0x020e6b38
 
@@ -1086,5 +1093,6 @@ src/Battle/Enemy/BtlEnmAnim.c:
     .text       start:0x020d36fc end:0x020d422c
 
 src/Battle/Enemy/BtlEnmParam.c:
+    complete
     .rodata     start:0x020e0cf8 end:0x020e3764
     .data       start:0x020e6dd8 end:0x020e71a0

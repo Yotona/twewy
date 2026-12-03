@@ -201,6 +201,5 @@ static void SubTsk_BtlPsy_ElementR_ShuffleDirections(BtlPsyElementR* self) {
 }
 
 // mwcc emits these definitions in reverse order within their linked sections.
-static char             SubTsk_BtlPsy_ElementR_TaskName[24] = "SubTsk_BtlPsy_ElementR";
-static const TaskHandle SubTsk_BtlPsy_ElementR              = {SubTsk_BtlPsy_ElementR_TaskName, SubTsk_BtlPsy_ElementR_RunTask,
-                                                               sizeof(BtlPsyElementR)};
+static const TaskHandle SubTsk_BtlPsy_ElementR = {"SubTsk_BtlPsy_ElementR", SubTsk_BtlPsy_ElementR_RunTask,
+                                                  sizeof(BtlPsyElementR)};

@@ -173,12 +173,12 @@ static s32 BtlCutIn01_StepRelease(BtlCutIn01* self) {
     BgResMgr_ReleaseChar(g_BgResourceManagers[1], self->scenes[1].characters[0]);
     BtlSprite_Release(&self->scenes[0].sprite);
     BtlSprite_Release(&self->scenes[1].sprite);
-    func_0200d954(0, 1);
-    func_0200d954(0, 2);
-    func_0200d954(0, 3);
-    func_0200d954(1, 1);
-    func_0200d954(1, 2);
-    func_0200d954(1, 3);
+    ScreenMapper_UnbindLayer(0, 1);
+    ScreenMapper_UnbindLayer(0, 2);
+    ScreenMapper_UnbindLayer(0, 3);
+    ScreenMapper_UnbindLayer(1, 1);
+    ScreenMapper_UnbindLayer(1, 2);
+    ScreenMapper_UnbindLayer(1, 3);
     DatMgr_ReleaseData(self->overlayPack);
     DatMgr_ReleaseData(self->scenes[1].pack);
     DatMgr_ReleaseData(self->scenes[0].pack);

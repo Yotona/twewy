@@ -10,21 +10,21 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyRushArgs {
-    BattlePsych* effect;
-    void*        target;
-} BtlPsyRushArgs;
+typedef struct BtlPsy_Sword_Rush_R_Args {
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ void*        target;
+} BtlPsy_Sword_Rush_R_Args; // Size: 0x8
 
-typedef struct BtlPsyRush {
-    BattlePsych* effect;
-    void*        target;
-    s16          count;
-    s16          unk_0A[4];
-    s16          timer;
-    s32          active;
-} BtlPsyRush;
+typedef struct BtlPsy_Sword_Rush_R {
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ void*        target;
+    /* 0x08 */ s16          count;
+    /* 0x0A */ s16          unk_0A[4];
+    /* 0x12 */ s16          timer;
+    /* 0x14 */ s32          active;
+} BtlPsy_Sword_Rush_R; // Size: 0x18
 
-static void BtlPsy_Sword_Rush_R_Strike(BtlPsyRush* self) {
+static void BtlPsy_Sword_Rush_R_Strike(BtlPsy_Sword_Rush_R* self) {
     if (self->timer == 0) {
         if (self->count >= 9) {
             BtlAttackQueue_Clear();
@@ -45,8 +45,8 @@ static void BtlPsy_Sword_Rush_R_Strike(BtlPsyRush* self) {
 }
 
 static s32 BtlPsy_Sword_Rush_R_Init(TaskPool* pool, Task* task, void* args) {
-    BtlPsyRush*     self = task->data;
-    BtlPsyRushArgs* arg  = args;
+    BtlPsy_Sword_Rush_R*      self = task->data;
+    BtlPsy_Sword_Rush_R_Args* arg  = args;
 
     MI_CpuSet(self, 0, sizeof(*self));
     gBattle->psychCasting = 1;
@@ -58,7 +58,7 @@ static s32 BtlPsy_Sword_Rush_R_Init(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Sword_Rush_R_Update(TaskPool* pool, Task* task, void* args) {
-    BtlPsyRush* self = task->data;
+    BtlPsy_Sword_Rush_R* self = task->data;
 
     if (gBattle->psychCasting == 0 || BtlPsyUtil_ShouldStop(self->effect)) {
         BtlAttackQueue_Clear();
@@ -77,7 +77,8 @@ static s32 BtlPsy_Sword_Rush_R_Release(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32              BtlPsy_Sword_Rush_R_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
-static const TaskHandle Tsk_BtlPsy_Sword_Rush_R = {"Tsk_BtlPsy_Sword_Rush_R", BtlPsy_Sword_Rush_R_RunTask, 0x18};
+static const TaskHandle Tsk_BtlPsy_Sword_Rush_R = {"Tsk_BtlPsy_Sword_Rush_R", BtlPsy_Sword_Rush_R_RunTask,
+                                                   sizeof(BtlPsy_Sword_Rush_R)};
 
 static s32 BtlPsy_Sword_Rush_R_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
@@ -96,11 +97,11 @@ s32 BtlPsy_Sword_Rush_R_Start(BattlePsychStart* context, BattlePsych* effect) {
     if (target == NULL) {
         return 0;
     }
-    BtlPsyRushArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Sword_Rush_R.taskName);
-    arg->effect         = effect;
-    arg->target         = target;
-    context->handle     = &Tsk_BtlPsy_Sword_Rush_R;
-    context->arg        = arg;
-    context->post       = NULL;
+    BtlPsy_Sword_Rush_R_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Sword_Rush_R.taskName);
+    arg->effect                   = effect;
+    arg->target                   = target;
+    context->handle               = &Tsk_BtlPsy_Sword_Rush_R;
+    context->arg                  = arg;
+    context->post                 = NULL;
     return 1;
 }

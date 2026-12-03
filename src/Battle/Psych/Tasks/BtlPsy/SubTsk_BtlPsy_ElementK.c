@@ -252,6 +252,5 @@ static void SubTsk_BtlPsy_ElementK_ReleaseRay(BtlPsyElementKRay* ray) {
     BtlSprite_Release(&ray->sprite);
 }
 
-static char             SubTsk_BtlPsy_ElementK_TaskName[24] = "SubTsk_BtlPsy_ElementK";
-static const TaskHandle SubTsk_BtlPsy_ElementK              = {SubTsk_BtlPsy_ElementK_TaskName, SubTsk_BtlPsy_ElementK_RunTask,
-                                                               sizeof(BtlPsyElementK)};
+static const TaskHandle SubTsk_BtlPsy_ElementK = {"SubTsk_BtlPsy_ElementK", SubTsk_BtlPsy_ElementK_RunTask,
+                                                  sizeof(BtlPsyElementK)};

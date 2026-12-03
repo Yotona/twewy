@@ -25,7 +25,9 @@ static u16 BtlFeat_CountActiveEnm(BattleList* list) {
     u16               count = 0;
     BattleEnemyActor* unit  = BtlList_GetHead(list);
     while (unit) {
+#ifdef REGION_USA
         if ((unit->actor.flags & ACTOR_FLAG_DEFEATED) == 0)
+#endif
             count++;
         unit = BtlList_GetNext(&unit->node);
     }
@@ -41,12 +43,19 @@ static u16 BtlFeat_SaveEnmList(BattleList* list, BtlFeatEnmSnapshot** snapshots)
     *snapshots             = entries;
     BattleEnemyActor* unit = BtlList_GetHead(list);
     while (unit) {
+#ifdef REGION_USA
         if ((unit->actor.flags & ACTOR_FLAG_DEFEATED) == 0) {
             entries[index].actor = unit->actor;
             entries[index].unit  = unit;
             index++;
         }
         unit = BtlList_GetNext(&unit->node);
+#else
+        entries[index].actor = unit->actor;
+        entries[index].unit  = unit;
+        unit                 = BtlList_GetNext(&unit->node);
+        index++;
+#endif
     }
     return count;
 }

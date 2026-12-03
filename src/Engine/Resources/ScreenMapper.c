@@ -349,6 +349,6 @@ void func_0200d90c(void) {
     }
 }
 
-void func_0200d954(s32 eng, s32 bg) {
-    data_0206b3e8[eng].entries[bg] = NULL;
+void ScreenMapper_UnbindLayer(s32 engineId, s32 bgLayer) {
+    data_0206b3e8[engineId].entries[bgLayer] = NULL;
 }

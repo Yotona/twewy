@@ -224,9 +224,11 @@ static s32 BtlCmd_Esp_Init(TaskPool* pool, Task* task, void* args) {
 static s32 BtlCmd_Esp_Update(TaskPool* pool, Task* task, void* args) {
     BtlCmd_Esp* cmd = task->data;
 
+#ifdef REGION_USA
     if (gBattle->flags & (BATTLE_FLAG_SPECIAL | BATTLE_FLAG_FEAT)) {
         return 0;
     }
+#endif
     if (cmd->unk_74 != NULL) {
         cmd->unk_74(cmd);
     }
@@ -258,6 +260,11 @@ static s32 BtlCmd_Esp_RunTask(TaskPool* pool, Task* task, void* args, s32 stage)
         .render     = BtlCmd_Esp_Render,
         .cleanup    = BtlCmd_Esp_Destroy,
     };
+#ifndef REGION_USA
+    if (BtlMgr_IsStageFrozen(stage)) {
+        return 1;
+    }
+#endif
     return stages.iter[stage](pool, task, args);
 }
 

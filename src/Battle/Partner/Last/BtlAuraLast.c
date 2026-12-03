@@ -54,7 +54,11 @@ static void func_ov007_020e764c(void) {
 }
 
 static void func_ov007_020e769c(s16* out) {
+#ifdef REGION_USA
     *out = (s8)gBattle->auraPasses * 0x32 + 0xC8;
+#else
+    *out = (s8)gBattle->auraPasses * 0xA + 0xC8;
+#endif
     if (*out > 0x1F4) {
         *out = 0x1F4;
     }

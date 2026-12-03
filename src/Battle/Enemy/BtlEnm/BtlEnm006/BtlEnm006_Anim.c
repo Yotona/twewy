@@ -1,36 +1,28 @@
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/BtlEnm/BtlEnm006.h"
 
-/// One of the `Tsk_BtlEnm006` asset variants.
 static char                   data_ov010_0212932c[28];
 static char                   data_ov010_02129348[28];
 static char                   data_ov010_02129364[28];
 static const BinIdentifier    data_ov010_02129050[3];
 static const BattleSpriteAnim data_ov010_02129068[17];
-static const BattleSpriteAnim data_ov010_021290f0[14];
+static const BattleSpriteAnim data_ov010_021290f0[17];
 static const BattleSpriteAnim data_ov010_02129178[17];
 
-typedef struct Enm006VariantTail {
-    /* 0x00 */ BattleSpriteDesc variant;
-    /* 0x10 */ BattleSpriteAnim anim[3];
-} Enm006VariantTail; // Size: 0x28
-
-static const BattleSpriteDesc data_ov010_02129008 = {&data_ov010_02129050[2], data_ov010_021290f0, 0, 0x13, 0x160};
 static const BattleSpriteDesc data_ov010_02129018 = {&data_ov010_02129050[1], data_ov010_02129068, 0, 0x13, 0x150};
-
-static const Enm006VariantTail data_ov010_02129028 = {
-    {&data_ov010_02129050[0], data_ov010_02129178, 0, 0x13, 0x150},
-    {
-     {19, 20, 21, 22},
-     {19, 20, 21, 22},
-     {19, 20, 21, 22},
-     },
-};
+static const BattleSpriteDesc data_ov010_02129008 = {&data_ov010_02129050[2], data_ov010_021290f0, 0, 0x13, 0x160};
+static const BattleSpriteDesc data_ov010_02129028 = {&data_ov010_02129050[0], data_ov010_02129178, 0, 0x13, 0x150};
 
 static const BinIdentifier data_ov010_02129050[3] = {
     {3, data_ov010_0212932c},
     {3, data_ov010_02129348},
     {3, data_ov010_02129364},
+};
+
+const BattleSpriteAnim data_ov010_02129038[3] = {
+    {19, 20, 21, 22},
+    {19, 20, 21, 22},
+    {19, 20, 21, 22},
 };
 
 static const BattleSpriteAnim data_ov010_02129068[17] = {
@@ -53,7 +45,7 @@ static const BattleSpriteAnim data_ov010_02129068[17] = {
     {13, 15, 14, 1},
 };
 
-static const BattleSpriteAnim data_ov010_021290f0[14] = {
+static const BattleSpriteAnim data_ov010_021290f0[17] = {
     { 1,  3,  2, 0},
     { 1,  3,  2, 1},
     { 1,  3,  2, 2},
@@ -68,9 +60,6 @@ static const BattleSpriteAnim data_ov010_021290f0[14] = {
     { 7,  9,  8, 4},
     {10, 12, 11, 0},
     {16, 18, 17, 2},
-};
-
-const BattleSpriteAnim data_ov010_02129160[3] = {
     {13, 15, 14, 0},
     {16, 18, 17, 3},
     {13, 15, 14, 1},
@@ -97,7 +86,7 @@ static const BattleSpriteAnim data_ov010_02129178[17] = {
 };
 
 BattleSpriteDesc* data_ov010_02129320[3] = {
-    &data_ov010_02129028.variant,
+    &data_ov010_02129028,
     &data_ov010_02129018,
     &data_ov010_02129008,
 };
@@ -108,4 +97,8 @@ static char data_ov010_02129364[28] = "Apl_Suy/Grp_BtlEnm006b.bin";
 
 BinIdentifier* func_ov010_021256c0(s32 index) {
     return (BinIdentifier*)&data_ov010_02129050[index];
+}
+
+static const BattleSpriteAnim* BtlEnm006_Anim_GetUnusedAnims(void) {
+    return data_ov010_02129038;
 }

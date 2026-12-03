@@ -11,7 +11,6 @@
 #endif
 
 // Placeholder names follow USA addresses; JP builds map them to the JP addresses.
-// func_0200d954 is left out: its JP counterpart is named func_0200d8f0, which is aliased below.
 #ifndef REGION_USA
     #define data_0205c9b0 data_0205d03c
     #define data_0206aa78 data_0206b2d8

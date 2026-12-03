@@ -1,3 +1,4 @@
+    categories: Battle
     .text       start:0x020e7800 end:0x020f04dc kind:code align:32
     .rodata     start:0x020f04dc end:0x020f0b34 kind:rodata align:4
     .ctor       start:0x020f0b34 end:0x020f0b34 kind:rodata align:4
@@ -10,11 +11,13 @@ src/Battle/Partner/Shiki/BtlPlayer01.c:
     .data       start:0x020f0b40 end:0x020f0b50
 
 src/Battle/Partner/Shiki/BtlArm_Doll.c:
+    complete
     .text       start:0x020e970c end:0x020eaaa8
     .rodata     start:0x020f0628 end:0x020f06cc
     .data       start:0x020f0b50 end:0x020f0b60
 
 src/Battle/Partner/Shiki/BtlCmd_Esp.c:
+    complete
     .text       start:0x020eaaa8 end:0x020eb074
     .rodata     start:0x020f06cc end:0x020f06e8
     .data       start:0x020f0b60 end:0x020f0b70
@@ -26,6 +29,7 @@ src/Battle/Partner/Shiki/BtlCard_Esp.c:
     .data       start:0x020f0b70 end:0x020f0b80
 
 src/Battle/Partner/Shiki/BtlEff_Doll.c:
+    complete
     .text       start:0x020eb728 end:0x020eb930
     .rodata     start:0x020f07cc end:0x020f0810
     .data       start:0x020f0b80 end:0x020f0b90
@@ -36,16 +40,19 @@ src/Battle/Partner/Shiki/BtlFeat00.c:
     .data       start:0x020f0b90 end:0x020f0ba4
 
 src/Battle/Partner/Shiki/BtlFeat00_Multi.c:
+    complete
     .text       start:0x020ec0a0 end:0x020ec5ac
     .rodata     start:0x020f0858 end:0x020f08a4
     .data       start:0x020f0ba4 end:0x020f0bb8
 
 src/Battle/Partner/Shiki/Feat00_Sword.c:
+    complete
     .text       start:0x020ec5ac end:0x020ec798
     .rodata     start:0x020f08a4 end:0x020f08d8
     .data       start:0x020f0bb8 end:0x020f0bcc
 
 src/Battle/Partner/Shiki/Feat00_EffDoll.c:
+    complete
     .text       start:0x020ec798 end:0x020ec984
     .rodata     start:0x020f08d8 end:0x020f090c
     .data       start:0x020f0bcc end:0x020f0be0

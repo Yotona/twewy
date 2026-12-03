@@ -11,7 +11,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyBoomerangShotS {
+typedef struct BtlPsy_BoomerangShot_S {
     /* 0x00 */ s32          phase;
     /* 0x04 */ BattlePsych* effect;
     /* 0x08 */ s16          x;
@@ -19,11 +19,11 @@ typedef struct BtlPsyBoomerangShotS {
     /* 0x0C */ u32          angle;
     /* 0x10 */ u8           timer;
     /* 0x11 */ u8           padding[3];
-} BtlPsyBoomerangShotS; // Size: 0x14
+} BtlPsy_BoomerangShot_S; // Size: 0x14
 
 static const TaskHandle               Tsk_BtlPsy_BoomerangShot_S;
 static const BattlePsychBoomerangKind BtlPsy_BoomerangShot_S_Kinds[3];
-static s32                            BtlPsy_BoomerangShot_S_Fire(BtlPsyBoomerangShotS* self);
+static s32                            BtlPsy_BoomerangShot_S_Fire(BtlPsy_BoomerangShot_S* self);
 
 s32 BtlPsy_BoomerangShot_S_Start(BattlePsychStart* context, BattlePsych* effect) {
     if (BtlTouch_GetSlashed(ACTOR_KIND_PLAYER) == 0) {
@@ -38,8 +38,8 @@ s32 BtlPsy_BoomerangShot_S_Start(BattlePsychStart* context, BattlePsych* effect)
 }
 
 static s32 BtlPsy_BoomerangShot_S_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsychArgs*      arg = args;
-    BtlPsyBoomerangShotS* self;
+    BattlePsychArgs*        arg = args;
+    BtlPsy_BoomerangShot_S* self;
 
     switch (stage) {
         default:
@@ -108,7 +108,7 @@ static s32 BtlPsy_BoomerangShot_S_RunTask(TaskPool* pool, Task* task, void* args
     }
 }
 
-static s32 BtlPsy_BoomerangShot_S_Fire(BtlPsyBoomerangShotS* self) {
+static s32 BtlPsy_BoomerangShot_S_Fire(BtlPsy_BoomerangShot_S* self) {
     s32          left;
     BattleActor* player;
     s32          targetX;
@@ -150,9 +150,8 @@ static s32 BtlPsy_BoomerangShot_S_Fire(BtlPsyBoomerangShotS* self) {
     return BtlPsyMgr_UseOnce(self->effect);
 }
 
-static char             BtlPsy_BoomerangShot_S_TaskName[28] = "Tsk_BtlPsy_BoomerangShot_S";
-static const TaskHandle Tsk_BtlPsy_BoomerangShot_S          = {BtlPsy_BoomerangShot_S_TaskName, BtlPsy_BoomerangShot_S_RunTask,
-                                                               sizeof(BtlPsyBoomerangShotS)};
+static const TaskHandle Tsk_BtlPsy_BoomerangShot_S = {"Tsk_BtlPsy_BoomerangShot_S", BtlPsy_BoomerangShot_S_RunTask,
+                                                      sizeof(BtlPsy_BoomerangShot_S)};
 static const BattlePsychBoomerangKind BtlPsy_BoomerangShot_S_Kinds[3] = {
     {19, 0x2000},
     {19, 0x2000},

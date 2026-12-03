@@ -6,27 +6,27 @@ func_ov007_020e7534 kind:function(arm,size=0x38) addr:0x020e79d4 local
 func_ov007_020e756c kind:function(arm,size=0x8) addr:0x020e7a0c local
 func_ov007_020e7574 kind:function(arm,size=0x8) addr:0x020e7a14 local
 func_ov007_020e757c kind:function(arm,size=0x68) addr:0x020e7a1c local
-func_ov007_020e7a84 kind:function(arm,size=0x18) addr:0x020e7a84 local
-func_ov007_020e7a9c kind:function(arm,size=0x50) addr:0x020e7a9c local
-func_ov007_020e7aec kind:function(arm,size=0x50) addr:0x020e7aec local
-func_ov007_020e7b3c kind:function(arm,size=0x40) addr:0x020e7b3c local
-func_ov007_020e7b7c kind:function(arm,size=0x208) addr:0x020e7b7c local
-func_ov007_020e7d84 kind:function(arm,size=0x38) addr:0x020e7d84 local
-func_ov007_020e7dbc kind:function(arm,size=0x54) addr:0x020e7dbc local
-func_ov007_020e7e10 kind:function(arm,size=0x68) addr:0x020e7e10 local
-func_ov007_020e7e78 kind:function(arm,size=0x7c) addr:0x020e7e78 local
-func_ov007_020e7ef4 kind:function(arm,size=0x38) addr:0x020e7ef4 local
-func_ov007_020e7f2c kind:function(arm,size=0xc8) addr:0x020e7f2c local
-func_ov007_020e7ff4 kind:function(arm,size=0x144) addr:0x020e7ff4 local
-func_ov007_020e8138 kind:function(arm,size=0xb0) addr:0x020e8138 local
-func_ov007_020e81e8 kind:function(arm,size=0x5c) addr:0x020e81e8 local
-func_ov007_020e8244 kind:function(arm,size=0x10c) addr:0x020e8244 local
-func_ov007_020e8350 kind:function(arm,size=0x30) addr:0x020e8350 local
-func_ov007_020e8380 kind:function(arm,size=0x68) addr:0x020e8380 local
+func_ov007_020e75e4 kind:function(arm,size=0x18) addr:0x020e7a84 local
+func_ov007_020e75fc kind:function(arm,size=0x50) addr:0x020e7a9c local
+func_ov007_020e764c kind:function(arm,size=0x50) addr:0x020e7aec local
+func_ov007_020e769c kind:function(arm,size=0x40) addr:0x020e7b3c local
+func_ov007_020e76dc kind:function(arm,size=0x208) addr:0x020e7b7c local
+func_ov007_020e78e4 kind:function(arm,size=0x38) addr:0x020e7d84 local
+func_ov007_020e791c kind:function(arm,size=0x54) addr:0x020e7dbc local
+func_ov007_020e7970 kind:function(arm,size=0x68) addr:0x020e7e10 local
+func_ov007_020e79d8 kind:function(arm,size=0x7c) addr:0x020e7e78 local
+func_ov007_020e7a54 kind:function(arm,size=0x38) addr:0x020e7ef4 local
+func_ov007_020e7a8c kind:function(arm,size=0xc8) addr:0x020e7f2c local
+func_ov007_020e7b54 kind:function(arm,size=0x144) addr:0x020e7ff4 local
+func_ov007_020e7c98 kind:function(arm,size=0xb0) addr:0x020e8138 local
+func_ov007_020e7d48 kind:function(arm,size=0x5c) addr:0x020e81e8 local
+func_ov007_020e7da4 kind:function(arm,size=0x10c) addr:0x020e8244 local
+func_ov007_020e7eb0 kind:function(arm,size=0x30) addr:0x020e8350 local
+func_ov007_020e7ee0 kind:function(arm,size=0x68) addr:0x020e8380 local
 Tsk_BtlPlayerLast kind:data(any) addr:0x020e83e8
 @2503 kind:data(any) addr:0x020e83f4 local
-data_ov007_020e8404 kind:data(any) addr:0x020e8404
-data_ov007_020e8410 kind:data(any) addr:0x020e8410
-data_ov007_020e8420 kind:data(any) addr:0x020e8420
+Tsk_BtlAuraLast kind:data(any) addr:0x020e8404
+data_ov007_020e7f70 kind:data(any) addr:0x020e8410 local
+data_ov007_020e7f80 kind:data(any) addr:0x020e8420 local
 @2441 kind:data(any) addr:0x020e8440 local
-data_ov007_020e8454 kind:data(byte[16]) addr:0x020e8454
+@1436 kind:data(byte[16]) addr:0x020e8454 local

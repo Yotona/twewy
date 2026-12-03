@@ -98,7 +98,7 @@ from:0x02126660 kind:arm_call to:0x02002b60 module:main
 from:0x02126678 kind:arm_call to:0x02002b60 module:main
 from:0x021266f0 kind:arm_call to:0x02083228 module:overlay(3)
 from:0x02126780 kind:load to:0x020e7658 module:overlay(3)
-from:0x02126784 kind:load to:0x0206a064 module:main
+from:0x02126784 kind:load to:0x02067f4c add:0x2118 module:main
 from:0x021267f4 kind:load to:0x020e7658 module:overlay(3)
 from:0x0212680c kind:arm_call to:0x020c4130 module:overlay(3)
 from:0x02126820 kind:arm_call to:0x020c41d8 module:overlay(3)

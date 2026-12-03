@@ -1867,98 +1867,98 @@ BtlEnmAnim_ShakeUpdate kind:function(arm,size=0x70) addr:0x020d4180
 BtlEnmAnim_ShakeApply kind:function(arm,size=0x30) addr:0x020d41f0
 BtlEnmAnim_ShakeStop kind:function(arm,size=0xc) addr:0x020d4220
 BtlAttackInfo_Table kind:data(any) addr:0x020d422c
-BtlObsSpawn_List11_3 kind:data(any) addr:0x020d54f8
-BtlObsSpawn_List20_1 kind:data(any) addr:0x020d54fc
-BtlObsSpawn_List03_3 kind:data(any) addr:0x020d5500
-BtlObsSpawn_List06_2 kind:data(any) addr:0x020d5504
-BtlObsSpawn_List09_2 kind:data(any) addr:0x020d5508
-BtlObsSpawn_List22_2 kind:data(any) addr:0x020d550c
-BtlObsSpawn_List01_2 kind:data(any) addr:0x020d5510
-BtlObsSpawn_List13_0 kind:data(any) addr:0x020d5514
-BtlObsSpawn_List14_0 kind:data(any) addr:0x020d5518
-BtlObsSpawn_List14_3 kind:data(any) addr:0x020d551c
-BtlObsSpawn_List08_1 kind:data(any) addr:0x020d5520
-BtlObsSpawn_List09_1 kind:data(any) addr:0x020d5524
-BtlObsSpawn_List10_0 kind:data(any) addr:0x020d5528
-BtlObsSpawn_List17_0 kind:data(any) addr:0x020d552c
-BtlObsSpawn_List12_0 kind:data(any) addr:0x020d5530
-BtlObsSpawn_List12_1 kind:data(any) addr:0x020d5534
-BtlObsSpawn_List02_1 kind:data(any) addr:0x020d5538
-BtlObsSpawn_List03_1 kind:data(any) addr:0x020d553c
-BtlObsSpawn_List13_3 kind:data(any) addr:0x020d5540
-BtlObsSpawn_List04_2 kind:data(any) addr:0x020d5544
-BtlObsSpawn_List14_1 kind:data(any) addr:0x020d5548
-BtlObsSpawn_List06_0 kind:data(any) addr:0x020d554c
-BtlObsSpawn_List07_0 kind:data(any) addr:0x020d5550
-BtlObsSpawn_List08_0 kind:data(any) addr:0x020d5554
-BtlObsSpawn_List16_0 kind:data(any) addr:0x020d5558
-BtlObsSpawn_List09_0 kind:data(any) addr:0x020d555c
-BtlObsSpawn_List21_2 kind:data(any) addr:0x020d5560
-BtlObsSpawn_List09_3 kind:data(any) addr:0x020d5564
-BtlObsSpawn_List08_2 kind:data(any) addr:0x020d5568
-BtlObsSpawn_List22_1 kind:data(any) addr:0x020d556c
-BtlObsSpawn_List11_2 kind:data(any) addr:0x020d5570
-BtlObsSpawn_List22_0 kind:data(any) addr:0x020d5574
-BtlObsSpawn_List19_0 kind:data(any) addr:0x020d5578
-BtlObsSpawn_List01_0 kind:data(any) addr:0x020d557c
-BtlObsSpawn_List01_3 kind:data(any) addr:0x020d5580
-BtlObsSpawn_List02_0 kind:data(any) addr:0x020d5584
-BtlObsSpawn_List22_3 kind:data(any) addr:0x020d5588
-BtlObsSpawn_List03_0 kind:data(any) addr:0x020d558c
-BtlObsSpawn_List20_3 kind:data(any) addr:0x020d5590
-BtlObsSpawn_List18_2 kind:data(any) addr:0x020d5594
-BtlObsSpawn_List12_3 kind:data(any) addr:0x020d5598
-BtlObsSpawn_List18_0 kind:data(any) addr:0x020d559c
-BtlObsSpawn_List17_3 kind:data(any) addr:0x020d55a0
-BtlObsSpawn_List21_0 kind:data(any) addr:0x020d55a4
-BtlObsSpawn_List14_2 kind:data(any) addr:0x020d55a8
-BtlObsSpawn_List05_3 kind:data(any) addr:0x020d55ac
-BtlObsSpawn_List15_2 kind:data(any) addr:0x020d55b0
-BtlObsSpawn_List15_3 kind:data(any) addr:0x020d55b6
-BtlObsSpawn_List19_2 kind:data(any) addr:0x020d55bc
-BtlObsSpawn_List08_3 kind:data(any) addr:0x020d55c2
-BtlObsSpawn_List16_1 kind:data(any) addr:0x020d55c8
-BtlObsSpawn_List19_3 kind:data(any) addr:0x020d55ce
-BtlObsSpawn_List16_2 kind:data(any) addr:0x020d55d4
-BtlObsSpawn_List10_1 kind:data(any) addr:0x020d55da
-BtlObsSpawn_List16_3 kind:data(any) addr:0x020d55e0
-BtlObsSpawn_List20_0 kind:data(any) addr:0x020d55e6
-BtlObsSpawn_List10_2 kind:data(any) addr:0x020d55ec
-BtlObsSpawn_List10_3 kind:data(any) addr:0x020d55f2
-BtlObsSpawn_List11_0 kind:data(any) addr:0x020d55f8
-BtlObsSpawn_List11_1 kind:data(any) addr:0x020d55fe
-BtlObsSpawn_List07_3 kind:data(any) addr:0x020d5604
-BtlObsSpawn_List07_2 kind:data(any) addr:0x020d560a
-BtlObsSpawn_List17_1 kind:data(any) addr:0x020d5610
-BtlObsSpawn_List21_3 kind:data(any) addr:0x020d5616
-BtlObsSpawn_List17_2 kind:data(any) addr:0x020d561c
-BtlObsSpawn_List00_1 kind:data(any) addr:0x020d5622
-BtlObsSpawn_List20_2 kind:data(any) addr:0x020d5628
-BtlObsSpawn_List00_2 kind:data(any) addr:0x020d562e
-BtlObsSpawn_List00_3 kind:data(any) addr:0x020d5634
-BtlObsSpawn_List01_1 kind:data(any) addr:0x020d563a
-BtlObsSpawn_List12_2 kind:data(any) addr:0x020d5640
-BtlObsSpawn_List02_2 kind:data(any) addr:0x020d5646
-BtlObsSpawn_List02_3 kind:data(any) addr:0x020d564c
-BtlObsSpawn_List13_1 kind:data(any) addr:0x020d5652
-BtlObsSpawn_List18_1 kind:data(any) addr:0x020d5658
-BtlObsSpawn_List03_2 kind:data(any) addr:0x020d565e
-BtlObsSpawn_List13_2 kind:data(any) addr:0x020d5664
-BtlObsSpawn_List04_0 kind:data(any) addr:0x020d566a
-BtlObsSpawn_List04_1 kind:data(any) addr:0x020d5670
-BtlObsSpawn_List04_3 kind:data(any) addr:0x020d5676
-BtlObsSpawn_List05_0 kind:data(any) addr:0x020d567c
-BtlObsSpawn_List05_1 kind:data(any) addr:0x020d5682
-BtlObsSpawn_List18_3 kind:data(any) addr:0x020d5688
-BtlObsSpawn_List05_2 kind:data(any) addr:0x020d568e
-BtlObsSpawn_List06_1 kind:data(any) addr:0x020d5694
-BtlObsSpawn_List06_3 kind:data(any) addr:0x020d569a
-BtlObsSpawn_List15_0 kind:data(any) addr:0x020d56a0
-BtlObsSpawn_List07_1 kind:data(any) addr:0x020d56a6
-BtlObsSpawn_List15_1 kind:data(any) addr:0x020d56ac
-BtlObsSpawn_List19_1 kind:data(any) addr:0x020d56b2
-BtlObsSpawn_List21_1 kind:data(any) addr:0x020d56b8
-BtlObsSpawn_List00_0 kind:data(any) addr:0x020d56be
+BtlObsSpawn_List11_3 kind:data(any) addr:0x020d54f8 local
+BtlObsSpawn_List20_1 kind:data(any) addr:0x020d54fc local
+BtlObsSpawn_List03_3 kind:data(any) addr:0x020d5500 local
+BtlObsSpawn_List06_2 kind:data(any) addr:0x020d5504 local
+BtlObsSpawn_List09_2 kind:data(any) addr:0x020d5508 local
+BtlObsSpawn_List22_2 kind:data(any) addr:0x020d550c local
+BtlObsSpawn_List01_2 kind:data(any) addr:0x020d5510 local
+BtlObsSpawn_List13_0 kind:data(any) addr:0x020d5514 local
+BtlObsSpawn_List14_0 kind:data(any) addr:0x020d5518 local
+BtlObsSpawn_List14_3 kind:data(any) addr:0x020d551c local
+BtlObsSpawn_List08_1 kind:data(any) addr:0x020d5520 local
+BtlObsSpawn_List09_1 kind:data(any) addr:0x020d5524 local
+BtlObsSpawn_List10_0 kind:data(any) addr:0x020d5528 local
+BtlObsSpawn_List17_0 kind:data(any) addr:0x020d552c local
+BtlObsSpawn_List12_0 kind:data(any) addr:0x020d5530 local
+BtlObsSpawn_List12_1 kind:data(any) addr:0x020d5534 local
+BtlObsSpawn_List02_1 kind:data(any) addr:0x020d5538 local
+BtlObsSpawn_List03_1 kind:data(any) addr:0x020d553c local
+BtlObsSpawn_List13_3 kind:data(any) addr:0x020d5540 local
+BtlObsSpawn_List04_2 kind:data(any) addr:0x020d5544 local
+BtlObsSpawn_List14_1 kind:data(any) addr:0x020d5548 local
+BtlObsSpawn_List06_0 kind:data(any) addr:0x020d554c local
+BtlObsSpawn_List07_0 kind:data(any) addr:0x020d5550 local
+BtlObsSpawn_List08_0 kind:data(any) addr:0x020d5554 local
+BtlObsSpawn_List16_0 kind:data(any) addr:0x020d5558 local
+BtlObsSpawn_List09_0 kind:data(any) addr:0x020d555c local
+BtlObsSpawn_List21_2 kind:data(any) addr:0x020d5560 local
+BtlObsSpawn_List09_3 kind:data(any) addr:0x020d5564 local
+BtlObsSpawn_List08_2 kind:data(any) addr:0x020d5568 local
+BtlObsSpawn_List22_1 kind:data(any) addr:0x020d556c local
+BtlObsSpawn_List11_2 kind:data(any) addr:0x020d5570 local
+BtlObsSpawn_List22_0 kind:data(any) addr:0x020d5574 local
+BtlObsSpawn_List19_0 kind:data(any) addr:0x020d5578 local
+BtlObsSpawn_List01_0 kind:data(any) addr:0x020d557c local
+BtlObsSpawn_List01_3 kind:data(any) addr:0x020d5580 local
+BtlObsSpawn_List02_0 kind:data(any) addr:0x020d5584 local
+BtlObsSpawn_List22_3 kind:data(any) addr:0x020d5588 local
+BtlObsSpawn_List03_0 kind:data(any) addr:0x020d558c local
+BtlObsSpawn_List20_3 kind:data(any) addr:0x020d5590 local
+BtlObsSpawn_List18_2 kind:data(any) addr:0x020d5594 local
+BtlObsSpawn_List12_3 kind:data(any) addr:0x020d5598 local
+BtlObsSpawn_List18_0 kind:data(any) addr:0x020d559c local
+BtlObsSpawn_List17_3 kind:data(any) addr:0x020d55a0 local
+BtlObsSpawn_List21_0 kind:data(any) addr:0x020d55a4 local
+BtlObsSpawn_List14_2 kind:data(any) addr:0x020d55a8 local
+BtlObsSpawn_List05_3 kind:data(any) addr:0x020d55ac local
+BtlObsSpawn_List15_2 kind:data(any) addr:0x020d55b0 local
+BtlObsSpawn_List15_3 kind:data(any) addr:0x020d55b6 local
+BtlObsSpawn_List19_2 kind:data(any) addr:0x020d55bc local
+BtlObsSpawn_List08_3 kind:data(any) addr:0x020d55c2 local
+BtlObsSpawn_List16_1 kind:data(any) addr:0x020d55c8 local
+BtlObsSpawn_List19_3 kind:data(any) addr:0x020d55ce local
+BtlObsSpawn_List16_2 kind:data(any) addr:0x020d55d4 local
+BtlObsSpawn_List10_1 kind:data(any) addr:0x020d55da local
+BtlObsSpawn_List16_3 kind:data(any) addr:0x020d55e0 local
+BtlObsSpawn_List20_0 kind:data(any) addr:0x020d55e6 local
+BtlObsSpawn_List10_2 kind:data(any) addr:0x020d55ec local
+BtlObsSpawn_List10_3 kind:data(any) addr:0x020d55f2 local
+BtlObsSpawn_List11_0 kind:data(any) addr:0x020d55f8 local
+BtlObsSpawn_List11_1 kind:data(any) addr:0x020d55fe local
+BtlObsSpawn_List07_3 kind:data(any) addr:0x020d5604 local
+BtlObsSpawn_List07_2 kind:data(any) addr:0x020d560a local
+BtlObsSpawn_List17_1 kind:data(any) addr:0x020d5610 local
+BtlObsSpawn_List21_3 kind:data(any) addr:0x020d5616 local
+BtlObsSpawn_List17_2 kind:data(any) addr:0x020d561c local
+BtlObsSpawn_List00_1 kind:data(any) addr:0x020d5622 local
+BtlObsSpawn_List20_2 kind:data(any) addr:0x020d5628 local
+BtlObsSpawn_List00_2 kind:data(any) addr:0x020d562e local
+BtlObsSpawn_List00_3 kind:data(any) addr:0x020d5634 local
+BtlObsSpawn_List01_1 kind:data(any) addr:0x020d563a local
+BtlObsSpawn_List12_2 kind:data(any) addr:0x020d5640 local
+BtlObsSpawn_List02_2 kind:data(any) addr:0x020d5646 local
+BtlObsSpawn_List02_3 kind:data(any) addr:0x020d564c local
+BtlObsSpawn_List13_1 kind:data(any) addr:0x020d5652 local
+BtlObsSpawn_List18_1 kind:data(any) addr:0x020d5658 local
+BtlObsSpawn_List03_2 kind:data(any) addr:0x020d565e local
+BtlObsSpawn_List13_2 kind:data(any) addr:0x020d5664 local
+BtlObsSpawn_List04_0 kind:data(any) addr:0x020d566a local
+BtlObsSpawn_List04_1 kind:data(any) addr:0x020d5670 local
+BtlObsSpawn_List04_3 kind:data(any) addr:0x020d5676 local
+BtlObsSpawn_List05_0 kind:data(any) addr:0x020d567c local
+BtlObsSpawn_List05_1 kind:data(any) addr:0x020d5682 local
+BtlObsSpawn_List18_3 kind:data(any) addr:0x020d5688 local
+BtlObsSpawn_List05_2 kind:data(any) addr:0x020d568e local
+BtlObsSpawn_List06_1 kind:data(any) addr:0x020d5694 local
+BtlObsSpawn_List06_3 kind:data(any) addr:0x020d569a local
+BtlObsSpawn_List15_0 kind:data(any) addr:0x020d56a0 local
+BtlObsSpawn_List07_1 kind:data(any) addr:0x020d56a6 local
+BtlObsSpawn_List15_1 kind:data(any) addr:0x020d56ac local
+BtlObsSpawn_List19_1 kind:data(any) addr:0x020d56b2 local
+BtlObsSpawn_List21_1 kind:data(any) addr:0x020d56b8 local
+BtlObsSpawn_List00_0 kind:data(any) addr:0x020d56be local
 BtlObsSpawn_EncounterWeights kind:data(any) addr:0x020d56c4
 BtlEnmOverlay_Table kind:data(any) addr:0x020d6ab0
 Iden_BtlTch kind:data(any) addr:0x020d6fac
@@ -2038,13 +2038,13 @@ Tsk_BtlBadge_Special kind:data(any) addr:0x020d7d24
 BtlBadge_Special_Anims kind:data(any) addr:0x020d7d40 local
 Tsk_BtlPsy_Tackle kind:data(any) addr:0x020d7dac local
 @2759 kind:data(any) addr:0x020d7db8 local
-Tsk_BtlPsy_Invisble_D kind:data(any) addr:0x020d7dc8
-BtlPsy_Invisble_D_Stages kind:data(any) addr:0x020d7dd4
-BtlPsy_Invisble_D_Anims kind:data(any) addr:0x020d7de4
+Tsk_BtlPsy_Invisble_D kind:data(any) addr:0x020d7dc8 local
+@2810 kind:data(any) addr:0x020d7dd4 local
+BtlPsy_Invisble_D_Anims kind:data(any) addr:0x020d7de4 local
 Tsk_BtlPsy_Sword_Slash_S kind:data(any) addr:0x020d7df4 local
 @2747 kind:data(any) addr:0x020d7e00 local
 Tsk_BtlPsy_Sword_Smash_D kind:data(any) addr:0x020d7e10 local
-BtlPsy_Sword_Smash_D_Stages kind:data(any) addr:0x020d7e1c local
+@2858 kind:data(any) addr:0x020d7e1c local
 Tsk_BtlPsy_Sword_Pierce_S kind:data(any) addr:0x020d7e2c local
 @2736 kind:data(any) addr:0x020d7e38 local
 Tsk_BtlPsy_Sword_Rush_R kind:data(any) addr:0x020d7e48 local
@@ -2060,7 +2060,7 @@ BtlAuraSub_FlashAnims kind:data(any) addr:0x020d7ec8 local
 Tsk_BtlAuraSub kind:data(any) addr:0x020d7ed0 local
 @3059 kind:data(any) addr:0x020d7edc local
 Tsk_BtlCmd kind:data(any) addr:0x020d7eec
-@3374 kind:data(any) addr:0x020d7ef8 local
+BtlCmd_Stages kind:data(any) addr:0x020d7ef8 local
 BtlCmd_AutoWaits kind:data(any) addr:0x020d7f08 local
 BtlCmd_ChainParams kind:data(any) addr:0x020d7f18 local
 Tsk_BtlBarHP kind:data(any) addr:0x020d7f98
@@ -2294,7 +2294,7 @@ Tsk_BtlBadge_RankingEffect kind:data(any) addr:0x020dc5f0 local
 Tsk_BtlBadge_Stock kind:data(any) addr:0x020dc5fc local
 Tsk_BtlBadge_TimeBoot kind:data(any) addr:0x020dc608 local
 Tsk_BtlPsyAbsorb kind:data(any) addr:0x020dc614
-Tsk_BtlPsy_FldShake kind:data(any) addr:0x020dc620
+Tsk_BtlPsy_FldShake kind:data(any) addr:0x020dc620 local
 CmnTsk_BtlPsy_Anm kind:data(any) addr:0x020dc62c local
 CmnTsk_BtlPsy_EffBrilliant kind:data(any) addr:0x020dc638 local
 Tsk_BtlPsy_AbsorbEffect kind:data(any) addr:0x020dc644
@@ -3773,187 +3773,187 @@ Tsk_BtlEnmShot_SplitChild kind:data(any) addr:0x020e0cc8 local
 Tsk_BtlEnmShot_Split kind:data(any) addr:0x020e0cd4 local
 Tsk_BtlEnmShot_Wave kind:data(any) addr:0x020e0ce0 local
 Tsk_BtlEnmShot_WindMill kind:data(any) addr:0x020e0cec local
-BtlEnmParam_Group58_2 kind:data(any) addr:0x020e0cf8
-BtlEnmParam_Group30_2 kind:data(any) addr:0x020e0d34
-BtlEnmParam_Group59_0 kind:data(any) addr:0x020e0d70
-BtlEnmParam_Group30_4 kind:data(any) addr:0x020e0dac
-BtlEnmParam_Group00_1 kind:data(any) addr:0x020e0de8
-BtlEnmParam_Group01_0 kind:data(any) addr:0x020e0e24
-BtlEnmParam_Group31_0 kind:data(any) addr:0x020e0e60
-BtlEnmParam_Group31_2 kind:data(any) addr:0x020e0e9c
-BtlEnmParam_Group01_8 kind:data(any) addr:0x020e0ed8
-BtlEnmParam_Group31_4 kind:data(any) addr:0x020e0f14
-BtlEnmParam_Group32_1 kind:data(any) addr:0x020e0f50
-BtlEnmParam_Group33_0 kind:data(any) addr:0x020e0f8c
-BtlEnmParam_Group03_0 kind:data(any) addr:0x020e0fc8
-BtlEnmParam_Group03_1 kind:data(any) addr:0x020e1004
-BtlEnmParam_Group33_1 kind:data(any) addr:0x020e1040
-BtlEnmParam_Group35_0 kind:data(any) addr:0x020e107c
-BtlEnmParam_Group06_1 kind:data(any) addr:0x020e10b8
-BtlEnmParam_Group37_0 kind:data(any) addr:0x020e10f4
-BtlEnmParam_Group39_0 kind:data(any) addr:0x020e1130
-BtlEnmParam_Group08_0 kind:data(any) addr:0x020e116c
-BtlEnmParam_Group08_1 kind:data(any) addr:0x020e11a8
-BtlEnmParam_Group41_0 kind:data(any) addr:0x020e11e4
-BtlEnmParam_Group42_0 kind:data(any) addr:0x020e1220
-BtlEnmParam_Group09_4 kind:data(any) addr:0x020e125c
-BtlEnmParam_Group44_0 kind:data(any) addr:0x020e1298
-BtlEnmParam_Group44_2 kind:data(any) addr:0x020e12d4
-BtlEnmParam_Group11_0 kind:data(any) addr:0x020e1310
-BtlEnmParam_Group45_0 kind:data(any) addr:0x020e134c
-BtlEnmParam_Group11_1 kind:data(any) addr:0x020e1388
-BtlEnmParam_Group11_2 kind:data(any) addr:0x020e13c4
-BtlEnmParam_Group46_0 kind:data(any) addr:0x020e1400
-BtlEnmParam_Group47_0 kind:data(any) addr:0x020e143c
-BtlEnmParam_Group12_3 kind:data(any) addr:0x020e1478
-BtlEnmParam_Group48_0 kind:data(any) addr:0x020e14b4
-BtlEnmParam_Group49_0 kind:data(any) addr:0x020e14f0
-BtlEnmParam_Group10_3 kind:data(any) addr:0x020e152c
-BtlEnmParam_Group10_2 kind:data(any) addr:0x020e1568
-BtlEnmParam_Group44_1 kind:data(any) addr:0x020e15a4
-BtlEnmParam_Group09_3 kind:data(any) addr:0x020e15e0
-BtlEnmParam_Group43_0 kind:data(any) addr:0x020e161c
-BtlEnmParam_Group09_0 kind:data(any) addr:0x020e1658
-BtlEnmParam_Group41_1 kind:data(any) addr:0x020e1694
-BtlEnmParam_Group13_2 kind:data(any) addr:0x020e16d0
-BtlEnmParam_Group40_0 kind:data(any) addr:0x020e170c
-BtlEnmParam_Group07_1 kind:data(any) addr:0x020e1748
-BtlEnmParam_Group38_0 kind:data(any) addr:0x020e1784
-BtlEnmParam_Group06_0 kind:data(any) addr:0x020e17c0
-BtlEnmParam_Group36_0 kind:data(any) addr:0x020e17fc
-BtlEnmParam_Group05_0 kind:data(any) addr:0x020e1838
-BtlEnmParam_Group34_0 kind:data(any) addr:0x020e1874
-BtlEnmParam_Group14_0 kind:data(any) addr:0x020e18b0
-BtlEnmParam_Group02_2 kind:data(any) addr:0x020e18ec
-BtlEnmParam_Group02_0 kind:data(any) addr:0x020e1928
-BtlEnmParam_Group32_0 kind:data(any) addr:0x020e1964
-BtlEnmParam_Group01_7 kind:data(any) addr:0x020e19a0
-BtlEnmParam_Group31_3 kind:data(any) addr:0x020e19dc
-BtlEnmParam_Group01_4 kind:data(any) addr:0x020e1a18
-BtlEnmParam_Group31_1 kind:data(any) addr:0x020e1a54
-BtlEnmParam_Group49_1 kind:data(any) addr:0x020e1a90
-BtlEnmParam_Group30_5 kind:data(any) addr:0x020e1acc
-BtlEnmParam_Group49_2 kind:data(any) addr:0x020e1b08
-BtlEnmParam_Group30_3 kind:data(any) addr:0x020e1b44
-BtlEnmParam_Group15_2 kind:data(any) addr:0x020e1b80
-BtlEnmParam_Group30_1 kind:data(any) addr:0x020e1bbc
-BtlEnmParam_Group30_0 kind:data(any) addr:0x020e1bf8
-BtlEnmParam_Group29_0 kind:data(any) addr:0x020e1c34
-BtlEnmParam_Group49_3 kind:data(any) addr:0x020e1c70
-BtlEnmParam_Group49_4 kind:data(any) addr:0x020e1cac
-BtlEnmParam_Group16_2 kind:data(any) addr:0x020e1ce8
-BtlEnmParam_Group17_0 kind:data(any) addr:0x020e1d24
-BtlEnmParam_Group50_0 kind:data(any) addr:0x020e1d60
-BtlEnmParam_Group51_0 kind:data(any) addr:0x020e1d9c
-BtlEnmParam_Group17_4 kind:data(any) addr:0x020e1dd8
-BtlEnmParam_Group51_1 kind:data(any) addr:0x020e1e14
-BtlEnmParam_Group51_2 kind:data(any) addr:0x020e1e50
-BtlEnmParam_Group18_0 kind:data(any) addr:0x020e1e8c
-BtlEnmParam_Group18_1 kind:data(any) addr:0x020e1ec8
-BtlEnmParam_Group51_3 kind:data(any) addr:0x020e1f04
-BtlEnmParam_Group51_4 kind:data(any) addr:0x020e1f40
-BtlEnmParam_Group19_0 kind:data(any) addr:0x020e1f7c
-BtlEnmParam_Group52_0 kind:data(any) addr:0x020e1fb8
-BtlEnmParam_Group19_2 kind:data(any) addr:0x020e1ff4
-BtlEnmParam_Group53_0 kind:data(any) addr:0x020e2030
-BtlEnmParam_Group19_3 kind:data(any) addr:0x020e206c
-BtlEnmParam_Group19_4 kind:data(any) addr:0x020e20a8
-BtlEnmParam_Group53_1 kind:data(any) addr:0x020e20e4
-BtlEnmParam_Group53_2 kind:data(any) addr:0x020e2120
-BtlEnmParam_Group21_1 kind:data(any) addr:0x020e215c
-BtlEnmParam_Group53_3 kind:data(any) addr:0x020e2198
-BtlEnmParam_Group21_2 kind:data(any) addr:0x020e21d4
-BtlEnmParam_Group21_3 kind:data(any) addr:0x020e2210
-BtlEnmParam_Group53_4 kind:data(any) addr:0x020e224c
-BtlEnmParam_Group21_4 kind:data(any) addr:0x020e2288
-BtlEnmParam_Group21_5 kind:data(any) addr:0x020e22c4
-BtlEnmParam_Group53_5 kind:data(any) addr:0x020e2300
-BtlEnmParam_Group21_0 kind:data(any) addr:0x020e233c
-BtlEnmParam_Group20_0 kind:data(any) addr:0x020e2378
-BtlEnmParam_Group19_5 kind:data(any) addr:0x020e23b4
-BtlEnmParam_Group21_6 kind:data(any) addr:0x020e23f0
-BtlEnmParam_Group21_7 kind:data(any) addr:0x020e242c
-BtlEnmParam_Group54_0 kind:data(any) addr:0x020e2468
-BtlEnmParam_Group19_1 kind:data(any) addr:0x020e24a4
-BtlEnmParam_Group21_8 kind:data(any) addr:0x020e24e0
-BtlEnmParam_Group18_4 kind:data(any) addr:0x020e251c
-BtlEnmParam_Group18_3 kind:data(any) addr:0x020e2558
-BtlEnmParam_Group18_2 kind:data(any) addr:0x020e2594
-BtlEnmParam_Group21_9 kind:data(any) addr:0x020e25d0
-BtlEnmParam_Group55_0 kind:data(any) addr:0x020e260c
-BtlEnmParam_Group17_6 kind:data(any) addr:0x020e2648
-BtlEnmParam_Group17_5 kind:data(any) addr:0x020e2684
-BtlEnmParam_Group21_10 kind:data(any) addr:0x020e26c0
-BtlEnmParam_Group17_3 kind:data(any) addr:0x020e26fc
-BtlEnmParam_Group17_2 kind:data(any) addr:0x020e2738
-BtlEnmParam_Group17_1 kind:data(any) addr:0x020e2774
-BtlEnmParam_Group22_0 kind:data(any) addr:0x020e27b0
-BtlEnmParam_Group55_1 kind:data(any) addr:0x020e27ec
-BtlEnmParam_Group16_1 kind:data(any) addr:0x020e2828
-BtlEnmParam_Group16_0 kind:data(any) addr:0x020e2864
-BtlEnmParam_Group22_1 kind:data(any) addr:0x020e28a0
-BtlEnmParam_Group15_1 kind:data(any) addr:0x020e28dc
-BtlEnmParam_Group15_0 kind:data(any) addr:0x020e2918
-BtlEnmParam_Group14_1 kind:data(any) addr:0x020e2954
-BtlEnmParam_Group22_2 kind:data(any) addr:0x020e2990
-BtlEnmParam_Group55_2 kind:data(any) addr:0x020e29cc
-BtlEnmParam_Group13_1 kind:data(any) addr:0x020e2a08
-BtlEnmParam_Group13_0 kind:data(any) addr:0x020e2a44
-BtlEnmParam_Group23_0 kind:data(any) addr:0x020e2a80
-BtlEnmParam_Group12_2 kind:data(any) addr:0x020e2abc
-BtlEnmParam_Group12_1 kind:data(any) addr:0x020e2af8
-BtlEnmParam_Group12_0 kind:data(any) addr:0x020e2b34
-BtlEnmParam_Group23_1 kind:data(any) addr:0x020e2b70
-BtlEnmParam_Group56_0 kind:data(any) addr:0x020e2bac
-BtlEnmParam_Group23_2 kind:data(any) addr:0x020e2be8
-BtlEnmParam_Group24_0 kind:data(any) addr:0x020e2c24
-BtlEnmParam_Group56_1 kind:data(any) addr:0x020e2c60
-BtlEnmParam_Group10_1 kind:data(any) addr:0x020e2c9c
-BtlEnmParam_Group10_0 kind:data(any) addr:0x020e2cd8
-BtlEnmParam_Group09_5 kind:data(any) addr:0x020e2d14
-BtlEnmParam_Group24_1 kind:data(any) addr:0x020e2d50
-BtlEnmParam_Group24_2 kind:data(any) addr:0x020e2d8c
-BtlEnmParam_Group09_2 kind:data(any) addr:0x020e2dc8
-BtlEnmParam_Group09_1 kind:data(any) addr:0x020e2e04
-BtlEnmParam_Group56_2 kind:data(any) addr:0x020e2e40
-BtlEnmParam_Group08_4 kind:data(any) addr:0x020e2e7c
-BtlEnmParam_Group08_3 kind:data(any) addr:0x020e2eb8
-BtlEnmParam_Group08_2 kind:data(any) addr:0x020e2ef4
-BtlEnmParam_Group24_3 kind:data(any) addr:0x020e2f30
-BtlEnmParam_Group25_0 kind:data(any) addr:0x020e2f6c
-BtlEnmParam_Group07_3 kind:data(any) addr:0x020e2fa8
-BtlEnmParam_Group07_2 kind:data(any) addr:0x020e2fe4
-BtlEnmParam_Group57_0 kind:data(any) addr:0x020e3020
-BtlEnmParam_Group07_0 kind:data(any) addr:0x020e305c
-BtlEnmParam_Group06_3 kind:data(any) addr:0x020e3098
-BtlEnmParam_Group06_2 kind:data(any) addr:0x020e30d4
-BtlEnmParam_Group25_1 kind:data(any) addr:0x020e3110
-BtlEnmParam_Group25_2 kind:data(any) addr:0x020e314c
-BtlEnmParam_Group05_2 kind:data(any) addr:0x020e3188
-BtlEnmParam_Group05_1 kind:data(any) addr:0x020e31c4
-BtlEnmParam_Group57_1 kind:data(any) addr:0x020e3200
-BtlEnmParam_Group04_1 kind:data(any) addr:0x020e323c
-BtlEnmParam_Group04_0 kind:data(any) addr:0x020e3278
-BtlEnmParam_Group03_2 kind:data(any) addr:0x020e32b4
-BtlEnmParam_Group25_3 kind:data(any) addr:0x020e32f0
-BtlEnmParam_Group26_0 kind:data(any) addr:0x020e332c
-BtlEnmParam_Group57_2 kind:data(any) addr:0x020e3368
-BtlEnmParam_Group02_1 kind:data(any) addr:0x020e33a4
-BtlEnmParam_Group26_1 kind:data(any) addr:0x020e33e0
-BtlEnmParam_Group01_11 kind:data(any) addr:0x020e341c
-BtlEnmParam_Group01_10 kind:data(any) addr:0x020e3458
-BtlEnmParam_Group01_9 kind:data(any) addr:0x020e3494
-BtlEnmParam_Group27_0 kind:data(any) addr:0x020e34d0
-BtlEnmParam_Group58_0 kind:data(any) addr:0x020e350c
-BtlEnmParam_Group01_6 kind:data(any) addr:0x020e3548
-BtlEnmParam_Group01_5 kind:data(any) addr:0x020e3584
-BtlEnmParam_Group27_1 kind:data(any) addr:0x020e35c0
-BtlEnmParam_Group01_3 kind:data(any) addr:0x020e35fc
-BtlEnmParam_Group01_2 kind:data(any) addr:0x020e3638
-BtlEnmParam_Group01_1 kind:data(any) addr:0x020e3674
-BtlEnmParam_Group28_0 kind:data(any) addr:0x020e36b0
-BtlEnmParam_Group58_1 kind:data(any) addr:0x020e36ec
-BtlEnmParam_Group00_0 kind:data(any) addr:0x020e3728
+BtlEnmParam_Group58_2 kind:data(any) addr:0x020e0cf8 local
+BtlEnmParam_Group30_2 kind:data(any) addr:0x020e0d34 local
+BtlEnmParam_Group59_0 kind:data(any) addr:0x020e0d70 local
+BtlEnmParam_Group30_4 kind:data(any) addr:0x020e0dac local
+BtlEnmParam_Group00_1 kind:data(any) addr:0x020e0de8 local
+BtlEnmParam_Group01_0 kind:data(any) addr:0x020e0e24 local
+BtlEnmParam_Group31_0 kind:data(any) addr:0x020e0e60 local
+BtlEnmParam_Group31_2 kind:data(any) addr:0x020e0e9c local
+BtlEnmParam_Group01_8 kind:data(any) addr:0x020e0ed8 local
+BtlEnmParam_Group31_4 kind:data(any) addr:0x020e0f14 local
+BtlEnmParam_Group32_1 kind:data(any) addr:0x020e0f50 local
+BtlEnmParam_Group33_0 kind:data(any) addr:0x020e0f8c local
+BtlEnmParam_Group03_0 kind:data(any) addr:0x020e0fc8 local
+BtlEnmParam_Group03_1 kind:data(any) addr:0x020e1004 local
+BtlEnmParam_Group33_1 kind:data(any) addr:0x020e1040 local
+BtlEnmParam_Group35_0 kind:data(any) addr:0x020e107c local
+BtlEnmParam_Group06_1 kind:data(any) addr:0x020e10b8 local
+BtlEnmParam_Group37_0 kind:data(any) addr:0x020e10f4 local
+BtlEnmParam_Group39_0 kind:data(any) addr:0x020e1130 local
+BtlEnmParam_Group08_0 kind:data(any) addr:0x020e116c local
+BtlEnmParam_Group08_1 kind:data(any) addr:0x020e11a8 local
+BtlEnmParam_Group41_0 kind:data(any) addr:0x020e11e4 local
+BtlEnmParam_Group42_0 kind:data(any) addr:0x020e1220 local
+BtlEnmParam_Group09_4 kind:data(any) addr:0x020e125c local
+BtlEnmParam_Group44_0 kind:data(any) addr:0x020e1298 local
+BtlEnmParam_Group44_2 kind:data(any) addr:0x020e12d4 local
+BtlEnmParam_Group11_0 kind:data(any) addr:0x020e1310 local
+BtlEnmParam_Group45_0 kind:data(any) addr:0x020e134c local
+BtlEnmParam_Group11_1 kind:data(any) addr:0x020e1388 local
+BtlEnmParam_Group11_2 kind:data(any) addr:0x020e13c4 local
+BtlEnmParam_Group46_0 kind:data(any) addr:0x020e1400 local
+BtlEnmParam_Group47_0 kind:data(any) addr:0x020e143c local
+BtlEnmParam_Group12_3 kind:data(any) addr:0x020e1478 local
+BtlEnmParam_Group48_0 kind:data(any) addr:0x020e14b4 local
+BtlEnmParam_Group49_0 kind:data(any) addr:0x020e14f0 local
+BtlEnmParam_Group10_3 kind:data(any) addr:0x020e152c local
+BtlEnmParam_Group10_2 kind:data(any) addr:0x020e1568 local
+BtlEnmParam_Group44_1 kind:data(any) addr:0x020e15a4 local
+BtlEnmParam_Group09_3 kind:data(any) addr:0x020e15e0 local
+BtlEnmParam_Group43_0 kind:data(any) addr:0x020e161c local
+BtlEnmParam_Group09_0 kind:data(any) addr:0x020e1658 local
+BtlEnmParam_Group41_1 kind:data(any) addr:0x020e1694 local
+BtlEnmParam_Group13_2 kind:data(any) addr:0x020e16d0 local
+BtlEnmParam_Group40_0 kind:data(any) addr:0x020e170c local
+BtlEnmParam_Group07_1 kind:data(any) addr:0x020e1748 local
+BtlEnmParam_Group38_0 kind:data(any) addr:0x020e1784 local
+BtlEnmParam_Group06_0 kind:data(any) addr:0x020e17c0 local
+BtlEnmParam_Group36_0 kind:data(any) addr:0x020e17fc local
+BtlEnmParam_Group05_0 kind:data(any) addr:0x020e1838 local
+BtlEnmParam_Group34_0 kind:data(any) addr:0x020e1874 local
+BtlEnmParam_Group14_0 kind:data(any) addr:0x020e18b0 local
+BtlEnmParam_Group02_2 kind:data(any) addr:0x020e18ec local
+BtlEnmParam_Group02_0 kind:data(any) addr:0x020e1928 local
+BtlEnmParam_Group32_0 kind:data(any) addr:0x020e1964 local
+BtlEnmParam_Group01_7 kind:data(any) addr:0x020e19a0 local
+BtlEnmParam_Group31_3 kind:data(any) addr:0x020e19dc local
+BtlEnmParam_Group01_4 kind:data(any) addr:0x020e1a18 local
+BtlEnmParam_Group31_1 kind:data(any) addr:0x020e1a54 local
+BtlEnmParam_Group49_1 kind:data(any) addr:0x020e1a90 local
+BtlEnmParam_Group30_5 kind:data(any) addr:0x020e1acc local
+BtlEnmParam_Group49_2 kind:data(any) addr:0x020e1b08 local
+BtlEnmParam_Group30_3 kind:data(any) addr:0x020e1b44 local
+BtlEnmParam_Group15_2 kind:data(any) addr:0x020e1b80 local
+BtlEnmParam_Group30_1 kind:data(any) addr:0x020e1bbc local
+BtlEnmParam_Group30_0 kind:data(any) addr:0x020e1bf8 local
+BtlEnmParam_Group29_0 kind:data(any) addr:0x020e1c34 local
+BtlEnmParam_Group49_3 kind:data(any) addr:0x020e1c70 local
+BtlEnmParam_Group49_4 kind:data(any) addr:0x020e1cac local
+BtlEnmParam_Group16_2 kind:data(any) addr:0x020e1ce8 local
+BtlEnmParam_Group17_0 kind:data(any) addr:0x020e1d24 local
+BtlEnmParam_Group50_0 kind:data(any) addr:0x020e1d60 local
+BtlEnmParam_Group51_0 kind:data(any) addr:0x020e1d9c local
+BtlEnmParam_Group17_4 kind:data(any) addr:0x020e1dd8 local
+BtlEnmParam_Group51_1 kind:data(any) addr:0x020e1e14 local
+BtlEnmParam_Group51_2 kind:data(any) addr:0x020e1e50 local
+BtlEnmParam_Group18_0 kind:data(any) addr:0x020e1e8c local
+BtlEnmParam_Group18_1 kind:data(any) addr:0x020e1ec8 local
+BtlEnmParam_Group51_3 kind:data(any) addr:0x020e1f04 local
+BtlEnmParam_Group51_4 kind:data(any) addr:0x020e1f40 local
+BtlEnmParam_Group19_0 kind:data(any) addr:0x020e1f7c local
+BtlEnmParam_Group52_0 kind:data(any) addr:0x020e1fb8 local
+BtlEnmParam_Group19_2 kind:data(any) addr:0x020e1ff4 local
+BtlEnmParam_Group53_0 kind:data(any) addr:0x020e2030 local
+BtlEnmParam_Group19_3 kind:data(any) addr:0x020e206c local
+BtlEnmParam_Group19_4 kind:data(any) addr:0x020e20a8 local
+BtlEnmParam_Group53_1 kind:data(any) addr:0x020e20e4 local
+BtlEnmParam_Group53_2 kind:data(any) addr:0x020e2120 local
+BtlEnmParam_Group21_1 kind:data(any) addr:0x020e215c local
+BtlEnmParam_Group53_3 kind:data(any) addr:0x020e2198 local
+BtlEnmParam_Group21_2 kind:data(any) addr:0x020e21d4 local
+BtlEnmParam_Group21_3 kind:data(any) addr:0x020e2210 local
+BtlEnmParam_Group53_4 kind:data(any) addr:0x020e224c local
+BtlEnmParam_Group21_4 kind:data(any) addr:0x020e2288 local
+BtlEnmParam_Group21_5 kind:data(any) addr:0x020e22c4 local
+BtlEnmParam_Group53_5 kind:data(any) addr:0x020e2300 local
+BtlEnmParam_Group21_0 kind:data(any) addr:0x020e233c local
+BtlEnmParam_Group20_0 kind:data(any) addr:0x020e2378 local
+BtlEnmParam_Group19_5 kind:data(any) addr:0x020e23b4 local
+BtlEnmParam_Group21_6 kind:data(any) addr:0x020e23f0 local
+BtlEnmParam_Group21_7 kind:data(any) addr:0x020e242c local
+BtlEnmParam_Group54_0 kind:data(any) addr:0x020e2468 local
+BtlEnmParam_Group19_1 kind:data(any) addr:0x020e24a4 local
+BtlEnmParam_Group21_8 kind:data(any) addr:0x020e24e0 local
+BtlEnmParam_Group18_4 kind:data(any) addr:0x020e251c local
+BtlEnmParam_Group18_3 kind:data(any) addr:0x020e2558 local
+BtlEnmParam_Group18_2 kind:data(any) addr:0x020e2594 local
+BtlEnmParam_Group21_9 kind:data(any) addr:0x020e25d0 local
+BtlEnmParam_Group55_0 kind:data(any) addr:0x020e260c local
+BtlEnmParam_Group17_6 kind:data(any) addr:0x020e2648 local
+BtlEnmParam_Group17_5 kind:data(any) addr:0x020e2684 local
+BtlEnmParam_Group21_10 kind:data(any) addr:0x020e26c0 local
+BtlEnmParam_Group17_3 kind:data(any) addr:0x020e26fc local
+BtlEnmParam_Group17_2 kind:data(any) addr:0x020e2738 local
+BtlEnmParam_Group17_1 kind:data(any) addr:0x020e2774 local
+BtlEnmParam_Group22_0 kind:data(any) addr:0x020e27b0 local
+BtlEnmParam_Group55_1 kind:data(any) addr:0x020e27ec local
+BtlEnmParam_Group16_1 kind:data(any) addr:0x020e2828 local
+BtlEnmParam_Group16_0 kind:data(any) addr:0x020e2864 local
+BtlEnmParam_Group22_1 kind:data(any) addr:0x020e28a0 local
+BtlEnmParam_Group15_1 kind:data(any) addr:0x020e28dc local
+BtlEnmParam_Group15_0 kind:data(any) addr:0x020e2918 local
+BtlEnmParam_Group14_1 kind:data(any) addr:0x020e2954 local
+BtlEnmParam_Group22_2 kind:data(any) addr:0x020e2990 local
+BtlEnmParam_Group55_2 kind:data(any) addr:0x020e29cc local
+BtlEnmParam_Group13_1 kind:data(any) addr:0x020e2a08 local
+BtlEnmParam_Group13_0 kind:data(any) addr:0x020e2a44 local
+BtlEnmParam_Group23_0 kind:data(any) addr:0x020e2a80 local
+BtlEnmParam_Group12_2 kind:data(any) addr:0x020e2abc local
+BtlEnmParam_Group12_1 kind:data(any) addr:0x020e2af8 local
+BtlEnmParam_Group12_0 kind:data(any) addr:0x020e2b34 local
+BtlEnmParam_Group23_1 kind:data(any) addr:0x020e2b70 local
+BtlEnmParam_Group56_0 kind:data(any) addr:0x020e2bac local
+BtlEnmParam_Group23_2 kind:data(any) addr:0x020e2be8 local
+BtlEnmParam_Group24_0 kind:data(any) addr:0x020e2c24 local
+BtlEnmParam_Group56_1 kind:data(any) addr:0x020e2c60 local
+BtlEnmParam_Group10_1 kind:data(any) addr:0x020e2c9c local
+BtlEnmParam_Group10_0 kind:data(any) addr:0x020e2cd8 local
+BtlEnmParam_Group09_5 kind:data(any) addr:0x020e2d14 local
+BtlEnmParam_Group24_1 kind:data(any) addr:0x020e2d50 local
+BtlEnmParam_Group24_2 kind:data(any) addr:0x020e2d8c local
+BtlEnmParam_Group09_2 kind:data(any) addr:0x020e2dc8 local
+BtlEnmParam_Group09_1 kind:data(any) addr:0x020e2e04 local
+BtlEnmParam_Group56_2 kind:data(any) addr:0x020e2e40 local
+BtlEnmParam_Group08_4 kind:data(any) addr:0x020e2e7c local
+BtlEnmParam_Group08_3 kind:data(any) addr:0x020e2eb8 local
+BtlEnmParam_Group08_2 kind:data(any) addr:0x020e2ef4 local
+BtlEnmParam_Group24_3 kind:data(any) addr:0x020e2f30 local
+BtlEnmParam_Group25_0 kind:data(any) addr:0x020e2f6c local
+BtlEnmParam_Group07_3 kind:data(any) addr:0x020e2fa8 local
+BtlEnmParam_Group07_2 kind:data(any) addr:0x020e2fe4 local
+BtlEnmParam_Group57_0 kind:data(any) addr:0x020e3020 local
+BtlEnmParam_Group07_0 kind:data(any) addr:0x020e305c local
+BtlEnmParam_Group06_3 kind:data(any) addr:0x020e3098 local
+BtlEnmParam_Group06_2 kind:data(any) addr:0x020e30d4 local
+BtlEnmParam_Group25_1 kind:data(any) addr:0x020e3110 local
+BtlEnmParam_Group25_2 kind:data(any) addr:0x020e314c local
+BtlEnmParam_Group05_2 kind:data(any) addr:0x020e3188 local
+BtlEnmParam_Group05_1 kind:data(any) addr:0x020e31c4 local
+BtlEnmParam_Group57_1 kind:data(any) addr:0x020e3200 local
+BtlEnmParam_Group04_1 kind:data(any) addr:0x020e323c local
+BtlEnmParam_Group04_0 kind:data(any) addr:0x020e3278 local
+BtlEnmParam_Group03_2 kind:data(any) addr:0x020e32b4 local
+BtlEnmParam_Group25_3 kind:data(any) addr:0x020e32f0 local
+BtlEnmParam_Group26_0 kind:data(any) addr:0x020e332c local
+BtlEnmParam_Group57_2 kind:data(any) addr:0x020e3368 local
+BtlEnmParam_Group02_1 kind:data(any) addr:0x020e33a4 local
+BtlEnmParam_Group26_1 kind:data(any) addr:0x020e33e0 local
+BtlEnmParam_Group01_11 kind:data(any) addr:0x020e341c local
+BtlEnmParam_Group01_10 kind:data(any) addr:0x020e3458 local
+BtlEnmParam_Group01_9 kind:data(any) addr:0x020e3494 local
+BtlEnmParam_Group27_0 kind:data(any) addr:0x020e34d0 local
+BtlEnmParam_Group58_0 kind:data(any) addr:0x020e350c local
+BtlEnmParam_Group01_6 kind:data(any) addr:0x020e3548 local
+BtlEnmParam_Group01_5 kind:data(any) addr:0x020e3584 local
+BtlEnmParam_Group27_1 kind:data(any) addr:0x020e35c0 local
+BtlEnmParam_Group01_3 kind:data(any) addr:0x020e35fc local
+BtlEnmParam_Group01_2 kind:data(any) addr:0x020e3638 local
+BtlEnmParam_Group01_1 kind:data(any) addr:0x020e3674 local
+BtlEnmParam_Group28_0 kind:data(any) addr:0x020e36b0 local
+BtlEnmParam_Group58_1 kind:data(any) addr:0x020e36ec local
+BtlEnmParam_Group00_0 kind:data(any) addr:0x020e3728 local
 BtlObsSpawn_FieldLists kind:data(any) addr:0x020e3780
 BtlSpriteDefault_Anim kind:data(any) addr:0x020e38f0
 @1974 kind:data(byte[23]) addr:0x020e391c local
@@ -3984,11 +3984,11 @@ BtlMgr_SequenceNameBuf kind:data(any) addr:0x020e3ac4 local
 @1912 kind:data(byte[19]) addr:0x020e3b38 local
 @2886 kind:data(byte[11]) addr:0x020e3b4c local
 @1971 kind:data(byte[21]) addr:0x020e3b58 local
-BtlPsy_Tackle_TaskName kind:data(any) addr:0x020e3b70 local
-BtlPsy_Invisble_D_TaskName kind:data(any) addr:0x020e3b84
-BtlPsy_Sword_Slash_S_TaskName kind:data(any) addr:0x020e3b9c local
-BtlPsy_Sword_Smash_D_TaskName kind:data(any) addr:0x020e3bb8 local
-BtlPsy_Sword_Pierce_S_TaskName kind:data(any) addr:0x020e3bd4 local
+@2785 kind:data(byte[18]) addr:0x020e3b70 local
+@2737 kind:data(byte[22]) addr:0x020e3b84 local
+@2773 kind:data(byte[25]) addr:0x020e3b9c local
+@2849 kind:data(byte[25]) addr:0x020e3bb8 local
+@2762 kind:data(byte[26]) addr:0x020e3bd4 local
 @2720 kind:data(any) addr:0x020e3bf0 local
 @2715 kind:data(any) addr:0x020e3c08 local
 @2720 kind:data(any) addr:0x020e3c20 local
@@ -4118,81 +4118,81 @@ Path_PsyData kind:data(any) addr:0x020e48cc
 @3028 kind:data(byte[27]) addr:0x020e4938 local
 @1938 kind:data(byte[19]) addr:0x020e4954 local
 @1940 kind:data(byte[22]) addr:0x020e4968 local
-BtlPsyAbsorb_TaskName kind:data(any) addr:0x020e4980
-BtlPsy_FldShake_TaskName kind:data(any) addr:0x020e4994
-CmnTsk_BtlPsy_Anm_TaskName kind:data(any) addr:0x020e49a8 local
-CmnTsk_BtlPsy_EffBrilliant_TaskName kind:data(any) addr:0x020e49bc local
+@2719 kind:data(byte[17]) addr:0x020e4980 local
+@2718 kind:data(byte[20]) addr:0x020e4994 local
+@2746 kind:data(byte[18]) addr:0x020e49a8 local
+@2785 kind:data(byte[27]) addr:0x020e49bc local
 @2726 kind:data(any) addr:0x020e49d8
 @2626 kind:data(any) addr:0x020e49f0 local
-SubTsk_BtlPsy_FireStorm_P_TaskName kind:data(any) addr:0x020e4a08 local
-BtlPsy_FireWave_D_TaskName kind:data(any) addr:0x020e4a24
+@2748 kind:data(byte[26]) addr:0x020e4a08 local
+@2769 kind:data(byte[22]) addr:0x020e4a24 local
 @2667 kind:data(any) addr:0x020e4a3c local
-SubTsk_BtlPsy_Barrier_TaskName kind:data(any) addr:0x020e4a58
-BtlPsy_Barrier_TaskName kind:data(any) addr:0x020e4a70 local
+@2896 kind:data(byte[22]) addr:0x020e4a58 local
+@2662 kind:data(byte[19]) addr:0x020e4a70 local
 @2833 kind:data(any) addr:0x020e4a84
-BtlPsy_BlackHoll_TaskName kind:data(any) addr:0x020e4a9c local
-BtlPsy_BlackHoll_Z_TaskName kind:data(any) addr:0x020e4ab4 local
-SubTsk_BtlPsy_Bomb_TaskName kind:data(any) addr:0x020e4acc local
+@2631 kind:data(byte[21]) addr:0x020e4a9c local
+@2633 kind:data(byte[23]) addr:0x020e4ab4 local
+@2649 kind:data(byte[19]) addr:0x020e4acc local
 @2633 kind:data(any) addr:0x020e4ae0 local
-SubTsk_BtlPsy_ObsBomb_TaskName kind:data(any) addr:0x020e4af8 local
-SubTsk_BtlPsy_PsychoBomb_TaskName kind:data(any) addr:0x020e4b10
-BtlPsy_FireWorks_P_TaskName kind:data(any) addr:0x020e4b2c local
+@2787 kind:data(byte[22]) addr:0x020e4af8 local
+@2697 kind:data(byte[25]) addr:0x020e4b10 local
+@2638 kind:data(byte[23]) addr:0x020e4b2c local
 @2627 kind:data(any) addr:0x020e4b44 local
 @2591 kind:data(any) addr:0x020e4b5c local
-BtlPsy_ChargeLaser_P_TaskName kind:data(any) addr:0x020e4b74
+@2841 kind:data(byte[25]) addr:0x020e4b74 local
 @2698 kind:data(any) addr:0x020e4b90 local
-BtlPsy_DragAttack_Effect_TaskName kind:data(any) addr:0x020e4ba0
+@2810 kind:data(byte[29]) addr:0x020e4ba0 local
 @2629 kind:data(any) addr:0x020e4bc0
-SubTsk_BtlPsy_ElementK_TaskName kind:data(any) addr:0x020e4bd4 local
-SubTsk_BtlPsy_ElementR_TaskName kind:data(any) addr:0x020e4bec local
-SubTsk_BtlPsy_Element_TaskName kind:data(any) addr:0x020e4c04
-BtlPsy_Element_S_TaskName kind:data(any) addr:0x020e4c1c
-BtlPsy_Element_T_TaskName kind:data(any) addr:0x020e4c34
-BtlPsy_Element_Z_TaskName kind:data(any) addr:0x020e4c4c local
-BtlPsy_ElementBind_TaskName kind:data(any) addr:0x020e4c64
-SubTsk_BtlPsy_Snow_TaskName kind:data(any) addr:0x020e4c7c local
-BtlPsy_IceBind_TaskName kind:data(any) addr:0x020e4c90 local
+@2804 kind:data(byte[23]) addr:0x020e4bd4 local
+@2748 kind:data(byte[23]) addr:0x020e4bec local
+@2737 kind:data(byte[22]) addr:0x020e4c04 local
+@2629 kind:data(byte[21]) addr:0x020e4c1c local
+@2624 kind:data(byte[21]) addr:0x020e4c34 local
+@2633 kind:data(byte[21]) addr:0x020e4c4c local
+@2678 kind:data(byte[23]) addr:0x020e4c64 local
+@2640 kind:data(byte[19]) addr:0x020e4c7c local
+@2655 kind:data(byte[19]) addr:0x020e4c90 local
 @2591 kind:data(any) addr:0x020e4ca4 local
-SubTsk_BtlPsy_EnemyAirFlow_TaskName kind:data(any) addr:0x020e4cb8 local
-BtlPsy_PsychoQuake_K_TaskName kind:data(any) addr:0x020e4cd4 local
-BtlPsy_PsychoTyphoon_M_TaskName kind:data(any) addr:0x020e4cf0 local
+@2684 kind:data(byte[27]) addr:0x020e4cb8 local
+@2857 kind:data(byte[25]) addr:0x020e4cd4 local
+@2761 kind:data(byte[27]) addr:0x020e4cf0 local
 @2656 kind:data(any) addr:0x020e4d0c local
-BtlPsy_IceHold_TaskName kind:data(any) addr:0x020e4d20
-BtlPsy_OpticalHold_TaskName kind:data(any) addr:0x020e4d34 local
-SubTsk_BtlPsy_IcePillar_S_TaskName kind:data(any) addr:0x020e4d4c local
-BtlPsy_IcePillar_R_TaskName kind:data(any) addr:0x020e4d68 local
-BtlPsy_IcePillar_S_TaskName kind:data(any) addr:0x020e4d80 local
-SubTsk_BtlPsy_Lime_T_TaskName kind:data(any) addr:0x020e4d98
-SubTask_BtlPsy_Target_TaskName kind:data(any) addr:0x020e4db0 local
-SubTsk_BtlPsy_Thunder_TaskName kind:data(any) addr:0x020e4dc8 local
-BtlPsy_LockOnThunder_D_TaskName kind:data(any) addr:0x020e4de0 local
-BtlPsy_LockOnThunder_P_TaskName kind:data(any) addr:0x020e4dfc local
-BtlPsy_LockOnThunder_T_TaskName kind:data(any) addr:0x020e4e18 local
-SubTsk_BtlPsy_BrokenMeteor_TaskName kind:data(any) addr:0x020e4e34 local
-SubTsk_BtlPsy_PsychoFall_T_TaskName kind:data(any) addr:0x020e4e50 local
+@2690 kind:data(byte[19]) addr:0x020e4d20 local
+@2756 kind:data(byte[23]) addr:0x020e4d34 local
+@2638 kind:data(byte[26]) addr:0x020e4d4c local
+@2729 kind:data(byte[23]) addr:0x020e4d68 local
+@2660 kind:data(byte[23]) addr:0x020e4d80 local
+@2815 kind:data(byte[21]) addr:0x020e4d98 local
+@2669 kind:data(byte[22]) addr:0x020e4db0 local
+@2663 kind:data(byte[22]) addr:0x020e4dc8 local
+@2745 kind:data(byte[27]) addr:0x020e4de0 local
+@2804 kind:data(byte[27]) addr:0x020e4dfc local
+@2658 kind:data(byte[27]) addr:0x020e4e18 local
+@2766 kind:data(byte[27]) addr:0x020e4e34 local
+@2805 kind:data(byte[27]) addr:0x020e4e50 local
 @2758 kind:data(any) addr:0x020e4e6c local
 @2628 kind:data(any) addr:0x020e4e84 local
-SubTsk_BtlPsy_Psycho_T_TaskName kind:data(any) addr:0x020e4e9c local
+@2758 kind:data(byte[23]) addr:0x020e4e9c local
 @2873 kind:data(any) addr:0x020e4eb4
 @2617 kind:data(any) addr:0x020e4ec8 local
 @2655 kind:data(any) addr:0x020e4edc local
 @2841 kind:data(any) addr:0x020e4ef0
 BtlPsy_Heal_AutoArgName kind:data(any) addr:0x020e4f00
 @2601 kind:data(any) addr:0x020e4f0c local
-BtlPsy_ShockWave_Body_TaskName kind:data(any) addr:0x020e4f1c local
-BtlPsy_BoomerangShot_S_TaskName kind:data(any) addr:0x020e4f38 local
-BtlPsy_BoomerangShot_T_TaskName kind:data(any) addr:0x020e4f54 local
-BtlPsy_BurstShot_T_TaskName kind:data(any) addr:0x020e4f70 local
-BtlPsy_StraightShot_S_TaskName kind:data(any) addr:0x020e4f88
-BtlPsy_StraightShot_T_TaskName kind:data(any) addr:0x020e4fa4 local
-SubTsk_BtlPsy_SlashThunder_TaskName kind:data(any) addr:0x020e4fc0
+@2737 kind:data(byte[26]) addr:0x020e4f1c local
+@2774 kind:data(byte[27]) addr:0x020e4f38 local
+@2787 kind:data(byte[27]) addr:0x020e4f54 local
+@2791 kind:data(byte[23]) addr:0x020e4f70 local
+@2788 kind:data(byte[26]) addr:0x020e4f88 local
+@2754 kind:data(byte[26]) addr:0x020e4fa4 local
+@2846 kind:data(byte[27]) addr:0x020e4fc0 local
 BtlPsy_LineThunder_S_TaskName kind:data(any) addr:0x020e4fdc
 BtlPsy_Psychithunder_T_TaskName kind:data(any) addr:0x020e4ff8 local
-SubTsk_BtlPsy_Speaker_TaskName kind:data(any) addr:0x020e5014
-SubTsk_BtlPsy_VoiceShock_TaskName kind:data(any) addr:0x020e502c local
-BtlPsy_StreetLive_TaskName kind:data(any) addr:0x020e5048 local
+@2703 kind:data(byte[22]) addr:0x020e5014 local
+@2757 kind:data(byte[25]) addr:0x020e502c local
+@2689 kind:data(byte[22]) addr:0x020e5048 local
 @2643 kind:data(any) addr:0x020e5060
-BtlPsy_PsychoTerritory_S_TaskName kind:data(any) addr:0x020e5080
+@2631 kind:data(byte[29]) addr:0x020e5080 local
 @3403 kind:data(byte[17]) addr:0x020e50a0 local
 data_ov003_020e50b4 kind:data(any) addr:0x020e50b4 local
 BtlFeat_SplashEnm_EnemySteps kind:data(any) addr:0x020e50d4 local
@@ -4262,66 +4262,66 @@ BtlEnmShot_SplitChild_TaskName kind:data(any) addr:0x020e6d78 local
 BtlEnmShot_Split_TaskName kind:data(any) addr:0x020e6d94 local
 @2242 kind:data(any) addr:0x020e6dac local
 @2153 kind:data(any) addr:0x020e6dc0 local
-BtlEnmParam_Group34 kind:data(any) addr:0x020e6dd8
-BtlEnmParam_Group36 kind:data(any) addr:0x020e6ddc
-BtlEnmParam_Group47 kind:data(any) addr:0x020e6de0
-BtlEnmParam_Group43 kind:data(any) addr:0x020e6de4
-BtlEnmParam_Group28 kind:data(any) addr:0x020e6de8
-BtlEnmParam_Group20 kind:data(any) addr:0x020e6dec
-BtlEnmParam_Group45 kind:data(any) addr:0x020e6df0
-BtlEnmParam_Group39 kind:data(any) addr:0x020e6df4
-BtlEnmParam_Group40 kind:data(any) addr:0x020e6df8
-BtlEnmParam_Group42 kind:data(any) addr:0x020e6dfc
-BtlEnmParam_Group35 kind:data(any) addr:0x020e6e00
-BtlEnmParam_Group48 kind:data(any) addr:0x020e6e04
-BtlEnmParam_Group54 kind:data(any) addr:0x020e6e08
-BtlEnmParam_Group50 kind:data(any) addr:0x020e6e0c
-BtlEnmParam_Group37 kind:data(any) addr:0x020e6e10
-BtlEnmParam_Group46 kind:data(any) addr:0x020e6e14
-BtlEnmParam_Group29 kind:data(any) addr:0x020e6e18
-BtlEnmParam_Group52 kind:data(any) addr:0x020e6e1c
-BtlEnmParam_Group38 kind:data(any) addr:0x020e6e20
-BtlEnmParam_Group59 kind:data(any) addr:0x020e6e24
-BtlEnmParam_Group33 kind:data(any) addr:0x020e6e28
-BtlEnmParam_Group14 kind:data(any) addr:0x020e6e30
-BtlEnmParam_Group41 kind:data(any) addr:0x020e6e38
-BtlEnmParam_Group32 kind:data(any) addr:0x020e6e40
-BtlEnmParam_Group26 kind:data(any) addr:0x020e6e48
-BtlEnmParam_Group00 kind:data(any) addr:0x020e6e50
-BtlEnmParam_Group04 kind:data(any) addr:0x020e6e58
-BtlEnmParam_Group27 kind:data(any) addr:0x020e6e60
-BtlEnmParam_Group03 kind:data(any) addr:0x020e6e68
-BtlEnmParam_Group55 kind:data(any) addr:0x020e6e74
-BtlEnmParam_Group58 kind:data(any) addr:0x020e6e80
-BtlEnmParam_Group15 kind:data(any) addr:0x020e6e8c
-BtlEnmParam_Group22 kind:data(any) addr:0x020e6e98
-BtlEnmParam_Group05 kind:data(any) addr:0x020e6ea4
-BtlEnmParam_Group44 kind:data(any) addr:0x020e6eb0
-BtlEnmParam_Group11 kind:data(any) addr:0x020e6ebc
-BtlEnmParam_Group23 kind:data(any) addr:0x020e6ec8
-BtlEnmParam_Group56 kind:data(any) addr:0x020e6ed4
-BtlEnmParam_Group13 kind:data(any) addr:0x020e6ee0
-BtlEnmParam_Group16 kind:data(any) addr:0x020e6eec
-BtlEnmParam_Group02 kind:data(any) addr:0x020e6ef8
-BtlEnmParam_Group57 kind:data(any) addr:0x020e6f04
-BtlEnmParam_Group07 kind:data(any) addr:0x020e6f10
-BtlEnmParam_Group12 kind:data(any) addr:0x020e6f20
-BtlEnmParam_Group24 kind:data(any) addr:0x020e6f30
-BtlEnmParam_Group25 kind:data(any) addr:0x020e6f40
-BtlEnmParam_Group10 kind:data(any) addr:0x020e6f50
-BtlEnmParam_Group06 kind:data(any) addr:0x020e6f60
-BtlEnmParam_Group49 kind:data(any) addr:0x020e6f70
-BtlEnmParam_Group51 kind:data(any) addr:0x020e6f84
-BtlEnmParam_Group18 kind:data(any) addr:0x020e6f98
-BtlEnmParam_Group08 kind:data(any) addr:0x020e6fac
-BtlEnmParam_Group31 kind:data(any) addr:0x020e6fc0
-BtlEnmParam_Group09 kind:data(any) addr:0x020e6fd4
-BtlEnmParam_Group30 kind:data(any) addr:0x020e6fec
-BtlEnmParam_Group19 kind:data(any) addr:0x020e7004
-BtlEnmParam_Group53 kind:data(any) addr:0x020e701c
-BtlEnmParam_Group17 kind:data(any) addr:0x020e7034
-BtlEnmParam_Group21 kind:data(any) addr:0x020e7050
-BtlEnmParam_Group01 kind:data(any) addr:0x020e707c
+BtlEnmParam_Group34 kind:data(any) addr:0x020e6dd8 local
+BtlEnmParam_Group36 kind:data(any) addr:0x020e6ddc local
+BtlEnmParam_Group47 kind:data(any) addr:0x020e6de0 local
+BtlEnmParam_Group43 kind:data(any) addr:0x020e6de4 local
+BtlEnmParam_Group28 kind:data(any) addr:0x020e6de8 local
+BtlEnmParam_Group20 kind:data(any) addr:0x020e6dec local
+BtlEnmParam_Group45 kind:data(any) addr:0x020e6df0 local
+BtlEnmParam_Group39 kind:data(any) addr:0x020e6df4 local
+BtlEnmParam_Group40 kind:data(any) addr:0x020e6df8 local
+BtlEnmParam_Group42 kind:data(any) addr:0x020e6dfc local
+BtlEnmParam_Group35 kind:data(any) addr:0x020e6e00 local
+BtlEnmParam_Group48 kind:data(any) addr:0x020e6e04 local
+BtlEnmParam_Group54 kind:data(any) addr:0x020e6e08 local
+BtlEnmParam_Group50 kind:data(any) addr:0x020e6e0c local
+BtlEnmParam_Group37 kind:data(any) addr:0x020e6e10 local
+BtlEnmParam_Group46 kind:data(any) addr:0x020e6e14 local
+BtlEnmParam_Group29 kind:data(any) addr:0x020e6e18 local
+BtlEnmParam_Group52 kind:data(any) addr:0x020e6e1c local
+BtlEnmParam_Group38 kind:data(any) addr:0x020e6e20 local
+BtlEnmParam_Group59 kind:data(any) addr:0x020e6e24 local
+BtlEnmParam_Group33 kind:data(any) addr:0x020e6e28 local
+BtlEnmParam_Group14 kind:data(any) addr:0x020e6e30 local
+BtlEnmParam_Group41 kind:data(any) addr:0x020e6e38 local
+BtlEnmParam_Group32 kind:data(any) addr:0x020e6e40 local
+BtlEnmParam_Group26 kind:data(any) addr:0x020e6e48 local
+BtlEnmParam_Group00 kind:data(any) addr:0x020e6e50 local
+BtlEnmParam_Group04 kind:data(any) addr:0x020e6e58 local
+BtlEnmParam_Group27 kind:data(any) addr:0x020e6e60 local
+BtlEnmParam_Group03 kind:data(any) addr:0x020e6e68 local
+BtlEnmParam_Group55 kind:data(any) addr:0x020e6e74 local
+BtlEnmParam_Group58 kind:data(any) addr:0x020e6e80 local
+BtlEnmParam_Group15 kind:data(any) addr:0x020e6e8c local
+BtlEnmParam_Group22 kind:data(any) addr:0x020e6e98 local
+BtlEnmParam_Group05 kind:data(any) addr:0x020e6ea4 local
+BtlEnmParam_Group44 kind:data(any) addr:0x020e6eb0 local
+BtlEnmParam_Group11 kind:data(any) addr:0x020e6ebc local
+BtlEnmParam_Group23 kind:data(any) addr:0x020e6ec8 local
+BtlEnmParam_Group56 kind:data(any) addr:0x020e6ed4 local
+BtlEnmParam_Group13 kind:data(any) addr:0x020e6ee0 local
+BtlEnmParam_Group16 kind:data(any) addr:0x020e6eec local
+BtlEnmParam_Group02 kind:data(any) addr:0x020e6ef8 local
+BtlEnmParam_Group57 kind:data(any) addr:0x020e6f04 local
+BtlEnmParam_Group07 kind:data(any) addr:0x020e6f10 local
+BtlEnmParam_Group12 kind:data(any) addr:0x020e6f20 local
+BtlEnmParam_Group24 kind:data(any) addr:0x020e6f30 local
+BtlEnmParam_Group25 kind:data(any) addr:0x020e6f40 local
+BtlEnmParam_Group10 kind:data(any) addr:0x020e6f50 local
+BtlEnmParam_Group06 kind:data(any) addr:0x020e6f60 local
+BtlEnmParam_Group49 kind:data(any) addr:0x020e6f70 local
+BtlEnmParam_Group51 kind:data(any) addr:0x020e6f84 local
+BtlEnmParam_Group18 kind:data(any) addr:0x020e6f98 local
+BtlEnmParam_Group08 kind:data(any) addr:0x020e6fac local
+BtlEnmParam_Group31 kind:data(any) addr:0x020e6fc0 local
+BtlEnmParam_Group09 kind:data(any) addr:0x020e6fd4 local
+BtlEnmParam_Group30 kind:data(any) addr:0x020e6fec local
+BtlEnmParam_Group19 kind:data(any) addr:0x020e7004 local
+BtlEnmParam_Group53 kind:data(any) addr:0x020e701c local
+BtlEnmParam_Group17 kind:data(any) addr:0x020e7034 local
+BtlEnmParam_Group21 kind:data(any) addr:0x020e7050 local
+BtlEnmParam_Group01 kind:data(any) addr:0x020e707c local
 BtlEnmParam_Table kind:data(any) addr:0x020e70ac
 BtlCollision_LayerLists kind:bss addr:0x020e71a0 local
 gBattle kind:bss addr:0x020e71b8

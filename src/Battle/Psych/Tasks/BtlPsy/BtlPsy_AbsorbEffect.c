@@ -11,21 +11,21 @@
 #include "Engine/Math/Random.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlAbsorbEffectArgs {
-    BattlePsychAbsorber* slots;
-    s32                  value;
-} BtlAbsorbEffectArgs; // Size: 0x8
+typedef struct BtlPsy_AbsorbEffect_Args {
+    /* 0x00 */ BattlePsychAbsorber* slots;
+    /* 0x04 */ s32                  value;
+} BtlPsy_AbsorbEffect_Args; // Size: 0x8
 
-typedef struct BtlAbsorbEffect {
+typedef struct BtlPsy_AbsorbEffect {
     /* 0x00 */ BattlePsychAbsorber* slots;
     /* 0x04 */ BattleSprite         sprite;
     /* 0x64 */ Vec                  position;
-} BtlAbsorbEffect; // Size: 0x70
+} BtlPsy_AbsorbEffect; // Size: 0x70
 
 static const TaskHandle Tsk_BtlPsy_AbsorbEffect;
 
 void BtlPsy_AbsorbEffect_CreateTask(BattlePsychAbsorber* slots, s32 value) {
-    BtlAbsorbEffectArgs args;
+    BtlPsy_AbsorbEffect_Args args;
 
     args.slots = slots;
     args.value = value;
@@ -34,13 +34,13 @@ void BtlPsy_AbsorbEffect_CreateTask(BattlePsychAbsorber* slots, s32 value) {
 
 // Nonmatching: temporary vector stack slots and register allocation differ.
 s32 BtlPsy_AbsorbEffect_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BtlAbsorbEffect* effect;
+    BtlPsy_AbsorbEffect* effect;
 
     switch (stage) {
         default:
         case 0: {
-            BtlAbsorbEffectArgs* arg = args;
-            BattleTouch*         touch;
+            BtlPsy_AbsorbEffect_Args* arg = args;
+            BattleTouch*              touch;
             effect = task->data;
             MI_CpuSet(effect, 0, sizeof(*effect));
             effect->slots      = arg->slots;
@@ -105,4 +105,4 @@ s32 BtlPsy_AbsorbEffect_RunTask(TaskPool* pool, Task* task, void* args, s32 stag
 }
 
 static const TaskHandle Tsk_BtlPsy_AbsorbEffect = {"Tsk_BtlPsy_AbsorbEffect", BtlPsy_AbsorbEffect_RunTask,
-                                                   sizeof(BtlAbsorbEffect)};
+                                                   sizeof(BtlPsy_AbsorbEffect)};

@@ -13,7 +13,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyIceHold {
+typedef struct BtlPsy_IceHold {
     /* 0x00 */ s32               state; // 0 = freeze in, 1 = held, 2 = breaking, 3 = thawing
     /* 0x04 */ BattlePsych*      effect;
     /* 0x08 */ BattleEnemyActor* unit;
@@ -22,7 +22,7 @@ typedef struct BtlPsyIceHold {
     /* 0x14 */ s32               frames;
     /* 0x18 */ BattleSprite      spriteA;
     /* 0x78 */ BattleSprite      spriteB;
-} BtlPsyIceHold; // Size: 0xD8
+} BtlPsy_IceHold; // Size: 0xD8
 
 /// Hold-type ice psych: two sprites are attached to the held actor, the first
 /// one plays the freeze-in animation while the second one trails behind.
@@ -48,7 +48,7 @@ s32 BtlPsy_IceHold_Start(BattlePsychStart* context, BattlePsych* effect) {
 // Nonmatching: register allocation in the particle block differs.
 static s32 BtlPsy_IceHold_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsychUnitArgs* arg = args;
-    BtlPsyIceHold*       self;
+    BtlPsy_IceHold*      self;
 
     switch (stage) {
         default:
@@ -67,7 +67,7 @@ static s32 BtlPsy_IceHold_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             BtlSe_PlayAtMainX(145, self->unit->actor.position.x);
             return 1;
         case 1: {
-            BtlPsyIceHold* self = task->data;
+            BtlPsy_IceHold* self = task->data;
             if (BtlPsyUtil_ShouldStop(self->effect) || (self->state == 2 && BtlPsyMgr_UseOnce(self->effect) == FALSE) ||
                 self->timer == 0)
             {
@@ -146,9 +146,9 @@ static s32 BtlPsy_IceHold_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             return 1;
         }
         case 2: {
-            BtlPsyIceHold* self = task->data;
-            s32            y    = (s16)(self->unit->actor.screenY - self->unit->actor.centerHeight);
-            s32            x    = self->unit->actor.screenX;
+            BtlPsy_IceHold* self = task->data;
+            s32             y    = (s16)(self->unit->actor.screenY - self->unit->actor.centerHeight);
+            s32             x    = self->unit->actor.screenX;
             BtlSprite_SetPosition(&self->spriteA, x, y);
             BtlSprite_SetPosition(&self->spriteB, x, y);
             BtlSprite_SetSortKey(&self->spriteA, 0x384000);
@@ -160,7 +160,7 @@ static s32 BtlPsy_IceHold_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             return 1;
         }
         case 3: {
-            BtlPsyIceHold* self = task->data;
+            BtlPsy_IceHold* self = task->data;
             BtlSprite_Release(&self->spriteA);
             BtlSprite_Release(&self->spriteB);
             return 1;
@@ -183,5 +183,4 @@ static BattleEnemyActor* BtlPsy_IceHold_GetRapidTappedUnit(void) {
     return unit;
 }
 
-static char             BtlPsy_IceHold_TaskName[20] = "Tsk_BtlPsy_IceHold";
-static const TaskHandle Tsk_BtlPsy_IceHold          = {BtlPsy_IceHold_TaskName, BtlPsy_IceHold_RunTask, sizeof(BtlPsyIceHold)};
+static const TaskHandle Tsk_BtlPsy_IceHold = {"Tsk_BtlPsy_IceHold", BtlPsy_IceHold_RunTask, sizeof(BtlPsy_IceHold)};

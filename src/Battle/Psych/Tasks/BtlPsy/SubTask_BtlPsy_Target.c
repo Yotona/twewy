@@ -13,8 +13,8 @@
 
 // List payload shared by target markers and psych target lookup helpers.
 typedef struct BtlPsyTargetArgs {
-    BattleList*  list;
-    BattleActor* actor;
+    /* 0x00 */ BattleList*  list;
+    /* 0x04 */ BattleActor* actor;
 } BtlPsyTargetArgs; // Size: 0x8
 
 typedef struct BtlPsyTarget {
@@ -91,12 +91,14 @@ void SubTask_BtlPsy_Target_ClearList(BattleList* list) {
 }
 
 void SubTask_BtlPsy_Target_Add(BattleList* list, BattleActor* actor) {
+#ifdef REGION_USA
     if (actor->flags & ACTOR_FLAG_DEFEATED) {
         return;
     }
     if (actor->flags & ACTOR_FLAG_INTANGIBLE) {
         return;
     }
+#endif
     SubTask_BtlPsy_Target_CreateTask(list, actor);
 }
 
@@ -106,6 +108,4 @@ void SubTask_BtlPsy_Target_Remove(BattleList* list, BattleActor* actor) {
     SubTsk_BtlPsy_Thunder_RemoveEntry(list, entry);
 }
 
-static char             SubTask_BtlPsy_Target_TaskName[24] = "SubTask_BtlPsy_Target";
-static const TaskHandle SubTask_BtlPsy_Target              = {SubTask_BtlPsy_Target_TaskName, SubTask_BtlPsy_Target_RunTask,
-                                                              sizeof(BtlPsyTarget)};
+static const TaskHandle SubTask_BtlPsy_Target = {"SubTask_BtlPsy_Target", SubTask_BtlPsy_Target_RunTask, sizeof(BtlPsyTarget)};

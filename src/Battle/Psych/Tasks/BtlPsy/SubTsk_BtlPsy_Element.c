@@ -54,11 +54,11 @@ typedef struct BtlPsyElement {
 } BtlPsyElement; // Size: 0xC4
 
 typedef struct BtlPsyElementKind {
-    s32 startSound;
-    s32 loopSound;
-    s32 hitSound;
-    s32 attackId;
-    s32 animation;
+    /* 0x00 */ s32 startSound;
+    /* 0x04 */ s32 loopSound;
+    /* 0x08 */ s32 hitSound;
+    /* 0x0C */ s32 attackId;
+    /* 0x10 */ s32 animation;
 } BtlPsyElementKind; // Size: 0x14
 
 static s32          SubTsk_BtlPsy_Element_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
@@ -69,9 +69,8 @@ static void         SubTsk_BtlPsy_Element_Bounce(BtlPsyElement* self);
 static void         SubTsk_BtlPsy_Element_Attack(BtlPsyElement* self);
 static BattleActor* SubTsk_BtlPsy_Element_FindNearestEnemy(BtlPsyElement* self);
 
-static char             SubTsk_BtlPsy_Element_TaskName[24] = "SubTsk_BtlPsy_Element";
-static const TaskHandle SubTsk_BtlPsy_Element              = {SubTsk_BtlPsy_Element_TaskName, SubTsk_BtlPsy_Element_RunTask,
-                                                              sizeof(BtlPsyElement)};
+static const TaskHandle SubTsk_BtlPsy_Element = {"SubTsk_BtlPsy_Element", SubTsk_BtlPsy_Element_RunTask,
+                                                 sizeof(BtlPsyElement)};
 
 static const BtlPsyElementKind SubTsk_BtlPsy_Element_Kinds[8] = {
     {  73, 74, 75, 349, 33},

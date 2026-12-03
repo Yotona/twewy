@@ -1,3 +1,4 @@
+    categories: Battle
     .text       start:0x02082e80 end:0x020d46f4 kind:code align:32
     .rodata     start:0x020d46f4 end:0x020e3c34 kind:rodata align:4
     .ctor       start:0x020e3c34 end:0x020e3c34 kind:rodata align:4
@@ -9,4 +10,1089 @@ src/Battle/Core/BtlSprite.c:
     .text       start:0x02082e80 end:0x020836f0
 
 src/Battle/Core/BtlActor.c:
+    complete
     .text       start:0x020836f0 end:0x02083ce0
+
+src/Battle/Core/BtlBgScript.c:
+    complete
+    .text       start:0x02083ce0 end:0x020841ec
+
+src/Battle/Core/BtlStage.c:
+    complete
+    .text       start:0x020841ec end:0x02084e54
+
+src/Battle/Core/BtlCollision.c:
+    complete
+    .text       start:0x02084e54 end:0x0208523c
+    .bss        start:0x020e7640 end:0x020e7658
+
+src/Battle/Core/BtlList.c:
+    complete
+    .text       start:0x0208523c end:0x020853ec
+
+src/Battle/Core/BtlDebug.c:
+    complete
+    .text       start:0x020853ec end:0x02085ac0
+
+src/Battle/Core/BtlAttackInfo.c:
+    complete
+    .rodata     start:0x020d46f4 end:0x020d59c0
+
+src/Battle/Core/BtlObsSpawn.c:
+    complete
+    .rodata     start:0x020d59c0 end:0x020d6f78
+    .data       start:0x020e3c40 end:0x020e3db0
+
+src/Battle/Core/BtlEnmOverlay.c:
+    complete
+    .rodata     start:0x020d6f78 end:0x020d7474
+
+src/Battle/Core/BtlSpriteDefault.c:
+    complete
+    .data       start:0x020e3db0 end:0x020e3ddc
+
+src/Battle/Core/BtlTouch.c:
+    .text       start:0x02085ac0 end:0x02086c1c
+    .rodata     start:0x020d7474 end:0x020d747c
+    .data       start:0x020e3ddc end:0x020e3df4
+
+src/Battle/Core/BtlObsMgr.c:
+    .text       start:0x02086c1c end:0x02087240
+    .rodata     start:0x020d747c end:0x020d7adc
+    .bss        start:0x020e7658 end:0x020e765c
+
+src/Battle/Core/BtlCmdQueue.c:
+    complete
+    .text       start:0x02087240 end:0x02087500
+
+src/Battle/Core/BtlCmdDeck.c:
+    complete
+    .text       start:0x02087500 end:0x02087bc8
+    .rodata     start:0x020d7adc end:0x020d7ae8
+
+src/Battle/Core/BtlAttackQueue.c:
+    complete
+    .text       start:0x02087bc8 end:0x02087dd0
+
+src/Battle/Core/BtlPlayerUtil.c:
+    .text       start:0x02087dd0 end:0x020884f4
+
+src/Battle/Core/BtlPsyInstant.c:
+    .text       start:0x020884f4 end:0x02088850
+    .data       start:0x020e3df4 end:0x020e3e3c
+
+src/Battle/Core/BtlSe.c:
+    complete
+    .text       start:0x02088850 end:0x02088918
+
+src/Battle/Core/BtlHit.c:
+    .text       start:0x02088918 end:0x0208adf0
+    .rodata     start:0x020d7ae8 end:0x020d7c98
+
+src/Battle/Core/BtlMgr.c:
+    .text       start:0x0208adf0 end:0x0208f520
+    .rodata     start:0x020d7c98 end:0x020d7db8
+    .data       start:0x020e3e3c end:0x020e3f94
+
+src/Battle/Tasks/BtlTch/BtlTch.c:
+    complete
+    .text       start:0x0208f520 end:0x0208f824
+    .rodata     start:0x020d7db8 end:0x020d7dd4
+    .data       start:0x020e3f94 end:0x020e3fa0
+
+src/Battle/Tasks/BtlTch/BtlTch_Click.c:
+    complete
+    .text       start:0x0208f824 end:0x0208f9a0
+    .rodata     start:0x020d7dd4 end:0x020d7df0
+    .data       start:0x020e3fa0 end:0x020e3fb4
+
+src/Battle/Tasks/BtlTch/BtlTch_Slash.c:
+    complete
+    .text       start:0x0208f9a0 end:0x0208fbf0
+    .rodata     start:0x020d7df0 end:0x020d7e0c
+    .data       start:0x020e3fb4 end:0x020e3fc8
+
+src/Battle/Tasks/BtlPlayer00.c:
+    .text       start:0x0208fbf0 end:0x020931ec
+    .rodata     start:0x020d7e0c end:0x020d8014
+    .data       start:0x020e3fc8 end:0x020e3fd8
+
+src/Battle/Tasks/BtlField/BtlField_RG.c:
+    complete
+    .text       start:0x020931ec end:0x02093bfc
+    .rodata     start:0x020d8014 end:0x020d8030
+    .data       start:0x020e3fd8 end:0x020e3fe8
+
+src/Battle/Tasks/BtlField/BtlField_UG.c:
+    complete
+    .text       start:0x02093bfc end:0x02094490
+    .rodata     start:0x020d8030 end:0x020d804c
+    .data       start:0x020e3fe8 end:0x020e3ff8
+
+src/Battle/Tasks/BtlField/BtlField_Fore.c:
+    .text       start:0x02094490 end:0x020949cc
+    .rodata     start:0x020d804c end:0x020d81d0
+    .data       start:0x020e3ff8 end:0x020e400c
+
+src/Battle/Tasks/BtlObs.c:
+    complete
+    .text       start:0x020949cc end:0x02094e88
+    .rodata     start:0x020d81d0 end:0x020d81ec
+    .data       start:0x020e400c end:0x020e4018
+
+src/Battle/Psych/Tasks/BtlBadge/BtlBadge_Special.c:
+    .text       start:0x02094e88 end:0x020952d0
+    .rodata     start:0x020d81ec end:0x020d8274
+    .data       start:0x020e4018 end:0x020e4030
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Tackle.c:
+    complete
+    .text       start:0x020952d0 end:0x020955ac
+    .rodata     start:0x020d8274 end:0x020d8290
+    .data       start:0x020e4030 end:0x020e4044
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Invisble_D.c:
+    complete
+    .text       start:0x020955ac end:0x0209592c
+    .rodata     start:0x020d8290 end:0x020d82bc
+    .data       start:0x020e4044 end:0x020e405c
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Sword_Slash_S.c:
+    complete
+    .text       start:0x0209592c end:0x02095bc0
+    .rodata     start:0x020d82bc end:0x020d82d8
+    .data       start:0x020e405c end:0x020e4078
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Sword_Smash_D.c:
+    complete
+    .text       start:0x02095bc0 end:0x020960ec
+    .rodata     start:0x020d82d8 end:0x020d82f4
+    .data       start:0x020e4078 end:0x020e4094
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Sword_Pierce_S.c:
+    complete
+    .text       start:0x020960ec end:0x02096328
+    .rodata     start:0x020d82f4 end:0x020d8310
+    .data       start:0x020e4094 end:0x020e40b0
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Sword_Rush_R.c:
+    complete
+    .text       start:0x02096328 end:0x02096514
+    .rodata     start:0x020d8310 end:0x020d832c
+    .data       start:0x020e40b0 end:0x020e40c8
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Sword_Spin_Z.c:
+    complete
+    .text       start:0x02096514 end:0x020966dc
+    .rodata     start:0x020d832c end:0x020d8348
+    .data       start:0x020e40c8 end:0x020e40e0
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Sword_Spin_M.c:
+    complete
+    .text       start:0x020966dc end:0x020968a8
+    .rodata     start:0x020d8348 end:0x020d8364
+    .data       start:0x020e40e0 end:0x020e40f8
+
+src/Battle/Tasks/BtlAura/BtlAura.c:
+    .text       start:0x020968a8 end:0x02097848
+    .rodata     start:0x020d8364 end:0x020d8390
+    .data       start:0x020e40f8 end:0x020e4104
+
+src/Battle/Tasks/BtlAura/BtlAuraSub.c:
+    .text       start:0x02097848 end:0x02097d50
+    .rodata     start:0x020d8390 end:0x020d83b4
+    .data       start:0x020e4104 end:0x020e4114
+
+src/Battle/Tasks/BtlCmd.c:
+    complete
+    .text       start:0x02097d50 end:0x02099434
+    .rodata     start:0x020d83b4 end:0x020d8460
+    .data       start:0x020e4114 end:0x020e4120
+
+src/Battle/Tasks/BtlBar/BtlBarHP.c:
+    .text       start:0x02099434 end:0x0209a1d0
+    .rodata     start:0x020d8460 end:0x020d847c
+    .data       start:0x020e4120 end:0x020e4130
+
+src/Battle/Tasks/BtlBar/BtlBarBS.c:
+    .text       start:0x0209a1d0 end:0x0209b3dc
+    .rodata     start:0x020d847c end:0x020d8498
+    .data       start:0x020e4130 end:0x020e4140
+
+src/Battle/Tasks/BtlTarget.c:
+    complete
+    .text       start:0x0209b3dc end:0x0209b730
+    .rodata     start:0x020d8498 end:0x020d84c4
+    .data       start:0x020e4140 end:0x020e4150
+
+src/Battle/Tasks/BtlPop/BtlPop_Num.c:
+    complete
+    .text       start:0x0209b730 end:0x0209bf60
+    .rodata     start:0x020d84c4 end:0x020d84e0
+    .data       start:0x020e4150 end:0x020e4160
+
+src/Battle/Tasks/BtlPop/BtlPop_Combo.c:
+    .text       start:0x0209bf60 end:0x0209c91c
+    .rodata     start:0x020d84e0 end:0x020d84fc
+    .data       start:0x020e4160 end:0x020e4174
+    .bss        start:0x020e765c end:0x020e7660
+
+src/Battle/Tasks/BtlPop/BtlPop_Rate.c:
+    complete
+    .text       start:0x0209c91c end:0x0209cd50
+    .rodata     start:0x020d84fc end:0x020d8588
+    .data       start:0x020e4174 end:0x020e4184
+
+src/Battle/Tasks/BtlPop/BtlPop_Message.c:
+    complete
+    .text       start:0x0209cd50 end:0x0209d0e0
+    .rodata     start:0x020d8588 end:0x020d85a4
+    .data       start:0x020e4184 end:0x020e4198
+
+src/Battle/Tasks/BtlPop/BtlPop_State.c:
+    complete
+    .text       start:0x0209d0e0 end:0x0209d3d4
+    .rodata     start:0x020d85a4 end:0x020d85e8
+    .data       start:0x020e4198 end:0x020e41ac
+
+src/Battle/Tasks/BtlPop/BtlPop_Star.c:
+    complete
+    .text       start:0x0209d3d4 end:0x0209d750
+    .rodata     start:0x020d85e8 end:0x020d8604
+    .data       start:0x020e41ac end:0x020e41bc
+
+src/Battle/Tasks/BtlPop/BtlPop_Tech.c:
+    complete
+    .text       start:0x0209d750 end:0x0209dbe4
+    .rodata     start:0x020d8604 end:0x020d8620
+    .data       start:0x020e41bc end:0x020e41cc
+
+src/Battle/Tasks/BtlInf/BtlInf_Star.c:
+    complete
+    .text       start:0x0209dbe4 end:0x0209df68
+    .rodata     start:0x020d8620 end:0x020d863c
+    .data       start:0x020e41cc end:0x020e41dc
+
+src/Battle/Tasks/BtlInf/BtlInf_Exp.c:
+    complete
+    .text       start:0x0209df68 end:0x0209e3a4
+    .rodata     start:0x020d863c end:0x020d8658
+    .data       start:0x020e41dc end:0x020e41ec
+
+src/Battle/Tasks/BtlInf/BtlInf_Auto.c:
+    complete
+    .text       start:0x0209e3a4 end:0x0209e4ec
+    .rodata     start:0x020d8658 end:0x020d8674
+    .data       start:0x020e41ec end:0x020e41fc
+
+src/Battle/Tasks/BtlInf/BtlInf_Timer.c:
+    .text       start:0x0209e4ec end:0x0209e994
+    .rodata     start:0x020d8674 end:0x020d8690
+    .data       start:0x020e41fc end:0x020e4210
+
+src/Battle/Tasks/BtlSandstorm.c:
+    .text       start:0x0209e994 end:0x0209ee1c
+    .rodata     start:0x020d8690 end:0x020d86b4
+    .data       start:0x020e4210 end:0x020e4244
+
+src/Battle/Tasks/BtlEff/BtlEff.c:
+    complete
+    .text       start:0x0209ee1c end:0x0209f15c
+    .rodata     start:0x020d86b4 end:0x020d88d8
+    .data       start:0x020e4244 end:0x020e4250
+
+src/Battle/Tasks/BtlEff/BtlEff_Hit.c:
+    complete
+    .text       start:0x0209f15c end:0x0209f4e0
+    .rodata     start:0x020d88d8 end:0x020d8afc
+    .data       start:0x020e4250 end:0x020e4260
+
+src/Battle/Tasks/BtlEff/BtlEff_Sword.c:
+    complete
+    .text       start:0x0209f4e0 end:0x0209f708
+    .rodata     start:0x020d8afc end:0x020d8b68
+    .data       start:0x020e4260 end:0x020e4274
+
+src/Battle/Tasks/BtlEff/BtlEff_Dead.c:
+    .text       start:0x0209f708 end:0x0209fb68
+    .rodata     start:0x020d8b68 end:0x020d8b8c
+    .data       start:0x020e4274 end:0x020e4284
+
+src/Battle/Tasks/BtlEff/BtlEff_Warp.c:
+    complete
+    .text       start:0x0209fb68 end:0x0209fe8c
+    .rodata     start:0x020d8b8c end:0x020d8bb8
+    .data       start:0x020e4284 end:0x020e4294
+
+src/Battle/Tasks/BtlEff/BtlEff_Splash.c:
+    complete
+    .text       start:0x0209fe8c end:0x020a0410
+    .rodata     start:0x020d8bb8 end:0x020d8bd4
+    .data       start:0x020e4294 end:0x020e42a8
+
+src/Battle/Tasks/BtlEff/BtlEff_Star.c:
+    .text       start:0x020a0410 end:0x020a0958
+    .rodata     start:0x020d8bd4 end:0x020d8c00
+    .data       start:0x020e42a8 end:0x020e42b8
+
+src/Battle/Tasks/BtlEff/BtlEff_LvUp.c:
+    complete
+    .text       start:0x020a0958 end:0x020a0cd4
+    .rodata     start:0x020d8c00 end:0x020d8c2c
+    .data       start:0x020e42b8 end:0x020e42c8
+
+src/Battle/Tasks/BtlPhase/BtlReady.c:
+    .text       start:0x020a0cd4 end:0x020a15d0
+    .rodata     start:0x020d8c2c end:0x020d8cd8
+    .data       start:0x020e42c8 end:0x020e42d8
+
+src/Battle/Tasks/BtlPhase/BtlWin.c:
+    .text       start:0x020a15d0 end:0x020a1ddc
+    .rodata     start:0x020d8cd8 end:0x020d8cf4
+    .data       start:0x020e42d8 end:0x020e42e4
+
+src/Battle/Tasks/BtlPhase/BtlOver.c:
+    .text       start:0x020a1ddc end:0x020a27d4
+    .rodata     start:0x020d8cf4 end:0x020d8d10
+    .data       start:0x020e42e4 end:0x020e42f4
+
+src/Battle/Tasks/BtlPhase/BtlPause.c:
+    .text       start:0x020a27d4 end:0x020a2bec
+    .rodata     start:0x020d8d10 end:0x020d8d2c
+    .data       start:0x020e42f4 end:0x020e4304
+
+src/Battle/Tasks/BtlDbg.c:
+    complete
+    .text       start:0x020a2bec end:0x020a3150
+    .rodata     start:0x020d8d2c end:0x020d8d48
+    .data       start:0x020e4304 end:0x020e4310
+    .bss        start:0x020e7660 end:0x020e7664
+
+src/Battle/Tasks/BtlInf/BtlInf_ShowVal.c:
+    .text       start:0x020a3150 end:0x020a36d4
+    .rodata     start:0x020d8d48 end:0x020d8d64
+    .data       start:0x020e4310 end:0x020e4324
+
+src/Battle/Tasks/BtlField/BtlFieldScript_RG.c:
+    complete
+    .rodata     start:0x020d8d64 end:0x020d9f48
+    .data       start:0x020e4324 end:0x020e43cc
+
+src/Battle/Tasks/BtlField/BtlFieldScript_UG.c:
+    complete
+    .rodata     start:0x020d9f48 end:0x020d9fc4
+    .data       start:0x020e43cc end:0x020e43d8
+
+src/Battle/Tasks/BtlField/BtlFieldDef_RG.c:
+    complete
+    .rodata     start:0x020d9fc4 end:0x020da5d4
+    .data       start:0x020e43d8 end:0x020e46b8
+
+src/Battle/Tasks/BtlField/BtlFieldDef_UG.c:
+    complete
+    .rodata     start:0x020da5d4 end:0x020dac00
+    .data       start:0x020e46b8 end:0x020e49b8
+
+src/Battle/Psych/BtlAbility.c:
+    .text       start:0x020a36d4 end:0x020a3b60
+    .rodata     start:0x020dac00 end:0x020dac14
+    .data       start:0x020e49b8 end:0x020e49e8
+
+src/Battle/Psych/BtlPsyAnim.c:
+    .text       start:0x020a3b60 end:0x020a3ca0
+    .rodata     start:0x020dac14 end:0x020dc504
+    .data       start:0x020e49e8 end:0x020e4d28
+
+src/Battle/Psych/BtlBadgeMgr.c:
+    complete
+    .text       start:0x020a3ca0 end:0x020a4250
+
+src/Battle/Psych/BtlBadgeActor.c:
+    .text       start:0x020a4250 end:0x020a5054
+    .rodata     start:0x020dc504 end:0x020dc6f0
+    .data       start:0x020e4d28 end:0x020e4d70
+
+src/Battle/Psych/BtlPsyTrail.c:
+    .text       start:0x020a5054 end:0x020a54a4
+
+src/Battle/Psych/BtlCameraShake.c:
+    complete
+    .text       start:0x020a54a4 end:0x020a5610
+
+src/Battle/Psych/BtlMic.c:
+    .text       start:0x020a5610 end:0x020a5870
+    .rodata     start:0x020dc6f0 end:0x020dc6fc
+    .data       start:0x020e4d70 end:0x020e4d7c
+
+src/Battle/Psych/BtlPsyMgr.c:
+    .text       start:0x020a5870 end:0x020a6344
+    .rodata     start:0x020dc6fc end:0x020dca38
+    .data       start:0x020e4d7c end:0x020e4d90
+
+src/Battle/Psych/BtlPsyUtil.c:
+    .text       start:0x020a6344 end:0x020a726c
+    .rodata     start:0x020dca38 end:0x020dca98
+
+src/Battle/Psych/Tasks/BtlBadge/BtlBadge.c:
+    .text       start:0x020a726c end:0x020a74d8
+    .rodata     start:0x020dca98 end:0x020dcaa4
+    .data       start:0x020e4d90 end:0x020e4da0
+
+src/Battle/Psych/Tasks/BtlBadge/BtlBadge_ConditionBoot.c:
+    .text       start:0x020a74d8 end:0x020a77cc
+    .rodata     start:0x020dcaa4 end:0x020dcab0
+    .data       start:0x020e4da0 end:0x020e4dbc
+
+src/Battle/Psych/Tasks/BtlBadge/BtlBadge_ExecEffect.c:
+    .text       start:0x020a77cc end:0x020a7b88
+    .rodata     start:0x020dcab0 end:0x020dcabc
+    .data       start:0x020e4dbc end:0x020e4dd4
+
+src/Battle/Psych/Tasks/BtlBadge/BtlBadge_Gauge.c:
+    .text       start:0x020a7b88 end:0x020a80f0
+    .rodata     start:0x020dcabc end:0x020dcac8
+    .data       start:0x020e4dd4 end:0x020e4de8
+
+src/Battle/Psych/Tasks/BtlBadge/BtlBadge_RankingEffect.c:
+    .text       start:0x020a80f0 end:0x020a83b0
+    .rodata     start:0x020dcac8 end:0x020dcad4
+    .data       start:0x020e4de8 end:0x020e4e04
+
+src/Battle/Psych/Tasks/BtlBadge/BtlBadge_Stock.c:
+    .text       start:0x020a83b0 end:0x020a8848
+    .rodata     start:0x020dcad4 end:0x020dcae0
+    .data       start:0x020e4e04 end:0x020e4e18
+
+src/Battle/Psych/Tasks/BtlBadge/BtlBadge_TimeBoot.c:
+    .text       start:0x020a8848 end:0x020a8c60
+    .rodata     start:0x020dcae0 end:0x020dcaec
+    .data       start:0x020e4e18 end:0x020e4e30
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_FldShake.c:
+    complete
+    .text       start:0x020a8c60 end:0x020a8df0
+    .rodata     start:0x020dcaec end:0x020dcb04
+    .data       start:0x020e4e30 end:0x020e4e58
+
+src/Battle/Psych/Tasks/BtlPsy/CmnTsk_BtlPsy_Anm.c:
+    complete
+    .text       start:0x020a8df0 end:0x020a93bc
+    .rodata     start:0x020dcb04 end:0x020dcb10
+    .data       start:0x020e4e58 end:0x020e4e6c
+
+src/Battle/Psych/Tasks/BtlPsy/CmnTsk_BtlPsy_EffBrilliant.c:
+    complete
+    .text       start:0x020a93bc end:0x020a9674
+    .rodata     start:0x020dcb10 end:0x020dcb1c
+    .data       start:0x020e4e6c end:0x020e4e88
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_AbsorbEffect.c:
+    .text       start:0x020a9674 end:0x020a9a20
+    .rodata     start:0x020dcb1c end:0x020dcb28
+    .data       start:0x020e4e88 end:0x020e4ea0
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_FireChild.c:
+    complete
+    .text       start:0x020a9a20 end:0x020a9d78
+    .rodata     start:0x020dcb28 end:0x020dcb34
+    .data       start:0x020e4ea0 end:0x020e4eb8
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_FireStorm_P.c:
+    complete
+    .text       start:0x020a9d78 end:0x020a9fa0
+    .rodata     start:0x020dcb34 end:0x020dcb40
+    .data       start:0x020e4eb8 end:0x020e4ed4
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_FireWave_D.c:
+    .text       start:0x020a9fa0 end:0x020aa408
+    .rodata     start:0x020dcb40 end:0x020dcb74
+    .data       start:0x020e4ed4 end:0x020e4eec
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_BadgeFormation_A.c:
+    complete
+    .text       start:0x020aa408 end:0x020aa874
+    .rodata     start:0x020dcb74 end:0x020dcb80
+    .data       start:0x020e4eec end:0x020e4f08
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_Barrier.c:
+    .text       start:0x020aa874 end:0x020aafcc
+    .rodata     start:0x020dcb80 end:0x020dcb9c
+    .data       start:0x020e4f08 end:0x020e4f20
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Barrier.c:
+    complete
+    .text       start:0x020aafcc end:0x020ab21c
+    .rodata     start:0x020dcb9c end:0x020dcba8
+    .data       start:0x020e4f20 end:0x020e4f34
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_BlackHoll.c:
+    .text       start:0x020ab21c end:0x020ab70c
+    .rodata     start:0x020dcba8 end:0x020dcbb4
+    .data       start:0x020e4f34 end:0x020e4f4c
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_BlackHoll.c:
+    complete
+    .text       start:0x020ab70c end:0x020ab8a4
+    .rodata     start:0x020dcbb4 end:0x020dcbc0
+    .data       start:0x020e4f4c end:0x020e4f64
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_BlackHoll_Z.c:
+    complete
+    .text       start:0x020ab8a4 end:0x020aba6c
+    .rodata     start:0x020dcbc0 end:0x020dcbcc
+    .data       start:0x020e4f64 end:0x020e4f7c
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_Bomb.c:
+    complete
+    .text       start:0x020aba6c end:0x020abd40
+    .rodata     start:0x020dcbcc end:0x020dcbe4
+    .data       start:0x020e4f7c end:0x020e4f90
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_FireWorks.c:
+    complete
+    .text       start:0x020abd40 end:0x020ac07c
+    .rodata     start:0x020dcbe4 end:0x020dcbf0
+    .data       start:0x020e4f90 end:0x020e4fa8
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_ObsBomb.c:
+    complete
+    .text       start:0x020ac07c end:0x020ac378
+    .rodata     start:0x020dcbf0 end:0x020dcbfc
+    .data       start:0x020e4fa8 end:0x020e4fc0
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_PsychoBomb.c:
+    .text       start:0x020ac378 end:0x020ac734
+    .rodata     start:0x020dcbfc end:0x020dcc08
+    .data       start:0x020e4fc0 end:0x020e4fdc
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_FireWorks_P.c:
+    complete
+    .text       start:0x020ac734 end:0x020ac8b4
+    .rodata     start:0x020dcc08 end:0x020dcc14
+    .data       start:0x020e4fdc end:0x020e4ff4
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_ObjectBomb_S.c:
+    complete
+    .text       start:0x020ac8b4 end:0x020aca3c
+    .rodata     start:0x020dcc14 end:0x020dcc20
+    .data       start:0x020e4ff4 end:0x020e500c
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_PsychoBomb_T.c:
+    .text       start:0x020aca3c end:0x020acb7c
+    .rodata     start:0x020dcc20 end:0x020dcc2c
+    .data       start:0x020e500c end:0x020e5024
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_ChargeLaser_P.c:
+    .text       start:0x020acb7c end:0x020ad24c
+    .rodata     start:0x020dcc2c end:0x020dcc38
+    .data       start:0x020e5024 end:0x020e5040
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Blur.c:
+    complete
+    .text       start:0x020ad24c end:0x020ad418
+    .rodata     start:0x020dcc38 end:0x020dcc54
+    .data       start:0x020e5040 end:0x020e5050
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_DragAttack_Effect.c:
+    .text       start:0x020ad418 end:0x020ad7c8
+    .rodata     start:0x020dcc54 end:0x020dcc60
+    .data       start:0x020e5050 end:0x020e5070
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_Spark.c:
+    .text       start:0x020ad7c8 end:0x020adc68
+    .rodata     start:0x020dcc60 end:0x020dcc6c
+    .data       start:0x020e5070 end:0x020e5084
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_ElementK.c:
+    complete
+    .text       start:0x020adc68 end:0x020ae3cc
+    .rodata     start:0x020dcc6c end:0x020dcc78
+    .data       start:0x020e5084 end:0x020e509c
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_ElementR.c:
+    complete
+    .text       start:0x020ae3cc end:0x020ae95c
+    .rodata     start:0x020dcc78 end:0x020dcc84
+    .data       start:0x020e509c end:0x020e50b4
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_Element.c:
+    .text       start:0x020ae95c end:0x020af7c8
+    .rodata     start:0x020dcc84 end:0x020dcd30
+    .data       start:0x020e50b4 end:0x020e50cc
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Element_S.c:
+    .text       start:0x020af7c8 end:0x020af964
+    .rodata     start:0x020dcd30 end:0x020dcd3c
+    .data       start:0x020e50cc end:0x020e50e4
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Element_T.c:
+    .text       start:0x020af964 end:0x020afad8
+    .rodata     start:0x020dcd3c end:0x020dcd48
+    .data       start:0x020e50e4 end:0x020e50fc
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Element_Z.c:
+    complete
+    .text       start:0x020afad8 end:0x020afca4
+    .rodata     start:0x020dcd48 end:0x020dcd54
+    .data       start:0x020e50fc end:0x020e5114
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_ElementBind.c:
+    .text       start:0x020afca4 end:0x020b00ac
+    .rodata     start:0x020dcd54 end:0x020dcd84
+    .data       start:0x020e5114 end:0x020e512c
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_Snow.c:
+    complete
+    .text       start:0x020b00ac end:0x020b0338
+    .rodata     start:0x020dcd84 end:0x020dcd90
+    .data       start:0x020e512c end:0x020e5140
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_IceBind.c:
+    complete
+    .text       start:0x020b0338 end:0x020b05a0
+    .rodata     start:0x020dcd90 end:0x020dcd9c
+    .data       start:0x020e5140 end:0x020e5154
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_RockBind.c:
+    .text       start:0x020b05a0 end:0x020b06d0
+    .rodata     start:0x020dcd9c end:0x020dcda8
+    .data       start:0x020e5154 end:0x020e5168
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_EnemyAirFlow.c:
+    complete
+    .text       start:0x020b06d0 end:0x020b0b00
+    .rodata     start:0x020dcda8 end:0x020dcdb4
+    .data       start:0x020e5168 end:0x020e5184
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_PsychoQuake_K.c:
+    complete
+    .text       start:0x020b0b00 end:0x020b105c
+    .rodata     start:0x020dcdb4 end:0x020dcdc0
+    .data       start:0x020e5184 end:0x020e51a0
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_PsychoTyphoon_M.c:
+    complete
+    .text       start:0x020b105c end:0x020b121c
+    .rodata     start:0x020dcdc0 end:0x020dcdcc
+    .data       start:0x020e51a0 end:0x020e51bc
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_FireHold.c:
+    complete
+    .text       start:0x020b121c end:0x020b1620
+    .rodata     start:0x020dcdcc end:0x020dcdd8
+    .data       start:0x020e51bc end:0x020e51d0
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_IceHold.c:
+    .text       start:0x020b1620 end:0x020b1b24
+    .rodata     start:0x020dcdd8 end:0x020dcde4
+    .data       start:0x020e51d0 end:0x020e51e4
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_OpticalHold.c:
+    complete
+    .text       start:0x020b1b24 end:0x020b21e8
+    .rodata     start:0x020dcde4 end:0x020dcdf0
+    .data       start:0x020e51e4 end:0x020e51fc
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_IcePillar_S.c:
+    complete
+    .text       start:0x020b21e8 end:0x020b251c
+    .rodata     start:0x020dcdf0 end:0x020dce08
+    .data       start:0x020e51fc end:0x020e5218
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_IcePillar_R.c:
+    complete
+    .text       start:0x020b251c end:0x020b2c58
+    .rodata     start:0x020dce08 end:0x020dce20
+    .data       start:0x020e5218 end:0x020e5230
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_IcePillar_S.c:
+    complete
+    .text       start:0x020b2c58 end:0x020b2e74
+    .rodata     start:0x020dce20 end:0x020dce38
+    .data       start:0x020e5230 end:0x020e5248
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_Lime_T.c:
+    .text       start:0x020b2e74 end:0x020b3364
+    .rodata     start:0x020dce38 end:0x020dce44
+    .data       start:0x020e5248 end:0x020e5260
+
+src/Battle/Psych/Tasks/BtlPsy/SubTask_BtlPsy_Target.c:
+    complete
+    .text       start:0x020b3364 end:0x020b3570
+    .rodata     start:0x020dce44 end:0x020dce50
+    .data       start:0x020e5260 end:0x020e5278
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_Thunder.c:
+    complete
+    .text       start:0x020b3570 end:0x020b37a4
+    .rodata     start:0x020dce50 end:0x020dce5c
+    .data       start:0x020e5278 end:0x020e5290
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_LockOnThunder_D.c:
+    complete
+    .text       start:0x020b37a4 end:0x020b3ee0
+    .rodata     start:0x020dce5c end:0x020dce68
+    .data       start:0x020e5290 end:0x020e52ac
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_LockOnThunder_P.c:
+    complete
+    .text       start:0x020b3ee0 end:0x020b42c8
+    .rodata     start:0x020dce68 end:0x020dce74
+    .data       start:0x020e52ac end:0x020e52c8
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_LockOnThunder_T.c:
+    complete
+    .text       start:0x020b42c8 end:0x020b4568
+    .rodata     start:0x020dce74 end:0x020dce80
+    .data       start:0x020e52c8 end:0x020e52e4
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_BrokenMeteor.c:
+    complete
+    .text       start:0x020b4568 end:0x020b47d4
+    .rodata     start:0x020dce80 end:0x020dce8c
+    .data       start:0x020e52e4 end:0x020e5300
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_PsychoFall_T.c:
+    complete
+    .text       start:0x020b47d4 end:0x020b4d1c
+    .rodata     start:0x020dce8c end:0x020dcf00
+    .data       start:0x020e5300 end:0x020e531c
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_PsychoFall_T.c:
+    complete
+    .text       start:0x020b4d1c end:0x020b5080
+    .rodata     start:0x020dcf00 end:0x020dcf0c
+    .data       start:0x020e531c end:0x020e5334
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_PsychoFall_Z.c:
+    complete
+    .text       start:0x020b5080 end:0x020b534c
+    .rodata     start:0x020dcf0c end:0x020dcf18
+    .data       start:0x020e5334 end:0x020e534c
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_Psycho_T.c:
+    complete
+    .text       start:0x020b534c end:0x020b589c
+    .rodata     start:0x020dcf18 end:0x020dcf50
+    .data       start:0x020e534c end:0x020e5364
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Psycho_D.c:
+    .text       start:0x020b589c end:0x020b6274
+    .rodata     start:0x020dcf50 end:0x020dcf5c
+    .data       start:0x020e5364 end:0x020e5378
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Psycho_S.c:
+    complete
+    .text       start:0x020b6274 end:0x020b6494
+    .rodata     start:0x020dcf5c end:0x020dcf68
+    .data       start:0x020e5378 end:0x020e538c
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Psycho_T.c:
+    complete
+    .text       start:0x020b6494 end:0x020b6888
+    .rodata     start:0x020dcf68 end:0x020dcf74
+    .data       start:0x020e538c end:0x020e53a0
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Heal.c:
+    .text       start:0x020b6888 end:0x020b6e98
+    .rodata     start:0x020dcf74 end:0x020dcfc0
+    .data       start:0x020e53a0 end:0x020e53bc
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Blur_.c:
+    complete
+    .text       start:0x020b6e98 end:0x020b7040
+    .rodata     start:0x020dcfc0 end:0x020dcfdc
+    .data       start:0x020e53bc end:0x020e53cc
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_ShockWave_Body.c:
+    .text       start:0x020b7040 end:0x020b8114
+    .rodata     start:0x020dcfdc end:0x020dd2dc
+    .data       start:0x020e53cc end:0x020e53e8
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_BoomerangShot_S.c:
+    complete
+    .text       start:0x020b8114 end:0x020b84bc
+    .rodata     start:0x020dd2dc end:0x020dd300
+    .data       start:0x020e53e8 end:0x020e5404
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_BoomerangShot_T.c:
+    complete
+    .text       start:0x020b84bc end:0x020b88b8
+    .rodata     start:0x020dd300 end:0x020dd324
+    .data       start:0x020e5404 end:0x020e5420
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_BurstShot_T.c:
+    complete
+    .text       start:0x020b88b8 end:0x020b8cc0
+    .rodata     start:0x020dd324 end:0x020dd380
+    .data       start:0x020e5420 end:0x020e5438
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_StraightShot_S.c:
+    .text       start:0x020b8cc0 end:0x020b913c
+    .rodata     start:0x020dd380 end:0x020dd404
+    .data       start:0x020e5438 end:0x020e5454
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_StraightShot_T.c:
+    complete
+    .text       start:0x020b913c end:0x020b9380
+    .rodata     start:0x020dd404 end:0x020dd4d8
+    .data       start:0x020e5454 end:0x020e5470
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_SlashThunder.c:
+    .text       start:0x020b9380 end:0x020b99d8
+    .rodata     start:0x020dd4d8 end:0x020dd534
+    .data       start:0x020e5470 end:0x020e548c
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_LineThunder_S.c:
+    .text       start:0x020b99d8 end:0x020b9d58
+    .data       start:0x020e548c end:0x020e54a8
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_Psychithunder_T.c:
+    complete
+    .text       start:0x020b9d58 end:0x020ba100
+    .rodata     start:0x020dd534 end:0x020dd54c
+    .data       start:0x020e54a8 end:0x020e54c4
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_Speaker.c:
+    .text       start:0x020ba100 end:0x020ba5ac
+    .rodata     start:0x020dd54c end:0x020dd6a8
+    .data       start:0x020e54c4 end:0x020e54dc
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_VoiceShock.c:
+    complete
+    .text       start:0x020ba5ac end:0x020ba808
+    .rodata     start:0x020dd6a8 end:0x020dd6b4
+    .data       start:0x020e54dc end:0x020e54f8
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_StreetLive.c:
+    complete
+    .text       start:0x020ba808 end:0x020babe8
+    .rodata     start:0x020dd6b4 end:0x020dd6e8
+    .data       start:0x020e54f8 end:0x020e5510
+
+src/Battle/Psych/Tasks/BtlPsy/SubTsk_BtlPsy_PsychoTerritory_S.c:
+    .text       start:0x020babe8 end:0x020baf78
+    .rodata     start:0x020dd6e8 end:0x020dd6f4
+    .data       start:0x020e5510 end:0x020e5530
+
+src/Battle/Psych/Tasks/BtlPsy/BtlPsy_PsychoTerritory_S.c:
+    .text       start:0x020baf78 end:0x020bb118
+    .rodata     start:0x020dd6f4 end:0x020dd8a0
+    .data       start:0x020e5530 end:0x020e5550
+
+src/Battle/Tasks/BtlPrizeItem.c:
+    .text       start:0x020bb118 end:0x020bc588
+    .rodata     start:0x020dd8a0 end:0x020dd8e4
+    .data       start:0x020e5550 end:0x020e5584
+    .bss        start:0x020e7664 end:0x020e7668
+
+src/Battle/Tasks/BtlFeat/BtlFeat_SplashEnm.c:
+    .text       start:0x020bc588 end:0x020bcc08
+    .rodata     start:0x020dd8e4 end:0x020dd900
+    .data       start:0x020e5584 end:0x020e55b4
+
+src/Battle/Tasks/BtlFeat/BtlFeat_SplashBg.c:
+    .text       start:0x020bcc08 end:0x020bd38c
+    .rodata     start:0x020dd900 end:0x020ddc54
+    .data       start:0x020e55b4 end:0x020e5620
+
+src/Battle/Tasks/BtlFeat/BtlFeat_EnmSavePos.c:
+    complete
+    .text       start:0x020bd38c end:0x020bd6c8
+    .data       start:0x020e5620 end:0x020e5634
+    .bss        start:0x020e7668 end:0x020e7674
+
+src/Battle/Tasks/BtlCutIn/BtlSpecial.c:
+    complete
+    .rodata     start:0x020ddc54 end:0x020ddcbc
+    .data       start:0x020e5634 end:0x020e57ec
+
+src/Battle/Tasks/BtlCutIn/BtlCutIn00.c:
+    complete
+    .text       start:0x020bd6c8 end:0x020bec28
+    .rodata     start:0x020ddcbc end:0x020ddd68
+    .data       start:0x020e57ec end:0x020e57fc
+    .bss        start:0x020e7674 end:0x020e7678
+
+src/Battle/Tasks/BtlCutIn/BtlCutIn01.c:
+    .text       start:0x020bec28 end:0x020c00a0
+    .rodata     start:0x020ddd68 end:0x020dde5c
+    .data       start:0x020e57fc end:0x020e5848
+
+src/Battle/Tasks/BtlCutIn/BtlCutIn02.c:
+    .text       start:0x020c00a0 end:0x020c1730
+    .rodata     start:0x020dde5c end:0x020ddf84
+    .data       start:0x020e5848 end:0x020e5894
+
+src/Battle/Tasks/BtlCutIn/BtlActSp00.c:
+    .text       start:0x020c1730 end:0x020c2550
+    .rodata     start:0x020ddf84 end:0x020ddff4
+    .data       start:0x020e5894 end:0x020e58a4
+    .bss        start:0x020e7678 end:0x020e7684
+
+src/Battle/Enemy/BtlEnmMgr.c:
+    .text       start:0x020c2550 end:0x020c46d4
+    .rodata     start:0x020ddff4 end:0x020e0bcc
+    .data       start:0x020e58a4 end:0x020e6e70
+    .bss        start:0x020e7684 end:0x020e76a4
+
+src/Battle/Enemy/BtlBoss.c:
+    complete
+    .rodata     start:0x020e0bcc end:0x020e0bf4
+    .data       start:0x020e6e70 end:0x020e6ee0
+
+src/Battle/Enemy/BtlEnmAi.c:
+    .text       start:0x020c46d4 end:0x020c7898
+    .rodata     start:0x020e0bf4 end:0x020e0ed0
+    .bss        start:0x020e76a4 end:0x020e76f4
+
+src/Battle/Enemy/BtlEnmGroup.c:
+    complete
+    .rodata     start:0x020e0ed0 end:0x020e0f10
+    .data       start:0x020e6ee0 end:0x020e6fe8
+
+src/Battle/Enemy/Tasks/BossExp1.c:
+    .text       start:0x020c7898 end:0x020c9970
+    .rodata     start:0x020e0f10 end:0x020e104c
+    .data       start:0x020e6fe8 end:0x020e7014
+    .bss        start:0x020e76f4 end:0x020e77c4
+
+src/Battle/Enemy/Tasks/BtlEff_SideMove.c:
+    complete
+    .text       start:0x020c9970 end:0x020c9bdc
+    .rodata     start:0x020e104c end:0x020e1068
+    .data       start:0x020e7014 end:0x020e7024
+
+src/Battle/Enemy/Tasks/BtlEnmAura/btlEnmAura.c:
+    .text       start:0x020c9bdc end:0x020cab70
+    .rodata     start:0x020e1068 end:0x020e109c
+    .data       start:0x020e7024 end:0x020e7050
+    .bss        start:0x020e77c4 end:0x020e77e0
+
+src/Battle/Enemy/Tasks/BtlEnmAura/BtlEnmAuraSub.c:
+    .text       start:0x020cab70 end:0x020cb14c
+    .rodata     start:0x020e109c end:0x020e10c0
+    .data       start:0x020e7050 end:0x020e7064
+
+src/Battle/Enemy/Tasks/BtlEnm004_Blink.c:
+    complete
+    .text       start:0x020cb14c end:0x020cb5f0
+    .rodata     start:0x020e10c0 end:0x020e10dc
+    .data       start:0x020e7064 end:0x020e707c
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Blossom.c:
+    .text       start:0x020cb5f0 end:0x020cdbbc
+    .rodata     start:0x020e10dc end:0x020e10e8
+    .data       start:0x020e707c end:0x020e7094
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Blur.c:
+    complete
+    .text       start:0x020cdbbc end:0x020cde50
+    .rodata     start:0x020e10e8 end:0x020e10f4
+    .data       start:0x020e7094 end:0x020e70a8
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Charge.c:
+    complete
+    .text       start:0x020cde50 end:0x020ce33c
+    .rodata     start:0x020e10f4 end:0x020e1100
+    .data       start:0x020e70a8 end:0x020e70c0
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Eff.c:
+    complete
+    .text       start:0x020ce33c end:0x020ce864
+    .rodata     start:0x020e1100 end:0x020e1114
+    .data       start:0x020e70c0 end:0x020e70f4
+    .bss        start:0x020e77e0 end:0x020e7800
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Focus.c:
+    .text       start:0x020ce864 end:0x020cf140
+    .rodata     start:0x020e1114 end:0x020e1120
+    .data       start:0x020e70f4 end:0x020e710c
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Generator.c:
+    .text       start:0x020cf140 end:0x020cf814
+    .rodata     start:0x020e1120 end:0x020e112c
+    .data       start:0x020e710c end:0x020e7128
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Homing.c:
+    complete
+    .text       start:0x020cf814 end:0x020cfce4
+    .rodata     start:0x020e112c end:0x020e1138
+    .data       start:0x020e7128 end:0x020e7140
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_MachineGun.c:
+    complete
+    .text       start:0x020cfce4 end:0x020d03a4
+    .rodata     start:0x020e1138 end:0x020e1144
+    .data       start:0x020e7140 end:0x020e715c
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Option.c:
+    complete
+    .text       start:0x020d03a4 end:0x020d09e0
+    .rodata     start:0x020e1144 end:0x020e1150
+    .data       start:0x020e715c end:0x020e7174
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_RapidSlow.c:
+    complete
+    .text       start:0x020d09e0 end:0x020d0c70
+    .rodata     start:0x020e1150 end:0x020e115c
+    .data       start:0x020e7174 end:0x020e7190
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_LaserSub.c:
+    .text       start:0x020d0c70 end:0x020d16f0
+    .rodata     start:0x020e115c end:0x020e1168
+    .data       start:0x020e7190 end:0x020e71a8
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_RootSub.c:
+    complete
+    .text       start:0x020d16f0 end:0x020d1a00
+    .rodata     start:0x020e1168 end:0x020e1174
+    .data       start:0x020e71a8 end:0x020e71c0
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_RootLaser.c:
+    .text       start:0x020d1a00 end:0x020d23b4
+    .rodata     start:0x020e1174 end:0x020e1180
+    .data       start:0x020e71c0 end:0x020e71dc
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Single.c:
+    .text       start:0x020d23b4 end:0x020d28b0
+    .rodata     start:0x020e1180 end:0x020e118c
+    .data       start:0x020e71dc end:0x020e71f4
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Spiral.c:
+    complete
+    .text       start:0x020d28b0 end:0x020d2ce4
+    .rodata     start:0x020e118c end:0x020e1198
+    .data       start:0x020e71f4 end:0x020e720c
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_SplitChild.c:
+    complete
+    .text       start:0x020d2ce4 end:0x020d3088
+    .rodata     start:0x020e1198 end:0x020e11a4
+    .data       start:0x020e720c end:0x020e7228
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Split.c:
+    complete
+    .text       start:0x020d3088 end:0x020d3478
+    .rodata     start:0x020e11a4 end:0x020e11b0
+    .data       start:0x020e7228 end:0x020e7240
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_Wave.c:
+    complete
+    .text       start:0x020d3478 end:0x020d38b8
+    .rodata     start:0x020e11b0 end:0x020e11bc
+    .data       start:0x020e7240 end:0x020e7254
+
+src/Battle/Enemy/Tasks/BtlEnmShot/BtlEnmShot_WindMill.c:
+    complete
+    .text       start:0x020d38b8 end:0x020d3bc4
+    .rodata     start:0x020e11bc end:0x020e11c8
+    .data       start:0x020e7254 end:0x020e726c
+
+src/Battle/Enemy/BtlEnmAnim.c:
+    .text       start:0x020d3bc4 end:0x020d46f4
+
+src/Battle/Enemy/BtlEnmParam.c:
+    complete
+    .rodata     start:0x020e11c8 end:0x020e3c34
+    .data       start:0x020e726c end:0x020e7640

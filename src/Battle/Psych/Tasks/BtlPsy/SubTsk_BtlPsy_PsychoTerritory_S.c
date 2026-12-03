@@ -17,10 +17,10 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsyPsychoTerritoryArgs {
-    BattlePsych* effect;
-    s32          x;
-    s32          y;
-    s32          angle;
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ s32          x;
+    /* 0x08 */ s32          y;
+    /* 0x0C */ s32          angle;
 } BtlPsyPsychoTerritoryArgs; // Size: 0x10
 
 typedef struct BtlPsyPsychoTerritory {

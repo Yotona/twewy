@@ -4,6 +4,7 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
+#include "Engine/File/BinMgr.h"
 
 typedef struct BtlEnm010RG {
     /* 0x000 */ BattleEnemyActor base;
@@ -114,5 +115,24 @@ s32  func_ov011_02128718(BattleEnemyActor* owner);
 s32  func_ov011_02128c44(BattleEnemyActor* owner);
 
 s32 _s32_div_f(s32 dividend, s32 divisor);
+
+/// Sprite file of the noise's range effect.
+extern const BinIdentifier data_ov011_0212bdd8;
+/// Sprite file of the noise's shot effect.
+extern const BinIdentifier data_ov011_0212be48;
+/// Sprite file of the noise's tattoo effect.
+extern const BinIdentifier data_ov011_0212be50;
+/// Motion sprite files, one per variant (base, a, b, c): idle/damage, laser, turn, rush out, move, tattoo, breath,
+/// move rush, sword and rush in.
+extern const BinIdentifier data_ov011_0212be28[4];
+extern const BinIdentifier data_ov011_0212be58[4];
+extern const BinIdentifier data_ov011_0212be78[4];
+extern const BinIdentifier data_ov011_0212be98[4];
+extern const BinIdentifier data_ov011_0212beb8[4];
+extern const BinIdentifier data_ov011_0212bed8[4];
+extern const BinIdentifier data_ov011_0212bef8[4];
+extern const BinIdentifier data_ov011_0212bf18[4];
+extern const BinIdentifier data_ov011_0212bf38[4];
+extern const BinIdentifier data_ov011_0212bf58[4];
 
 #endif /* TWEWY_BATTLE_ENEMY_BTLENM_BTLENM010_H */

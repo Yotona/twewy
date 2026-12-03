@@ -210,10 +210,10 @@ void BtlFeat02_SetStateTable(BtlFeat02* feat, s32 (**cbTable)(BtlFeat02*)) {
 }
 
 void BtlFeat02_ReleasePhaseResources(BtlFeat02* feat) {
-    func_0200d954(0, 2);
-    func_0200d954(0, 3);
-    func_0200d954(1, 2);
-    func_0200d954(1, 3);
+    ScreenMapper_UnbindLayer(0, 2);
+    ScreenMapper_UnbindLayer(0, 3);
+    ScreenMapper_UnbindLayer(1, 2);
+    ScreenMapper_UnbindLayer(1, 3);
 
     if (feat->mainPalette != NULL) {
         PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
@@ -259,10 +259,10 @@ void BtlFeat02_ReleasePhaseResources(BtlFeat02* feat) {
 }
 
 void BtlFeat02_ReleaseAllResources(BtlFeat02* feat) {
-    func_0200d954(0, 2);
-    func_0200d954(0, 3);
-    func_0200d954(1, 2);
-    func_0200d954(1, 3);
+    ScreenMapper_UnbindLayer(0, 2);
+    ScreenMapper_UnbindLayer(0, 3);
+    ScreenMapper_UnbindLayer(1, 2);
+    ScreenMapper_UnbindLayer(1, 3);
 
     if (feat->mainPalette != NULL) {
         PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
@@ -574,7 +574,7 @@ s32 BtlFeat02_Step_LoadPhase1Resources(BtlFeat02* feat) {
     func_0200d1d8((ScreenMapEntry*)&feat->unk_32C, 1, 3, 0, &feat->unk_360, 1, 1);
     func_0200d1d8((ScreenMapEntry*)&feat->unk_2B4, 0, 2, 0, &feat->unk_36C, 1, 2);
 
-    func_0200d954(0, 3);
+    ScreenMapper_UnbindLayer(0, 3);
 
     func_0200d858((ScreenMapEntry*)&feat->unk_2DC, 1, 0, 0);
     func_0200d858((ScreenMapEntry*)&feat->unk_32C, 1, 0, 0);
@@ -701,7 +701,7 @@ s32 func_ov004_020eed18(BtlFeat02* feat, u16 arg1) {
     feat->unk_36C               = (void*)(feat->rapidFrameSubPackData->buffer + 4);
     func_0200d1d8((ScreenMapEntry*)&feat->unk_2DC, 1, 2, 0, feat + 0x354, 1, 1);
     func_0200d1d8((ScreenMapEntry*)&feat->unk_2B4, 0, 2, 0, feat + 0x36C, 1, 1);
-    func_0200d954(0, 3);
+    ScreenMapper_UnbindLayer(0, 3);
     func_0200d858((ScreenMapEntry*)&feat->unk_2DC, 1, 0, 0);
     func_0200d858((ScreenMapEntry*)&feat->unk_32C, 1, 0, 0);
     func_0200d858((ScreenMapEntry*)&feat->unk_2B4, 1, 0, 0);
@@ -849,7 +849,7 @@ s32 BtlFeat02_Step_LoadFinalPhaseResources(BtlFeat02* feat) {
     func_0200d1d8((ScreenMapEntry*)&feat->unk_2DC, 1, 2, 0, &feat->unk_354, 1, 1);
     func_0200d1d8((ScreenMapEntry*)&feat->unk_32C, 1, 3, 0, &feat->unk_360, 1, 2);
     func_0200d1d8((ScreenMapEntry*)&feat->unk_2B4, 0, 2, 0, &feat->unk_36C, 1, 1);
-    func_0200d954(0, 3);
+    ScreenMapper_UnbindLayer(0, 3);
     func_0200d858((ScreenMapEntry*)&feat->unk_2DC, 1, 0, 0);
     func_0200d858((ScreenMapEntry*)&feat->unk_32C, 1, 1, 0);
     func_0200d858((ScreenMapEntry*)&feat->unk_2B4, 1, 0, 0);

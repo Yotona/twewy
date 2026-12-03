@@ -41,6 +41,7 @@ void BtlPop_Num_Spawn(s32 engine, s32 value, BattleActor* actor, s32 element);
  */
 void BtlPop_Num_SpawnDamage(s32 engine, s32 value, BattleActor* actor);
 
+#ifdef REGION_USA
 /**
  * @brief Spawns the light puck damage-rate popup over the player (main screen) or the partner (sub screen)
  *
@@ -49,6 +50,17 @@ void BtlPop_Num_SpawnDamage(s32 engine, s32 value, BattleActor* actor);
  * @param engine The screen to show it on (DISPLAY_MAIN or DISPLAY_SUB)
  */
 void BtlPop_Rate_Spawn(s32 engine);
+#else
+/**
+ * @brief Spawns the light puck damage-rate popup over the player (main screen) or the partner (sub screen)
+ *
+ * Only spawns when the rate is 200% or more.
+ *
+ * @param engine The screen to show it on (DISPLAY_MAIN or DISPLAY_SUB)
+ * @param rate   The damage rate to show, in percent
+ */
+void BtlPop_Rate_Spawn(s32 engine, s16 rate);
+#endif
 
 /**
  * @brief Spawns a message popup

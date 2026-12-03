@@ -6893,8 +6893,8 @@ void func_ov038_0208287c(GrpCheckBg* bg, GrpCheckBgParams* params) {
 
 void func_ov038_02082e44(GrpCheckBg* bg) {
     if (bg->screenRes == NULL) {
-        func_0200d954(bg->params.unk_00, bg->params.unk_04);
-        func_0200d954(bg->params.unk_00, bg->params.unk_08);
+        ScreenMapper_UnbindLayer(bg->params.unk_00, bg->params.unk_04);
+        ScreenMapper_UnbindLayer(bg->params.unk_00, bg->params.unk_08);
     }
     PaletteMgr_ReleaseResource(g_PaletteManagers[bg->params.unk_00], bg->paletteRes);
     BgResMgr_ReleaseChar(g_BgResourceManagers[bg->params.unk_00], bg->charRes1);

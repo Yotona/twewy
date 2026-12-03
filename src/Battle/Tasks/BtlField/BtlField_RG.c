@@ -1,3 +1,5 @@
+#include "Battle/BattleRegion.h"
+
 #include "Battle/Core/BtlBgScript.h"
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
@@ -153,8 +155,10 @@ static void BtlField_RG_EaseCamera(BattleStage* camera) {
     } else if (camera->viewY > I2F(408)) {
         camera->viewY = I2F(408);
     }
+#ifdef REGION_USA
     camera->viewX += camera->shakeX;
     camera->viewY += camera->shakeY + camera->shakeZ;
+#endif
 }
 
 /// Scrolls the floor strips (and the third strip) to the camera's view position.
@@ -254,14 +258,14 @@ static s32 BtlField_RG_Release(TaskPool* pool, Task* task, void* args) {
     BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], state->charResA);
     BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], state->charResB);
     PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_SUB], state->palette);
-    func_0200d954(1, 1);
-    func_0200d954(1, 2);
+    ScreenMapper_UnbindLayer(1, 1);
+    ScreenMapper_UnbindLayer(1, 2);
     BtlBgScript_Release(&state->bgScript);
     if (state->extraChars) {
         BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], state->extraChars);
     }
     if (state->hasExtra) {
-        func_0200d954(1, 0);
+        ScreenMapper_UnbindLayer(1, 0);
     }
     DatMgr_ReleaseData(state->data);
     state->stage->flags &= ~BATTLE_STAGE_FLAG_BG_IN_USE;

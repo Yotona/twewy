@@ -7,15 +7,15 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlBarrierChargeArgs {
-    BattlePsychBarrierSpawn spawn;
-    s32                     automatic;
-} BtlBarrierChargeArgs; // Size: 0x10
+typedef struct BtlPsy_Barrier_Args {
+    /* 0x00 */ BattlePsychBarrierSpawn spawn;
+    /* 0x0C */ s32                     automatic;
+} BtlPsy_Barrier_Args; // Size: 0x10
 
-typedef struct BtlBarrierCharge {
-    BtlBarrierChargeArgs args;
-    s32                  timer;
-} BtlBarrierCharge; // Size: 0x14
+typedef struct BtlPsy_Barrier {
+    /* 0x00 */ BtlPsy_Barrier_Args args;
+    /* 0x10 */ s32                 timer;
+} BtlPsy_Barrier; // Size: 0x14
 
 static const TaskHandle Tsk_BtlPsy_Barrier;
 static s32 BtlPsy_Barrier_StartKind(BattlePsychStart* context, BattlePsych* effect, s32 automatic, s32 mode, s32 kind);
@@ -46,20 +46,20 @@ static s32 BtlPsy_Barrier_StartKind(BattlePsychStart* context, BattlePsych* effe
             return 0;
         }
     }
-    BtlBarrierChargeArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Barrier.taskName);
-    arg->spawn.effect         = effect;
-    arg->automatic            = automatic;
-    arg->spawn.mode           = mode;
-    arg->spawn.kind           = kind;
-    context->handle           = &Tsk_BtlPsy_Barrier;
-    context->arg              = arg;
-    context->post             = NULL;
+    BtlPsy_Barrier_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Barrier.taskName);
+    arg->spawn.effect        = effect;
+    arg->automatic           = automatic;
+    arg->spawn.mode          = mode;
+    arg->spawn.kind          = kind;
+    context->handle          = &Tsk_BtlPsy_Barrier;
+    context->arg             = arg;
+    context->post            = NULL;
     return 1;
 }
 
 static s32 BtlPsy_Barrier_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BtlBarrierChargeArgs* arg = args;
-    BtlBarrierCharge*     charge;
+    BtlPsy_Barrier_Args* arg = args;
+    BtlPsy_Barrier*      charge;
 
     switch (stage) {
         default:
@@ -78,7 +78,7 @@ static s32 BtlPsy_Barrier_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             }
             return 1;
         case 1: {
-            BtlBarrierCharge* charge = task->data;
+            BtlPsy_Barrier* charge = task->data;
             BtlPsyUtil_GetPlayer();
             BattleTouch* touch = BtlPsyUtil_GetTouch();
             BtlPsyMgr_StartUseFlash(charge->args.spawn.effect);
@@ -104,5 +104,4 @@ static s32 BtlPsy_Barrier_RunTask(TaskPool* pool, Task* task, void* args, s32 st
     }
 }
 
-static char             BtlPsy_Barrier_TaskName[20] = "Tsk_BtlPsy_Barrier";
-static const TaskHandle Tsk_BtlPsy_Barrier = {BtlPsy_Barrier_TaskName, BtlPsy_Barrier_RunTask, sizeof(BtlBarrierCharge)};
+static const TaskHandle Tsk_BtlPsy_Barrier = {"Tsk_BtlPsy_Barrier", BtlPsy_Barrier_RunTask, sizeof(BtlPsy_Barrier)};

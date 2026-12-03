@@ -79,7 +79,9 @@ static s32 BtlPop_Rate_Init(TaskPool* pool, Task* task, void* args) {
     s32              z;
 
     MI_CpuSet(rate, 0, sizeof(*rate));
-    rate->rate          = params->rate;
+#ifdef REGION_USA
+    rate->rate = params->rate;
+#endif
     rate->x             = params->x;
     rate->y             = params->y;
     z                   = params->z;
@@ -151,6 +153,7 @@ static s32 BtlPop_Rate_Render(TaskPool* pool, Task* task, void* args) {
 static s32 BtlPop_Rate_Release(TaskPool* pool, Task* task, void* args) {
     BtlPop_Rate* rate = task->data;
 
+#ifdef REGION_USA
     if (rate->sprite.sprite.bits_0_1 == DISPLAY_MAIN) {
         if (rate->rate == gBattle->shownRateMain) {
             gBattle->shownRateMain = 0;
@@ -160,6 +163,7 @@ static s32 BtlPop_Rate_Release(TaskPool* pool, Task* task, void* args) {
             gBattle->shownRateSub = 0;
         }
     }
+#endif
     BtlSprite_Release(&rate->sprite);
     BtlSprite_Release(&rate->tensSprite);
     return 1;
@@ -179,6 +183,7 @@ static s32 BtlPop_Rate_RunTask(TaskPool* pool, Task* task, void* args, s32 stage
     }
 }
 
+#ifdef REGION_USA
 void BtlPop_Rate_Spawn(s32 engine) {
     BtlPop_RateArgs params;
     s16             rate          = gBattle->auraRate;
@@ -208,3 +213,23 @@ void BtlPop_Rate_Spawn(s32 engine) {
         }
     }
 }
+#else
+void BtlPop_Rate_Spawn(s32 engine, s16 rate) {
+    BtlPop_RateArgs params;
+
+    if (rate >= 200) {
+        params.engine = engine;
+        params.rate   = rate;
+        if (engine == DISPLAY_MAIN) {
+            params.x = gBattle->player->position.x;
+            params.y = gBattle->player->position.y;
+            params.z = gBattle->player->position.z - I2F(32);
+        } else {
+            params.x = gBattle->partner->position.x;
+            params.y = gBattle->partner->position.y;
+            params.z = gBattle->partner->position.z - I2F(32);
+        }
+        EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlPop_Rate, NULL, 0, NULL, &params);
+    }
+}
+#endif

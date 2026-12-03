@@ -139,4 +139,5 @@ static s32 SubTsk_BtlPsy_FireChild_RunTask(TaskPool* pool, Task* task, void* arg
     }
 }
 
-static const TaskHandle SubTsk_BtlPsy_FireChild = {"SubTsk_BtlPsy_FireChild", SubTsk_BtlPsy_FireChild_RunTask, 0x98};
+static const TaskHandle SubTsk_BtlPsy_FireChild = {"SubTsk_BtlPsy_FireChild", SubTsk_BtlPsy_FireChild_RunTask,
+                                                   sizeof(BtlPsyFireChild)};

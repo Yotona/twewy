@@ -10,7 +10,7 @@
 
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlBadgeExecEffect {
+typedef struct BtlBadge_ExecEffect {
     /* 0x000 */ BattleBadgeActor* actor;
     union {
         struct {
@@ -21,19 +21,19 @@ typedef struct BtlBadgeExecEffect {
 
         /* 0x004 */ BattleSprite sprites[3];
     };
-} BtlBadgeExecEffect; // Size: 0x124
+} BtlBadge_ExecEffect; // Size: 0x124
 
-typedef struct BtlBadgeExecEffectArgs {
+typedef struct BtlBadge_ExecEffect_Args {
     /* 0x0 */ BattleBadgeActor* actor;
-} BtlBadgeExecEffectArgs; // Size: 0x4
+} BtlBadge_ExecEffect_Args; // Size: 0x4
 
 static s32 BtlBadge_ExecEffect_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_BtlBadge_ExecEffect = {"Tsk_BtlBadge_ExecEffect", BtlBadge_ExecEffect_RunTask,
-                                                   sizeof(BtlBadgeExecEffect)};
+                                                   sizeof(BtlBadge_ExecEffect)};
 
 void BtlBadge_ExecEffect_Spawn(BattleBadgeActor* actor) {
-    BtlBadgeExecEffectArgs args;
+    BtlBadge_ExecEffect_Args args;
 
     args.actor = actor;
     EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlBadge_ExecEffect, NULL, 0, NULL, &args);
@@ -44,7 +44,7 @@ static s32 BtlBadge_ExecEffect_RunTask(TaskPool* pool, Task* task, void* args, s
     switch (stage) {
         default:
         case 0: {
-            BtlBadgeExecEffect*   self = task->data;
+            BtlBadge_ExecEffect*  self = task->data;
             BattleSpriteAnimation anim;
 
             MI_CpuSet(self, 0, sizeof(*self));
@@ -74,7 +74,7 @@ static s32 BtlBadge_ExecEffect_RunTask(TaskPool* pool, Task* task, void* args, s
             return 1;
         }
         case 1: {
-            BtlBadgeExecEffect* self = task->data;
+            BtlBadge_ExecEffect* self = task->data;
 
             if (gBattle->specialFreeze || (gBattle->flags & (BATTLE_FLAG_SPECIAL | BATTLE_FLAG_FEAT)) ||
                 (gBattle->flags & BATTLE_FLAG_ACTORS_FROZEN))
@@ -97,9 +97,9 @@ static s32 BtlBadge_ExecEffect_RunTask(TaskPool* pool, Task* task, void* args, s
             return 1;
         }
         case 2: {
-            BtlBadgeExecEffect* self = task->data;
-            s32                 posY;
-            s32                 posX;
+            BtlBadge_ExecEffect* self = task->data;
+            s32                  posY;
+            s32                  posX;
 
             if (BtlDebug_GetSetting(BTL_DEBUG_SETTING_MODE) == BTL_DEBUG_MODE_PLAYER_ONLY) {
                 return 1;
@@ -136,7 +136,7 @@ static s32 BtlBadge_ExecEffect_RunTask(TaskPool* pool, Task* task, void* args, s
             return 1;
         }
         case 3: {
-            BtlBadgeExecEffect* self = task->data;
+            BtlBadge_ExecEffect* self = task->data;
 
             for (s32 i = 0; i < 3; i++) {
                 BtlSprite_Release(&self->sprites[i]);

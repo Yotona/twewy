@@ -38,26 +38,23 @@ func_ov012_02127634 kind:function(arm,size=0x2c) addr:0x02127634 local
 func_ov012_02127660 kind:function(arm,size=0x2c) addr:0x02127660 local
 func_ov012_0212768c kind:function(arm,size=0x124) addr:0x0212768c local
 func_ov012_021277b0 kind:function(arm,size=0x8c) addr:0x021277b0 local
-data_ov012_0212783c kind:data(any) addr:0x0212783c
-data_ov012_02127844 kind:data(any) addr:0x02127844
-data_ov012_02127854 kind:data(any) addr:0x02127854
-data_ov012_02127864 kind:data(any) addr:0x02127864
-data_ov012_02127874 kind:data(any) addr:0x02127874
-data_ov012_02127884 kind:data(any) addr:0x02127884
-data_ov012_02127894 kind:data(any) addr:0x02127894
-data_ov012_0212789c kind:data(any) addr:0x0212789c
-data_ov012_021278a4 kind:data(any) addr:0x021278a4
-data_ov012_021278ac kind:data(any) addr:0x021278ac
-data_ov012_021278b4 kind:data(any) addr:0x021278b4
+data_ov012_0212783c kind:data(any) addr:0x0212783c local
+data_ov012_02127844 kind:data(any) addr:0x02127844 local
+data_ov012_02127854 kind:data(any) addr:0x02127854 local
+data_ov012_02127864 kind:data(any) addr:0x02127864 local
+data_ov012_02127874 kind:data(any) addr:0x02127874 local
+data_ov012_02127884 kind:data(any) addr:0x02127884 local
+data_ov012_02127894 kind:data(any) addr:0x02127894 local
+data_ov012_021278b4 kind:data(any) addr:0x021278b4 local
 Tsk_BtlEnm014_Eff kind:data(any) addr:0x02127934
 Tsk_BtlEnm014_RG kind:data(any) addr:0x02127940
 data_ov012_0212794c kind:data(any) addr:0x0212794c local
 Tsk_BtlEnm014_UG kind:data(any) addr:0x0212795c
 data_ov012_02127980 kind:data(any) addr:0x02127980
-data_ov012_02127990 kind:data(any) addr:0x02127990
-data_ov012_021279ac kind:data(any) addr:0x021279ac
-data_ov012_021279c8 kind:data(any) addr:0x021279c8
-data_ov012_021279e4 kind:data(any) addr:0x021279e4
+data_ov012_02127990 kind:data(any) addr:0x02127990 local
+data_ov012_021279ac kind:data(any) addr:0x021279ac local
+data_ov012_021279c8 kind:data(any) addr:0x021279c8 local
+data_ov012_021279e4 kind:data(any) addr:0x021279e4 local
 @1461 kind:data(any) addr:0x02127a00 local
 @1470 kind:data(any) addr:0x02127a14 local
 @1470 kind:data(any) addr:0x02127a28 local

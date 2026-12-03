@@ -65,8 +65,7 @@ static s32 BtlPsy_PsychoTerritory_S_RunTask(TaskPool* pool, Task* task, void* ar
     }
 }
 
-static char             BtlPsy_PsychoTerritory_S_TaskName[32] = "Tsk_BtlPsy_PsychoTerritory_S";
-static const TaskHandle Tsk_BtlPsy_PsychoTerritory_S    = {BtlPsy_PsychoTerritory_S_TaskName, BtlPsy_PsychoTerritory_S_RunTask,
+static const TaskHandle Tsk_BtlPsy_PsychoTerritory_S    = {"Tsk_BtlPsy_PsychoTerritory_S", BtlPsy_PsychoTerritory_S_RunTask,
                                                            sizeof(BattlePsychTimer)};
 const BtlPrizeLookup    BtlPrizeItem_VariantRecords[13] = {
     {66, 17},

@@ -27,7 +27,7 @@ typedef struct BtlPsyShockWaveKind {
     /* 0x18 */ s32 spawnSound;      // played while spawning child waves
 } BtlPsyShockWaveKind;              // Size: 0x1C
 
-typedef struct BtlPsyShockWaveBody {
+typedef struct BtlPsy_ShockWave_Body {
     /* 0x00 */ BattlePsych*   effect;
     /* 0x04 */ s32            kind;
     /* 0x08 */ s32            x;
@@ -50,24 +50,23 @@ typedef struct BtlPsyShockWaveBody {
     /* 0xB4 */ s32            firstTick;
     /* 0xB8 */ u8             trailIndex;
     /* 0xB9 */ u8             pad_B9[3];
-} BtlPsyShockWaveBody; // Size: 0xBC
+} BtlPsy_ShockWave_Body; // Size: 0xBC
 
 static const BtlPsyShockWaveKind BtlPsy_ShockWave_Body_Kinds[27];
 
-static void BtlPsy_ShockWave_Body_UpdateSprite(BtlPsyShockWaveBody* self);
-static void BtlPsy_ShockWave_Body_Move(BtlPsyShockWaveBody* self);
-static s32  BtlPsy_ShockWave_Body_IsOnScreen(BtlPsyShockWaveBody* self);
-static s32  BtlPsy_ShockWave_Body_Attack(BtlPsyShockWaveBody* self);
-static void BtlPsy_ShockWave_Body_SteerToTap(BtlPsyShockWaveBody* self);
-static void BtlPsy_ShockWave_Body_SteerToSlash(BtlPsyShockWaveBody* self);
-static s32  BtlPsy_ShockWave_Body_Split(BtlPsyShockWaveBody* self);
-static void BtlPsy_ShockWave_Body_UpdateBoomerang(BtlPsyShockWaveBody* self);
-static s32  BtlPsy_ShockWave_Body_ShrinkOverRange(BtlPsyShockWaveBody* self);
-static s32  BtlPsy_ShockWave_Body_ShrinkNearRange(BtlPsyShockWaveBody* self);
+static void BtlPsy_ShockWave_Body_UpdateSprite(BtlPsy_ShockWave_Body* self);
+static void BtlPsy_ShockWave_Body_Move(BtlPsy_ShockWave_Body* self);
+static s32  BtlPsy_ShockWave_Body_IsOnScreen(BtlPsy_ShockWave_Body* self);
+static s32  BtlPsy_ShockWave_Body_Attack(BtlPsy_ShockWave_Body* self);
+static void BtlPsy_ShockWave_Body_SteerToTap(BtlPsy_ShockWave_Body* self);
+static void BtlPsy_ShockWave_Body_SteerToSlash(BtlPsy_ShockWave_Body* self);
+static s32  BtlPsy_ShockWave_Body_Split(BtlPsy_ShockWave_Body* self);
+static void BtlPsy_ShockWave_Body_UpdateBoomerang(BtlPsy_ShockWave_Body* self);
+static s32  BtlPsy_ShockWave_Body_ShrinkOverRange(BtlPsy_ShockWave_Body* self);
+static s32  BtlPsy_ShockWave_Body_ShrinkNearRange(BtlPsy_ShockWave_Body* self);
 
-static char             BtlPsy_ShockWave_Body_TaskName[28] = "Tsk_BtlPsy_ShockWave_Body";
-static const TaskHandle Tsk_BtlPsy_ShockWave_Body          = {BtlPsy_ShockWave_Body_TaskName, BtlPsy_ShockWave_Body_RunTask,
-                                                              sizeof(BtlPsyShockWaveBody)};
+static const TaskHandle Tsk_BtlPsy_ShockWave_Body = {"Tsk_BtlPsy_ShockWave_Body", BtlPsy_ShockWave_Body_RunTask,
+                                                     sizeof(BtlPsy_ShockWave_Body)};
 
 s32 BtlPsy_ShockWave_Body_CreateTask(BattlePsychShockWaveArgs* args) {
     return BtlPsyUtil_CreateTask(&Tsk_BtlPsy_ShockWave_Body, args);
@@ -104,7 +103,7 @@ u32 BtlPsy_ShockWave_Body_ClampAngle(u32 angle, u32 limit) {
 
 s32 BtlPsy_ShockWave_Body_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsychShockWaveArgs* arg = args;
-    BtlPsyShockWaveBody*      self;
+    BtlPsy_ShockWave_Body*    self;
     s32                       animation;
     u16                       angle;
 
@@ -326,14 +325,14 @@ s32 BtlPsy_ShockWave_Body_RunTask(TaskPool* pool, Task* task, void* args, s32 st
     }
 }
 
-static void BtlPsy_ShockWave_Body_UpdateSprite(BtlPsyShockWaveBody* self) {
+static void BtlPsy_ShockWave_Body_UpdateSprite(BtlPsy_ShockWave_Body* self) {
     if (SpriteMgr_IsAnimationFinished(&self->sprite.sprite)) {
         BtlPsyAnim_SetAnim(&self->sprite, self->animation, 0);
     }
     BtlSprite_Update(&self->sprite);
 }
 
-static void BtlPsy_ShockWave_Body_Move(BtlPsyShockWaveBody* self) {
+static void BtlPsy_ShockWave_Body_Move(BtlPsy_ShockWave_Body* self) {
     self->x += FX_Mul(self->speed, COS2(FX_SinCosTable_, self->angle));
     self->y += FX_Mul(self->speed, SIN2(FX_SinCosTable_, self->angle));
     self->distance += self->speed;
@@ -341,7 +340,7 @@ static void BtlPsy_ShockWave_Body_Move(BtlPsyShockWaveBody* self) {
 }
 
 // Nonmatching: the off-screen test is if-converted and its `return 1` tails are not merged.
-static s32 BtlPsy_ShockWave_Body_IsOnScreen(BtlPsyShockWaveBody* self) {
+static s32 BtlPsy_ShockWave_Body_IsOnScreen(BtlPsy_ShockWave_Body* self) {
     s32 x = BtlStage_ToScreenX(0, self->x);
     s32 y = BtlStage_ToScreenY(0, self->y, self->z);
 
@@ -357,7 +356,7 @@ static s32 BtlPsy_ShockWave_Body_IsOnScreen(BtlPsyShockWaveBody* self) {
     return 1;
 }
 
-static s32 BtlPsy_ShockWave_Body_Attack(BtlPsyShockWaveBody* self) {
+static s32 BtlPsy_ShockWave_Body_Attack(BtlPsy_ShockWave_Body* self) {
     BattlePsychAnimArgs      anim15;
     BattlePsychAnimArgs      anim16;
     BattlePsychAnimArgs      anim18;
@@ -475,7 +474,7 @@ static s32 BtlPsy_ShockWave_Body_Attack(BtlPsyShockWaveBody* self) {
     return 1;
 }
 
-static void BtlPsy_ShockWave_Body_SteerToTap(BtlPsyShockWaveBody* self) {
+static void BtlPsy_ShockWave_Body_SteerToTap(BtlPsy_ShockWave_Body* self) {
     BattleTouch* touch = &gBattle->touchWork;
     s32          x     = BtlStage_ToScreenX(0, self->x);
     s32          y     = BtlStage_ToScreenY(0, self->y, self->z);
@@ -487,7 +486,7 @@ static void BtlPsy_ShockWave_Body_SteerToTap(BtlPsyShockWaveBody* self) {
     self->renderAngle = self->angle = BtlPsyUtil_GetAnglePx(x, y, touch->x, touch->y);
 }
 
-static void BtlPsy_ShockWave_Body_SteerToSlash(BtlPsyShockWaveBody* self) {
+static void BtlPsy_ShockWave_Body_SteerToSlash(BtlPsy_ShockWave_Body* self) {
     BattleTouch* touch = &gBattle->touchWork;
 
     if (BtlTouch_IsGesture(BTL_TOUCH_GESTURE_SLASH) == FALSE) {
@@ -497,7 +496,7 @@ static void BtlPsy_ShockWave_Body_SteerToSlash(BtlPsyShockWaveBody* self) {
     self->renderAngle = self->angle = touch->angle;
 }
 
-static s32 BtlPsy_ShockWave_Body_Split(BtlPsyShockWaveBody* self) {
+static s32 BtlPsy_ShockWave_Body_Split(BtlPsy_ShockWave_Body* self) {
     BattlePsychShockWaveArgs args;
     u32                      angle = self->angle;
 
@@ -526,7 +525,7 @@ static s32 BtlPsy_ShockWave_Body_Split(BtlPsyShockWaveBody* self) {
     return 1;
 }
 
-static void BtlPsy_ShockWave_Body_UpdateBoomerang(BtlPsyShockWaveBody* self) {
+static void BtlPsy_ShockWave_Body_UpdateBoomerang(BtlPsy_ShockWave_Body* self) {
     BattleActor* actor = gBattle->player;
     s32          x;
     s32          y;
@@ -581,7 +580,7 @@ static void BtlPsy_ShockWave_Body_UpdateBoomerang(BtlPsyShockWaveBody* self) {
     }
 }
 
-static s32 BtlPsy_ShockWave_Body_ShrinkOverRange(BtlPsyShockWaveBody* self) {
+static s32 BtlPsy_ShockWave_Body_ShrinkOverRange(BtlPsy_ShockWave_Body* self) {
     if (self->distance >= self->distanceLimit) {
         return 0;
     }
@@ -591,7 +590,7 @@ static s32 BtlPsy_ShockWave_Body_ShrinkOverRange(BtlPsyShockWaveBody* self) {
     return 1;
 }
 
-static s32 BtlPsy_ShockWave_Body_ShrinkNearRange(BtlPsyShockWaveBody* self) {
+static s32 BtlPsy_ShockWave_Body_ShrinkNearRange(BtlPsy_ShockWave_Body* self) {
     if (self->mode == 0) {
         if (self->distance >= self->distanceLimit) {
             return 0;

@@ -12,12 +12,12 @@
 
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlBadgeSpecial {
+typedef struct BtlBadge_Special {
     /* 0x000 */ BattleBadgeActor actor;
     /* 0x114 */ s8               stars; // fusion stars shown, 0 = none
     /* 0x115 */ char             pad_115[0x1];
     /* 0x116 */ s16              delay; // frames until the badge can be touched
-} BtlBadgeSpecial;                      // Size: 0x118
+} BtlBadge_Special;                     // Size: 0x118
 
 /// The sprite of one fusion badge.
 typedef struct BtlBadgeSpecialAnim {
@@ -28,7 +28,7 @@ typedef struct BtlBadgeSpecialAnim {
 
 static s32 BtlBadge_Special_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-const TaskHandle Tsk_BtlBadge_Special = {"Tsk_BtlBadge_Special", BtlBadge_Special_RunTask, sizeof(BtlBadgeSpecial)};
+const TaskHandle Tsk_BtlBadge_Special = {"Tsk_BtlBadge_Special", BtlBadge_Special_RunTask, sizeof(BtlBadge_Special)};
 
 /// The fusion badge sprites, indexed by `partner * 3 + stars - 1`.
 static const BtlBadgeSpecialAnim BtlBadge_Special_Anims[9] = {
@@ -82,8 +82,8 @@ static void BtlBadge_Special_LoadSprite(BattleSprite* sprite, s32 stars) {
 
 // Nonmatching: bool not materialised
 static s32 BtlBadge_Special_Init(TaskPool* pool, Task* task, void* args) {
-    BtlBadgeSpecial* self = task->data;
-    s32              zero = 0;
+    BtlBadge_Special* self = task->data;
+    s32               zero = 0;
 
     MI_CpuSet(self, 0, sizeof(*self));
     if (gBattle->partnerId && gBattle->partnerId != 1 && gBattle->partnerId != 2) {
@@ -105,7 +105,7 @@ static s32 BtlBadge_Special_Init(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlBadge_Special_Update(TaskPool* pool, Task* task, void* args) {
-    BtlBadgeSpecial* self = task->data;
+    BtlBadge_Special* self = task->data;
 
     if (gBattle->specialFreeze || (gBattle->flags & BATTLE_FLAG_SPECIAL)) {
         return 1;
@@ -149,7 +149,7 @@ static s32 BtlBadge_Special_Update(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlBadge_Special_Render(TaskPool* pool, Task* task, void* args) {
-    BtlBadgeSpecial* self = task->data;
+    BtlBadge_Special* self = task->data;
 
     if (BtlBadgeActor_IsVisible(&self->actor) == 0) {
         return 1;
@@ -162,7 +162,7 @@ static s32 BtlBadge_Special_Render(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlBadge_Special_Release(TaskPool* pool, Task* task, void* args) {
-    BtlBadgeSpecial* self = task->data;
+    BtlBadge_Special* self = task->data;
 
     if (self->stars > 0) {
         BtlSprite_Release(&self->actor.sprite);

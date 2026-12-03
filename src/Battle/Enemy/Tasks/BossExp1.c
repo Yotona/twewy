@@ -255,8 +255,8 @@ static void func_ov003_020c7874(BossExp1* self, s32 group) {
     BgResMgr_ReleaseChar(g_BgResourceManagers[0], self->chars[group][0]);
     BgResMgr_ReleaseChar(g_BgResourceManagers[1], self->chars[group][1]);
     kind = data_ov003_020e0a84[group].layer;
-    func_0200d954(0, kind);
-    func_0200d954(1, kind);
+    ScreenMapper_UnbindLayer(0, kind);
+    ScreenMapper_UnbindLayer(1, kind);
 }
 
 /// Loads the group A sprites of `group` onto both engines.

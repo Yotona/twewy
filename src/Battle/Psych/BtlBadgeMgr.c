@@ -1,7 +1,9 @@
-#include "Battle/Psych/BtlBadgeMgr.h"
+#include "Battle/BattleRegion.h"
+
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlTouch.h"
 #include "Battle/Psych/BtlBadgeActor.h"
+#include "Battle/Psych/BtlBadgeMgr.h"
 #include "Battle/Psych/BtlPsyUtil.h"
 #include "Battle/Psych/Tasks/BtlBadge.h"
 #include "Engine/EasyTask.h"
@@ -30,10 +32,15 @@ void BtlBadgeMgr_SaveSlots(void) {
         actor          = BtlList_GetNext(&actor->node);
     }
     while (actor) {
+#ifdef REGION_USA
         if (actor->effect.state != 60 || actor->state != 3) {
             table->x[actor->slot] = F2I(actor->x);
             table->y[actor->slot] = F2I(actor->y);
         }
+#else
+        table->x[actor->slot] = F2I(actor->x);
+        table->y[actor->slot] = F2I(actor->y);
+#endif
         if (gBattle->musicId != 13) {
             table->state[actor->slot] = 0;
         } else {

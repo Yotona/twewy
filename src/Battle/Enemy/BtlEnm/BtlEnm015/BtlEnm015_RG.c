@@ -144,7 +144,9 @@ static s32 func_ov013_02126dd8(TaskPool* pool, Task* task, void* args, s32 stage
             x                           = (func_ov003_020ccedc(1) >> 1) + 0x40000;
             partner->position.x         = x;
             gBattle->stages[1].centerX  = x;
+#ifdef REGION_USA
             gBattle->flags |= BATTLE_FLAG_NO_GUARD_TURN;
+#endif
             break;
         }
 

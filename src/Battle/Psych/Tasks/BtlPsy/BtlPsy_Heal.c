@@ -17,14 +17,14 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyHealArgs {
-    BattlePsych*      effect;
-    BattleBadgeActor* actor;
-} BtlPsyHealArgs; // Size: 0x8
+typedef struct BtlPsy_Heal_Args {
+    /* 0x00 */ BattlePsych*      effect;
+    /* 0x04 */ BattleBadgeActor* actor;
+} BtlPsy_Heal_Args; // Size: 0x8
 
 typedef struct BtlPsyHealAnimations {
-    s32 foreground;
-    s32 background;
+    /* 0x00 */ s32 foreground;
+    /* 0x04 */ s32 background;
 } BtlPsyHealAnimations; // Size: 0x8
 
 static const TaskHandle           Tsk_BtlPsy_Heal;
@@ -36,9 +36,9 @@ s32 BtlPsy_Heal_StartPassive(BattlePsychStart* context, BattlePsych* effect) {
 }
 
 static void BtlPsy_Heal_AutoHeal(void* args) {
-    BtlPsyHealArgs* arg    = args;
-    BattleActor*    player = BtlPsyUtil_GetPlayer();
-    s32             amount = gBattle->teamMaxHp * arg->effect->params[1] / 100;
+    BtlPsy_Heal_Args* arg    = args;
+    BattleActor*      player = BtlPsyUtil_GetPlayer();
+    s32               amount = gBattle->teamMaxHp * arg->effect->params[1] / 100;
 
     BtlPsyMgr_StartUseFlash(arg->effect);
     BtlSe_PlayAtMainX(334, player->position.x);
@@ -56,10 +56,10 @@ s32 BtlPsy_Heal_StartAutoHeal(BattlePsychStart* context, BattlePsych* effect) {
     if (gBattle->teamHp >= gBattle->teamMaxHp * effect->params[0] / 100) {
         return 0;
     }
-    BtlPsyHealArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), BtlPsy_Heal_AutoArgName);
-    arg->effect         = effect;
-    context->callback   = BtlPsy_Heal_AutoHeal;
-    context->arg        = arg;
+    BtlPsy_Heal_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), BtlPsy_Heal_AutoArgName);
+    arg->effect           = effect;
+    context->callback     = BtlPsy_Heal_AutoHeal;
+    context->arg          = arg;
     return 1;
 }
 
@@ -70,10 +70,10 @@ s32 BtlPsy_Heal_StartAutoCure(BattlePsychStart* context, BattlePsych* effect) {
     if (player->periodicEffectMode == 0 && gBattle->teamHp >= threshold) {
         return 0;
     }
-    BtlPsyHealArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), BtlPsy_Heal_AutoArgName);
-    arg->effect         = effect;
-    context->callback   = BtlPsy_Heal_AutoHeal;
-    context->arg        = arg;
+    BtlPsy_Heal_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), BtlPsy_Heal_AutoArgName);
+    arg->effect           = effect;
+    context->callback     = BtlPsy_Heal_AutoHeal;
+    context->arg          = arg;
     return 1;
 }
 
@@ -98,7 +98,7 @@ static BattleBadgeActor* BtlPsy_Heal_FindAutoHealBadge(void) {
 }
 
 static s32 BtlPsy_Heal_IsNeeded(void* args) {
-    BtlPsyHealArgs* arg = args;
+    BtlPsy_Heal_Args* arg = args;
 
     if (gBattle->teamHp >= gBattle->teamMaxHp) {
         if (BtlPsy_Heal_CanCure(arg->effect, gBattle->player) == 0 && BtlPsy_Heal_CanCure(arg->effect, gBattle->partner) == 0)
@@ -115,12 +115,12 @@ s32 BtlPsy_Heal_StartHeal(BattlePsychStart* context, BattlePsych* effect) {
     if (actor == NULL && BtlBadgeActor_IsTouched(BtlPsyMgr_FindBadge(effect)) == FALSE) {
         return 0;
     }
-    BtlPsyHealArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Heal.taskName);
-    arg->effect         = effect;
-    arg->actor          = actor;
-    context->handle     = &Tsk_BtlPsy_Heal;
-    context->arg        = arg;
-    context->post       = BtlPsy_Heal_IsNeeded;
+    BtlPsy_Heal_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Heal.taskName);
+    arg->effect           = effect;
+    arg->actor            = actor;
+    context->handle       = &Tsk_BtlPsy_Heal;
+    context->arg          = arg;
+    context->post         = BtlPsy_Heal_IsNeeded;
     return 1;
 }
 
@@ -130,18 +130,18 @@ s32 BtlPsy_Heal_StartCure(BattlePsychStart* context, BattlePsych* effect) {
     if (actor == NULL && BtlBadgeActor_IsTouched(BtlPsyMgr_FindBadge(effect)) == FALSE) {
         return 0;
     }
-    BtlPsyHealArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Heal.taskName);
-    arg->effect         = effect;
-    arg->actor          = actor;
-    context->handle     = &Tsk_BtlPsy_Heal;
-    context->arg        = arg;
-    context->post       = BtlPsy_Heal_IsNeeded;
+    BtlPsy_Heal_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Heal.taskName);
+    arg->effect           = effect;
+    arg->actor            = actor;
+    context->handle       = &Tsk_BtlPsy_Heal;
+    context->arg          = arg;
+    context->post         = BtlPsy_Heal_IsNeeded;
     return 1;
 }
 
 static s32 BtlPsy_Heal_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BtlPsyHealArgs*  arg = args;
-    BattlePsychArgs* self;
+    BtlPsy_Heal_Args* arg = args;
+    BattlePsychArgs*  self;
 
     switch (stage) {
         default:

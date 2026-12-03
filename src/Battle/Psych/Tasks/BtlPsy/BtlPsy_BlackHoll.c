@@ -7,11 +7,11 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlBlackHollCharge {
+typedef struct BtlPsy_BlackHoll {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ s32          timer;
     /* 0x08 */ u8           reserved[0x60];
-} BtlBlackHollCharge; // Size: 0x68
+} BtlPsy_BlackHoll; // Size: 0x68
 
 static const TaskHandle Tsk_BtlPsy_BlackHoll;
 
@@ -31,8 +31,8 @@ s32 BtlPsy_BlackHoll_Start(BattlePsychStart* context, BattlePsych* effect) {
 }
 
 static s32 BtlPsy_BlackHoll_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsych**       arg = args;
-    BtlBlackHollCharge* charge;
+    BattlePsych**     arg = args;
+    BtlPsy_BlackHoll* charge;
 
     switch (stage) {
         default:
@@ -44,8 +44,8 @@ static s32 BtlPsy_BlackHoll_RunTask(TaskPool* pool, Task* task, void* args, s32 
             BtlPsyUtil_SetCasting(1);
             return 1;
         case 1: {
-            BtlBlackHollCharge* charge = task->data;
-            BattleTouch*        touch  = BtlPsyUtil_GetTouch();
+            BtlPsy_BlackHoll* charge = task->data;
+            BattleTouch*      touch  = BtlPsyUtil_GetTouch();
             if (BtlPsyUtil_ShouldStop(charge->effect)) {
                 return 0;
             }
@@ -70,6 +70,4 @@ static s32 BtlPsy_BlackHoll_RunTask(TaskPool* pool, Task* task, void* args, s32 
     }
 }
 
-static char             BtlPsy_BlackHoll_TaskName[24] = "Tsk_BtlPsy_BlackHoll";
-static const TaskHandle Tsk_BtlPsy_BlackHoll          = {BtlPsy_BlackHoll_TaskName, BtlPsy_BlackHoll_RunTask,
-                                                         sizeof(BtlBlackHollCharge)};
+static const TaskHandle Tsk_BtlPsy_BlackHoll = {"Tsk_BtlPsy_BlackHoll", BtlPsy_BlackHoll_RunTask, sizeof(BtlPsy_BlackHoll)};

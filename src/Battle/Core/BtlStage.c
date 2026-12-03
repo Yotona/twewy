@@ -1,5 +1,8 @@
-#include "Battle/Core/BtlStage.h"
+#include "Battle/BattleRegion.h"
+
 #include "Battle/Core/BtlObsMgr.h"
+#include "Battle/Core/BtlStage.h"
+#include "Battle/Partner/None.h"
 #include "Battle/Tasks/BtlField.h"
 #include "Battle/Tasks/BtlSandstorm.h"
 #include "Engine/EasyTask.h"
@@ -23,7 +26,6 @@ extern const TaskHandle data_ov021_020f7824;
 extern const TaskHandle data_ov021_020f7880;
 extern const TaskHandle data_ov021_020f78b4;
 extern const TaskHandle data_ov021_020f798c;
-extern const TaskHandle data_ov008_020e7a68;
 
 void BtlStage_InitMain(void) {
     const BtlFieldRectUG* rect  = BtlField_UG_Defs[gBattle->stages[0].fieldId].rect;
@@ -214,12 +216,14 @@ void BtlStage_Init(void) {
         case 31:
             id = 10;
             break;
+#ifdef REGION_USA
         case 20:
             id = 42;
             break;
         case 21:
             id = 42;
             break;
+#endif
     }
     if (id >= 41) {
         id = 0;
@@ -280,10 +284,10 @@ void BtlStage_StartFieldTasks(s32 flag) {
         default:
             if (gBattle->partnerId != 3) {
                 EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlField_UG, NULL, 0, NULL, &args);
-                EasyTask_CreateTask(&gBattle->commonPool, &data_ov008_020e7a68, NULL, 0, NULL, &args);
+                EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlField_RG, NULL, 0, NULL, &args);
             } else {
                 EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlField_UG, NULL, 0, NULL, &args);
-                EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlField_RG, NULL, 0, NULL, &args);
+                EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlTutorial, NULL, 0, NULL, &args);
             }
             break;
     }

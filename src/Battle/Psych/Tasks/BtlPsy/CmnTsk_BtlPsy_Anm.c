@@ -232,5 +232,4 @@ static s32 CmnTsk_BtlPsy_Anm_RunTask(TaskPool* pool, Task* task, void* args, s32
     }
 }
 
-static char             CmnTsk_BtlPsy_Anm_TaskName[20] = "CmnTsk_BtlPsy_Anm";
-static const TaskHandle CmnTsk_BtlPsy_Anm = {CmnTsk_BtlPsy_Anm_TaskName, CmnTsk_BtlPsy_Anm_RunTask, sizeof(BtlPsyAnm)};
+static const TaskHandle CmnTsk_BtlPsy_Anm = {"CmnTsk_BtlPsy_Anm", CmnTsk_BtlPsy_Anm_RunTask, sizeof(BtlPsyAnm)};

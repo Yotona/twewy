@@ -107,6 +107,5 @@ static s32 SubTsk_BtlPsy_Thunder_RunTask(TaskPool* pool, Task* task, void* args,
     }
 }
 
-static char             SubTsk_BtlPsy_Thunder_TaskName[24] = "SubTsk_BtlPsy_Thunder";
-static const TaskHandle SubTsk_BtlPsy_Thunder              = {SubTsk_BtlPsy_Thunder_TaskName, SubTsk_BtlPsy_Thunder_RunTask,
-                                                              sizeof(BattlePsychThunder)};
+static const TaskHandle SubTsk_BtlPsy_Thunder = {"SubTsk_BtlPsy_Thunder", SubTsk_BtlPsy_Thunder_RunTask,
+                                                 sizeof(BattlePsychThunder)};

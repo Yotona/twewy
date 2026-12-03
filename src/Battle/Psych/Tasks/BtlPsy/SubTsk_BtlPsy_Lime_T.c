@@ -156,6 +156,4 @@ static s32 SubTsk_BtlPsy_Lime_T_RunTask(TaskPool* pool, Task* task, void* args, 
     }
 }
 
-static char             SubTsk_BtlPsy_Lime_T_TaskName[24] = "SubTsk_BtlPsy_Lime_T";
-static const TaskHandle SubTsk_BtlPsy_Lime_T              = {SubTsk_BtlPsy_Lime_T_TaskName, SubTsk_BtlPsy_Lime_T_RunTask,
-                                                             sizeof(BtlPsyLime)};
+static const TaskHandle SubTsk_BtlPsy_Lime_T = {"SubTsk_BtlPsy_Lime_T", SubTsk_BtlPsy_Lime_T_RunTask, sizeof(BtlPsyLime)};

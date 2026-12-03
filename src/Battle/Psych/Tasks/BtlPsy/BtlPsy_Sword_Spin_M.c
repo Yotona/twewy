@@ -11,14 +11,14 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsySpinM {
-    BattlePsych* effect;
-    s16          timer;
-    s16          pad;
-    s32          active;
-} BtlPsySpinM;
+typedef struct BtlPsy_Sword_Spin_M {
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ s16          timer;
+    /* 0x06 */ s16          pad;
+    /* 0x08 */ s32          active;
+} BtlPsy_Sword_Spin_M; // Size: 0xC
 
-static void BtlPsy_Sword_Spin_M_Strike(BtlPsySpinM* self) {
+static void BtlPsy_Sword_Spin_M_Strike(BtlPsy_Sword_Spin_M* self) {
     if (BtlMic_IsSoundDetected()) {
         BtlAttackQueue_Clear();
         BtlAttackQueue_Push(self->effect, gBattle->player, 0);
@@ -35,8 +35,8 @@ static void BtlPsy_Sword_Spin_M_Strike(BtlPsySpinM* self) {
 }
 
 static s32 BtlPsy_Sword_Spin_M_Init(TaskPool* pool, Task* task, void* args) {
-    BtlPsySpinM*  self = task->data;
-    BattlePsych** arg  = args;
+    BtlPsy_Sword_Spin_M* self = task->data;
+    BattlePsych**        arg  = args;
 
     MI_CpuSet(self, 0, sizeof(*self));
     gBattle->psychCasting = 1;
@@ -48,7 +48,7 @@ static s32 BtlPsy_Sword_Spin_M_Init(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Sword_Spin_M_Update(TaskPool* pool, Task* task, void* args) {
-    BtlPsySpinM* self = task->data;
+    BtlPsy_Sword_Spin_M* self = task->data;
 
     if (gBattle->psychCasting == 0 || BtlPsyUtil_ShouldStop(self->effect)) {
         BtlAttackQueue_Clear();
@@ -67,7 +67,8 @@ static s32 BtlPsy_Sword_Spin_M_Release(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32              BtlPsy_Sword_Spin_M_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
-static const TaskHandle Tsk_BtlPsy_Sword_Spin_M = {"Tsk_BtlPsy_Sword_Spin_M", BtlPsy_Sword_Spin_M_RunTask, 0xC};
+static const TaskHandle Tsk_BtlPsy_Sword_Spin_M = {"Tsk_BtlPsy_Sword_Spin_M", BtlPsy_Sword_Spin_M_RunTask,
+                                                   sizeof(BtlPsy_Sword_Spin_M)};
 
 static s32 BtlPsy_Sword_Spin_M_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {

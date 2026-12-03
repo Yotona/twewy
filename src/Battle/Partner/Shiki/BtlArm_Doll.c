@@ -250,8 +250,10 @@ void func_ov004_020e96e0(BtlArm_Doll* doll) {
 
 void func_ov004_020e9754(BtlArm_Doll* doll) {
     if (doll->unk_17C == 0) {
+#ifdef REGION_USA
         BattleActor* temp_ip = gBattle->partner;
         temp_ip->flags &= ~ACTOR_FLAG_UNK_18;
+#endif
 
         doll->actor.flags &= ~ACTOR_FLAG_STAGGERED;
         *doll->unk_14C = 0;

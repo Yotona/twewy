@@ -104,6 +104,5 @@ static s32 SubTsk_BtlPsy_BrokenMeteor_RunTask(TaskPool* pool, Task* task, void* 
     }
 }
 
-static char             SubTsk_BtlPsy_BrokenMeteor_TaskName[28] = "SubTsk_BtlPsy_BrokenMeteor";
-static const TaskHandle SubTsk_BtlPsy_BrokenMeteor = {SubTsk_BtlPsy_BrokenMeteor_TaskName, SubTsk_BtlPsy_BrokenMeteor_RunTask,
+static const TaskHandle SubTsk_BtlPsy_BrokenMeteor = {"SubTsk_BtlPsy_BrokenMeteor", SubTsk_BtlPsy_BrokenMeteor_RunTask,
                                                       sizeof(BtlPsyBrokenMeteor)};

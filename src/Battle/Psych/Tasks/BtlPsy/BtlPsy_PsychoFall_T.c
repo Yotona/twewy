@@ -15,17 +15,17 @@
 #include <nitro/math.h>
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyPsychoFallT {
+typedef struct BtlPsy_PsychoFall_T {
     /* 0x00 */ s32          state;
     /* 0x04 */ BattlePsych* effect;
     /* 0x08 */ s16          x;
     /* 0x0A */ s16          y;
     /* 0x0C */ u8           timer;
     /* 0x0D */ u8           pad_0D[3];
-} BtlPsyPsychoFallT; // Size: 0x10
+} BtlPsy_PsychoFall_T; // Size: 0x10
 
 static const TaskHandle Tsk_BtlPsy_PsychoFall_T;
-static s32              BtlPsy_PsychoFall_T_Drop(BtlPsyPsychoFallT* self);
+static s32              BtlPsy_PsychoFall_T_Drop(BtlPsy_PsychoFall_T* self);
 
 /// Spawner state of the PsychoFall effect: positions itself on the touch point and drops one
 /// meteor shard per `effect->params[0]` while the touch is held.
@@ -43,9 +43,9 @@ s32 BtlPsy_PsychoFall_T_Start(BattlePsychStart* context, BattlePsych* effect) {
 }
 
 static s32 BtlPsy_PsychoFall_T_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsych**      arg = args;
-    BtlPsyPsychoFallT* self;
-    BattleTouch*       touch;
+    BattlePsych**        arg = args;
+    BtlPsy_PsychoFall_T* self;
+    BattleTouch*         touch;
 
     switch (stage) {
         default:
@@ -115,7 +115,7 @@ static s32 BtlPsy_PsychoFall_T_RunTask(TaskPool* pool, Task* task, void* args, s
 
 /// Spawns `effect->params[0]` falling shards around the anchored position; the first one lands
 /// dead centre and the rest are scattered along a random horizontal angle.
-static s32 BtlPsy_PsychoFall_T_Drop(BtlPsyPsychoFallT* self) {
+static s32 BtlPsy_PsychoFall_T_Drop(BtlPsy_PsychoFall_T* self) {
     s32 i;
     s32 count = self->effect->params[0];
 
@@ -135,4 +135,4 @@ static s32 BtlPsy_PsychoFall_T_Drop(BtlPsyPsychoFallT* self) {
 }
 
 static const TaskHandle Tsk_BtlPsy_PsychoFall_T = {"Tsk_BtlPsy_PsychoFall_T", BtlPsy_PsychoFall_T_RunTask,
-                                                   sizeof(BtlPsyPsychoFallT)};
+                                                   sizeof(BtlPsy_PsychoFall_T)};

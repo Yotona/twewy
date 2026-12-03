@@ -11,7 +11,7 @@
 #include "Engine/Math/Random.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyPsychoFallZ {
+typedef struct BtlPsy_PsychoFall_Z {
     /* 0x000 */ BattlePsychTrailTask trail;
     /* 0x2B4 */ s32                  phase;
     /* 0x2B8 */ s16                  x;
@@ -19,7 +19,7 @@ typedef struct BtlPsyPsychoFallZ {
     /* 0x2BC */ u8                   spawnCount;
     /* 0x2BD */ u8                   spawnTimer;
     /* 0x2BE */ u8                   pad_2BE[2];
-} BtlPsyPsychoFallZ; // Size: 0x2C0
+} BtlPsy_PsychoFall_Z; // Size: 0x2C0
 
 /// Drops a PsychoFall falling-sprite sub-task at the trail's current pivot.
 
@@ -41,8 +41,8 @@ s32 BtlPsy_PsychoFall_Z_Start(BattlePsychStart* context, BattlePsych* effect) {
 }
 
 static s32 BtlPsy_PsychoFall_Z_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsych**      arg = args;
-    BtlPsyPsychoFallZ* self;
+    BattlePsych**        arg = args;
+    BtlPsy_PsychoFall_Z* self;
 
     switch (stage) {
         default:
@@ -58,7 +58,7 @@ static s32 BtlPsy_PsychoFall_Z_RunTask(TaskPool* pool, Task* task, void* args, s
             BtlPsyUtil_KeepFacing();
             return 1;
         case 1: {
-            BtlPsyPsychoFallZ* self = task->data;
+            BtlPsy_PsychoFall_Z* self = task->data;
             if (BtlPsyUtil_ShouldStop(self->trail.effect)) {
                 return 0;
             }
@@ -108,14 +108,14 @@ static s32 BtlPsy_PsychoFall_Z_RunTask(TaskPool* pool, Task* task, void* args, s
             }
         }
         case 2: {
-            BtlPsyPsychoFallZ* self = task->data;
+            BtlPsy_PsychoFall_Z* self = task->data;
             if (self->phase == 0) {
                 BtlPsyTrail_Render(&self->trail.trail);
             }
             return 1;
         }
         case 3: {
-            BtlPsyPsychoFallZ* self = task->data;
+            BtlPsy_PsychoFall_Z* self = task->data;
             BtlPsyTrail_Release(&self->trail.trail);
             BtlPsyUtil_SetCasting(0);
             return 1;
@@ -124,4 +124,4 @@ static s32 BtlPsy_PsychoFall_Z_RunTask(TaskPool* pool, Task* task, void* args, s
 }
 
 static const TaskHandle Tsk_BtlPsy_PsychoFall_Z = {"Tsk_BtlPsy_PsychoFall_Z", BtlPsy_PsychoFall_Z_RunTask,
-                                                   sizeof(BtlPsyPsychoFallZ)};
+                                                   sizeof(BtlPsy_PsychoFall_Z)};

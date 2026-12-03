@@ -10,18 +10,18 @@
 
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlBadgeStock {
+typedef struct BtlBadge_Stock {
     /* 0x000 */ BattleBadgeActor actor;
     /* 0x114 */ BattleSprite     count;  // the remaining uses
     /* 0x174 */ BattleSprite     flash;  // shown while the badge fades out
     /* 0x1D4 */ BattleSprite     refill; // plays once when the uses refill during the fight
     /* 0x234 */ s16              shownCount;
     /* 0x236 */ u8               unk_236[2];
-} BtlBadgeStock; // Size: 0x238
+} BtlBadge_Stock; // Size: 0x238
 
 static s32 BtlBadge_Stock_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const TaskHandle Tsk_BtlBadge_Stock = {"Tsk_BtlBadge_Stock", BtlBadge_Stock_RunTask, sizeof(BtlBadgeStock)};
+static const TaskHandle Tsk_BtlBadge_Stock = {"Tsk_BtlBadge_Stock", BtlBadge_Stock_RunTask, sizeof(BtlBadge_Stock)};
 
 void BtlBadge_Stock_Spawn(BattleBadgeSpawn* spawn) {
     BattleBadgeSpawn* args = spawn;
@@ -30,7 +30,7 @@ void BtlBadge_Stock_Spawn(BattleBadgeSpawn* spawn) {
 }
 
 /// Shows `count` remaining uses.
-static void BtlBadge_Stock_ShowCount(BtlBadgeStock* self, s16 count) {
+static void BtlBadge_Stock_ShowCount(BtlBadge_Stock* self, s16 count) {
     BtlSprite_SetAnim(&self->count, (u16)(count + 10), 0);
     self->shownCount = count;
 }
@@ -40,7 +40,7 @@ static s32 BtlBadge_Stock_RunTask(TaskPool* pool, Task* task, void* args, s32 st
     switch (stage) {
         default:
         case 0: {
-            BtlBadgeStock*        self  = task->data;
+            BtlBadge_Stock*       self  = task->data;
             BattleBadgeActor*     actor = &self->actor;
             BattleSpriteAnimation anim;
 
@@ -67,7 +67,7 @@ static s32 BtlBadge_Stock_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             return 1;
         }
         case 1: {
-            BtlBadgeStock*    self  = task->data;
+            BtlBadge_Stock*   self  = task->data;
             BattleBadgeActor* actor = &self->actor;
             s32               request;
 
@@ -132,7 +132,7 @@ static s32 BtlBadge_Stock_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             return 1;
         }
         case 2: {
-            BtlBadgeStock*    self  = task->data;
+            BtlBadge_Stock*   self  = task->data;
             BattleBadgeActor* actor = &self->actor;
             s32               posY;
             s32               posX;
@@ -171,7 +171,7 @@ static s32 BtlBadge_Stock_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             return 1;
         }
         case 3: {
-            BtlBadgeStock*    self  = task->data;
+            BtlBadge_Stock*   self  = task->data;
             BattleBadgeActor* actor = &self->actor;
 
             BtlSprite_Release(&self->flash);

@@ -1519,7 +1519,11 @@ static void func_ov003_0209228c(BtlPlayer00* self) {
         }
         if (gBattle->auraOnPlayer != 0) {
             damage = damage * gBattle->auraRate / 100;
+#ifdef REGION_USA
             BtlPop_Rate_Spawn(0);
+#else
+            BtlPop_Rate_Spawn(0, gBattle->auraRate);
+#endif
         }
         if (BtlAbility_IsActive(0x4A)) {
             damage = damage + (s16)(damage * BtlAbility_GetValue(0x4A) / 100);

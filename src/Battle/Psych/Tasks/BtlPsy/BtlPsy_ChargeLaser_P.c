@@ -18,13 +18,13 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyChargeLaserArgs {
+typedef struct BtlPsy_ChargeLaser_P_Args {
     /* 0x00 */ s32               mode;
     /* 0x04 */ BattlePsych*      effect;
     /* 0x08 */ BattleBadgeActor* actors[2];
-} BtlPsyChargeLaserArgs; // Size: 0x10
+} BtlPsy_ChargeLaser_P_Args; // Size: 0x10
 
-typedef struct BtlPsyChargeLaser {
+typedef struct BtlPsy_ChargeLaser_P {
     /* 0x00 */ s32               phase;
     /* 0x04 */ s32               mode;
     /* 0x08 */ BattlePsych*      effect;
@@ -40,15 +40,15 @@ typedef struct BtlPsyChargeLaser {
     /* 0x88 */ u8                timer;
     /* 0x89 */ u8                pad_89[3];
     /* 0x8C */ s32               particleTimer;
-} BtlPsyChargeLaser; // Size: 0x90
+} BtlPsy_ChargeLaser_P; // Size: 0x90
 
 static const TaskHandle Tsk_BtlPsy_ChargeLaser_P;
 
-static void BtlPsy_ChargeLaser_P_Fire(BtlPsyChargeLaser* self);
+static void BtlPsy_ChargeLaser_P_Fire(BtlPsy_ChargeLaser_P* self);
 
 // Nonmatching: the zeroed argument block is built differently.
 s32 BtlPsy_ChargeLaser_P_Start(BattlePsychStart* context, BattlePsych* effect) {
-    BtlPsyChargeLaserArgs args = {0};
+    BtlPsy_ChargeLaser_P_Args args = {0};
 
     args.mode   = 0;
     args.effect = effect;
@@ -58,16 +58,16 @@ s32 BtlPsy_ChargeLaser_P_Start(BattlePsychStart* context, BattlePsych* effect) {
     if (BtlPsyMgr_CountLive(58)) {
         return 0;
     }
-    BtlPsyChargeLaserArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_ChargeLaser_P.taskName);
-    *arg                       = args;
-    context->handle            = &Tsk_BtlPsy_ChargeLaser_P;
-    context->arg               = arg;
-    context->post              = NULL;
+    BtlPsy_ChargeLaser_P_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_ChargeLaser_P.taskName);
+    *arg                           = args;
+    context->handle                = &Tsk_BtlPsy_ChargeLaser_P;
+    context->arg                   = arg;
+    context->post                  = NULL;
     return 1;
 }
 
 s32 BtlPsy_ChargeLaser_P_StartPair(BattlePsychStart* context, BattlePsych* effect) {
-    BtlPsyChargeLaserArgs args;
+    BtlPsy_ChargeLaser_P_Args args;
 
     args.effect = effect;
     args.mode   = 1;
@@ -80,17 +80,17 @@ s32 BtlPsy_ChargeLaser_P_StartPair(BattlePsychStart* context, BattlePsych* effec
     if (BtlPsyMgr_IsGroupComplete(args.actors, 2, effect, 1) == FALSE) {
         return 0;
     }
-    BtlPsyChargeLaserArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_ChargeLaser_P.taskName);
-    *arg                       = args;
-    context->handle            = &Tsk_BtlPsy_ChargeLaser_P;
-    context->arg               = arg;
-    context->post              = NULL;
+    BtlPsy_ChargeLaser_P_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_ChargeLaser_P.taskName);
+    *arg                           = args;
+    context->handle                = &Tsk_BtlPsy_ChargeLaser_P;
+    context->arg                   = arg;
+    context->post                  = NULL;
     return 1;
 }
 
 static s32 BtlPsy_ChargeLaser_P_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BtlPsyChargeLaserArgs* arg = args;
-    BtlPsyChargeLaser*     self;
+    BtlPsy_ChargeLaser_P_Args* arg = args;
+    BtlPsy_ChargeLaser_P*      self;
 
     switch (stage) {
         default:
@@ -126,7 +126,7 @@ static s32 BtlPsy_ChargeLaser_P_RunTask(TaskPool* pool, Task* task, void* args, 
             return 1;
         }
         case 1: {
-            BtlPsyChargeLaser* self = task->data;
+            BtlPsy_ChargeLaser_P* self = task->data;
             if (BtlPsyUtil_ShouldStop(self->effect)) {
                 return 0;
             }
@@ -211,12 +211,11 @@ static s32 BtlPsy_ChargeLaser_P_RunTask(TaskPool* pool, Task* task, void* args, 
     }
 }
 
-static char             BtlPsy_ChargeLaser_P_TaskName[28] = "Tsk_BtlPsy_ChargeLaser_P";
-static const TaskHandle Tsk_BtlPsy_ChargeLaser_P          = {BtlPsy_ChargeLaser_P_TaskName, BtlPsy_ChargeLaser_P_RunTask,
-                                                             sizeof(BtlPsyChargeLaser)};
+static const TaskHandle Tsk_BtlPsy_ChargeLaser_P = {"Tsk_BtlPsy_ChargeLaser_P", BtlPsy_ChargeLaser_P_RunTask,
+                                                    sizeof(BtlPsy_ChargeLaser_P)};
 
 // Nonmatching: coordinate-load scheduling and redundant halfword narrowing differ.
-static s32 BtlPsy_ChargeLaser_P_HitUnit(BtlPsyChargeLaser* self, BattleEnemyActor* unit) {
+static s32 BtlPsy_ChargeLaser_P_HitUnit(BtlPsy_ChargeLaser_P* self, BattleEnemyActor* unit) {
     s32 x = BtlStage_ToScreenX(0, self->x);
 
     if (BtlPsyUtil_AttackUnit(&self->effect->streak, 365, unit, x, 0, 0) == 1) {
@@ -241,7 +240,7 @@ static s32 BtlPsy_ChargeLaser_P_HitUnit(BtlPsyChargeLaser* self, BattleEnemyActo
     return 0;
 }
 
-static void BtlPsy_ChargeLaser_P_Fire(BtlPsyChargeLaser* self) {
+static void BtlPsy_ChargeLaser_P_Fire(BtlPsy_ChargeLaser_P* self) {
     BattleEnemyActor* unit = BtlList_GetHead(&gBattle->enemiesMain);
 
     while (unit) {

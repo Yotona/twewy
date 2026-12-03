@@ -11,7 +11,7 @@
 #include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlBadgeTimeBoot {
+typedef struct BtlBadge_TimeBoot {
     /* 0x000 */ BattleBadgeActor* actor;
     /* 0x004 */ s32               unk_004;
     /* 0x008 */ s16               total; // the full boot time, in frames
@@ -20,20 +20,21 @@ typedef struct BtlBadgeTimeBoot {
     /* 0x06C */ BattleSprite      dial; // switches to its second animation at half time
     /* 0x0CC */ BattleSprite      hand; // turned by the share of the boot time left
     /* 0x12C */ BOOL              halfway;
-} BtlBadgeTimeBoot;                     // Size: 0x130
+} BtlBadge_TimeBoot;                    // Size: 0x130
 
-typedef struct BtlBadgeTimeBootArgs {
+typedef struct BtlBadge_TimeBoot_Args {
     /* 0x0 */ BattleBadgeActor* actor;
     /* 0x4 */ s16               duration;
     /* 0x6 */ s16               total;
-} BtlBadgeTimeBootArgs; // Size: 0x8
+} BtlBadge_TimeBoot_Args; // Size: 0x8
 
 static s32 BtlBadge_TimeBoot_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const TaskHandle Tsk_BtlBadge_TimeBoot = {"Tsk_BtlBadge_TimeBoot", BtlBadge_TimeBoot_RunTask, sizeof(BtlBadgeTimeBoot)};
+static const TaskHandle Tsk_BtlBadge_TimeBoot = {"Tsk_BtlBadge_TimeBoot", BtlBadge_TimeBoot_RunTask,
+                                                 sizeof(BtlBadge_TimeBoot)};
 
 void BtlBadge_TimeBoot_Spawn(BattleBadgeActor* actor, s32 duration, s32 total) {
-    BtlBadgeTimeBootArgs args;
+    BtlBadge_TimeBoot_Args args;
 
     args.actor    = actor;
     args.duration = duration;
@@ -46,9 +47,9 @@ static s32 BtlBadge_TimeBoot_RunTask(TaskPool* pool, Task* task, void* args, s32
     switch (stage) {
         default:
         case 0: {
-            BtlBadgeTimeBoot*     self   = task->data;
-            BtlBadgeTimeBootArgs* params = args;
-            BattleSpriteAnimation anim;
+            BtlBadge_TimeBoot*      self   = task->data;
+            BtlBadge_TimeBoot_Args* params = args;
+            BattleSpriteAnimation   anim;
 
             MI_CpuSet(self, 0, sizeof(*self));
             self->actor            = params->actor;
@@ -81,7 +82,7 @@ static s32 BtlBadge_TimeBoot_RunTask(TaskPool* pool, Task* task, void* args, s32
             return 1;
         }
         case 1: {
-            BtlBadgeTimeBoot* self = task->data;
+            BtlBadge_TimeBoot* self = task->data;
 
             if (gBattle->specialFreeze || (gBattle->flags & (BATTLE_FLAG_SPECIAL | BATTLE_FLAG_FEAT)) ||
                 (gBattle->flags & BATTLE_FLAG_ACTORS_FROZEN))
@@ -121,10 +122,10 @@ static s32 BtlBadge_TimeBoot_RunTask(TaskPool* pool, Task* task, void* args, s32
             return 1;
         }
         case 2: {
-            BtlBadgeTimeBoot* self = task->data;
-            s32               ratio;
-            s32               posX;
-            s32               posY;
+            BtlBadge_TimeBoot* self = task->data;
+            s32                ratio;
+            s32                posX;
+            s32                posY;
 
             if (BtlDebug_GetSetting(BTL_DEBUG_SETTING_MODE) == BTL_DEBUG_MODE_PLAYER_ONLY) {
                 return 1;
@@ -145,7 +146,7 @@ static s32 BtlBadge_TimeBoot_RunTask(TaskPool* pool, Task* task, void* args, s32
             return 1;
         }
         case 3: {
-            BtlBadgeTimeBoot* self = task->data;
+            BtlBadge_TimeBoot* self = task->data;
 
             BtlSprite_Release(&self->frame);
             BtlSprite_Release(&self->dial);

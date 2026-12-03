@@ -1,3 +1,4 @@
+    categories: Battle
     .text       start:0x021259e0 end:0x02127750 kind:code align:32
     .rodata     start:0x02127750 end:0x02127840 kind:rodata align:4
     .ctor       start:0x02127840 end:0x02127840 kind:rodata align:4
@@ -26,6 +27,7 @@ src/Battle/Enemy/BtlEnm/BtlEnm015/BtlEnm015_EffStampSub.c:
     .data       start:0x021278ec end:0x02127908
 
 src/Battle/Enemy/BtlEnm/BtlEnm015/BtlEnm015_RG.c:
+    complete
     .text       start:0x02126dd0 end:0x021271fc
     .rodata     start:0x0212781c end:0x02127828
     .data       start:0x02127908 end:0x0212791c

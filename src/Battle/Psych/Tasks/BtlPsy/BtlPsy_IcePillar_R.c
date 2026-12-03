@@ -12,7 +12,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyIcePillarR {
+typedef struct BtlPsy_IcePillar_R {
     /* 0x000 */ BattlePsych* effect;
     /* 0x004 */ u8           count;
     /* 0x005 */ u8           pad_005[3];
@@ -26,11 +26,11 @@ typedef struct BtlPsyIcePillarR {
     /* 0x148 */ s32          xOffset;
     /* 0x14C */ u8           timer;
     /* 0x14D */ u8           pad_14D[3];
-} BtlPsyIcePillarR; // Size: 0x150
+} BtlPsy_IcePillar_R; // Size: 0x150
 
 static const TaskHandle Tsk_BtlPsy_IcePillar_R;
 static const s32        BtlPsy_IcePillar_R_Anims[3];
-static void             BtlPsy_IcePillar_R_Shake(BtlPsyIcePillarR* self);
+static void             BtlPsy_IcePillar_R_Shake(BtlPsy_IcePillar_R* self);
 
 /// The three ice pillars spawned by IcePillar_R, plus the shared task state.
 ///
@@ -58,8 +58,8 @@ static s32 BtlPsy_IcePillar_R_RunTask(TaskPool* pool, Task* task, void* args, s3
     switch (stage) {
         default:
         case 0: {
-            BtlPsyIcePillarR* self  = task->data;
-            BattleTouch*      touch = BtlPsyUtil_GetTouch();
+            BtlPsy_IcePillar_R* self  = task->data;
+            BattleTouch*        touch = BtlPsyUtil_GetTouch();
             MI_CpuSet(self, 0, sizeof(*self));
             self->effect = *arg;
             self->count  = (u8)self->effect->params[0];
@@ -89,8 +89,8 @@ static s32 BtlPsy_IcePillar_R_RunTask(TaskPool* pool, Task* task, void* args, s3
             return 1;
         }
         case 1: {
-            BtlPsyIcePillarR* self = task->data;
-            s32               i;
+            BtlPsy_IcePillar_R* self = task->data;
+            s32                 i;
             BtlSprite_Update(&self->spriteA);
             BtlSprite_Update(&self->spriteB);
             if (Sprite_HasAnimation(&self->spriteC.sprite)) {
@@ -186,8 +186,8 @@ static s32 BtlPsy_IcePillar_R_RunTask(TaskPool* pool, Task* task, void* args, s3
             return 1;
         }
         case 2: {
-            BtlPsyIcePillarR* self = task->data;
-            s32               i;
+            BtlPsy_IcePillar_R* self = task->data;
+            s32                 i;
             for (i = 0; i < self->count; i++) {
                 s32 x = BtlStage_ToScreenX(0, self->x[i]);
                 s32 y = BtlStage_ToScreenY(0, self->y[i], 0);
@@ -211,7 +211,7 @@ static s32 BtlPsy_IcePillar_R_RunTask(TaskPool* pool, Task* task, void* args, s3
             return 1;
         }
         case 3: {
-            BtlPsyIcePillarR* self = task->data;
+            BtlPsy_IcePillar_R* self = task->data;
             BtlSprite_Release(&self->spriteB);
             BtlSprite_Release(&self->spriteA);
             if (Sprite_HasAnimation(&self->spriteC.sprite)) {
@@ -225,7 +225,7 @@ static s32 BtlPsy_IcePillar_R_RunTask(TaskPool* pool, Task* task, void* args, s3
 
 /// Sways every pillar centre sideways and flips the sway direction for the
 /// next step, so the three beams weave around the touch point.
-static void BtlPsy_IcePillar_R_Shake(BtlPsyIcePillarR* self) {
+static void BtlPsy_IcePillar_R_Shake(BtlPsy_IcePillar_R* self) {
     s32 i;
 
     for (i = 0; i < self->count; i++) {
@@ -234,7 +234,6 @@ static void BtlPsy_IcePillar_R_Shake(BtlPsyIcePillarR* self) {
     self->xOffset = -self->xOffset;
 }
 
-static char             BtlPsy_IcePillar_R_TaskName[24] = "Tsk_BtlPsy_IcePillar_R";
-static const TaskHandle Tsk_BtlPsy_IcePillar_R          = {BtlPsy_IcePillar_R_TaskName, BtlPsy_IcePillar_R_RunTask,
-                                                           sizeof(BtlPsyIcePillarR)};
-static const s32        BtlPsy_IcePillar_R_Anims[3]     = {141, 141, 142};
+static const TaskHandle Tsk_BtlPsy_IcePillar_R      = {"Tsk_BtlPsy_IcePillar_R", BtlPsy_IcePillar_R_RunTask,
+                                                       sizeof(BtlPsy_IcePillar_R)};
+static const s32        BtlPsy_IcePillar_R_Anims[3] = {141, 141, 142};

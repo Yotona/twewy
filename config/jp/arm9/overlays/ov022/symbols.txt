@@ -102,7 +102,7 @@ data_ov022_020f5eb4 kind:data(any) addr:0x020f5eb4
 data_ov022_020f5ec8 kind:data(any) addr:0x020f5ec8
 data_ov022_020f5eca kind:data(any) addr:0x020f5eca
 data_ov022_020f5ee8 kind:data(any) addr:0x020f5ee8
-data_ov022_020f5f00 kind:data(any) addr:0x020f5f00
+data_ov022_020f5a60 kind:data(any) addr:0x020f5f00
 data_ov022_020f5f18 kind:data(any) addr:0x020f5f18
 data_ov022_020f5f34 kind:data(any) addr:0x020f5f34
 data_ov022_020f5f4c kind:data(any) addr:0x020f5f4c

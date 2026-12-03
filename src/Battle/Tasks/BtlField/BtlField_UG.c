@@ -1,3 +1,5 @@
+#include "Battle/BattleRegion.h"
+
 #include "Battle/Core/BtlBgScript.h"
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
@@ -216,8 +218,8 @@ static s32 BtlField_UG_Release(TaskPool* pool, Task* task, void* args) {
     BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_MAIN], state->charResA);
     BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_MAIN], state->charResB);
     PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_MAIN], state->palette);
-    func_0200d954(0, 1);
-    func_0200d954(0, 2);
+    ScreenMapper_UnbindLayer(0, 1);
+    ScreenMapper_UnbindLayer(0, 2);
     BtlBgScript_Release(&state->bgScript);
     DatMgr_ReleaseData(state->data);
     state->stage->flags &= ~BATTLE_STAGE_FLAG_BG_IN_USE;

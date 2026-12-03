@@ -1,3 +1,5 @@
+#include "Battle/BattleRegion.h"
+
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Enemy/BtlEnmAnim.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
@@ -301,13 +303,13 @@ static void BtlCutIn00_LoadOverlays(BtlCutIn00* self, s32 index) {
 static void BtlCutIn00_ReleaseBackgrounds(BtlCutIn00* self) {
     PaletteMgr_ReleaseResource(g_PaletteManagers[1], self->backgrounds[0].palette);
     BgResMgr_ReleaseChar(g_BgResourceManagers[1], self->backgrounds[0].characters);
-    func_0200d954(1, 1);
-    func_0200d954(1, 2);
+    ScreenMapper_UnbindLayer(1, 1);
+    ScreenMapper_UnbindLayer(1, 2);
     DatMgr_ReleaseData(self->backgrounds[0].pack);
     PaletteMgr_ReleaseResource(g_PaletteManagers[0], self->backgrounds[1].palette);
     BgResMgr_ReleaseChar(g_BgResourceManagers[0], self->backgrounds[1].characters);
-    func_0200d954(0, 1);
-    func_0200d954(0, 2);
+    ScreenMapper_UnbindLayer(0, 1);
+    ScreenMapper_UnbindLayer(0, 2);
     DatMgr_ReleaseData(self->backgrounds[1].pack);
 }
 
@@ -316,8 +318,8 @@ static void BtlCutIn00_ReleaseOverlays(BtlCutIn00* self) {
     BgResMgr_ReleaseChar(g_BgResourceManagers[0], self->overlayCharacters[0]);
     PaletteMgr_ReleaseResource(g_PaletteManagers[1], self->overlayPalettes[1]);
     BgResMgr_ReleaseChar(g_BgResourceManagers[1], self->overlayCharacters[1]);
-    func_0200d954(0, 3);
-    func_0200d954(1, 3);
+    ScreenMapper_UnbindLayer(0, 3);
+    ScreenMapper_UnbindLayer(1, 3);
     DatMgr_ReleaseData(self->overlayPack);
 }
 

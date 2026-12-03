@@ -16,8 +16,8 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsyPsychoUnitArgs {
-    BattleEnemyActor* unit;
-    BattlePsychoHit*  context;
+    /* 0x00 */ BattleEnemyActor* unit;
+    /* 0x04 */ BattlePsychoHit*  context;
 } BtlPsyPsychoUnitArgs; // Size: 0x8
 
 typedef struct BtlPsyPsychoUnit {
@@ -32,14 +32,14 @@ typedef struct BtlPsyPsychoUnit {
 } BtlPsyPsychoUnit; // Size: 0x78
 
 typedef struct BtlPsyPsychoTuning {
-    u16 holdFrames[3];
-    u16 lifetimeCost[3];
-    u16 turnStep;
+    /* 0x00 */ u16 holdFrames[3];
+    /* 0x06 */ u16 lifetimeCost[3];
+    /* 0x0C */ u16 turnStep;
 } BtlPsyPsychoTuning; // Size: 0xE
 
 typedef struct BtlPsyPsychoTuningTable {
-    BtlPsyPsychoTuning rows[3];
-    u16                padding;
+    /* 0x00 */ BtlPsyPsychoTuning rows[3];
+    /* 0x2A */ u16                padding;
 } BtlPsyPsychoTuningTable; // Size: 0x2C
 
 /// Task handle owned by the neighbouring `BtlPsy_PsychoFall_Z` unit.
@@ -216,6 +216,5 @@ static s32 SubTsk_BtlPsy_Psycho_T_RunTask(TaskPool* pool, Task* task, void* args
     }
 }
 
-static char             SubTsk_BtlPsy_Psycho_T_TaskName[24] = "SubTsk_BtlPsy_Psycho_T";
-static const TaskHandle SubTsk_BtlPsy_Psycho_T              = {SubTsk_BtlPsy_Psycho_T_TaskName, SubTsk_BtlPsy_Psycho_T_RunTask,
-                                                               sizeof(BtlPsyPsychoUnit)};
+static const TaskHandle SubTsk_BtlPsy_Psycho_T = {"SubTsk_BtlPsy_Psycho_T", SubTsk_BtlPsy_Psycho_T_RunTask,
+                                                  sizeof(BtlPsyPsychoUnit)};

@@ -1,5 +1,180 @@
+    categories: Battle
     .text       start:0x021259e0 end:0x02133dcc kind:code align:32
     .rodata     start:0x02133dcc end:0x021350d4 kind:rodata align:4
     .ctor       start:0x021350d4 end:0x021350d4 kind:rodata align:4
     .data       start:0x021350e0 end:0x021355e0 kind:data align:32
     .bss        start:0x021355e0 end:0x02135600 kind:bss align:32
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Form.c:
+    .text       start:0x021259e0 end:0x021265d4
+    .rodata     start:0x02133dcc end:0x02133eb4
+    .data       start:0x021350e0 end:0x0213514c
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023.c:
+    .text       start:0x021265d4 end:0x02126968
+    .rodata     start:0x02133eb4 end:0x021342f0
+    .data       start:0x0213514c end:0x021351a0
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_CutBHMT.c:
+    .text       start:0x02126968 end:0x02127e6c
+    .rodata     start:0x021342f0 end:0x021349fc
+    .data       start:0x021351a0 end:0x02135294
+    .bss        start:0x021355e0 end:0x021355e4
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Dmy.c:
+    .text       start:0x02127e6c end:0x02127f4c
+    .rodata     start:0x021349fc end:0x02134a08
+    .data       start:0x02135294 end:0x021352a8
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Eff.c:
+    .text       start:0x02127f4c end:0x0212847c
+    .rodata     start:0x02134a08 end:0x02134b54
+    .data       start:0x021352a8 end:0x021352bc
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffBHMT.c:
+    .text       start:0x0212847c end:0x0212887c
+    .rodata     start:0x02134b54 end:0x02134b60
+    .data       start:0x021352bc end:0x021352d4
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffFlareParts.c:
+    .text       start:0x0212887c end:0x021290dc
+    .rodata     start:0x02134b60 end:0x02134bbc
+    .data       start:0x021352d4 end:0x02135310
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Fire.c:
+    .text       start:0x021290dc end:0x02129fa0
+    .rodata     start:0x02134bbc end:0x02134bc8
+    .data       start:0x02135310 end:0x02135324
+    .bss        start:0x021355e4 end:0x02135600
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_RG.c:
+    .text       start:0x02129fa0 end:0x0212b9ec
+    .rodata     start:0x02134bc8 end:0x02134c08
+    .data       start:0x02135324 end:0x02135338
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Send.c:
+    .text       start:0x0212b9ec end:0x0212be58
+    .rodata     start:0x02134c08 end:0x02134c14
+    .data       start:0x02135338 end:0x0213534c
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_UG.c:
+    .text       start:0x0212be58 end:0x0212db48
+    .rodata     start:0x02134c14 end:0x02134c40
+    .data       start:0x0213534c end:0x02135360
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Dead.c:
+    .text       start:0x0212db48 end:0x0212dfe0
+    .rodata     start:0x02134c40 end:0x02134c74
+    .data       start:0x02135360 end:0x02135380
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Gasya.c:
+    .text       start:0x0212dfe0 end:0x0212e2a0
+    .rodata     start:0x02134c74 end:0x02134cb0
+    .data       start:0x02135380 end:0x021353a0
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Itachi1.c:
+    .text       start:0x0212e2a0 end:0x0212e2b4
+    .rodata     start:0x02134cb0 end:0x02134cf4
+    .data       start:0x021353a0 end:0x021353c4
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffAtkKama.c:
+    .text       start:0x0212e2b4 end:0x0212e5d0
+    .rodata     start:0x02134cf4 end:0x02134d00
+    .data       start:0x021353c4 end:0x021353e0
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Itachi1Act.c:
+    .text       start:0x0212e5d0 end:0x0212e760
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kaeru1.c:
+    .text       start:0x0212e760 end:0x0212e774
+    .rodata     start:0x02134d00 end:0x02134d64
+    .data       start:0x021353e0 end:0x02135404
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffBubbleRG.c:
+    .text       start:0x0212e774 end:0x0212ee50
+    .rodata     start:0x02134d64 end:0x02134d70
+    .data       start:0x02135404 end:0x02135420
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffBubbleUG.c:
+    .text       start:0x0212ee50 end:0x0212f518
+    .rodata     start:0x02134d70 end:0x02134d7c
+    .data       start:0x02135420 end:0x0213543c
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kaeru1Act.c:
+    .text       start:0x0212f518 end:0x0212f8dc
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kangaru1.c:
+    .text       start:0x0212f8dc end:0x0212fe6c
+    .rodata     start:0x02134d7c end:0x02134dc8
+    .data       start:0x0213543c end:0x02135460
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Karasu1.c:
+    .text       start:0x0212fe6c end:0x0212fe80
+    .rodata     start:0x02134dc8 end:0x02134e14
+    .data       start:0x02135460 end:0x02135484
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffAtkKarasu.c:
+    .text       start:0x0212fe80 end:0x021301d8
+    .rodata     start:0x02134e14 end:0x02134e20
+    .data       start:0x02135484 end:0x021354a0
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Karasu1Act.c:
+    .text       start:0x021301d8 end:0x02130500
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kinoko.c:
+    .text       start:0x02130500 end:0x02130644
+    .rodata     start:0x02134e20 end:0x02134e4c
+    .data       start:0x021354a0 end:0x021354c4
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Kurage1.c:
+    .text       start:0x02130644 end:0x021310a8
+    .rodata     start:0x02134e4c end:0x02134e88
+    .data       start:0x021354c4 end:0x021354e8
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Moyai.c:
+    .text       start:0x021310a8 end:0x02131388
+    .rodata     start:0x02134e88 end:0x02134eac
+    .data       start:0x021354e8 end:0x02135508
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Neku.c:
+    .text       start:0x02131388 end:0x0213139c
+    .rodata     start:0x02134eac end:0x02134fd0
+    .data       start:0x02135508 end:0x02135528
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffAtkIce.c:
+    .text       start:0x0213139c end:0x02131774
+    .rodata     start:0x02134fd0 end:0x02134fe8
+    .data       start:0x02135528 end:0x02135540
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffAtkMtr.c:
+    .text       start:0x02131774 end:0x02131c90
+    .rodata     start:0x02134fe8 end:0x02135014
+    .data       start:0x02135540 end:0x02135558
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_EffAtkMtrTip.c:
+    .text       start:0x02131c90 end:0x02132060
+    .rodata     start:0x02135014 end:0x02135020
+    .data       start:0x02135558 end:0x02135574
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_NekuActRG.c:
+    .text       start:0x02132060 end:0x0213292c
+    .rodata     start:0x02135020 end:0x02135030
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_nekuShake.c:
+    .text       start:0x0213292c end:0x02132adc
+    .rodata     start:0x02135030 end:0x0213503c
+    .data       start:0x02135574 end:0x0213558c
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_NekuActUG.c:
+    .text       start:0x02132adc end:0x0213337c
+    .rodata     start:0x0213503c end:0x0213504c
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Okami1.c:
+    .text       start:0x0213337c end:0x02133948
+    .rodata     start:0x0213504c end:0x02135098
+    .data       start:0x0213558c end:0x021355b0
+
+src/Battle/Enemy/BtlEnm/BtlEnm023/BtlEnm023_Pengin1.c:
+    .text       start:0x02133948 end:0x02133dcc
+    .rodata     start:0x02135098 end:0x021350d4
+    .data       start:0x021355b0 end:0x021355e0

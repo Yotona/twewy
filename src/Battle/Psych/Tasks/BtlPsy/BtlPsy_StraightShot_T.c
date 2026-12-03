@@ -93,8 +93,7 @@ static s32 BtlPsy_StraightShot_T_RunTask(TaskPool* pool, Task* task, void* args,
     }
 }
 
-static char                       BtlPsy_StraightShot_T_TaskName[28] = "Tsk_BtlPsy_StraightShot_T";
-static const TaskHandle           Tsk_BtlPsy_StraightShot_T = {BtlPsy_StraightShot_T_TaskName, BtlPsy_StraightShot_T_RunTask,
+static const TaskHandle           Tsk_BtlPsy_StraightShot_T = {"Tsk_BtlPsy_StraightShot_T", BtlPsy_StraightShot_T_RunTask,
                                                                sizeof(BattlePsychStraightShot)};
 const BattlePsychStraightShotKind BtlPsy_StraightShot_T_Kinds[10] = {
     { 5,  6, 0, {0}, 0x2000, 1, {0}},

@@ -19,7 +19,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyPsychoQuake {
+typedef struct BtlPsy_PsychoQuake_K {
     /* 0x00 */ BattlePsych*      effect;
     /* 0x04 */ s32               phase;
     /* 0x08 */ BattleCameraShake camera;
@@ -30,7 +30,7 @@ typedef struct BtlPsyPsychoQuake {
     /* 0x8C */ BattleSprite      spriteB;
     /* 0xEC */ s32               spriteOffset;
     /* 0xF0 */ s32               opacity;
-} BtlPsyPsychoQuake; // Size: 0xF4
+} BtlPsy_PsychoQuake_K; // Size: 0xF4
 
 static const TaskHandle Tsk_BtlPsy_PsychoQuake_K;
 
@@ -47,8 +47,8 @@ s32 BtlPsy_PsychoQuake_K_Start(BattlePsychStart* context, BattlePsych* effect) {
 }
 
 static s32 BtlPsy_PsychoQuake_K_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsych**      arg = args;
-    BtlPsyPsychoQuake* self;
+    BattlePsych**         arg = args;
+    BtlPsy_PsychoQuake_K* self;
 
     switch (stage) {
         default:
@@ -70,8 +70,8 @@ static s32 BtlPsy_PsychoQuake_K_RunTask(TaskPool* pool, Task* task, void* args, 
             self->opacity      = 0;
             return 1;
         case 1: {
-            BtlPsyPsychoQuake* self   = task->data;
-            s32                result = 1;
+            BtlPsy_PsychoQuake_K* self   = task->data;
+            s32                   result = 1;
             if (BtlPsyUtil_ShouldStop(self->effect)) {
                 result = 0;
                 goto done;
@@ -176,7 +176,7 @@ static s32 BtlPsy_PsychoQuake_K_RunTask(TaskPool* pool, Task* task, void* args, 
             }
             return 1;
         case 3: {
-            BtlPsyPsychoQuake* self = task->data;
+            BtlPsy_PsychoQuake_K* self = task->data;
             BtlPsyUtil_SetCasting(0);
             BattlePsych*      effect = self->effect;
             BattleEnemyActor* unit   = BtlList_GetHead(&gBattle->enemiesMain);
@@ -196,6 +196,5 @@ static s32 BtlPsy_PsychoQuake_K_RunTask(TaskPool* pool, Task* task, void* args, 
     }
 }
 
-static char             BtlPsy_PsychoQuake_K_TaskName[28] = "Tsk_BtlPsy_PsychoQuake_K";
-static const TaskHandle Tsk_BtlPsy_PsychoQuake_K          = {BtlPsy_PsychoQuake_K_TaskName, BtlPsy_PsychoQuake_K_RunTask,
-                                                             sizeof(BtlPsyPsychoQuake)};
+static const TaskHandle Tsk_BtlPsy_PsychoQuake_K = {"Tsk_BtlPsy_PsychoQuake_K", BtlPsy_PsychoQuake_K_RunTask,
+                                                    sizeof(BtlPsy_PsychoQuake_K)};

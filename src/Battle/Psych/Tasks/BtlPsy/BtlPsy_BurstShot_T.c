@@ -13,7 +13,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyBurstShot {
+typedef struct BtlPsy_BurstShot_T {
     /* 0x00 */ s32          phase;
     /* 0x04 */ BattlePsych* effect;
     /* 0x08 */ s16          x;
@@ -24,7 +24,7 @@ typedef struct BtlPsyBurstShot {
     /* 0x11 */ u8           reserved[3];
     /* 0x14 */ s32          burstTimer;
     /* 0x18 */ s32          soundPlayed;
-} BtlPsyBurstShot; // Size: 0x1C
+} BtlPsy_BurstShot_T; // Size: 0x1C
 
 typedef struct BtlPsyBurstShotKind {
     /* 0x0 */ s32 kind;
@@ -37,7 +37,7 @@ static const TaskHandle Tsk_BtlPsy_BurstShot_T;
 // One contiguous kind table indexed by effect variant.
 static const BtlPsyBurstShotKind BtlPsy_BurstShot_T_Kinds[5];
 
-static void BtlPsy_BurstShot_T_Fire(BtlPsyBurstShot* self);
+static void BtlPsy_BurstShot_T_Fire(BtlPsy_BurstShot_T* self);
 
 s32 BtlPsy_BurstShot_T_Start(BattlePsychStart* context, BattlePsych* effect) {
     if (BtlPsyUtil_IsDragHeldStill() == FALSE) {
@@ -52,8 +52,8 @@ s32 BtlPsy_BurstShot_T_Start(BattlePsychStart* context, BattlePsych* effect) {
 }
 
 static s32 BtlPsy_BurstShot_T_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsychArgs* arg = args;
-    BtlPsyBurstShot* self;
+    BattlePsychArgs*    arg = args;
+    BtlPsy_BurstShot_T* self;
 
     switch (stage) {
         default:
@@ -130,7 +130,7 @@ static s32 BtlPsy_BurstShot_T_RunTask(TaskPool* pool, Task* task, void* args, s3
     }
 }
 
-static void BtlPsy_BurstShot_T_Fire(BtlPsyBurstShot* self) {
+static void BtlPsy_BurstShot_T_Fire(BtlPsy_BurstShot_T* self) {
     s32                        left = 0;
     BattleActor*               player;
     s32                        originX;
@@ -175,10 +175,9 @@ static void BtlPsy_BurstShot_T_Fire(BtlPsyBurstShot* self) {
     BtlPsy_ShockWave_Body_PlayEffect(originX, originY, -0x27000, args.kind, left, NULL);
 }
 
-static char                      BtlPsy_BurstShot_T_TaskName[24] = "Tsk_BtlPsy_BurstShot_T";
-static const TaskHandle          Tsk_BtlPsy_BurstShot_T          = {BtlPsy_BurstShot_T_TaskName, BtlPsy_BurstShot_T_RunTask,
-                                                                    sizeof(BtlPsyBurstShot)};
-static const BtlPsyBurstShotKind BtlPsy_BurstShot_T_Kinds[5]     = {
+static const TaskHandle          Tsk_BtlPsy_BurstShot_T      = {"Tsk_BtlPsy_BurstShot_T", BtlPsy_BurstShot_T_RunTask,
+                                                                sizeof(BtlPsy_BurstShot_T)};
+static const BtlPsyBurstShotKind BtlPsy_BurstShot_T_Kinds[5] = {
     {21, 0, 84, 0x2000},
     {22, 0, 84, 0x2000},
     {21, 1, 84, 0x2000},

@@ -10,25 +10,25 @@
 
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlBadgeConditionBoot {
+typedef struct BtlBadge_ConditionBoot {
     /* 0x000 */ BattleBadgeActor* actor;
     /* 0x004 */ BOOL              booted;
     /* 0x008 */ s32               bootType; // the pin's boot or reboot type
     /* 0x00C */ BattleSprite      badge;
-} BtlBadgeConditionBoot;                    // Size: 0x6C
+} BtlBadge_ConditionBoot;                   // Size: 0x6C
 
-typedef struct BtlBadgeConditionBootArgs {
+typedef struct BtlBadge_ConditionBoot_Args {
     /* 0x0 */ BattleBadgeActor* actor;
     /* 0x4 */ s32               bootType;
-} BtlBadgeConditionBootArgs; // Size: 0x8
+} BtlBadge_ConditionBoot_Args; // Size: 0x8
 
 static s32 BtlBadge_ConditionBoot_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_BtlBadge_ConditionBoot = {"Tsk_BtlBadge_ConditionBoot", BtlBadge_ConditionBoot_RunTask,
-                                                      sizeof(BtlBadgeConditionBoot)};
+                                                      sizeof(BtlBadge_ConditionBoot)};
 
 void BtlBadge_ConditionBoot_Spawn(BattleBadgeActor* actor, s32 bootType) {
-    BtlBadgeConditionBootArgs args;
+    BtlBadge_ConditionBoot_Args args;
 
     args.bootType = bootType;
     args.actor    = actor;
@@ -40,9 +40,9 @@ static s32 BtlBadge_ConditionBoot_RunTask(TaskPool* pool, Task* task, void* args
     switch (stage) {
         default:
         case 0: {
-            BtlBadgeConditionBoot*     self   = task->data;
-            BtlBadgeConditionBootArgs* params = args;
-            BattleSpriteAnimation      anim;
+            BtlBadge_ConditionBoot*      self   = task->data;
+            BtlBadge_ConditionBoot_Args* params = args;
+            BattleSpriteAnimation        anim;
 
             MI_CpuSet(self, 0, sizeof(*self));
             self->actor    = params->actor;
@@ -65,8 +65,8 @@ static s32 BtlBadge_ConditionBoot_RunTask(TaskPool* pool, Task* task, void* args
             return 1;
         }
         case 1: {
-            BtlBadgeConditionBoot* self = task->data;
-            BattleBadgeActor*      slots[6];
+            BtlBadge_ConditionBoot* self = task->data;
+            BattleBadgeActor*       slots[6];
 
             if (gBattle->specialFreeze || (gBattle->flags & (BATTLE_FLAG_SPECIAL | BATTLE_FLAG_FEAT)) ||
                 (gBattle->flags & BATTLE_FLAG_ACTORS_FROZEN))
@@ -99,10 +99,10 @@ static s32 BtlBadge_ConditionBoot_RunTask(TaskPool* pool, Task* task, void* args
             return 1;
         }
         case 2: {
-            BtlBadgeConditionBoot* self = task->data;
-            BattleBadgeActor*      actor;
-            s32                    posX;
-            s32                    posY;
+            BtlBadge_ConditionBoot* self = task->data;
+            BattleBadgeActor*       actor;
+            s32                     posX;
+            s32                     posY;
 
             if (BtlDebug_GetSetting(BTL_DEBUG_SETTING_MODE) == BTL_DEBUG_MODE_PLAYER_ONLY) {
                 return 1;
@@ -120,7 +120,7 @@ static s32 BtlBadge_ConditionBoot_RunTask(TaskPool* pool, Task* task, void* args
             return 1;
         }
         case 3: {
-            BtlBadgeConditionBoot* self = task->data;
+            BtlBadge_ConditionBoot* self = task->data;
 
             BtlSprite_Release(&self->badge);
             return 1;

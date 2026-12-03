@@ -15,19 +15,19 @@
 #include <nitro/math.h>
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyLockOnThunder {
+typedef struct BtlPsy_LockOnThunder_D {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ BattleList   targets;
     /* 0x0C */ s32          launched;
     /* 0x10 */ s32          finished;
-} BtlPsyLockOnThunder; // Size: 0x14
+} BtlPsy_LockOnThunder_D; // Size: 0x14
 
 static const TaskHandle Tsk_BtlPsy_LockOnThunder_D;
 static void             BtlPsy_LockOnThunder_D_StartChase(BattlePsychThunder* self);
 static void             BtlPsy_LockOnThunder_D_StartRestrike(BattlePsychThunder* self);
 static void             BtlPsy_LockOnThunder_D_StartExit(BattlePsychThunder* self);
-static s32              BtlPsy_LockOnThunder_D_UpdateMarking(BtlPsyLockOnThunder* self);
-static s32              BtlPsy_LockOnThunder_D_UpdateStrike(BtlPsyLockOnThunder* self);
+static s32              BtlPsy_LockOnThunder_D_UpdateMarking(BtlPsy_LockOnThunder_D* self);
+static s32              BtlPsy_LockOnThunder_D_UpdateStrike(BtlPsy_LockOnThunder_D* self);
 
 static void BtlPsy_LockOnThunder_D_Strike(BattlePsychThunder* self) {
     if (BtlPsyUtil_AttackUnit(&self->args.effect->streak, 363, (BattleEnemyActor*)self->target, self->position.x, 0, 0) == 1) {
@@ -169,8 +169,8 @@ s32 BtlPsy_LockOnThunder_D_Start(BattlePsychStart* context, BattlePsych* effect)
 }
 
 static s32 BtlPsy_LockOnThunder_D_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsych**        arg = args;
-    BtlPsyLockOnThunder* self;
+    BattlePsych**           arg = args;
+    BtlPsy_LockOnThunder_D* self;
 
     switch (stage) {
         default:
@@ -198,7 +198,7 @@ static s32 BtlPsy_LockOnThunder_D_RunTask(TaskPool* pool, Task* task, void* args
     }
 }
 
-static s32 BtlPsy_LockOnThunder_D_UpdateMarking(BtlPsyLockOnThunder* self) {
+static s32 BtlPsy_LockOnThunder_D_UpdateMarking(BtlPsy_LockOnThunder_D* self) {
     BattleTouch* touch = BtlPsyUtil_GetTouch();
     s32          stop  = 0;
 
@@ -224,10 +224,9 @@ static s32 BtlPsy_LockOnThunder_D_UpdateMarking(BtlPsyLockOnThunder* self) {
     return 1;
 }
 
-static s32 BtlPsy_LockOnThunder_D_UpdateStrike(BtlPsyLockOnThunder* self) {
+static s32 BtlPsy_LockOnThunder_D_UpdateStrike(BtlPsy_LockOnThunder_D* self) {
     return self->finished == 0;
 }
 
-static char             BtlPsy_LockOnThunder_D_TaskName[28] = "Tsk_BtlPsy_LockOnThunder_D";
-static const TaskHandle Tsk_BtlPsy_LockOnThunder_D          = {BtlPsy_LockOnThunder_D_TaskName, BtlPsy_LockOnThunder_D_RunTask,
-                                                               sizeof(BtlPsyLockOnThunder)};
+static const TaskHandle Tsk_BtlPsy_LockOnThunder_D = {"Tsk_BtlPsy_LockOnThunder_D", BtlPsy_LockOnThunder_D_RunTask,
+                                                      sizeof(BtlPsy_LockOnThunder_D)};

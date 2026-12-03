@@ -14,12 +14,12 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsyStreetLiveSpeaker {
-    s16 x;
-    s16 y;
-    s32 kind;
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s32 kind;
 } BtlPsyStreetLiveSpeaker; // Size: 0x8
 
-typedef struct BtlPsyStreetLive {
+typedef struct BtlPsy_StreetLive {
     /* 0x00 */ s32               phase;
     /* 0x04 */ BattlePsych*      effect;
     /* 0x08 */ s32               speakerPhase;
@@ -27,11 +27,11 @@ typedef struct BtlPsyStreetLive {
     /* 0x10 */ s32               timer;
     /* 0x14 */ BattleSprite      sprite;
     /* 0x74 */ BattleCameraShake camera;
-} BtlPsyStreetLive; // Size: 0x8C
+} BtlPsy_StreetLive; // Size: 0x8C
 
 static const TaskHandle              Tsk_BtlPsy_StreetLive;
 static const BtlPsyStreetLiveSpeaker BtlPsy_StreetLive_Speakers[5];
-static void                          BtlPsy_StreetLive_SpawnVoiceShock(BtlPsyStreetLive* self);
+static void                          BtlPsy_StreetLive_SpawnVoiceShock(BtlPsy_StreetLive* self);
 
 s32 BtlPsy_StreetLive_Start(BattlePsychStart* context, BattlePsych* effect) {
     if (BtlPsyMgr_CountLive(54)) {
@@ -49,8 +49,8 @@ s32 BtlPsy_StreetLive_Start(BattlePsychStart* context, BattlePsych* effect) {
 }
 
 static s32 BtlPsy_StreetLive_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsychArgs*  arg = args;
-    BtlPsyStreetLive* self;
+    BattlePsychArgs*   arg = args;
+    BtlPsy_StreetLive* self;
 
     switch (stage) {
         default:
@@ -148,17 +148,16 @@ static s32 BtlPsy_StreetLive_RunTask(TaskPool* pool, Task* task, void* args, s32
     }
 }
 
-static void BtlPsy_StreetLive_SpawnVoiceShock(BtlPsyStreetLive* self) {
+static void BtlPsy_StreetLive_SpawnVoiceShock(BtlPsy_StreetLive* self) {
     BattleActor* player = BtlPsyUtil_GetPlayer();
 
     SubTsk_BtlPsy_VoiceShock_CreateTask(self->effect, player->position.x - 0x1E000, player->position.y - 0x52000);
     BtlSe_PlayAtMainX(90, player->position.x - 0x1E000);
 }
 
-static char                          BtlPsy_StreetLive_TaskName[24] = "Tsk_BtlPsy_StreetLive";
-static const TaskHandle              Tsk_BtlPsy_StreetLive          = {BtlPsy_StreetLive_TaskName, BtlPsy_StreetLive_RunTask,
-                                                                       sizeof(BtlPsyStreetLive)};
-static const BtlPsyStreetLiveSpeaker BtlPsy_StreetLive_Speakers[5]  = {
+static const TaskHandle              Tsk_BtlPsy_StreetLive         = {"Tsk_BtlPsy_StreetLive", BtlPsy_StreetLive_RunTask,
+                                                                      sizeof(BtlPsy_StreetLive)};
+static const BtlPsyStreetLiveSpeaker BtlPsy_StreetLive_Speakers[5] = {
     {-30, -58, 0},
     { 10, -55, 1},
     { 44, -42, 1},

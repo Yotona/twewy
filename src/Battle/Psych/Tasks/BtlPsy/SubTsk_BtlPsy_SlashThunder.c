@@ -17,19 +17,19 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsySlashThunderKind {
-    s32 animations[3];
-    s32 attackId;
-    s32 offset;
+    /* 0x00 */ s32 animations[3];
+    /* 0x0C */ s32 attackId;
+    /* 0x10 */ s32 offset;
 } BtlPsySlashThunderKind; // Size: 0x14
 
 typedef struct BtlPsySlashThunderArgs {
-    BattlePsych* effect;
-    s32          kind;
-    s32          x;
-    s32          y;
-    s32          previousX;
-    s32          previousY;
-    s32          lifetime;
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ s32          kind;
+    /* 0x08 */ s32          x;
+    /* 0x0C */ s32          y;
+    /* 0x10 */ s32          previousX;
+    /* 0x14 */ s32          previousY;
+    /* 0x18 */ s32          lifetime;
 } BtlPsySlashThunderArgs; // Size: 0x1C
 
 typedef struct BtlPsySlashThunder {
@@ -209,8 +209,7 @@ s32 SubTsk_BtlPsy_SlashThunder_RunTask(TaskPool* pool, Task* task, void* args, s
     }
 }
 
-static char             SubTsk_BtlPsy_SlashThunder_TaskName[28] = "SubTsk_BtlPsy_SlashThunder";
-static const TaskHandle SubTsk_BtlPsy_SlashThunder = {SubTsk_BtlPsy_SlashThunder_TaskName, SubTsk_BtlPsy_SlashThunder_RunTask,
+static const TaskHandle SubTsk_BtlPsy_SlashThunder = {"SubTsk_BtlPsy_SlashThunder", SubTsk_BtlPsy_SlashThunder_RunTask,
                                                       sizeof(BtlPsySlashThunder)};
 static const BtlPsySlashThunderKind SubTsk_BtlPsy_SlashThunder_Kinds[4] = {
     {{21, 22, 23}, 344, 0x9E000},

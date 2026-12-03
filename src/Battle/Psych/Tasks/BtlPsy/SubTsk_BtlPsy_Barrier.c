@@ -253,7 +253,6 @@ static void SubTsk_BtlPsy_Barrier_Heal(BattlePsych* effect, s32 percent) {
     BtlMgr_AddTeamHp(0, (s16)amount);
 }
 
-static char             SubTsk_BtlPsy_Barrier_TaskName[24] = "SubTsk_BtlPsy_Barrier";
-static const TaskHandle SubTsk_BtlPsy_Barrier              = {SubTsk_BtlPsy_Barrier_TaskName, SubTsk_BtlPsy_Barrier_RunTask,
-                                                              sizeof(BtlPsyBarrier)};
-static const s32        SubTsk_BtlPsy_Barrier_Anims[4]     = {131, 133, 135, 137};
+static const TaskHandle SubTsk_BtlPsy_Barrier          = {"SubTsk_BtlPsy_Barrier", SubTsk_BtlPsy_Barrier_RunTask,
+                                                          sizeof(BtlPsyBarrier)};
+static const s32        SubTsk_BtlPsy_Barrier_Anims[4] = {131, 133, 135, 137};

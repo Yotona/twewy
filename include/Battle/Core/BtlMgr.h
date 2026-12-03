@@ -62,15 +62,19 @@ typedef enum BattleSide {
 
 /// Battle-wide state bits, held in `Battle::flags`.
 typedef enum {
-    BATTLE_FLAG_SANDSTORM         = (1 << 0),  // the sandstorm task is alive
-    BATTLE_FLAG_SPECIAL           = (1 << 1),  // a special attack or boss finale is playing: enemies stop acting
-    BATTLE_FLAG_FEAT              = (1 << 2),  // the special attack's Feat is playing out
-    BATTLE_FLAG_LEVEL_UP          = (1 << 3),  // the level-up effect plays: the player stays down, combos hold
-    BATTLE_FLAG_PARTNER_AUTO      = (1 << 4),  // the partner's card game plays itself (the "Auto" indicator shows)
-    BATTLE_FLAG_SE_MUTED          = (1 << 5),  // sound effects are muted (game over, scripted end)
-    BATTLE_FLAG_ACTORS_FROZEN     = (1 << 6),  // players, psychs, auras, enemy shots and pins stop updating
-    BATTLE_FLAG_AURA_SPLASH       = (1 << 7),  // a finisher passed the aura: the next splash effect may spawn
-    BATTLE_FLAG_FIELDS_STOPPED    = (1 << 12), // the field background tasks end until BtlStage_StartFieldTasks
+    BATTLE_FLAG_SANDSTORM     = (1 << 0),   // the sandstorm task is alive
+    BATTLE_FLAG_SPECIAL       = (1 << 1),   // a special attack or boss finale is playing: enemies stop acting
+    BATTLE_FLAG_FEAT          = (1 << 2),   // the special attack's Feat is playing out
+    BATTLE_FLAG_LEVEL_UP      = (1 << 3),   // the level-up effect plays: the player stays down, combos hold
+    BATTLE_FLAG_PARTNER_AUTO  = (1 << 4),   // the partner's card game plays itself (the "Auto" indicator shows)
+    BATTLE_FLAG_SE_MUTED      = (1 << 5),   // sound effects are muted (game over, scripted end)
+    BATTLE_FLAG_ACTORS_FROZEN = (1 << 6),   // players, psychs, auras, enemy shots and pins stop updating
+    BATTLE_FLAG_AURA_SPLASH   = (1 << 7),   // a finisher passed the aura: the next splash effect may spawn
+#ifdef REGION_USA
+    BATTLE_FLAG_FIELDS_STOPPED = (1 << 12), // the field background tasks end until BtlStage_StartFieldTasks
+#else
+    BATTLE_FLAG_FIELDS_STOPPED = (1 << 8),
+#endif
     BATTLE_FLAG_SANDSTORM_STOPPED = (1 << 13), // the sandstorm task ends
     BATTLE_FLAG_UNK_14            = (1 << 14), // set once the battle is finished; never read
     BATTLE_FLAG_UNK_15            = (1 << 15), // set once the battle is finished; never read

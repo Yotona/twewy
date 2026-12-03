@@ -121,6 +121,5 @@ void CmnTsk_BtlPsy_EffBrilliant_SetPosition(u32 id, s32 x, s32 y) {
     }
 }
 
-static char             CmnTsk_BtlPsy_EffBrilliant_TaskName[28] = "CmnTsk_BtlPsy_EffBrilliant";
-static const TaskHandle CmnTsk_BtlPsy_EffBrilliant = {CmnTsk_BtlPsy_EffBrilliant_TaskName, CmnTsk_BtlPsy_EffBrilliant_RunTask,
+static const TaskHandle CmnTsk_BtlPsy_EffBrilliant = {"CmnTsk_BtlPsy_EffBrilliant", CmnTsk_BtlPsy_EffBrilliant_RunTask,
                                                       sizeof(BtlPsyBrilliant)};

@@ -1,4 +1,4 @@
-from:0x020e7830 kind:arm_call to:0x020f165c module:overlays(21,23)
+from:0x020e7830 kind:arm_call to:0x020f165c module:overlay(21)
 from:0x020e783c kind:arm_call to:0x02084d6c module:overlay(3)
 from:0x020e7850 kind:arm_call to:0x02084da8 module:overlay(3)
 from:0x020e786c kind:arm_call to:0x020f1814 module:overlay(21)

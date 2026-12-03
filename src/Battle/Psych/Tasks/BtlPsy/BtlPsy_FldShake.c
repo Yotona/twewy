@@ -9,20 +9,18 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlFieldShake {
-    s32               state;
-    BattleCameraShake camera;
-    s32               timer;
-} BtlFieldShake; // Size: 0x20
+typedef struct BtlPsy_FldShake {
+    /* 0x00 */ s32               state;
+    /* 0x04 */ BattleCameraShake camera;
+    /* 0x1C */ s32               timer;
+} BtlPsy_FldShake; // Size: 0x20
 
 static s32 BtlPsyAbsorb_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 static s32 BtlPsy_FldShake_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 // Nonmatching: the shake task data comes out before the absorb task data.
-static char             BtlPsyAbsorb_TaskName[20]    = "Tsk_BtlPsyAbsorb";
-static char             BtlPsy_FldShake_TaskName[20] = "Tsk_BtlPsy_FldShake";
-const TaskHandle        Tsk_BtlPsyAbsorb             = {BtlPsyAbsorb_TaskName, BtlPsyAbsorb_RunTask, 0};
-static const TaskHandle Tsk_BtlPsy_FldShake = {BtlPsy_FldShake_TaskName, BtlPsy_FldShake_RunTask, sizeof(BtlFieldShake)};
+static const TaskHandle Tsk_BtlPsy_FldShake = {"Tsk_BtlPsy_FldShake", BtlPsy_FldShake_RunTask, sizeof(BtlPsy_FldShake)};
+const TaskHandle        Tsk_BtlPsyAbsorb    = {"Tsk_BtlPsyAbsorb", BtlPsyAbsorb_RunTask, 0};
 
 static s32 BtlPsyAbsorb_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsychAbsorber* slots = &gBattle->psychAbsorber;
@@ -48,7 +46,7 @@ void BtlPsy_FldShake_CreateTask(void) {
 }
 
 static s32 BtlPsy_FldShake_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BtlFieldShake* shake;
+    BtlPsy_FldShake* shake;
 
     switch (stage) {
         default:
@@ -60,8 +58,8 @@ static s32 BtlPsy_FldShake_RunTask(TaskPool* pool, Task* task, void* args, s32 s
             shake->state = 0;
             return 1;
         case 1: {
-            BtlFieldShake* shake = task->data;
-            s32            active;
+            BtlPsy_FldShake* shake = task->data;
+            s32              active;
             active = 1;
             switch (shake->state) {
                 case 0:

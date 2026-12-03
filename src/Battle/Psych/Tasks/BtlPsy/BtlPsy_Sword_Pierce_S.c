@@ -12,14 +12,14 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyPierce {
-    BattlePsych* effect;
-    s32          unk_04;
-    void (*update)(struct BtlPsyPierce*);
-    s16 state;
-    s16 timer;
-    s32 active;
-} BtlPsyPierce;
+typedef struct BtlPsy_Sword_Pierce_S {
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ s32          unk_04;
+    /* 0x08 */ void (*update)(struct BtlPsy_Sword_Pierce_S*);
+    /* 0x0C */ s16 state;
+    /* 0x0E */ s16 timer;
+    /* 0x10 */ s32 active;
+} BtlPsy_Sword_Pierce_S; // Size: 0x14
 
 static s32 BtlPsy_Sword_Pierce_S_IsAcrossSlash(void) {
     s32     y, py, x, px, dx, dy;
@@ -45,8 +45,8 @@ static s32 BtlPsy_Sword_Pierce_S_IsAcrossSlash(void) {
 }
 
 static s32 BtlPsy_Sword_Pierce_S_Init(TaskPool* pool, Task* task, void* args) {
-    BtlPsyPierce* self = task->data;
-    BattlePsych** arg  = args;
+    BtlPsy_Sword_Pierce_S* self = task->data;
+    BattlePsych**          arg  = args;
 
     MI_CpuSet(self, 0, sizeof(*self));
     gBattle->psychFacingX = BtlStage_ToWorldX(0, gBattle->touchWork.endX);
@@ -61,7 +61,7 @@ static s32 BtlPsy_Sword_Pierce_S_Init(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Sword_Pierce_S_Update(TaskPool* pool, Task* task, void* args) {
-    BtlPsyPierce* self = task->data;
+    BtlPsy_Sword_Pierce_S* self = task->data;
 
     if (gBattle->psychCasting == 0 || BtlPsyUtil_ShouldStop(self->effect)) {
         self->update = NULL;
@@ -85,8 +85,8 @@ static s32 BtlPsy_Sword_Pierce_S_Release(TaskPool* pool, Task* task, void* args)
 }
 
 static s32              BtlPsy_Sword_Pierce_S_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
-static char             BtlPsy_Sword_Pierce_S_TaskName[28] = "Tsk_BtlPsy_Sword_Pierce_S";
-static const TaskHandle Tsk_BtlPsy_Sword_Pierce_S = {BtlPsy_Sword_Pierce_S_TaskName, BtlPsy_Sword_Pierce_S_RunTask, 20};
+static const TaskHandle Tsk_BtlPsy_Sword_Pierce_S = {"Tsk_BtlPsy_Sword_Pierce_S", BtlPsy_Sword_Pierce_S_RunTask,
+                                                     sizeof(BtlPsy_Sword_Pierce_S)};
 
 static s32 BtlPsy_Sword_Pierce_S_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {

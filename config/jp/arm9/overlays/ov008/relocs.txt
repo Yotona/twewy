@@ -7,8 +7,8 @@ from:0x020e78f0 kind:arm_call to:0x020839e0 module:overlay(3)
 from:0x020e78f8 kind:arm_call to:0x02083a54 module:overlay(3)
 from:0x020e7944 kind:arm_call to:0x0208bfdc module:overlay(3)
 from:0x020e7978 kind:load to:0x020e7eb0 module:overlay(8)
-from:0x020e7a0c kind:load to:0x0206b5a0 module:main
-from:0x020e7a14 kind:load to:0x0206b5dc module:main
+from:0x020e7a0c kind:load to:0x0206b2e0 add:0x2c0 module:main
+from:0x020e7a14 kind:load to:0x0206b2e0 add:0x2fc module:main
 from:0x020e7a1c kind:load to:0x0206b2e0 module:main
 from:0x020e7a94 kind:load to:0x020e7658 module:overlay(3)
 from:0x020e7ab4 kind:arm_call to:0x02083320 module:overlay(3)

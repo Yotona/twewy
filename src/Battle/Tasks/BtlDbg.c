@@ -1,7 +1,9 @@
-#include "Battle/Tasks/BtlDbg.h"
+#include "Battle/BattleRegion.h"
+
 #include "Battle/Core/BtlDebug.h"
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlObsMgr.h"
+#include "Battle/Tasks/BtlDbg.h"
 #include "Engine/Core/OamMgr.h"
 #include "Engine/EasyTask.h"
 #include "FixedPoint.h"

@@ -238,7 +238,11 @@ void BtlActor_Render(BattleActor* actor, BattleSprite* sprite) {
     }
 
     BtlSprite_SetPosition(sprite, posX, posY);
+#ifdef REGION_USA
     BtlSprite_SetSortKey(sprite, 0x7FFFFFFE - actor->position.y);
+#else
+    BtlSprite_SetSortKey(sprite, 0x7FFFFFFF - actor->position.y);
+#endif
     BtlSprite_Render(sprite);
     actor->screenX = posX;
     actor->screenY = posY;

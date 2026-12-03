@@ -12,7 +12,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyFireHold {
+typedef struct BtlPsy_FireHold {
     /* 0x00 */ s32               state; // 0 = ignite, 1 = held
     /* 0x04 */ BattlePsych*      effect;
     /* 0x08 */ BattleEnemyActor* unit;
@@ -20,7 +20,7 @@ typedef struct BtlPsyFireHold {
     /* 0x10 */ s32               particleTimer;
     /* 0x14 */ s32               holdTimer; // 0x3C while the actor stays held
     /* 0x18 */ s32               frames;
-} BtlPsyFireHold;                           // Size: 0x1C
+} BtlPsy_FireHold;                          // Size: 0x1C
 
 /// Hold-type fire psych: the held actor is engulfed for as long as the touch
 /// stays on it, then the effect switches to its release loop.
@@ -48,7 +48,7 @@ s32 BtlPsy_FireHold_Start(BattlePsychStart* context, BattlePsych* effect) {
 
 static s32 BtlPsy_FireHold_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsychUnitArgs* arg = args;
-    BtlPsyFireHold*      self;
+    BtlPsy_FireHold*     self;
 
     switch (stage) {
         default:
@@ -65,7 +65,7 @@ static s32 BtlPsy_FireHold_RunTask(TaskPool* pool, Task* task, void* args, s32 s
             self->holdTimer     = 60;
             return 1;
         case 1: {
-            BtlPsyFireHold* self = task->data;
+            BtlPsy_FireHold* self = task->data;
             if (BtlPsyUtil_ShouldStop(self->effect)) {
                 return 0;
             }
@@ -173,4 +173,4 @@ static void BtlPsy_FireHold_SpawnBurn(BattleEnemyActor* unit, s32 charged) {
     CmnTsk_BtlPsy_Anm_CreateTask(&args);
 }
 
-static const TaskHandle Tsk_BtlPsy_FireHold = {"Tsk_BtlPsy_FireHold", BtlPsy_FireHold_RunTask, sizeof(BtlPsyFireHold)};
+static const TaskHandle Tsk_BtlPsy_FireHold = {"Tsk_BtlPsy_FireHold", BtlPsy_FireHold_RunTask, sizeof(BtlPsy_FireHold)};

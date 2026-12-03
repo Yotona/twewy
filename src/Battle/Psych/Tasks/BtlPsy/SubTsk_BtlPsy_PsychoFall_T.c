@@ -187,8 +187,7 @@ static void SubTsk_BtlPsy_PsychoFall_T_UpdateIcon(BtlPsyPsychoFall* self) {
     BtlSprite_SetAnim(&self->icon, frame, 1);
 }
 
-static char             SubTsk_BtlPsy_PsychoFall_T_TaskName[28] = "SubTsk_BtlPsy_PsychoFall_T";
-static const TaskHandle SubTsk_BtlPsy_PsychoFall_T = {SubTsk_BtlPsy_PsychoFall_T_TaskName, SubTsk_BtlPsy_PsychoFall_T_RunTask,
+static const TaskHandle SubTsk_BtlPsy_PsychoFall_T = {"SubTsk_BtlPsy_PsychoFall_T", SubTsk_BtlPsy_PsychoFall_T_RunTask,
                                                       sizeof(BtlPsyPsychoFall)};
 static const s32        SubTsk_BtlPsy_PsychoFall_T_DebrisAngles[4]   = {0x2800, 0x3800, 0x4800, 0x5800};
 static const s32        SubTsk_BtlPsy_PsychoFall_T_DebrisAnims[2][4] = {

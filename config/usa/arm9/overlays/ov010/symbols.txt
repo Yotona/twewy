@@ -69,14 +69,14 @@ func_ov010_02128e0c kind:function(arm,size=0x74) addr:0x02128e0c local
 func_ov010_02128e80 kind:function(arm,size=0x168) addr:0x02128e80 local
 func_ov010_02128fe8 kind:function(arm,size=0x10) addr:0x02128fe8 local
 func_ov010_02128ff8 kind:function(arm,size=0x10) addr:0x02128ff8 local
-data_ov010_02129008 kind:data(any) addr:0x02129008
-data_ov010_02129018 kind:data(any) addr:0x02129018
-data_ov010_02129028 kind:data(any) addr:0x02129028
-data_ov010_02129050 kind:data(any) addr:0x02129050
-data_ov010_02129068 kind:data(any) addr:0x02129068
-data_ov010_021290f0 kind:data(any) addr:0x021290f0
-data_ov010_02129160 kind:data(any) addr:0x02129160 ambiguous
-data_ov010_02129178 kind:data(any) addr:0x02129178
+data_ov010_02129008 kind:data(any) addr:0x02129008 local
+data_ov010_02129018 kind:data(any) addr:0x02129018 local
+data_ov010_02129028 kind:data(any) addr:0x02129028 local
+data_ov010_02129038 kind:data(any) addr:0x02129038
+data_ov010_02129050 kind:data(any) addr:0x02129050 local
+data_ov010_02129068 kind:data(any) addr:0x02129068 local
+data_ov010_021290f0 kind:data(any) addr:0x021290f0 local
+data_ov010_02129178 kind:data(any) addr:0x02129178 local
 data_ov010_02129200 kind:data(any) addr:0x02129200
 data_ov010_02129206 kind:data(any) addr:0x02129206
 data_ov010_0212920e kind:data(any) addr:0x0212920e
@@ -92,9 +92,9 @@ Tsk_BtlEnm006_Swlo kind:data(any) addr:0x021292dc local
 Tsk_BtlEnm006_UG kind:data(any) addr:0x021292e8
 data_ov010_021292f4 kind:data(any) addr:0x021292f4 local
 data_ov010_02129320 kind:data(any) addr:0x02129320
-data_ov010_0212932c kind:data(any) addr:0x0212932c
-data_ov010_02129348 kind:data(any) addr:0x02129348
-data_ov010_02129364 kind:data(any) addr:0x02129364
+data_ov010_0212932c kind:data(any) addr:0x0212932c local
+data_ov010_02129348 kind:data(any) addr:0x02129348 local
+data_ov010_02129364 kind:data(any) addr:0x02129364 local
 data_ov010_02129380 kind:data(any) addr:0x02129380
 data_ov010_0212938c kind:data(any) addr:0x0212938c
 data_ov010_021293a4 kind:data(any) addr:0x021293a4

@@ -11,20 +11,20 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsySlashArgs {
-    BattlePsych* effect;
-    void*        target;
-    u16          direction;
-} BtlPsySlashArgs;
+typedef struct BtlPsy_Sword_Slash_S_Args {
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ void*        target;
+    /* 0x08 */ u16          direction;
+} BtlPsy_Sword_Slash_S_Args; // Size: 0xC
 
-typedef struct BtlPsySlash {
-    BattlePsych* effect;
-    void*        target;
-    s16          state;
-    s16          timer;
-    void (*update)(struct BtlPsySlash*);
-    s32 active;
-} BtlPsySlash;
+typedef struct BtlPsy_Sword_Slash_S {
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ void*        target;
+    /* 0x08 */ s16          state;
+    /* 0x0A */ s16          timer;
+    /* 0x0C */ void (*update)(struct BtlPsy_Sword_Slash_S*);
+    /* 0x10 */ s32 active;
+} BtlPsy_Sword_Slash_S; // Size: 0x14
 
 static u16 BtlPsy_Sword_Slash_S_GetSlashDirection(void) {
     Battle* global = gBattle;
@@ -48,7 +48,7 @@ static u16 BtlPsy_Sword_Slash_S_GetSlashDirection(void) {
     return y < py ? 0 : 3;
 }
 
-static void BtlPsy_Sword_Slash_S_Strike(BtlPsySlash* self) {
+static void BtlPsy_Sword_Slash_S_Strike(BtlPsy_Sword_Slash_S* self) {
     void* target;
 
     if (BtlPsyMgr_IsLrModeActive(self->effect) == FALSE) {
@@ -68,8 +68,8 @@ static void BtlPsy_Sword_Slash_S_Strike(BtlPsySlash* self) {
 }
 
 static s32 BtlPsy_Sword_Slash_S_Init(TaskPool* pool, Task* task, void* args) {
-    BtlPsySlash*     self = task->data;
-    BtlPsySlashArgs* arg  = args;
+    BtlPsy_Sword_Slash_S*      self = task->data;
+    BtlPsy_Sword_Slash_S_Args* arg  = args;
 
     MI_CpuSet(self, 0, sizeof(*self));
     self->effect = arg->effect;
@@ -84,7 +84,7 @@ static s32 BtlPsy_Sword_Slash_S_Init(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Sword_Slash_S_Update(TaskPool* pool, Task* task, void* args) {
-    BtlPsySlash* self = task->data;
+    BtlPsy_Sword_Slash_S* self = task->data;
 
     if (gBattle->psychCasting == 0 || BtlPsyUtil_ShouldStop(self->effect)) {
         self->update = NULL;
@@ -109,8 +109,8 @@ static s32 BtlPsy_Sword_Slash_S_Release(TaskPool* pool, Task* task, void* args) 
 }
 
 static s32              BtlPsy_Sword_Slash_S_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
-static char             BtlPsy_Sword_Slash_S_TaskName[28] = "Tsk_BtlPsy_Sword_Slash_S";
-static const TaskHandle Tsk_BtlPsy_Sword_Slash_S          = {BtlPsy_Sword_Slash_S_TaskName, BtlPsy_Sword_Slash_S_RunTask, 20};
+static const TaskHandle Tsk_BtlPsy_Sword_Slash_S = {"Tsk_BtlPsy_Sword_Slash_S", BtlPsy_Sword_Slash_S_RunTask,
+                                                    sizeof(BtlPsy_Sword_Slash_S)};
 
 static s32 BtlPsy_Sword_Slash_S_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
@@ -129,12 +129,12 @@ s32 BtlPsy_Sword_Slash_S_Start(BattlePsychStart* context, BattlePsych* effect) {
     if (target == NULL) {
         return 0;
     }
-    BtlPsySlashArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Sword_Slash_S.taskName);
-    arg->effect          = effect;
-    arg->target          = target;
-    arg->direction       = BtlPsy_Sword_Slash_S_GetSlashDirection();
-    context->handle      = &Tsk_BtlPsy_Sword_Slash_S;
-    context->arg         = arg;
-    context->post        = NULL;
+    BtlPsy_Sword_Slash_S_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_Sword_Slash_S.taskName);
+    arg->effect                    = effect;
+    arg->target                    = target;
+    arg->direction                 = BtlPsy_Sword_Slash_S_GetSlashDirection();
+    context->handle                = &Tsk_BtlPsy_Sword_Slash_S;
+    context->arg                   = arg;
+    context->post                  = NULL;
     return 1;
 }

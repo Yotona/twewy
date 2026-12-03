@@ -12,13 +12,13 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyPsychoTyphoon {
+typedef struct BtlPsy_PsychoTyphoon_M {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ s32          phase;
     /* 0x08 */ s32          remainingTicks;
     /* 0x0C */ s32          releaseTimer;
     /* 0x10 */ s32          releaseFlag;
-} BtlPsyPsychoTyphoon; // Size: 0x14
+} BtlPsy_PsychoTyphoon_M; // Size: 0x14
 
 static const TaskHandle Tsk_BtlPsy_PsychoTyphoon_M;
 
@@ -38,8 +38,8 @@ s32 BtlPsy_PsychoTyphoon_M_Start(BattlePsychStart* context, BattlePsych* effect)
 }
 
 static s32 BtlPsy_PsychoTyphoon_M_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsych**        arg = args;
-    BtlPsyPsychoTyphoon* self;
+    BattlePsych**           arg = args;
+    BtlPsy_PsychoTyphoon_M* self;
 
     switch (stage) {
         default:
@@ -94,6 +94,5 @@ static s32 BtlPsy_PsychoTyphoon_M_RunTask(TaskPool* pool, Task* task, void* args
     }
 }
 
-static char             BtlPsy_PsychoTyphoon_M_TaskName[28] = "Tsk_BtlPsy_PsychoTyphoon_M";
-static const TaskHandle Tsk_BtlPsy_PsychoTyphoon_M          = {BtlPsy_PsychoTyphoon_M_TaskName, BtlPsy_PsychoTyphoon_M_RunTask,
-                                                               sizeof(BtlPsyPsychoTyphoon)};
+static const TaskHandle Tsk_BtlPsy_PsychoTyphoon_M = {"Tsk_BtlPsy_PsychoTyphoon_M", BtlPsy_PsychoTyphoon_M_RunTask,
+                                                      sizeof(BtlPsy_PsychoTyphoon_M)};

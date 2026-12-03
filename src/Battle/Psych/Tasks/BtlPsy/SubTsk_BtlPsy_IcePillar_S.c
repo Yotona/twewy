@@ -10,9 +10,9 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsyIcePillarArgs {
-    BattlePsych* effect;
-    Vec2p        position;
-    s32          attackId;
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ Vec2p        position;
+    /* 0x0C */ s32          attackId;
 } BtlPsyIcePillarArgs; // Size: 0x10
 
 typedef struct BtlPsyIcePillar {
@@ -103,7 +103,6 @@ static s32 SubTsk_BtlPsy_IcePillar_S_RunTask(TaskPool* pool, Task* task, void* a
     }
 }
 
-static char             SubTsk_BtlPsy_IcePillar_S_TaskName[28] = "SubTsk_BtlPsy_IcePillar_S";
-static const TaskHandle SubTsk_BtlPsy_IcePillar_S = {SubTsk_BtlPsy_IcePillar_S_TaskName, SubTsk_BtlPsy_IcePillar_S_RunTask,
-                                                     sizeof(BtlPsyIcePillar)};
+static const TaskHandle SubTsk_BtlPsy_IcePillar_S          = {"SubTsk_BtlPsy_IcePillar_S", SubTsk_BtlPsy_IcePillar_S_RunTask,
+                                                              sizeof(BtlPsyIcePillar)};
 static const s32        SubTsk_BtlPsy_IcePillar_S_Anims[3] = {139, 139, 140};

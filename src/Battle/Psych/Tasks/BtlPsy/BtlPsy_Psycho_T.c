@@ -13,14 +13,14 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyPsychoT {
+typedef struct BtlPsy_Psycho_T {
     /* 0x00 */ BattlePsych*    effect;
     /* 0x04 */ s32             phase;
     /* 0x08 */ BattlePsychoHit hit;
     /* 0x28 */ u8              timer;
     /* 0x29 */ u8              reserved[3];
     /* 0x2C */ BattleSprite    sprite;
-} BtlPsyPsychoT; // Size: 0x8C
+} BtlPsy_Psycho_T; // Size: 0x8C
 
 static const TaskHandle  Tsk_BtlPsy_Psycho_T;
 static BattleEnemyActor* BtlPsy_Psycho_T_GetTappedUnit(BattlePsych* effect);
@@ -45,7 +45,7 @@ s32 BtlPsy_Psycho_T_Start(BattlePsychStart* context, BattlePsych* effect) {
 
 static s32 BtlPsy_Psycho_T_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsychUnitArgs* arg = args;
-    BtlPsyPsychoT*       self;
+    BtlPsy_Psycho_T*     self;
 
     switch (stage) {
         default:
@@ -70,8 +70,8 @@ static s32 BtlPsy_Psycho_T_RunTask(TaskPool* pool, Task* task, void* args, s32 s
             BtlPsyAnim_Load(&self->sprite, 2, 1, 16, 1);
             return 1;
         case 1: {
-            BtlPsyPsychoT* self  = task->data;
-            BattleTouch*   touch = BtlPsyUtil_GetTouch();
+            BtlPsy_Psycho_T* self  = task->data;
+            BattleTouch*     touch = BtlPsyUtil_GetTouch();
             switch (self->phase) {
                 case 0:
                     if (--self->timer == 0) {
@@ -177,4 +177,4 @@ static BattleEnemyActor* BtlPsy_Psycho_T_GetTappedUnit(BattlePsych* effect) {
     return NULL;
 }
 
-static const TaskHandle Tsk_BtlPsy_Psycho_T = {"Tsk_BtlPsy_Psycho_T", BtlPsy_Psycho_T_RunTask, sizeof(BtlPsyPsychoT)};
+static const TaskHandle Tsk_BtlPsy_Psycho_T = {"Tsk_BtlPsy_Psycho_T", BtlPsy_Psycho_T_RunTask, sizeof(BtlPsy_Psycho_T)};

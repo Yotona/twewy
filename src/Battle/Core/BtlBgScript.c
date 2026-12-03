@@ -1,3 +1,5 @@
+#include "Battle/BattleRegion.h"
+
 #include "Battle/Core/BtlBgScript.h"
 #include "Battle/Enemy/BtlEnmAnim.h"
 #include "Engine/Core/DMA.h"

@@ -273,32 +273,32 @@ static s32  func_ov017_0213cd60(void* arg0, s16 arg1);
 static s32  func_ov017_0213ce14(void* arg0, s16 arg1);
 static s32  func_ov017_0213ced0(void* arg0, s16 arg1);
 
-extern SubroutineArgs data_ov017_021427b8;
-extern s32            data_ov017_021435bc;
-extern s32            data_ov017_021435be;
-extern s32            data_ov017_02143614;
-extern s32            data_ov017_02143660;
-extern const char     data_ov017_021436ac[];
-extern BtlBinSet      data_ov017_02143a24;
-extern BtlBinEntry    data_ov017_02143a38[];
-extern s32            data_ov017_02143a40;
-extern s32            data_ov017_02143a48;
-extern s32            data_ov017_02143a50;
-extern s32            data_ov017_02143a58;
-extern s32            data_ov017_02143a60;
-extern s32            data_ov009_02123944;
-extern s32            data_ov009_02124174;
-extern s32            data_ov009_02124620;
-extern s32            data_ov017_02143774;
-extern s32            data_ov017_02143790;
-extern s32            data_ov017_021437ac;
-extern s32            data_ov017_02143a64;
-extern s32            data_ov017_021428fc;
-extern s32            data_ov017_02142900;
-extern s32            data_ov017_02142904;
-extern SubroutineArgs data_ov017_02142954;
-extern s32            data_ov017_02143810;
-extern s32            data_ov017_02143814;
+extern SubroutineArgs      data_ov017_021427b8;
+extern s32                 data_ov017_021435bc;
+extern s32                 data_ov017_021435be;
+extern s32                 data_ov017_02143614;
+extern s32                 data_ov017_02143660;
+extern const char          data_ov017_021436ac[];
+extern BtlBinSet           data_ov017_02143a24;
+extern BtlBinEntry         data_ov017_02143a38[];
+extern s32                 data_ov017_02143a40;
+extern s32                 data_ov017_02143a48;
+extern s32                 data_ov017_02143a50;
+extern s32                 data_ov017_02143a58;
+extern s32                 data_ov017_02143a60;
+extern s32                 data_ov009_02123944;
+extern const BinIdentifier data_ov009_02124154[];
+extern const BinIdentifier data_ov009_02124610[];
+extern s32                 data_ov017_02143774;
+extern s32                 data_ov017_02143790;
+extern s32                 data_ov017_021437ac;
+extern s32                 data_ov017_02143a64;
+extern s32                 data_ov017_021428fc;
+extern s32                 data_ov017_02142900;
+extern s32                 data_ov017_02142904;
+extern SubroutineArgs      data_ov017_02142954;
+extern s32                 data_ov017_02143810;
+extern s32                 data_ov017_02143814;
 
 extern const s32 data_ov017_02142be4;
 extern const s32 data_ov017_02142ae4;
@@ -8694,7 +8694,7 @@ static void* func_ov017_0213ece0(u32 arg0) {
         default:
             return NULL;
         case 0:
-            return &data_ov009_02124620;
+            return &data_ov009_02124610[2];
         case 1:
             return &data_ov009_02123944;
         case 2:
@@ -8702,7 +8702,7 @@ static void* func_ov017_0213ece0(u32 arg0) {
         case 3:
             return func_ov009_020f6f88(2);
         case 4:
-            return &data_ov009_02124174;
+            return &data_ov009_02124154[4];
     }
 }
 

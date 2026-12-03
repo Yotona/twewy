@@ -72,6 +72,5 @@ static s32 BtlPsy_BlackHoll_Z_RunTask(TaskPool* pool, Task* task, void* args, s3
     }
 }
 
-static char             BtlPsy_BlackHoll_Z_TaskName[24] = "Tsk_BtlPsy_BlackHoll_Z";
-static const TaskHandle Tsk_BtlPsy_BlackHoll_Z          = {BtlPsy_BlackHoll_Z_TaskName, BtlPsy_BlackHoll_Z_RunTask,
-                                                           sizeof(BattlePsychTrailTask)};
+static const TaskHandle Tsk_BtlPsy_BlackHoll_Z = {"Tsk_BtlPsy_BlackHoll_Z", BtlPsy_BlackHoll_Z_RunTask,
+                                                  sizeof(BattlePsychTrailTask)};

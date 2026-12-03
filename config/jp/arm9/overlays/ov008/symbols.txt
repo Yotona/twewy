@@ -14,11 +14,11 @@ func_ov008_020e7910 kind:function(arm,size=0x8c) addr:0x020e7db0 local
 func_ov008_020e799c kind:function(arm,size=0x68) addr:0x020e7e3c local
 Tsk_BtlPlayerNone kind:data(any) addr:0x020e7ea4
 data_ov008_020e7a10 kind:data(any) addr:0x020e7eb0 local
-data_ov008_020e7ec0 kind:data(any) addr:0x020e7ec0
-data_ov008_020e7ec8 kind:data(any) addr:0x020e7ec8
-data_ov008_020e7ed8 kind:data(any) addr:0x020e7ed8
-data_ov008_020e7f08 kind:data(any) addr:0x020e7f08
+data_ov008_020e7a20 kind:data(any) addr:0x020e7ec0 local
+data_ov008_020e7a28 kind:data(any) addr:0x020e7ec8 local
+data_ov008_020e7a38 kind:data(any) addr:0x020e7ed8 local
+Tsk_BtlTutorial kind:data(any) addr:0x020e7f08
 @2439 kind:data(any) addr:0x020e7f20 local
-data_ov008_020e7f34 kind:data(any) addr:0x020e7f34
-data_ov008_020e7f40 kind:data(any) addr:0x020e7f40
-data_ov008_020e7f50 kind:data(byte[25]) addr:0x020e7f50
+data_ov008_020e7a94 kind:data(any) addr:0x020e7f34 local
+@1472 kind:data(byte[16]) addr:0x020e7f40 local
+@1471 kind:data(byte[25]) addr:0x020e7f50 local

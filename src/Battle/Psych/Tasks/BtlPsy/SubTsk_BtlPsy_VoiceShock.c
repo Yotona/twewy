@@ -12,9 +12,9 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsyVoiceShockArgs {
-    BattlePsych* effect;
-    s32          x;
-    s32          y;
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ s32          x;
+    /* 0x08 */ s32          y;
 } BtlPsyVoiceShockArgs; // Size: 0xC
 
 typedef struct BtlPsyVoiceShock {
@@ -92,7 +92,5 @@ static s32 SubTsk_BtlPsy_VoiceShock_RunTask(TaskPool* pool, Task* task, void* ar
     }
 }
 
-static char             SubTsk_BtlPsy_VoiceShock_TaskName[28];
-static const TaskHandle SubTsk_BtlPsy_VoiceShock = {SubTsk_BtlPsy_VoiceShock_TaskName, SubTsk_BtlPsy_VoiceShock_RunTask,
+static const TaskHandle SubTsk_BtlPsy_VoiceShock = {"SubTsk_BtlPsy_VoiceShock", SubTsk_BtlPsy_VoiceShock_RunTask,
                                                     sizeof(BtlPsyVoiceShock)};
-static char             SubTsk_BtlPsy_VoiceShock_TaskName[28] = "SubTsk_BtlPsy_VoiceShock";

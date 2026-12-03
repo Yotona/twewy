@@ -116,6 +116,5 @@ static s32 SubTsk_BtlPsy_ObsBomb_Explode(BtlPsyObsBomb* self) {
                            self->args.unit->actor.position.y, self->args.unit->actor.position.z) == BTL_HIT_RESULT_LANDED;
 }
 
-static char             SubTsk_BtlPsy_ObsBomb_TaskName[24] = "SubTsk_BtlPsy_ObsBomb";
-static const TaskHandle SubTsk_BtlPsy_ObsBomb              = {SubTsk_BtlPsy_ObsBomb_TaskName, SubTsk_BtlPsy_ObsBomb_RunTask,
-                                                              sizeof(BtlPsyObsBomb)};
+static const TaskHandle SubTsk_BtlPsy_ObsBomb = {"SubTsk_BtlPsy_ObsBomb", SubTsk_BtlPsy_ObsBomb_RunTask,
+                                                 sizeof(BtlPsyObsBomb)};

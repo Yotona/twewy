@@ -9,10 +9,10 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsySnowArgs {
-    s32   kind;
-    Vec2p position;
-    s32   angle;
-    s32   speed;
+    /* 0x00 */ s32   kind;
+    /* 0x04 */ Vec2p position;
+    /* 0x0C */ s32   angle;
+    /* 0x10 */ s32   speed;
 } BtlPsySnowArgs; // Size: 0x14
 
 typedef struct BtlPsySnow {
@@ -103,6 +103,4 @@ static s32 SubTsk_BtlPsy_Snow_RunTask(TaskPool* pool, Task* task, void* args, s3
     }
 }
 
-static char             SubTsk_BtlPsy_Snow_TaskName[20];
-static const TaskHandle SubTsk_BtlPsy_Snow = {SubTsk_BtlPsy_Snow_TaskName, SubTsk_BtlPsy_Snow_RunTask, sizeof(BtlPsySnow)};
-static char             SubTsk_BtlPsy_Snow_TaskName[20] = "SubTsk_BtlPsy_Snow";
+static const TaskHandle SubTsk_BtlPsy_Snow = {"SubTsk_BtlPsy_Snow", SubTsk_BtlPsy_Snow_RunTask, sizeof(BtlPsySnow)};

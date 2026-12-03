@@ -15,7 +15,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyDragAttack {
+typedef struct BtlPsy_DragAttack_Effect {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ s32          phase;
     /* 0x08 */ BattleSprite sprite;
@@ -23,7 +23,7 @@ typedef struct BtlPsyDragAttack {
     /* 0x6C */ s32          opacity;
     /* 0x70 */ s32          opacityStep;
     /* 0x74 */ s32          attackId;
-} BtlPsyDragAttack; // Size: 0x78
+} BtlPsy_DragAttack_Effect; // Size: 0x78
 
 static const TaskHandle Tsk_BtlPsy_DragAttack_Effect;
 
@@ -35,7 +35,7 @@ s32 BtlPsy_DragAttack_Effect_CreateTask(BattlePsych* effect) {
 }
 
 void BtlPsy_DragAttack_Effect_Finish(s32 taskId) {
-    BtlPsyDragAttack* self = BtlPsyUtil_GetTaskData(taskId);
+    BtlPsy_DragAttack_Effect* self = BtlPsyUtil_GetTaskData(taskId);
 
     if (self) {
         self->phase = 2;
@@ -43,7 +43,7 @@ void BtlPsy_DragAttack_Effect_Finish(s32 taskId) {
 }
 
 void BtlPsy_DragAttack_Effect_SetAngle(s32 taskId, u16 angle) {
-    BtlPsyDragAttack* self = BtlPsyUtil_GetTaskData(taskId);
+    BtlPsy_DragAttack_Effect* self = BtlPsyUtil_GetTaskData(taskId);
 
     if (self) {
         self->angle = angle;
@@ -51,8 +51,8 @@ void BtlPsy_DragAttack_Effect_SetAngle(s32 taskId, u16 angle) {
 }
 
 static s32 BtlPsy_DragAttack_Effect_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsych**     arg = args;
-    BtlPsyDragAttack* self;
+    BattlePsych**             arg = args;
+    BtlPsy_DragAttack_Effect* self;
 
     switch (stage) {
         default:
@@ -84,9 +84,9 @@ static s32 BtlPsy_DragAttack_Effect_RunTask(TaskPool* pool, Task* task, void* ar
             return 1;
         }
         case 1: {
-            BtlPsyDragAttack* self = task->data;
-            BattleEnemyActor* unit;
-            BattleActor*      player = gBattle->player;
+            BtlPsy_DragAttack_Effect* self = task->data;
+            BattleEnemyActor*         unit;
+            BattleActor*              player = gBattle->player;
             BtlSprite_Update(&self->sprite);
             switch (self->phase) {
                 case 0:
@@ -158,6 +158,5 @@ static s32 BtlPsy_DragAttack_Effect_RunTask(TaskPool* pool, Task* task, void* ar
     }
 }
 
-static char             BtlPsy_DragAttack_Effect_TaskName[32] = "Tsk_BtlPsy_DragAttack_Effect";
-static const TaskHandle Tsk_BtlPsy_DragAttack_Effect = {BtlPsy_DragAttack_Effect_TaskName, BtlPsy_DragAttack_Effect_RunTask,
-                                                        sizeof(BtlPsyDragAttack)};
+static const TaskHandle Tsk_BtlPsy_DragAttack_Effect = {"Tsk_BtlPsy_DragAttack_Effect", BtlPsy_DragAttack_Effect_RunTask,
+                                                        sizeof(BtlPsy_DragAttack_Effect)};

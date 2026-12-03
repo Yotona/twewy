@@ -59,7 +59,8 @@ static s32 BtlPsy_Sword_Spin_Z_Release(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32              BtlPsy_Sword_Spin_Z_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
-static const TaskHandle Tsk_BtlPsy_Sword_Spin_Z = {"Tsk_BtlPsy_Sword_Spin_Z", BtlPsy_Sword_Spin_Z_RunTask, 0x2B4};
+static const TaskHandle Tsk_BtlPsy_Sword_Spin_Z = {"Tsk_BtlPsy_Sword_Spin_Z", BtlPsy_Sword_Spin_Z_RunTask,
+                                                   sizeof(BattlePsychTrailTask)};
 
 static s32 BtlPsy_Sword_Spin_Z_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {

@@ -403,8 +403,8 @@ s32 func_ov017_02126aec(void* arg0, void* arg1) {
     BgResMgr_ReleaseChar(g_BgResourceManagers[1], ((Boss03*)temp_r4)->unk20);
     BgResMgr_ReleaseChar(g_BgResourceManagers[1], ((Boss03*)temp_r4)->unk24);
     PaletteMgr_ReleaseResource(g_PaletteManagers[1], ((Boss03*)temp_r4)->unk1C);
-    func_0200d954(1, 1);
-    func_0200d954(1, 2);
+    ScreenMapper_UnbindLayer(1, 1);
+    ScreenMapper_UnbindLayer(1, 2);
     BtlEnmAnim_LayerRelease(temp_r4 + 0xAC);
     BtlEnmAnim_LayerRelease(temp_r4 + 0x88);
     DatMgr_ReleaseData(((Boss03*)temp_r4)->unk18);
@@ -1277,8 +1277,8 @@ s32 func_ov017_02128258(void* arg0, void* arg1) {
     BgResMgr_ReleaseChar(g_BgResourceManagers[0], ((Boss03*)temp_r4)->unk14);
     BgResMgr_ReleaseChar(g_BgResourceManagers[0], ((Boss03*)temp_r4)->unk18);
     PaletteMgr_ReleaseResource(g_PaletteManagers[0], ((Boss03*)temp_r4)->unk10);
-    func_0200d954(0, 1);
-    func_0200d954(0, 2);
+    ScreenMapper_UnbindLayer(0, 1);
+    ScreenMapper_UnbindLayer(0, 2);
     BtlEnmAnim_LayerRelease(temp_r4 + 0x7C);
     BtlEnmAnim_LayerRelease(temp_r4 + 0xA0);
     DatMgr_ReleaseData(((Boss03*)temp_r4)->unk4);
@@ -2200,8 +2200,8 @@ s32 func_ov017_02129de4(void* arg0, void* arg1) {
     temp_r4 = ((Boss03*)arg1)->unk18;
     BgResMgr_ReleaseChar(g_BgResourceManagers[0], ((Boss03*)temp_r4)->unkC);
     PaletteMgr_ReleaseResource(g_PaletteManagers[0], ((Boss03*)temp_r4)->unk8);
-    func_0200d954(0, 1);
-    func_0200d954(0, 2);
+    ScreenMapper_UnbindLayer(0, 1);
+    ScreenMapper_UnbindLayer(0, 2);
     BtlEnmAnim_LayerRelease(temp_r4 + 0x48);
     BtlEnmAnim_LayerRelease(temp_r4 + 0x6C);
     DatMgr_ReleaseData(((Boss03*)temp_r4)->unk4);
@@ -4141,7 +4141,7 @@ s32 func_ov017_0212d1d8(void* arg0, void* arg1) {
     temp_r4 = ((Boss03*)arg1)->unk18;
     BgResMgr_ReleaseChar(g_BgResourceManagers[1], ((Boss03*)temp_r4)->unkC);
     PaletteMgr_ReleaseResource(g_PaletteManagers[1], ((Boss03*)temp_r4)->unk8);
-    func_0200d954(1, 1);
+    ScreenMapper_UnbindLayer(1, 1);
     DatMgr_ReleaseData(((Boss03*)temp_r4)->unk4);
     temp_r2                  = ((Boss03*)temp_r4)->unk0;
     ((Boss03*)temp_r2)->unk2 = (u16)(((Boss03*)temp_r2)->unk2 & ~1);
@@ -4299,7 +4299,7 @@ s32 func_ov017_0212d68c(void* arg0, void* arg1) {
     temp_r4 = ((Boss03*)arg1)->unk18;
     BgResMgr_ReleaseChar(g_BgResourceManagers[0], ((Boss03*)temp_r4)->unkC);
     PaletteMgr_ReleaseResource(g_PaletteManagers[0], ((Boss03*)temp_r4)->unk8);
-    func_0200d954(0, 1);
+    ScreenMapper_UnbindLayer(0, 1);
     DatMgr_ReleaseData(((Boss03*)temp_r4)->unk4);
     temp_r2                  = ((Boss03*)temp_r4)->unk0;
     ((Boss03*)temp_r2)->unk2 = (u16)(((Boss03*)temp_r2)->unk2 & ~1);

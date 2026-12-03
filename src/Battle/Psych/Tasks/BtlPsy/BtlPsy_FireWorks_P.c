@@ -10,11 +10,11 @@
 #include "SndMgrSeIdx.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlFireWorksCharge {
+typedef struct BtlPsy_FireWorks_P {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ s32          timer;
     /* 0x08 */ s32          reserved;
-} BtlFireWorksCharge; // Size: 0xC
+} BtlPsy_FireWorks_P; // Size: 0xC
 
 static const TaskHandle Tsk_BtlPsy_FireWorks_P;
 
@@ -32,7 +32,7 @@ s32 BtlPsy_FireWorks_P_Start(BattlePsychStart* context, BattlePsych* effect) {
 
 static s32 BtlPsy_FireWorks_P_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsych**       arg = args;
-    BtlFireWorksCharge* self;
+    BtlPsy_FireWorks_P* self;
 
     switch (stage) {
         default:
@@ -49,7 +49,7 @@ static s32 BtlPsy_FireWorks_P_RunTask(TaskPool* pool, Task* task, void* args, s3
             return 1;
         }
         case 1: {
-            BtlFireWorksCharge* self = task->data;
+            BtlPsy_FireWorks_P* self = task->data;
             if (BtlPsyUtil_IsDragHeldStill() == FALSE) {
                 return 0;
             }
@@ -77,6 +77,5 @@ static s32 BtlPsy_FireWorks_P_RunTask(TaskPool* pool, Task* task, void* args, s3
     }
 }
 
-static char             BtlPsy_FireWorks_P_TaskName[24] = "Tsk_BtlPsy_FireWorks_P";
-static const TaskHandle Tsk_BtlPsy_FireWorks_P          = {BtlPsy_FireWorks_P_TaskName, BtlPsy_FireWorks_P_RunTask,
-                                                           sizeof(BtlFireWorksCharge)};
+static const TaskHandle Tsk_BtlPsy_FireWorks_P = {"Tsk_BtlPsy_FireWorks_P", BtlPsy_FireWorks_P_RunTask,
+                                                  sizeof(BtlPsy_FireWorks_P)};

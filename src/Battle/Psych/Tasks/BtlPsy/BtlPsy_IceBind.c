@@ -11,11 +11,11 @@
 #include "Engine/Math/Random.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyIceBind {
-    BattlePsychUnitArgs args;
-    s32                 frames;
-    s32                 particleTimer;
-} BtlPsyIceBind; // Size: 0x10
+typedef struct BtlPsy_IceBind {
+    /* 0x00 */ BattlePsychUnitArgs args;
+    /* 0x08 */ s32                 frames;
+    /* 0x0C */ s32                 particleTimer;
+} BtlPsy_IceBind; // Size: 0x10
 
 static const TaskHandle Tsk_BtlPsy_IceBind;
 
@@ -48,7 +48,7 @@ s32 BtlPsy_IceBind_Start(BattlePsychStart* context, BattlePsych* effect) {
 
 static s32 BtlPsy_IceBind_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsychUnitArgs* arg = args;
-    BtlPsyIceBind*       self;
+    BtlPsy_IceBind*      self;
 
     switch (stage) {
         default:
@@ -62,9 +62,9 @@ static s32 BtlPsy_IceBind_RunTask(TaskPool* pool, Task* task, void* args, s32 st
             BtlPsyUtil_SetCasting(1);
             return 1;
         case 1: {
-            BtlPsyIceBind* self  = task->data;
-            BattleTouch*   touch = BtlPsyUtil_GetTouch();
-            BattleActor*   held  = touch->held;
+            BtlPsy_IceBind* self  = task->data;
+            BattleTouch*    touch = BtlPsyUtil_GetTouch();
+            BattleActor*    held  = touch->held;
             if (BtlTouch_IsGesture(BTL_TOUCH_GESTURE_DRAG) == FALSE) {
                 return 0;
             }
@@ -103,5 +103,4 @@ static s32 BtlPsy_IceBind_RunTask(TaskPool* pool, Task* task, void* args, s32 st
     }
 }
 
-static char             BtlPsy_IceBind_TaskName[20] = "Tsk_BtlPsy_IceBind";
-static const TaskHandle Tsk_BtlPsy_IceBind          = {BtlPsy_IceBind_TaskName, BtlPsy_IceBind_RunTask, sizeof(BtlPsyIceBind)};
+static const TaskHandle Tsk_BtlPsy_IceBind = {"Tsk_BtlPsy_IceBind", BtlPsy_IceBind_RunTask, sizeof(BtlPsy_IceBind)};

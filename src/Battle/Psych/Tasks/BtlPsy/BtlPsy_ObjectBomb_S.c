@@ -12,10 +12,10 @@
 #include "SndMgrSeIdx.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlObjectBombCharge {
+typedef struct BtlPsy_ObjectBomb_S {
     /* 0x00 */ BattlePsychUnitArgs args;
     /* 0x08 */ s32                 timer;
-} BtlObjectBombCharge; // Size: 0xC
+} BtlPsy_ObjectBomb_S; // Size: 0xC
 
 static const TaskHandle Tsk_BtlPsy_ObjectBomb_S;
 
@@ -36,7 +36,7 @@ s32 BtlPsy_ObjectBomb_S_Start(BattlePsychStart* context, BattlePsych* effect) {
 
 static s32 BtlPsy_ObjectBomb_S_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsychUnitArgs* arg = args;
-    BtlObjectBombCharge* self;
+    BtlPsy_ObjectBomb_S* self;
 
     switch (stage) {
         default:
@@ -51,7 +51,7 @@ static s32 BtlPsy_ObjectBomb_S_RunTask(TaskPool* pool, Task* task, void* args, s
             BtlSe_PlayAtMainX(64, self->args.unit->actor.position.x);
             return 1;
         case 1: {
-            BtlObjectBombCharge* self = task->data;
+            BtlPsy_ObjectBomb_S* self = task->data;
             if (BtlPsyUtil_IsDragHeldStill() == FALSE) {
                 return 0;
             }
@@ -79,4 +79,4 @@ static s32 BtlPsy_ObjectBomb_S_RunTask(TaskPool* pool, Task* task, void* args, s
 }
 
 static const TaskHandle Tsk_BtlPsy_ObjectBomb_S = {"Tsk_BtlPsy_ObjectBomb_S", BtlPsy_ObjectBomb_S_RunTask,
-                                                   sizeof(BtlObjectBombCharge)};
+                                                   sizeof(BtlPsy_ObjectBomb_S)};

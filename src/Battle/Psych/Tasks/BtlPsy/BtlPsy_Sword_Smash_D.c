@@ -16,19 +16,19 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsySmash {
+typedef struct BtlPsy_Sword_Smash_D {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ u16          tier;
     /* 0x06 */ s16          particleTimer;
-    /* 0x08 */ void (*update)(struct BtlPsySmash*);
+    /* 0x08 */ void (*update)(struct BtlPsy_Sword_Smash_D*);
     /* 0x0C */ s16 state;
     /* 0x0E */ s16 timer;
     /* 0x10 */ s32 active;
-} BtlPsySmash; // Size: 0x14
+} BtlPsy_Sword_Smash_D; // Size: 0x14
 
-static void BtlPsy_Sword_Smash_D_Swing(BtlPsySmash*);
+static void BtlPsy_Sword_Smash_D_Swing(BtlPsy_Sword_Smash_D*);
 
-static void BtlPsy_Sword_Smash_D_SetUpdate(BtlPsySmash* smash, void (*update)(BtlPsySmash*)) {
+static void BtlPsy_Sword_Smash_D_SetUpdate(BtlPsy_Sword_Smash_D* smash, void (*update)(BtlPsy_Sword_Smash_D*)) {
     smash->update = update;
     smash->state  = 0;
     smash->timer  = 0;
@@ -81,7 +81,7 @@ static void BtlPsy_Sword_Smash_D_SpawnFullCharge(void) {
     CmnTsk_BtlPsy_Anm_CreateTask(&args);
 }
 
-static void BtlPsy_Sword_Smash_D_UpdateCharge(BtlPsySmash* smash) {
+static void BtlPsy_Sword_Smash_D_UpdateCharge(BtlPsy_Sword_Smash_D* smash) {
     if (smash->particleTimer == 0) {
         smash->particleTimer = 6;
         BtlPsy_Sword_Smash_D_SpawnCharge(smash->tier);
@@ -103,16 +103,28 @@ static void BtlPsy_Sword_Smash_D_ScalePower(BattlePsych* effect, s32 tier) {
     }
 }
 
-static void BtlPsy_Sword_Smash_D_Charge(BtlPsySmash* smash) {
+static void BtlPsy_Sword_Smash_D_Charge(BtlPsy_Sword_Smash_D* smash) {
     BtlPsy_Sword_Smash_D_UpdateCharge(smash);
     smash->timer++;
+#ifdef REGION_USA
     if (smash->timer >= 60) {
+#else
+    if (smash->timer >= 120) {
+#endif
         smash->tier = 3;
         BtlPsy_Sword_Smash_D_SpawnFullCharge();
         BtlPsy_Sword_Smash_D_SetUpdate(smash, BtlPsy_Sword_Smash_D_Swing);
+#ifdef REGION_USA
     } else if (smash->timer >= 40) {
+#else
+    } else if (smash->timer >= 80) {
+#endif
         smash->tier = 2;
+#ifdef REGION_USA
     } else if (smash->timer >= 20) {
+#else
+    } else if (smash->timer >= 40) {
+#endif
         smash->tier = 1;
     } else {
         smash->tier = 0;
@@ -127,7 +139,7 @@ static void BtlPsy_Sword_Smash_D_Charge(BtlPsySmash* smash) {
     smash->active = 0;
 }
 
-static void BtlPsy_Sword_Smash_D_Swing(BtlPsySmash* smash) {
+static void BtlPsy_Sword_Smash_D_Swing(BtlPsy_Sword_Smash_D* smash) {
     if (smash->timer == 0) {
         BtlSe_PlayAtMainX(182, gBattle->player->position.x);
         smash->timer = 21;
@@ -145,8 +157,8 @@ static void BtlPsy_Sword_Smash_D_Swing(BtlPsySmash* smash) {
 }
 
 static s32 BtlPsy_Sword_Smash_D_Init(TaskPool* pool, Task* task, void* args) {
-    BtlPsySmash*  smash = task->data;
-    BattlePsych** arg   = args;
+    BtlPsy_Sword_Smash_D* smash = task->data;
+    BattlePsych**         arg   = args;
 
     MI_CpuSet(smash, 0, sizeof(*smash));
     gBattle->psychCasting = 1;
@@ -160,7 +172,7 @@ static s32 BtlPsy_Sword_Smash_D_Init(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Sword_Smash_D_Update(TaskPool* pool, Task* task, void* args) {
-    BtlPsySmash* smash = task->data;
+    BtlPsy_Sword_Smash_D* smash = task->data;
 
     if (BtlPsyUtil_ShouldStop(smash->effect)) {
         return 0;
@@ -181,14 +193,16 @@ static s32 BtlPsy_Sword_Smash_D_Release(TaskPool* pool, Task* task, void* args) 
 }
 
 static s32              BtlPsy_Sword_Smash_D_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
-static char             BtlPsy_Sword_Smash_D_TaskName[28] = "Tsk_BtlPsy_Sword_Smash_D";
-static const TaskHandle Tsk_BtlPsy_Sword_Smash_D          = {BtlPsy_Sword_Smash_D_TaskName, BtlPsy_Sword_Smash_D_RunTask,
-                                                             sizeof(BtlPsySmash)};
-static const TaskStages BtlPsy_Sword_Smash_D_Stages       = {BtlPsy_Sword_Smash_D_Init, BtlPsy_Sword_Smash_D_Update,
-                                                             BtlPsy_Sword_Smash_D_Render, BtlPsy_Sword_Smash_D_Release};
+static const TaskHandle Tsk_BtlPsy_Sword_Smash_D = {"Tsk_BtlPsy_Sword_Smash_D", BtlPsy_Sword_Smash_D_RunTask,
+                                                    sizeof(BtlPsy_Sword_Smash_D)};
 
 static s32 BtlPsy_Sword_Smash_D_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    TaskStages stages = BtlPsy_Sword_Smash_D_Stages;
+    TaskStages stages = {
+        .initialize = BtlPsy_Sword_Smash_D_Init,
+        .update     = BtlPsy_Sword_Smash_D_Update,
+        .render     = BtlPsy_Sword_Smash_D_Render,
+        .cleanup    = BtlPsy_Sword_Smash_D_Release,
+    };
 
     return stages.iter[stage](pool, task, args);
 }

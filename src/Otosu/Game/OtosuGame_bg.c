@@ -180,8 +180,8 @@ static s32 OtosuGame_bg_Destroy(TaskPool* pool, Task* task, void* args) {
         return 1;
     }
 
-    func_0200d954(0, 2);
-    func_0200d954(0, 3);
+    ScreenMapper_UnbindLayer(0, 2);
+    ScreenMapper_UnbindLayer(0, 3);
 
     for (s32 i = 0; i < 2; i++) {
         BgResMgr_ReleaseChar(g_BgResourceManagers[0], self->chars[i]);

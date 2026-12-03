@@ -1,130 +1,14 @@
 #include "Battle/Core/BtlObsSpawn.h"
 
-static const BattleObsSpawnCmd BtlObsSpawn_List11_3[2] = {
-    {   9, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List20_1[2] = {
-    {   2, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List03_3[2] = {
-    {  12, 4},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List06_2[2] = {
-    {   5, 3},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List09_2[2] = {
-    {  10, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List22_2[2] = {
-    {   0, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List01_2[2] = {
-    {   3, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List13_0[2] = {
-    {   5, 3},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List14_0[2] = {
-    {   3, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List14_3[2] = {
-    {  12, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List08_1[2] = {
-    {   5, 3},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List09_1[2] = {
-    {   3, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List10_0[2] = {
-    {   3, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List17_0[2] = {
-    {   3, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List12_0[2] = {
-    {   0, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List12_1[2] = {
-    {   3, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List02_1[2] = {
-    {   4, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List03_1[2] = {
-    {   9, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List13_3[2] = {
-    {  12, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List04_2[2] = {
-    {   3, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List14_1[2] = {
-    {   5, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List06_0[2] = {
-    {   3, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List07_0[2] = {
-    {   0, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List08_0[2] = {
-    {   3, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List16_0[2] = {
-    {   0, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List09_0[2] = {
-    {   2, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List21_2[2] = {
-    {   4, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List09_3[2] = {
-    {   5, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List08_2[2] = {
-    {   9, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List22_1[2] = {
-    {   0, 1},
-    {0xFF, 0}
-};
 static const BattleObsSpawnCmd BtlObsSpawn_List11_2[2] = {
     {   6, 1},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List22_0[2] = {
+    {   0, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List12_0[2] = {
     {   0, 1},
     {0xFF, 0}
 };
@@ -136,12 +20,24 @@ static const BattleObsSpawnCmd BtlObsSpawn_List01_0[2] = {
     {   0, 1},
     {0xFF, 0}
 };
+static const BattleObsSpawnCmd BtlObsSpawn_List12_1[2] = {
+    {   3, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List01_2[2] = {
+    {   3, 1},
+    {0xFF, 0}
+};
 static const BattleObsSpawnCmd BtlObsSpawn_List01_3[2] = {
     {  10, 2},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List02_0[2] = {
     {   2, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List02_1[2] = {
+    {   4, 2},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List22_3[2] = {
@@ -152,12 +48,28 @@ static const BattleObsSpawnCmd BtlObsSpawn_List03_0[2] = {
     {   5, 2},
     {0xFF, 0}
 };
+static const BattleObsSpawnCmd BtlObsSpawn_List03_1[2] = {
+    {   9, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List13_0[2] = {
+    {   5, 3},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List03_3[2] = {
+    {  12, 4},
+    {0xFF, 0}
+};
 static const BattleObsSpawnCmd BtlObsSpawn_List20_3[2] = {
     {   9, 2},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List18_2[2] = {
     {   3, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List13_3[2] = {
+    {  12, 2},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List12_3[2] = {
@@ -168,12 +80,24 @@ static const BattleObsSpawnCmd BtlObsSpawn_List18_0[2] = {
     {   0, 1},
     {0xFF, 0}
 };
+static const BattleObsSpawnCmd BtlObsSpawn_List04_2[2] = {
+    {   3, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List14_0[2] = {
+    {   3, 2},
+    {0xFF, 0}
+};
 static const BattleObsSpawnCmd BtlObsSpawn_List17_3[2] = {
     {  12, 4},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List21_0[2] = {
     {   1, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List14_1[2] = {
+    {   5, 2},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List14_2[2] = {
@@ -184,84 +108,85 @@ static const BattleObsSpawnCmd BtlObsSpawn_List05_3[2] = {
     {   5, 2},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List15_2[3] = {
-    {   3, 1},
-    {   7, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List15_3[3] = {
-    {   5, 2},
-    {  13, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List19_2[3] = {
+static const BattleObsSpawnCmd BtlObsSpawn_List06_0[2] = {
     {   3, 2},
-    {  11, 1},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List08_3[3] = {
-    {  11, 1},
+static const BattleObsSpawnCmd BtlObsSpawn_List14_3[2] = {
     {  12, 2},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List16_1[3] = {
-    {   1, 1},
+static const BattleObsSpawnCmd BtlObsSpawn_List06_2[2] = {
+    {   5, 3},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List11_3[2] = {
     {   9, 1},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List19_3[3] = {
-    {   9, 1},
-    {  12, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List16_2[3] = {
+static const BattleObsSpawnCmd BtlObsSpawn_List20_1[2] = {
     {   2, 1},
-    {  12, 2},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List10_1[3] = {
-    {   5, 1},
+static const BattleObsSpawnCmd BtlObsSpawn_List07_0[2] = {
+    {   0, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List08_0[2] = {
+    {   3, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List08_1[2] = {
+    {   5, 3},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List16_0[2] = {
+    {   0, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List09_0[2] = {
+    {   2, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List09_1[2] = {
+    {   3, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List09_2[2] = {
+    {  10, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List21_2[2] = {
+    {   4, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List09_3[2] = {
+    {   5, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List10_0[2] = {
+    {   3, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List08_2[2] = {
     {   9, 2},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List16_3[3] = {
-    {   3, 1},
-    {   9, 2},
+static const BattleObsSpawnCmd BtlObsSpawn_List22_1[2] = {
+    {   0, 1},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List20_0[3] = {
-    {   2, 1},
-    {   8, 1},
+static const BattleObsSpawnCmd BtlObsSpawn_List17_0[2] = {
+    {   3, 2},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List10_2[3] = {
-    {   6, 1},
-    {  13, 1},
+static const BattleObsSpawnCmd BtlObsSpawn_List22_2[2] = {
+    {   0, 1},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List10_3[3] = {
     {   9, 1},
     {  11, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List11_0[3] = {
-    {   5, 2},
-    {   6, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List11_1[3] = {
-    {   9, 2},
-    {  11, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List07_3[3] = {
-    {   5, 1},
-    {   6, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List07_2[3] = {
-    {   3, 1},
-    {  12, 1},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List17_1[3] = {
@@ -274,11 +199,6 @@ static const BattleObsSpawnCmd BtlObsSpawn_List21_3[3] = {
     {  12, 2},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List17_2[3] = {
-    {   5, 2},
-    {  12, 1},
-    {0xFF, 0}
-};
 static const BattleObsSpawnCmd BtlObsSpawn_List00_1[3] = {
     {   1, 1},
     {   5, 2},
@@ -287,16 +207,6 @@ static const BattleObsSpawnCmd BtlObsSpawn_List00_1[3] = {
 static const BattleObsSpawnCmd BtlObsSpawn_List20_2[3] = {
     {   3, 1},
     {  12, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List00_2[3] = {
-    {   2, 1},
-    {   9, 3},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List00_3[3] = {
-    {   9, 2},
-    {  12, 3},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List01_1[3] = {
@@ -309,11 +219,6 @@ static const BattleObsSpawnCmd BtlObsSpawn_List12_2[3] = {
     {   9, 1},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List02_2[3] = {
-    {   5, 2},
-    {   7, 1},
-    {0xFF, 0}
-};
 static const BattleObsSpawnCmd BtlObsSpawn_List02_3[3] = {
     {   6, 1},
     {  12, 2},
@@ -322,21 +227,6 @@ static const BattleObsSpawnCmd BtlObsSpawn_List02_3[3] = {
 static const BattleObsSpawnCmd BtlObsSpawn_List13_1[3] = {
     {   9, 2},
     {  12, 2},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List18_1[3] = {
-    {   1, 1},
-    {   8, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List03_2[3] = {
-    {  10, 1},
-    {  11, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List13_2[3] = {
-    {  11, 2},
-    {  12, 1},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List04_0[3] = {
@@ -349,11 +239,6 @@ static const BattleObsSpawnCmd BtlObsSpawn_List04_1[3] = {
     {  10, 2},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List04_3[3] = {
-    {   9, 1},
-    {  12, 2},
-    {0xFF, 0}
-};
 static const BattleObsSpawnCmd BtlObsSpawn_List05_0[3] = {
     {   2, 1},
     {   8, 1},
@@ -362,16 +247,6 @@ static const BattleObsSpawnCmd BtlObsSpawn_List05_0[3] = {
 static const BattleObsSpawnCmd BtlObsSpawn_List05_1[3] = {
     {   3, 1},
     {   5, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List18_3[3] = {
-    {   6, 1},
-    {   7, 1},
-    {0xFF, 0}
-};
-static const BattleObsSpawnCmd BtlObsSpawn_List05_2[3] = {
-    {   9, 1},
-    {  12, 2},
     {0xFF, 0}
 };
 static const BattleObsSpawnCmd BtlObsSpawn_List06_1[3] = {
@@ -384,11 +259,6 @@ static const BattleObsSpawnCmd BtlObsSpawn_List06_3[3] = {
     {   7, 1},
     {0xFF, 0}
 };
-static const BattleObsSpawnCmd BtlObsSpawn_List15_0[3] = {
-    {   0, 1},
-    {  12, 2},
-    {0xFF, 0}
-};
 static const BattleObsSpawnCmd BtlObsSpawn_List07_1[3] = {
     {   9, 1},
     {   8, 1},
@@ -399,8 +269,118 @@ static const BattleObsSpawnCmd BtlObsSpawn_List15_1[3] = {
     {  11, 1},
     {0xFF, 0}
 };
+static const BattleObsSpawnCmd BtlObsSpawn_List15_2[3] = {
+    {   3, 1},
+    {   7, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List15_3[3] = {
+    {   5, 2},
+    {  13, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List08_3[3] = {
+    {  11, 1},
+    {  12, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List16_1[3] = {
+    {   1, 1},
+    {   9, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List10_1[3] = {
+    {   5, 1},
+    {   9, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List16_3[3] = {
+    {   3, 1},
+    {   9, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List10_2[3] = {
+    {   6, 1},
+    {  13, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List11_0[3] = {
+    {   5, 2},
+    {   6, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List17_2[3] = {
+    {   5, 2},
+    {  12, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List00_2[3] = {
+    {   2, 1},
+    {   9, 3},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List02_2[3] = {
+    {   5, 2},
+    {   7, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List18_1[3] = {
+    {   1, 1},
+    {   8, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List04_3[3] = {
+    {   9, 1},
+    {  12, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List18_3[3] = {
+    {   6, 1},
+    {   7, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List15_0[3] = {
+    {   0, 1},
+    {  12, 2},
+    {0xFF, 0}
+};
 static const BattleObsSpawnCmd BtlObsSpawn_List19_1[3] = {
     {   2, 1},
+    {  12, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List19_2[3] = {
+    {   3, 2},
+    {  11, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List19_3[3] = {
+    {   9, 1},
+    {  12, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List20_0[3] = {
+    {   2, 1},
+    {   8, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List11_1[3] = {
+    {   9, 2},
+    {  11, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List00_3[3] = {
+    {   9, 2},
+    {  12, 3},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List03_2[3] = {
+    {  10, 1},
+    {  11, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List05_2[3] = {
+    {   9, 1},
     {  12, 2},
     {0xFF, 0}
 };
@@ -409,9 +389,29 @@ static const BattleObsSpawnCmd BtlObsSpawn_List21_1[3] = {
     {   6, 1},
     {0xFF, 0}
 };
+static const BattleObsSpawnCmd BtlObsSpawn_List16_2[3] = {
+    {   2, 1},
+    {  12, 2},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List07_3[3] = {
+    {   5, 1},
+    {   6, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List13_2[3] = {
+    {  11, 2},
+    {  12, 1},
+    {0xFF, 0}
+};
 static const BattleObsSpawnCmd BtlObsSpawn_List00_0[3] = {
     {   0, 1},
     {   3, 1},
+    {0xFF, 0}
+};
+static const BattleObsSpawnCmd BtlObsSpawn_List07_2[3] = {
+    {   3, 1},
+    {  12, 1},
     {0xFF, 0}
 };
 

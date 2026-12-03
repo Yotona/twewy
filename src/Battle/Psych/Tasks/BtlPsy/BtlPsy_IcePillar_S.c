@@ -11,7 +11,7 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyIcePillarS {
+typedef struct BtlPsy_IcePillar_S {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ s32          x;
     /* 0x08 */ s32          y;
@@ -19,7 +19,7 @@ typedef struct BtlPsyIcePillarS {
     /* 0x0D */ u8           timer;
     /* 0x0E */ u8           pad_0E[2];
     /* 0x10 */ s32          step;
-} BtlPsyIcePillarS; // Size: 0x14
+} BtlPsy_IcePillar_S; // Size: 0x14
 
 static const TaskHandle Tsk_BtlPsy_IcePillar_S;
 static const s32        BtlPsy_IcePillar_S_AttackIds[3];
@@ -53,8 +53,8 @@ static s32 BtlPsy_IcePillar_S_RunTask(TaskPool* pool, Task* task, void* args, s3
     switch (stage) {
         default:
         case 0: {
-            BtlPsyIcePillarS* self  = task->data;
-            BattleTouch*      touch = BtlPsyUtil_GetTouch();
+            BtlPsy_IcePillar_S* self  = task->data;
+            BattleTouch*        touch = BtlPsyUtil_GetTouch();
             MI_CpuSet(self, 0, sizeof(*self));
             self->effect = *arg;
             self->x      = BtlStage_ToWorldX(0, touch->startX);
@@ -73,7 +73,7 @@ static s32 BtlPsy_IcePillar_S_RunTask(TaskPool* pool, Task* task, void* args, s3
             return 1;
         }
         case 1: {
-            BtlPsyIcePillarS* self = task->data;
+            BtlPsy_IcePillar_S* self = task->data;
             if (BtlPsyUtil_ShouldStop(self->effect)) {
                 return 0;
             }
@@ -106,7 +106,6 @@ static s32 BtlPsy_IcePillar_S_RunTask(TaskPool* pool, Task* task, void* args, s3
     }
 }
 
-static char             BtlPsy_IcePillar_S_TaskName[24] = "Tsk_BtlPsy_IcePillar_S";
-static const TaskHandle Tsk_BtlPsy_IcePillar_S          = {BtlPsy_IcePillar_S_TaskName, BtlPsy_IcePillar_S_RunTask,
-                                                           sizeof(BtlPsyIcePillarS)};
+static const TaskHandle Tsk_BtlPsy_IcePillar_S          = {"Tsk_BtlPsy_IcePillar_S", BtlPsy_IcePillar_S_RunTask,
+                                                           sizeof(BtlPsy_IcePillar_S)};
 static const s32        BtlPsy_IcePillar_S_AttackIds[3] = {323, 324, 325};

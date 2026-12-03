@@ -10,8 +10,8 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlFireStorm {
-    BattlePsych* effect;
-    s32          cooldown;
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ s32          cooldown;
 } BtlFireStorm; // Size: 0x8
 
 static const TaskHandle SubTsk_BtlPsy_FireStorm_P;
@@ -77,6 +77,5 @@ static s32 SubTsk_BtlPsy_FireStorm_P_RunTask(TaskPool* pool, Task* task, void* a
     }
 }
 
-static char             SubTsk_BtlPsy_FireStorm_P_TaskName[28] = "SubTsk_BtlPsy_FireStorm_P";
-static const TaskHandle SubTsk_BtlPsy_FireStorm_P = {SubTsk_BtlPsy_FireStorm_P_TaskName, SubTsk_BtlPsy_FireStorm_P_RunTask,
+static const TaskHandle SubTsk_BtlPsy_FireStorm_P = {"SubTsk_BtlPsy_FireStorm_P", SubTsk_BtlPsy_FireStorm_P_RunTask,
                                                      sizeof(BtlFireStorm)};

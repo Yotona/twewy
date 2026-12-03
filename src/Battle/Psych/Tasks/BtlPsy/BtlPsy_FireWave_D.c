@@ -13,7 +13,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyFireWave {
+typedef struct BtlPsy_FireWave_D {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ Vec2p        position;
     /* 0x0C */ s16          activeTicks;
@@ -27,12 +27,12 @@ typedef struct BtlPsyFireWave {
     /* 0x20 */ u64          seed;
     /* 0x28 */ u64          multiplier;
     /* 0x30 */ u64          increment;
-} BtlPsyFireWave; // Size: 0x38
+} BtlPsy_FireWave_D; // Size: 0x38
 
 typedef struct FireWaveDef {
-    s32 kind;
-    s32 attackId;
-} FireWaveDef;
+    /* 0x00 */ s32 kind;
+    /* 0x04 */ s32 attackId;
+} FireWaveDef; // Size: 0x8
 
 static const FireWaveDef BtlPsy_FireWave_D_Kinds[5];
 static const TaskHandle  Tsk_BtlPsy_FireWave_D;
@@ -54,7 +54,7 @@ s32 BtlPsy_FireWave_D_Start(BattlePsychStart* context, BattlePsych* effect) {
 
 // Nonmatching: register allocation differs.
 static s32 BtlPsy_FireWave_D_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BtlPsyFireWave* wave;
+    BtlPsy_FireWave_D* wave;
 
     switch (stage) {
         default:
@@ -156,5 +156,5 @@ static const FireWaveDef BtlPsy_FireWave_D_Kinds[5] = {
     {104, 340},
     {105, 341}
 };
-static char             BtlPsy_FireWave_D_TaskName[24] = "Tsk_BtlPsy_FireWave_D";
-static const TaskHandle Tsk_BtlPsy_FireWave_D          = {BtlPsy_FireWave_D_TaskName, BtlPsy_FireWave_D_RunTask, 56};
+static const TaskHandle Tsk_BtlPsy_FireWave_D = {"Tsk_BtlPsy_FireWave_D", BtlPsy_FireWave_D_RunTask,
+                                                 sizeof(BtlPsy_FireWave_D)};

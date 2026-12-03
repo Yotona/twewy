@@ -14,7 +14,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyLockOnThunderP {
+typedef struct BtlPsy_LockOnThunder_P {
     /* 0x00 */ BattlePsych* effect;
     /* 0x04 */ BattleList   targets;
     /* 0x0C */ BattleSprite sprite;
@@ -26,11 +26,11 @@ typedef struct BtlPsyLockOnThunderP {
     /* 0x7E */ s16          y;
     /* 0x80 */ s32          launched;
     /* 0x84 */ s32          finished;
-} BtlPsyLockOnThunderP; // Size: 0x88
+} BtlPsy_LockOnThunder_P; // Size: 0x88
 
 static const TaskHandle Tsk_BtlPsy_LockOnThunder_P;
-static s32              BtlPsy_LockOnThunder_P_UpdateMarking(BtlPsyLockOnThunderP* self);
-static s32              BtlPsy_LockOnThunder_P_UpdateStrike(BtlPsyLockOnThunderP* self);
+static s32              BtlPsy_LockOnThunder_P_UpdateMarking(BtlPsy_LockOnThunder_P* self);
+static s32              BtlPsy_LockOnThunder_P_UpdateStrike(BtlPsy_LockOnThunder_P* self);
 
 s32 BtlPsy_LockOnThunder_P_Start(BattlePsychStart* context, BattlePsych* effect) {
     if (BtlPsyUtil_IsDragHeldStill() == FALSE) {
@@ -45,8 +45,8 @@ s32 BtlPsy_LockOnThunder_P_Start(BattlePsychStart* context, BattlePsych* effect)
 }
 
 static s32 BtlPsy_LockOnThunder_P_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsych**         arg = args;
-    BtlPsyLockOnThunderP* self;
+    BattlePsych**           arg = args;
+    BtlPsy_LockOnThunder_P* self;
 
     switch (stage) {
         default:
@@ -104,7 +104,7 @@ static s32 BtlPsy_LockOnThunder_P_RunTask(TaskPool* pool, Task* task, void* args
     }
 }
 
-static s32 BtlPsy_LockOnThunder_P_UpdateMarking(BtlPsyLockOnThunderP* self) {
+static s32 BtlPsy_LockOnThunder_P_UpdateMarking(BtlPsy_LockOnThunder_P* self) {
     s32 stop = 0;
 
     if (BtlPsyMgr_UseOnce(self->effect) == FALSE || BtlPsyUtil_ShouldStop(self->effect)) {
@@ -145,7 +145,7 @@ static s32 BtlPsy_LockOnThunder_P_UpdateMarking(BtlPsyLockOnThunderP* self) {
     return 1;
 }
 
-static s32 BtlPsy_LockOnThunder_P_UpdateStrike(BtlPsyLockOnThunderP* self) {
+static s32 BtlPsy_LockOnThunder_P_UpdateStrike(BtlPsy_LockOnThunder_P* self) {
     if (self->finished) {
         return 0;
     }
@@ -158,6 +158,5 @@ static s32 BtlPsy_LockOnThunder_P_UpdateStrike(BtlPsyLockOnThunderP* self) {
     return 1;
 }
 
-static char             BtlPsy_LockOnThunder_P_TaskName[28] = "Tsk_BtlPsy_LockOnThunder_P";
-static const TaskHandle Tsk_BtlPsy_LockOnThunder_P          = {BtlPsy_LockOnThunder_P_TaskName, BtlPsy_LockOnThunder_P_RunTask,
-                                                               sizeof(BtlPsyLockOnThunderP)};
+static const TaskHandle Tsk_BtlPsy_LockOnThunder_P = {"Tsk_BtlPsy_LockOnThunder_P", BtlPsy_LockOnThunder_P_RunTask,
+                                                      sizeof(BtlPsy_LockOnThunder_P)};

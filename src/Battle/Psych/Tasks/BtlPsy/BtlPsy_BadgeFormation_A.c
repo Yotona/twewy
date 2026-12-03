@@ -12,12 +12,12 @@
 #include <nitro/math.h>
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyBadgeFormationArgs {
-    BattlePsych*      effect;
-    BattleBadgeActor* actors[4];
-} BtlPsyBadgeFormationArgs; // Size: 0x14
+typedef struct BtlPsy_BadgeFormation_A_Args {
+    /* 0x00 */ BattlePsych*      effect;
+    /* 0x04 */ BattleBadgeActor* actors[4];
+} BtlPsy_BadgeFormation_A_Args; // Size: 0x14
 
-typedef struct BtlPsyBadgeFormation {
+typedef struct BtlPsy_BadgeFormation_A {
     /* 0x00 */ s32               state;
     /* 0x04 */ BattlePsych*      effect;
     /* 0x08 */ BattleBadgeActor* actors[4];
@@ -26,31 +26,35 @@ typedef struct BtlPsyBadgeFormation {
     /* 0x20 */ BattleSprite      sprite;
     /* 0x80 */ Vec2p             position;
     /* 0x88 */ s32               angle;
-} BtlPsyBadgeFormation; // Size: 0x8C
+} BtlPsy_BadgeFormation_A; // Size: 0x8C
 
 static const TaskHandle Tsk_BtlPsy_BadgeFormation_A;
 
 s32 BtlPsy_BadgeFormation_A_Start(BattlePsychStart* context, BattlePsych* effect) {
-    BtlPsyBadgeFormationArgs initial;
+    BtlPsy_BadgeFormation_A_Args initial;
 
     initial.effect = effect;
+#ifdef REGION_USA
     if (BtlBadgeActor_IsReleasedOn(BtlPsyMgr_FindBadge(effect)) == FALSE) {
+#else
+    if (BtlBadgeActor_IsTouched(BtlPsyMgr_FindBadge(effect)) == FALSE) {
+#endif
         return 0;
     }
     if (BtlPsyMgr_IsGroupComplete(initial.actors, 4, effect, 1) == FALSE) {
         return 0;
     }
-    BtlPsyBadgeFormationArgs* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_BadgeFormation_A.taskName);
-    *arg                          = initial;
-    context->handle               = &Tsk_BtlPsy_BadgeFormation_A;
-    context->arg                  = arg;
-    context->post                 = NULL;
+    BtlPsy_BadgeFormation_A_Args* arg = BtlPsyMgr_Alloc(sizeof(*arg), Tsk_BtlPsy_BadgeFormation_A.taskName);
+    *arg                              = initial;
+    context->handle                   = &Tsk_BtlPsy_BadgeFormation_A;
+    context->arg                      = arg;
+    context->post                     = NULL;
     return 1;
 }
 
 static s32 BtlPsy_BadgeFormation_A_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BtlPsyBadgeFormationArgs* arg = args;
-    BtlPsyBadgeFormation*     formation;
+    BtlPsy_BadgeFormation_A_Args* arg = args;
+    BtlPsy_BadgeFormation_A*      formation;
 
     switch (stage) {
         default:
@@ -101,9 +105,15 @@ static s32 BtlPsy_BadgeFormation_A_RunTask(TaskPool* pool, Task* task, void* arg
                     if (SpriteMgr_IsAnimationFinished(&formation->sprite.sprite)) {
                         BtlPsyAnim_SetAnim(&formation->sprite, 256, 0);
                     }
+#ifdef REGION_USA
                     if (BtlPsyUtil_GetDistance(formation->position.x, formation->position.y,
                                                formation->actors[formation->index]->x,
                                                formation->actors[formation->index]->y) <= 0xA000)
+#else
+                    if (BtlPsyUtil_GetDistance(formation->position.x, formation->position.y,
+                                               formation->actors[formation->index]->x,
+                                               formation->actors[formation->index]->y) <= 0x14000)
+#endif
                     {
                         formation->state = 0;
                         BtlPsyAnim_SetAnim(&formation->sprite, 257, 1);
@@ -120,8 +130,13 @@ static s32 BtlPsy_BadgeFormation_A_RunTask(TaskPool* pool, Task* task, void* arg
                     s32 angle =
                         BtlPsyUtil_GetAngle(formation->position.x, formation->position.y,
                                             formation->actors[formation->index]->x, formation->actors[formation->index]->y);
+#ifdef REGION_USA
                     formation->position.x += FX_Mul(COS2(FX_SinCosTable_, angle), 0xA000);
                     formation->position.y += FX_Mul(SIN2(FX_SinCosTable_, angle), 0xA000);
+#else
+                    formation->position.x += FX_Mul(COS2(FX_SinCosTable_, angle), 0x14000);
+                    formation->position.y += FX_Mul(SIN2(FX_SinCosTable_, angle), 0x14000);
+#endif
                     formation->angle = angle;
                     break;
                 }
@@ -146,4 +161,4 @@ static s32 BtlPsy_BadgeFormation_A_RunTask(TaskPool* pool, Task* task, void* arg
 }
 
 static const TaskHandle Tsk_BtlPsy_BadgeFormation_A = {"Tsk_BtlPsy_BadgeFormation_A", BtlPsy_BadgeFormation_A_RunTask,
-                                                       sizeof(BtlPsyBadgeFormation)};
+                                                       sizeof(BtlPsy_BadgeFormation_A)};

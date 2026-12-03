@@ -11,7 +11,7 @@
 #include "Battle/Psych/BtlPsyUtil.h"
 #include "Engine/EasyTask.h"
 
-typedef struct BtlPsyBlur {
+typedef struct BtlPsy_Blur {
     /* 0x00 */ BattleSprite sprite;
     /* 0x60 */ s32          captured;
     /* 0x64 */ Vec          position;
@@ -19,7 +19,7 @@ typedef struct BtlPsyBlur {
     /* 0x71 */ u8           pad_71[3];
     /* 0x74 */ s32          fixedOpacity;
     /* 0x78 */ s32          active;
-} BtlPsyBlur; // Size: 0x7C
+} BtlPsy_Blur; // Size: 0x7C
 
 static const TaskHandle Tsk_BtlPsy_Blur;
 
@@ -46,7 +46,7 @@ static s32 BtlPsy_Blur_RunTask(TaskPool* pool, Task* task, void* args, s32 stage
 }
 
 static s32 BtlPsy_Blur_Init(TaskPool* pool, Task* task, void* args) {
-    BtlPsyBlur* self = task->data;
+    BtlPsy_Blur* self = task->data;
 
     MI_CpuSet(self, 0, sizeof(*self));
     self->active       = 1;
@@ -57,7 +57,7 @@ static s32 BtlPsy_Blur_Init(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Blur_Update(TaskPool* pool, Task* task, void* args) {
-    BtlPsyBlur* self = task->data;
+    BtlPsy_Blur* self = task->data;
 
     self->fixedOpacity -= 0x1800;
     self->opacity = self->fixedOpacity >> 12;
@@ -77,7 +77,7 @@ static s32 BtlPsy_Blur_Update(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Blur_Render(TaskPool* pool, Task* task, void* args) {
-    BtlPsyBlur* self = task->data;
+    BtlPsy_Blur* self = task->data;
 
     if (self->opacity > 0) {
         s32 x = BtlStage_ToScreenX(0, self->position.x);
@@ -90,10 +90,10 @@ static s32 BtlPsy_Blur_Render(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_Blur_Release(TaskPool* pool, Task* task, void* args) {
-    BtlPsyBlur* self = task->data;
+    BtlPsy_Blur* self = task->data;
 
     BtlSprite_Release(&self->sprite);
     return 1;
 }
 
-static const TaskHandle Tsk_BtlPsy_Blur = {"Tsk_BtlPsy_Blur", BtlPsy_Blur_RunTask, sizeof(BtlPsyBlur)};
+static const TaskHandle Tsk_BtlPsy_Blur = {"Tsk_BtlPsy_Blur", BtlPsy_Blur_RunTask, sizeof(BtlPsy_Blur)};

@@ -13,14 +13,14 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyElementBindArgs {
-    BattlePsych*      effect;
-    BattleEnemyActor* unit;
-    s32               kind;
-    s32               attackId;
-} BtlPsyElementBindArgs; // Size: 0x10
+typedef struct BtlPsy_ElementBind_Args {
+    /* 0x00 */ BattlePsych*      effect;
+    /* 0x04 */ BattleEnemyActor* unit;
+    /* 0x08 */ s32               kind;
+    /* 0x0C */ s32               attackId;
+} BtlPsy_ElementBind_Args; // Size: 0x10
 
-typedef struct BtlPsyElementBind {
+typedef struct BtlPsy_ElementBind {
     /* 0x00 */ BattlePsych*      effect;
     /* 0x04 */ BattleEnemyActor* unit;
     /* 0x08 */ Vec               position;
@@ -30,12 +30,12 @@ typedef struct BtlPsyElementBind {
     /* 0x1C */ BattleSprite      sprite;
     /* 0x7C */ s32               timer;
     /* 0x80 */ s32               attackId;
-} BtlPsyElementBind; // Size: 0x84
+} BtlPsy_ElementBind; // Size: 0x84
 
 typedef struct BtlPsyElementBindSounds {
-    s32 start;
-    s32 hold;
-    s32 release;
+    /* 0x00 */ s32 start;
+    /* 0x04 */ s32 hold;
+    /* 0x08 */ s32 release;
 } BtlPsyElementBindSounds; // Size: 0xC
 
 static const u8                      BtlPsy_ElementBind_HoldFrames[4];
@@ -45,7 +45,7 @@ static const BtlPsyElementBindSounds BtlPsy_ElementBind_Sounds[2];
 static const TaskHandle Tsk_BtlPsy_ElementBind;
 
 s32 BtlPsy_ElementBind_CreateTask(BattlePsych* effect, BattleEnemyActor* unit, s32 kind, s32 attackId) {
-    BtlPsyElementBindArgs args;
+    BtlPsy_ElementBind_Args args;
 
     args.effect   = effect;
     args.unit     = unit;
@@ -57,8 +57,8 @@ s32 BtlPsy_ElementBind_CreateTask(BattlePsych* effect, BattleEnemyActor* unit, s
 
 // Nonmatching: the sound table is indexed differently.
 static s32 BtlPsy_ElementBind_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BtlPsyElementBindArgs* arg = args;
-    BtlPsyElementBind*     self;
+    BtlPsy_ElementBind_Args* arg = args;
+    BtlPsy_ElementBind*      self;
 
     switch (stage) {
         default:
@@ -163,11 +163,9 @@ static s32 BtlPsy_ElementBind_RunTask(TaskPool* pool, Task* task, void* args, s3
 
 static const u8                      BtlPsy_ElementBind_HoldFrames[4] = {21, 25, 0, 0};
 static const s32                     BtlPsy_ElementBind_Anims[2]      = {183, 186};
-static char                          BtlPsy_ElementBind_TaskName[24];
-static const TaskHandle              Tsk_BtlPsy_ElementBind       = {BtlPsy_ElementBind_TaskName, BtlPsy_ElementBind_RunTask,
-                                                                     sizeof(BtlPsyElementBind)};
-static const BtlPsyElementBindSounds BtlPsy_ElementBind_Sounds[2] = {
+static const TaskHandle              Tsk_BtlPsy_ElementBind           = {"Tsk_BtlPsy_ElementBind", BtlPsy_ElementBind_RunTask,
+                                                                         sizeof(BtlPsy_ElementBind)};
+static const BtlPsyElementBindSounds BtlPsy_ElementBind_Sounds[2]     = {
     {94, 95, 96},
     {97, 98, 99}
 };
-static char BtlPsy_ElementBind_TaskName[24] = "Tsk_BtlPsy_ElementBind";

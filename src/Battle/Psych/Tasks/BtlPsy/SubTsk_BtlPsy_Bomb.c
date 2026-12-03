@@ -24,10 +24,10 @@ typedef struct BtlPsyBomb {
 } BtlPsyBomb; // Size: 0x7C
 
 typedef struct BtlBombKind {
-    s32 attackId;
-    s32 animation;
-    s32 burstAnimation;
-} BtlBombKind;
+    /* 0x00 */ s32 attackId;
+    /* 0x04 */ s32 animation;
+    /* 0x08 */ s32 burstAnimation;
+} BtlBombKind; // Size: 0xC
 
 static const BtlBombKind SubTsk_BtlPsy_Bomb_Kinds[1] = {
     {399, 157, 158}
@@ -104,5 +104,4 @@ static s32 SubTsk_BtlPsy_Bomb_RunTask(TaskPool* pool, Task* task, void* args, s3
     }
 }
 
-static char             SubTsk_BtlPsy_Bomb_TaskName[20] = "SubTsk_BtlPsy_Bomb";
-static const TaskHandle SubTsk_BtlPsy_Bomb              = {SubTsk_BtlPsy_Bomb_TaskName, SubTsk_BtlPsy_Bomb_RunTask, 124};
+static const TaskHandle SubTsk_BtlPsy_Bomb = {"SubTsk_BtlPsy_Bomb", SubTsk_BtlPsy_Bomb_RunTask, sizeof(BtlPsyBomb)};

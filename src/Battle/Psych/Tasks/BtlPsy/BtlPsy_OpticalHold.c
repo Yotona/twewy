@@ -16,7 +16,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyOpticalHold {
+typedef struct BtlPsy_OpticalHold {
     /* 0x000 */ s32               state;
     /* 0x004 */ BattlePsych*      effect;
     /* 0x008 */ BattleEnemyActor* unit;
@@ -26,7 +26,7 @@ typedef struct BtlPsyOpticalHold {
     /* 0x018 */ BattleSprite      sprites[3];
     /* 0x138 */ s32               angle;
     /* 0x13C */ BattlePsychSprite particles[6];
-} BtlPsyOpticalHold; // Size: 0x3DC
+} BtlPsy_OpticalHold; // Size: 0x3DC
 
 /// Owned by the IcePillar_S unit; only the task name string lives here.
 static const TaskHandle  Tsk_BtlPsy_OpticalHold;
@@ -53,7 +53,7 @@ s32 BtlPsy_OpticalHold_Start(BattlePsychStart* context, BattlePsych* effect) {
 
 static s32 BtlPsy_OpticalHold_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     BattlePsychUnitArgs* arg = args;
-    BtlPsyOpticalHold*   self;
+    BtlPsy_OpticalHold*  self;
 
     switch (stage) {
         default:
@@ -169,15 +169,15 @@ static s32 BtlPsy_OpticalHold_RunTask(TaskPool* pool, Task* task, void* args, s3
             return 1;
         }
         case 2: {
-            BtlPsyOpticalHold* self = task->data;
-            s32                y;
-            s32                screenX;
-            s32                i = 0; // seeded in its declaration so both loop inductions start in order
-            BattleSprite*      sprite;
-            s32                sortKey = 0;
-            y                          = (s16)(self->unit->actor.screenY - self->unit->actor.centerHeight);
-            screenX                    = self->unit->actor.screenX;
-            sprite                     = self->sprites;
+            BtlPsy_OpticalHold* self = task->data;
+            s32                 y;
+            s32                 screenX;
+            s32                 i = 0; // seeded in its declaration so both loop inductions start in order
+            BattleSprite*       sprite;
+            s32                 sortKey = 0;
+            y                           = (s16)(self->unit->actor.screenY - self->unit->actor.centerHeight);
+            screenX                     = self->unit->actor.screenX;
+            sprite                      = self->sprites;
             for (; i < 3; i++, sprite++, sortKey += 0x1000) {
                 BtlSprite_SetPosition(sprite, screenX, y);
                 BtlSprite_SetSortKey(sprite, 0x384000 + sortKey);
@@ -257,6 +257,5 @@ static BattleEnemyActor* BtlPsy_OpticalHold_GetDraggedUnit(void) {
     return unit;
 }
 
-static char             BtlPsy_OpticalHold_TaskName[24] = "Tsk_BtlPsy_OpticalHold";
-static const TaskHandle Tsk_BtlPsy_OpticalHold          = {BtlPsy_OpticalHold_TaskName, BtlPsy_OpticalHold_RunTask,
-                                                           sizeof(BtlPsyOpticalHold)};
+static const TaskHandle Tsk_BtlPsy_OpticalHold = {"Tsk_BtlPsy_OpticalHold", BtlPsy_OpticalHold_RunTask,
+                                                  sizeof(BtlPsy_OpticalHold)};

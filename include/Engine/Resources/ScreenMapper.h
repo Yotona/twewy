@@ -23,7 +23,12 @@ void func_0200d8f0(void);
 // ScreenMapper.c
 s32  func_0200d244(ScreenMapEntry* entry);
 void func_0200d90c(void);
-void func_0200d954(s32 eng, s32 bg);
+/**
+ * @brief Detaches whatever screen map is bound to a BG layer, so it is no longer refreshed.
+ * @param engineId Display engine (0 = main, 1 = sub).
+ * @param bgLayer  BG layer, 0-3.
+ */
+void ScreenMapper_UnbindLayer(s32 engineId, s32 bgLayer);
 
 void func_0200d858(ScreenMapEntry* entry, s32 wrapH, s32 wrapV, void* defaultTile);
 

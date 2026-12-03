@@ -10,11 +10,11 @@
 #include <nitro/mi/cpumem.h>
 
 typedef struct BtlPsySpeakerArgs {
-    BattlePsych* effect;
-    s32          x;
-    s32          y;
-    s32          kind;
-    const s32*   phase;
+    /* 0x00 */ BattlePsych* effect;
+    /* 0x04 */ s32          x;
+    /* 0x08 */ s32          y;
+    /* 0x0C */ s32          kind;
+    /* 0x10 */ const s32*   phase;
 } BtlPsySpeakerArgs; // Size: 0x14
 
 typedef struct BtlPsySpeaker {
@@ -185,8 +185,7 @@ s32 SubTsk_BtlPsy_Speaker_RunTask(TaskPool* pool, Task* task, void* args, s32 st
 }
 
 static const s32        SubTsk_BtlPsy_Speaker_Anims[2]       = {212, 217};
-static char             SubTsk_BtlPsy_Speaker_TaskName[24]   = "SubTsk_BtlPsy_Speaker";
-static const TaskHandle SubTsk_BtlPsy_Speaker                = {SubTsk_BtlPsy_Speaker_TaskName, SubTsk_BtlPsy_Speaker_RunTask,
+static const TaskHandle SubTsk_BtlPsy_Speaker                = {"SubTsk_BtlPsy_Speaker", SubTsk_BtlPsy_Speaker_RunTask,
                                                                 sizeof(BtlPsySpeaker)};
 static const Vec2p      SubTsk_BtlPsy_Speaker_CloseScales[6] = {
     {0x1000, 0x1000},

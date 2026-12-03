@@ -10,7 +10,7 @@
 #include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyPsychithunder {
+typedef struct BtlPsy_Psychithunder_T {
     /* 0x00 */ s32          phase;
     /* 0x04 */ BattlePsych* effect;
     /* 0x08 */ u8           timer;
@@ -19,10 +19,10 @@ typedef struct BtlPsyPsychithunder {
     /* 0x0C */ s16          y;
     /* 0x0E */ u16          padding;
     /* 0x10 */ u32          taskIds[2];
-} BtlPsyPsychithunder; // Size: 0x18
+} BtlPsy_Psychithunder_T; // Size: 0x18
 
 static const TaskHandle Task_BtlPsy_Psychithunder_T;
-static void             BtlPsy_Psychithunder_T_Strike(BtlPsyPsychithunder* self);
+static void             BtlPsy_Psychithunder_T_Strike(BtlPsy_Psychithunder_T* self);
 
 s32 BtlPsy_Psychithunder_T_Start(BattlePsychStart* context, BattlePsych* effect) {
     if (BtlTouch_IsGesture(BTL_TOUCH_GESTURE_TAP) == FALSE) {
@@ -38,8 +38,8 @@ s32 BtlPsy_Psychithunder_T_Start(BattlePsychStart* context, BattlePsych* effect)
 }
 
 static s32 BtlPsy_Psychithunder_T_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsychArgs*     arg = args;
-    BtlPsyPsychithunder* self;
+    BattlePsychArgs*        arg = args;
+    BtlPsy_Psychithunder_T* self;
 
     switch (stage) {
         default:
@@ -83,7 +83,7 @@ static s32 BtlPsy_Psychithunder_T_RunTask(TaskPool* pool, Task* task, void* args
         case 2:
             return 1;
         case 3: {
-            BtlPsyPsychithunder* data = task->data;
+            BtlPsy_Psychithunder_T* data = task->data;
             for (s32 i = 0; i < 2; i++) {
                 if (data->taskIds[i] != (u32)-1 && BtlPsyUtil_IsTaskValid(&data->taskIds[i])) {
                     BtlPsyUtil_DeleteTask(data->taskIds[i]);
@@ -95,7 +95,7 @@ static s32 BtlPsy_Psychithunder_T_RunTask(TaskPool* pool, Task* task, void* args
     }
 }
 
-static void BtlPsy_Psychithunder_T_Strike(BtlPsyPsychithunder* self) {
+static void BtlPsy_Psychithunder_T_Strike(BtlPsy_Psychithunder_T* self) {
     BattleActor* player  = BtlPsyUtil_GetPlayer();
     s32          playerY = player->screenY;
     s32          x;
@@ -132,4 +132,4 @@ static char             BtlPsy_Psychithunder_T_TaskName[28] = "Task_BtlPsy_Psych
 const TaskHandle        Task_BtlPsy_LineThunder_S           = {BtlPsy_LineThunder_S_TaskName, BtlPsy_LineThunder_S_RunTask,
                                                                sizeof(BattlePsychLineThunder)};
 static const TaskHandle Task_BtlPsy_Psychithunder_T         = {BtlPsy_Psychithunder_T_TaskName, BtlPsy_Psychithunder_T_RunTask,
-                                                               sizeof(BtlPsyPsychithunder)};
+                                                               sizeof(BtlPsy_Psychithunder_T)};

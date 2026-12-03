@@ -24,13 +24,13 @@ extern char data_ov009_02125240[];
 extern char data_ov009_02125328[];
 extern char data_ov009_021253ec[];
 extern char data_ov009_02125564[];
-extern char data_ov010_02129160[];
 extern char data_ov010_02129320[];
 extern char data_ov011_0212c460[];
 extern char data_ov012_02127980[];
 extern char data_ov013_02127540[];
 extern char data_ov014_02134e0c[];
 extern char data_ov015_021283f8[];
+extern char data_ov016_02129160[];
 extern char data_ov017_02142d9c[];
 extern char data_ov017_02142f00[];
 extern char data_ov017_02142f6c[];
@@ -65,7 +65,7 @@ void** BtlEnmGroup_SpriteDescs[61] = {
     (void**)data_ov015_021283f8, (void**)data_ov015_021283f8, (void**)data_ov015_021283f8, (void**)data_ov015_021283f8,
     (void**)data_ov015_021283f8, (void**)data_ov015_021283f8, (void**)data_ov015_021283f8, (void**)data_ov015_021283f8,
     (void**)data_ov015_021283f8, (void**)data_ov015_021283f8, (void**)data_ov009_02125328, (void**)data_ov009_021253ec,
-    (void**)data_ov018_020ff42c, (void**)data_ov018_020ff4b0, (void**)data_ov010_02129160, (void**)data_ov017_02142d9c,
+    (void**)data_ov018_020ff42c, (void**)data_ov018_020ff4b0, (void**)data_ov016_02129160, (void**)data_ov017_02142d9c,
     (void**)data_ov017_02142f00, (void**)data_ov017_02142f6c, (void**)data_ov017_02142fc4, (void**)data_ov017_021430a0,
     (void**)data_ov017_02143138, (void**)data_ov017_021430e8, (void**)data_ov017_021430e8, (void**)data_ov017_02143170,
     (void**)data_ov017_02143174, (void**)data_ov017_02143168, (void**)data_ov017_0214316c, (void**)data_ov017_02143164,

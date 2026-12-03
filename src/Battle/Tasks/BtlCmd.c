@@ -107,6 +107,17 @@ const TaskHandle Tsk_BtlCmd = {"Tsk_BtlCmd", BtlCmd_RunTask, sizeof(BtlCmd)};
 static void BtlCmd_StateWaitPartner(BtlCmd* self);
 static void BtlCmd_StateWaitStart(BtlCmd* self);
 static void BtlCmd_StateMoveCursor(BtlCmd* self);
+static s32  BtlCmd_Init(TaskPool* pool, Task* task, void* args);
+static s32  BtlCmd_Update(TaskPool* pool, Task* task, void* args);
+static s32  BtlCmd_Render(TaskPool* pool, Task* task, void* args);
+static s32  BtlCmd_Release(TaskPool* pool, Task* task, void* args);
+
+static const TaskStages BtlCmd_Stages = {
+    .initialize = BtlCmd_Init,
+    .update     = BtlCmd_Update,
+    .render     = BtlCmd_Render,
+    .cleanup    = BtlCmd_Release,
+};
 
 /// Frames without input before the partner plays by itself, per partner AI setting: {while the player plays, while
 /// the partner already plays by itself}.
@@ -820,12 +831,7 @@ static s32 BtlCmd_Release(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlCmd_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    TaskStages stages = {
-        .initialize = BtlCmd_Init,
-        .update     = BtlCmd_Update,
-        .render     = BtlCmd_Render,
-        .cleanup    = BtlCmd_Release,
-    };
+    TaskStages stages = BtlCmd_Stages;
 
     if (BtlMgr_IsStageFrozen(stage)) {
         return 1;

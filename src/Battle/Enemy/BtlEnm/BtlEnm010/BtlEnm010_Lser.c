@@ -67,9 +67,9 @@ static s32 func_ov011_021265a8(BtlEnm010Lser* data);
 
 static s32 func_ov011_021260e8(BtlEnm010Lser* data);
 
-static const TaskHandle data_ov011_0212c118 = {(const char*)data_ov011_0212cbe8, func_ov011_02125cf8, 596};
-
 static const s32 data_ov011_0212c124[3] = {-32768, -65536, 0};
+
+static const TaskHandle data_ov011_0212c118 = {(const char*)data_ov011_0212cbe8, func_ov011_02125cf8, 596};
 
 static char data_ov011_0212cbe8[20] = {0x54, 0x73, 0x6B, 0x5F, 0x42, 0x74, 0x6C, 0x45, 0x6E, 0x6D,
                                        0x30, 0x31, 0x30, 0x5F, 0x4C, 0x73, 0x65, 0x72, 0x00, 0x00};

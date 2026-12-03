@@ -11,7 +11,7 @@
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyStraightShotS {
+typedef struct BtlPsy_StraightShot_S {
     /* 0x00 */ s32          phase;
     /* 0x04 */ BattlePsych* effect;
     /* 0x08 */ s32          angle;
@@ -22,7 +22,7 @@ typedef struct BtlPsyStraightShotS {
     /* 0x10 */ s16          x;
     /* 0x12 */ u16          padding;
     /* 0x14 */ u32          taskId;
-} BtlPsyStraightShotS; // Size: 0x18
+} BtlPsy_StraightShot_S; // Size: 0x18
 
 typedef struct BtlPsyStraightShotSKind {
     /* 0x0 */ s32 kind;
@@ -37,7 +37,7 @@ static const TaskHandle Tsk_BtlPsy_StraightShot_S;
 // One contiguous kind table indexed by effect variant.
 static const BtlPsyStraightShotSKind BtlPsy_StraightShot_S_Kinds[10];
 
-static s32 BtlPsy_StraightShot_S_Fire(BtlPsyStraightShotS* self);
+static s32 BtlPsy_StraightShot_S_Fire(BtlPsy_StraightShot_S* self);
 
 s32 BtlPsy_StraightShot_S_Start(BattlePsychStart* context, BattlePsych* effect) {
     if (BtlTouch_GetSlashed(ACTOR_KIND_PLAYER) == 0) {
@@ -52,8 +52,8 @@ s32 BtlPsy_StraightShot_S_Start(BattlePsychStart* context, BattlePsych* effect) 
 }
 
 static s32 BtlPsy_StraightShot_S_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
-    BattlePsychArgs*     arg = args;
-    BtlPsyStraightShotS* self;
+    BattlePsychArgs*       arg = args;
+    BtlPsy_StraightShot_S* self;
 
     switch (stage) {
         default:
@@ -73,7 +73,7 @@ static s32 BtlPsy_StraightShot_S_RunTask(TaskPool* pool, Task* task, void* args,
             return 1;
         }
         case 1: {
-            BtlPsyStraightShotS* state = task->data;
+            BtlPsy_StraightShot_S* state = task->data;
             if (BtlPsyUtil_ShouldStop(state->effect)) {
                 return 0;
             }
@@ -138,7 +138,7 @@ static s32 BtlPsy_StraightShot_S_RunTask(TaskPool* pool, Task* task, void* args,
 }
 
 // Nonmatching: one kind-table load is scheduled an instruction early.
-static s32 BtlPsy_StraightShot_S_Fire(BtlPsyStraightShotS* self) {
+static s32 BtlPsy_StraightShot_S_Fire(BtlPsy_StraightShot_S* self) {
     s32                            left;
     BattleActor*                   player;
     const BtlPsyStraightShotSKind* kind;
@@ -183,9 +183,8 @@ static s32 BtlPsy_StraightShot_S_Fire(BtlPsyStraightShotS* self) {
     return BtlPsyMgr_UseOnce(self->effect);
 }
 
-static char             BtlPsy_StraightShot_S_TaskName[28] = "Tsk_BtlPsy_StraightShot_S";
-static const TaskHandle Tsk_BtlPsy_StraightShot_S          = {BtlPsy_StraightShot_S_TaskName, BtlPsy_StraightShot_S_RunTask,
-                                                              sizeof(BtlPsyStraightShotS)};
+static const TaskHandle              Tsk_BtlPsy_StraightShot_S = {"Tsk_BtlPsy_StraightShot_S", BtlPsy_StraightShot_S_RunTask,
+                                                                  sizeof(BtlPsy_StraightShot_S)};
 static const BtlPsyStraightShotSKind BtlPsy_StraightShot_S_Kinds[10] = {
     {12, 1, 1, 0, 0, 0x2000},
     {13, 3, 0, 0, 0, 0x2000},

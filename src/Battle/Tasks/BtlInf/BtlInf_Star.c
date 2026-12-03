@@ -129,10 +129,17 @@ static s32 BtlInf_Star_Render(TaskPool* pool, Task* task, void* args) {
         return 1;
     }
     if (star->isComplete == FALSE) {
+#ifdef REGION_USA
         BtlInf_Star_DrawCell(&star->sprite, star->progressHi, 110, 1);
         BtlInf_Star_DrawCell(&star->sprite, star->progressLo, 115, 1);
         BtlInf_Star_DrawCell(&star->sprite, star->nextHi, 126, 1);
         BtlInf_Star_DrawCell(&star->sprite, star->nextLo, 131, 1);
+#else
+        BtlInf_Star_DrawCell(&star->sprite, star->progressHi, 111, 1);
+        BtlInf_Star_DrawCell(&star->sprite, star->progressLo, 116, 1);
+        BtlInf_Star_DrawCell(&star->sprite, star->nextHi, 127, 1);
+        BtlInf_Star_DrawCell(&star->sprite, star->nextLo, 132, 1);
+#endif
     }
     BtlInf_Star_DrawCell(&star->sprite, star->stepAnim, 150, 1);
     BtlInf_Star_DrawCell(&star->sprite, star->starAnim, 128, 0);

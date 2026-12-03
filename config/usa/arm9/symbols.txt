@@ -449,7 +449,7 @@ func_0200d858 kind:function(arm,size=0x40) addr:0x0200d858
 func_0200d898 kind:function(arm,size=0x58) addr:0x0200d898
 func_0200d8f0 kind:function(arm,size=0x1c) addr:0x0200d8f0
 func_0200d90c kind:function(arm,size=0x48) addr:0x0200d90c
-func_0200d954 kind:function(arm,size=0x18) addr:0x0200d954
+ScreenMapper_UnbindLayer kind:function(arm,size=0x18) addr:0x0200d954
 
 /////////////////////////////////////////////////////////////
 // src/SpriteMgr.c

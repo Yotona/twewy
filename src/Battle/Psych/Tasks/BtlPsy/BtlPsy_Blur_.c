@@ -7,20 +7,20 @@
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
 
-typedef struct BtlPsyShockWaveBlurArgs {
+typedef struct BtlPsy_Blur__Args {
     /* 0x00 */ s32 animation;
     /* 0x04 */ Vec position;
     /* 0x10 */ s32 angle;
-} BtlPsyShockWaveBlurArgs; // Size: 0x14
+} BtlPsy_Blur__Args; // Size: 0x14
 
-typedef struct BtlPsyShockWaveBlur {
+typedef struct BtlPsy_Blur_ {
     /* 0x00 */ BattleSprite sprite;
     /* 0x60 */ Vec          position;
     /* 0x6C */ s8           opacity;
     /* 0x6D */ u8           reserved[3];
     /* 0x70 */ s32          fixedOpacity;
     /* 0x74 */ s32          angle;
-} BtlPsyShockWaveBlur; // Size: 0x78
+} BtlPsy_Blur_; // Size: 0x78
 
 static s32 BtlPsy_ShockWaveBlur_Init(TaskPool* pool, Task* task, void* args);
 static s32 BtlPsy_ShockWaveBlur_Update(TaskPool* pool, Task* task, void* args);
@@ -30,7 +30,7 @@ static s32 BtlPsy_ShockWaveBlur_Release(TaskPool* pool, Task* task, void* args);
 static const TaskHandle Tsk_BtlPsy_ShockWaveBlur;
 
 void BtlPsy_ShockWaveBlur_CreateTask(s32 animation, s32 x, s32 y, s32 z, s32 angle) {
-    BtlPsyShockWaveBlurArgs args;
+    BtlPsy_Blur__Args args;
 
     args.animation  = animation;
     args.position.x = x;
@@ -50,12 +50,11 @@ static s32 BtlPsy_ShockWaveBlur_RunTask(TaskPool* pool, Task* task, void* args, 
     return stages.iter[stage](pool, task, args);
 }
 
-static const TaskHandle Tsk_BtlPsy_ShockWaveBlur = {"Tsk_BtlPsy_Blur", BtlPsy_ShockWaveBlur_RunTask,
-                                                    sizeof(BtlPsyShockWaveBlur)};
+static const TaskHandle Tsk_BtlPsy_ShockWaveBlur = {"Tsk_BtlPsy_Blur", BtlPsy_ShockWaveBlur_RunTask, sizeof(BtlPsy_Blur_)};
 
 static s32 BtlPsy_ShockWaveBlur_Init(TaskPool* pool, Task* task, void* args) {
-    BtlPsyShockWaveBlur*     self = task->data;
-    BtlPsyShockWaveBlurArgs* arg  = args;
+    BtlPsy_Blur_*      self = task->data;
+    BtlPsy_Blur__Args* arg  = args;
 
     MI_CpuSet(self, 0, sizeof(*self));
     self->position.x   = arg->position.x;
@@ -68,7 +67,7 @@ static s32 BtlPsy_ShockWaveBlur_Init(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_ShockWaveBlur_Update(TaskPool* pool, Task* task, void* args) {
-    BtlPsyShockWaveBlur* self = task->data;
+    BtlPsy_Blur_* self = task->data;
 
     BtlSprite_Update(&self->sprite);
     self->fixedOpacity -= 0x1000;
@@ -77,7 +76,7 @@ static s32 BtlPsy_ShockWaveBlur_Update(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_ShockWaveBlur_Render(TaskPool* pool, Task* task, void* args) {
-    BtlPsyShockWaveBlur* self = task->data;
+    BtlPsy_Blur_* self = task->data;
 
     if (self->opacity > 0) {
         s32 x = BtlStage_ToScreenX(0, self->position.x);
@@ -90,7 +89,7 @@ static s32 BtlPsy_ShockWaveBlur_Render(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlPsy_ShockWaveBlur_Release(TaskPool* pool, Task* task, void* args) {
-    BtlPsyShockWaveBlur* self = task->data;
+    BtlPsy_Blur_* self = task->data;
 
     BtlSprite_Release(&self->sprite);
     return 1;
