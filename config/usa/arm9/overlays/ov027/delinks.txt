@@ -1,3 +1,4 @@
+    categories: Debug Menu
     .text       start:0x020e7360 end:0x020e96b0 kind:code align:32
     .rodata     start:0x020e96b0 end:0x020e99f4 kind:rodata align:4
     .ctor       start:0x020e99f4 end:0x020e99f4 kind:rodata align:4

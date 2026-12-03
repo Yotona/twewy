@@ -34,11 +34,13 @@ src/Field/Event/EventFlags.c:
     .text       start:0x020af230 end:0x020af450
 
 src/Interface/Debug/Field/FieldSelect.c:
+    categories: Field, Debug Menu
     .text       start:0x020b0bb4 end:0x020b1730
     .rodata     start:0x020db2cc end:0x020db2e4
     .data       start:0x020ff438 end:0x020ff9b0
 
 src/Interface/Debug/Field/EventSelect.c:
+    categories: Field, Debug Menu
     .text       start:0x020b1730 end:0x020b23dc
     .rodata     start:0x020db2e4 end:0x020de98c
     .data       start:0x020ff9b0 end:0x02105590
@@ -134,6 +136,7 @@ src/Field/Scene/FieldSceneRender.c:
     .data       start:0x02105658 end:0x02105b3c
 
 src/Field/Scene/FieldSceneLoad.c:
+    categories: Field, Debug Menu
     .text       start:0x020b70e8 end:0x020b80f8
     .rodata     start:0x020e0104 end:0x020e0210
     .data       start:0x02105b3c end:0x02106360
@@ -479,6 +482,7 @@ src/Field/Flash/FOPtrList.c:
     .bss        start:0x02108c04 end:0x02108c08
 
 src/Field/Scene/LocaTitleSeq.c:
+    categories: Field, Debug Menu
     complete
     .text       start:0x020d1ed8 end:0x020d2204
     .rodata     start:0x020eda38 end:0x020eda44
@@ -493,6 +497,7 @@ src/Field/Flash/SeqFlash.c:
     .bss        start:0x02108c0c end:0x02108c10
 
 src/Field/Flash/SeqFlashSel.c:
+    categories: Field, Debug Menu
     complete
     .text       start:0x020d4404 end:0x020d4800
     .rodata     start:0x020fcf44 end:0x020fcf50

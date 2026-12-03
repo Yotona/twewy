@@ -4,7 +4,7 @@
     .data       start:0x02084960 end:0x020851c0 kind:data align:32
     .bss        start:0x020851c0 end:0x020851c0 kind:bss align:32
 
-src/Debug/Launcher.c:
+src/Interface/Debug/Launcher/Launcher.c:
     .text       start:0x02082e80 end:0x02084078
     .rodata     start:0x02084414 end:0x02084928
     .data       start:0x02084960 end:0x0208516c

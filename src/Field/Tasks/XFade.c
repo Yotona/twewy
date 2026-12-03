@@ -2,7 +2,7 @@
 #include "Display.h"
 #include "Engine/Core/OamMgr.h"
 #include "Engine/EasyTask.h"
-#include "Interface/Menu/MenuCommon.h"
+#include "Interface/MenuCommon.h"
 #include "SpriteMgr.h"
 
 typedef struct {

@@ -92,8 +92,6 @@ GrpCheck_InitDisplay kind:function(arm,size=0x35c) addr:0x020860d0
 GrpCheck_VBlank kind:function(arm,size=0xd0) addr:0x0208642c
 GrpCheck_RegisterVBlank kind:function(arm,size=0x1c) addr:0x020864fc
 GrpCheck_ClearVBlank kind:function(arm,size=0x14) addr:0x02086518
-// src/Debug/Mori/GrpCheck.c data catalogs and strings.
-// byte[0] entries are interior relocation labels, not separate objects.
 data_ov037_0208652c kind:data(byte[4]) addr:0x0208652c
 GrpCheck_SpriteCenter kind:data(byte[4]) addr:0x02086530
 OvlProc_GrpCheck_HwSprites kind:data(byte[12]) addr:0x02086534

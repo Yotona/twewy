@@ -4,7 +4,7 @@
 #include "Engine/Core/Memory.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Resources/ResourceMgr.h"
-#include "Interface/Menu/MenuCommon.h"
+#include "Interface/MenuCommon.h"
 #include "SpriteMgr.h"
 
 typedef struct {

@@ -35,12 +35,14 @@ src/Field/Event/EventFlags.c:
     .text       start:0x020aeb34 end:0x020aed54
 
 src/Interface/Debug/Field/FieldSelect.c:
+    categories: Field, Debug Menu
     complete
     .text       start:0x020b04ac end:0x020b1028
     .rodata     start:0x020dbee0 end:0x020dbef8
     .data       start:0x02100338 end:0x021008b0
 
 src/Interface/Debug/Field/EventSelect.c:
+    categories: Field, Debug Menu
     .text       start:0x020b1028 end:0x020b1cd8
     .rodata     start:0x020dbef8 end:0x020df5a0
     .data       start:0x021008b0 end:0x02106490
@@ -96,6 +98,7 @@ src/Field/Tasks/Fld_UGFade.c:
     .data       start:0x021085b8 end:0x021085c8
 
 src/Interface/Debug/Field/FieldMessageSelect.c:
+    categories: Field, Debug Menu
     complete
     .text       start:0x020c9990 end:0x020ca1f4
     .rodata     start:0x020ecd0c end:0x020ecda8
@@ -146,6 +149,7 @@ src/Field/Scene/FieldSceneRender.c:
     .data       start:0x02106558 end:0x02106a3c
 
 src/Field/Scene/FieldSceneLoad.c:
+    categories: Field, Debug Menu
     .text       start:0x020b69f4 end:0x020b7a00
     .rodata     start:0x020e0d18 end:0x020e0e24
     .data       start:0x02106a3c end:0x02107260
@@ -421,6 +425,7 @@ src/Field/Tasks/Fld_BrushHati.c:
     .data       start:0x02108600 end:0x02108614
 
 src/Interface/Debug/Field/FieldNpcMessageSelect.c:
+    categories: Field, Debug Menu
     complete
     .text       start:0x020c91f4 end:0x020c9990
     .rodata     start:0x020ecbd0 end:0x020ecd0c
@@ -500,6 +505,7 @@ src/Field/Flash/FOPtrList.c:
     .bss        start:0x02109de4 end:0x02109de8
 
 src/Field/Scene/LocaTitleSeq.c:
+    categories: Field, Debug Menu
     complete
     .text       start:0x020d2a80 end:0x020d2dac
     .rodata     start:0x020ee93c end:0x020ee948
@@ -514,6 +520,7 @@ src/Field/Flash/SeqFlash.c:
     .bss        start:0x02109dec end:0x02109df0
 
 src/Field/Flash/SeqFlashSel.c:
+    categories: Field, Debug Menu
     complete
     .text       start:0x020d4fb4 end:0x020d53b0
     .rodata     start:0x020fde48 end:0x020fde54

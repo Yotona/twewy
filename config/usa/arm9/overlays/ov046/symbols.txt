@@ -22,7 +22,7 @@ func_ov046_02083670 kind:function(arm,size=0x1c) addr:0x02083670
 func_ov046_0208368c kind:function(arm,size=0xc) addr:0x0208368c
 
 //////////////////////////////////////////////////////////////
-// src/Interface/Menu/Launcher/LauncherIcon.c:
+// src/Interface/Debug/Launcher/LauncherIcon.c:
 //////////////////////////////////////////////////////////////
 func_ov046_02083698 kind:function(arm,size=0x160) addr:0x02083698
 func_ov046_020837f8 kind:function(arm,size=0xf4) addr:0x020837f8
@@ -58,7 +58,7 @@ Options_Fukuda kind:data(any) addr:0x02083d54
 Options_Takami kind:data(any) addr:0x02083e58
 
 //////////////////////////////////////////////////////////////
-// src/Interface/Menu/Launcher/LauncherIcon.c:
+// src/Interface/Debug/Launcher/LauncherIcon.c:
 //////////////////////////////////////////////////////////////
 Tsk_LauncherIcon kind:data(any) addr:0x02083f70
 @1168 kind:data(any) addr:0x02083f7c local
@@ -173,7 +173,7 @@ data_ov046_020847c4 kind:data(any) addr:0x020847c4
 data_ov046_020847e8 kind:data(any) addr:0x020847e8
 
 //////////////////////////////////////////////////////////////
-// src/Interface/Menu/Launcher/LauncherIcon.c:
+// src/Interface/Debug/Launcher/LauncherIcon.c:
 //////////////////////////////////////////////////////////////
 @1073 kind:data(any) addr:0x020847f4 local
 data_ov046_02084804 kind:data(byte[44]) addr:0x02084804

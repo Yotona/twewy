@@ -75,7 +75,7 @@ COMPILER_CONFIGS: dict[Path, CompilerConfig] = {
     Path("libs/runtime/src/cxxabi_rtti.cpp"): CompilerConfig(
         char="unsigned", ipa="function", exceptions=True, rtti=True
     ),
-    Path("src/Debug/Abe/Mini108.c"): CompilerConfig(version="1.2/sp4", ipa=None),
+    Path("src/Interface/Debug/Mini108.c"): CompilerConfig(version="1.2/sp4", ipa=None),
     Path("src/Field/Flash"): CompilerConfig(ipa="function", strings="noreuse"),
     Path("src/Field/Flash/SeqFlash.c"): DEFAULT_COMPILER_CONFIG,
 }
