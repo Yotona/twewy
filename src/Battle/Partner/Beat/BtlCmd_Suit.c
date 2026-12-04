@@ -4,22 +4,9 @@
 #include "Battle/Partner/BeatCard.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
-
-extern s16* BtlCmdDeck_GetPartnerData(void);
-extern s32  BtlCmdQueue_IsPartnerJumping(void);
-extern s32  BtlMgr_IsStageFrozen(u16 stage);
-extern s32  func_ov006_020e74c8(void* state, s16 order);
-extern void func_020265d4(void* value, s32 target, u16 frames);
-
-extern void BtlList_InsertBefore(BattleList*, BattleListNode*, BattleListNode*, void*);
-
-/// One card spawned by the suit command. Lives either on the free list or on
-/// the active list of `BeatCardManager`.
-
-/// Mode-2 ("suit") effect state; `BtlCmdDeck_GetPartnerData` returns this. Owned by
-/// BtlPlayer03, only the fields read/written here are modelled.
 
 /// Task data of a single suit command.
 typedef struct BtlCmd_Suit {
@@ -60,20 +47,20 @@ void func_ov006_020ea438(BtlCmd_Suit* cmd);
 
 char data_ov006_020f0e64[16] = "Tsk_BtlCmd_Suit";
 
-const TaskHandle data_ov006_020f0a78 = {data_ov006_020f0e64, func_ov006_020ea5f4, 0x8C};
+const TaskHandle data_ov006_020f0a78 = {data_ov006_020f0e64, func_ov006_020ea5f4, sizeof(BtlCmd_Suit)};
 
 const TaskStages data_ov006_020f0a84 = {
-    func_ov006_020ea4a8,
-    func_ov006_020ea548,
-    func_ov006_020ea594,
-    func_ov006_020ea5e0,
+    .initialize = func_ov006_020ea4a8,
+    .update     = func_ov006_020ea548,
+    .render     = func_ov006_020ea594,
+    .cleanup    = func_ov006_020ea5e0,
 };
 
 /// Loads the suit sprite resources and selects the initial animation.
 void func_ov006_020ea160(BattleSprite* sprite, u16 animId) {
     BattleSpriteAnimation anim;
 
-    BtlSprite_InitAnim(&anim.anim, 1, &Iden_BtlCmd);
+    BtlSprite_InitAnim(&anim.anim, DISPLAY_SUB, &Iden_BtlCmd);
     anim.anim.bits_10_11 = 0;
     anim.anim.unk_18     = 2;
     anim.anim.packIndex  = 4;
@@ -136,7 +123,7 @@ void func_ov006_020ea2a0(u16 animId, s16 order, s32 x, s32 y) {
     entry->yVelocity = 0;
     BtlSprite_SetAnim(&entry->sprite, animId * 2, 0);
     {
-        BeatCard* after = func_ov006_020e74c8(state, order + 1);
+        BeatCard* after = func_ov006_020e74c8(&state->active, (s16)(order + 1));
 
         if (after != NULL) {
             BtlList_InsertBefore(&state->active, &after->node, &entry->node, entry);

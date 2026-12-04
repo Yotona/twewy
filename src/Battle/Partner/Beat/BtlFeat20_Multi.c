@@ -2,14 +2,13 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Core/BtlStage.h"
+#include "Battle/Tasks/BtlEff.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
 #include <nitro/mi/cpumem.h>
 
 extern s32 BtlActSp00_Released;
-
-extern void BtlEff_Splash_Spawn(s32 engine, s32 x, s32 y, s32 z, s32 a4, s32 a5);
-extern void func_02026590(s32* value, s32 step, u16 count);
 
 typedef struct BtlFeat20_Multi BtlFeat20_Multi;
 
@@ -18,7 +17,7 @@ typedef struct BtlFeat20_Multi BtlFeat20_Multi;
 typedef struct BtlFeat20_Screen {
     /* 0x00 */ BattleSprite sprite;
     /* 0x60 */ u8           unk_060[0xC0 - 0x60];
-    /* 0xC0 */ s32          unk_C0; // set while the sub screen's animation still has to run
+    /* 0xC0 */ s32          updateSubAnimation; // set while the sub screen's animation still has to run
     /* 0xC4 */ s32          x;
     /* 0xC8 */ s32          y;
     /* 0xCC */ s32          z;
@@ -32,11 +31,11 @@ typedef struct BtlFeat20_Screen {
 
 typedef struct BtlFeat20_Multi {
     /* 0x000 */ s32 (**callbacks)(BtlFeat20_Multi*);
-    /* 0x004 */ s32              unk_004; // engine, 0 = main screen
+    /* 0x004 */ s32              engine;        // engine, 0 = main screen
     /* 0x008 */ BtlFeat20_Screen screens[2];
-    /* 0x1D0 */ s32              unk_1D0; // keeps the sub sprite alive until it stops animating
+    /* 0x1D0 */ s32              drawSubSprite; // keeps the sub sprite alive until it stops animating
     /* 0x1D4 */ u16              timer;
-    /* 0x1D6 */ s16              state;   // index into `callbacks`
+    /* 0x1D6 */ s16              state;         // index into `callbacks`
     /* 0x1D8 */ u8               unk_1D8[0x1EC - 0x1D8];
     /* 0x1EC */ u16              unk_1EC;
     /* 0x1EE */ u16              unk_1EE;
@@ -45,7 +44,7 @@ typedef struct BtlFeat20_Multi {
 } BtlFeat20_Multi; // Size: 0x1F4
 
 typedef struct BtlFeat20_Multi_Args {
-    /* 0x00 */ s32 unk_00; // engine, 0 = main screen
+    /* 0x00 */ s32 engine; // engine, 0 = main screen
     /* 0x04 */ u8  unk_04[0xCC - 0x04];
     /* 0xCC */ s32 x;
     /* 0xD0 */ s32 y;
@@ -97,7 +96,7 @@ const TaskStages data_ov006_020f0b10 = {
 
 char data_ov006_020f0eb8[0x14] = "Tsk_BtlFeat20_Multi";
 
-const TaskHandle data_ov006_020f0b04 = {data_ov006_020f0eb8, func_ov006_020ec598, 0x1F4};
+const TaskHandle data_ov006_020f0b04 = {data_ov006_020f0eb8, func_ov006_020ec598, sizeof(BtlFeat20_Multi)};
 
 /// Per-state update callbacks; `state` walks this table once per spawned sprite.
 s32 (*data_ov006_020f0ef0[])(BtlFeat20_Multi*) = {
@@ -128,11 +127,11 @@ s32 func_ov006_020ebf2c(BtlFeat20_Multi* multi) {
 }
 
 s32 func_ov006_020ebf34(BtlFeat20_Multi* multi) {
-    multi->timer             = 0;
-    multi->screens[0].unk_D8 = 0x10000;
-    multi->screens[0].scaleX = 0x1000;
-    multi->screens[0].scaleY = 0x1000;
-    multi->screens[0].unk_C0 = 0;
+    multi->timer                         = 0;
+    multi->screens[0].unk_D8             = 0x10000;
+    multi->screens[0].scaleX             = 0x1000;
+    multi->screens[0].scaleY             = 0x1000;
+    multi->screens[0].updateSubAnimation = 0;
     func_ov006_020ebf00(multi);
     return 2;
 }
@@ -164,8 +163,8 @@ s32 func_ov006_020ebfc8(BtlFeat20_Multi* multi) {
     }
     multi->timer--;
     if (multi->timer == 4) {
-        multi->screens[0].unk_C0 = 1;
-        multi->unk_1D0           = 1;
+        multi->screens[0].updateSubAnimation = 1;
+        multi->drawSubSprite                 = 1;
     }
     if (multi->timer == 0) {
         func_ov006_020ebf00(multi);
@@ -204,8 +203,8 @@ s32 func_ov006_020ec070(BtlFeat20_Multi* multi) {
 }
 
 s32 func_ov006_020ec120(BtlFeat20_Multi* multi) {
-    multi->timer   = 9;
-    multi->unk_1D0 = 0;
+    multi->timer         = 9;
+    multi->drawSubSprite = 0;
     func_ov006_020ebf00(multi);
     return 2;
 }
@@ -227,7 +226,7 @@ s32 func_ov006_020ec1b8(TaskPool* pool, Task* task, void* args) {
 
     MI_CpuSet(multi, 0, sizeof(BtlFeat20_Multi));
 
-    multi->unk_004              = multiArgs->unk_00;
+    multi->engine               = multiArgs->engine;
     multi->screens[0].animIndex = multiArgs->animIndex;
     multi->screens[0].x         = multiArgs->x;
     multi->screens[0].y         = multiArgs->y;
@@ -238,14 +237,14 @@ s32 func_ov006_020ec1b8(TaskPool* pool, Task* task, void* args) {
     multi->screens[1]           = multi->screens[0];
 
     if (multiArgs->animIndex < 2) {
-        BtlSprite_LoadFromTable(multiArgs->unk_00, &multi->screens[0].sprite, &Iden_BtlPly00, data_ov006_020f0b40,
+        BtlSprite_LoadFromTable(multiArgs->engine, &multi->screens[0].sprite, &Iden_BtlPly00, data_ov006_020f0b40,
                                 multiArgs->animIndex, 0x3A, 0x50);
-        BtlSprite_LoadFromTable(multiArgs->unk_00, &multi->screens[1].sprite, &Iden_BtlPly00, data_ov006_020f0b20,
+        BtlSprite_LoadFromTable(multiArgs->engine, &multi->screens[1].sprite, &Iden_BtlPly00, data_ov006_020f0b20,
                                 multi->screens[1].animIndex, 0x3A, 0x50);
     } else {
-        BtlSprite_LoadFromTable(multiArgs->unk_00, &multi->screens[0].sprite, &Iden_BtlPly03, data_ov006_020f0b40,
+        BtlSprite_LoadFromTable(multiArgs->engine, &multi->screens[0].sprite, &Iden_BtlPly03, data_ov006_020f0b40,
                                 multiArgs->animIndex, 0x1F, 0x50);
-        BtlSprite_LoadFromTable(multiArgs->unk_00, &multi->screens[1].sprite, &Iden_BtlPly03, data_ov006_020f0b20,
+        BtlSprite_LoadFromTable(multiArgs->engine, &multi->screens[1].sprite, &Iden_BtlPly03, data_ov006_020f0b20,
                                 multi->screens[1].animIndex, 0x1F, 0x50);
     }
 
@@ -255,9 +254,9 @@ s32 func_ov006_020ec1b8(TaskPool* pool, Task* task, void* args) {
     BtlSprite_SetFlip(&multi->screens[1].sprite, multi->screens[1].flip);
     BtlSprite_Update(&multi->screens[1].sprite);
     BtlSprite_Update(&multi->screens[0].sprite);
-    multi->screens[0].unk_C0 = 0;
-    multi->unk_1D0           = 0;
-    if (multi->unk_004 == 0) {
+    multi->screens[0].updateSubAnimation = 0;
+    multi->drawSubSprite                 = 0;
+    if (multi->engine == DISPLAY_MAIN) {
         func_ov006_020ebf24(multi, data_ov006_020f0ef0);
     } else {
         func_ov006_020ebf24(multi, data_ov006_020f0ecc);
@@ -279,7 +278,7 @@ s32 func_ov006_020ec39c(TaskPool* pool, Task* task, void* args) {
     if (result == 1) {
         return 0;
     }
-    if (multi->screens[0].unk_C0 != 0) {
+    if (multi->screens[0].updateSubAnimation != 0) {
         BtlSprite_Update(&multi->screens[1].sprite);
         BtlSprite_Update(&multi->screens[1].sprite);
         BtlSprite_Update(&multi->screens[0].sprite);
@@ -313,7 +312,7 @@ s32 func_ov006_020ec430(TaskPool* pool, Task* task, void* args) {
     BtlSprite_SetAffineTransform(&multi->screens[0].sprite, 0, multi->screens[0].scaleX, multi->screens[0].scaleY, 1);
     BtlSprite_SetSortKey(&multi->screens[1].sprite, 0x7FFFFFFF - multi->screens[0].y);
     BtlSprite_SetSortKey(&multi->screens[0].sprite, 0x7FFFFFFF - multi->screens[0].y);
-    if (multi->unk_1D0 != 0) {
+    if (multi->drawSubSprite != 0) {
         if (SpriteMgr_IsAnimationFinished(&multi->screens[1].sprite.sprite) == 0) {
             BtlSprite_Render(&multi->screens[1].sprite);
         }
@@ -340,7 +339,7 @@ s32 func_ov006_020ec598(TaskPool* pool, Task* task, void* args, s32 stage) {
 void func_ov006_020ec5e0(s32 engine, u16 animIndex, s32 x, s32 y, s32 z, s32 flip) {
     BtlFeat20_Multi_Args multiArgs;
 
-    multiArgs.unk_00    = engine;
+    multiArgs.engine    = engine;
     multiArgs.animIndex = animIndex;
     multiArgs.x         = x;
     multiArgs.y         = y;

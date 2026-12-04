@@ -1,16 +1,12 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlPlayerUtil.h"
 #include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Core/BtlStage.h"
 #include "Engine/EasyTask.h"
 #include <nitro/mi/cpumem.h>
-
-extern s32 BtlPlayerUtil_IsPlayerDown(void);
-extern s32 BtlMgr_IsStageFrozen(u16 stage);
-
-/// Actor that owns the board effect; only its facing flag and position are read.
 
 /// Board/trail effect task data: one BattleSprite trailing the player.
 typedef struct BtlEff_Board {
@@ -23,9 +19,9 @@ typedef struct BtlEff_Board {
     /* 0x70 */ s32          posZ;
 } BtlEff_Board; // Size: 0x74
 
-typedef struct BtlEff_Board_Args {
+typedef struct BtlEffBoardArgs {
     /* 0x0 */ u16 animIndex;
-} BtlEff_Board_Args;
+} BtlEffBoardArgs;
 
 s32 func_ov006_020ea080(TaskPool* pool, Task* task, void* args, s32 stage);
 s32 func_ov006_020e9e7c(TaskPool* pool, Task* task, void* args);
@@ -52,12 +48,12 @@ const TaskStages data_ov006_020f0a38 = {
 
 char data_ov006_020f0e50[0x14] = "Tsk_BtlEff_Board";
 
-const TaskHandle data_ov006_020f0a2c = {data_ov006_020f0e50, func_ov006_020ea080, 0x74};
+const TaskHandle data_ov006_020f0a2c = {data_ov006_020f0e50, func_ov006_020ea080, sizeof(BtlEff_Board)};
 
 s32 func_ov006_020e9e7c(TaskPool* pool, Task* task, void* args) {
-    BtlEff_Board*      board     = task->data;
-    BattleActor*       parent    = (BattleActor*)gBattle->partner;
-    BtlEff_Board_Args* boardArgs = args;
+    BtlEff_Board*    board     = task->data;
+    BattleActor*     parent    = gBattle->partner;
+    BtlEffBoardArgs* boardArgs = args;
 
     MI_CpuSet(board, 0, sizeof(BtlEff_Board));
     board->animIndex = boardArgs->animIndex;
@@ -66,7 +62,8 @@ s32 func_ov006_020e9e7c(TaskPool* pool, Task* task, void* args) {
     board->posX      = parent->position.x;
     board->posY      = parent->position.y;
     board->posZ      = parent->position.z;
-    BtlSprite_LoadFromTable(1, &board->sprite, &Iden_BtlPly03, data_ov006_020f0a58, boardArgs->animIndex, 0x1F, 0x50);
+    BtlSprite_LoadFromTable(DISPLAY_SUB, &board->sprite, &Iden_BtlPly03, data_ov006_020f0a58, boardArgs->animIndex, 0x1F,
+                            0x50);
     BtlSprite_SetAnimFromTable(&board->sprite, boardArgs->animIndex, 1);
     if (parent->isFlipped == 0) {
         BtlSprite_SetFlip(&board->sprite, 0);
@@ -92,7 +89,7 @@ s32 func_ov006_020e9f74(TaskPool* pool, Task* task, void* args) {
         result = 1;
     }
     if (board->animIndex == 1) {
-        BattleActor* parent = (BattleActor*)gBattle->partner;
+        BattleActor* parent = gBattle->partner;
         board->posX         = parent->position.x;
         board->posY         = parent->position.y;
         board->posZ         = parent->position.z;
@@ -102,8 +99,8 @@ s32 func_ov006_020e9f74(TaskPool* pool, Task* task, void* args) {
 
 s32 func_ov006_020ea008(TaskPool* pool, Task* task, void* args) {
     BtlEff_Board* board = task->data;
-    s32           posX  = BtlStage_ToScreenX(1, board->posX);
-    s32           posY  = BtlStage_ToScreenY(1, board->posY, board->posZ);
+    s32           posX  = BtlStage_ToScreenX(DISPLAY_SUB, board->posX);
+    s32           posY  = BtlStage_ToScreenY(DISPLAY_SUB, board->posY, board->posZ);
     // Drawn one step in front of the player.
     s32 sortKey = 0x7FFFFFFF - (board->posY + 0x1000);
 
@@ -127,12 +124,13 @@ s32 func_ov006_020ea080(TaskPool* pool, Task* task, void* args, s32 stage) {
     return stages.iter[stage](pool, task, args);
 }
 
-void func_ov006_020ea0e8(s16 arg0) {
-    s16 animIndex = arg0;
+void func_ov006_020ea0e8(s16 animIndex) {
+    BtlEffBoardArgs boardArgs;
 
-    if (arg0 == 1) {
-        EasyTask_CreateTask(&gBattle->subPool, &data_ov006_020f0a2c, NULL, 0, NULL, &animIndex);
+    boardArgs.animIndex = animIndex;
+    if (animIndex == 1) {
+        EasyTask_CreateTask(&gBattle->subPool, &data_ov006_020f0a2c, NULL, 0, NULL, &boardArgs);
     } else {
-        EasyTask_CreateTask(&gBattle->commonPool, &data_ov006_020f0a2c, NULL, 0, NULL, &animIndex);
+        EasyTask_CreateTask(&gBattle->commonPool, &data_ov006_020f0a2c, NULL, 0, NULL, &boardArgs);
     }
 }

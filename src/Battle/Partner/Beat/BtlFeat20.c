@@ -16,6 +16,7 @@ extern BinIdentifier Iden_BtlSpecial2;
 extern void func_ov006_020ec5e0(s32 engine, u16 animIndex, s32 x, s32 y, s32 z, s32 flip);
 
 typedef struct BtlFeat20 BtlFeat20;
+typedef s32 (*BtlFeat20Step)(BtlFeat20*);
 
 /// One entry of the spawn table at `data_ov006_020f0adc`: sub-screen variant plus facing.
 typedef struct {
@@ -24,16 +25,16 @@ typedef struct {
 } Feat20_SpawnVariant;
 
 /// The spawner copies the 11 live entries into a local array; the delinker's object carries
-/// two extra bytes of tail padding so the global symbol is 0x18 bytes.
+/// two extra bytes of padding so the global symbol is 0x18 bytes.
 typedef struct {
     /* 0x00 */ s16 values[11];
-    /* 0x16 */ s16 tail;
+    /* 0x16 */ s16 padding;
 } Feat20_HeightTable;
 
 /// Task data for the psych feat 20 background task. Both screens get a copy of the same BG
 /// layer, so the resource handles are duplicated per engine.
 typedef struct BtlFeat20 {
-    /* 0x000 */ s32 (**callbacks)(BtlFeat20*);
+    /* 0x000 */ BtlFeat20Step*   callbacks;
     /* 0x004 */ u8               unk_004[0xD8 - 0x004];
     /* 0x0D8 */ Data*            palettePack; // pack holding the palette entry
     /* 0x0DC */ Data*            bgPack;      // pack holding the char/screen entries
@@ -62,7 +63,7 @@ typedef struct BtlFeat20 {
 } BtlFeat20; // Size: 0x134
 
 void func_ov006_020eb620(BtlFeat20* feat);
-void func_ov006_020eb648(BtlFeat20* feat, s32 (**callbacks)(BtlFeat20*));
+void func_ov006_020eb648(BtlFeat20* feat, BtlFeat20Step* callbacks);
 s32  func_ov006_020eb650(BtlFeat20* feat);
 s32  func_ov006_020eb658(BtlFeat20* feat);
 s32  func_ov006_020eb694(BtlFeat20* feat);
@@ -104,7 +105,7 @@ const TaskStages data_ov006_020f0acc = {
 
 char data_ov006_020f0e88[0x10] = "Tsk_BtlFeat20";
 
-const TaskHandle Tsk_BtlFeat20 = {data_ov006_020f0e88, func_ov006_020ebeb8, 0x134};
+const TaskHandle Tsk_BtlFeat20 = {data_ov006_020f0e88, func_ov006_020ebeb8, sizeof(BtlFeat20)};
 
 /// Per-state update callbacks; `state` walks this table once per spawned sprite.
 s32 (*data_ov006_020f0e98[])(BtlFeat20*) = {
@@ -121,7 +122,7 @@ void func_ov006_020eb620(BtlFeat20* feat) {
     feat->unk_130 = 0;
 }
 
-void func_ov006_020eb648(BtlFeat20* feat, s32 (**callbacks)(BtlFeat20*)) {
+void func_ov006_020eb648(BtlFeat20* feat, BtlFeat20Step* callbacks) {
     feat->callbacks = callbacks;
 }
 

@@ -15,11 +15,11 @@
 /// block; `Awa_Init` copies it in one go.
 typedef struct {
     /* 0x00 */ BattleSprite sprite;
-    /* 0x60 */ s32          posX;
-    /* 0x64 */ s32          posY;
+    /* 0x60 */ fx32         posX;
+    /* 0x64 */ fx32         posY;
     /* 0x68 */ s32          unk_68;
-    /* 0x6C */ s32          velocityX; // scaled by the gravity accumulator
-    /* 0x70 */ s32          velocityY;
+    /* 0x6C */ fx32         verticalStep; // scaled by gravityScale
+    /* 0x70 */ fx32         horizontalStep;
     /* 0x74 */ char         unk_74[0x7C - 0x74];
     /* 0x7C */ s32          unk_7C;
     /* 0x80 */ s32          unk_80;
@@ -34,8 +34,8 @@ typedef struct Awa {
     /* 0x96 */ s16     stateCounter;
     /* 0x98 */ u16     unk_98;
     /* 0x9A */ char    unk_9A[0xA0 - 0x9A];
-    /* 0xA0 */ s32     gravityScale;
-    /* 0xA4 */ s32     gravityStep;
+    /* 0xA0 */ fx32    gravityScale;
+    /* 0xA4 */ fx32    gravityStep;
     /* 0xA8 */ char    unk_A8[0xAC - 0xA8];
     /* 0xAC */ s16     unk_AC;
     /* 0xAE */ s16     unk_AE;
@@ -77,13 +77,13 @@ s32 (*data_ov006_020f1034[3])(Awa*) = {
 
 char data_ov006_020f1040[0x20] = "Tsk_BtlFeat22_Awa";
 
-const TaskHandle data_ov006_020f0e18 = {data_ov006_020f1040, func_ov006_020f06fc, 0xB4};
+const TaskHandle data_ov006_020f0e18 = {data_ov006_020f1040, func_ov006_020f06fc, sizeof(Awa)};
 
 const TaskStages data_ov006_020f0e24 = {
-    func_ov006_020f0558,
-    func_ov006_020f061c,
-    func_ov006_020f06a0,
-    func_ov006_020f06e4,
+    .initialize = func_ov006_020f0558,
+    .update     = func_ov006_020f061c,
+    .render     = func_ov006_020f06a0,
+    .cleanup    = func_ov006_020f06e4,
 };
 
 /// MARK: Functions
@@ -118,8 +118,8 @@ s32 func_ov006_020f0494(Awa* awa) {
 s32 func_ov006_020f04d4(Awa* awa) {
     s32 delta;
 
-    awa->core.posX += awa->core.velocityY;
-    delta = (s32)(((s64)awa->core.velocityX * awa->gravityScale + 0x800) >> 12);
+    awa->core.posX += awa->core.horizontalStep;
+    delta = (s32)(((s64)awa->core.verticalStep * awa->gravityScale + 0x800) >> 12);
     awa->unk_98++;
     awa->unk_98 &= 1;
     awa->core.posY += delta;
@@ -139,7 +139,7 @@ s32 func_ov006_020f0558(TaskPool* pool, Task* task, void* args) {
     awa->unk_04 = awaArgs->unk_00;
     awa->core   = awaArgs->core;
 
-    BtlSprite_LoadDirect(1, &awa->core.sprite, &Iden_BtlSpecialBito, 0x20, 0x22, 0x21, 0x13, 0);
+    BtlSprite_LoadDirect(DISPLAY_SUB, &awa->core.sprite, &Iden_BtlSpecialBito, 0x20, 0x22, 0x21, 0x13, 0);
     BtlSprite_SetAnim(&awa->core.sprite, 0, 0);
     BtlSprite_SetFlip(&awa->core.sprite, 0);
     BtlSprite_SetPriority(&awa->core.sprite, 0);
@@ -190,19 +190,19 @@ s32 func_ov006_020f06e4(TaskPool* pool, Task* task, void* args) {
 s32 func_ov006_020f06fc(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = data_ov006_020f0e24;
 
-    stages.iter[stage](pool, task, args);
+    return stages.iter[stage](pool, task, args);
 }
 
 // Nonmatching: two of the five argument stores are swapped relative to the
 // retail build.
-void func_ov006_020f0744(s32 x, s32 y, s32 velocityY) {
+void func_ov006_020f0744(s32 x, s32 y, s32 horizontalStep) {
     AwaArgs args;
 
-    args.core.velocityY = velocityY;
-    args.core.unk_68    = 0;
-    args.core.velocityX = -0x1000;
-    args.core.posY      = y;
-    args.core.posX      = x;
+    args.core.horizontalStep = horizontalStep;
+    args.core.unk_68         = 0;
+    args.core.verticalStep   = -0x1000;
+    args.core.posY           = y;
+    args.core.posX           = x;
 
     EasyTask_CreateTask(&gBattle->specialPool, &data_ov006_020f0e18, NULL, 0, NULL, &args);
 }

@@ -1,6 +1,7 @@
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Tasks/BtlFeat.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
 #include <nitro/fx.h>
@@ -9,8 +10,7 @@
 extern BinIdentifier Iden_BtlSpecialBito;
 extern s32           BtlActSp00_Released;
 
-extern u16  _dfix(f64 x);
-extern void BtlFeat_SplashEnm_Spawn(s32, s32, s32);
+extern u16 _dfix(f64 x);
 
 /// Rounds a double to a 12-bit fixed point value (repo-wide rounding idiom).
 #define ROUND_FX(value) (_dfix((value) > 0 ? (f64)((value) * 0x1000) + 0.5 : (f64)((value) * 0x1000) - 0.5))
@@ -30,13 +30,13 @@ typedef struct BtlFeat21_Multi_Path {
 typedef struct BtlFeat21_Multi_State {
     /* 0x000 */ BattleSprite sprite; // small shard, loaded directly from a pack entry
     /* 0x060 */ u8           unk_060[0xC0 - 0x060];
-    /* 0x0C0 */ s32          posX;   // fx32
-    /* 0x0C4 */ s32          posY;   // fx32
-    /* 0x0C8 */ s32          velX;   // fx32 per-frame step
-    /* 0x0CC */ s32          velY;
+    /* 0x0C0 */ fx32         posX;   // fx32
+    /* 0x0C4 */ fx32         posY;   // fx32
+    /* 0x0C8 */ fx32         velX;   // fx32 per-frame step
+    /* 0x0CC */ fx32         velY;
     /* 0x0D0 */ u8           unk_0D0[0xD8 - 0x0D0];
     /* 0x0D8 */ s32          unk_0D8;
-    /* 0x0DC */ s32          speed; // initial speed, drives the per-step timer
+    /* 0x0DC */ fx32         speed; // initial speed, drives the per-step timer
     /* 0x0E0 */ s32          flip;
     /* 0x0E4 */ u16          animIndex;
     /* 0x0E6 */ u16          animIndex2;
@@ -55,14 +55,14 @@ typedef struct BtlFeat21_Multi {
     /* 0x008 */ BtlFeat21_Multi_State state;
     /* 0x0F0 */ BattleSprite          sprite2;
     /* 0x150 */ u8                    unk_150[0x1B0 - 0x150];
-    /* 0x1B0 */ s32                   lastPosX;
-    /* 0x1B4 */ s32                   lastPosY;
+    /* 0x1B0 */ fx32                  lastPosX;
+    /* 0x1B4 */ fx32                  lastPosY;
     /* 0x1B8 */ u8                    unk_1B8[0x1D8 - 0x1B8];
     /* 0x1D8 */ u16                   timer;
     /* 0x1DA */ s16                   stateIndex;
     /* 0x1DC */ u8                    unk_1DC[0x1E4 - 0x1DC];
-    /* 0x1E4 */ s32                   curSpeed;
-    /* 0x1E8 */ s32                   speedStep;
+    /* 0x1E4 */ fx32                  curSpeed;
+    /* 0x1E8 */ fx32                  speedStep;
     /* 0x1EC */ u8                    unk_1EC[0x1F0 - 0x1EC];
     /* 0x1F0 */ u16                   unk_1F0;
     /* 0x1F2 */ u16                   unk_1F2;
@@ -139,7 +139,7 @@ const TaskStages data_ov006_020f0bd0 = {
     .cleanup    = func_ov006_020ed894,
 };
 
-const TaskHandle data_ov006_020f0bc4 = {data_ov006_020f0f84, func_ov006_020ed8b4, 0x1F8};
+const TaskHandle data_ov006_020f0bc4 = {data_ov006_020f0f84, func_ov006_020ed8b4, sizeof(BtlFeat21_Multi)};
 
 void func_ov006_020ed3f4(BtlFeat21_Multi* multi) {
     multi->stateIndex++;
@@ -201,8 +201,8 @@ s32 func_ov006_020ed514(BtlFeat21_Multi* multi) {
 s32 func_ov006_020ed58c(TaskPool* pool, Task* task, void* args) {
     BtlFeat21_Multi*        multi     = task->data;
     BtlFeat21_Multi_Args*   multiArgs = args;
-    const BattleSpriteAnim* entries   = multiArgs->screen == 0 ? data_ov006_020f0c00 : data_ov006_020f0c40;
-    const BattleSpriteAnim* entries2  = multiArgs->screen == 0 ? data_ov006_020f0c20 : data_ov006_020f0be0;
+    const BattleSpriteAnim* entries   = multiArgs->screen == DISPLAY_MAIN ? data_ov006_020f0c00 : data_ov006_020f0c40;
+    const BattleSpriteAnim* entries2  = multiArgs->screen == DISPLAY_MAIN ? data_ov006_020f0c20 : data_ov006_020f0be0;
 
     MI_CpuSet(multi, 0, sizeof(BtlFeat21_Multi));
     multi->screen = multiArgs->screen;
@@ -231,7 +231,7 @@ s32 func_ov006_020ed58c(TaskPool* pool, Task* task, void* args) {
     BtlSprite_SetAnimFromTable(&multi->sprite2, (u16)(multiArgs->state.animIndex2 + 2), 0);
     BtlSprite_SetFlip(&multi->sprite2, 0);
 
-    if (multiArgs->screen == 0) {
+    if (multiArgs->screen == DISPLAY_MAIN) {
         func_ov006_020ed418(multi, data_ov006_020f0f5c);
     } else {
         func_ov006_020ed418(multi, data_ov006_020f0f70);
@@ -260,8 +260,8 @@ s32 func_ov006_020ed79c(TaskPool* pool, Task* task, void* args) {
 // Nonmatching: `posX`/`posY` land in r5/r6 swapped relative to the target (same instructions).
 s32 func_ov006_020ed814(TaskPool* pool, Task* task, void* args) {
     BtlFeat21_Multi* multi = task->data;
-    s32              posX;
-    s32              posY;
+    fx32             posX;
+    fx32             posY;
 
     multi->lastPosX = multi->state.posX;
     multi->lastPosY = multi->state.posY;

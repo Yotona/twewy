@@ -3,6 +3,7 @@
 #include "Battle/Core/BtlHit.h"
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlPlayerUtil.h"
 #include "Battle/Core/BtlSe.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Core/BtlStage.h"
@@ -16,14 +17,6 @@
 #include "Save/Savefile.h"
 #include <nitro/mi/cpumem.h>
 
-extern s32  BtlCmdQueue_IsPartnerJumping(void);
-extern void BtlCmdQueue_SetPartnerReady(s32 arg0);
-extern void BtlCmdQueue_SetPartnerJumping(s32 arg0);
-extern void BtlCmdDeck_Refill(void);
-extern void BtlPlayerUtil_UpdateRegen(s32 mode, s16* timer);
-extern void BtlPlayerUtil_UpdateAuraInvincibility(s32 mode);
-extern u16  BtlPlayerUtil_UpdateIdlePose(u16* state, s32 value, s32 arg2);
-extern s32  BtlMgr_IsStageFrozen(u16 stage);
 extern void BtlEff_Splash_Spawn(s32 engine, s32 x, s32 y, s32 z, s32 kind, s32 arg5);
 extern s32  BtlAbility_IsActive(s32 item);
 extern s32  BtlAbility_IsActiveForPartner(s32 item);
@@ -91,7 +84,7 @@ const TaskStages data_ov006_020f07ac = {
 
 char data_ov006_020f0e40[0x10] = "Tsk_BtlPlayer03";
 
-const TaskHandle data_ov006_020f07a0 = {data_ov006_020f0e40, func_ov006_020e9e14, 0x16C};
+const TaskHandle data_ov006_020f07a0 = {data_ov006_020f0e40, func_ov006_020e9e14, sizeof(BtlPlayer03)};
 
 // Nonmatching: `data_ov006_020f07bc` + `data_ov006_020f0847` are one contiguous
 // 39-entry BattleSpriteAnim table (one entry per line in the first half); the
@@ -183,7 +176,7 @@ void func_ov006_020e737c(BattleSprite* sprite, u16 anim, s32 posX, s32 posY) {
 
 // Nonmatching: (u16)(anim << 14) is folded to a single `lsl #30` instead of
 // the target's `lsl #14` + `lsr #16`; every other instruction matches.
-void func_ov006_020e73b8(BattleSprite* sprite, s32 anim, s32 variant, s32 posX, s32 posY, s16 dy) {
+void func_ov006_020e73b8(BattleSprite* sprite, s32 anim, s32 variant, s32 posX, s32 posY, s16 spacing) {
     if (anim == 0x10) {
         func_ov006_020e737c(sprite, func_ov006_020e7360(4, variant), posX, posY);
         return;
@@ -193,7 +186,7 @@ void func_ov006_020e73b8(BattleSprite* sprite, s32 anim, s32 variant, s32 posX, 
         return;
     }
     func_ov006_020e737c(sprite, func_ov006_020e7360((u16)(anim << 14), variant), posX, posY);
-    posX = (s16)(posX + dy);
+    posX = (s16)(posX + spacing);
     func_ov006_020e737c(sprite, func_ov006_020e7360((u16)(anim % 4), variant), posX, posY);
 }
 

@@ -1,6 +1,7 @@
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Tasks/BtlFeat.h"
 #include "Display.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
@@ -15,8 +16,6 @@
 extern BinIdentifier Iden_BtlSpecial2_Bito;
 extern BinIdentifier Iden_BtlSpecial2;
 
-extern void BtlFeat_SplashEnm_Spawn(s32, s32, s32);
-extern void BtlFeat_SplashBg_Spawn(s32, s32, s32, s32);
 extern void func_ov006_020ed8fc(u16, u16, u16, u16);
 
 /// Psych feat 21 ("player combat overlay 6"): background/display state machine that
@@ -24,32 +23,32 @@ extern void func_ov006_020ed8fc(u16, u16, u16, u16);
 typedef struct BtlFeat21 {
     /* 0x000 */ s32 (**stateTable)(struct BtlFeat21*);
     /* 0x004 */ u8               unk_004[0xD8 - 0x004];
-    /* 0x0D8 */ Data*            unk_D8; // pack data holding the BG3 char/screen/palette entries
-    /* 0x0DC */ Data*            unk_DC;
-    /* 0x0E0 */ Data*            unk_E0; // per-step sprite sheet pair
-    /* 0x0E4 */ Data*            unk_E4;
-    /* 0x0E8 */ void*            unk_E8; // tile data fed to the sub-screen map
-    /* 0x0EC */ void*            unk_EC; // tile data fed to the main-screen map
-    /* 0x0F0 */ ScreenMapEntry   unk_F0;
-    /* 0x118 */ ScreenMapEntry   unk_118;
+    /* 0x0D8 */ Data*            palettePack;    // pack data holding the BG3 char/screen/palette entries
+    /* 0x0DC */ Data*            backgroundPack;
+    /* 0x0E0 */ Data*            subFrameData;   // per-step sprite sheet pair
+    /* 0x0E4 */ Data*            mainFrameData;
+    /* 0x0E8 */ void*            subFrameTiles;  // tile data fed to the sub-screen map
+    /* 0x0EC */ void*            mainFrameTiles; // tile data fed to the main-screen map
+    /* 0x0F0 */ ScreenMapEntry   mainFrameMap;
+    /* 0x118 */ ScreenMapEntry   subFrameMap;
     /* 0x140 */ u8               unk_140[0x190 - 0x140];
-    /* 0x190 */ BgResource*      unk_190;
-    /* 0x194 */ BgResource*      unk_194;
-    /* 0x198 */ BgResource*      unk_198;
-    /* 0x19C */ BgResource*      unk_19C;
-    /* 0x1A0 */ BgResource*      unk_1A0;
-    /* 0x1A4 */ BgResource*      unk_1A4;
-    /* 0x1A8 */ PaletteResource* unk_1A8;
-    /* 0x1AC */ PaletteResource* unk_1AC;
-    /* 0x1B0 */ s32              unk_1B0; // BG3 scroll offset
+    /* 0x190 */ BgResource*      mainFrameCharacters;
+    /* 0x194 */ BgResource*      subFrameCharacters;
+    /* 0x198 */ BgResource*      mainBackdropCharacters;
+    /* 0x19C */ BgResource*      subBackdropCharacters;
+    /* 0x1A0 */ BgResource*      mainBackdropScreen;
+    /* 0x1A4 */ BgResource*      subBackdropScreen;
+    /* 0x1A8 */ PaletteResource* mainPalette;
+    /* 0x1AC */ PaletteResource* subPalette;
+    /* 0x1B0 */ s32              backdropScrollY; // BG3 scroll offset
     /* 0x1B4 */ u8               unk_1B4[0x1C2 - 0x1B4];
     /* 0x1C2 */ u16              unk_1C2;
-    /* 0x1C4 */ s16              unk_1C4; // state index into stateTable
-    /* 0x1C6 */ u16              unk_1C6; // frame counter of the current sequence
+    /* 0x1C4 */ s16              stateIndex; // state index into stateTable
+    /* 0x1C6 */ u16              stateFrame; // frame counter of the current sequence
     /* 0x1C8 */ void*            unk_1C8;
     /* 0x1CC */ void*            unk_1CC;
-    /* 0x1D0 */ u16              unk_1D0; // sequence step
-    /* 0x1D2 */ u16              unk_1D2; // delay until the next step
+    /* 0x1D0 */ u16              sequenceCounter; // sequence step
+    /* 0x1D2 */ u16              stepDelay;       // delay until the next step
     /* 0x1D4 */ u8               unk_1D4[0x1E4 - 0x1D4];
     /* 0x1E4 */ u16              unk_1E4;
     /* 0x1E6 */ u16              unk_1E6;
@@ -105,7 +104,7 @@ const TaskStages data_ov006_020f0b6c = {
 };
 
 char             data_ov006_020f0f14[0x10] = "Tsk_BtlFeat21";
-const TaskHandle Tsk_BtlFeat21             = {data_ov006_020f0f14, func_ov006_020ed3ac, 0x1EC};
+const TaskHandle Tsk_BtlFeat21             = {data_ov006_020f0f14, func_ov006_020ed3ac, sizeof(BtlFeat21)};
 
 s32 (*data_ov006_020f0f24[14])(BtlFeat21*) = {
     func_ov006_020ec67c, func_ov006_020ec95c, func_ov006_020ece40, func_ov006_020ed124, func_ov006_020ed15c,
@@ -114,7 +113,7 @@ s32 (*data_ov006_020f0f24[14])(BtlFeat21*) = {
 };
 
 void func_ov006_020ec644(BtlFeat21* feat) {
-    feat->unk_1C4++;
+    feat->stateIndex++;
     feat->unk_1C2 = 0;
     feat->unk_1E4 = 0;
     feat->unk_1E6 = 0;
@@ -213,43 +212,45 @@ s32 func_ov006_020ec90c(BtlFeat21* feat) {
 // Nonmatching: the second resource group's `screenData`/`paletteData` locals land in r4/r5
 // swapped relative to the target; the code is otherwise instruction-identical.
 s32 func_ov006_020ec95c(BtlFeat21* feat) {
-    feat->unk_D8 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 2, 0);
-    feat->unk_DC = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 1, 0);
+    feat->palettePack    = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 2, 0);
+    feat->backgroundPack = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 1, 0);
 
-    void* charData    = Data_GetPackEntryData(feat->unk_DC, 3);
-    void* screenData  = Data_GetPackEntryData(feat->unk_DC, 4);
-    void* paletteData = Data_GetPackEntryData(feat->unk_D8, 3);
+    void* charData    = Data_GetPackEntryData(feat->backgroundPack, 3);
+    void* screenData  = Data_GetPackEntryData(feat->backgroundPack, 4);
+    void* paletteData = Data_GetPackEntryData(feat->palettePack, 3);
 
-    feat->unk_19C =
+    feat->subBackdropCharacters =
         BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], charData,
                              g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].charBase, 0, 0x7B60);
-    feat->unk_1A4 = BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], screenData,
-                                         g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].screenBase,
-                                         g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].screenSizeText);
-    feat->unk_1AC = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], paletteData, 0, 0, 3);
-    PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], feat->unk_1AC);
+    feat->subBackdropScreen =
+        BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], screenData,
+                             g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].screenBase,
+                             g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].screenSizeText);
+    feat->subPalette = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], paletteData, 0, 0, 3);
+    PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], feat->subPalette);
 
-    void* charData2    = Data_GetPackEntryData(feat->unk_DC, 1);
-    void* screenData2  = Data_GetPackEntryData(feat->unk_DC, 2);
-    void* paletteData2 = Data_GetPackEntryData(feat->unk_D8, 5);
+    void* charData2    = Data_GetPackEntryData(feat->backgroundPack, 1);
+    void* screenData2  = Data_GetPackEntryData(feat->backgroundPack, 2);
+    void* paletteData2 = Data_GetPackEntryData(feat->palettePack, 5);
 
-    feat->unk_198 =
+    feat->mainBackdropCharacters =
         BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], charData2,
                              g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG3].charBase, 0, 0x7B60);
-    feat->unk_1A0 = BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], screenData2,
-                                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG3].screenBase,
-                                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG3].screenSizeText);
-    feat->unk_1A8 = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], paletteData2, 0, 0, 3);
-    PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], feat->unk_1A8);
+    feat->mainBackdropScreen =
+        BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], screenData2,
+                             g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG3].screenBase,
+                             g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG3].screenSizeText);
+    feat->mainPalette = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], paletteData2, 0, 0, 3);
+    PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
 
-    feat->unk_194 =
-        BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], Data_GetPackEntryData(feat->unk_D8, 1),
+    feat->subFrameCharacters =
+        BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], Data_GetPackEntryData(feat->palettePack, 1),
                              g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG2].charBase, 0, 0x4100);
-    feat->unk_190 =
-        BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], Data_GetPackEntryData(feat->unk_D8, 1),
+    feat->mainFrameCharacters =
+        BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], Data_GetPackEntryData(feat->palettePack, 1),
                              g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG2].charBase, 0, 0x4100);
 
-    feat->unk_1B0 = 0;
+    feat->backdropScrollY = 0;
     EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x800);
     func_ov006_020ec644(feat);
     return 0;
@@ -260,42 +261,42 @@ s32 func_ov006_020ecc14(BtlFeat21* feat, u16 step) {
     u16 frames[12];
 
     frames = data_ov006_020f0b7c;
-    if (feat->unk_E0 != NULL) {
-        DatMgr_ReleaseData(feat->unk_E0);
+    if (feat->subFrameData != NULL) {
+        DatMgr_ReleaseData(feat->subFrameData);
     }
-    if (feat->unk_E4 != NULL) {
-        DatMgr_ReleaseData(feat->unk_E4);
+    if (feat->mainFrameData != NULL) {
+        DatMgr_ReleaseData(feat->mainFrameData);
     }
-    feat->unk_E0 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, frames[step * 2], 0);
-    feat->unk_E4 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, frames[step * 2 + 1], 0);
-    feat->unk_E8 = ((BgResourceData*)feat->unk_E0->buffer)->payload;
-    feat->unk_EC = ((BgResourceData*)feat->unk_E4->buffer)->payload;
-    func_0200d1d8(&feat->unk_118, 1, 2, NULL, &feat->unk_E8, 1, 1);
-    func_0200d1d8(&feat->unk_F0, 0, 2, NULL, &feat->unk_EC, 1, 1);
-    func_0200d858(&feat->unk_118, 1, 0, 0);
-    func_0200d858(&feat->unk_F0, 1, 0, 0);
-    Display_SetBGOffset((DisplayEngine)feat->unk_118.engineId, (DisplayBGLayer)feat->unk_118.bgLayer, 0, 0);
-    Display_SetBGOffset((DisplayEngine)feat->unk_F0.engineId, (DisplayBGLayer)feat->unk_F0.bgLayer, 0, 0);
+    feat->subFrameData   = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, frames[step * 2], 0);
+    feat->mainFrameData  = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, frames[step * 2 + 1], 0);
+    feat->subFrameTiles  = ((BgResourceData*)feat->subFrameData->buffer)->payload;
+    feat->mainFrameTiles = ((BgResourceData*)feat->mainFrameData->buffer)->payload;
+    func_0200d1d8(&feat->subFrameMap, 1, 2, NULL, &feat->subFrameTiles, 1, 1);
+    func_0200d1d8(&feat->mainFrameMap, 0, 2, NULL, &feat->mainFrameTiles, 1, 1);
+    func_0200d858(&feat->subFrameMap, 1, 0, 0);
+    func_0200d858(&feat->mainFrameMap, 1, 0, 0);
+    Display_SetBGOffset((DisplayEngine)feat->subFrameMap.engineId, (DisplayBGLayer)feat->subFrameMap.bgLayer, 0, 0);
+    Display_SetBGOffset((DisplayEngine)feat->mainFrameMap.engineId, (DisplayBGLayer)feat->mainFrameMap.bgLayer, 0, 0);
     return 6;
 }
 
 s32 func_ov006_020ece40(BtlFeat21* feat) {
-    feat->unk_1D0 = 0;
-    feat->unk_1D2 = 3;
+    feat->sequenceCounter = 0;
+    feat->stepDelay       = 3;
     func_ov006_020ec644(feat);
     return 2;
 }
 
 s32 func_ov006_020ece64(BtlFeat21* feat) {
-    feat->unk_1D2--;
-    if (feat->unk_1D2 == 0) {
-        if (feat->unk_1D0 == 0) {
+    feat->stepDelay--;
+    if (feat->stepDelay == 0) {
+        if (feat->sequenceCounter == 0) {
             SndMgr_StartPlayingSE(0x17E);
         }
-        s32 count     = func_ov006_020ecc14(feat, feat->unk_1D0);
-        feat->unk_1D2 = 3;
-        feat->unk_1D0++;
-        if (feat->unk_1D0 == count) {
+        s32 count       = func_ov006_020ecc14(feat, feat->sequenceCounter);
+        feat->stepDelay = 3;
+        feat->sequenceCounter++;
+        if (feat->sequenceCounter == count) {
             func_ov006_020ec644(feat);
             return 0;
         }
@@ -304,8 +305,8 @@ s32 func_ov006_020ece64(BtlFeat21* feat) {
 }
 
 s32 func_ov006_020eceec(BtlFeat21* feat) {
-    feat->unk_1C6 = 0;
-    feat->unk_1D2 = 0;
+    feat->stateFrame = 0;
+    feat->stepDelay  = 0;
     g_DisplaySettings.controls[DISPLAY_MAIN].layers |= LAYER_BG1;
     g_DisplaySettings.controls[DISPLAY_SUB].layers |= LAYER_BG1;
     Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0x8000);
@@ -316,51 +317,51 @@ s32 func_ov006_020eceec(BtlFeat21* feat) {
 }
 
 s32 func_ov006_020ecfc8(BtlFeat21* feat) {
-    if (feat->unk_1C6 == 0x28) {
+    if (feat->stateFrame == 0x28) {
         func_ov006_020ec644(feat);
     }
-    if (feat->unk_1D2 != 0) {
-        feat->unk_1D2--;
+    if (feat->stepDelay != 0) {
+        feat->stepDelay--;
         return 0;
     }
-    s32 frames = (u32)feat->unk_1C6 >> 1;
+    s32 frames = (u32)feat->stateFrame >> 1;
     if (frames > 8) {
         frames = 8;
     }
-    feat->unk_1D2 = (u16)(0xF - (u16)frames);
-    if (feat->unk_1C6 == 4) {
+    feat->stepDelay = (u16)(0xF - (u16)frames);
+    if (feat->stateFrame == 4) {
         BtlFeat_SplashEnm_Spawn(5, 25, 383);
         BtlFeat_SplashBg_Spawn(0, 2, 1, 0x9B);
         BtlFeat_SplashBg_Spawn(1, 2, 1, 0x9B);
     }
-    if (feat->unk_1C6 == 0x20) {
+    if (feat->stateFrame == 0x20) {
         EasyFade_FadeBothDisplays(FADER_LINEAR, 0x10, 0x666);
     }
     u16 spawn[8][3];
     u16 index;
 
     spawn = data_ov006_020f0b94;
-    index = feat->unk_1C6 % 8;
-    func_ov006_020ed8fc(spawn[index][0], spawn[index][1], spawn[index][2], feat->unk_1C6);
-    feat->unk_1C6++;
+    index = feat->stateFrame % 8;
+    func_ov006_020ed8fc(spawn[index][0], spawn[index][1], spawn[index][2], feat->stateFrame);
+    feat->stateFrame++;
     return 0;
 }
 
 s32 func_ov006_020ed124(BtlFeat21* feat) {
-    feat->unk_1D0 = 10;
+    feat->sequenceCounter = 10;
     func_ov006_020ec644(feat);
     return 2;
 }
 
 s32 func_ov006_020ed140(BtlFeat21* feat) {
-    feat->unk_1D0 = 30;
+    feat->sequenceCounter = 30;
     func_ov006_020ec644(feat);
     return 2;
 }
 
 s32 func_ov006_020ed15c(BtlFeat21* feat) {
-    if (feat->unk_1D0 != 0) {
-        feat->unk_1D0--;
+    if (feat->sequenceCounter != 0) {
+        feat->sequenceCounter--;
     } else {
         func_ov006_020ec644(feat);
     }
@@ -381,18 +382,18 @@ s32 func_ov006_020ed1e8(TaskPool* pool, Task* task, void* args) {
     BtlFeat21* feat = task->data;
     s32        result;
 
-    if (feat->stateTable[feat->unk_1C4] == NULL) {
+    if (feat->stateTable[feat->stateIndex] == NULL) {
         return 0;
     }
     do {
-        result = feat->stateTable[feat->unk_1C4](feat);
+        result = feat->stateTable[feat->stateIndex](feat);
     } while (result == 2);
     if (result == 1) {
         return 0;
     }
-    feat->unk_1B0 -= 0x12000;
-    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG3, 0, feat->unk_1B0);
-    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG3, 0, feat->unk_1B0);
+    feat->backdropScrollY -= 0x12000;
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG3, 0, feat->backdropScrollY);
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG3, 0, feat->backdropScrollY);
     return 1;
 }
 
@@ -403,18 +404,18 @@ s32 func_ov006_020ed2d4(TaskPool* pool, Task* task, void* args) {
 s32 func_ov006_020ed2dc(TaskPool* pool, Task* task, void* args) {
     BtlFeat21* feat = task->data;
 
-    BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_MAIN], feat->unk_1A0);
-    PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_MAIN], feat->unk_1A8);
-    BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_MAIN], feat->unk_190);
-    BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_MAIN], feat->unk_198);
-    BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_SUB], feat->unk_1A4);
-    PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_SUB], feat->unk_1AC);
-    BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], feat->unk_194);
-    BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], feat->unk_19C);
-    DatMgr_ReleaseData(feat->unk_E0);
-    DatMgr_ReleaseData(feat->unk_E4);
-    DatMgr_ReleaseData(feat->unk_D8);
-    DatMgr_ReleaseData(feat->unk_DC);
+    BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_MAIN], feat->mainBackdropScreen);
+    PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
+    BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_MAIN], feat->mainFrameCharacters);
+    BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_MAIN], feat->mainBackdropCharacters);
+    BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_SUB], feat->subBackdropScreen);
+    PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_SUB], feat->subPalette);
+    BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], feat->subFrameCharacters);
+    BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], feat->subBackdropCharacters);
+    DatMgr_ReleaseData(feat->subFrameData);
+    DatMgr_ReleaseData(feat->mainFrameData);
+    DatMgr_ReleaseData(feat->palettePack);
+    DatMgr_ReleaseData(feat->backgroundPack);
     ScreenMapper_UnbindLayer(DISPLAY_MAIN, DISPLAY_BG2);
     ScreenMapper_UnbindLayer(DISPLAY_SUB, DISPLAY_BG2);
     return 0;

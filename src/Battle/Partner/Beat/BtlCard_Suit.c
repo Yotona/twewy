@@ -3,29 +3,17 @@
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Partner/Beat.h"
 #include "Battle/Partner/BeatCard.h"
+#include "Battle/Tasks/BtlPop.h"
 #include "Engine/EasyTask.h"
 #include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
 #include "Save/Savefile.h"
 #include "SpriteMgr.h"
 #include <nitro/mi/cpumem.h>
 
-extern s16* BtlCmdDeck_GetPartnerData(void);
-extern s32  BtlCmdQueue_IsPartnerJumping(void);
-extern s32  BtlCmdDeck_AddProgress(s32 arg0, s32 arg1);
-extern s32  BtlMgr_IsStageFrozen(u16 stage);
-extern void BtlMgr_AddTeamHp(s32 arg0, s16 arg1);
-extern void BtlPop_Num_Spawn(s32 arg0, s32 arg1, void* arg2, s32 arg3);
-extern void BtlCmdDeck_DealBoard(s32 arg0);
-extern void BtlCmdDeck_Disable(void);
 extern s32  func_ov006_020e7494(void);
 extern void func_ov006_020ea204(s16 minOrder, s32 delta);
 extern void func_ov006_020ea65c(s32 animId, s32 x, s32 y, s16 order, s16 startOrder, s32 active);
-extern void func_020265d4(void* value, s32 target, u16 frames);
-
-/// One suit card sprite. Shared layout with the cards spawned by `BtlCmd_Suit`.
-
-/// Card pool plus the shuffle state driven by `BtlCard_Suit`'s tick functions.
-/// `BtlCmdDeck_GetPartnerData` returns this (as the ov003 effect command's handle).
 
 /// The pair of sprites that fly up when the cards are launched.
 typedef struct CardEffect {
@@ -70,16 +58,16 @@ void func_ov006_020eb318(BtlCard_Suit* card);
 
 char data_ov006_020f0e74[20] = "Tsk_BtlCard_Suit";
 
-const TaskHandle data_ov006_020f0a94 = {data_ov006_020f0e74, func_ov006_020eb5b8, 0xA48};
+const TaskHandle data_ov006_020f0a94 = {data_ov006_020f0e74, func_ov006_020eb5b8, sizeof(BtlCard_Suit)};
 
 /// Per-battle-difficulty delay applied to the flying sprites.
 const u32 data_ov006_020f0ab0[4] = {0xCD, 0xCD, 0x19A, 0x333};
 
 const TaskStages data_ov006_020f0aa0 = {
-    func_ov006_020eb420,
-    func_ov006_020eb4d8,
-    func_ov006_020eb54c,
-    func_ov006_020eb584,
+    .initialize = func_ov006_020eb420,
+    .update     = func_ov006_020eb4d8,
+    .render     = func_ov006_020eb54c,
+    .cleanup    = func_ov006_020eb584,
 };
 
 /// Spawns one or two cards, re-targeting the cards already on screen.
@@ -139,7 +127,7 @@ void func_ov006_020ea6c0(s32 anim, s32 x, s32 y, s32 spacing) {
 void func_ov006_020ea88c(BattleSprite* sprite) {
     BattleSpriteAnimation anim;
 
-    BtlSprite_InitAnim(&anim.anim, 1, &Iden_BtlCmd);
+    BtlSprite_InitAnim(&anim.anim, DISPLAY_SUB, &Iden_BtlCmd);
     anim.anim.unk_18     = 2;
     anim.anim.packIndex  = 4;
     anim.anim.bits_10_11 = 0;
@@ -631,7 +619,7 @@ s32 func_ov006_020eb420(TaskPool* pool, Task* task, void* args) {
     if (gBattle->encounterId == 0xC) {
         gSaveData.battleChargeProgress = 0;
     }
-    BtlCmdDeck_Init(&card->effectCmd, 2, &card->mgr);
+    BtlCmdDeck_Init(&card->effectCmd, PARTNER_BEAT, &card->mgr);
     BtlCmdDeck_DealBoard(0);
     if (func_ov006_020e7494() == 0) {
         BtlCmdDeck_Disable();

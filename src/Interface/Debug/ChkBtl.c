@@ -7,6 +7,7 @@
 
 void ProcessOverlay_MenuBadge(void* state);
 #include <nitro/hw.h>
+#include <nitro/pad.h>
 
 const BinIdentifier data_ov027_020e96b0 = {0x1B, data_ov027_020e9cd0};
 
@@ -373,9 +374,9 @@ void func_ov027_020e7360(void) {
     OamMgr_Reset(g_OamMgr, 0U, 0U);
     DC_PurgeRange(g_OamMgr->oam, 0x400U);
     GX_LoadOam(g_OamMgr->oam, 0U, 0x400U);
-    OamMgr_Reset(&g_OamMgr[1], 0U, 0U);
-    DC_PurgeRange(g_OamMgr[1].oam, 0x400U);
-    GXs_LoadOam(g_OamMgr[1].oam, 0U, 0x400U);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0U, 0U);
+    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, 0x400U);
+    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0U, 0x400U);
     Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200U, 1);
     Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200U, 1);
 }
@@ -389,8 +390,8 @@ void func_ov027_020e7484(void) {
     DMA_Flush();
     DC_PurgeRange(g_OamMgr->oam, 0x400U);
     GX_LoadOam(g_OamMgr->oam, 0U, 0x400U);
-    DC_PurgeRange(g_OamMgr[1].oam, 0x400U);
-    GXs_LoadOam(g_OamMgr[1].oam, 0U, 0x400U);
+    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, 0x400U);
+    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0U, 0x400U);
     DC_PurgeRange(g_PaletteBuffers[DISPLAY_MAIN].bg, 0x400U);
     GX_LoadBgPltt(g_PaletteBuffers[DISPLAY_MAIN].bg, 0, 0x200);
     GX_LoadObjPltt(g_PaletteBuffers[DISPLAY_MAIN].obj, 0, 0x200);
@@ -401,7 +402,7 @@ void func_ov027_020e7484(void) {
 
 void func_ov027_020e7554(void) {
     func_ov027_020e7360();
-    Interrupts_RegisterVBlankCallback((void (*)())func_ov027_020e7484, 1);
+    Interrupts_RegisterVBlankCallback(func_ov027_020e7484, 1);
 }
 
 void func_ov027_020e7570(void) {
@@ -413,36 +414,36 @@ void func_ov027_020e7570(void) {
 void func_ov027_020e7588(ChkBtlBattleState* state) {
     char text[64];
 
-    TextObject* temp_r5;
-    s32         temp_r10;
-    s32         temp_r9;
-    s32         var_r8;
-    s32*        temp_r0;
+    TextObject* textObject;
+    s32         rowY;
+    s32         settingIndex;
+    s32         visibleRow;
+    s32*        settingValue;
 
     func_02010b84((void*)&state->text.text, 0x10, 8, 0xF0, 0xBA);
-    temp_r5 = &state->text.text;
-    var_r8  = 0;
+    textObject = &state->text.text;
+    visibleRow = 0;
 loop_1:
-    temp_r9 = var_r8 + state->common.topRow;
-    if (temp_r9 >= 0x19) {
+    settingIndex = visibleRow + state->common.topRow;
+    if (settingIndex >= BTL_DEBUG_SETTING_COUNT) {
         return;
     }
-    sprintf(text, data_ov027_020e9cec, data_ov027_020e9a04[temp_r9].label);
-    temp_r10 = (var_r8 + 1) * 8;
-    Text_RenderToScreen(temp_r5, 0x10, temp_r10, text);
-    temp_r0 = &gBattleDebugSettings.values[temp_r9];
-    if (data_ov027_020e9a04[temp_r9].isBoolean != 0) {
-        if (*temp_r0 != 0) {
+    sprintf(text, data_ov027_020e9cec, data_ov027_020e9a04[settingIndex].label);
+    rowY = (visibleRow + 1) * 8;
+    Text_RenderToScreen(textObject, 0x10, rowY, text);
+    settingValue = &gBattleDebugSettings.values[settingIndex];
+    if (data_ov027_020e9a04[settingIndex].isBoolean != 0) {
+        if (*settingValue != 0) {
             sprintf(text, data_ov027_020e9cf0);
         } else {
             sprintf(text, data_ov027_020e9cf4);
         }
     } else {
-        sprintf(text, data_ov027_020e9cf8, *temp_r0);
+        sprintf(text, data_ov027_020e9cf8, *settingValue);
     }
-    Text_RenderToScreen(temp_r5, 0x90, temp_r10, text);
-    var_r8 += 1;
-    if (var_r8 > 0x11) {
+    Text_RenderToScreen(textObject, 0x90, rowY, text);
+    visibleRow += 1;
+    if (visibleRow > 0x11) {
         return;
     }
     goto loop_1;
@@ -500,14 +501,14 @@ void func_ov027_020e7750(ChkBtlBattleState* state) {
         }
         func_ov027_020e7588(state);
     }
-    if (InputStatus.buttonState.holdButtons & 0x40) {
+    if (InputStatus.buttonState.holdButtons & PAD_KEY_UP) {
         temp_r1                   = state->common.selectedRow - 1;
         state->common.selectedRow = temp_r1;
         if (temp_r1 < 0) {
             state->common.selectedRow = 0;
         }
     }
-    if (InputStatus.buttonState.holdButtons & 0x80) {
+    if (InputStatus.buttonState.holdButtons & PAD_KEY_DOWN) {
         temp_r1_2                 = state->common.selectedRow + 1;
         state->common.selectedRow = temp_r1_2;
         if (temp_r1_2 >= 0x19) {
@@ -536,98 +537,89 @@ void func_ov027_020e7750(ChkBtlBattleState* state) {
 void func_ov027_020e7908(ChkBtlBattleState* state) {
     char text[64];
 
-    s32   temp_r1_2;
-    s32   temp_r2;
-    s32   temp_r2_3;
-    s32   temp_r2_4;
-    s32   temp_r4;
-    s32   temp_r4_2;
-    s32   var_ip;
-    void* temp_r1;
-    void* temp_r2_2;
+    s32 selectedRow;
+    s32 updatedRow;
+    s32 drawRow;
+    s32 oldValue;
+    s32 rowY;
+    s32 step;
 
-    temp_r2 = state->common.selectedRow;
-    temp_r4 = gBattleDebugSettings.values[temp_r2];
-    if (InputStatus.buttonState.currButtons & 1) {
-        var_ip = 8;
+    selectedRow = state->common.selectedRow;
+    oldValue    = gBattleDebugSettings.values[selectedRow];
+    if (InputStatus.buttonState.currButtons & PAD_BUTTON_A) {
+        step = 8;
     } else {
-        var_ip = 1;
+        step = 1;
     }
-    if (InputStatus.buttonState.holdButtons & 0x20) {
-        gBattleDebugSettings.values[temp_r2] -= var_ip;
+    if (InputStatus.buttonState.holdButtons & PAD_KEY_LEFT) {
+        gBattleDebugSettings.values[selectedRow] -= step;
     }
-    if (InputStatus.buttonState.holdButtons & 0x10) {
-        gBattleDebugSettings.values[state->common.selectedRow] += var_ip;
+    if (InputStatus.buttonState.holdButtons & PAD_KEY_RIGHT) {
+        gBattleDebugSettings.values[state->common.selectedRow] += step;
     }
     BtlDebug_ValidateSettings();
-    temp_r2_3 = state->common.selectedRow;
-    if (temp_r4 == gBattleDebugSettings.values[temp_r2_3]) {
+    updatedRow = state->common.selectedRow;
+    if (oldValue == gBattleDebugSettings.values[updatedRow]) {
         return;
     }
-    temp_r4_2 = ((temp_r2_3 - state->common.topRow) + 1) * 8;
-    func_02010b84((void*)&state->text.text, 0x90, temp_r4_2, 0x30, 8);
-    temp_r2_4 = state->common.selectedRow;
-    if (data_ov027_020e9a04[temp_r2_4].isBoolean != 0) {
-        if (gBattleDebugSettings.values[temp_r2_4] != 0) {
-            sprintf(text, data_ov027_020e9cf0, temp_r2_4);
+    rowY = ((updatedRow - state->common.topRow) + 1) * 8;
+    func_02010b84((void*)&state->text.text, 0x90, rowY, 0x30, 8);
+    drawRow = state->common.selectedRow;
+    if (data_ov027_020e9a04[drawRow].isBoolean != 0) {
+        if (gBattleDebugSettings.values[drawRow] != 0) {
+            sprintf(text, data_ov027_020e9cf0, drawRow);
         } else {
-            sprintf(text, data_ov027_020e9cf4, temp_r2_4);
+            sprintf(text, data_ov027_020e9cf4, drawRow);
         }
     } else {
-        sprintf(text, data_ov027_020e9cf8, gBattleDebugSettings.values[temp_r2_4]);
+        sprintf(text, data_ov027_020e9cf8, gBattleDebugSettings.values[drawRow]);
     }
-    Text_RenderToScreen((void*)&state->text.text, 0x90, temp_r4_2, text);
+    Text_RenderToScreen(&state->text.text, 0x90, rowY, text);
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e7a58(ChkBtlBattleState* state) {
     TouchCoord touch;
 
-    s32 temp_r1;
-    s32 temp_r2;
-    s32 temp_r5;
-    s32 var_r0;
-    s32 var_r1;
-    s32 var_r4;
+    s32 pressed;
+    s32 lastPressed;
+    s32 previous;
+    s32 buttonBottom;
+    s32 button;
+    s32 released;
 
     TouchInput_GetCoord(&touch);
-    temp_r5 = state->common.pressedAction;
-    var_r4  = -1;
+    previous = state->common.pressedAction;
+    released = -1;
     if (TouchInput_IsTouchActive() != 0) {
         state->common.pressedAction = -1;
         if (touch.x > 0x80) {
-            var_r1 = 0;
-            var_r0 = 0;
-        loop_3:
-            var_r0 += 0x18;
-            if (touch.y < var_r0) {
-                state->common.pressedAction = var_r1;
-            } else {
-                var_r1 += 1;
-                if (var_r1 >= 5) {
-
-                } else {
-                    goto loop_3;
+            buttonBottom = 0;
+            for (button = 0; button < 5; button++) {
+                buttonBottom += 0x18;
+                if (touch.y < buttonBottom) {
+                    state->common.pressedAction = button;
+                    break;
                 }
             }
         }
     } else {
-        temp_r2 = state->common.pressedAction;
-        if (temp_r2 != -1) {
-            var_r4                      = temp_r2;
+        lastPressed = state->common.pressedAction;
+        if (lastPressed != -1) {
+            released                    = lastPressed;
             state->common.pressedAction = -1;
         }
     }
-    temp_r1 = state->common.pressedAction;
-    if (temp_r1 != -1) {
-        BtlSprite_SetAnim(&state->buttons[temp_r1], (u16)(s16)((temp_r1 * 2) + 1), 0);
-        if ((temp_r5 != -1) && (temp_r5 != state->common.pressedAction)) {
-            BtlSprite_SetAnim(&state->buttons[temp_r5], (u16)(s16)(temp_r5 * 2), 0);
+    pressed = state->common.pressedAction;
+    if (pressed != -1) {
+        BtlSprite_SetAnim(&state->buttons[pressed], (u16)(s16)((pressed * 2) + 1), 0);
+        if ((previous != -1) && (previous != state->common.pressedAction)) {
+            BtlSprite_SetAnim(&state->buttons[previous], (u16)(s16)(previous * 2), 0);
         }
-    } else if (temp_r5 != -1) {
-        BtlSprite_SetAnim(&state->buttons[temp_r5], (u16)(s16)(temp_r5 * 2), 0);
+    } else if (previous != -1) {
+        BtlSprite_SetAnim(&state->buttons[previous], (u16)(s16)(previous * 2), 0);
     }
-    state->common.releasedAction = var_r4;
+    state->common.releasedAction = released;
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
@@ -843,7 +835,7 @@ void func_ov027_020e84fc(ChkBtlBattleState* state) {
 
     TouchInput_Update();
     OamMgr_Reset(g_OamMgr, 0U, 0U);
-    OamMgr_Reset(&g_OamMgr[1], 0U, 0U);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0U, 0U);
     OamMgr_ResetCommandQueues((void*)g_OamMgr);
     OamMgr_ResetCommandQueues((void*)&g_OamMgr[1]);
     DebugOvlDisp_Run();
@@ -904,9 +896,9 @@ void func_ov027_020e864c(void) {
     OamMgr_Reset(g_OamMgr, 0U, 0U);
     DC_PurgeRange(g_OamMgr->oam, 0x400U);
     GX_LoadOam(g_OamMgr->oam, 0U, 0x400U);
-    OamMgr_Reset(&g_OamMgr[1], 0U, 0U);
-    DC_PurgeRange(g_OamMgr[1].oam, 0x400U);
-    GXs_LoadOam(g_OamMgr[1].oam, 0U, 0x400U);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0U, 0U);
+    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, 0x400U);
+    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0U, 0x400U);
     Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200U, 1);
     Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200U, 1);
 }
@@ -920,8 +912,8 @@ void func_ov027_020e8770(void) {
     DMA_Flush();
     DC_PurgeRange(g_OamMgr->oam, 0x400U);
     GX_LoadOam(g_OamMgr->oam, 0U, 0x400U);
-    DC_PurgeRange(g_OamMgr[1].oam, 0x400U);
-    GXs_LoadOam(g_OamMgr[1].oam, 0U, 0x400U);
+    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, 0x400U);
+    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0U, 0x400U);
     DC_PurgeRange(g_PaletteBuffers[DISPLAY_MAIN].bg, 0x400U);
     GX_LoadBgPltt(g_PaletteBuffers[DISPLAY_MAIN].bg, 0, 0x200);
     GX_LoadObjPltt(g_PaletteBuffers[DISPLAY_MAIN].obj, 0, 0x200);
@@ -932,7 +924,7 @@ void func_ov027_020e8770(void) {
 
 void func_ov027_020e8840(void) {
     func_ov027_020e864c();
-    Interrupts_RegisterVBlankCallback((void (*)())func_ov027_020e8770, 1);
+    Interrupts_RegisterVBlankCallback(func_ov027_020e8770, 1);
 }
 
 void func_ov027_020e885c(void) {
@@ -954,35 +946,37 @@ void func_ov027_020e8874(char* output, s32 index) {
 void func_ov027_020e88f0(ChkBtlEnemyState* state) {
     char text[64];
 
-    TextObject* temp_r5;
-    s32         temp_r10;
-    s32         temp_r9;
-    s32         var_r6;
-    s32         var_r8;
+    TextObject* textObject;
+    s32         rowY;
+    s32         settingIndex;
+    s32         enemyIndex;
+    s32         visibleRow;
 
     func_02010b84((void*)((s32*)&state->text.text), 0x10, 8, 0xF0, 0xBA);
-    var_r8  = 0;
-    temp_r5 = &state->text.text;
-loop_1:
-    temp_r9 = var_r8 + state->common.topRow;
-    if (temp_r9 < 9) {
-        sprintf(text, data_ov027_020ea22c, data_ov027_020ea150[temp_r9].label);
-        temp_r10 = (var_r8 + 1) * 8;
-        Text_RenderToScreen(temp_r5, 0x10, temp_r10, text);
-        func_ov027_020e8874(text, (u32)temp_r9);
-        Text_RenderToScreen(temp_r5, 0x70, temp_r10, text);
-        var_r8 += 1;
-        if (var_r8 <= 0x11) {
-            goto loop_1;
+    visibleRow = 0;
+    textObject = &state->text.text;
+    for (;;) {
+        settingIndex = visibleRow + state->common.topRow;
+        if (settingIndex >= 9) {
+            break;
+        }
+        sprintf(text, data_ov027_020ea22c, data_ov027_020ea150[settingIndex].label);
+        rowY = (visibleRow + 1) * 8;
+        Text_RenderToScreen(textObject, 0x10, rowY, text);
+        func_ov027_020e8874(text, settingIndex);
+        Text_RenderToScreen(textObject, 0x70, rowY, text);
+        visibleRow += 1;
+        if (visibleRow > 0x11) {
+            break;
         }
     }
-    Text_RenderToScreen(&state->text.text, 0x10, 0x58, (void*)(((s8*)(void*)((u8*)(data_ov027_020ea230)))));
-    var_r6 = 0;
+    Text_RenderToScreen(&state->text.text, 0x10, 0x58, data_ov027_020ea230);
+    enemyIndex = 0;
     do {
-        Text_RenderToScreen(&state->text.text, 0x10, (var_r6 + 0xC) * 8,
-                            data_ov027_020e96c4[0].types[data_ov027_020e99ac[var_r6]].name);
-        var_r6 += 1;
-    } while (var_r6 < 6);
+        Text_RenderToScreen(&state->text.text, 0x10, (enemyIndex + 0xC) * 8,
+                            data_ov027_020e96c4[0].types[data_ov027_020e99ac[enemyIndex]].name);
+        enemyIndex += 1;
+    } while (enemyIndex < 6);
 }
 
 void func_ov027_020e8a10(ChkBtlEnemyState* state) {
@@ -1019,14 +1013,14 @@ void func_ov027_020e8ac8(ChkBtlEnemyState* state) {
 
     temp_r3 = state->common.selectedRow;
     temp_r4 = temp_r3 - state->common.topRow;
-    if (InputStatus.buttonState.holdButtons & 0x40) {
+    if (InputStatus.buttonState.holdButtons & PAD_KEY_UP) {
         temp_r1                   = temp_r3 - 1;
         state->common.selectedRow = temp_r1;
         if (temp_r1 < 0) {
             state->common.selectedRow = 0;
         }
     }
-    if (InputStatus.buttonState.holdButtons & 0x80) {
+    if (InputStatus.buttonState.holdButtons & PAD_KEY_DOWN) {
         temp_r1_2                 = state->common.selectedRow + 1;
         state->common.selectedRow = temp_r1_2;
         if (temp_r1_2 >= 9) {
@@ -1066,26 +1060,26 @@ void func_ov027_020e8be8(s32 index, s32 min, s32 max) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e8c0c(void) {
-    s32 var_r10;
-    s32 var_r7;
-    s32 var_r8;
-    s32 var_r9;
-    u32 temp_r6;
+    s32 levelSlot;
+    s32 group;
+    s32 typeSlot;
+    s32 variantSlot;
+    u32 enemyType;
 
-    var_r7  = 0;
-    var_r8  = 0;
-    var_r9  = 1;
-    var_r10 = 2;
+    group       = 0;
+    typeSlot    = 0;
+    variantSlot = 1;
+    levelSlot   = 2;
     do {
-        temp_r6 = BtlEnmMgr_GetCustomSlot(var_r8);
-        func_ov027_020e8be8(var_r8, 0, 0x1F);
-        func_ov027_020e8be8(var_r9, 0, data_ov027_020e96c4[0].types[temp_r6].variantCount - 1);
-        func_ov027_020e8be8(var_r10, 0, 0x32);
-        var_r7 += 1;
-        var_r8 += 3;
-        var_r9 += 3;
-        var_r10 += 3;
-    } while (var_r7 < 3);
+        enemyType = BtlEnmMgr_GetCustomSlot(typeSlot);
+        func_ov027_020e8be8(typeSlot, 0, 0x1F);
+        func_ov027_020e8be8(variantSlot, 0, data_ov027_020e96c4[0].types[enemyType].variantCount - 1);
+        func_ov027_020e8be8(levelSlot, 0, 0x32);
+        group += 1;
+        typeSlot += 3;
+        variantSlot += 3;
+        levelSlot += 3;
+    } while (group < 3);
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
@@ -1094,15 +1088,15 @@ void func_ov027_020e8c90(ChkBtlEnemyState* state) {
     s32 old = gBattleEnemySave.slots[row];
     s32 step;
 
-    if (InputStatus.buttonState.currButtons & 1) {
+    if (InputStatus.buttonState.currButtons & PAD_BUTTON_A) {
         step = 8;
     } else {
         step = 1;
     }
-    if (InputStatus.buttonState.holdButtons & 0x20) {
+    if (InputStatus.buttonState.holdButtons & PAD_KEY_LEFT) {
         gBattleEnemySave.slots[row] -= step;
     }
-    if (InputStatus.buttonState.holdButtons & 0x10) {
+    if (InputStatus.buttonState.holdButtons & PAD_KEY_RIGHT) {
         gBattleEnemySave.slots[state->common.selectedRow] += step;
     }
     func_ov027_020e8c0c();
@@ -1207,25 +1201,18 @@ void func_ov027_020e9258(ChkBtlEnemyState* state) {
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
-s8 func_ov027_020e92dc(s32 unused0, s32 arg1) {
-    s8 var_r0;
-    s8 var_r3;
+s8 func_ov027_020e92dc(s32 unused0, s32 enemyType) {
+    s8 index;
 
-    var_r3 = 0;
-loop_1:
-    if (arg1 == data_ov027_020e99ac[var_r3]) {
-        if (arg1 < 0x11) {
-            var_r0 = var_r3;
-        } else {
-            var_r0 = 5;
+    for (index = 0; (u32)index < sizeof(data_ov027_020e99ac) / sizeof(data_ov027_020e99ac[0]); index++) {
+        if (enemyType == data_ov027_020e99ac[index]) {
+            if (enemyType < 0x11) {
+                return index;
+            }
+            return 5;
         }
-        return var_r0;
     }
-    var_r3 += 1;
-    if ((u32)var_r3 >= 0x12U) {
-        return -1;
-    }
-    goto loop_1;
+    return -1;
 }
 
 s32 func_ov027_020e931c(s32 arg0) {
@@ -1332,7 +1319,7 @@ void func_ov027_020e955c(ChkBtlEnemyState* state) {
 
     TouchInput_Update();
     OamMgr_Reset(g_OamMgr, 0U, 0U);
-    OamMgr_Reset(&g_OamMgr[1], 0U, 0U);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0U, 0U);
     OamMgr_ResetCommandQueues((void*)g_OamMgr);
     OamMgr_ResetCommandQueues((void*)&g_OamMgr[1]);
     DebugOvlDisp_Run();

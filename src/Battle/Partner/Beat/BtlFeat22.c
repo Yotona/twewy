@@ -1,5 +1,6 @@
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlList.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
 // Psych feat 22 (player 03): the full-screen "screen attack" overlay.
 //
 // The task draws two large paired sprites on top of four BG tilemaps (one pair
@@ -10,6 +11,7 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Partner/Beat.h"
+#include "Battle/Tasks/BtlCutIn.h"
 #include "Display.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/EasyFade.h"
@@ -25,17 +27,6 @@ extern void OS_WaitForever(void);
 void        func_ov003_02082750(BattleSprite* sprite, s32 arg1);
 
 /// MARK: Local types
-
-/// One entry of an engine's screen-attack list, walked by `BtlFeat_ForEachEnmSnapshot`.
-typedef struct {
-    /* 0x00 */ void* unk_00; // combat unit that gets the pending command
-    /* 0x04 */ char  unk_04[0x80 - 0x04];
-    /* 0x80 */ u16   unk_80; // armed flag
-    /* 0x82 */ char  unk_82[0x86 - 0x82];
-    /* 0x86 */ s16   unk_86; // vertical spawn jitter
-    /* 0x88 */ s16   unk_88;
-    /* 0x8A */ char  unk_8A[0x9C - 0x8A];
-} BtlFeat22Target; // Size: 0x9C
 
 typedef struct BtlFeat22 {
     /* 0x000 */ s32 (**stateCallbacks)(struct BtlFeat22*);
@@ -136,27 +127,16 @@ s32  func_ov006_020f041c(TaskPool* pool, Task* task, void* args, s32 stage);
 
 /// MARK: External data / helpers
 
-extern BinIdentifier Iden_BtlSpecialBito;
-extern BinIdentifier Iden_BtlSpecial2_Bito;
-extern BinIdentifier Iden_BtlBgEff22_SCR;
-
 extern s32  func_02036974(void);
 extern s32  func_02036a0c(void);
 extern s32  G2_GetBG2CharPtr(void);
 extern s32  G2_GetBG3CharPtr(void);
 extern void func_0203ab7c(s32 arg0, void* src, s32 dst, s32 size);
 
-extern void BtlFeat_ForEachEnmSnapshot(s32 engine, void (*callback)(), BtlFeat22* feat);
-extern s32  BtlCutIn_GetSnapshotScreenX(s32 engine, BtlFeat22Target* target);
-extern void BtlCutIn_SetSnapshotScreenX(s32 engine, BtlFeat22Target* target, s16 arg2);
-extern void BtlCutIn_SetSpecialKind(s32 arg0);
-extern void BtlFeat_SplashEnm_Spawn(s32 arg0, s32 arg1, s32 arg2);
-extern void BtlFeat_SplashBg_Spawn(s32 engine, s32 arg1, s32 arg2, s32 arg3);
-
 extern void func_ov006_020f0744(s32 x, s32 y, s32 velocity);
-extern void func_ov006_020edd98(s32 engine, BtlFeat22Target* target);
-extern void func_ov006_020eefc0(s32 engine, BtlFeat22Target* target, BtlFeat22* feat);
-extern void func_ov006_020ef66c(s32 engine, BtlFeat22Target* target, BtlFeat22* feat);
+extern void func_ov006_020edd98(s32 engine, BtlFeatEnmSnapshot* target, void* args);
+extern void func_ov006_020eefc0(s32 engine, BtlFeatEnmSnapshot* target, void* args);
+extern void func_ov006_020ef66c(s32 engine, BtlFeatEnmSnapshot* target, void* args);
 
 /// MARK: Data
 
@@ -202,10 +182,10 @@ const BeatFeaturePositions data_ov006_020f0d00 = {
 
 /// Task stages of the feat task; the dispatcher copies this block onto its stack.
 const TaskStages data_ov006_020f0d24 = {
-    func_ov006_020f013c,
-    func_ov006_020f01b8,
-    func_ov006_020f03c0,
-    func_ov006_020f03f8,
+    .initialize = func_ov006_020f013c,
+    .update     = func_ov006_020f01b8,
+    .render     = func_ov006_020f03c0,
+    .cleanup    = func_ov006_020f03f8,
 };
 
 s32 (*data_ov006_020f0fa8[30])(BtlFeat22*) = {
@@ -221,7 +201,7 @@ s32 (*data_ov006_020f0fa8[30])(BtlFeat22*) = {
 char data_ov006_020f0f98[0x10] = "Tsk_BtlFeat22";
 
 const BeatFeatureTask Tsk_BtlFeat22 = {
-    {data_ov006_020f0f98, func_ov006_020f041c, 0x258},
+    {data_ov006_020f0f98, func_ov006_020f041c, sizeof(BtlFeat22)},
     {{{250, 80}, {-280, 110}, {166, 100}}},
 };
 
@@ -311,10 +291,10 @@ void func_ov006_020edcf0(BtlFeat22* feat) {
     func_ov006_020edc8c(feat);
 }
 
-void func_ov006_020edd98(s32 engine, BtlFeat22Target* target) {
-    target->unk_80 = 0;
-    target->unk_86 = RNG_Next(0x64);
-    target->unk_88 = 0;
+void func_ov006_020edd98(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
+    target->beatSweep.caughtBySweep = 0;
+    target->beatSweep.sweepOffsetX  = RNG_Next(0x64);
+    target->beatSweep.reserved_88   = 0;
 }
 
 /// Loads the four BG tilemap layers for one Awa attack variant (`index` is the
@@ -750,21 +730,22 @@ s32 func_ov006_020eebfc(BtlFeat22* feat) {
 /// it to the "depart" update.
 // Nonmatching: pure register allocation (engine/target/feat land in a
 // different callee-saved set).
-void func_ov006_020eefc0(s32 engine, BtlFeat22Target* target, BtlFeat22* feat) {
-    s32 value  = BtlCutIn_GetSnapshotScreenX(engine, target);
-    s32 offset = (-feat->mainBG2OffsetX >> 12) + 0x200;
+void func_ov006_020eefc0(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
+    BtlFeat22* feat   = args;
+    s32        value  = BtlCutIn_GetSnapshotScreenX(engine, target);
+    s32        offset = (-feat->mainBG2OffsetX >> 12) + 0x200;
 
-    if (target->unk_80 == 0) {
-        if (value > (s32)(u16)(target->unk_86 + (s16)offset)) {
-            target->unk_80 = 1;
+    if (target->beatSweep.caughtBySweep == 0) {
+        if (value > (s32)(u16)(target->beatSweep.sweepOffsetX + (s16)offset)) {
+            target->beatSweep.caughtBySweep = 1;
             BtlCutIn_SetSpecialKind(2);
-            BtlActor_SetPendingCommand(target->unk_00, 6);
+            BtlActor_SetPendingCommand(&target->unit->actor, ACTOR_CMD_FEAT);
         }
     }
-    if (target->unk_80 == 0) {
+    if (target->beatSweep.caughtBySweep == 0) {
         return;
     }
-    BtlCutIn_SetSnapshotScreenX(engine, target, (s16)(target->unk_86 + (s16)offset));
+    BtlCutIn_SetSnapshotScreenX(engine, target, (s16)(target->beatSweep.sweepOffsetX + (s16)offset));
 }
 
 /// Advances the screen scroll and switches the attack variant every four frames.
@@ -924,21 +905,22 @@ s32 func_ov006_020ef238(BtlFeat22* feat) {
 
 /// Mirror of `func_ov006_020eefc0` for the second half of the attack.
 // Nonmatching: pure register allocation, as in `func_ov006_020eefc0`.
-void func_ov006_020ef66c(s32 engine, BtlFeat22Target* target, BtlFeat22* feat) {
-    s32 value  = BtlCutIn_GetSnapshotScreenX(engine, target);
-    s32 offset = (-feat->mainBG2OffsetX >> 12) + 0x1B0;
+void func_ov006_020ef66c(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
+    BtlFeat22* feat   = args;
+    s32        value  = BtlCutIn_GetSnapshotScreenX(engine, target);
+    s32        offset = (-feat->mainBG2OffsetX >> 12) + 0x1B0;
 
-    if (target->unk_80 == 0) {
-        if (value < (s32)(u16)((s16)offset - target->unk_86)) {
-            target->unk_80 = 1;
+    if (target->beatSweep.caughtBySweep == 0) {
+        if (value < (s32)(u16)((s16)offset - target->beatSweep.sweepOffsetX)) {
+            target->beatSweep.caughtBySweep = 1;
             BtlCutIn_SetSpecialKind(2);
-            BtlActor_SetPendingCommand(target->unk_00, 6);
+            BtlActor_SetPendingCommand(&target->unit->actor, ACTOR_CMD_FEAT);
         }
     }
-    if (target->unk_80 == 0) {
+    if (target->beatSweep.caughtBySweep == 0) {
         return;
     }
-    BtlCutIn_SetSnapshotScreenX(engine, target, (s16)((s16)offset - target->unk_86));
+    BtlCutIn_SetSnapshotScreenX(engine, target, (s16)((s16)offset - target->beatSweep.sweepOffsetX));
 }
 
 /// Advances the second attack phase's screen scroll.

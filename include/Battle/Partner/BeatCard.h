@@ -35,6 +35,8 @@ typedef struct BeatCardManager {
     /* 0x01C */ BeatCard   entries[16];
 } BeatCardManager; // Size: 0x8DC
 
+BeatCard* func_ov006_020e74c8(BattleList* list, s32 suitId);
+
 typedef char BeatCardSizeCheck[sizeof(BeatCard) == 0x8C ? 1 : -1];
 typedef char BeatCardManagerSizeCheck[sizeof(BeatCardManager) == 0x8DC ? 1 : -1];
 typedef char BeatCardDelayOffsetCheck[offsetof(BeatCardManager, comboDelay) == 0x15 ? 1 : -1];

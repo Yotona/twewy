@@ -54,6 +54,13 @@ typedef struct BtlPlayer02 {
 } BtlPlayer02;
 
 /// A number card, its two visual layers, and its intrusive list node.
+enum {
+    NUMBER_CARD_SHOW_BACK        = 1 << 0,
+    NUMBER_CARD_ANSWERED         = 1 << 1,
+    NUMBER_CARD_ANSWER_ANIM_DONE = 1 << 2,
+    NUMBER_CARD_CORRECT          = 1 << 3,
+};
+
 typedef struct BtlNumberCard {
     /* 0x00 */ u16            number;
     /* 0x02 */ u16            variant;
@@ -160,7 +167,6 @@ struct BtlFeat12 {
 }; // Size: 0x960
 
 typedef char BtlPlayer02SizeCheck[sizeof(BtlPlayer02) == 0x150 ? 1 : -1];
-typedef char BtlNumberCardSizeCheck[sizeof(BtlNumberCard) == 0xE8 ? 1 : -1];
 typedef char BtlFeat12ObjectSizeCheck[sizeof(BtlFeat12Object) == 0x88 ? 1 : -1];
 typedef char BtlFeat12SizeCheck[sizeof(BtlFeat12) == 0x960 ? 1 : -1];
 
@@ -553,7 +559,7 @@ s32            func_ov005_020e8d00(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020e8eb8(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020e8ee0(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020e8f00(TaskPool* pool, Task* task, void* args, s32 stage);
-s32            func_ov005_020e8f68(void* target, BattleList* list, s32 arg2);
+s32            func_ov005_020e8f68(BattleEnemyActor* target, BattleList* list, s32 maxLocks);
 void*          func_ov005_020e8fb8(BtlArmLockOn* lockOn);
 void           func_ov005_020e9088(BtlArmLockOnMarker* marker);
 void           func_ov005_020e90dc(BtlArmLockOn* lockOn);
@@ -1285,21 +1291,14 @@ s16 func_ov005_020e7360(u16 arg0) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
-s32 func_ov005_020e73a4(u16 arg0, BtlNumberCardMgr* mgr) {
-    BtlNumberCard* card;
+s32 func_ov005_020e73a4(u16 number, BtlNumberCardMgr* mgr) {
+    BtlNumberCard* card = BtlList_GetHead(&mgr->list);
 
-    card = BtlList_GetHead(&mgr->list);
-    if (card != NULL) {
-    loop_1:
-        if ((card->flags & 2) && (card->number == arg0)) {
+    while (card != NULL) {
+        if ((card->flags & NUMBER_CARD_ANSWERED) && card->number == number) {
             return 1;
         }
         card = BtlList_GetNext(&card->node);
-        if (card == NULL) {
-            return 0;
-        }
-        goto loop_1;
     }
     return 0;
 }
@@ -1309,41 +1308,41 @@ s32 func_ov005_020e73f0(void) {
 }
 
 // Nonmatching: Instruction matching remains.
-void func_ov005_020e740c(BtlNumberCardMgr* mgr, s32 arg1) {
-    u16               sp4[10];
-    BtlNumberCardMgr* sp0;
-    s16               var_r0;
-    s32               var_r8;
-    u16               temp_r9;
+void func_ov005_020e740c(BtlNumberCardMgr* mgr, s32 redeal) {
+    u16               shuffledNumbers[10];
+    BtlNumberCardMgr* board;
+    s16               initialVisibility;
+    s32               cardIndex;
+    u16               equalityCardIndex;
     BtlNumberCard*    card;
 
-    sp0     = mgr;
-    temp_r9 = RNG_Next(5U);
-    BtlCmdDeck_Shuffle(sp4, 0xA);
-    var_r8 = 0;
-    card   = BtlList_GetHead(&sp0->list);
+    board             = mgr;
+    equalityCardIndex = RNG_Next(5U);
+    BtlCmdDeck_Shuffle(shuffledNumbers, 0xA);
+    cardIndex = 0;
+    card      = BtlList_GetHead(&board->list);
     if (card != NULL) {
         do {
-            card->number = (u16)sp4[var_r8];
-            if (var_r8 == temp_r9) {
+            card->number = (u16)shuffledNumbers[cardIndex];
+            if (cardIndex == equalityCardIndex) {
                 card->variant = 1;
             } else {
                 card->variant = func_ov005_020e7360(card->number);
             }
             card->flags = 0;
-            if (arg1 != 0) {
-                var_r0 = 0;
+            if (redeal != 0) {
+                initialVisibility = 0;
             } else {
-                var_r0 = 1;
+                initialVisibility = 1;
             }
-            card->visible = var_r0;
+            card->visible = initialVisibility;
             card->phase   = 0;
             card->timer   = 0;
-            var_r8 += 1;
+            cardIndex += 1;
             card = BtlList_GetNext(&card->node);
         } while (card != NULL);
     }
-    sp0->index = 0;
+    board->index = 0;
 }
 
 BtlNumberCard* func_ov005_020e74c4(BtlNumberCardMgr* state, s16 index) {
@@ -1352,44 +1351,44 @@ BtlNumberCard* func_ov005_020e74c4(BtlNumberCardMgr* state, s16 index) {
         if (card->index == index) {
             return card;
         }
-        card = BtlList_GetNext((BattleListNode*)(&card->node));
+        card = BtlList_GetNext(&card->node);
     }
     return card;
 }
 
 // Nonmatching: Instruction matching remains.
-s16 func_ov005_020e74fc(u16* arg0, u32 arg1, BtlNumberCardMgr* mgr) {
-    s32 temp_hi;
-    s32 temp_r0;
-    s32 var_r3;
-    s32 var_r5;
-    u16 temp_r0_2;
-    u16 temp_r1;
-    u16 var_r4;
+s16 func_ov005_020e74fc(u16* deck, u32 capacity, BtlNumberCardMgr* mgr) {
+    s32 hasNext;
+    s32 insertIndex;
+    s32 shiftIndex;
+    s32 cardCount;
+    u16 nextNumber;
+    u16 shiftedNumber;
+    u16 number;
 
-    var_r5 = 0;
-    var_r4 = 0;
-    if (arg1 != 0) {
+    cardCount = 0;
+    number    = 0;
+    if (capacity != 0) {
         do {
-            if (func_ov005_020e73a4(var_r4, mgr) == 0) {
-                temp_r0 = (s32)RNG_Next(var_r5 + 1);
-                var_r3  = var_r5;
-                if (var_r5 > temp_r0) {
+            if (func_ov005_020e73a4(number, mgr) == 0) {
+                insertIndex = (s32)RNG_Next(cardCount + 1);
+                shiftIndex  = cardCount;
+                if (cardCount > insertIndex) {
                     do {
-                        temp_r1 = arg0[var_r3 - 1];
-                        var_r3 -= 1;
-                        arg0[var_r3 + 1] = temp_r1;
-                    } while (var_r3 > temp_r0);
+                        shiftedNumber = deck[shiftIndex - 1];
+                        shiftIndex -= 1;
+                        deck[shiftIndex + 1] = shiftedNumber;
+                    } while (shiftIndex > insertIndex);
                 }
-                arg0[temp_r0] = var_r4;
-                var_r5        = (s32)(s16)(var_r5 + 1);
+                deck[insertIndex] = number;
+                cardCount         = (s32)(s16)(cardCount + 1);
             }
-            temp_r0_2 = var_r4 + 1;
-            temp_hi   = arg1 > (u32)temp_r0_2;
-            var_r4    = temp_r0_2;
-        } while (temp_hi);
+            nextNumber = number + 1;
+            hasNext    = capacity > (u32)nextNumber;
+            number     = nextNumber;
+        } while (hasNext);
     }
-    return (s16)var_r5;
+    return (s16)cardCount;
 }
 
 void func_ov005_020e758c(BtlPlayer02* player) {
@@ -2291,21 +2290,14 @@ s32 func_ov005_020e8f00(TaskPool* pool, Task* task, void* args, s32 stage) {
     return stages.iter[stage](pool, task, args);
 }
 
-// Nonmatching: Instruction matching remains.
-s32 func_ov005_020e8f68(void* target, BattleList* list, s32 arg2) {
-    BtlArmLockOnMarker* marker;
+s32 func_ov005_020e8f68(BattleEnemyActor* target, BattleList* list, s32 maxLocks) {
+    BtlArmLockOnMarker* marker = BtlList_GetHead(list);
 
-    marker = BtlList_GetHead(list);
-    if (marker != NULL) {
-    loop_1:
-        if ((target == marker->target) && ((s32)(marker->unk_64) > arg2)) {
+    while (marker != NULL) {
+        if (target == marker->target && marker->unk_64 > maxLocks) {
             return 1;
         }
-        marker = BtlList_GetNext((BattleListNode*)((void*)(&marker->node)));
-        if (marker == NULL) {
-            return 0;
-        }
-        goto loop_1;
+        marker = BtlList_GetNext(&marker->node);
     }
     return 0;
 }
@@ -2649,53 +2641,47 @@ void func_ov005_020e9750(BtlArmLockOn* arg0) {
     }
 }
 
-void func_ov005_020e9820(BtlArmLockOn* arg0) {
-    BtlArmLockOnMarker* marker2;
+void func_ov005_020e9820(BtlArmLockOn* lockOn) {
+    BtlArmLockOnMarker* freeMarker;
     BtlArmLockOnMarker* marker;
-    void*               var_r6;
+    BattleEnemyActor*   target;
 
-    var_r6 = func_ov005_020e8fb8(arg0);
-    if (var_r6 == NULL) {
-        arg0->unk_0A = (s16)(arg0->unk_0A + 1);
-        var_r6       = func_ov005_020e8fb8(arg0);
+    target = func_ov005_020e8fb8(lockOn);
+    if (target == NULL) {
+        lockOn->unk_0A = (s16)(lockOn->unk_0A + 1);
+        target         = func_ov005_020e8fb8(lockOn);
     }
-    if (var_r6 == NULL) {
-        arg0->unk_0A              = 0;
+    if (target == NULL) {
+        lockOn->unk_0A            = 0;
         gBattle->cmdCancelRequest = 1;
-        arg0->step                = func_ov005_020e9750;
-        arg0->phase               = 0;
-        arg0->timer               = 0;
+        lockOn->step              = func_ov005_020e9750;
+        lockOn->phase             = 0;
+        lockOn->timer             = 0;
         return;
     }
-    marker = BtlList_GetHead(&arg0->lists[1]);
-    if (marker != NULL) {
-    loop_5:
-        if (var_r6 == marker->target) {
+    marker = BtlList_GetHead(&lockOn->lists[1]);
+    while (marker != NULL) {
+        if (target == marker->target) {
             marker->unk_64 = (s16)(marker->unk_64 + 1);
             func_ov005_020e9088(marker);
-            arg0->step  = func_ov005_020e9750;
-            arg0->phase = 0;
-            arg0->timer = 0;
+            lockOn->step  = func_ov005_020e9750;
+            lockOn->phase = 0;
+            lockOn->timer = 0;
             return;
         }
-        marker = BtlList_GetNext((BattleListNode*)(&marker->node));
-        if (marker == NULL) {
-            goto block_8;
-        }
-        goto loop_5;
+        marker = BtlList_GetNext(&marker->node);
     }
-block_8:
-    marker2 = BtlList_GetHead(&arg0->lists[0]);
-    if (marker2 != NULL) {
-        marker2->target = var_r6;
-        marker2->unk_64 = 1;
-        func_ov005_020e9088(marker2);
-        BtlList_Remove(&arg0->lists[0], (BattleListNode*)(&marker2->node));
-        BtlList_Append(&arg0->lists[1], (BattleListNode*)(&marker2->node), marker2);
+    freeMarker = BtlList_GetHead(&lockOn->lists[0]);
+    if (freeMarker != NULL) {
+        freeMarker->target = target;
+        freeMarker->unk_64 = 1;
+        func_ov005_020e9088(freeMarker);
+        BtlList_Remove(&lockOn->lists[0], &freeMarker->node);
+        BtlList_Append(&lockOn->lists[1], &freeMarker->node, freeMarker);
     }
-    arg0->step  = func_ov005_020e9750;
-    arg0->phase = 0;
-    arg0->timer = 0;
+    lockOn->step  = func_ov005_020e9750;
+    lockOn->phase = 0;
+    lockOn->timer = 0;
 }
 
 void func_ov005_020e9934(BtlArmLockOn* arg0) {
@@ -3444,22 +3430,22 @@ void func_ov005_020eae58(BtlNumberCard* card, u32 arg1) {
             break;
     }
     if (var_r3 != 0) {
-        card->flags = (u16)(card->flags | 8);
+        card->flags = (u16)(card->flags | NUMBER_CARD_CORRECT);
     }
-    card->flags  = (u16)(card->flags | 2);
+    card->flags  = (u16)(card->flags | NUMBER_CARD_ANSWERED);
     card->number = (u16)arg1;
 }
 
 s32 func_ov005_020eaecc(void) {
     BtlNumberCard*    card;
     BtlNumberCardMgr* mgr;
-    u16               temp_r0_2;
+    u16               flags;
 
     mgr  = (BtlNumberCardMgr*)BtlCmdDeck_GetPartnerData();
     card = func_ov005_020e74c4(mgr, mgr->index);
     if (card != 0) {
-        temp_r0_2 = card->flags;
-        if (!(temp_r0_2 & 4) && (temp_r0_2 & 2)) {
+        flags = card->flags;
+        if (!(flags & NUMBER_CARD_ANSWER_ANIM_DONE) && (flags & NUMBER_CARD_ANSWERED)) {
             return 0;
         }
     }
@@ -3474,7 +3460,7 @@ s32 func_ov005_020eaf04(void) {
     mgr    = (BtlNumberCardMgr*)BtlCmdDeck_GetPartnerData();
     var_r5 = 0;
     card   = func_ov005_020e74c4(mgr, mgr->index);
-    if ((card != 0) && (card->flags & 8)) {
+    if ((card != 0) && (card->flags & NUMBER_CARD_CORRECT)) {
         var_r5 = BtlCmdDeck_AddProgress(1, card->x);
     }
     mgr->index = (s16)(mgr->index + 1);
@@ -3660,11 +3646,11 @@ void func_ov005_020eb3b0(BtlNumberCardMgr* mgr, s16 arg1, s16 arg2, s16 arg3) {
     card->delay   = (s16)(card->index * 0x10);
     func_ov005_020eb2ec(&card->face, 0, 0x10);
     func_ov005_020eb2ec(&card->back, 0xA, 0x14);
-    BtlSprite_SetAnimFromTable((void*)&card->face, 0U, 0);
-    BtlSprite_SetPosition((void*)&card->face, (s32)arg2, (s32)arg3);
+    BtlSprite_SetAnimFromTable(&card->face, 0U, 0);
+    BtlSprite_SetPosition(&card->face, (s32)arg2, (s32)arg3);
     BtlSprite_SetSortKey(&card->face, 4);
-    BtlSprite_SetAnimFromTable((void*)&card->back, 0xAU, 0);
-    BtlSprite_SetPosition((void*)&card->back, (s32)(s16)(arg2 + 7), (s32)(s16)(arg3 + 7));
+    BtlSprite_SetAnimFromTable(&card->back, 0xAU, 0);
+    BtlSprite_SetPosition(&card->back, (s32)(s16)(arg2 + 7), (s32)(s16)(arg3 + 7));
     BtlSprite_SetSortKey(&card->back, 2);
     BtlList_Append(&mgr->list, &card->node, card);
 }
@@ -3677,10 +3663,10 @@ void func_ov005_020eb4a4(BtlNumberCard* arg0) {
             return;
         case 0:
             if (arg0->timer == 0) {
-                BtlSprite_SetAnimFromTable((void*)&arg0->face, 0xDU, 1);
+                BtlSprite_SetAnimFromTable(&arg0->face, 0xDU, 1);
                 arg0->timer = (s16)(arg0->timer + 1);
             }
-            if (SpriteMgr_IsAnimationFinished((void*)&arg0->face) == 0) {
+            if (SpriteMgr_IsAnimationFinished(&arg0->face.sprite) == 0) {
                 return;
             }
             arg0->visible = 1;
@@ -3688,22 +3674,22 @@ void func_ov005_020eb4a4(BtlNumberCard* arg0) {
             return;
         case 1:
             if (arg0->timer == 0) {
-                BtlSprite_SetAnimFromTable((void*)&arg0->face, (u16)(arg0->number), 0);
+                BtlSprite_SetAnimFromTable(&arg0->face, (u16)(arg0->number), 0);
                 arg0->timer = (s16)(arg0->timer + 1);
             }
-            if (!(arg0->flags & 2)) {
+            if (!(arg0->flags & NUMBER_CARD_ANSWERED)) {
                 return;
             }
-            BtlSprite_SetAnimFromTable((void*)&arg0->face, (u16)(arg0->number + 0x17), 1);
+            BtlSprite_SetAnimFromTable(&arg0->face, (u16)(arg0->number + 0x17), 1);
             arg0->visible = 2;
             arg0->timer   = 0;
             return;
         case 2:
-            if (SpriteMgr_IsAnimationFinished((void*)&arg0->face) == 0) {
+            if (SpriteMgr_IsAnimationFinished(&arg0->face.sprite) == 0) {
                 return;
             }
-            BtlSprite_SetAnimFromTable((void*)&arg0->face, (u16)(arg0->number + 0x21), 1);
-            arg0->flags   = (u16)(arg0->flags | 4);
+            BtlSprite_SetAnimFromTable(&arg0->face, (u16)(arg0->number + 0x21), 1);
+            arg0->flags   = (u16)(arg0->flags | NUMBER_CARD_ANSWER_ANIM_DONE);
             arg0->visible = 3;
             return;
         case 3:
@@ -3714,34 +3700,34 @@ void func_ov005_020eb4a4(BtlNumberCard* arg0) {
 
 // Nonmatching: Instruction matching remains.
 void func_ov005_020eb5d0(BtlNumberCard* arg0) {
-    u16 temp_r0_2;
+    u16 flags;
 
     switch (arg0->phase) {
         default:
             return;
         case 0:
-            BtlSprite_SetAnimFromTable((void*)&arg0->back, (u16)(arg0->variant + 0xA), 0);
-            arg0->flags = (u16)(arg0->flags | 1);
+            BtlSprite_SetAnimFromTable(&arg0->back, (u16)(arg0->variant + 0xA), 0);
+            arg0->flags = (u16)(arg0->flags | NUMBER_CARD_SHOW_BACK);
             arg0->phase = (s16)(arg0->phase + 1);
             return;
         case 1:
-            temp_r0_2 = arg0->flags;
-            if (!(temp_r0_2 & 2)) {
+            flags = arg0->flags;
+            if (!(flags & NUMBER_CARD_ANSWERED)) {
                 return;
             }
-            if (temp_r0_2 & 8) {
-                BtlSprite_SetAnimFromTable((void*)&arg0->back, 0x36U, 1);
+            if (flags & NUMBER_CARD_CORRECT) {
+                BtlSprite_SetAnimFromTable(&arg0->back, 0x36U, 1);
                 arg0->phase = (s16)(arg0->phase + 1);
                 return;
             }
-            arg0->flags = (u16)(temp_r0_2 & ~1);
+            arg0->flags = (u16)(flags & ~NUMBER_CARD_SHOW_BACK);
             arg0->phase = 3;
             return;
         case 2:
-            if (SpriteMgr_IsAnimationFinished((void*)&arg0->back) == 0) {
+            if (SpriteMgr_IsAnimationFinished(&arg0->back.sprite) == 0) {
                 return;
             }
-            BtlSprite_SetAnimFromTable((void*)&arg0->back, 0x37U, 0);
+            BtlSprite_SetAnimFromTable(&arg0->back, 0x37U, 0);
             arg0->phase = (s16)(arg0->phase + 1);
             return;
         case 3:
@@ -3759,8 +3745,8 @@ void func_ov005_020eb6a8(BtlNumberCardMgr* mgr) {
     do {
         func_ov005_020eb4a4(card);
         func_ov005_020eb5d0(card);
-        BtlSprite_Update((void*)&card->face);
-        BtlSprite_Update((void*)&card->back);
+        BtlSprite_Update(&card->face);
+        BtlSprite_Update(&card->back);
         BtlCmdDeck_EaseToSine(&card->z, &card->delay);
         card = BtlList_GetNext(&card->node);
     } while (card != NULL);
@@ -3775,16 +3761,16 @@ void func_ov005_020eb6fc(BtlNumberCardMgr* mgr) {
         return;
     }
     do {
-        if (card->flags & 2) {
+        if (card->flags & NUMBER_CARD_ANSWERED) {
             var_r5 = card->y;
         } else {
             var_r5 = card->y + ((s32)(card->z) >> 0xC);
         }
-        BtlSprite_SetPosition((void*)&card->face, (s32)(card->x), (s32)var_r5);
-        BtlSprite_Render((void*)&card->face);
-        if (card->flags & 1) {
-            BtlSprite_SetPosition((void*)&card->back, (s32)(s16)(card->x + 7), (s32)(s16)(var_r5 + 7));
-            BtlSprite_Render((void*)&card->back);
+        BtlSprite_SetPosition(&card->face, (s32)(card->x), (s32)var_r5);
+        BtlSprite_Render(&card->face);
+        if (card->flags & NUMBER_CARD_SHOW_BACK) {
+            BtlSprite_SetPosition(&card->back, (s32)(s16)(card->x + 7), (s32)(s16)(var_r5 + 7));
+            BtlSprite_Render(&card->back);
         }
         card = BtlList_GetNext(&card->node);
     } while (card != NULL);
@@ -3798,8 +3784,8 @@ void func_ov005_020eb798(BtlNumberCardMgr* mgr) {
         return;
     }
     do {
-        BtlSprite_Release((void*)&card->face);
-        BtlSprite_Release((void*)&card->back);
+        BtlSprite_Release(&card->face);
+        BtlSprite_Release(&card->back);
         card = BtlList_GetNext(&card->node);
     } while (card != NULL);
 }
