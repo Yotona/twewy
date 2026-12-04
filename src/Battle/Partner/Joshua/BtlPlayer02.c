@@ -4658,7 +4658,7 @@ void func_ov005_020ed158(BtlFeat11* feat, BtlFeat11State* states) {
 
 // Nonmatching: Instruction matching remains.
 void func_ov005_020ed160(BtlFeat11* feat) {
-    *(s32*)(void*)data_ov005_020f0c28 = 1;
+    data_ov005_020f0c28[0] = 1;
     BgResMgr_ReleaseChar((void*)g_BgResourceManagers[1], (void*)feat->unk_1C);
     BgResMgr_ReleaseChar((void*)(g_BgResourceManagers[0]), (void*)feat->unk_18);
     BgResMgr_ReleaseScreen((void*)g_BgResourceManagers[1], (void*)feat->unk_24);
@@ -4953,9 +4953,9 @@ s32 func_ov005_020edcf4(BtlFeat11* feat) {
 // Nonmatching: Instruction matching remains.
 void func_ov005_020edd1c(BtlFeat11* feat) {
     MI_CpuSet(feat, 0U, 0x13CU);
-    *(s32*)(void*)data_ov005_020f0c28 = 0;
-    feat->unk_10C                     = BtlList_GetHead(&gBattle->enemiesMain);
-    feat->unk_110                     = BtlList_GetHead(&gBattle->enemiesSub);
+    data_ov005_020f0c28[0] = 0;
+    feat->unk_10C          = BtlList_GetHead(&gBattle->enemiesMain);
+    feat->unk_110          = BtlList_GetHead(&gBattle->enemiesSub);
     func_ov005_020ed158(feat, data_ov005_020f0a18);
 }
 
@@ -5155,7 +5155,7 @@ s32 func_ov005_020ee144(BtlFeat11Meteo* feat) {
     feat->params.x = var_r0;
     temp_r0        = feat->params.y + feat->unk_F4;
     feat->params.y = temp_r0;
-    if ((temp_r0 > 0x140000) || (*(s32*)(void*)data_ov005_020f0c28 != 0)) {
+    if ((temp_r0 > 0x140000) || (data_ov005_020f0c28[0] != 0)) {
         BtlSprite_Release((void*)((void*)&feat->params.sprites[0]));
         func_ov005_020ee084(feat);
     }

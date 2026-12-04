@@ -1239,9 +1239,7 @@ loop_1:
             if (var_r6 != temp_r0) {
                 return 0;
             }
-            goto block_8;
         }
-    block_8:
         if ((s32)temp_r0 >= 0) {
             var_r6 = (s32)temp_r0;
         }

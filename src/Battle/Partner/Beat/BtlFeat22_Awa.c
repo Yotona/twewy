@@ -119,7 +119,7 @@ s32 func_ov006_020f04d4(Awa* awa) {
     s32 delta;
 
     awa->core.posX += awa->core.horizontalStep;
-    delta = (s32)(((s64)awa->core.verticalStep * awa->gravityScale + 0x800) >> 12);
+    delta = FX_Mul(awa->core.verticalStep, awa->gravityScale);
     awa->unk_98++;
     awa->unk_98 &= 1;
     awa->core.posY += delta;
@@ -193,16 +193,14 @@ s32 func_ov006_020f06fc(TaskPool* pool, Task* task, void* args, s32 stage) {
     return stages.iter[stage](pool, task, args);
 }
 
-// Nonmatching: two of the five argument stores are swapped relative to the
-// retail build.
 void func_ov006_020f0744(s32 x, s32 y, s32 horizontalStep) {
     AwaArgs args;
 
     args.core.horizontalStep = horizontalStep;
     args.core.unk_68         = 0;
-    args.core.verticalStep   = -0x1000;
-    args.core.posY           = y;
     args.core.posX           = x;
+    args.core.posY           = y;
+    args.core.verticalStep   = -0x1000;
 
     EasyTask_CreateTask(&gBattle->specialPool, &data_ov006_020f0e18, NULL, 0, NULL, &args);
 }
