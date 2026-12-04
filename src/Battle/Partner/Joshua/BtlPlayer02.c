@@ -1486,8 +1486,6 @@ void func_ov005_020e7700(void* arg0, s32 arg1) {
 
     if (arg1 != 0) {
         switch ((u32)RNG_Next(9U)) {
-            default:
-                return;
             case 0:
                 BtlSe_PlayAtSubX(0x3AB, ((BtlPlayer02*)arg0)->actor.position.x);
                 return;
@@ -1514,6 +1512,8 @@ void func_ov005_020e7700(void* arg0, s32 arg1) {
                 return;
             case 8:
                 BtlSe_PlayAtSubX(0x3B3, ((BtlPlayer02*)arg0)->actor.position.x);
+                return;
+            default:
                 return;
         }
     } else {
@@ -1552,59 +1552,59 @@ void func_ov005_020e7700(void* arg0, s32 arg1) {
     }
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e78dc(void* arg0, u32 arg1) {
+    BtlPlayer02* player = arg0;
+
     switch (arg1) {
-        default:
-            return;
         case 7:
             if (Inventory_GetOwnedCount(ITEM_STICKER_LEVITATE) == 0) {
                 return;
             }
-            ((BtlPlayer02*)arg0)->step  = func_ov005_020e8a94;
-            ((BtlPlayer02*)arg0)->phase = 0;
-            ((BtlPlayer02*)arg0)->timer = 0;
+            player->step  = func_ov005_020e8a94;
+            player->phase = 0;
+            player->timer = 0;
             return;
         case 6:
             if (Inventory_GetOwnedCount(ITEM_STICKER_SIDESTEP) == 0) {
                 return;
             }
-            if ((s32)((BtlPlayer02*)arg0)->timer144 > 0) {
+            if ((s32)player->timer144 > 0) {
                 return;
             }
             BtlCmdQueue_SetPartnerReady(0);
-            ((BtlPlayer02*)arg0)->step  = func_ov005_020e8998;
-            ((BtlPlayer02*)arg0)->phase = 0;
-            ((BtlPlayer02*)arg0)->timer = 0;
+            player->step  = func_ov005_020e8998;
+            player->phase = 0;
+            player->timer = 0;
             return;
         case 3:
             if (Inventory_GetOwnedCount(ITEM_STICKER_PHONE_CAMERA) != 0) {
-                ((BtlPlayer02*)arg0)->step  = func_ov005_020e88b8;
-                ((BtlPlayer02*)arg0)->phase = 0;
-                ((BtlPlayer02*)arg0)->timer = 0;
+                player->step  = func_ov005_020e88b8;
+                player->phase = 0;
+                player->timer = 0;
                 return;
             }
-            ((BtlPlayer02*)arg0)->step  = func_ov005_020e84dc;
-            ((BtlPlayer02*)arg0)->phase = 0;
-            ((BtlPlayer02*)arg0)->timer = 0;
+            player->step  = func_ov005_020e84dc;
+            player->phase = 0;
+            player->timer = 0;
             return;
         case 8:
-            ((BtlPlayer02*)arg0)->step  = func_ov005_020e84dc;
-            ((BtlPlayer02*)arg0)->phase = 0;
-            ((BtlPlayer02*)arg0)->timer = 0;
+            player->step  = func_ov005_020e84dc;
+            player->phase = 0;
+            player->timer = 0;
             return;
         case 1:
         case 4:
         case 5:
-            ((BtlPlayer02*)arg0)->step  = func_ov005_020e8584;
-            ((BtlPlayer02*)arg0)->phase = 0;
-            ((BtlPlayer02*)arg0)->timer = 0;
+            player->step  = func_ov005_020e8584;
+            player->phase = 0;
+            player->timer = 0;
             return;
         case 2:
-            ((BtlPlayer02*)arg0)->step  = func_ov005_020e8630;
-            ((BtlPlayer02*)arg0)->phase = 0;
-            ((BtlPlayer02*)arg0)->timer = 0;
+            player->step  = func_ov005_020e8630;
+            player->phase = 0;
+            player->timer = 0;
             return;
+        default:
             return;
     }
 }
@@ -1733,9 +1733,6 @@ void func_ov005_020e7d48(void* arg0) {
     s32          temp_r1_2;
 
     switch (player->phase) {
-        default:
-            BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
-            return;
         case 0:
             if (player->timer == 0) {
                 gBattle->cmdCancelRequest = 1;
@@ -1758,8 +1755,7 @@ void func_ov005_020e7d48(void* arg0) {
                 player->phase = (s16)(player->phase + 1);
                 player->timer = 0;
             }
-            BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
-            return;
+            break;
         case 1:
             if ((InputStatus.buttonState.pressedButtons & 0xCF3) && !(player->actor.flags & 0x20000) &&
                 (Inventory_GetOwnedCount(ITEM_STICKER_SAFE_LANDING_JOSHUA) != 0))
@@ -1780,8 +1776,7 @@ void func_ov005_020e7d48(void* arg0) {
                 player->phase = (s16)(player->phase + 1);
                 player->timer = 0;
             }
-            BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
-            return;
+            break;
         case 2:
             if (player->timer == 0) {
                 BtlSprite_SetAnimFromTable((void*)((void*)(&player->body)), 0xEU, 1);
@@ -1792,8 +1787,7 @@ void func_ov005_020e7d48(void* arg0) {
                 player->phase = (s16)(player->phase + 1);
                 player->timer = 0;
             }
-            BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
-            return;
+            break;
         case 3:
             if (player->timer == 0) {
                 BtlSprite_SetAnimFromTable((void*)((void*)(&player->body)), 0xFU, 0);
@@ -1804,8 +1798,7 @@ void func_ov005_020e7d48(void* arg0) {
                 player->phase = (s16)(player->phase + 1);
                 player->timer = 0;
             }
-            BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
-            return;
+            break;
         case 4:
             if (player->timer == 0) {
                 BtlSprite_SetAnimFromTable((void*)((void*)(&player->body)), 0x10U, 1);
@@ -1817,9 +1810,9 @@ void func_ov005_020e7d48(void* arg0) {
                 player->phase = 0;
                 player->timer = 0;
             }
-            BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
-            return;
+            break;
     }
+    BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
 }
 
 void func_ov005_020e8078(void* arg0) {
@@ -2374,7 +2367,6 @@ void func_ov005_020e9088(BtlArmLockOnMarker* marker) {
     gBattle->lockOnTarget = marker->target;
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e90dc(BtlArmLockOn* lockOn) {
     struct {
         s32 x, y;
@@ -2397,10 +2389,8 @@ void func_ov005_020e90dc(BtlArmLockOn* lockOn) {
                     }
                     if ((BtlMgr_IsTargetOnSide(enemy, facing) != 0) && (BtlEnmAi_FindSubSpotFromHome(enemy, &position.x) != 0))
                     {
-                        enemy->homeX            = position.x;
-                        enemy->actor.position.x = position.x;
-                        enemy->homeY            = position.y;
-                        enemy->actor.position.y = position.y;
+                        enemy->actor.position.x = enemy->homeX = position.x;
+                        enemy->actor.position.y = enemy->homeY = position.y;
                         BtlEnmAi_FacePartner(enemy);
                         BtlMgr_RecordDamageDealt(1, 0);
                         BtlHit_Stagger(1, &enemy->actor, 0x78);
@@ -2559,10 +2549,9 @@ void func_ov005_020e9560(BtlArmLockOn* lockOn) {
     }
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e95e0(BtlArmLockOn* arg0) {
-    BtlArmLockOnMarker* next;
     BtlArmLockOnMarker* marker;
+    BtlArmLockOnMarker* next;
     s32                 facing;
 
     marker = BtlList_GetHead((BattleList*)((void*)&arg0->lists[1]));
@@ -3210,23 +3199,22 @@ void func_ov005_020ea6d0(BattleSprite* sprite, u16 animation, s32 isLeft) {
     BtlSprite_SetSortKey(sprite, 0);
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020ea774(BtlArmAngel* arg0) {
     BattleAttackInfo  attack;
+    BattleEnemyActor* enemy;
     BattleActor*      partner;
-    BattleEnemyActor* var_r6;
 
     attack = *(BtlHit_GetAttackInfo(0x19));
     if (BtlAbility_IsActive(0x21) != 0) {
         attack.flags.bits.statusEffect = BtlAbility_GetValue(0x21);
     }
     partner = gBattle->partner;
-    var_r6  = BtlList_GetHead(&gBattle->enemiesSub);
-    if (var_r6 != NULL) {
+    enemy   = BtlList_GetHead(&gBattle->enemiesSub);
+    if (enemy != NULL) {
         do {
-            BtlHit_AttackActor(&attack, &partner->baseArgs, &var_r6->actor, partner->position.x);
-            var_r6 = BtlList_GetNext(&var_r6->node);
-        } while (var_r6 != NULL);
+            BtlHit_AttackActor(&attack, &partner->baseArgs, &enemy->actor, partner->position.x);
+            enemy = BtlList_GetNext(&enemy->node);
+        } while (enemy != NULL);
     }
     if (SpriteMgr_IsAnimationFinished((void*)arg0) != 0) {
         arg0->unk_188 = 0;
@@ -3314,30 +3302,29 @@ void func_ov005_020eaa00(BattleSprite* sprite, u16 animation, s32 isLeft) {
     BtlSprite_SetPosition(sprite, screenX, 0x60);
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020eaa84(BtlArmElement* arg0) {
     BattleAttackInfo  attack;
+    BattleEnemyActor* enemy;
     BattleActor*      partner;
-    BattleEnemyActor* var_r6;
 
     attack = *(BtlHit_GetAttackInfo(0x18));
     if (BtlAbility_IsActive(0x21) != 0) {
         attack.flags.bits.statusEffect = BtlAbility_GetValue(0x21);
     }
     partner = gBattle->partner;
-    var_r6  = BtlList_GetHead(&gBattle->enemiesSub);
-    if (var_r6 != NULL) {
+    enemy   = BtlList_GetHead(&gBattle->enemiesSub);
+    if (enemy != NULL) {
         do {
 #ifdef REGION_USA
             s32 facing = arg0->unk_308;
 #else
             s32 facing = gBattle->partner->isFlipped == 0 ? 1 : 0;
 #endif
-            if (BtlMgr_IsTargetOnSide(var_r6, facing) != 0) {
-                BtlHit_AttackActor(&attack, &partner->baseArgs, &var_r6->actor, partner->position.x);
+            if (BtlMgr_IsTargetOnSide(enemy, facing) != 0) {
+                BtlHit_AttackActor(&attack, &partner->baseArgs, &enemy->actor, partner->position.x);
             }
-            var_r6 = BtlList_GetNext(&var_r6->node);
-        } while (var_r6 != NULL);
+            enemy = BtlList_GetNext(&enemy->node);
+        } while (enemy != NULL);
     }
     if (SpriteMgr_IsAnimationFinished((void*)((void*)&arg0->sprites[3])) != 0) {
         arg0->unk_30C = 0;

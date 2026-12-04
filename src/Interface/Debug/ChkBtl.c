@@ -419,38 +419,33 @@ void func_ov027_020e7588(ChkBtlBattleState* state) {
     char text[64];
 
     TextObject* textObject;
-    s32         rowY;
-    s32         settingIndex;
     s32         visibleRow;
+    s32         settingIndex;
+    s32         rowY;
     s32*        settingValue;
 
     func_02010b84((void*)&state->text.text, 0x10, 8, 0xF0, 0xBA);
     textObject = &state->text.text;
-    visibleRow = 0;
-loop_1:
-    settingIndex = visibleRow + state->common.topRow;
-    if (settingIndex >= BTL_DEBUG_SETTING_COUNT) {
-        return;
-    }
-    sprintf(text, data_ov027_020e9cec, data_ov027_020e9a04[settingIndex].label);
-    rowY = (visibleRow + 1) * 8;
-    Text_RenderToScreen(textObject, 0x10, rowY, text);
-    settingValue = &gBattleDebugSettings.values[settingIndex];
-    if (data_ov027_020e9a04[settingIndex].isBoolean != 0) {
-        if (*settingValue != 0) {
-            sprintf(text, data_ov027_020e9cf0);
-        } else {
-            sprintf(text, data_ov027_020e9cf4);
+    for (visibleRow = 0; visibleRow <= 0x11; visibleRow++) {
+        settingIndex = visibleRow + state->common.topRow;
+        if (settingIndex >= BTL_DEBUG_SETTING_COUNT) {
+            return;
         }
-    } else {
-        sprintf(text, data_ov027_020e9cf8, *settingValue);
+        sprintf(text, data_ov027_020e9cec, data_ov027_020e9a04[settingIndex].label);
+        rowY = (visibleRow + 1) * 8;
+        Text_RenderToScreen(textObject, 0x10, rowY, text);
+        settingValue = &gBattleDebugSettings.values[settingIndex];
+        if (data_ov027_020e9a04[settingIndex].isBoolean != 0) {
+            if (*settingValue != 0) {
+                sprintf(text, data_ov027_020e9cf0);
+            } else {
+                sprintf(text, data_ov027_020e9cf4);
+            }
+        } else {
+            sprintf(text, data_ov027_020e9cf8, *settingValue);
+        }
+        Text_RenderToScreen(textObject, 0x90, rowY, text);
     }
-    Text_RenderToScreen(textObject, 0x90, rowY, text);
-    visibleRow += 1;
-    if (visibleRow > 0x11) {
-        return;
-    }
-    goto loop_1;
 }
 
 void func_ov027_020e7698(ChkBtlBattleState* state) {
