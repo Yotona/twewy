@@ -25,7 +25,6 @@
 #include <nitro/mi/cpumem.h>
 #include <nitro/os/cache.h>
 extern void OS_WaitForever(void);
-void        func_ov003_02082750(BattleSprite* sprite, s32 arg1);
 
 /// MARK: Local types
 
@@ -534,9 +533,7 @@ s32 func_ov006_020ee708(BtlFeat22* feat) {
 }
 
 /// Loads the animation pair of the two large sprites for attack variant `index`.
-// Nonmatching: the right-hand spawn table lives in the tail of
-// `Tsk_BtlFeat22`, which mwcc places at .rodata+0x1c instead of the
-// retail +0x0c, so every table access below uses a different displacement.
+// Nonmatching: the retail object places the right-hand spawn table closer to the left-hand table.
 void func_ov006_020ee8a0(BtlFeat22* feat, s32 index) {
     BeatFeaturePositions posA;
     BeatFeaturePositions posB;
@@ -550,68 +547,66 @@ void func_ov006_020ee8a0(BtlFeat22* feat, s32 index) {
 
     animIndex     = index * 2;
     animIndexNext = animIndex + 1;
+    s32 flipped   = index % 2;
 
-    if (index == 0) {
-        BtlSprite_LoadFromTable(1, &feat->spriteMainLeft, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndex, 0x11, 0xD0);
-    } else if (index == 1) {
-        BtlSprite_Release(&feat->spriteMainLeft);
-        BtlSprite_LoadFromTable(0, &feat->spriteMainLeft, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndex, 0x11, 0xD0);
-    } else if (index == 2) {
-        BtlSprite_Release(&feat->spriteMainLeft);
-        BtlSprite_LoadFromTable(1, &feat->spriteMainLeft, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndex, 0x11, 0x40);
-    } else {
-        OS_WaitForever();
+    switch (index) {
+        case 0:
+            BtlSprite_LoadFromTable(1, &feat->spriteMainLeft, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndex, 0x11,
+                                    0xD0);
+            break;
+        case 1:
+            BtlSprite_Release(&feat->spriteMainLeft);
+            BtlSprite_LoadFromTable(0, &feat->spriteMainLeft, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndex, 0x11,
+                                    0xD0);
+            break;
+        case 2:
+            BtlSprite_Release(&feat->spriteMainLeft);
+            BtlSprite_LoadFromTable(1, &feat->spriteMainLeft, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndex, 0x11,
+                                    0x40);
+            break;
+        default:
+            OS_WaitForever();
+            break;
     }
 
-    fixedX = posA.xy[index][0] << 12;
-    if (posA.xy[index][0] > 0) {
-        feat->spriteMainLeftPosX = (s32)(0.5f + (f32)fixedX);
-    } else {
-        feat->spriteMainLeftPosX = (s32)((f32)fixedX - 0.5f);
-    }
-    fixedY = posA.xy[index][1] << 12;
-    if (posA.xy[index][1] > 0) {
-        feat->spriteMainLeftPosY = (s32)(0.5f + (f32)fixedY);
-    } else {
-        feat->spriteMainLeftPosY = (s32)((f32)fixedY - 0.5f);
-    }
+    fixedX                   = posA.xy[index][0] * FX32_ONE;
+    feat->spriteMainLeftPosX = (s32)(posA.xy[index][0] > 0 ? 0.5f + (f32)fixedX : (f32)fixedX - 0.5f);
+    fixedY                   = posA.xy[index][1] * FX32_ONE;
+    feat->spriteMainLeftPosY = (s32)(posA.xy[index][1] > 0 ? 0.5f + (f32)fixedY : (f32)fixedY - 0.5f);
 
     BtlSprite_SetPriority(&feat->spriteMainLeft, 0);
     BtlSprite_SetAnimFromTable(&feat->spriteMainLeft, animIndex, 0);
-    func_ov003_02082750(&feat->spriteMainLeft, index % 2);
+    BtlSprite_SetFlip(&feat->spriteMainLeft, flipped);
 
-    if (index == 0) {
-        BtlSprite_LoadFromTable(1, &feat->spriteMainRight, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndexNext, 0x12,
-                                0xD0);
-    } else if (index == 1) {
-        BtlSprite_Release(&feat->spriteMainRight);
-        BtlSprite_LoadFromTable(0, &feat->spriteMainRight, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndexNext, 0x12,
-                                0xD0);
-    } else if (index == 2) {
-        BtlSprite_Release(&feat->spriteMainRight);
-        BtlSprite_LoadFromTable(1, &feat->spriteMainRight, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndexNext, 0x12,
-                                0x40);
-    } else {
-        OS_WaitForever();
+    switch (index) {
+        case 0:
+            BtlSprite_LoadFromTable(1, &feat->spriteMainRight, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndexNext, 0x12,
+                                    0xD0);
+            break;
+        case 1:
+            BtlSprite_Release(&feat->spriteMainRight);
+            BtlSprite_LoadFromTable(0, &feat->spriteMainRight, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndexNext, 0x12,
+                                    0xD0);
+            break;
+        case 2:
+            BtlSprite_Release(&feat->spriteMainRight);
+            BtlSprite_LoadFromTable(1, &feat->spriteMainRight, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndexNext, 0x12,
+                                    0x40);
+            break;
+        default:
+            OS_WaitForever();
+            break;
     }
 
     BtlSprite_SetPriority(&feat->spriteMainRight, 0);
 
-    fixedX = posB.xy[index][0] << 12;
-    if (posB.xy[index][0] > 0) {
-        feat->spriteMainRightPosX = (s32)(0.5f + (f32)fixedX);
-    } else {
-        feat->spriteMainRightPosX = (s32)((f32)fixedX - 0.5f);
-    }
-    fixedY = posB.xy[index][1] << 12;
-    if (posB.xy[index][1] > 0) {
-        feat->spriteMainRightPosY = (s32)(0.5f + (f32)fixedY);
-    } else {
-        feat->spriteMainRightPosY = (s32)((f32)fixedY - 0.5f);
-    }
+    fixedX                    = posB.xy[index][0] * FX32_ONE;
+    feat->spriteMainRightPosX = (s32)(posB.xy[index][0] > 0 ? 0.5f + (f32)fixedX : (f32)fixedX - 0.5f);
+    fixedY                    = posB.xy[index][1] * FX32_ONE;
+    feat->spriteMainRightPosY = (s32)(posB.xy[index][1] > 0 ? 0.5f + (f32)fixedY : (f32)fixedY - 0.5f);
 
     BtlSprite_SetAnimFromTable(&feat->spriteMainRight, animIndexNext, 0);
-    func_ov003_02082750(&feat->spriteMainRight, index % 2);
+    BtlSprite_SetFlip(&feat->spriteMainRight, flipped);
 }
 
 /// First screen-attack load: background layer B and the palettes.
@@ -887,14 +882,13 @@ s32 func_ov006_020ef238(BtlFeat22* feat) {
 }
 
 /// Mirror of `func_ov006_020eefc0` for the second half of the attack.
-// Nonmatching: pure register allocation, as in `func_ov006_020eefc0`.
 void func_ov006_020ef66c(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
     BtlFeat22* feat   = args;
     s32        value  = BtlCutIn_GetSnapshotScreenX(engine, target);
-    s32        offset = (-feat->mainBG2OffsetX >> 12) + 0x1B0;
+    s16        offset = (-feat->mainBG2OffsetX >> 12) + 0x1B0;
 
     if (target->beatSweep.caughtBySweep == 0) {
-        if (value < (s32)(u16)((s16)offset - target->beatSweep.sweepOffsetX)) {
+        if (value < (s32)(u16)(offset - target->beatSweep.sweepOffsetX)) {
             target->beatSweep.caughtBySweep = 1;
             BtlCutIn_SetSpecialKind(2);
             BtlActor_SetPendingCommand(&target->unit->actor, ACTOR_CMD_FEAT);
@@ -903,7 +897,7 @@ void func_ov006_020ef66c(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
     if (target->beatSweep.caughtBySweep == 0) {
         return;
     }
-    BtlCutIn_SetSnapshotScreenX(engine, target, (s16)((s16)offset - target->beatSweep.sweepOffsetX));
+    BtlCutIn_SetSnapshotScreenX(engine, target, (s16)(offset - target->beatSweep.sweepOffsetX));
 }
 
 /// Advances the second attack phase's screen scroll.
