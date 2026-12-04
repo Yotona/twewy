@@ -2314,16 +2314,16 @@ s32 func_ov005_020e8f68(BattleEnemyActor* target, BattleList* list, s32 maxLocks
 
 // Nonmatching: Instruction matching remains.
 void* func_ov005_020e8fb8(BtlArmLockOn* lockOn) {
-    s32               var_r0;
-    s32               var_r1_2;
-    s32               var_r9;
-    s32               facing;
     BattleEnemyActor* unit;
-    void*             var_r8;
+    void*             closest;
+    s32               closestDistance;
+    s32               facing;
+    s32               delta;
+    s32               distance;
 
-    var_r9 = 0x100000;
-    var_r8 = NULL;
-    unit   = BtlList_GetHead(&gBattle->enemiesSub);
+    closestDistance = 0x100000;
+    closest         = NULL;
+    unit            = BtlList_GetHead(&gBattle->enemiesSub);
     if (unit != NULL) {
         do {
             if (gBattle->partner->isFlipped == 0) {
@@ -2334,24 +2334,20 @@ void* func_ov005_020e8fb8(BtlArmLockOn* lockOn) {
             if ((BtlMgr_IsTargetOnSide(unit, facing) != 0) &&
                 (func_ov005_020e8f68(unit, &lockOn->lists[1], (s32)(lockOn->unk_0A)) == 0))
             {
-                var_r1_2 = unit->actor.position.x - gBattle->partner->position.x;
-                if (var_r1_2 < 0) {
-                    var_r0 = 0 - var_r1_2;
-                } else {
-                    var_r0 = var_r1_2;
-                }
-                if (var_r9 > var_r0) {
-                    if (var_r1_2 < 0) {
-                        var_r1_2 = 0 - var_r1_2;
+                delta    = unit->actor.position.x - gBattle->partner->position.x;
+                distance = delta < 0 ? -delta : delta;
+                if (closestDistance > distance) {
+                    if (delta < 0) {
+                        delta = 0 - delta;
                     }
-                    var_r9 = var_r1_2;
-                    var_r8 = unit;
+                    closestDistance = delta;
+                    closest         = unit;
                 }
             }
             unit = BtlList_GetNext(&unit->node);
         } while (unit != NULL);
     }
-    return var_r8;
+    return closest;
 }
 
 void func_ov005_020e9088(BtlArmLockOnMarker* marker) {
@@ -2462,57 +2458,57 @@ u16 func_ov005_020e92a8(BtlArmLockOnMarker* marker) {
 
 // Nonmatching: Instruction matching remains.
 void func_ov005_020e933c(BtlArmLockOnMarker* marker, s16 arg1) {
-    s16 temp_r0_2;
-    s16 var_r7;
-    s16 var_r8;
-    s32 var_r5;
-    u16 var_r6;
+    s16 firstVariant;
+    s16 count;
+    s16 attackOffset;
+    s32 i;
+    s32 variant;
 
-    var_r8 = arg1;
+    attackOffset = arg1;
     switch ((u32)func_ov005_020e92a8(marker)) {
-        default:
-            return;
         case 0:
-            var_r7 = marker->unk_64;
-            if ((s32)var_r7 > 5) {
-                var_r7 = 5;
+            count = marker->unk_64;
+            if ((s32)count > 5) {
+                count = 5;
             }
-            var_r6 = RNG_Next(3U);
-            var_r5 = 0;
-            if ((s32)var_r7 <= 0) {
+            variant = RNG_Next(3U);
+            i       = 0;
+            if ((s32)count <= 0) {
                 return;
             }
             do {
-                func_ov005_020ea204(marker->target, 0U, (s16)var_r6, var_r8);
-                var_r5 += 1;
-                var_r8 += 0x10;
-                var_r6 += 1;
-            } while (var_r5 < (s32)var_r7);
+                func_ov005_020ea204(marker->target, 0U, (s16)variant, attackOffset);
+                i += 1;
+                attackOffset += 0x10;
+                variant += 1;
+            } while (i < (s32)count);
             return;
         case 1:
-            func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), var_r8);
+            func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), attackOffset);
             return;
         case 2:
-            func_ov005_020ea204(marker->target, 2U, 0U, var_r8);
+            func_ov005_020ea204(marker->target, 2U, 0U, attackOffset);
             return;
         case 3:
-            func_ov005_020ea204(marker->target, 3U, 0U, var_r8);
+            func_ov005_020ea204(marker->target, 3U, 0U, attackOffset);
             return;
         case 4:
-            func_ov005_020ea204(marker->target, 4U, 0U, var_r8);
+            func_ov005_020ea204(marker->target, 4U, 0U, attackOffset);
             return;
         case 5:
-            func_ov005_020ea204(marker->target, 0U, (s16)RNG_Next(3U), var_r8);
-            func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), (s16)(var_r8 + 0x10));
+            func_ov005_020ea204(marker->target, 0U, (s16)RNG_Next(3U), attackOffset);
+            func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), (s16)(attackOffset + 0x10));
             return;
         case 6:
-            temp_r0_2 = (s16)RNG_Next(2U);
-            func_ov005_020ea204(marker->target, 1U, temp_r0_2, var_r8);
-            func_ov005_020ea204(marker->target, 1U, (s16)(temp_r0_2 + 1), (s16)(var_r8 + 0x10));
+            firstVariant = (s16)RNG_Next(2U);
+            func_ov005_020ea204(marker->target, 1U, firstVariant, attackOffset);
+            func_ov005_020ea204(marker->target, 1U, (s16)(firstVariant + 1), (s16)(attackOffset + 0x10));
             return;
         case 7:
-            func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), var_r8);
-            func_ov005_020ea204(marker->target, 2U, 0U, (s16)(var_r8 + 0x10));
+            func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), attackOffset);
+            func_ov005_020ea204(marker->target, 2U, 0U, (s16)(attackOffset + 0x10));
+            return;
+        default:
             return;
     }
 }
@@ -5049,20 +5045,16 @@ s32 func_ov005_020ee10c(BtlFeat11Meteo* feat) {
 
 // Nonmatching: Instruction matching remains.
 s32 func_ov005_020ee144(BtlFeat11Meteo* feat) {
-    s32 temp_r0;
-    s32 temp_r1;
-    s32 var_r0;
+    s32 nextY;
 
-    temp_r1 = feat->params.x;
-    if (feat->params.engine == 0) {
-        var_r0 = temp_r1 - feat->unk_F0;
+    if (feat->params.engine == DISPLAY_MAIN) {
+        feat->params.x -= feat->unk_F0;
     } else {
-        var_r0 = temp_r1 + feat->unk_F0;
+        feat->params.x += feat->unk_F0;
     }
-    feat->params.x = var_r0;
-    temp_r0        = feat->params.y + feat->unk_F4;
-    feat->params.y = temp_r0;
-    if ((temp_r0 > 0x140000) || (data_ov005_020f0c28[0] != 0)) {
+    nextY          = feat->params.y + feat->unk_F4;
+    feat->params.y = nextY;
+    if ((nextY > 0x140000) || (data_ov005_020f0c28[0] != 0)) {
         BtlSprite_Release((void*)((void*)&feat->params.sprites[0]));
         func_ov005_020ee084(feat);
     }

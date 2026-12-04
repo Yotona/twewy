@@ -938,33 +938,23 @@ void func_ov027_020e8874(char* output, s32 index) {
     }
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e88f0(ChkBtlEnemyState* state) {
     char text[64];
 
-    TextObject* textObject;
-    s32         rowY;
-    s32         settingIndex;
-    s32         enemyIndex;
-    s32         visibleRow;
+    s32 enemyIndex;
+    s32 visibleRow;
 
     func_02010b84((void*)((s32*)&state->text.text), 0x10, 8, 0xF0, 0xBA);
-    visibleRow = 0;
-    textObject = &state->text.text;
-    for (;;) {
-        settingIndex = visibleRow + state->common.topRow;
+    for (visibleRow = 0; visibleRow <= 0x11; visibleRow++) {
+        s32 settingIndex = visibleRow + state->common.topRow;
         if (settingIndex >= 9) {
             break;
         }
         sprintf(text, data_ov027_020ea22c, data_ov027_020ea150[settingIndex].label);
-        rowY = (visibleRow + 1) * 8;
-        Text_RenderToScreen(textObject, 0x10, rowY, text);
+        s32 rowY = (visibleRow + 1) * 8;
+        Text_RenderToScreen(&state->text.text, 0x10, rowY, text);
         func_ov027_020e8874(text, settingIndex);
-        Text_RenderToScreen(textObject, 0x70, rowY, text);
-        visibleRow += 1;
-        if (visibleRow > 0x11) {
-            break;
-        }
+        Text_RenderToScreen(&state->text.text, 0x70, rowY, text);
     }
     Text_RenderToScreen(&state->text.text, 0x10, 0x58, data_ov027_020ea230);
     enemyIndex = 0;
