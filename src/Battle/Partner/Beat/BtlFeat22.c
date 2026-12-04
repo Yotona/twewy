@@ -542,12 +542,12 @@ void func_ov006_020ee8a0(BtlFeat22* feat, s32 index) {
     s32                  fixedX;
     s32                  fixedY;
 
+    animIndex     = index * 2;
+    s32 flipped   = index % 2;
+    animIndexNext = animIndex + 1;
+
     posA = data_ov006_020f0d00;
     posB = Tsk_BtlFeat22.rightSpawnPositions;
-
-    animIndex     = index * 2;
-    animIndexNext = animIndex + 1;
-    s32 flipped   = index % 2;
 
     switch (index) {
         case 0:
