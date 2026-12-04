@@ -1,3 +1,10 @@
+// These engine helpers retain address-based names in each ROM.
+#ifdef REGION_JP
+    #define func_0200d1d8 func_0200d174
+    #define func_0200d858 func_0200d7f4
+    #define func_0203aafc func_0203b460
+#endif
+
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlAttackInfo.h"
 #include "Battle/Core/BtlHit.h"
@@ -744,7 +751,7 @@ s32            func_ov005_020ee848(BtlFeat12* feat);
 void           func_ov005_020eea28(BtlFeat12* feat, u16 arg1);
 s32            func_ov005_020eeb4c(BtlFeat12* feat);
 s32            func_ov005_020eef64(BtlFeat12* feat);
-void           func_ov005_020ef05c(void* arg0, u16 arg1);
+void           func_ov005_020ef05c(BtlFeat12* self, u16 elapsed);
 s32            func_ov005_020ef28c(BtlFeat12* feat);
 s32            func_ov005_020ef6c0(BtlFeat12* feat);
 void           func_ov005_020ef8c4(BtlFeat12* feat);
@@ -1467,7 +1474,11 @@ void func_ov005_020e7634(void* arg0, s32 arg1) {
                 BtlSe_PlayAtSubX(0x3BC, ((BtlPlayer02*)arg0)->actor.position.x);
                 break;
         }
-        ((BtlPlayer02*)arg0)->timer142 = 0x2D;
+#ifdef REGION_JP
+        ((BtlPlayer02*)arg0)->timer142 = 30;
+#else
+        ((BtlPlayer02*)arg0)->timer142 = 45;
+#endif
     }
 }
 
@@ -2439,26 +2450,25 @@ s32 func_ov005_020e925c(BtlArmLockOn* lockOn) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 u16 func_ov005_020e92a8(BtlArmLockOnMarker* marker) {
-    s16 temp_r1;
-    u16 temp_r0;
+    s16 tier;
+    u16 roll;
 
-    temp_r0 = RNG_Next(2U);
-    temp_r1 = marker->unk_64;
-    if ((s32)temp_r1 < 2) {
-        return data_ov005_020f0258[temp_r0];
+    roll = RNG_Next(2U);
+    tier = marker->unk_64;
+    if (tier < 2) {
+        return data_ov005_020f0258[roll];
     }
-    if ((s32)temp_r1 < 3) {
-        return data_ov005_020f025c[temp_r0];
+    if (tier < 3) {
+        return data_ov005_020f025c[roll];
     }
-    if ((s32)temp_r1 < 4) {
-        return data_ov005_020f0260[temp_r0];
+    if (tier < 4) {
+        return data_ov005_020f0260[roll];
     }
-    if ((s32)temp_r1 >= 5) {
-        return data_ov005_020f0268[temp_r0];
+    if (tier < 5) {
+        return data_ov005_020f0264[roll];
     }
-    return data_ov005_020f0264[temp_r0];
+    return data_ov005_020f0268[roll];
 }
 
 // Nonmatching: Instruction matching remains.
@@ -2535,12 +2545,11 @@ void func_ov005_020e951c(BtlArmLockOn* lockOn) {
     } while (marker != NULL);
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e9560(BtlArmLockOn* lockOn) {
+    s32                 i      = 0;
     BtlArmLockOnMarker* marker = lockOn->markers;
-    s32                 i;
 
-    for (i = 0; i < 8; i++) {
+    for (; i < 8; i++) {
         marker->target = NULL;
         marker->unk_64 = 0;
         BtlList_Append(&lockOn->lists[0], &marker->node, marker);
@@ -5565,35 +5574,33 @@ static s32 BtlPlayer02_TrajectoryWord(u32 offset) {
 }
 
 // Nonmatching: Instruction matching remains.
-void func_ov005_020ef05c(void* arg0, u16 elapsed) {
-    BtlFeat12*       self       = arg0;
-    u16              sequence   = self->sequence;
-    u16              slot       = sequence % 15;
-    u16              trajectory = sequence % 25;
-    BtlFeat12Object* object     = &self->objects[slot];
-    u16              animation;
+void func_ov005_020ef05c(BtlFeat12* self, u16 elapsed) {
+    u16 sequence   = self->sequence;
+    u16 slot       = sequence % 15;
+    u16 trajectory = sequence % 25;
+    u16 animation;
     if (elapsed % 5 != 0) {
         return;
     }
     self->spawned = 1;
-    if (object->active != 0) {
-        BtlSprite_Release(&object->sprite);
+    if (self->objects[slot].active != 0) {
+        BtlSprite_Release(&self->objects[slot].sprite);
     }
-    object->active    = 1;
-    animation         = data_ov005_020f0aa8[slot * 4 + 2];
-    object->animation = animation;
-    BtlSprite_LoadFromTable(2, &object->sprite, &Iden_BtlSpecialYoshua2b, data_ov005_020f07a4, animation,
+    self->objects[slot].active    = 1;
+    self->objects[slot].animation = data_ov005_020f0aa8[slot * 4 + 2];
+    animation                     = self->objects[slot].animation;
+    BtlSprite_LoadFromTable(2, &self->objects[slot].sprite, &Iden_BtlSpecialYoshua2b, data_ov005_020f07a4, animation,
                             data_ov005_020f0770[animation % 3], 0x118);
-    BtlSprite_SetFlip(&object->sprite, 0);
-    object->x             = (RNG_Next(21) + 118) << 12;
-    object->y             = (RNG_Next(31) + 325) << 12;
-    object->velocityX     = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16), 0x3000);
-    object->velocityY     = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16 + 4), 0x3000);
-    object->rotation      = slot * 2000;
-    object->rotationSpeed = (slot + 1) * 50 + 100;
-    object->scale         = 410;
-    object->scaleSpeed    = BtlPlayer02_TrajectoryWord(trajectory * 16 + 12);
-    self->sequence        = sequence + 1;
+    BtlSprite_SetFlip(&self->objects[slot].sprite, 0);
+    self->objects[slot].x             = (RNG_Next(21) + 118) << 12;
+    self->objects[slot].y             = (RNG_Next(31) + 325) << 12;
+    self->objects[slot].velocityX     = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16), 0x3000);
+    self->objects[slot].velocityY     = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16 + 4), 0x3000);
+    self->objects[slot].rotation      = slot * 2000;
+    self->objects[slot].rotationSpeed = (slot + 1) * 50 + 100;
+    self->objects[slot].scale         = 410;
+    self->objects[slot].scaleSpeed    = BtlPlayer02_TrajectoryWord(trajectory * 16 + 12);
+    self->sequence++;
 }
 
 // Nonmatching: Instruction matching remains.
@@ -5741,7 +5748,7 @@ s32 func_ov005_020ef6c0(BtlFeat12* feat) {
     }
     feat->unk_928 = (s32)(feat->unk_918);
     feat->unk_92C = (s32)(feat->unk_91C);
-    func_ov005_020ef05c((void*)feat, (u16)(0xB4 - feat->unk_90A));
+    func_ov005_020ef05c(feat, (u16)(0xB4 - feat->unk_90A));
     if (feat->unk_90A == 0x32) {
         func_ov005_020efaf4();
     }
