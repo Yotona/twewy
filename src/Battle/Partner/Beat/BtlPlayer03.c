@@ -17,6 +17,13 @@
 #include "Save/Savefile.h"
 #include <nitro/mi/cpumem.h>
 
+// Beat uses different animation and movement durations in the two releases.
+#ifdef REGION_JP
+    #define BEAT_TIMING(usa, jp) (jp)
+#else
+    #define BEAT_TIMING(usa, jp) (usa)
+#endif
+
 extern void BtlEff_Splash_Spawn(s32 engine, s32 x, s32 y, s32 z, s32 kind, s32 arg5);
 extern s32  BtlAbility_IsActive(s32 item);
 extern s32  BtlAbility_IsActiveForPartner(s32 item);
@@ -332,7 +339,7 @@ void func_ov006_020e772c(BtlPlayer03* player, s32 arg1) {
                 BtlSe_PlayAtSubX(0x3E4, player->actor.position.x);
                 break;
         }
-        player->unk_15C = 0x2D;
+        player->unk_15C = BEAT_TIMING(45, 30);
     }
 }
 
@@ -446,9 +453,11 @@ s32 func_ov006_020e79d4(BtlPlayer03* player) {
 void func_ov006_020e7a9c(BtlPlayer03* player, s32 distance, s32 height) {
     s32 offset;
 
+#ifndef REGION_JP
     if (player->target->actor.flags & 0x10) {
         return;
     }
+#endif
     offset = player->target->actor.radius + 0x10 + distance;
     if (player->actor.isFlipped == 0) {
         player->unk_144 = player->target->actor.position.x + (offset << 0xC);
@@ -963,8 +972,9 @@ void func_ov006_020e8a40(BtlPlayer03* player) {
         }
         BtlSprite_SetAnimFromTable(&player->sprite, 0x12, 1);
         BtlSprite_Restart(&player->sprite);
-        BtlActor_SetJumpDuration(&player->actor, 8);
-        player->actionTimer = 8;
+        const s16 returnFrames = BEAT_TIMING(8, 15);
+        BtlActor_SetJumpDuration(&player->actor, returnFrames);
+        player->actionTimer = returnFrames;
     }
     if (player->actionTimer > 0) {
         func_020265d4(&player->actor.position.x, gBattle->stages[1].centerX, (u16)player->actionTimer);
@@ -1101,7 +1111,7 @@ void func_ov006_020e8fa4(BtlPlayer03* player) {
                 }
                 func_ov006_020e7a9c(player, 0x20, 0x20);
                 BtlSprite_SetAnimFromTable(&player->sprite, 0x16, 1);
-                player->actionTimer = 0xB;
+                player->actionTimer = BEAT_TIMING(11, 15);
             }
             if (player->actionTimer > 0) {
                 func_020265d4(&player->actor.position.x, player->unk_144, (u16)player->actionTimer);
@@ -1177,7 +1187,7 @@ void func_ov006_020e92a0(BtlPlayer03* player) {
                 }
                 func_ov006_020e7a9c(player, 0x64, 0x32);
                 BtlSprite_SetAnimFromTable(&player->sprite, 0x1A, 1);
-                player->actionTimer = 0x12;
+                player->actionTimer = BEAT_TIMING(18, 25);
             }
             if (player->actionTimer > 0) {
                 func_020265d4(&player->actor.position.x, player->unk_144, (u16)player->actionTimer);
@@ -1223,7 +1233,7 @@ void func_ov006_020e92a0(BtlPlayer03* player) {
                 BtlSprite_SetAnimFromTable(&player->sprite, 0x1C, 1);
                 func_ov006_020e7a9c(player, 0x40, 0);
                 BtlActor_SetJumpDuration(&player->actor, 0x14);
-                player->actionTimer = 0xF;
+                player->actionTimer = BEAT_TIMING(15, 20);
             }
             if (player->actionTimer > 0) {
                 func_020265d4(&player->actor.position.x, gBattle->stages[1].centerX, (u16)player->actionTimer);
@@ -1257,7 +1267,7 @@ void func_ov006_020e959c(BtlPlayer03* player) {
                 BtlCmdQueue_SetPartnerReady(1);
                 BtlSprite_SetAnimFromTable(&player->sprite, 0x24, 0);
                 BtlActor_SetJumpDuration(&player->actor, 0x22);
-                player->actionTimer = 0x14;
+                player->actionTimer = BEAT_TIMING(20, 28);
             }
             if (player->actionTimer <= 0x14) {
                 BtlSprite_SetAnimFromTable(&player->sprite, 0x25, 1);
@@ -1336,7 +1346,7 @@ void func_ov006_020e97f0(BtlPlayer03* player) {
 void func_ov006_020e9920(BtlPlayer03* player) {
     if (player->actionTimer == 0) {
         BtlSprite_SetAnimFromTable(&player->sprite, 0x20, 0);
-        player->actionTimer = 0x1E;
+        player->actionTimer = BEAT_TIMING(30, 22);
     }
     player->actionTimer--;
     if (player->actionTimer <= 0) {
