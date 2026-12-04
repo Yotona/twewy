@@ -3989,16 +3989,21 @@ s32 func_ov005_020ebc54(BtlFeat10* feat) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
+// The initializer checks for a missing pack before reading the sub-screen palette.
+static inline void* BtlPlayer02_GetSubPaletteData(Data* pack) {
+    PackEntry* entries = (PackEntry*)((u8*)pack->buffer + sizeof(PackHeader));
+    return (u8*)entries + entries[1].offset;
+}
+
 void func_ov005_020ebc7c(BtlFeat10* feat) {
     Data* temp_r0;
-    Data* temp_r0_2;
+    Data* subPalettePack;
     Data* temp_r2;
     Data* temp_r2_4;
     void* var_r1;
     void* var_r1_2;
     void* var_r4;
-    void* var_r4_2;
+    void* subPaletteData;
     void* var_r5;
     void* var_r5_2;
 
@@ -4024,17 +4029,21 @@ void func_ov005_020ebc7c(BtlFeat10* feat) {
                              g_DisplaySettings.engineState[0].bgSettings[1].screenSizeText);
     feat->unk_24 = PaletteMgr_AllocPalette((void*)(g_PaletteManagers[0]), (void*)var_r5, 0U, 0, 1U);
     PaletteMgr_Flush((void*)(g_PaletteManagers[0]), (void*)feat->unk_24);
-    temp_r2_4    = feat->unk_10;
-    var_r1_2     = Data_GetPackEntryData(temp_r2_4, 1);
-    var_r5_2     = Data_GetPackEntryData(temp_r2_4, 2);
-    temp_r0_2    = feat->unk_0C;
-    var_r4_2     = Data_GetPackEntryData(temp_r0_2, 1);
+    temp_r2_4      = feat->unk_10;
+    var_r1_2       = Data_GetPackEntryData(temp_r2_4, 1);
+    var_r5_2       = Data_GetPackEntryData(temp_r2_4, 2);
+    subPalettePack = feat->unk_0C;
+    if (subPalettePack == NULL) {
+        subPaletteData = NULL;
+    } else {
+        subPaletteData = BtlPlayer02_GetSubPaletteData(subPalettePack);
+    }
     feat->unk_18 = BgResMgr_AllocChar32(g_BgResourceManagers[1], var_r1_2,
                                         g_DisplaySettings.engineState[1].bgSettings[1].charBase, 0, 0x7B60);
     feat->unk_20 =
         BgResMgr_AllocScreen(g_BgResourceManagers[1], var_r5_2, g_DisplaySettings.engineState[1].bgSettings[1].screenBase,
                              g_DisplaySettings.engineState[1].bgSettings[1].screenSizeText);
-    feat->unk_28 = PaletteMgr_AllocPalette((void*)g_PaletteManagers[1], (void*)var_r4_2, 0U, 0, 1U);
+    feat->unk_28 = PaletteMgr_AllocPalette((void*)g_PaletteManagers[1], (void*)subPaletteData, 0U, 0, 1U);
     PaletteMgr_Flush((void*)g_PaletteManagers[1], (void*)feat->unk_28);
     feat->unk_2C = 0;
 }
@@ -4749,10 +4758,9 @@ s32 func_ov005_020ed524(BtlFeat11* feat) {
     return 2;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ed7ac(BtlFeat11* feat) {
     Data* temp_r0;
-    Data* temp_r0_2;
+    Data* subPalettePack;
     Data* temp_r2;
     Data* temp_r2_4;
     Data* temp_r2_7;
@@ -4762,7 +4770,7 @@ s32 func_ov005_020ed7ac(BtlFeat11* feat) {
     void* var_r1_3;
     void* var_r1_4;
     void* var_r4;
-    void* var_r4_2;
+    void* subPaletteData;
     void* var_r4_3;
     void* var_r4_4;
     void* var_r5;
@@ -4782,17 +4790,21 @@ s32 func_ov005_020ed7ac(BtlFeat11* feat) {
                              g_DisplaySettings.engineState[0].bgSettings[3].screenSizeText);
     feat->unk_E0 = PaletteMgr_AllocPalette((void*)(g_PaletteManagers[0]), (void*)var_r5, 0U, 0, 8U);
     PaletteMgr_Flush((void*)(g_PaletteManagers[0]), (void*)feat->unk_E0);
-    temp_r2_4    = feat->unk_14;
-    var_r1_2     = Data_GetPackEntryData(temp_r2_4, 1);
-    var_r5_2     = Data_GetPackEntryData(temp_r2_4, 2);
-    temp_r0_2    = feat->unk_10;
-    var_r4_2     = Data_GetPackEntryData(temp_r0_2, 1);
+    temp_r2_4      = feat->unk_14;
+    var_r1_2       = Data_GetPackEntryData(temp_r2_4, 1);
+    var_r5_2       = Data_GetPackEntryData(temp_r2_4, 2);
+    subPalettePack = feat->unk_10;
+    if (subPalettePack == NULL) {
+        subPaletteData = NULL;
+    } else {
+        subPaletteData = BtlPlayer02_GetSubPaletteData(subPalettePack);
+    }
     feat->unk_34 = BgResMgr_AllocChar32(g_BgResourceManagers[1], var_r1_2,
                                         g_DisplaySettings.engineState[1].bgSettings[3].charBase, 0, 0x7B60);
     feat->unk_3C =
         BgResMgr_AllocScreen(g_BgResourceManagers[1], var_r5_2, g_DisplaySettings.engineState[1].bgSettings[3].screenBase,
                              g_DisplaySettings.engineState[1].bgSettings[3].screenSizeText);
-    feat->unk_E4 = PaletteMgr_AllocPalette((void*)g_PaletteManagers[1], (void*)var_r4_2, 0U, 0, 8U);
+    feat->unk_E4 = PaletteMgr_AllocPalette((void*)g_PaletteManagers[1], (void*)subPaletteData, 0U, 0, 8U);
     PaletteMgr_Flush((void*)g_PaletteManagers[1], (void*)feat->unk_E4);
     temp_r2_7    = feat->unk_10;
     var_r1_3     = Data_GetPackEntryData(temp_r2_7, 5);
