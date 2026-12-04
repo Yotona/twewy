@@ -1,6 +1,7 @@
 #include "Engine/Resources/ScreenMapper.h"
 #include "Display.h"
 #include "Engine/Color.h"
+#include "Engine/ColorTables.h"
 #include "common_data.h"
 
 typedef struct {
@@ -27,7 +28,7 @@ s32 func_0200d1d8(ScreenMapEntry* entry, s32 engineId, s32 bgLayer, void* tilema
     entry->width    = width;
     entry->height   = height;
     entry->tileData = tileData;
-    func_0200d858(entry, 1, 1, &data_0205a128);
+    func_0200d858(entry, 1, 1, data_0205a124.data);
     return (s32)prev_entry;
 }
 
@@ -304,7 +305,7 @@ static void func_0200d858(ScreenMapEntry* entry, s32 wrapH, s32 wrapV, void* def
         entry->flags &= ~8;
     }
     if (defaultTile == NULL) {
-        defaultTile = &data_0205a128;
+        defaultTile = data_0205a124.data;
     }
     entry->unk_18 = defaultTile;
 }

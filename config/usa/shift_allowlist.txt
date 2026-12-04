@@ -292,3 +292,9 @@ ov032 0x02127150  # data_ov032_021270dc+0x74: 0x02050070 (main) unrelocated
 ov032 0x021271e0  # data_ov032_021270dc+0x104: 0x020d0070 (ov003/ov030) unrelocated
 ov032 0x02127210  # data_ov032_021270dc+0x134: 0x020f0082 (ov030/ov004/ov005/ov006) unrelocated
 ov032 0x02127270  # data_ov032_021270dc+0x194: 0x02140070 (ov017) unrelocated
+ov032 0x0211a074  # data_ov032_0211a05c+0x18: 0x027e0070 (dtcm) unrelocated
+ov032 0x0212716c  # data_ov032_021270dc+0x90: 0x02070070 (main) unrelocated
+ov032 0x0212718c  # data_ov032_021270dc+0xb0: 0x02090070 (ov002/ov003/ov030/ov038/ov039/ov043/ov045) unrelocated
+ov032 0x021271c0  # data_ov032_021270dc+0xe4: 0x020b0070 (ov003/ov030/ov038/ov043) unrelocated
+ov032 0x0212722c  # data_ov032_021270dc+0x150: 0x02100060 (ov030/ov009) unrelocated
+ov032 0x0212724c  # data_ov032_021270dc+0x170: 0x02120070 (ov009/ov032/ov033/ov035) unrelocated

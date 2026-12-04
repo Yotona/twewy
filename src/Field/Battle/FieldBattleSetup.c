@@ -1,6 +1,7 @@
 #include "Field/FieldRegion.h"
 
 #include "Display.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/System.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/EasyFade.h"
@@ -31,8 +32,6 @@
 #include "Save/Inventory.h"
 #include "Save/Savefile.h"
 #include <nitro/fx.h>
-
-extern const u32 data_0205a124[];
 
 u8 Field_GetAreaZone(u32 area) {
     if (area >= 44) {
@@ -420,9 +419,9 @@ void FieldScan_Update(FieldEventManager* mgr) {
                 FieldBg_ReleaseSubBg0(mgr);
                 FieldBg_ReleaseSubBg1(mgr);
                 Field_ReleaseEventPicture(mgr);
-                mgr->unk_21A6C = BgResMgr_AllocScreen(g_BgResourceManagers[1], data_0205a124,
+                mgr->unk_21A6C = BgResMgr_AllocScreen(g_BgResourceManagers[1], &data_0205a124,
                                                       g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[0].screenBase, 0);
-                mgr->unk_21A78 = BgResMgr_AllocScreen(g_BgResourceManagers[1], data_0205a124,
+                mgr->unk_21A78 = BgResMgr_AllocScreen(g_BgResourceManagers[1], &data_0205a124,
                                                       g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[1].screenBase, 0);
                 BgResMgr_ReleaseScreen(g_BgResourceManagers[1], (BgResource*)mgr->unk_21A6C);
                 BgResMgr_ReleaseScreen(g_BgResourceManagers[1], (BgResource*)mgr->unk_21A78);

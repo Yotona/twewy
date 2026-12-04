@@ -1,9 +1,8 @@
 #include "Engine/Color.h"
+#include "Engine/ColorTables.h"
 #include <nitro/mi/cpumem.h>
 
-extern u16 data_02059d24;
-
-void Color_CopyRange(u16* dest, u16* src, s32 destOffset, u32 count, BOOL skipFirst) {
+void Color_CopyRange(u16* dest, const u16* src, s32 destOffset, u32 count, BOOL skipFirst) {
     if ((skipFirst == TRUE) && (destOffset == 0)) {
         if (count <= 1) {
             return;
@@ -215,11 +214,11 @@ void func_02002180(u16* arg0, u16* arg1, u16* arg2, s32 arg3, u32 arg4, u32 arg5
         MI_CpuCopyU16(arg1, temp_r3, arg4 * 2);
         return;
     }
-    if (arg1 == (u16*)&data_0205a128) {
+    if (arg1 == data_0205a124.data) {
         func_02001c74(temp_r3, arg2, arg4, arg5);
         return;
     }
-    if (arg1 == &data_02059d24) {
+    if (arg1 == data_02059d24) {
         func_02001ce0(temp_r3, arg2, arg4, arg5);
         return;
     }
@@ -241,21 +240,21 @@ void func_02002254(u16* arg0, u16* arg1, u16* arg2, s32 arg3, u32 arg4, u32 arg5
         MI_CpuCopyU16(arg2, temp_r4, arg4 * 2);
     } else if (arg5 > 31) {
         MI_CpuCopyU16(arg1, temp_r4, arg4 * 2);
-    } else if (arg1 == (u16*)&data_0205a128) {
+    } else if (arg1 == data_0205a124.data) {
         func_02001c74(temp_r4, arg2, arg4, arg5);
-    } else if (arg1 == &data_02059d24) {
+    } else if (arg1 == data_02059d24) {
         func_02001ce0(temp_r4, arg2, arg4, arg5);
     } else {
         func_02001d54(temp_r4, arg1, arg2, arg4, arg5);
     }
     if (arg6 > 0) {
-        func_02002180(arg0, &data_02059d24, temp_r4, arg3, arg4, arg6, arg7);
+        func_02002180(arg0, data_02059d24, temp_r4, arg3, arg4, arg6, arg7);
         return;
     }
     if (arg6 >= 0) {
         return;
     }
-    func_02002180(arg0, (u16*)&data_0205a128, temp_r4, arg3, arg4, -arg6, arg7);
+    func_02002180(arg0, data_0205a124.data, temp_r4, arg3, arg4, -arg6, arg7);
 }
 
 void func_02002398(u16* arg0, u16* arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, s32 arg6) {
@@ -270,13 +269,13 @@ void func_02002398(u16* arg0, u16* arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5,
     u16* temp_r6 = arg0 + arg2;
     func_02001dc4(temp_r6, arg1, arg3, arg4);
     if (arg5 > 0) {
-        func_02002180(arg0, &data_02059d24, temp_r6, arg2, arg3, arg5, arg6);
+        func_02002180(arg0, data_02059d24, temp_r6, arg2, arg3, arg5, arg6);
         return;
     }
     if (arg5 >= 0) {
         return;
     }
-    func_02002180(arg0, (u16*)&data_0205a128, temp_r6, arg2, arg3, -arg5, arg6);
+    func_02002180(arg0, data_0205a124.data, temp_r6, arg2, arg3, -arg5, arg6);
 }
 
 void func_0200245c(u16* arg0, u16* arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5, s32 arg6) {
@@ -291,9 +290,9 @@ void func_0200245c(u16* arg0, u16* arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5,
 
     Color_BlendToGreyscale(arg0 + arg2, arg1, arg3, arg4);
     if (arg5 > 0) {
-        func_02002180(arg0, &data_02059d24, arg0 + arg2, arg2, arg3, arg5, arg6);
+        func_02002180(arg0, data_02059d24, arg0 + arg2, arg2, arg3, arg5, arg6);
     } else if (arg5 < 0) {
-        func_02002180(arg0, (u16*)&data_0205a128, arg0 + arg2, arg2, arg3, -arg5, arg6);
+        func_02002180(arg0, data_0205a124.data, arg0 + arg2, arg2, arg3, -arg5, arg6);
     }
 }
 
@@ -309,9 +308,9 @@ void func_02002520(u16* arg0, u16* arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5,
 
     func_02001f34(arg0 + arg2, arg1, arg3, arg4);
     if (arg5 > 0) {
-        func_02002180(arg0, &data_02059d24, arg0 + arg2, arg2, arg3, arg5, arg6);
+        func_02002180(arg0, data_02059d24, arg0 + arg2, arg2, arg3, arg5, arg6);
     } else if (arg5 < 0) {
-        func_02002180(arg0, (u16*)&data_0205a128, arg0 + arg2, arg2, arg3, -arg5, arg6);
+        func_02002180(arg0, data_0205a124.data, arg0 + arg2, arg2, arg3, -arg5, arg6);
     }
 }
 
@@ -327,8 +326,8 @@ void func_020025e4(u16* arg0, u16* arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5,
 
     func_0200204c(arg0 + arg2, arg1, arg3, arg4);
     if (arg5 > 0) {
-        func_02002180(arg0, &data_02059d24, arg0 + arg2, arg2, arg3, arg5, arg6);
+        func_02002180(arg0, data_02059d24, arg0 + arg2, arg2, arg3, arg5, arg6);
     } else if (arg5 < 0) {
-        func_02002180(arg0, (u16*)&data_0205a128, arg0 + arg2, arg2, arg3, -arg5, arg6);
+        func_02002180(arg0, data_0205a124.data, arg0 + arg2, arg2, arg3, -arg5, arg6);
     }
 }

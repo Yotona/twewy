@@ -4,11 +4,13 @@
 #include "Engine/Sound/SndMgrSeIdx.h"
 #include <nitro/types.h>
 
-extern struct {
+typedef struct SequenceData {
     /* 0x0 */ s8  seqArc;       // Sequence Archive Index
     /* 0x1 */ u8  playbackSlot; // Playback slot index the Sequence uses.
     /* 0x2 */ s16 se;           // Sequence ID in the .sdat (or .SSAR?) file.
-} g_SequenceDataTable[SEIDX_COUNT];
+} SequenceData;
+
+extern const SequenceData g_SequenceDataTable[SEIDX_COUNT];
 
 typedef struct SndMgr {
     /* 0x0000 */ void* heapPointer;              // Pointer to the sound heap memory buffer

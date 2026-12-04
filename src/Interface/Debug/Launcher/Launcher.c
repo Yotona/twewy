@@ -1,5 +1,6 @@
 #include "Interface/Debug/Launcher.h"
 #include "Display.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/HBlank.h"
 #include "Engine/Core/Interrupts.h"
 #include "Engine/Core/Memory.h"
@@ -67,8 +68,8 @@ void Launcher_ResetDisplay(void) {
     OamMgr_InitEngine(0, DISPLAY_SUB);
     MI_CpuFill(0, (void*)0x6800000, 0xa4000);
     OamMgr_ResetAndCommit();
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, &data_0205a128, 0, 0x200, TRUE);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, &data_0205a128, 0, 0x200, TRUE);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200, TRUE);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200, TRUE);
 }
 
 void Launcher_VBlank(void) {

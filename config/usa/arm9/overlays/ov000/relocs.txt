@@ -62,7 +62,7 @@ from:0x0208283c kind:load to:0x020676ec add:0x20 module:main
 from:0x02082840 kind:load to:0x020676ec add:0x108c module:main
 from:0x02082844 kind:load to:0x020676ec add:0x10ac module:main
 from:0x02082848 kind:load to:0x02066aec module:main
-from:0x0208284c kind:load to:0x0205a128 module:main
+from:0x0208284c kind:load to:0x0205a124 add:0x4 module:main
 from:0x02082850 kind:load to:0x02066aec add:0x400 module:main
 from:0x0208285c kind:arm_call to:0x02007278 module:main
 from:0x02082874 kind:arm_call to:0x02082ac0 module:overlay(0)

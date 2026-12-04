@@ -1,4 +1,5 @@
 #include "Interface/Screen/StaffRoll.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/Interrupts.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/Core/OamMgr.h"
@@ -1026,8 +1027,8 @@ void func_ov042_020842e4(void) {
     MI_CpuFill(0, 0x06000000, 0x80000);
     MI_CpuFill(0, 0x06200000, 0x20000);
     OamMgr_Init();
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, &data_0205a128, 0, 0x200, 1);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, &data_0205a128, 0, 0x200, 1);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200, 1);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200, 1);
     Interrupts_RegisterVBlankCallback(func_ov042_020846e4, 1);
 }
 

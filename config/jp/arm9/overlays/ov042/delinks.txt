@@ -294,18 +294,18 @@ src/Interface/Phone/MenuBadge/MenuBadge_helpCur.c:
 
 src/Interface/Phone/MenuBadge/MenuBadge_stkmstIn.c:
     .text       start:0x02097750 end:0x02097a6c
-    .rodata     start:0x020c5530 end:0x020c554c
-    .data       start:0x020c82b4 end:0x020c82c4
+    .rodata     start:0x020c5530 end:0x020c5578
+    .data       start:0x020c82b4 end:0x020c82cc
 
 src/Interface/Phone/MenuBadge/MenuBadge_nameU.c:
-    .text       start:0x02097b08 end:0x02097db4
+    .text       start:0x02097a6c end:0x02097db4
     .rodata     start:0x020c5578 end:0x020c55f4
-    .data       start:0x020c82dc end:0x020c82f0
+    .data       start:0x020c82cc end:0x020c82e0
 
 src/Interface/Phone/MenuBadge/MenuBadge_bdgU.c:
     .text       start:0x02097db4 end:0x02098198
     .rodata     start:0x020c55f4 end:0x020c563c
-    .data       start:0x020c82f0 end:0x020c82f4
+    .data       start:0x020c82e0 end:0x020c82f4
 
 src/Interface/Phone/MenuBadge/MenuBadge_textScrU.c:
     .text       start:0x02098198 end:0x0209928c
@@ -325,15 +325,15 @@ src/Interface/Phone/MenuBadge/MenuBadge_numBdgIdU.c:
 src/Interface/Phone/MenuBadge/MenuBadge_bpGaugeU.c:
     .text       start:0x020999a0 end:0x02099e74
     .rodata     start:0x020c5754 end:0x020c579c
-    .data       start:0x020c833c end:0x020c834c
+    .data       start:0x020c833c end:0x020c8354
 
 src/Interface/Phone/MenuBadge/MenuBadge_helpCurU.c:
     .text       start:0x02099e74 end:0x0209a13c
-    .rodata     start:0x020c579c end:0x020c57b8
-    .data       start:0x020c834c end:0x020c8354
+    .rodata     start:0x020c579c end:0x020c57e4
+    .data       start:0x020c8354 end:0x020c836c
 
 src/Interface/Phone/MenuScena.c:
-    .text       start:0x0209a1c8 end:0x0209e244
+    .text       start:0x0209a13c end:0x0209e244
     .rodata     start:0x020c57e4 end:0x020c5dac
     .data       start:0x020c836c end:0x020c85c4
 
@@ -514,16 +514,16 @@ src/Interface/Screen/Shop/Shop_numMoneyNek.c:
 
 src/Interface/Screen/Shop/Shop_numMoneyBdg.c:
     .text       start:0x020b13c8 end:0x020b18bc
-    .rodata     start:0x020c6a80 end:0x020c6a8c
-    .data       start:0x020c8d00 end:0x020c8d10
+    .rodata     start:0x020c6a80 end:0x020c6ac8
+    .data       start:0x020c8d00 end:0x020c8d18
 
 src/Interface/Screen/Shop/Shop_sbar.c:
     .text       start:0x020b18bc end:0x020b1ecc
-    .rodata     start:0x020c6a8c end:0x020c6ac8
-    .data       start:0x020c8d10 end:0x020c8d18
+    .rodata     start:0x020c6ac8 end:0x020c6b10
+    .data       start:0x020c8d18 end:0x020c8d28
 
 src/Interface/Screen/Shop/Shop_check.c:
-    .text       start:0x020b1f68 end:0x020b218c
+    .text       start:0x020b1ecc end:0x020b218c
     .rodata     start:0x020c6b10 end:0x020c6b58
     .data       start:0x020c8d28 end:0x020c8d38
 
@@ -539,33 +539,33 @@ src/Interface/Screen/Shop/Shop_textScr.c:
 
 src/Interface/Screen/Shop/Shop_item.c:
     .text       start:0x020b3f34 end:0x020b437c
-    .rodata     start:0x020c6be0 end:0x020c6c1c
+    .rodata     start:0x020c6be0 end:0x020c6c28
     .data       start:0x020c8e24 end:0x020c8e34
 
 src/Interface/Screen/Shop/Shop_itemPlate.c:
     .text       start:0x020b437c end:0x020b4638
     .rodata     start:0x020c6c28 end:0x020c6c70
-    .data       start:0x020c8e44 end:0x020c8e58
+    .data       start:0x020c8e34 end:0x020c8e48
 
 src/Interface/Screen/Shop/Shop_itemCur.c:
     .text       start:0x020b4638 end:0x020b48e0
     .rodata     start:0x020c6c70 end:0x020c6cb8
-    .data       start:0x020c8e58 end:0x020c8e6c
+    .data       start:0x020c8e48 end:0x020c8e5c
 
 src/Interface/Screen/Shop/Shop_itemPrice.c:
     .text       start:0x020b48e0 end:0x020b4e10
     .rodata     start:0x020c6cb8 end:0x020c6d00
-    .data       start:0x020c8e6c end:0x020c8e80
+    .data       start:0x020c8e5c end:0x020c8e70
 
 src/Interface/Screen/Shop/Shop_itemAbl.c:
     .text       start:0x020b4e10 end:0x020b5128
     .rodata     start:0x020c6d00 end:0x020c6d48
-    .data       start:0x020c8e80 end:0x020c8e94
+    .data       start:0x020c8e70 end:0x020c8e84
 
 src/Interface/Screen/Shop/Shop_itemMask.c:
     .text       start:0x020b5128 end:0x020b5410
     .rodata     start:0x020c6d48 end:0x020c6d90
-    .data       start:0x020c8e94 end:0x020c8e98
+    .data       start:0x020c8e84 end:0x020c8e98
 
 src/Interface/Screen/Shop/Shop_itemTotal.c:
     .text       start:0x020b5410 end:0x020b57d0
@@ -604,8 +604,8 @@ src/Interface/Screen/Shop/Shop_window0.c:
 
 src/Interface/Screen/Shop/Shop_window1.c:
     .text       start:0x020b6fc4 end:0x020b7598
-    .rodata     start:0x020c6fa8 end:0x020c6ff0
-    .data       start:0x020c8f24 end:0x020c8f34
+    .rodata     start:0x020c6fa8 end:0x020c6ffc
+    .data       start:0x020c8f24 end:0x020c8f38
 
 src/Interface/Screen/Shop/Shop_nameU.c:
     .text       start:0x020b7598 end:0x020b7890

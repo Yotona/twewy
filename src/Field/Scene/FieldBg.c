@@ -2,6 +2,7 @@
 
 #include "Display.h"
 #include "Engine/Color.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/DMA.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
@@ -26,9 +27,6 @@
 #include "Save/Inventory.h"
 #include "Save/Savefile.h"
 #include <nitro/types.h>
-
-extern s32 data_02059d24;
-extern s32 data_0205a124;
 
 typedef struct {
     u16 unk_00;
@@ -445,9 +443,9 @@ static void FieldBg_LoadEventPictureTopBg(FieldEventManager* mgr, s32 arg1) {
     void* palData;
 
     if (arg1 != 0) {
-        palData = &data_02059d24;
+        palData = data_02059d24;
     } else {
-        palData = &data_0205a128;
+        palData = data_0205a124.data;
     }
     FieldBg_SetTopBgDefault(mgr, charData, &data_0205a124, palData, NULL);
 }

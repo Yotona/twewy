@@ -33,6 +33,7 @@
 #include "Battle/Tasks/BtlTch.h"
 #include "Display.h"
 #include "Engine/Color.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/DMA.h"
 #include "Engine/Core/HBlank.h"
 #include "Engine/Core/Interrupts.h"
@@ -1462,8 +1463,8 @@ static void BtlMgr_InitHardware(void) {
 
     OamMgr_SetAffineCount(&g_OamMgr[DISPLAY_EXTENDED], 0);
 
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a128, 0, 0x200, TRUE);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a128, 0, 0x200, TRUE);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200, TRUE);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200, TRUE);
 }
 
 /// Configures both screens' display modes, layers and blending.

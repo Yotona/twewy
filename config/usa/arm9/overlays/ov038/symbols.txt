@@ -123,7 +123,6 @@ GrpCheck_HwSpriteConfigs kind:data(byte[143424]) addr:0x0208993c
 data_ov038_0208ec74 kind:data(byte[0]) addr:0x0208ec74 ambiguous
 data_ov038_0208f021 kind:data(byte[0]) addr:0x0208f021
 data_ov038_0208f44c kind:data(byte[0]) addr:0x0208f44c ambiguous
-data_ov038_02090070 kind:data(byte[0]) addr:0x02090070
 data_ov038_020906ff kind:data(byte[0]) addr:0x020906ff
 data_ov038_0209a204 kind:data(byte[0]) addr:0x0209a204 ambiguous
 data_ov038_020a06ff kind:data(byte[0]) addr:0x020a06ff ambiguous
@@ -898,7 +897,6 @@ data_ov038_020b0018 kind:data(byte[22]) addr:0x020b0018
 data_ov038_020b0030 kind:data(byte[22]) addr:0x020b0030
 data_ov038_020b0048 kind:data(byte[22]) addr:0x020b0048
 data_ov038_020b0060 kind:data(byte[22]) addr:0x020b0060
-data_ov038_020b0070 kind:data(byte[0]) addr:0x020b0070
 data_ov038_020b0078 kind:data(byte[22]) addr:0x020b0078
 data_ov038_020b0090 kind:data(byte[22]) addr:0x020b0090
 data_ov038_020b00a8 kind:data(byte[22]) addr:0x020b00a8

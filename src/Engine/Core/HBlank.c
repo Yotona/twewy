@@ -1,6 +1,7 @@
 #include "Engine/Core/HBlank.h"
 #include "Display.h"
 #include "Engine/Color.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/OamMgr.h"
 #include "Engine/Core/System.h"
 #include "Engine/Resources/PaletteMgr.h"
@@ -153,7 +154,7 @@ void HBlank_ResetEntry(u32 idx) {
     HBlankEntry* entry;
     entry              = &g_HBlankManager.entries[idx];
     entry->pendingDest = &g_HBlankManager.nullSink;
-    entry->pendingSrc  = &data_0205a128;
+    entry->pendingSrc  = data_0205a124.data;
     entry->mode        = 1;
     if ((Interrupts_IsVBlankInterrupted() == FALSE) || (Interrupts_IsHBlankInterrupted() == FALSE)) {
         entry->activeDest = entry->pendingDest;

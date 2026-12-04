@@ -3,3 +3,21 @@
     .ctor       start:0x0209fd64 end:0x0209fd64 kind:rodata align:4
     .data       start:0x0209fd80 end:0x020a0960 kind:data align:32
     .bss        start:0x020a0960 end:0x020a7520 kind:bss align:32
+
+src/Comm/ov040_0209da10.c:
+    categories: Comm
+    .text       start:0x0209e390 end:0x0209e95c
+    .rodata     start:0x0209f978 end:0x0209fcec
+
+src/Comm/ov040_0209dfdc.c:
+    categories: Comm
+    .text       start:0x0209e95c end:0x0209f598
+    .rodata     start:0x0209fcec end:0x0209fd64
+    .data       start:0x020a0924 end:0x020a0934
+    .bss        start:0x020a3580 end:0x020a3a20
+
+src/Comm/ov040_0209ec18.c:
+    categories: Comm
+    .text       start:0x0209f598 end:0x0209f978
+    .data       start:0x020a0934 end:0x020a0960
+    .bss        start:0x020a3a20 end:0x020a7520

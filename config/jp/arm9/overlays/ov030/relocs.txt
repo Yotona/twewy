@@ -289,7 +289,7 @@ from:0x02084c90 kind:load to:0x020d89a8 module:overlay(30)
 from:0x02084cd8 kind:arm_call to:0x020845ac module:overlay(30)
 from:0x02084ce0 kind:load to:0x0205a3b0 module:main
 from:0x02084ce4 kind:load to:0x0205a7b0 module:main
-from:0x02084ce8 kind:load to:0x0205a7b4 module:main
+from:0x02084ce8 kind:load to:0x0205a7b0 add:0x4 module:main
 from:0x02084cfc kind:arm_call to:0x02023160 module:main
 from:0x02084d28 kind:load to:0x02073568 module:main
 from:0x02084d4c kind:arm_call to:0x02084c94 module:overlay(30)
@@ -7766,7 +7766,7 @@ from:0x020ae1d4 kind:load to:0x0206b2e0 module:main
 from:0x020ae1d8 kind:load to:0x0206b380 module:main
 from:0x020ae1e0 kind:load to:0x02067f4c module:main
 from:0x020ae1e4 kind:load to:0x0206734c module:main
-from:0x020ae1e8 kind:load to:0x0205a7b4 module:main
+from:0x020ae1e8 kind:load to:0x0205a7b0 add:0x4 module:main
 from:0x020ae1ec kind:load to:0x0206a064 module:main
 from:0x020ae1f0 kind:load to:0x0206734c add:0x800 module:main
 from:0x020ae200 kind:arm_call to:0x0203612c module:main
@@ -7795,7 +7795,7 @@ from:0x020ae360 kind:load to:0x0206b2e0 module:main
 from:0x020ae364 kind:load to:0x0206b380 module:main
 from:0x020ae36c kind:load to:0x02067f4c module:main
 from:0x020ae370 kind:load to:0x0206734c module:main
-from:0x020ae374 kind:load to:0x0205a7b4 module:main
+from:0x020ae374 kind:load to:0x0205a7b0 add:0x4 module:main
 from:0x020ae378 kind:load to:0x0206a064 module:main
 from:0x020ae37c kind:load to:0x0206734c add:0x800 module:main
 from:0x020ae384 kind:arm_call to:0x020ac7c0 module:overlay(30)
@@ -9149,7 +9149,7 @@ from:0x020b79cc kind:load to:0x02068fd8 module:main
 from:0x020b79d0 kind:load to:0x02068ff8 module:main
 from:0x020b79d4 kind:load to:0x0206a064 module:main
 from:0x020b79d8 kind:load to:0x0206734c module:main
-from:0x020b79dc kind:load to:0x0205a7b4 module:main
+from:0x020b79dc kind:load to:0x0205a7b0 add:0x4 module:main
 from:0x020b79e0 kind:load to:0x0206734c add:0x400 module:main
 from:0x020b79e4 kind:load to:0x0206b2e0 module:main
 from:0x020b79e8 kind:load to:0x0206b380 module:main

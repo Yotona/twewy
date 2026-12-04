@@ -1157,7 +1157,7 @@ from:0x0208dac0 kind:load to:0x02067f4c add:0x108c module:main
 from:0x0208dac4 kind:load to:0x02067f4c add:0x10ac module:main
 from:0x0208dac8 kind:load to:0x02067f4c add:0x2118 module:main
 from:0x0208dacc kind:load to:0x0206734c module:main
-from:0x0208dad0 kind:load to:0x0205a7b4 module:main
+from:0x0208dad0 kind:load to:0x0205a7b0 add:0x4 module:main
 from:0x0208dad4 kind:load to:0x0206734c add:0x400 module:main
 from:0x0208daec kind:arm_call to:0x0200632c module:main
 from:0x0208db1c kind:arm_call to:0x02035110 module:main

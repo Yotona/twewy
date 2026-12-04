@@ -289,7 +289,7 @@ from:0x020842b0 kind:load to:0x020d9594 module:overlay(30)
 from:0x020842f8 kind:arm_call to:0x02083bcc module:overlay(30)
 from:0x02084300 kind:load to:0x02059d24 module:main
 from:0x02084304 kind:load to:0x0205a124 module:main
-from:0x02084308 kind:load to:0x0205a128 module:main
+from:0x02084308 kind:load to:0x0205a124 add:0x4 module:main
 from:0x0208431c kind:arm_call to:0x02023208 module:main
 from:0x02084348 kind:load to:0x02071d10 add:0x1000 module:main
 from:0x0208436c kind:arm_call to:0x020842b4 module:overlay(30)
@@ -7776,7 +7776,7 @@ from:0x020adad8 kind:load to:0x0206aa80 module:main
 from:0x020adadc kind:load to:0x0206aa80 add:0xa0 module:main
 from:0x020adae4 kind:load to:0x020676ec module:main
 from:0x020adae8 kind:load to:0x02066aec module:main
-from:0x020adaec kind:load to:0x0205a128 module:main
+from:0x020adaec kind:load to:0x0205a124 add:0x4 module:main
 from:0x020adaf0 kind:load to:0x020676ec add:0x2118 module:main
 from:0x020adaf4 kind:load to:0x02066aec add:0x800 module:main
 from:0x020adb04 kind:arm_call to:0x02036494 module:main
@@ -7805,7 +7805,7 @@ from:0x020adc64 kind:load to:0x0206aa80 module:main
 from:0x020adc68 kind:load to:0x0206aa80 add:0xa0 module:main
 from:0x020adc70 kind:load to:0x020676ec module:main
 from:0x020adc74 kind:load to:0x02066aec module:main
-from:0x020adc78 kind:load to:0x0205a128 module:main
+from:0x020adc78 kind:load to:0x0205a124 add:0x4 module:main
 from:0x020adc7c kind:load to:0x020676ec add:0x2118 module:main
 from:0x020adc80 kind:load to:0x02066aec add:0x800 module:main
 from:0x020adc88 kind:arm_call to:0x020ac028 module:overlay(30)
@@ -9157,7 +9157,7 @@ from:0x020b72d8 kind:load to:0x020676ec add:0x108c module:main
 from:0x020b72dc kind:load to:0x020676ec add:0x10ac module:main
 from:0x020b72e0 kind:load to:0x020676ec add:0x2118 module:main
 from:0x020b72e4 kind:load to:0x02066aec module:main
-from:0x020b72e8 kind:load to:0x0205a128 module:main
+from:0x020b72e8 kind:load to:0x0205a124 add:0x4 module:main
 from:0x020b72ec kind:load to:0x02066aec add:0x400 module:main
 from:0x020b72f0 kind:load to:0x0206aa80 module:main
 from:0x020b72f4 kind:load to:0x0206aa80 add:0xa0 module:main

@@ -38,7 +38,7 @@ from:0x020830e8 kind:load to:0x02067f6c module:main
 from:0x020830ec kind:load to:0x02068fd8 module:main
 from:0x020830f0 kind:load to:0x02068ff8 module:main
 from:0x020830f4 kind:load to:0x0206734c module:main
-from:0x020830f8 kind:load to:0x0205a7b4 module:main
+from:0x020830f8 kind:load to:0x0205a7b0 add:0x4 module:main
 from:0x020830fc kind:load to:0x0206734c add:0x400 module:main
 from:0x02083118 kind:arm_call to:0x0200631c module:main
 from:0x0208311c kind:arm_call to:0x02001948 module:main

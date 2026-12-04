@@ -1,6 +1,7 @@
 #include "Interface/Screen/Continue.h"
 #include "Display.h"
 #include "EasyList.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/DMA.h"
 #include "Engine/Core/HBlank.h"
 #include "Engine/Core/Interrupts.h"
@@ -58,8 +59,8 @@ static void func_ov025_020e7360(void) {
     OamMgr_InitEngine(0, DISPLAY_SUB);
     MI_CpuFill(0, 0x06800000, 0xA4000);
     OamMgr_ResetAndCommit();
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, &data_0205a128, 0, 0x200, 1);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, &data_0205a128, 0, 0x200, 1);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200, 1);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200, 1);
 }
 
 static void func_ov025_020e749c(void) {

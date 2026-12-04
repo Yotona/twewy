@@ -3345,7 +3345,6 @@ memLabels kind:data(any) addr:0x02059d14
 data_02059d1c kind:data(any) addr:0x02059d1c
 data_02059d24 kind:data(any) addr:0x02059d24
 data_0205a124 kind:data(any) addr:0x0205a124
-data_0205a128 kind:data(any) addr:0x0205a128
 
 /////////////////////////////////////////////////////////////
 // src/Engine/IO/Input.c
@@ -3504,8 +3503,7 @@ data_0205e3fa kind:data(any) addr:0x0205e3fa
 data_0205e3fb kind:data(any) addr:0x0205e3fb
 data_0205e41c kind:data(any) addr:0x0205e41c
 data_0205e42c kind:data(any) addr:0x0205e42c
-FX_SinCosTable_ kind:data(any) addr:0x0205e4e0
-data_02060206 kind:data(any) addr:0x02060206
+FX_SinCosTable_ kind:data(short[8192]) addr:0x0205e4e0
 
 /////////////////////////////////////////////////////////////
 // libs/nitro/fx/fx_atan.c
@@ -4287,7 +4285,7 @@ _ZTSN10__cxxabiv120__si_class_type_infoE kind:data(byte[37]) addr:0x020669ec
 _ZSt8thandler kind:data(any) addr:0x02066a14 local
 _ZSt8uhandler kind:data(any) addr:0x02066a18 local
 
-data_02066a1c kind:data(any) addr:0x02066a1c
+ARM9_DATA_END kind:data(any) addr:0x02066a1c
 
 
 
@@ -4682,8 +4680,7 @@ GxState kind:bss addr:0x0207dc24
 data_0207dc40 kind:bss addr:0x0207dc40
 data_0207dc5c kind:bss addr:0x0207dc5c
 
-IRQCallbackInfo kind:bss addr:0x0207dc7c
-data_0207dc84 kind:bss addr:0x0207dc84
+IRQCallbackInfo kind:bss(size=0x60) addr:0x0207dc7c
 data_0207dcdc kind:bss addr:0x0207dcdc
 
 /////////////////////////////////////////////////////////////

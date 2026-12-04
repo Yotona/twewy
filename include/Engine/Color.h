@@ -4,14 +4,12 @@
 #include "FixedPoint.h"
 #include <nitro/types.h>
 
-extern u16 data_0205a128;
-
 #define RED_SHIFT   00
 #define GREEN_SHIFT 05
 #define BLUE_SHIFT  10
 #define ALPHA_SHIFT 15
 
-void Color_CopyRange(u16* dest, u16* src, s32 destOffset, u32 count, BOOL skipFirst);
+void Color_CopyRange(u16* dest, const u16* src, s32 destOffset, u32 count, BOOL skipFirst);
 
 static inline u16 Color_PackRGB(u32 red, u32 green, u32 blue, u32 alpha) {
     return (u16)((alpha << ALPHA_SHIFT) | (blue << BLUE_SHIFT) | (green << GREEN_SHIFT) | (red << RED_SHIFT));

@@ -1,4 +1,5 @@
 #include "Engine/Core/OamMgr.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/DMA.h"
 #include "Engine/Core/Interrupts.h"
 #include "Engine/Core/Memory.h"
@@ -46,7 +47,6 @@ extern Vec          data_02059a8c;
 extern s32          data_02059a98[];
 extern Vec          data_02059aa4;
 extern OamCellFrame data_02059b94[];
-extern OamCellPiece data_02059d1c;
 
 extern u8  data_02069c24[];
 extern s32 data_0206aa78;

@@ -1,13 +1,12 @@
 
 #include "Engine/Resources/PaletteMgr.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/Memory.h"
 
 #include "Display.h"
 #include "common_data.h"
 
 #include <nitro/mi/cpumem.h>
-
-extern u16 data_02059d24;
 
 static void func_0200b09c(PaletteResource* arg0, void* arg1, s32 arg2, u32 arg3);
 static void func_0200b198(PaletteResource* arg0, void* arg1, s32 arg2, u32 arg3);
@@ -214,7 +213,7 @@ static void PalRes_InitDefaults(PaletteMgr* mgr, PaletteResource* entry) {
     entry->processMode   = 0;
     entry->colorBias     = 0;
     entry->sourcePalette = NULL;
-    entry->blendPalette  = &data_0205a128;
+    entry->blendPalette  = data_0205a124.data;
 }
 
 static PaletteResource* PalRes_RemoveActive(PaletteMgr* mgr, PaletteResource* target) {
@@ -622,9 +621,9 @@ static void func_0200b09c(PaletteResource* entry, void* dest, s32 offset, u32 pa
 
     s32 adj = entry->colorBias;
     if (adj >= 0) {
-        src = &data_02059d24;
+        src = data_02059d24;
     } else {
-        src = &data_0205a128;
+        src = data_0205a124.data;
         adj = -adj;
     }
 
@@ -734,9 +733,9 @@ static void func_0200b66c(PaletteResource* entry, void* channelDest, u32 baseOff
 
     s32 adj = entry->colorBias;
     if (adj >= 0) {
-        src = &data_02059d24;
+        src = data_02059d24;
     } else {
-        src = &data_0205a128;
+        src = data_0205a124.data;
         adj = -adj;
     }
 
@@ -986,7 +985,7 @@ void PaletteMgr_SetBlendProcess(PaletteMgr* mgr, PaletteResource* resource, s32 
         filter = 0x3F00;
     }
     if (blendPalette == NULL) {
-        blendPalette = &data_0205a128;
+        blendPalette = data_0205a124.data;
     }
 
     BOOL allMode = FALSE;

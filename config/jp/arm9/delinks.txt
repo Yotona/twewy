@@ -3,7 +3,7 @@
     .exceptix   start:0x02059590 end:0x02059a10 kind:rodata align:4
     .rodata     start:0x02059a10 end:0x02063c2c kind:rodata align:4
     .ctor       start:0x02063c2c end:0x02063c2c kind:rodata align:4
-    .data       start:0x02063c40 end:0x02067280 kind:data align:32
+    .data       start:0x02063c40 end:0x0206726c kind:data align:32
     .bss        start:0x02067280 end:0x02082e80 kind:bss align:32
 
 src/Engine/Core/main.c:
@@ -32,7 +32,7 @@ src/Engine/Core/DMA.c:
     categories: Engine
     .text       start:0x020016fc end:0x02001bd0
     .data       start:0x02063c84 end:0x02063ce4
-    .bss        start:0x020672bc end:0x020672cc
+    .bss        start:0x020672bc end:0x0206734c
 
 src/Engine/Color.c:
     categories: Engine
@@ -41,6 +41,7 @@ src/Engine/Color.c:
 src/Engine/Core/OamMgr.c:
     categories: Engine
     .text       start:0x02002644 end:0x02004154
+    .rodata     start:0x02059a10 end:0x0205a3a0
 
 src/Engine/Core/HBlank.c:
     categories: Engine
@@ -54,6 +55,11 @@ src/Engine/Core/Memory.c:
     .rodata     start:0x0205a3a0 end:0x0205a3a8
     .data       start:0x02063ce4 end:0x02063d00
     .bss        start:0x0206b204 end:0x0206b240
+
+src/Engine/ColorTables.c:
+    categories: Engine
+    complete
+    .rodata     start:0x0205a3a8 end:0x0205afb4
 
 src/Engine/Core/Decompress.c:
     categories: Engine
@@ -159,6 +165,7 @@ src/Engine/Resources/ResourceMgr.c:
 src/Engine/Resources/ScreenMapper.c:
     categories: Engine
     .text       start:0x0200d174 end:0x0200d908
+    .bss        start:0x0206bc48 end:0x0206bc68
 
 src/Engine/Resources/SpriteMgr.c:
     categories: Engine
@@ -166,16 +173,32 @@ src/Engine/Resources/SpriteMgr.c:
     .rodata     start:0x0205b440 end:0x0205b484
     .bss        start:0x0206bc68 end:0x0206bc7c
 
+src/Engine/MiniTask.c:
+    categories: Engine
+    complete
+    .text       start:0x0200ed48 end:0x0200f134
+
 src/Engine/EasyTask.c:
     categories: Engine
     complete
     .text       start:0x0200f134 end:0x0200f808
     .data       start:0x02063dc8 end:0x02063de4
 
+src/Engine/IO/main_0200f86c.c:
+    categories: Engine
+    complete
+    .text       start:0x0200f808 end:0x0200f8e8
+
 src/Engine/Text/Text.c:
     categories: Engine
     .text       start:0x0200f8e8 end:0x02011e9c
-    .rodata     start:0x0205b4f0 end:0x0205bde0
+    .rodata     start:0x0205b484 end:0x0205bde0
+    .data       start:0x02063de4 end:0x02063df8
+
+src/Util/DbgLog.c:
+    .text       start:0x02011e9c end:0x02011fc8
+    .data       start:0x02063df8 end:0x02063e0c
+    .bss        start:0x0206bc7c end:0x0206c0b4
 
 libs/cri/src/adx_bahx.c:
     categories: CriWare, Library
@@ -456,6 +479,7 @@ src/Engine/Resources/TexVram.c:
 
 src/Engine/Sound/SndMgr.c:
     .text       start:0x02026898 end:0x0202723c
+    .rodata     start:0x0205d1c8 end:0x0205e778
     .data       start:0x02066250 end:0x02066270
     .bss        start:0x02075a6c end:0x02077148
 
@@ -479,6 +503,11 @@ libs/nitro/src/fx/fx_vector.c:
     categories: Library, NitroSDK
     complete
     .text       start:0x020349b4 end:0x02034d2c
+
+libs/nitro/src/fx/fx_sincos.c:
+    categories: Library, NitroSDK
+    complete
+    .rodata     start:0x0205eb6c end:0x02062b6c
 
 libs/nitro/src/fx/fx_atan.c:
     categories: Library, NitroSDK
@@ -505,6 +534,7 @@ libs/nitro/src/gx/gx_state.c:
 libs/nitro/src/os/interrupt.c:
     categories: Library, NitroSDK
     .text       start:0x020383bc end:0x02038664
+    .bss        start:0x0207e4dc end:0x0207e53c
 
 libs/nitro/src/os/thread.c:
     categories: Library, NitroSDK
@@ -842,6 +872,10 @@ libs/c/src/pool_alloc.c:
     .text       start:0x02054c90 end:0x02054cc0
     .exceptix   start:0x0205983c end:0x02059854
 
+libs/runtime/src/runtime_02054634.c:
+    categories: Library, MSL
+    .text       start:0x02054cc0 end:0x020576c0
+
 libs/runtime/src/console_io.c:
     categories: Library, MSL
     complete
@@ -856,11 +890,14 @@ libs/runtime/src/ExceptionHandler.cpp:
     categories: Library, MSL
     .text       start:0x0205789c end:0x02058cac
     .exception  start:0x020594cc end:0x02059510
-    .exceptix   start:0x0205986c end:0x020598e4
+    .exceptix   start:0x0205986c end:0x020598f0
+    .data       start:0x02066e18 end:0x02066fb0
 
 libs/runtime/src/New.cpp:
     categories: Library, MSL
     .text       start:0x02058cac end:0x02058dc0
+    .exception  start:0x02059510 end:0x02059540
+    .exceptix   start:0x020598f0 end:0x02059938
     .data       start:0x02066fb0 end:0x02067030
     .bss        start:0x02082e70 end:0x02082e74
 
@@ -875,6 +912,12 @@ libs/runtime/src/cxxabi_alloc.cpp:
     .text       start:0x02058e30 end:0x02059008
     .exception  start:0x02059540 end:0x02059590
     .exceptix   start:0x02059950 end:0x02059980
+
+libs/runtime/src/cxxabi_rtti.cpp:
+    categories: Library, MSL
+    .text       start:0x02059008 end:0x02059080
+    .exceptix   start:0x02059980 end:0x020599bc
+    .data       start:0x02067030 end:0x02067264
 
 libs/runtime/src/MWException.cpp:
     categories: Library, MSL

@@ -3901,7 +3901,6 @@ data_ov030_020f0d90 kind:data(any) addr:0x020efe8c
 data_ov030_020f0e10 kind:data(any) addr:0x020eff0c
 data_ov030_020f0e94 kind:data(any) addr:0x020eff90
 data_ov030_020f0f18 kind:data(any) addr:0x020f0014
-data_ov030_020f0060 kind:data(any) addr:0x020f0060
 data_ov030_020f0fa0 kind:data(any) addr:0x020f009c
 data_ov030_020f102c kind:data(any) addr:0x020f0128
 data_ov030_020f10b8 kind:data(any) addr:0x020f01b4

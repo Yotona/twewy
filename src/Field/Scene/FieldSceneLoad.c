@@ -2,6 +2,7 @@
 
 #include "Display.h"
 #include "Engine/Color.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/DMA.h"
 #include "Engine/Core/HBlank.h"
 #include "Engine/Core/Interrupts.h"
@@ -249,8 +250,8 @@ void func_ov030_020b6e2c(void) {
     GXs_LoadOam(g_OamMgr[1].oam, 0, 0x400);
     OamMgr_InitEngine(0, DISPLAY_EXTENDED);
     OamMgr_SetAffineCount(&g_OamMgr[2], 0);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, &data_0205a128, 0, 0x200, 1);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, &data_0205a128, 0, 0x200, 1);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200, 1);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200, 1);
     MI_CpuFill(0, (void*)0x06800000, 0xA4000);
     Display_CommitSynced();
     g_DisplaySettings.controls[0].dispMode  = GX_DISPMODE_GRAPHICS;

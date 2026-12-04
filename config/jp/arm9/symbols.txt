@@ -378,17 +378,17 @@ func_0200ecd4 kind:function(arm,size=0x14) addr:0x0200ecd4
 func_0200ece8 kind:function(arm,size=0x28) addr:0x0200ece8
 func_0200ed10 kind:function(arm,size=0x1c) addr:0x0200ed10
 func_0200ed2c kind:function(arm,size=0x1c) addr:0x0200ed2c
-func_0200ed48 kind:function(arm,size=0x10) addr:0x0200ed48
-func_0200ed58 kind:function(arm,size=0xb0) addr:0x0200ed58
-func_0200ee08 kind:function(arm,size=0x54) addr:0x0200ee08
-func_0200ee5c kind:function(arm,size=0x14) addr:0x0200ee5c
-func_0200ee70 kind:function(arm,size=0xac) addr:0x0200ee70
-func_0200ef1c kind:function(arm,size=0x5c) addr:0x0200ef1c
-func_0200ef78 kind:function(arm,size=0x18) addr:0x0200ef78
-func_0200ef90 kind:function(arm,size=0xe8) addr:0x0200ef90
-func_0200f078 kind:function(arm,size=0x4c) addr:0x0200f078
-func_0200f0c4 kind:function(arm,size=0x40) addr:0x0200f0c4
-func_0200f104 kind:function(arm,size=0x30) addr:0x0200f104
+MiniTask_Alloc kind:function(arm,size=0x10) addr:0x0200ed48
+MiniTask_Recycle kind:function(arm,size=0xb0) addr:0x0200ed58
+MiniTask_Insert kind:function(arm,size=0x54) addr:0x0200ee08
+MiniTask_ClearLists kind:function(arm,size=0x14) addr:0x0200ee5c
+MiniTask_InitPool kind:function(arm,size=0xac) addr:0x0200ee70
+MiniTask_CleanupAll kind:function(arm,size=0x5c) addr:0x0200ef1c
+MiniTask_UpdatePool kind:function(arm,size=0x18) addr:0x0200ef78
+MiniTask_ProcessPending kind:function(arm,size=0xe8) addr:0x0200ef90
+MiniTask_UpdateActive kind:function(arm,size=0x4c) addr:0x0200f078
+MiniTask_GetById kind:function(arm,size=0x40) addr:0x0200f0c4
+MiniTask_GetByHandle kind:function(arm,size=0x30) addr:0x0200f104
 EasyTask_DummyUpdate kind:function(arm,size=0x8) addr:0x0200f134 local
 EasyTask_RecycleTask kind:function(arm,size=0xbc) addr:0x0200f13c local
 EasyTask_AllocateTask kind:function(arm,size=0x94) addr:0x0200f1f8 local
@@ -407,12 +407,12 @@ EasyTask_ValidateTaskId kind:function(arm,size=0x2c) addr:0x0200f758
 EasyTask_GetTaskByIdUnchecked kind:function(arm,size=0x44) addr:0x0200f784 local
 EasyTask_GetTaskById kind:function(arm,size=0x24) addr:0x0200f7c8
 EasyTask_GetTaskData kind:function(arm,size=0x1c) addr:0x0200f7ec
-func_0200f808 kind:function(arm,size=0x38) addr:0x0200f808
-func_0200f840 kind:function(arm,size=0x1c) addr:0x0200f840
-func_0200f85c kind:function(arm,size=0x38) addr:0x0200f85c
-func_0200f894 kind:function(arm,size=0x20) addr:0x0200f894
-func_0200f8b4 kind:function(arm,size=0x24) addr:0x0200f8b4
-func_0200f8d8 kind:function(arm,size=0x10) addr:0x0200f8d8
+func_0200f86c kind:function(arm,size=0x38) addr:0x0200f808
+func_0200f8a4 kind:function(arm,size=0x1c) addr:0x0200f840
+func_0200f8c0 kind:function(arm,size=0x38) addr:0x0200f85c
+func_0200f8f8 kind:function(arm,size=0x20) addr:0x0200f894
+func_0200f918 kind:function(arm,size=0x24) addr:0x0200f8b4
+func_0200f93c kind:function(arm,size=0x10) addr:0x0200f8d8
 func_0200f8e8 kind:function(arm,size=0x14) addr:0x0200f8e8
 func_0200f8fc kind:function(arm,size=0x80) addr:0x0200f8fc
 func_0200f97c kind:function(arm,size=0x30) addr:0x0200f97c
@@ -469,10 +469,10 @@ func_02011d94 kind:function(arm,size=0x60) addr:0x02011d94
 func_02011df4 kind:function(arm,size=0x3c) addr:0x02011df4
 func_02011e30 kind:function(arm,size=0x38) addr:0x02011e30
 func_02011e68 kind:function(arm,size=0x34) addr:0x02011e68
-func_02011e9c kind:function(arm,size=0x44) addr:0x02011e9c
-func_02011ee0 kind:function(arm,size=0xa0) addr:0x02011ee0
-func_02011f80 kind:function(arm,size=0x28) addr:0x02011f80
-func_02011fa8 kind:function(arm,size=0x20) addr:0x02011fa8
+DbgLog_Reset kind:function(arm,size=0x44) addr:0x02011e9c
+DbgLog_Print kind:function(arm,size=0xa0) addr:0x02011ee0
+DbgLog_GetEntry kind:function(arm,size=0x28) addr:0x02011f80
+DbgLog_Dump kind:function(arm,size=0x20) addr:0x02011fa8
 ADXB_SetAhxInSj kind:function(arm,size=0x24) addr:0x02011fc8
 ADXB_SetAhxDecSmpl kind:function(arm,size=0x48) addr:0x02011fec
 ADXB_ExecOneAhx kind:function(arm,size=0x18) addr:0x02012034
@@ -2845,29 +2845,28 @@ _ExitProcess kind:function(arm,size=0xc) addr:0x02059488
 @EX@_Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo kind:data(any) addr:0x020599ec
 @EX@_Z16__SkipUnwindInfoPc kind:data(any) addr:0x020599f8
 @EX@_ExitProcess kind:data(any) addr:0x02059a04 local
-data_02059a10 kind:data(any) addr:0x02059a10
-data_02059a1c kind:data(any) addr:0x02059a1c
-data_02059a28 kind:data(any) addr:0x02059a28
-data_02059a4c kind:data(any) addr:0x02059a4c
-data_02059a8c kind:data(any) addr:0x02059a8c
-data_02059aec kind:data(any) addr:0x02059aec
-data_02059cec kind:data(any) addr:0x02059cec
-data_02059eec kind:data(any) addr:0x02059eec
-data_0205a0f8 kind:data(any) addr:0x0205a0f8
-data_0205a104 kind:data(any) addr:0x0205a104
-data_0205a110 kind:data(any) addr:0x0205a110
-data_0205a118 kind:data(any) addr:0x0205a118
-data_0205a124 kind:data(any) addr:0x0205a124
-data_0205a130 kind:data(any) addr:0x0205a130
-data_0205a13c kind:data(any) addr:0x0205a13c
-data_0205a160 kind:data(any) addr:0x0205a160
-data_0205a1a0 kind:data(any) addr:0x0205a1a0
-data_0205a220 kind:data(any) addr:0x0205a220
+data_02059384 kind:data(any) addr:0x02059a10
+data_02059390 kind:data(any) addr:0x02059a1c
+data_0205939c kind:data(any) addr:0x02059a28
+data_020593c0 kind:data(any) addr:0x02059a4c
+data_02059400 kind:data(any) addr:0x02059a8c
+data_02059460 kind:data(any) addr:0x02059aec
+data_02059660 kind:data(any) addr:0x02059cec
+data_02059860 kind:data(any) addr:0x02059eec
+data_02059a6c kind:data(any) addr:0x0205a0f8
+data_02059a78 kind:data(any) addr:0x0205a104
+data_02059a84 kind:data(any) addr:0x0205a110
+data_02059a8c kind:data(any) addr:0x0205a118
+data_02059a98 kind:data(any) addr:0x0205a124
+data_02059aa4 kind:data(any) addr:0x0205a130
+data_02059ab0 kind:data(any) addr:0x0205a13c
+data_02059ad4 kind:data(any) addr:0x0205a160
+data_02059b14 kind:data(any) addr:0x0205a1a0
+data_02059b94 kind:data(any) addr:0x0205a220
 memLabels kind:data(any) addr:0x0205a3a0
-data_0205a3a8 kind:data(any) addr:0x0205a3a8
-data_0205a3b0 kind:data(any) addr:0x0205a3b0
-data_0205a7b0 kind:data(any) addr:0x0205a7b0
-data_0205a7b4 kind:data(any) addr:0x0205a7b4
+data_02059d1c kind:data(any) addr:0x0205a3a8
+data_02059d24 kind:data(any) addr:0x0205a3b0
+data_0205a124 kind:data(any) addr:0x0205a7b0
 RepeatButtons kind:data(any) addr:0x0205afb4 local
 charValidityTable kind:data(any) addr:0x0205afe8 local
 DefaultFlags kind:data(any) addr:0x0205b3e8
@@ -2877,9 +2876,9 @@ data_0205b410 kind:data(any) addr:0x0205b410
 data_0205b428 kind:data(any) addr:0x0205b428
 data_0205b440 kind:data(any) addr:0x0205b440
 data_0205b458 kind:data(any) addr:0x0205b458
-data_0205b484 kind:data(any) addr:0x0205b484
-data_0205b48c kind:data(any) addr:0x0205b48c
-data_0205b4b0 kind:data(any) addr:0x0205b4b0
+data_0205adf8 kind:data(any) addr:0x0205b484
+data_0205ae00 kind:data(any) addr:0x0205b48c
+data_0205ae24 kind:data(any) addr:0x0205b4b0
 data_0205b4f0 kind:data(any) addr:0x0205b4f0
 data_0205b530 kind:data(any) addr:0x0205b530
 data_0205b580 kind:data(any) addr:0x0205b580
@@ -2955,8 +2954,7 @@ data_0205ea86 kind:data(any) addr:0x0205ea86
 data_0205ea87 kind:data(any) addr:0x0205ea87
 data_0205eaa8 kind:data(any) addr:0x0205eaa8
 data_0205eab8 kind:data(any) addr:0x0205eab8
-FX_SinCosTable_ kind:data(any) addr:0x0205eb6c
-data_02060070 kind:data(any) addr:0x02060070
+FX_SinCosTable_ kind:data(short[8192]) addr:0x0205eb6c
 AtanTable kind:data(any) addr:0x02062b6c local
 data_02062c70 kind:data(any) addr:0x02062c70
 data_02062c80 kind:data(any) addr:0x02062c80
@@ -3003,9 +3001,9 @@ data_02063da8 kind:data(any) addr:0x02063da8
 taskName$38 kind:data(any) addr:0x02063dc8 local
 @88 kind:data(any) addr:0x02063dcc local
 @398 kind:data(any) addr:0x02063dd4 local
-data_02063de4 kind:data(any) addr:0x02063de4
-data_02063df8 kind:data(any) addr:0x02063df8
-data_02063dfc kind:data(any) addr:0x02063dfc
+data_02063844 kind:data(any) addr:0x02063de4
+sDbgLogFullMsg kind:data(any) addr:0x02063df8
+data_0206385c kind:data(any) addr:0x02063dfc
 data_02063e0c kind:data(any) addr:0x02063e0c
 data_02063e2c kind:data(any) addr:0x02063e2c
 data_02063e50 kind:data(any) addr:0x02063e50
@@ -3535,7 +3533,7 @@ data_020671e4 kind:data(any) addr:0x020671e4
 data_0206720c kind:data(any) addr:0x0206720c
 data_02067234 kind:data(any) addr:0x02067234
 _ZSt8thandler kind:data(any) addr:0x02067264 local
-data_0206726c kind:data(any) addr:0x0206726c
+ARM9_DATA_END kind:data(any) addr:0x0206726c
 SystemStatusFlags kind:bss addr:0x02067280
 SysControl kind:bss addr:0x02067284
 data_0206728c kind:bss addr:0x0206728c
@@ -3615,12 +3613,9 @@ g_BgResourceManagers kind:bss addr:0x0206bc24
 g_PaletteManagers kind:bss addr:0x0206bc2c
 g_ObjResourceManagers kind:bss addr:0x0206bc38
 ActiveResourceManager kind:bss addr:0x0206bc44 local
-data_0206bc48 kind:bss addr:0x0206bc48
+data_0206b3e8 kind:bss addr:0x0206bc48
 g_SpriteFrameInfo kind:bss addr:0x0206bc68
-data_0206bc7c kind:bss addr:0x0206bc7c
-data_0206bc8c kind:bss addr:0x0206bc8c
-data_0206bc90 kind:bss addr:0x0206bc90
-data_0206c090 kind:bss addr:0x0206c090
+sDbgLog kind:bss(size=0x438) addr:0x0206bc7c local
 ahxtermsupplyfunc kind:bss addr:0x0206c0b4
 data_0206c0c4 kind:bss addr:0x0206c0c4
 adxb_obj kind:bss addr:0x0206c0e0
@@ -3920,12 +3915,7 @@ data_0207e49a kind:bss addr:0x0207e49a
 data_0207e49c kind:bss addr:0x0207e49c
 data_0207e4a0 kind:bss addr:0x0207e4a0
 data_0207e4bc kind:bss addr:0x0207e4bc
-IRQCallbackInfo kind:bss addr:0x0207e4dc
-data_0207e4e0 kind:bss addr:0x0207e4e0
-data_0207e4e4 kind:bss addr:0x0207e4e4
-data_0207e50c kind:bss addr:0x0207e50c
-data_0207e510 kind:bss addr:0x0207e510
-data_0207e514 kind:bss addr:0x0207e514
+IRQCallbackInfo kind:bss(size=0x60) addr:0x0207e4dc
 data_0207e53c kind:bss addr:0x0207e53c
 ThreadSwitchCallback kind:bss addr:0x0207e540
 ThreadInfo kind:bss addr:0x0207e564
@@ -3954,7 +3944,6 @@ data_0207ebe0 kind:bss addr:0x0207ebe0
 data_0207f900 kind:bss addr:0x0207f900
 data_02080030 kind:bss addr:0x02080030
 data_0208003c kind:bss addr:0x0208003c
-data_02080070 kind:bss addr:0x02080070
 data_02080206 kind:bss addr:0x02080206
 data_020803c8 kind:bss addr:0x020803c8
 data_020803e0 kind:bss addr:0x020803e0

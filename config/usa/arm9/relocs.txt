@@ -246,7 +246,7 @@ from:0x020021e8 kind:arm_call to:0x0203b270 module:main
 from:0x0200220c kind:arm_call to:0x02001c74 module:main
 from:0x02002230 kind:arm_call to:0x02001ce0 module:main
 from:0x02002244 kind:arm_call to:0x02001d54 module:main
-from:0x0200224c kind:load to:0x0205a128 module:main
+from:0x0200224c kind:load to:0x0205a124 add:0x4 module:main
 from:0x02002250 kind:load to:0x02059d24 module:main
 from:0x020022b4 kind:arm_call to:0x0203b270 module:main
 from:0x020022d0 kind:arm_call to:0x0203b270 module:main
@@ -255,28 +255,28 @@ from:0x02002310 kind:arm_call to:0x02001ce0 module:main
 from:0x02002324 kind:arm_call to:0x02001d54 module:main
 from:0x0200234c kind:arm_call to:0x02002180 module:main
 from:0x02002384 kind:arm_call to:0x02002180 module:main
-from:0x02002390 kind:load to:0x0205a128 module:main
+from:0x02002390 kind:load to:0x0205a124 add:0x4 module:main
 from:0x02002394 kind:load to:0x02059d24 module:main
 from:0x020023e8 kind:arm_call to:0x02001dc4 module:main
 from:0x02002410 kind:arm_call to:0x02002180 module:main
 from:0x02002448 kind:arm_call to:0x02002180 module:main
 from:0x02002454 kind:load to:0x02059d24 module:main
-from:0x02002458 kind:load to:0x0205a128 module:main
+from:0x02002458 kind:load to:0x0205a124 add:0x4 module:main
 from:0x020024ac kind:arm_call to:0x02001e30 module:main
 from:0x020024d4 kind:arm_call to:0x02002180 module:main
 from:0x0200250c kind:arm_call to:0x02002180 module:main
 from:0x02002518 kind:load to:0x02059d24 module:main
-from:0x0200251c kind:load to:0x0205a128 module:main
+from:0x0200251c kind:load to:0x0205a124 add:0x4 module:main
 from:0x02002570 kind:arm_call to:0x02001f34 module:main
 from:0x02002598 kind:arm_call to:0x02002180 module:main
 from:0x020025d0 kind:arm_call to:0x02002180 module:main
 from:0x020025dc kind:load to:0x02059d24 module:main
-from:0x020025e0 kind:load to:0x0205a128 module:main
+from:0x020025e0 kind:load to:0x0205a124 add:0x4 module:main
 from:0x02002634 kind:arm_call to:0x0200204c module:main
 from:0x0200265c kind:arm_call to:0x02002180 module:main
 from:0x02002694 kind:arm_call to:0x02002180 module:main
 from:0x020026a0 kind:load to:0x02059d24 module:main
-from:0x020026a4 kind:load to:0x0205a128 module:main
+from:0x020026a4 kind:load to:0x0205a124 add:0x4 module:main
 from:0x02002704 kind:load to:0x020676ec module:main
 from:0x02002708 kind:load to:0x02059400 module:main
 from:0x02002818 kind:arm_call to:0x020026a8 module:main
@@ -405,7 +405,7 @@ from:0x02004504 kind:arm_call to:0x0200161c module:main
 from:0x02004510 kind:arm_call to:0x02001714 module:main
 from:0x02004530 kind:load to:0x0206a8a0 module:main
 from:0x02004534 kind:load to:0x0206a8a0 add:0xf4 module:main
-from:0x02004538 kind:load to:0x0205a128 module:main
+from:0x02004538 kind:load to:0x0205a124 add:0x4 module:main
 from:0x02004614 kind:load to:0x02059d14 module:main
 from:0x020048bc kind:arm_call to:0x0200453c module:main
 from:0x02004988 kind:load to:0x02063744 module:main
@@ -843,7 +843,7 @@ from:0x0200a490 kind:arm_call to:0x0200a484 module:main
 from:0x0200a498 kind:arm_call to:0x0200a484 module:main
 from:0x0200a4a0 kind:arm_call to:0x0200a484 module:main
 from:0x0200a53c kind:load to:0x0205ad64 module:main
-from:0x0200a540 kind:load to:0x0205a128 module:main
+from:0x0200a540 kind:load to:0x0205a124 add:0x4 module:main
 from:0x0200a608 kind:arm_call to:0x0200a128 module:main
 from:0x0200a638 kind:arm_call to:0x020364f0 module:main
 from:0x0200a650 kind:arm_call to:0x02036540 module:main
@@ -885,7 +885,7 @@ from:0x0200b08c kind:arm_call to:0x0200a590 module:main
 from:0x0200b114 kind:arm_call to:0x02002180 module:main
 from:0x0200b158 kind:arm_call to:0x02002180 module:main
 from:0x0200b18c kind:load to:0x02059d24 module:main
-from:0x0200b194 kind:load to:0x0205a128 module:main
+from:0x0200b194 kind:load to:0x0205a124 add:0x4 module:main
 from:0x0200b208 kind:arm_call to:0x02002254 module:main
 from:0x0200b264 kind:arm_call to:0x02002254 module:main
 from:0x0200b30c kind:arm_call to:0x02002398 module:main
@@ -903,7 +903,7 @@ from:0x0200b730 kind:arm_call to:0x02004ce8 module:main
 from:0x0200b75c kind:arm_call to:0x02002180 module:main
 from:0x0200b77c kind:arm_call to:0x02001b44 module:main
 from:0x0200b7a8 kind:load to:0x02059d24 module:main
-from:0x0200b7b0 kind:load to:0x0205a128 module:main
+from:0x0200b7b0 kind:load to:0x0205a124 add:0x4 module:main
 from:0x0200b7b4 kind:load to:0x0206a9bc module:main
 from:0x0200b814 kind:arm_call to:0x02004ce8 module:main
 from:0x0200b848 kind:arm_call to:0x02002254 module:main
@@ -944,7 +944,7 @@ from:0x0200bf58 kind:load to:0x0205ad84 module:main
 from:0x0200bf5c kind:load to:0x0205ad6c module:main
 from:0x0200bf84 kind:arm_call to:0x0200be3c module:main
 from:0x0200bfa0 kind:arm_call to:0x0200be3c module:main
-from:0x0200c0a0 kind:load to:0x0205a128 module:main
+from:0x0200c0a0 kind:load to:0x0205a124 add:0x4 module:main
 from:0x0200c17c kind:arm_call to:0x0200bfd8 module:main
 from:0x0200c18c kind:arm_call to:0x0200c0a4 module:main
 from:0x0200c23c kind:arm_call to:0x0200a488 module:main
@@ -1021,7 +1021,7 @@ from:0x0200d1d0 kind:load to:0x0206b3d8 module:main
 from:0x0200d1d4 kind:load to:0x0206b3cc module:main
 from:0x0200d230 kind:arm_call to:0x0200d858 module:main
 from:0x0200d23c kind:load to:0x0206b3e8 module:main
-from:0x0200d240 kind:load to:0x0205a128 module:main
+from:0x0200d240 kind:load to:0x0205a124 add:0x4 module:main
 from:0x0200d29c kind:arm_call to:0x0200d1d8 module:main
 from:0x0200d2b4 kind:arm_call to:0x0200d858 module:main
 from:0x0200d32c kind:load to:0x0206aa80 add:0x64 module:main
@@ -1040,7 +1040,7 @@ from:0x0200d848 kind:load to:0x0206aa80 add:0x154 module:main
 from:0x0200d84c kind:load to:0x0206aa80 add:0x158 module:main
 from:0x0200d850 kind:load to:0x0206aa80 add:0x84 module:main
 from:0x0200d854 kind:load to:0x0206aa80 module:main
-from:0x0200d894 kind:load to:0x0205a128 module:main
+from:0x0200d894 kind:load to:0x0205a124 add:0x4 module:main
 from:0x0200d904 kind:load to:0x0203b3c0 module:main
 from:0x0200d908 kind:load to:0x0206b3e8 module:main
 from:0x0200d930 kind:arm_call to:0x0200d64c module:main

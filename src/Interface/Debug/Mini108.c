@@ -1,5 +1,6 @@
 #include "Interface/Debug/Mini108.h"
 #include "Display.h"
+#include "Engine/ColorTables.h"
 #include "Engine/Core/Interrupts.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/Core/OamMgr.h"
@@ -317,8 +318,8 @@ void func_ov000_020825c0(void) {
     OamMgr_InitEngine(0, DISPLAY_SUB);
     MI_CpuFill(0, 0x6800000, 0xa4000);
     OamMgr_ResetAndCommit();
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, &data_0205a128, 0, 0x200, 1);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, &data_0205a128, 0, 0x200, 1);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200, 1);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200, 1);
 }
 
 void Mini108_RegisterVBlank(void) {
