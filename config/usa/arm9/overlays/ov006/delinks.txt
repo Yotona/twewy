@@ -12,6 +12,7 @@ src/Battle/Partner/Beat/BtlPlayer03.c:
     .data       start:0x020f0e40 end:0x020f0e50
 
 src/Battle/Partner/Beat/BtlEff_Board.c:
+    complete
     .text       start:0x020e9e7c end:0x020ea160
     .rodata     start:0x020f0a2c end:0x020f0a78
     .data       start:0x020f0e50 end:0x020f0e64
@@ -27,6 +28,7 @@ src/Battle/Partner/Beat/BtlCard_Suit.c:
     .data       start:0x020f0e74 end:0x020f0e88
 
 src/Battle/Partner/Beat/BtlFeat20.c:
+    complete
     .text       start:0x020eb620 end:0x020ebf00
     .rodata     start:0x020f0ac0 end:0x020f0b04
     .data       start:0x020f0e88 end:0x020f0eb8

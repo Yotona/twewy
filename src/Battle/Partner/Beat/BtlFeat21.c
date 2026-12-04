@@ -229,9 +229,16 @@ s32 func_ov006_020ec95c(BtlFeat21* feat) {
     feat->subPalette = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], paletteData, 0, 0, 3);
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], feat->subPalette);
 
-    void* charData2    = Data_GetPackEntryData(feat->backgroundPack, 1);
-    void* screenData2  = Data_GetPackEntryData(feat->backgroundPack, 2);
-    void* paletteData2 = Data_GetPackEntryData(feat->palettePack, 5);
+    void* charData2   = Data_GetPackEntryData(feat->backgroundPack, 1);
+    void* screenData2 = Data_GetPackEntryData(feat->backgroundPack, 2);
+    Data* palettePack = feat->palettePack;
+    void* paletteData2;
+    if (palettePack == NULL) {
+        paletteData2 = NULL;
+    } else {
+        PackEntry* entries = (PackEntry*)((u8*)palettePack->buffer + sizeof(PackHeader));
+        paletteData2       = (u8*)entries + entries[5].offset;
+    }
 
     feat->mainBackdropCharacters =
         BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], charData2,

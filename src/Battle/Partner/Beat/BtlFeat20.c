@@ -293,9 +293,15 @@ void func_ov006_020eb9e0(BtlFeat20* feat) {
     feat->mainPalette = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], srcPalette, 0, 0, 1);
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
 
-    srcChar    = Data_GetPackEntryData(feat->bgPack, 1);
-    srcScreen  = Data_GetPackEntryData(feat->bgPack, 2);
-    srcPalette = Data_GetPackEntryData(feat->palettePack, 1);
+    srcChar           = Data_GetPackEntryData(feat->bgPack, 1);
+    srcScreen         = Data_GetPackEntryData(feat->bgPack, 2);
+    Data* palettePack = feat->palettePack;
+    if (palettePack == NULL) {
+        srcPalette = NULL;
+    } else {
+        PackEntry* entries = (PackEntry*)((u8*)palettePack->buffer + sizeof(PackHeader));
+        srcPalette         = (u8*)entries + entries[1].offset;
+    }
 
     feat->subChar =
         BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], srcChar,

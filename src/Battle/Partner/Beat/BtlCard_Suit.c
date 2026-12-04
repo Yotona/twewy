@@ -266,8 +266,9 @@ void func_ov006_020eaba8(BeatCardManager* mgr, s32 frames) {
     if (entry == NULL) {
         return;
     }
+    u16 duration = frames;
     do {
-        func_020265d4(&entry->x, entry->sortKey, frames);
+        func_020265d4(&entry->x, entry->sortKey, duration);
         entry = BtlList_GetNext(&entry->node);
     } while (entry != NULL);
 }
@@ -474,7 +475,11 @@ void func_ov006_020eafa4(CardEffect* effect, BeatCardManager* mgr) {
             break;
 
         case 3:
+#ifdef REGION_JP
+            if (gBattle->state == BATTLE_STATE_FIGHT) {
+#else
             if (!(gBattle->flags & BATTLE_FLAG_UNK_14)) {
+#endif
                 effect->x += mgr->delay;
                 effect->y -= mgr->delay;
                 if (func_ov006_020ea918(mgr, effect->x) != 0) {

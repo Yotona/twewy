@@ -185,7 +185,7 @@ void func_ov006_020e73b8(BattleSprite* sprite, s32 anim, s32 variant, s32 posX, 
         func_ov006_020e737c(sprite, func_ov006_020e7360(anim, variant), posX, posY);
         return;
     }
-    func_ov006_020e737c(sprite, func_ov006_020e7360((u16)(anim << 14), variant), posX, posY);
+    func_ov006_020e737c(sprite, func_ov006_020e7360((u16)((u32)anim >> 2), variant), posX, posY);
     posX = (s16)(posX + spacing);
     func_ov006_020e737c(sprite, func_ov006_020e7360((u16)(anim % 4), variant), posX, posY);
 }

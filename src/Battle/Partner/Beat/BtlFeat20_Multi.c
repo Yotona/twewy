@@ -284,7 +284,10 @@ s32 func_ov006_020ec39c(TaskPool* pool, Task* task, void* args) {
         BtlSprite_Update(&multi->screens[0].sprite);
         BtlSprite_Update(&multi->screens[0].sprite);
     }
-    return !(BtlActSp00_Released == 1);
+    if (BtlActSp00_Released == 1) {
+        return 0;
+    }
+    return 1;
 }
 
 // Nonmatching: instruction schedule of the second affine-transform block
