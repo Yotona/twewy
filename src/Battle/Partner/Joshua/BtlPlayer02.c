@@ -3629,12 +3629,10 @@ void func_ov005_020eb29c(s32 number, s32 x, s32 y) {
     EasyTask_CreateTask(&gBattle->commonPool, &data_ov005_020f0378, NULL, 0, NULL, &args);
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020eb2ec(BattleSprite* sprite, s32 arg1, s32 arg2) {
     BattleSpriteAnimation animation;
 
     BtlSprite_InitAnim(&animation.anim, 1, &Iden_BtlCmd);
-    animation.animTable       = data_ov005_020f03b0;
     animation.anim.unk_18     = 2;
     animation.anim.packIndex  = 3;
     animation.anim.bits_10_11 = 1;
@@ -3644,8 +3642,9 @@ void func_ov005_020eb2ec(BattleSprite* sprite, s32 arg1, s32 arg2) {
     animation.anim.unk_28     = (s16)data_ov005_020f03b0[arg1].animDataIndex;
     animation.anim.unk_20     = 7;
     animation.anim.animIndex  = data_ov005_020f03b0[arg1].animIndex + 1;
+    animation.animTable       = data_ov005_020f03b0;
     BtlSprite_Load(sprite, &animation);
-    BtlSprite_SetPriority((BattleSprite*)sprite, 0);
+    BtlSprite_SetPriority(sprite, 0);
 }
 
 void func_ov005_020eb3b0(BtlNumberCardMgr* mgr, s16 arg1, s16 arg2, s16 arg3) {
