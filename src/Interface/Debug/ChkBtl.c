@@ -728,8 +728,6 @@ void func_ov027_020e8148(ChkBtlBattleState* state) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e8184(ChkBtlBattleState* state) {
-    OverlayTag tag;
-
     s32                  var_r5;
     s32                  var_r7;
     BattleDebugSettings* settings;
@@ -772,16 +770,23 @@ void func_ov027_020e8184(ChkBtlBattleState* state) {
             var_r7 += 1;
         } while (var_r7 < 0x10);
         gSaveData.unk_3138 = BtlDebug_GetSetting(6);
-        switch (state->common.releasedAction) { /* irregular */
-            case 0:
+        switch (state->common.releasedAction) {
+            case 0: {
+                OverlayTag tag;
                 MainOvlDisp_ReplaceTop(&tag, 0x2B, (void*)ProcessOverlay_MenuBadge, NULL, PROCESS_STAGE_INIT);
                 return;
-            case 1:
+            }
+            case 1: {
+                OverlayTag tag;
                 MainOvlDisp_ReplaceTop(&tag, 0x1B, (void*)func_ov027_020e9670, NULL, PROCESS_STAGE_INIT);
                 return;
-            default:
+            }
+            case 5:
+            default: {
+                OverlayTag tag;
                 MainOvlDisp_ReplaceTop(&tag, 3, (void*)ProcessOverlay_Battle, NULL, PROCESS_STAGE_INIT);
                 return;
+            }
         }
     } else {
         if (!(InputStatus.buttonState.pressedButtons & 4)) {

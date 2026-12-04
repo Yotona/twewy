@@ -607,7 +607,7 @@ s32            func_ov005_020ea078(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea0fc(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea194(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea1bc(TaskPool*, Task*, void*, s32);
-void           func_ov005_020ea204(BattleEnemyActor* enemy, u32 arg1, u32 arg2, s16 arg3);
+void           func_ov005_020ea204(BattleEnemyActor* enemy, u32 group, s32 variant, s16 attackParam);
 void           func_ov005_020ea33c(void);
 void           func_ov005_020ea3fc(BtlArmLaser* arg0);
 s32            func_ov005_020ea460(TaskPool* arg0, Task* arg1, void* arg2);
@@ -2496,14 +2496,14 @@ void func_ov005_020e933c(BtlArmLockOnMarker* marker, s16 arg1) {
                 return;
             }
             do {
-                func_ov005_020ea204(marker->target, 0U, (u32)(s16)var_r6, var_r8);
+                func_ov005_020ea204(marker->target, 0U, (s16)var_r6, var_r8);
                 var_r5 += 1;
                 var_r8 += 0x10;
                 var_r6 += 1;
             } while (var_r5 < (s32)var_r7);
             return;
         case 1:
-            func_ov005_020ea204(marker->target, 1U, (u32)(s16)RNG_Next(2U), var_r8);
+            func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), var_r8);
             return;
         case 2:
             func_ov005_020ea204(marker->target, 2U, 0U, var_r8);
@@ -2515,16 +2515,16 @@ void func_ov005_020e933c(BtlArmLockOnMarker* marker, s16 arg1) {
             func_ov005_020ea204(marker->target, 4U, 0U, var_r8);
             return;
         case 5:
-            func_ov005_020ea204(marker->target, 0U, (u32)(s16)RNG_Next(3U), var_r8);
-            func_ov005_020ea204(marker->target, 1U, (u32)(s16)RNG_Next(2U), (s16)(var_r8 + 0x10));
+            func_ov005_020ea204(marker->target, 0U, (s16)RNG_Next(3U), var_r8);
+            func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), (s16)(var_r8 + 0x10));
             return;
         case 6:
             temp_r0_2 = (s16)RNG_Next(2U);
-            func_ov005_020ea204(marker->target, 1U, (u32)temp_r0_2, var_r8);
-            func_ov005_020ea204(marker->target, 1U, (u32)(s16)(temp_r0_2 + 1), (s16)(var_r8 + 0x10));
+            func_ov005_020ea204(marker->target, 1U, temp_r0_2, var_r8);
+            func_ov005_020ea204(marker->target, 1U, (s16)(temp_r0_2 + 1), (s16)(var_r8 + 0x10));
             return;
         case 7:
-            func_ov005_020ea204(marker->target, 1U, (u32)(s16)RNG_Next(2U), var_r8);
+            func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), var_r8);
             func_ov005_020ea204(marker->target, 2U, 0U, (s16)(var_r8 + 0x10));
             return;
     }
@@ -2627,8 +2627,6 @@ void func_ov005_020e9750(BtlArmLockOn* arg0) {
         *temp_r1 = 0;
     }
     switch (temp_r2) {
-        default:
-            return;
         case 3:
             arg0->step  = func_ov005_020e9a18;
             arg0->phase = 0;
@@ -2654,6 +2652,8 @@ void func_ov005_020e9750(BtlArmLockOn* arg0) {
             arg0->step  = func_ov005_020e9934;
             arg0->phase = 0;
             arg0->timer = 0;
+            return;
+        default:
             return;
     }
 }
@@ -3048,17 +3048,12 @@ s32 func_ov005_020ea1bc(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
 }
 
 // Nonmatching: Instruction matching remains.
-void func_ov005_020ea204(BattleEnemyActor* enemy, u32 arg1, u32 arg2, s16 arg3) {
+void func_ov005_020ea204(BattleEnemyActor* enemy, u32 group, s32 variant, s16 attackParam) {
     BtlArmObstacleArgs params;
-    s16                temp_r0;
-    s16                temp_r1_2;
-    u32                temp_r1;
+    s32                offsetX;
+    s32                offsetY;
 
-    switch (arg1) {
-        default:
-        case 0:
-            params.variant = arg2 % 3;
-            break;
+    switch (group) {
         case 4:
             params.variant = 7;
             break;
@@ -3069,39 +3064,38 @@ void func_ov005_020ea204(BattleEnemyActor* enemy, u32 arg1, u32 arg2, s16 arg3) 
             params.variant = 5;
             break;
         case 1:
-            temp_r1        = arg2 >> 0x1F;
-            params.variant = (s32)arg2 % 2 + 3;
+            params.variant = variant % 2 + 3;
+            break;
+        default:
+        case 0:
+            params.variant = variant % 3;
             break;
     }
-    params.attackParam = arg3;
+    params.attackParam = attackParam;
     params.owner       = enemy;
     params.engine      = 1;
-    params.position.x =
-        enemy->actor.position.x + (((0 - enemy->actor.radius) + RNG_Next((enemy->actor.radius * 2) + 1)) << 0xC);
-    temp_r0           = enemy->actor.radius;
-    temp_r1_2         = enemy->actor.radius;
-    params.position.y = enemy->actor.position.y + (((0 - ((temp_r1_2 / 2))) + RNG_Next((((temp_r0 / 2)) * 2) + 1)) << 0xC);
+    offsetX            = RNG_Next(enemy->actor.radius * 2 + 1);
+    offsetX -= enemy->actor.radius;
+    params.position.x = enemy->actor.position.x + offsetX * FX32_ONE;
+    offsetY           = RNG_Next((enemy->actor.radius / 2) * 2 + 1);
+    offsetY -= enemy->actor.radius / 2;
+    params.position.y = enemy->actor.position.y + offsetY * FX32_ONE;
     params.delay      = 0;
     EasyTask_CreateTask(&gBattle->subPool, &data_ov005_020f026c, NULL, 0, NULL, &params);
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020ea33c(void) {
     BtlArmObstacleArgs params;
-    s32                temp_r0;
-    s32                temp_r1;
 
     params.variant     = RNG_Next(2U) + 8;
     params.attackParam = 0;
     params.owner       = 0;
     params.delay       = 0;
     params.engine      = 1;
-    temp_r1            = gBattle->stages[1].width;
-    temp_r0            = temp_r1 >> 1;
     if (gBattle->partner->isFlipped == 0) {
-        params.position.x = (s32)(temp_r1 + ((u32)temp_r0 >> 0x1E)) >> 2;
+        params.position.x = gBattle->stages[1].width / 4;
     } else {
-        params.position.x = ((s32)(temp_r1 + ((u32)temp_r0 >> 0x1E)) >> 2) * 3;
+        params.position.x = (gBattle->stages[1].width / 4) * 3;
     }
     params.position.y = (gBattle->stages[1].height / 2);
     EasyTask_CreateTask(&gBattle->subPool, &data_ov005_020f026c, NULL, 0, NULL, &params);
@@ -3751,13 +3745,10 @@ void func_ov005_020eb4a4(BtlNumberCard* arg0) {
     }
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020eb5d0(BtlNumberCard* arg0) {
     u16 flags;
 
     switch (arg0->phase) {
-        default:
-            return;
         case 0:
             BtlSprite_SetAnimFromTable(&arg0->back, (u16)(arg0->variant + 0xA), 0);
             arg0->flags = (u16)(arg0->flags | NUMBER_CARD_SHOW_BACK);
@@ -3784,6 +3775,7 @@ void func_ov005_020eb5d0(BtlNumberCard* arg0) {
             arg0->phase = (s16)(arg0->phase + 1);
             return;
         case 3:
+        default:
             return;
     }
 }
@@ -4110,7 +4102,6 @@ s32 func_ov005_020ebf4c(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ec044(TaskPool* pool, Task* task, void* args) {
     s32        temp_r0;
     s32        temp_r2;
@@ -4122,32 +4113,8 @@ s32 func_ov005_020ec044(TaskPool* pool, Task* task, void* args) {
     }
     temp_r2      = feat->unk_2C + 0x6000;
     feat->unk_2C = temp_r2;
-    switch (g_DisplaySettings.engineState[0].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[0].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[0].bgOffsets[1].vOffset = temp_r2;
-    g_DisplaySettings.engineState[0].bgOffsets[1].hOffset = 0;
-    switch (g_DisplaySettings.engineState[1].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[1].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[1].bgOffsets[1].hOffset = 0;
-    g_DisplaySettings.engineState[1].bgOffsets[1].vOffset = feat->unk_2C;
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, temp_r2);
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, feat->unk_2C);
     do {
         temp_r0 = feat->states[feat->unk_BC](feat);
     } while (temp_r0 == 2);

@@ -635,8 +635,8 @@ from:0x020ec4d4 kind:load to:0x020e7658 module:overlay(3)
 from:0x020ec4d8 kind:load to:0x020f10c0 module:overlay(5)
 from:0x020ec4dc kind:load to:0x020f0d60 module:overlay(5)
 from:0x020ec4e0 kind:load to:0x020f0d88 module:overlay(5)
-from:0x020ec5c0 kind:load to:0x0206b344 module:main
-from:0x020ec5c4 kind:load to:0x0206b564 module:main
+from:0x020ec5c0 kind:load to:0x0206b2e0 add:0x64 module:main
+from:0x020ec5c4 kind:load to:0x0206b2e0 add:0x284 module:main
 from:0x020ec5e4 kind:arm_call to:0x02009fc8 module:main
 from:0x020ec5f4 kind:arm_call to:0x0200af88 module:main
 from:0x020ec604 kind:arm_call to:0x02009db8 module:main
