@@ -216,7 +216,7 @@ s32 func_ov006_020ed58c(TaskPool* pool, Task* task, void* args) {
         BtlSprite_SetAnim(&multi->state.sprite, (u16)entries[index].animIndex, 0);
     } else {
         BtlSprite_LoadDirect(multi->screen, &multi->state.sprite, &Iden_BtlSpecialBito, entries2[index].charDataIndex,
-                             entries2[index].animDataIndex, entries2[index].cellDataIndex, 1, (u16)entries2[index].animIndex);
+                             entries2[index].animDataIndex, entries2[index].cellDataIndex, 2, (u16)entries2[index].animIndex);
         BtlSprite_SetAnim(&multi->state.sprite, (u16)entries2[index].animIndex, 0);
     }
     BtlSprite_SetFlip(&multi->state.sprite, multiArgs->state.flip);
@@ -301,8 +301,8 @@ void func_ov006_020ed8fc(u16 screen, u16 row, u16 column, u16 frame) {
     fx32                 dx;
     fx32                 dy;
     fx32                 length;
-    s32                  deltaX;
     s32                  deltaY;
+    s32                  deltaX;
 
     pathsSub  = data_ov006_020f0c60;
     pathsMain = data_ov006_020f0cb0;
@@ -311,15 +311,15 @@ void func_ov006_020ed8fc(u16 screen, u16 row, u16 column, u16 frame) {
     if (screen == 0) {
         deltaX          = pathsMain[row][column].endX - pathsMain[row][column].startX;
         deltaY          = pathsMain[row][column].endY - pathsMain[row][column].startY;
-        args.state.flip = pathsMain[row][column].flip;
         args.state.posX = pathsMain[row][column].startX << 12;
         args.state.posY = pathsMain[row][column].startY << 12;
+        args.state.flip = pathsMain[row][column].flip;
     } else {
         deltaX          = pathsSub[row][column].endX - pathsSub[row][column].startX;
         deltaY          = pathsSub[row][column].endY - pathsSub[row][column].startY;
-        args.state.flip = pathsSub[row][column].flip;
         args.state.posX = pathsSub[row][column].startX << 12;
         args.state.posY = pathsSub[row][column].startY << 12;
+        args.state.flip = pathsSub[row][column].flip;
     }
 
     dx              = deltaX << 12;
