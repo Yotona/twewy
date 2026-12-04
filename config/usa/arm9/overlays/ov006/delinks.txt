@@ -18,6 +18,7 @@ src/Battle/Partner/Beat/BtlEff_Board.c:
     .data       start:0x020f0e50 end:0x020f0e64
 
 src/Battle/Partner/Beat/BtlCmd_Suit.c:
+    complete
     .text       start:0x020ea160 end:0x020ea6c0
     .rodata     start:0x020f0a78 end:0x020f0a94
     .data       start:0x020f0e64 end:0x020f0e74

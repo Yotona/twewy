@@ -205,8 +205,7 @@ s32 func_ov006_020ea4a8(TaskPool* pool, Task* task, void* args) {
     cmd->yVelocity  = 0;
     func_ov006_020ea160(&cmd->sprite, cmdArgs->animId * 2);
     cmd->tick  = cmdArgs->active ? func_ov006_020ea350 : func_ov006_020ea438;
-    cmd->phase = 0;
-    cmd->timer = 0;
+    cmd->timer = cmd->phase = 0;
     return 1;
 }
 
