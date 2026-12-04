@@ -2729,16 +2729,24 @@ void func_ov005_020e9a18(BtlArmLockOn* arg0) {
     switch (arg0->phase) {
         case 0:
             BtlSe_PlayAtSubX(0x175, gBattle->partner->position.x);
+#ifdef REGION_USA
             if (EasyFade_IsFading() == 0) {
                 EasyFade_FadeBothDisplays(FADER_SMOOTH, 0x10, 0x1000);
             }
+#else
+            EasyFade_FadeBothDisplays(FADER_SMOOTH, 0x10, 0x1000);
+#endif
             arg0->phase = (s16)(arg0->phase + 1);
             return;
         case 1:
             if (arg0->timer == 0) {
+#ifdef REGION_USA
                 if (EasyFade_IsFading() == 0) {
                     EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x800);
                 }
+#else
+                EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x800);
+#endif
                 func_ov005_020e90dc(arg0);
                 arg0->timer = (s16)(arg0->timer + 1);
             }
@@ -2831,6 +2839,9 @@ void func_ov005_020e9cc8(s32 facing) {
         return;
     }
     do {
+#ifdef REGION_JP
+        facing = gBattle->partner->isFlipped == 0 ? 1 : 0;
+#endif
         if (BtlMgr_IsTargetOnSide(var_r5, facing) != 0) {
             func_ov005_020e9c50(0x17, var_r5);
         }
@@ -3294,7 +3305,12 @@ void func_ov005_020eaa84(BtlArmElement* arg0) {
     var_r6  = BtlList_GetHead(&gBattle->enemiesSub);
     if (var_r6 != NULL) {
         do {
-            if (BtlMgr_IsTargetOnSide(var_r6, arg0->unk_308) != 0) {
+#ifdef REGION_USA
+            s32 facing = arg0->unk_308;
+#else
+            s32 facing = gBattle->partner->isFlipped == 0 ? 1 : 0;
+#endif
+            if (BtlMgr_IsTargetOnSide(var_r6, facing) != 0) {
                 BtlHit_AttackActor(&attack, &partner->baseArgs, &var_r6->actor, partner->position.x);
             }
             var_r6 = BtlList_GetNext(&var_r6->node);
@@ -3569,15 +3585,17 @@ s32 func_ov005_020eb1a4(TaskPool* pool, Task* task, void* args) {
     BtlCmdNum*        number;
 
     number = task->data;
+#ifdef REGION_USA
     if (gBattle->flags & (BATTLE_FLAG_SPECIAL | BATTLE_FLAG_FEAT)) {
         return 0;
     }
+#endif
     callback = number->state;
     if (callback != NULL) {
         callback(number);
     }
-    BtlSprite_Update((void*)((void*)&number->sprite));
-    return (number->unk_84);
+    BtlSprite_Update(&number->sprite);
+    return number->unk_84;
 }
 
 s32 func_ov005_020eb1f0(TaskPool* pool, Task* task, void* args) {
@@ -3600,6 +3618,12 @@ s32 func_ov005_020eb23c(TaskPool* pool, Task* task, void* args) {
 
 s32 func_ov005_020eb254(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
     TaskStages stages = data_ov005_020f0384;
+
+#ifdef REGION_JP
+    if (BtlMgr_IsStageFrozen(arg3)) {
+        return 1;
+    }
+#endif
     return stages.iter[arg3](pool, task, arg2);
 }
 

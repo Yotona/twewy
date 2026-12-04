@@ -1060,28 +1060,22 @@ void func_ov027_020e8be8(s32 index, s32 min, s32 max) {
     }
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e8c0c(void) {
-    s32 levelSlot;
-    s32 group;
-    s32 typeSlot;
-    s32 variantSlot;
+    s32 group       = 0;
+    s32 typeSlot    = 0;
+    s32 variantSlot = 1;
+    s32 levelSlot   = 2;
     u32 enemyType;
 
-    group       = 0;
-    typeSlot    = 0;
-    variantSlot = 1;
-    levelSlot   = 2;
-    do {
+    for (; group < 3; group++) {
         enemyType = BtlEnmMgr_GetCustomSlot(typeSlot);
         func_ov027_020e8be8(typeSlot, 0, 0x1F);
         func_ov027_020e8be8(variantSlot, 0, data_ov027_020e96c4[0].types[enemyType].variantCount - 1);
         func_ov027_020e8be8(levelSlot, 0, 0x32);
-        group += 1;
         typeSlot += 3;
         variantSlot += 3;
         levelSlot += 3;
-    } while (group < 3);
+    }
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
@@ -1187,9 +1181,19 @@ void func_ov027_020e8d2c(ChkBtlEnemyState* state) {
                             0xFU);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 SpriteFrameInfo* func_ov027_020e91b8(Sprite* sprite, s32 unused1, s32 arg2) {
-    Sprite_FrameInfoCallback(sprite, arg2);
+    switch (arg2) {
+        case SPRITE_FRAME_UPDATE:
+            g_SpriteFrameInfo.updateSteps = 1;
+            return &g_SpriteFrameInfo;
+        case SPRITE_FRAME_RENDER: {
+            SpriteFrameInfo* info = &g_SpriteFrameInfo;
+            Sprite_FillFrameInfo(info, sprite);
+            return info;
+        }
+        default:
+            return NULL;
+    }
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
