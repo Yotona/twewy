@@ -598,7 +598,7 @@ s32            func_ov005_020e9b78(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020e9bbc(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020e9bd0(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
 void           func_ov005_020e9c38(BtlArmObs* arg0, void (*arg1)(BtlArmObs*));
-void           func_ov005_020e9c50(s32 attackId, void* arg1);
+void           func_ov005_020e9c50(u16 attackId, void* arg1);
 void           func_ov005_020e9d28(BtlArmObs* arg0);
 void           func_ov005_020e9db0(BtlArmObs* arg0);
 void           func_ov005_020e9e58(BtlArmObs* arg0);
@@ -616,7 +616,7 @@ s32            func_ov005_020ea59c(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea628(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea648(TaskPool*, Task*, void*, s32);
 void           func_ov005_020ea690(void* arg0);
-void           func_ov005_020ea6d0(BtlArmAngel* arg0, s32 arg1, s32 arg2);
+void           func_ov005_020ea6d0(BattleSprite* sprite, u16 animation, s32 isLeft);
 void           func_ov005_020ea774(BtlArmAngel* arg0);
 s32            func_ov005_020ea82c(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea8b4(TaskPool* arg0, Task* arg1, void* arg2);
@@ -1657,11 +1657,14 @@ void func_ov005_020e7af0(void* arg0, s32 arg1) {
     func_ov005_020e78dc(arg0, (u32)var_r4);
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e7b58(void* arg0) {
     BtlPlayer02* player = arg0;
 
-    player->actor.isFlipped = BtlStage_ToScreenX(1, player->actor.position.x) < 0x80;
+    if (BtlStage_ToScreenX(1, player->actor.position.x) < 0x80) {
+        player->actor.isFlipped = 1;
+    } else {
+        player->actor.isFlipped = 0;
+    }
     if (gBattle->state == BATTLE_STATE_FIGHT) {
         player->step  = func_ov005_020e83c0;
         player->phase = 0;
@@ -2834,8 +2837,7 @@ void func_ov005_020e9c38(BtlArmObs* arg0, void (*arg1)(BtlArmObs*)) {
     arg0->unk_1AE = 0;
 }
 
-// Nonmatching: Instruction matching remains.
-void func_ov005_020e9c50(s32 attackId, void* arg1) {
+void func_ov005_020e9c50(u16 attackId, void* arg1) {
     BattleAttackInfo attack;
     BattleActor*     partner;
 
@@ -2914,7 +2916,7 @@ void func_ov005_020e9db0(BtlArmObs* arg0) {
                 facing = 0;
             }
             if (BtlMgr_IsTargetOnSide(arg0->owner, facing) != 0) {
-                func_ov005_020e9c50((s32)(arg0->unk_1A2), arg0->owner);
+                func_ov005_020e9c50(arg0->unk_1A2, arg0->owner);
             }
         }
     }
@@ -3194,27 +3196,26 @@ void func_ov005_020ea690(void* arg0) {
     EasyTask_CreateTask(&gBattle->commonPool, &data_ov005_020f0314, NULL, 0, NULL, (void*)arg0);
 }
 
-// Nonmatching: Instruction matching remains.
-void func_ov005_020ea6d0(BtlArmAngel* arg0, s32 arg1, s32 arg2) {
-    s32 var_r1;
-    s32 var_r4;
+void func_ov005_020ea6d0(BattleSprite* sprite, u16 animation, s32 isLeft) {
+    s32 flipped;
+    s32 screenX;
 
-    if (arg2 != 0) {
-        var_r4 = 0x40;
+    if (isLeft != 0) {
+        screenX = 0x40;
     } else {
-        var_r4 = 0xC0;
+        screenX = 0xC0;
     }
-    BtlSprite_LoadDirect(1, (void*)&arg0->sprites[0], (void*)&Iden_BtlPly02, 0x25, 0x27, 0x26, 0x2C, (u16)arg1);
-    BtlSprite_SetAnim((void*)&arg0->sprites[0], (u16)arg1, 1);
-    if (arg2 == 0) {
-        var_r1 = 1;
+    BtlSprite_LoadDirect(1, sprite, &Iden_BtlPly02, 0x25, 0x27, 0x26, 0x2C, animation);
+    BtlSprite_SetAnim(sprite, animation, 1);
+    if (isLeft == 0) {
+        flipped = 1;
     } else {
-        var_r1 = 0;
+        flipped = 0;
     }
-    BtlSprite_SetFlip((void*)&arg0->sprites[0], var_r1);
-    BtlSprite_SetPriority(&arg0->sprites[0], 0);
-    BtlSprite_SetPosition((void*)&arg0->sprites[0], var_r4, 0x60);
-    BtlSprite_SetSortKey(&arg0->sprites[0], 0);
+    BtlSprite_SetFlip(sprite, flipped);
+    BtlSprite_SetPriority(sprite, 0);
+    BtlSprite_SetPosition(sprite, screenX, 0x60);
+    BtlSprite_SetSortKey(sprite, 0);
 }
 
 // Nonmatching: Instruction matching remains.
@@ -3249,10 +3250,10 @@ s32 func_ov005_020ea82c(TaskPool* pool, Task* task, void* args) {
     angel->unk_180 = func_ov005_020ea774;
     angel->unk_184 = 0;
     angel->unk_186 = 0;
-    func_ov005_020ea6d0(angel, 0, 1);
-    func_ov005_020ea6d0((void*)&angel->sprites[1], 0, 0);
-    func_ov005_020ea6d0((void*)&angel->sprites[2], 1, 1);
-    func_ov005_020ea6d0((void*)&angel->sprites[3], 1, 0);
+    func_ov005_020ea6d0(&angel->sprites[0], 0, 1);
+    func_ov005_020ea6d0(&angel->sprites[1], 0, 0);
+    func_ov005_020ea6d0(&angel->sprites[2], 1, 1);
+    func_ov005_020ea6d0(&angel->sprites[3], 1, 0);
     BtlSe_Play(0x169);
     return 1;
 }
@@ -4481,14 +4482,9 @@ s32 func_ov005_020ecab4(BtlFeat10Obj* feat) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020ecae0(BtlFeat10Obj* feat) {
 
     switch (feat->params.variant) {
-        default:
-        case 4:
-            OS_WaitForever();
-            return;
         case 0:
         case 1:
         case 2:
@@ -4503,6 +4499,10 @@ void func_ov005_020ecae0(BtlFeat10Obj* feat) {
         case 8:
         case 9:
             BtlSe_PlayAtMainX(0x32, feat->params.x);
+            return;
+        default:
+        case 4:
+            OS_WaitForever();
             return;
     }
 }
@@ -4689,14 +4689,13 @@ s32 func_ov005_020ed098(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
     return stages.iter[arg3](pool, task, arg2);
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020ed0e0(u16 arg0, s32 arg1, s32 arg2) {
     BtlFeat10ObjParams params;
 
     params.x       = arg1;
-    params.mode    = arg2;
     params.variant = arg0;
     params.flipped = 0;
+    params.mode    = arg2;
     EasyTask_CreateTask(&gBattle->specialPool, &data_ov005_020f0688, NULL, 0, NULL, &params);
 }
 

@@ -1,3 +1,7 @@
+#ifdef REGION_JP
+    #define func_02010b84 func_02010b20
+#endif
+
 #include "Interface/Debug/ChkBtl.h"
 #include "Battle/Core/BtlDebug.h"
 #include "Battle/Core/BtlMgr.h"
@@ -472,17 +476,15 @@ void func_ov027_020e773c(ChkBtlBattleState* state) {
     BgText_Free(&state->text);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e7750(ChkBtlBattleState* state) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r1;
-    s32 temp_r1_2;
+    s32 topRow;
+    s32 nextRow;
     s32 temp_r2;
-    s32 temp_r4;
+    s32 oldCursorRow;
 
-    temp_r2 = state->common.topRow;
-    temp_r4 = state->common.selectedRow - temp_r2;
+    oldCursorRow = state->common.selectedRow;
+    temp_r2      = state->common.topRow;
+    oldCursorRow -= temp_r2;
     if (InputStatus.buttonState.holdButtons & 0x100) {
         state->common.topRow      = (s32)(temp_r2 + 0x11);
         state->common.selectedRow = (s32)(state->common.selectedRow + 0x11);
@@ -502,33 +504,33 @@ void func_ov027_020e7750(ChkBtlBattleState* state) {
         func_ov027_020e7588(state);
     }
     if (InputStatus.buttonState.holdButtons & PAD_KEY_UP) {
-        temp_r1                   = state->common.selectedRow - 1;
-        state->common.selectedRow = temp_r1;
-        if (temp_r1 < 0) {
+        nextRow                   = state->common.selectedRow - 1;
+        state->common.selectedRow = nextRow;
+        if (nextRow < 0) {
             state->common.selectedRow = 0;
         }
     }
     if (InputStatus.buttonState.holdButtons & PAD_KEY_DOWN) {
-        temp_r1_2                 = state->common.selectedRow + 1;
-        state->common.selectedRow = temp_r1_2;
-        if (temp_r1_2 >= 0x19) {
+        nextRow                   = state->common.selectedRow + 1;
+        state->common.selectedRow = nextRow;
+        if (nextRow >= 0x19) {
             state->common.selectedRow = 0x18;
         }
     }
-    temp_r0 = state->common.topRow;
-    if ((s32)state->common.selectedRow > (s32)(temp_r0 + 0x11)) {
-        state->common.topRow = (s32)(temp_r0 + 1);
+    topRow = state->common.topRow;
+    if (state->common.selectedRow > topRow + 0x11) {
+        state->common.topRow++;
         func_ov027_020e7588(state);
     }
-    temp_r0_2 = state->common.topRow;
-    if ((s32)state->common.selectedRow < temp_r0_2) {
-        state->common.topRow = (s32)(temp_r0_2 - 1);
+    topRow = state->common.topRow;
+    if (state->common.selectedRow < topRow) {
+        state->common.topRow--;
         func_ov027_020e7588(state);
     }
-    if (temp_r4 == (state->common.selectedRow - state->common.topRow)) {
+    if (oldCursorRow == (state->common.selectedRow - state->common.topRow)) {
         return;
     }
-    func_02010b84((void*)&state->text.text, 0, (temp_r4 + 1) * 8, 8, 8);
+    func_02010b84((void*)&state->text.text, 0, (oldCursorRow + 1) * 8, 8, 8);
     Text_RenderToScreen(&state->text.text, 0, ((state->common.selectedRow - state->common.topRow) + 1) * 8,
                         data_ov027_020e9cfc);
 }
@@ -705,25 +707,17 @@ void func_ov027_020e7bbc(ChkBtlBattleState* state) {
                             0xFU);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e8054(ChkBtlBattleState* state) {
-    s16 var_r10;
-    s16 var_r8;
-    s32 var_r7;
+    s32 buttonIndex;
 
     BtlSprite_LoadDirect(1, &state->cursor, &data_ov027_020e96b0, 5, 7U, 6U, 8U, 0U);
     BtlSprite_SetPosition(&state->cursor, 0x80, 0xB0);
-    var_r7  = 0;
-    var_r10 = 0;
-    var_r8  = 0;
-    do {
-        BtlSprite_LoadDirect(0, &state->buttons[var_r7], &data_ov027_020e96b0, 0xD, 0xFU, 0xEU, 0x10U, (u16)(s32)(u16)var_r8);
-        BtlSprite_SetPosition(&state->buttons[var_r7], 0x80, (s32)var_r10);
-        BtlSprite_SetPriority(&state->buttons[var_r7], 0);
-        var_r7 += 1;
-        var_r8 += 2;
-        var_r10 += 0x18;
-    } while (var_r7 < 5);
+    for (buttonIndex = 0; buttonIndex < 5; buttonIndex++) {
+        BtlSprite_LoadDirect(0, &state->buttons[buttonIndex], &data_ov027_020e96b0, 0xD, 0xFU, 0xEU, 0x10U,
+                             (u16)(s16)(buttonIndex * 2));
+        BtlSprite_SetPosition(&state->buttons[buttonIndex], 0x80, (s16)(buttonIndex * 0x18));
+        BtlSprite_SetPriority(&state->buttons[buttonIndex], 0);
+    }
 }
 
 void func_ov027_020e8148(ChkBtlBattleState* state) {
@@ -1003,45 +997,42 @@ void func_ov027_020e8ab4(ChkBtlEnemyState* state) {
     BgText_Free(&state->text);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e8ac8(ChkBtlEnemyState* state) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r1;
-    s32 temp_r1_2;
+    s32 topRow;
+    s32 nextRow;
     s32 temp_r3;
-    s32 temp_r4;
+    s32 oldCursorRow;
 
-    temp_r3 = state->common.selectedRow;
-    temp_r4 = temp_r3 - state->common.topRow;
+    temp_r3      = state->common.selectedRow;
+    oldCursorRow = temp_r3 - state->common.topRow;
     if (InputStatus.buttonState.holdButtons & PAD_KEY_UP) {
-        temp_r1                   = temp_r3 - 1;
-        state->common.selectedRow = temp_r1;
-        if (temp_r1 < 0) {
+        nextRow                   = temp_r3 - 1;
+        state->common.selectedRow = nextRow;
+        if (nextRow < 0) {
             state->common.selectedRow = 0;
         }
     }
     if (InputStatus.buttonState.holdButtons & PAD_KEY_DOWN) {
-        temp_r1_2                 = state->common.selectedRow + 1;
-        state->common.selectedRow = temp_r1_2;
-        if (temp_r1_2 >= 9) {
+        nextRow                   = state->common.selectedRow + 1;
+        state->common.selectedRow = nextRow;
+        if (nextRow >= 9) {
             state->common.selectedRow = 8;
         }
     }
-    temp_r0 = state->common.topRow;
-    if ((s32)state->common.selectedRow > (s32)(temp_r0 + 0x11)) {
-        state->common.topRow = (s32)(temp_r0 + 1);
+    topRow = state->common.topRow;
+    if (state->common.selectedRow > topRow + 0x11) {
+        state->common.topRow++;
         func_ov027_020e88f0(state);
     }
-    temp_r0_2 = state->common.topRow;
-    if ((s32)state->common.selectedRow < temp_r0_2) {
-        state->common.topRow = (s32)(temp_r0_2 - 1);
+    topRow = state->common.topRow;
+    if (state->common.selectedRow < topRow) {
+        state->common.topRow--;
         func_ov027_020e88f0(state);
     }
-    if (temp_r4 == (state->common.selectedRow - state->common.topRow)) {
+    if (oldCursorRow == (state->common.selectedRow - state->common.topRow)) {
         return;
     }
-    func_02010b84((void*)((s32*)&state->text.text), 0, (temp_r4 + 1) * 8, 8, 8);
+    func_02010b84((void*)((s32*)&state->text.text), 0, (oldCursorRow + 1) * 8, 8, 8);
     Text_RenderToScreen(&state->text.text, 0, ((state->common.selectedRow - state->common.topRow) + 1) * 8,
                         data_ov027_020ea254);
 }
