@@ -535,7 +535,6 @@ void func_ov027_020e7750(ChkBtlBattleState* state) {
                         data_ov027_020e9cfc);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e7908(ChkBtlBattleState* state) {
     char text[64];
 
@@ -544,7 +543,7 @@ void func_ov027_020e7908(ChkBtlBattleState* state) {
     s32 drawRow;
     s32 oldValue;
     s32 rowY;
-    s32 step;
+    s16 step;
 
     selectedRow = state->common.selectedRow;
     oldValue    = gBattleDebugSettings.values[selectedRow];
@@ -579,17 +578,15 @@ void func_ov027_020e7908(ChkBtlBattleState* state) {
     Text_RenderToScreen(&state->text.text, 0x90, rowY, text);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e7a58(ChkBtlBattleState* state) {
     TouchCoord touch;
     TouchCoord sampledTouch;
 
     s32 pressed;
     s32 lastPressed;
-    s32 previous;
-    s32 buttonBottom;
     s32 button;
     s32 released;
+    s32 previous;
 
     TouchInput_GetCoord(&sampledTouch);
     touch    = sampledTouch;
@@ -598,10 +595,8 @@ void func_ov027_020e7a58(ChkBtlBattleState* state) {
     if (TouchInput_IsTouchActive() != 0) {
         state->common.pressedAction = -1;
         if (touch.x > 0x80) {
-            buttonBottom = 0;
             for (button = 0; button < 5; button++) {
-                buttonBottom += 0x18;
-                if (touch.y < buttonBottom) {
+                if (touch.y < (button + 1) * 0x18) {
                     state->common.pressedAction = button;
                     break;
                 }
@@ -1068,11 +1063,10 @@ void func_ov027_020e8c0c(void) {
     }
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e8c90(ChkBtlEnemyState* state) {
     s32 row = state->common.selectedRow;
     s32 old = gBattleEnemySave.slots[row];
-    s32 step;
+    s16 step;
 
     if (InputStatus.buttonState.currButtons & PAD_BUTTON_A) {
         step = 8;

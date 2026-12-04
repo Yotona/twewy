@@ -624,7 +624,7 @@ s32            func_ov005_020ea918(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea948(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea978(TaskPool*, Task*, void*, s32);
 void           func_ov005_020ea9c0(void);
-void           func_ov005_020eaa00(BtlArmElement* arg0, s32 arg1, s32 arg2);
+void           func_ov005_020eaa00(BattleSprite* sprite, u16 animation, s32 isLeft);
 void           func_ov005_020eaa84(BtlArmElement* arg0);
 s32            func_ov005_020eab50(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020eac54(TaskPool* arg0, Task* arg1, void* arg2);
@@ -1419,7 +1419,6 @@ void func_ov005_020e758c(BtlPlayer02* player) {
     }
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e75b8(void* arg0, s32 arg1) {
     BtlPlayer02* player = arg0;
     u16          var_r1;
@@ -1438,7 +1437,7 @@ void func_ov005_020e75b8(void* arg0, s32 arg1) {
             var_r1 = 6;
             break;
     }
-    if (player->actor.hit.fromBehind) {
+    if (player->actor.hit.fromBehind == 1) {
         var_r1 += 3;
     }
     BtlSprite_SetAnimFromTable((void*)((void*)(&player->body)), var_r1, 1);
@@ -2531,19 +2530,18 @@ void func_ov005_020e933c(BtlArmLockOnMarker* marker, s16 arg1) {
     }
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e951c(BtlArmLockOn* lockOn) {
-    s16                 var_r5;
     BtlArmLockOnMarker* marker;
+    s16                 attackOffset;
 
-    var_r5 = 0;
-    marker = BtlList_GetHead(&lockOn->lists[1]);
+    attackOffset = 0;
+    marker       = BtlList_GetHead(&lockOn->lists[1]);
     if (marker == NULL) {
         return;
     }
     do {
-        func_ov005_020e933c(marker, var_r5);
-        var_r5 += 8;
+        func_ov005_020e933c(marker, attackOffset);
+        attackOffset += 8;
         marker = BtlList_GetNext(&marker->node);
     } while (marker != NULL);
 }
@@ -3308,19 +3306,18 @@ void func_ov005_020ea9c0(void) {
     EasyTask_CreateTask(&gBattle->commonPool, &data_ov005_020f0340, NULL, 0, NULL, NULL);
 }
 
-// Nonmatching: Instruction matching remains.
-void func_ov005_020eaa00(BtlArmElement* arg0, s32 arg1, s32 arg2) {
-    s32 var_r4;
+void func_ov005_020eaa00(BattleSprite* sprite, u16 animation, s32 isLeft) {
+    s32 screenX;
 
-    if (arg2 != 0) {
-        var_r4 = 0x40;
+    if (isLeft != 0) {
+        screenX = 0x40;
     } else {
-        var_r4 = 0xC0;
+        screenX = 0xC0;
     }
-    BtlSprite_LoadDirect(1, (void*)&arg0->sprites[0], (void*)&Iden_BtlPly02, 0x22, 0x24, 0x23, 0x2C, (u16)arg1);
-    BtlSprite_SetAnim((void*)&arg0->sprites[0], (u16)arg1, 1);
-    BtlSprite_SetPriority(&arg0->sprites[0], 0);
-    BtlSprite_SetPosition((void*)&arg0->sprites[0], var_r4, 0x60);
+    BtlSprite_LoadDirect(1, sprite, &Iden_BtlPly02, 0x22, 0x24, 0x23, 0x2C, animation);
+    BtlSprite_SetAnim(sprite, animation, 1);
+    BtlSprite_SetPriority(sprite, 0);
+    BtlSprite_SetPosition(sprite, screenX, 0x60);
 }
 
 // Nonmatching: Instruction matching remains.
@@ -3370,14 +3367,14 @@ s32 func_ov005_020eab50(TaskPool* pool, Task* task, void* args) {
     element->unk_300 = func_ov005_020eaa84;
     element->unk_304 = 0;
     element->unk_306 = 0;
-    func_ov005_020eaa00(element, 2, element->unk_308);
-    func_ov005_020eaa00((void*)&element->sprites[1], 3, element->unk_308);
-    func_ov005_020eaa00((void*)&element->sprites[2], 4, element->unk_308);
-    func_ov005_020eaa00((void*)&element->sprites[3], 5, element->unk_308);
-    func_ov005_020eaa00((void*)&element->sprites[4], 6, element->unk_308);
-    func_ov005_020eaa00((void*)&element->sprites[5], 7, element->unk_308);
-    func_ov005_020eaa00((void*)&element->sprites[6], 8, element->unk_308);
-    func_ov005_020eaa00((void*)&element->sprites[7], 9, element->unk_308);
+    func_ov005_020eaa00(&element->sprites[0], 2, element->unk_308);
+    func_ov005_020eaa00(&element->sprites[1], 3, element->unk_308);
+    func_ov005_020eaa00(&element->sprites[2], 4, element->unk_308);
+    func_ov005_020eaa00(&element->sprites[3], 5, element->unk_308);
+    func_ov005_020eaa00(&element->sprites[4], 6, element->unk_308);
+    func_ov005_020eaa00(&element->sprites[5], 7, element->unk_308);
+    func_ov005_020eaa00(&element->sprites[6], 8, element->unk_308);
+    func_ov005_020eaa00(&element->sprites[7], 9, element->unk_308);
     if (element->unk_308 != 0) {
         var_r1 = 0x40;
     } else {
@@ -4648,28 +4645,27 @@ s32 func_ov005_020ecee4(TaskPool* pool, Task* task, void* args) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ecfa4(TaskPool* pool, Task* task, void* args) {
-    s32           temp_r5;
-    s32           var_r6;
     BtlFeat10Obj* feat;
+    s32           screenX;
+    s32           screenY;
 
     feat = task->data;
     if ((s32)(feat->params.unk_D4) < (s32)(feat->params.unk_D8)) {
         return 1;
     }
-    temp_r5 = (s32)(feat->params.x * 0x10) >> 0x10;
-    var_r6  = (s32)(feat->params.y * 0x10) >> 0x10;
+    screenX = (s16)(feat->params.x >> 12);
+    screenY = (s16)(feat->params.y >> 12);
     if (feat->params.sprites[0].sprite.bits_0_1 == 0) {
-        var_r6 = (s32)(s16)(var_r6 - 0x100);
+        screenY = (s32)(s16)(screenY - 0x100);
     }
     if (feat->params.shadowVisible != 0) {
-        BtlSprite_SetPosition((void*)((void*)&feat->params.sprites[1]), temp_r5, 0x60);
+        BtlSprite_SetPosition((void*)((void*)&feat->params.sprites[1]), screenX, 0x60);
         BtlSprite_SetSortKey((void*)&feat->params.sprites[1], 0x7FFFEFFF - feat->params.y);
         BtlSprite_SetPriority((void*)&feat->params.sprites[1], 2);
         BtlSprite_Render((void*)((void*)&feat->params.sprites[1]));
     }
-    BtlSprite_SetPosition((void*)((void*)&feat->params.sprites[0]), temp_r5, var_r6);
+    BtlSprite_SetPosition((void*)((void*)&feat->params.sprites[0]), screenX, screenY);
     BtlSprite_SetSortKey((void*)&feat->params.sprites[0], 0x7FFFFFFF - feat->params.y);
     BtlSprite_SetPriority((void*)&feat->params.sprites[1], 1);
     BtlSprite_Render((void*)((void*)&feat->params.sprites[0]));
@@ -5916,29 +5912,27 @@ s32 func_ov005_020efbac(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020eff7c(TaskPool* pool, Task* task, void* args) {
-    BtlFeat12*       feat = task->data;
-    BtlFeat12Object* object;
-    u16              i;
-    s32              x;
-    s32              y;
+    BtlFeat12* feat = task->data;
+    s32        x;
+    s32        y;
+    u16        i;
 
     if (feat->spawned != 0) {
         for (i = 0; i < 15 && i < feat->sequence; i++) {
-            object = &feat->objects[i];
-            if (object->active != 0) {
-                x = (s16)(object->x >> 12);
-                y = (s16)(object->y >> 12);
-                BtlSprite_SetAffineTransform(&object->sprite, object->rotation, object->scale, object->scale, 1);
+            if (feat->objects[i].active != 0) {
+                x = (s16)(feat->objects[i].x >> 12);
+                y = (s16)(feat->objects[i].y >> 12);
+                BtlSprite_SetAffineTransform(&feat->objects[i].sprite, feat->objects[i].rotation, feat->objects[i].scale,
+                                             feat->objects[i].scale, 1);
                 if (y < 0xDE) {
-                    BtlSprite_SetPosition(&object->sprite, x, y);
-                    BtlSprite_SetSortKey(&object->sprite, 0);
-                    BtlSprite_Render(&object->sprite);
+                    BtlSprite_SetPosition(&feat->objects[i].sprite, x, y);
+                    BtlSprite_SetSortKey(&feat->objects[i].sprite, 0);
+                    BtlSprite_Render(&feat->objects[i].sprite);
                 } else if (y > 0xE2) {
-                    BtlSprite_SetPosition(&object->sprite, x, (s16)(y - 0x100));
-                    BtlSprite_SetSortKey(&object->sprite, 0);
-                    BtlSprite_Render(&object->sprite);
+                    BtlSprite_SetPosition(&feat->objects[i].sprite, x, (s16)(y - 0x100));
+                    BtlSprite_SetSortKey(&feat->objects[i].sprite, 0);
+                    BtlSprite_Render(&feat->objects[i].sprite);
                 }
             }
         }
