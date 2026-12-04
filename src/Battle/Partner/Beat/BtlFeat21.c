@@ -1,3 +1,7 @@
+#ifdef REGION_JP
+    #define func_0203aafc func_0203b460
+#endif
+
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
@@ -128,9 +132,7 @@ s32 func_ov006_020ec674(BtlFeat21* feat) {
     return 1;
 }
 
-// Nonmatching: register allocation only. The instruction sequence matches the target except
-// that mwcc parks the constants 0/1 in r6/r7 (callee-saved) instead of lr/r5, which also
-// lets it merge two adjacent word stores into an `stmia` and costs one extra saved register.
+// Nonmatching: instruction scheduling differs between sub-screen layers and main BG1 setup.
 s32 func_ov006_020ec67c(BtlFeat21* feat) {
     g_DisplaySettings.engineState[DISPLAY_MAIN].blendMode   = 1;
     g_DisplaySettings.engineState[DISPLAY_MAIN].blendLayer0 = 0;
@@ -153,7 +155,7 @@ s32 func_ov006_020ec67c(BtlFeat21* feat) {
     g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG2].mosaic = 0;
     g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].mosaic = 0;
 
-    g_DisplaySettings.controls[DISPLAY_SUB].layers = LAYER_BG2 | LAYER_BG3 | LAYER_OBJ;
+    Display_SetSubLayers(LAYER_BG2 | LAYER_BG3 | LAYER_OBJ);
 
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 3, 0, 0xC);
     Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_16, 2, 3, 1, 0x420C);
@@ -169,7 +171,7 @@ s32 func_ov006_020ec67c(BtlFeat21* feat) {
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG2].mosaic = 0;
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG3].mosaic = 0;
 
-    g_DisplaySettings.controls[DISPLAY_MAIN].layers = LAYER_BG0 | LAYER_BG2 | LAYER_BG3 | LAYER_OBJ;
+    Display_SetMainLayers(LAYER_BG0 | LAYER_BG2 | LAYER_BG3 | LAYER_OBJ);
 
     g_DisplaySettings.controls[DISPLAY_MAIN].windows |= LAYER_BG2;
     g_DisplaySettings.engineState[DISPLAY_MAIN].windowObj            = LAYER_BG3;
@@ -209,8 +211,6 @@ s32 func_ov006_020ec90c(BtlFeat21* feat) {
     return 0;
 }
 
-// Nonmatching: the second resource group's `screenData`/`paletteData` locals land in r4/r5
-// swapped relative to the target; the code is otherwise instruction-identical.
 s32 func_ov006_020ec95c(BtlFeat21* feat) {
     feat->palettePack    = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 2, 0);
     feat->backgroundPack = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 1, 0);
