@@ -67,7 +67,8 @@ const u32 data_ov027_020e99ac[18] = {
     0x00000015, 0x00000016, 0x00000017, 0x00000018, 0x00000019, 0x0000001A, 0x0000001B, 0x0000001C, 0x0000001D,
 };
 
-char* data_ov027_020e9a00[1] = {
+// Keep the original load of the fixed debug-heap name.
+char* const volatile data_ov027_020e9a00[1] = {
     data_ov027_020e9acc,
 };
 
@@ -245,9 +246,7 @@ char data_ov027_020e9f38[20] = "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x74\x83\x46
 
 char data_ov027_020e9f4c[20] = "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x74\x83\x46\x83\x43\x83\x59\x35";
 
-u32 data_ov027_020e9f60[5] = {
-    0x5F90808E, 0x43837283, 0x40816783, 0x96F18931, 0x000000DA,
-};
+char data_ov027_020e9f60[20] = "\x8E\x80\x90\x5F\x83\x72\x83\x43\x83\x67\x81\x40\x31\x89\xF1\x96\xDA\x00\x00\x00";
 
 char data_ov027_020e9f74[20] = "\x92\x86\x8B\x89\x8E\x80\x90\x5F\x83\x8A\x81\x5B\x83\x5F\x81\x5B\x55\x47";
 
@@ -1171,7 +1170,6 @@ SpriteFrameInfo* func_ov027_020e91b8(Sprite* sprite, s32 unused1, s32 arg2) {
     }
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e9258(ChkBtlEnemyState* state) {
     data_ov027_020ea120.animation.posX      = 0x80;
     data_ov027_020ea120.animation.posY      = 0xB0;
@@ -1265,7 +1263,6 @@ void func_ov027_020e93b8(ChkBtlEnemyState* state) {
     DebugOvlDisp_Pop();
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e9494(ChkBtlEnemyState* state) {
     ChkBtlEnemyState* var_r5;
     const char*       temp_r4;

@@ -142,7 +142,6 @@ extern const BinIdentifier     data_ov027_020e96b0;
 extern ChkBtlBattleStage const data_ov027_020e96b8[3];
 extern ChkBtlEnemyStage const  data_ov027_020e99a0[3];
 extern const u32               data_ov027_020e99ac[18];
-extern char*                   data_ov027_020e9a00[1];
 extern char                    data_ov027_020e9acc[16];
 extern char                    data_ov027_020e9adc[20];
 extern char                    data_ov027_020e9af0[20];
@@ -216,7 +215,7 @@ extern char                    data_ov027_020e9f10[20];
 extern char                    data_ov027_020e9f24[20];
 extern char                    data_ov027_020e9f38[20];
 extern char                    data_ov027_020e9f4c[20];
-extern u32                     data_ov027_020e9f60[5];
+extern char                    data_ov027_020e9f60[20];
 extern char                    data_ov027_020e9f74[20];
 extern char                    data_ov027_020e9f88[20];
 extern char                    data_ov027_020e9f9c[20];
@@ -258,5 +257,7 @@ extern char                    data_ov027_020ea254[12];
 extern const ChkBtlEnemyCatalog data_ov027_020e96c4[1];
 
 extern ChkBtlSetting data_ov027_020e9a04[25];
+
+extern char* const volatile data_ov027_020e9a00[1];
 
 #endif
