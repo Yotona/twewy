@@ -2459,9 +2459,8 @@ u16 func_ov005_020e92a8(BtlArmLockOnMarker* marker) {
     return data_ov005_020f0268[roll];
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e933c(BtlArmLockOnMarker* marker, s16 arg1) {
-    s16 firstVariant;
+    s32 firstVariant;
     s16 count;
     s16 attackOffset;
     s32 i;
@@ -2469,8 +2468,9 @@ void func_ov005_020e933c(BtlArmLockOnMarker* marker, s16 arg1) {
 
     attackOffset = arg1;
     switch ((u32)func_ov005_020e92a8(marker)) {
-        case 0:
-            count = marker->unk_64;
+        case 0: {
+            s32 loopOffset = attackOffset;
+            count          = marker->unk_64;
             if ((s32)count > 5) {
                 count = 5;
             }
@@ -2480,12 +2480,13 @@ void func_ov005_020e933c(BtlArmLockOnMarker* marker, s16 arg1) {
                 return;
             }
             do {
-                func_ov005_020ea204(marker->target, 0U, (s16)variant, attackOffset);
+                func_ov005_020ea204(marker->target, 0U, (s16)variant, (s16)loopOffset);
                 i += 1;
-                attackOffset += 0x10;
+                loopOffset += 0x10;
                 variant += 1;
             } while (i < (s32)count);
             return;
+        }
         case 1:
             func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), attackOffset);
             return;
@@ -2503,8 +2504,8 @@ void func_ov005_020e933c(BtlArmLockOnMarker* marker, s16 arg1) {
             func_ov005_020ea204(marker->target, 1U, (s16)RNG_Next(2U), (s16)(attackOffset + 0x10));
             return;
         case 6:
-            firstVariant = (s16)RNG_Next(2U);
-            func_ov005_020ea204(marker->target, 1U, firstVariant, attackOffset);
+            firstVariant = RNG_Next(2U);
+            func_ov005_020ea204(marker->target, 1U, (s16)firstVariant, attackOffset);
             func_ov005_020ea204(marker->target, 1U, (s16)(firstVariant + 1), (s16)(attackOffset + 0x10));
             return;
         case 7:
@@ -5413,6 +5414,7 @@ void func_ov005_020ef05c(BtlFeat12* self, u16 elapsed) {
     u16 slot       = sequence % 15;
     u16 trajectory = sequence % 25;
     u16 animation;
+    s32 scaleSpeed;
     if (elapsed % 5 != 0) {
         return;
     }
@@ -5429,11 +5431,12 @@ void func_ov005_020ef05c(BtlFeat12* self, u16 elapsed) {
     self->objects[slot].x             = (RNG_Next(21) + 118) << 12;
     self->objects[slot].y             = (RNG_Next(31) + 325) << 12;
     self->objects[slot].velocityX     = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16), 0x3000);
+    scaleSpeed                        = BtlPlayer02_TrajectoryWord(trajectory * 16 + 12);
     self->objects[slot].velocityY     = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16 + 4), 0x3000);
     self->objects[slot].rotation      = slot * 2000;
     self->objects[slot].rotationSpeed = (slot + 1) * 50 + 100;
     self->objects[slot].scale         = 410;
-    self->objects[slot].scaleSpeed    = BtlPlayer02_TrajectoryWord(trajectory * 16 + 12);
+    self->objects[slot].scaleSpeed    = scaleSpeed;
     self->sequence++;
 }
 
