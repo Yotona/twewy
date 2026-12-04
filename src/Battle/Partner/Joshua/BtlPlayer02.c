@@ -4117,7 +4117,6 @@ s32 func_ov005_020ec234(BtlFeat10Aura* feat) {
     return 1;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ec23c(BtlFeat10Aura* feat) {
     data_ov005_020f0c24[0] = 0;
     feat->unk_70           = 0x80000;
@@ -4279,7 +4278,6 @@ s32 func_ov005_020ec6e4(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ec780(TaskPool* pool, Task* task, void* args) {
     s32            temp_r0;
     BtlFeat10Aura* feat;
@@ -4630,7 +4628,6 @@ void func_ov005_020ed158(BtlFeat11* feat, BtlFeat11State* states) {
     feat->states = states;
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020ed160(BtlFeat11* feat) {
     data_ov005_020f0c28[0] = 1;
     BgResMgr_ReleaseChar((void*)g_BgResourceManagers[1], (void*)feat->unk_1C);
@@ -4898,7 +4895,6 @@ s32 func_ov005_020edcf4(BtlFeat11* feat) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020edd1c(BtlFeat11* feat) {
     MI_CpuSet(feat, 0U, 0x13CU);
     data_ov005_020f0c28[0] = 0;
@@ -5039,7 +5035,6 @@ s32 func_ov005_020ee10c(BtlFeat11Meteo* feat) {
     return 2;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ee144(BtlFeat11Meteo* feat) {
     s32 nextY;
 
