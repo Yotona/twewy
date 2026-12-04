@@ -285,7 +285,6 @@ void func_ov006_020e7684(BtlPlayer03* player) {
     }
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov006_020e76b0(BtlPlayer03* player, s32 step) {
     u16 anim;
 
@@ -303,7 +302,7 @@ void func_ov006_020e76b0(BtlPlayer03* player, s32 step) {
             anim = 4;
             break;
     }
-    if (player->actor.hit.fromBehind) {
+    if (player->actor.hit.fromBehind == 1) {
         anim += 3;
     }
     BtlSprite_SetAnimFromTable(&player->sprite, anim, 1);
@@ -416,7 +415,7 @@ void func_ov006_020e77f8(BtlPlayer03* player, s32 arg1) {
 // materialises a fresh #1.
 s32 func_ov006_020e79d4(BtlPlayer03* player) {
     BattleEnemyActor* target;
-    s32               result = 1;
+    s32               result;
     s32               facing;
 
     if (player->actor.isFlipped == 0) {
@@ -425,8 +424,9 @@ s32 func_ov006_020e79d4(BtlPlayer03* player) {
         facing = 0;
     }
 
+    result = 1;
     if (player->unk_154 != 0) {
-        target = BtlMgr_FindNearestTarget(player->actor.position.x, facing, 1);
+        target = BtlMgr_FindNearestTarget(player->actor.position.x, facing, result);
         if (target == NULL) {
             target = BtlMgr_FindFarthestTarget(player->actor.position.x, facing, 0);
         }
@@ -436,7 +436,7 @@ s32 func_ov006_020e79d4(BtlPlayer03* player) {
     } else {
         target = BtlMgr_FindNearestTarget(player->actor.position.x, facing, 0);
         if (target == NULL) {
-            target = BtlMgr_FindNearestTarget(player->actor.position.x, facing, 1);
+            target = BtlMgr_FindNearestTarget(player->actor.position.x, facing, result);
             result = 0;
         }
     }
@@ -469,8 +469,7 @@ void func_ov006_020e7a9c(BtlPlayer03* player, s32 distance, s32 height) {
 }
 
 /// Applies a hit of attack `attackId` from the partner to the current target.
-// Nonmatching: Instruction matching remains.
-s32 func_ov006_020e7afc(BtlPlayer03* player, s32 attackId) {
+s32 func_ov006_020e7afc(BtlPlayer03* player, u16 attackId) {
     s32 result = 0;
     s32 facing;
 
@@ -490,8 +489,7 @@ s32 func_ov006_020e7afc(BtlPlayer03* player, s32 attackId) {
 }
 
 /// Same as the un-scaled variant, but scales the hit by the equipped item level.
-// Nonmatching: Instruction matching remains.
-s32 func_ov006_020e7b58(BtlPlayer03* player, s32 attackId) {
+s32 func_ov006_020e7b58(BtlPlayer03* player, u16 attackId) {
     s32              result = 0;
     s32              facing;
     BattleAttackInfo hit;
