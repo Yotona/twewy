@@ -1026,7 +1026,7 @@ from:0x020f0200 kind:arm_call to:0x020834ec module:overlay(3)
 from:0x020f040c kind:load to:0x020f0c10 module:overlay(5)
 from:0x020f0410 kind:load to:0x020ddc5c module:overlay(3)
 from:0x020f0414 kind:load to:0x020f0c74 module:overlay(5)
-from:0x020f0418 kind:load to:0x0206b344 module:main
+from:0x020f0418 kind:load to:0x0206b2e0 add:0x64 module:main
 from:0x020f0488 kind:arm_call to:0x02082fec module:overlay(3)
 from:0x020f04a0 kind:arm_call to:0x02083104 module:overlay(3)
 from:0x020f04ac kind:arm_call to:0x02083110 module:overlay(3)

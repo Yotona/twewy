@@ -421,15 +421,12 @@ void func_ov027_020e7570(void) {
     Interrupts_RegisterVBlankCallback(NULL, 1);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e7588(ChkBtlBattleState* state) {
     char text[64];
 
     TextObject* textObject;
     s32         visibleRow;
     s32         settingIndex;
-    s32         rowY;
-    s32*        settingValue;
 
     func_02010b84((void*)&state->text.text, 0x10, 8, 0xF0, 0xBA);
     textObject = &state->text.text;
@@ -439,19 +436,17 @@ void func_ov027_020e7588(ChkBtlBattleState* state) {
             return;
         }
         sprintf(text, data_ov027_020e9cec, data_ov027_020e9a04[settingIndex].label);
-        rowY = (visibleRow + 1) * 8;
-        Text_RenderToScreen(textObject, 0x10, rowY, text);
-        settingValue = &gBattleDebugSettings.values[settingIndex];
+        Text_RenderToScreen(textObject, 0x10, (visibleRow + 1) * 8, text);
         if (data_ov027_020e9a04[settingIndex].isBoolean != 0) {
-            if (*settingValue != 0) {
+            if (gBattleDebugSettings.values[settingIndex] != 0) {
                 sprintf(text, data_ov027_020e9cf0);
             } else {
                 sprintf(text, data_ov027_020e9cf4);
             }
         } else {
-            sprintf(text, data_ov027_020e9cf8, *settingValue);
+            sprintf(text, data_ov027_020e9cf8, gBattleDebugSettings.values[settingIndex]);
         }
-        Text_RenderToScreen(textObject, 0x90, rowY, text);
+        Text_RenderToScreen(textObject, 0x90, (visibleRow + 1) * 8, text);
     }
 }
 

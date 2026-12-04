@@ -5509,12 +5509,9 @@ s32 func_ov005_020ef28c(BtlFeat12* feat) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ef6c0(BtlFeat12* feat) {
     s32 temp_r0_2;
     s32 temp_r1_2;
-    s32 var_r0;
-    s32 var_r0_2;
     u16 temp_r1;
     u16 temp_r1_3;
     u16 i;
@@ -5529,12 +5526,11 @@ s32 func_ov005_020ef6c0(BtlFeat12* feat) {
     if (temp_r1 == 0) {
         feat->unk_940 = 0U;
         if (feat->unk_93C != 0) {
-            var_r0 = RNG_Next(3U) + 6;
+            feat->unk_918 += ((s32)RNG_Next(3U) + 6) * FX32_ONE;
         } else {
-            var_r0 = RNG_Next(3U) - 8;
+            feat->unk_918 += ((s32)RNG_Next(3U) - 8) * FX32_ONE;
         }
-        feat->unk_918 = (s32)(feat->unk_918 + (var_r0 << 0xC));
-        temp_r0_2     = feat->unk_918;
+        temp_r0_2 = feat->unk_918;
         if (temp_r0_2 < 0x78000) {
             feat->unk_918 = 0x78000;
             feat->unk_93C = (u16)(feat->unk_93C + 1);
@@ -5545,12 +5541,11 @@ s32 func_ov005_020ef6c0(BtlFeat12* feat) {
             feat->unk_93C = (u16)(feat->unk_93C & 1);
         }
         if (feat->unk_93E != 0) {
-            var_r0_2 = RNG_Next(3U) + 6;
+            feat->unk_91C += ((s32)RNG_Next(3U) + 6) * FX32_ONE;
         } else {
-            var_r0_2 = RNG_Next(0xFU) - 8;
+            feat->unk_91C += ((s32)RNG_Next(0xFU) - 8) * FX32_ONE;
         }
-        feat->unk_91C = (s32)(feat->unk_91C + (var_r0_2 << 0xC));
-        temp_r1_2     = feat->unk_91C;
+        temp_r1_2 = feat->unk_91C;
         if (temp_r1_2 < -0x8000) {
             feat->unk_91C = -0x8000;
             feat->unk_93E = (u16)(feat->unk_93E + 1);
@@ -5678,14 +5673,10 @@ s32 func_ov005_020efb98(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020efbac(TaskPool* pool, Task* task, void* args) {
-    BtlFeat12*       feat = task->data;
-    BtlFeat12Object* object;
-    s32              result;
-    s32              x;
-    s32              y;
-    u16              i;
+    BtlFeat12* feat = task->data;
+    s32        result;
+    u16        i;
 
     if (feat->states[feat->stateIndex] == NULL) {
         return 0;
@@ -5698,24 +5689,24 @@ s32 func_ov005_020efbac(TaskPool* pool, Task* task, void* args) {
     }
     if (feat->spawned != 0) {
         for (i = 0; i < 15 && i < feat->sequence; i++) {
-            object = &feat->objects[i];
-            if (object->active != 0) {
-                object->x += object->velocityX;
-                object->y += object->velocityY;
-                object->rotation += object->rotationSpeed;
-                x = object->x >> 12;
-                y = object->y >> 12;
-                if (y < 0xDE && object->sprite.sprite.bits_0_1 == 2) {
-                    BtlSprite_Release(&object->sprite);
-                    BtlSprite_LoadFromTable(1, &object->sprite, &Iden_BtlSpecialYoshua2b, data_ov005_020f07d4,
-                                            object->animation, data_ov005_020f0770[object->animation % 3], 0x118);
-                    BtlSprite_SetAnimFromTable(&object->sprite, object->animation, 1);
+            if (feat->objects[i].active != 0) {
+                feat->objects[i].x += feat->objects[i].velocityX;
+                feat->objects[i].y += feat->objects[i].velocityY;
+                feat->objects[i].rotation += feat->objects[i].rotationSpeed;
+                s32 x = feat->objects[i].x >> 12;
+                s32 y = feat->objects[i].y >> 12;
+                if (y < 0xDE && feat->objects[i].sprite.sprite.bits_0_1 == 2) {
+                    BtlSprite_Release(&feat->objects[i].sprite);
+                    BtlSprite_LoadFromTable(1, &feat->objects[i].sprite, &Iden_BtlSpecialYoshua2b, data_ov005_020f07d4,
+                                            feat->objects[i].animation, data_ov005_020f0770[feat->objects[i].animation % 3],
+                                            0x118);
+                    BtlSprite_SetAnimFromTable(&feat->objects[i].sprite, feat->objects[i].animation, 1);
                 }
                 if (y < 0 || y > 0x1DE || x < -0x1E || x > 0x11E) {
-                    object->active = 0;
-                    BtlSprite_Release(&object->sprite);
+                    feat->objects[i].active = 0;
+                    BtlSprite_Release(&feat->objects[i].sprite);
                 }
-                BtlSprite_Update(&object->sprite);
+                BtlSprite_Update(&feat->objects[i].sprite);
             }
         }
     }
