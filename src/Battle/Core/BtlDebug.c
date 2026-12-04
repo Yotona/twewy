@@ -57,10 +57,10 @@ void BtlDebug_InitSettings(void) {
     if (gBattleDebugSettings.magic != BTL_DEBUG_MAGIC) {
         MI_CpuSet(&gBattleDebugSettings, 0, sizeof(BattleDebugSettings));
         BtlDebug_LoadDefaults();
-        gBattleDebugSettings.unk_68  = 0;
-        gBattleDebugSettings.unk_6C  = 0;
-        gBattleDebugSettings.magic   = BTL_DEBUG_MAGIC;
-        gBattleDebugSettings.current = -1;
+        gBattleDebugSettings.topRow      = 0;
+        gBattleDebugSettings.selectedRow = 0;
+        gBattleDebugSettings.magic       = BTL_DEBUG_MAGIC;
+        gBattleDebugSettings.current     = -1;
     }
 }
 

@@ -49,8 +49,8 @@ typedef enum BattleDebugDispArea {
 typedef struct BattleDebugSettings {
     /* 0x00 */ s32 reserved00;
     /* 0x04 */ s32 values[BTL_DEBUG_SETTING_COUNT]; // indexed by BattleDebugSetting
-    /* 0x68 */ s32 unk_68;
-    /* 0x6C */ s32 unk_6C;
+    /* 0x68 */ s32 topRow;
+    /* 0x6C */ s32 selectedRow;
     /* 0x70 */ s32 magic;
     /* 0x74 */ s8  current; // the overlay group of the enemies picked in the debug enemy select, -1 = none
     /* 0x75 */ u8  reserved75[3];

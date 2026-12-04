@@ -133,7 +133,7 @@ void BtlCmdDeck_UseCard(s32 card, s32 x, s32 y, s32 width) {
 
         switch (deck->partner) {
             case PARTNER_BEAT:
-                func_ov006_020ea6c0(card, position, y);
+                func_ov006_020ea6c0(card, position, y, width);
                 break;
             case PARTNER_JOSHUA:
                 func_ov005_020eb29c(card, position, y);
