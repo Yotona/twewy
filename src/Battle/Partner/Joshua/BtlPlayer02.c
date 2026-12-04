@@ -5438,15 +5438,16 @@ void func_ov005_020ef05c(BtlFeat12* self, u16 elapsed) {
     BtlSprite_LoadFromTable(2, &self->objects[slot].sprite, &Iden_BtlSpecialYoshua2b, data_ov005_020f07a4, animation,
                             data_ov005_020f0770[animation % 3], 0x118);
     BtlSprite_SetFlip(&self->objects[slot].sprite, 0);
-    self->objects[slot].x             = (RNG_Next(21) + 118) << 12;
-    self->objects[slot].y             = (RNG_Next(31) + 325) << 12;
-    self->objects[slot].velocityX     = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16), 0x3000);
-    scaleSpeed                        = BtlPlayer02_TrajectoryWord(trajectory * 16 + 12);
-    self->objects[slot].velocityY     = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16 + 4), 0x3000);
-    self->objects[slot].rotation      = slot * 2000;
-    self->objects[slot].rotationSpeed = (slot + 1) * 50 + 100;
-    self->objects[slot].scale         = 410;
-    self->objects[slot].scaleSpeed    = scaleSpeed;
+    self->objects[slot].x   = (RNG_Next(21) + 118) << 12;
+    BtlFeat12Object* object = &self->objects[slot];
+    object->y               = (RNG_Next(31) + 325) << 12;
+    object->velocityX       = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16), 0x3000);
+    scaleSpeed              = BtlPlayer02_TrajectoryWord(trajectory * 16 + 12);
+    object->velocityY       = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16 + 4), 0x3000);
+    object->rotation        = slot * 2000;
+    object->rotationSpeed   = (slot + 1) * 50 + 100;
+    object->scale           = 410;
+    object->scaleSpeed      = scaleSpeed;
     self->sequence++;
 }
 
