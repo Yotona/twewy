@@ -1369,18 +1369,17 @@ BtlNumberCard* func_ov005_020e74c4(BtlNumberCardMgr* state, s16 index) {
     return card;
 }
 
-// Nonmatching: Instruction matching remains.
-s16 func_ov005_020e74fc(u16* deck, u32 capacity, BtlNumberCardMgr* mgr) {
+s32 func_ov005_020e74fc(u16* deck, u32 capacity, BtlNumberCardMgr* mgr) {
     s32 hasNext;
     s32 insertIndex;
     s32 shiftIndex;
+    u16 number;
     s32 cardCount;
     u16 nextNumber;
     u16 shiftedNumber;
-    u16 number;
 
-    number    = 0;
     cardCount = 0;
+    number    = 0;
     if (capacity != 0) {
         do {
             if (func_ov005_020e73a4(number, mgr) == 0) {
@@ -1401,7 +1400,7 @@ s16 func_ov005_020e74fc(u16* deck, u32 capacity, BtlNumberCardMgr* mgr) {
             number     = nextNumber;
         } while (hasNext);
     }
-    return (s16)cardCount;
+    return cardCount;
 }
 
 void func_ov005_020e758c(BtlPlayer02* player) {
@@ -4908,9 +4907,8 @@ s32 func_ov005_020edd88(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020edd9c(TaskPool* pool, Task* task, void* args) {
-    s32        temp_ip;
+    s32        verticalScroll;
     s32        temp_r0;
     s32        temp_r0_2;
     s32        temp_r0_3;
@@ -4969,9 +4967,9 @@ s32 func_ov005_020edd9c(TaskPool* pool, Task* task, void* args) {
         }
     }
     feat->unk_EC = (s32)(feat->unk_EC + 0x3000);
-    temp_ip      = feat->unk_F0 + 0x6000;
-    feat->unk_F0 = temp_ip;
-    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG2, feat->unk_EC + feat->unk_F4, feat->unk_F8 - temp_ip);
+    feat->unk_F0 += 0x6000;
+    verticalScroll = feat->unk_F0;
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG2, feat->unk_EC + feat->unk_F4, feat->unk_F8 - verticalScroll);
     Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG2, feat->unk_F4 - feat->unk_EC, feat->unk_F8 - feat->unk_F0);
     do {
         temp_r0_7 = feat->states[feat->unk_108](feat);

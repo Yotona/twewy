@@ -843,8 +843,8 @@ from:0x020ee230 kind:arm_call to:0x020ee1bc module:overlay(5)
 from:0x020ee310 kind:arm_call to:0x0200f894 module:main
 from:0x020ee318 kind:arm_call to:0x02006788 module:main
 from:0x020ee370 kind:arm_call to:0x02006788 module:main
-from:0x020ee4b0 kind:load to:0x0206b344 module:main
-from:0x020ee4b4 kind:load to:0x0206b564 module:main
+from:0x020ee4b0 kind:load to:0x0206b2e0 add:0x64 module:main
+from:0x020ee4b4 kind:load to:0x0206b2e0 add:0x284 module:main
 from:0x020ee4b8 kind:load to:0x02067284 module:main
 from:0x020ee4bc kind:load to:0x020e7658 module:overlay(3)
 from:0x020ee4d0 kind:arm_call to:0x020ed600 module:overlay(5)
