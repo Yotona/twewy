@@ -3704,7 +3704,8 @@ void func_ov005_020eb4a4(BtlNumberCard* arg0) {
             return;
         case 1:
             if (arg0->timer == 0) {
-                BtlSprite_SetAnimFromTable(&arg0->face, (u16)(arg0->number), 0);
+                // Add one u16 range before narrowing to retain the retail add and truncation.
+                BtlSprite_SetAnimFromTable(&arg0->face, (u16)(arg0->number + (1U << 16)), 0);
                 arg0->timer = (s16)(arg0->timer + 1);
             }
             if (!(arg0->flags & NUMBER_CARD_ANSWERED)) {
