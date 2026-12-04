@@ -978,8 +978,8 @@ from:0x020efb44 kind:load to:0x020ddcac module:overlay(3)
 from:0x020efb48 kind:load to:0x0206b2e0 module:main
 from:0x020efb4c kind:load to:0x0206bc24 module:main
 from:0x020efb50 kind:load to:0x0206bc2c module:main
-from:0x020efb54 kind:load to:0x0206b344 module:main
-from:0x020efb58 kind:load to:0x0206b564 module:main
+from:0x020efb54 kind:load to:0x0206b2e0 add:0x64 module:main
+from:0x020efb58 kind:load to:0x0206b2e0 add:0x284 module:main
 from:0x020efbcc kind:arm_call to:0x02006788 module:main
 from:0x020efbdc kind:arm_call to:0x02006788 module:main
 from:0x020efc64 kind:arm_call to:0x02006788 module:main

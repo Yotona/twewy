@@ -1330,10 +1330,9 @@ s32 func_ov005_020e73f0(void) {
 void func_ov005_020e740c(BtlNumberCardMgr* mgr, s32 redeal) {
     u16               shuffledNumbers[10];
     BtlNumberCardMgr* board;
-    s16               initialVisibility;
-    s32               cardIndex;
     u16               equalityCardIndex;
     BtlNumberCard*    card;
+    s32               cardIndex;
 
     board             = mgr;
     equalityCardIndex = RNG_Next(5U);
@@ -1348,13 +1347,8 @@ void func_ov005_020e740c(BtlNumberCardMgr* mgr, s32 redeal) {
             } else {
                 card->variant = func_ov005_020e7360(card->number);
             }
-            card->flags = 0;
-            if (redeal != 0) {
-                initialVisibility = 0;
-            } else {
-                initialVisibility = 1;
-            }
-            card->visible = initialVisibility;
+            card->flags   = 0;
+            card->visible = (redeal == 0);
             card->phase   = 0;
             card->timer   = 0;
             cardIndex += 1;
@@ -1724,11 +1718,9 @@ void func_ov005_020e7bb8(void* arg0) {
     }
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e7d48(void* arg0) {
     BtlPlayer02* player = arg0;
     s32          temp_r1;
-    s32          temp_r1_2;
 
     switch (player->phase) {
         case 0:
@@ -1755,15 +1747,14 @@ void func_ov005_020e7d48(void* arg0) {
             }
             break;
         case 1:
-            if ((InputStatus.buttonState.pressedButtons & 0xCF3) && !(player->actor.flags & 0x20000) &&
+            if ((InputStatus.buttonState.pressedButtons & 0xCF3) && !(player->actor.flags & ACTOR_FLAG_NO_RECOVERY) &&
                 (Inventory_GetOwnedCount(ITEM_STICKER_SAFE_LANDING_JOSHUA) != 0))
             {
-                temp_r1_2           = player->actor.flags | 0x10;
-                player->actor.flags = temp_r1_2;
-                player->actor.flags = (s32)(temp_r1_2 & 0xFFFFBFFD);
-                player->step        = func_ov005_020e8078;
-                player->phase       = 0;
-                player->timer       = 0;
+                player->actor.flags |= ACTOR_FLAG_INTANGIBLE;
+                player->actor.flags &= ~(ACTOR_FLAG_STAGGERED | ACTOR_FLAG_LAUNCHED);
+                player->step  = func_ov005_020e8078;
+                player->phase = 0;
+                player->timer = 0;
                 return;
             }
             if ((player->timer == 0) && ((s32)player->actor.zVelocity >= 0)) {
@@ -4005,10 +3996,12 @@ void func_ov005_020ebc7c(BtlFeat10* feat) {
     void* var_r5_2;
 
     g_DisplaySettings.engineState[0].bgSettings[1].priority = 2;
-    g_DisplaySettings.controls[0].layers                    = g_DisplaySettings.controls[0].layers & ~4 & ~8;
+    g_DisplaySettings.controls[0].layers &= ~LAYER_BG2;
+    g_DisplaySettings.controls[0].layers &= ~LAYER_BG3;
     Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0);
     g_DisplaySettings.engineState[1].bgSettings[1].priority = 2;
-    g_DisplaySettings.controls[1].layers                    = g_DisplaySettings.controls[1].layers & ~4 & ~8;
+    g_DisplaySettings.controls[1].layers &= ~LAYER_BG2;
+    g_DisplaySettings.controls[1].layers &= ~LAYER_BG3;
     Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0);
     feat->unk_10 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 1, 0);
     feat->unk_0C = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 2, 0);
@@ -5444,7 +5437,6 @@ void func_ov005_020ef05c(BtlFeat12* self, u16 elapsed) {
     self->sequence++;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ef28c(BtlFeat12* feat) {
     Data* temp_r0;
     u32   temp_r1_5;
@@ -5482,21 +5474,20 @@ s32 func_ov005_020ef28c(BtlFeat12* feat) {
     func_0200d858(&feat->screens[2], 0, 0, 0);
     PaletteMgr_Flush((void*)g_PaletteManagers[1], (void*)(feat->palettes[1]));
     PaletteMgr_Flush((void*)(g_PaletteManagers[0]), (void*)(feat->palettes[0]));
-    (*(s16*)&feat->unk_90A)              = 0x82;
-    feat->unk_918                        = 0x80000;
-    feat->unk_91C                        = 0;
-    feat->unk_928                        = 0x80000;
-    feat->unk_92C                        = 0;
-    feat->unk_938                        = 0;
-    feat->unk_93A                        = 0;
-    (*(s16*)&feat->unk_93E)              = 0;
-    feat->unk_93C                        = 0;
-    (*(s16*)&feat->unk_93E)              = 0;
-    (*(s16*)&feat->unk_90A)              = 0xB4;
-    (*(s16*)&feat->sequence)             = 0;
-    temp_r1_5                            = g_DisplaySettings.controls[0].layers & ~4;
-    g_DisplaySettings.controls[0].layers = temp_r1_5;
-    g_DisplaySettings.controls[0].layers = temp_r1_5 | LAYER_BG1;
+    (*(s16*)&feat->unk_90A)  = 0x82;
+    feat->unk_918            = 0x80000;
+    feat->unk_91C            = 0;
+    feat->unk_928            = 0x80000;
+    feat->unk_92C            = 0;
+    feat->unk_938            = 0;
+    feat->unk_93A            = 0;
+    (*(s16*)&feat->unk_93E)  = 0;
+    feat->unk_93C            = 0;
+    (*(s16*)&feat->unk_93E)  = 0;
+    (*(s16*)&feat->unk_90A)  = 0xB4;
+    (*(s16*)&feat->sequence) = 0;
+    g_DisplaySettings.controls[DISPLAY_MAIN].layers &= ~LAYER_BG2;
+    g_DisplaySettings.controls[DISPLAY_MAIN].layers |= LAYER_BG1;
     g_DisplaySettings.controls[1].layers |= 2;
     Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0x8000);
     Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0x8000);
