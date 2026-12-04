@@ -23,6 +23,7 @@ src/Battle/Partner/Beat/BtlCmd_Suit.c:
     .data       start:0x020f1304 end:0x020f1314
 
 src/Battle/Partner/Beat/BtlCard_Suit.c:
+    complete
     .text       start:0x020eab54 end:0x020ebab4
     .rodata     start:0x020f0f28 end:0x020f0f54
     .data       start:0x020f1314 end:0x020f1328

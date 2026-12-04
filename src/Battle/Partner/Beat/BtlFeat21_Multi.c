@@ -257,16 +257,15 @@ s32 func_ov006_020ed79c(TaskPool* pool, Task* task, void* args) {
     return BtlActSp00_Released == 1 ? 0 : 1;
 }
 
-// Nonmatching: `posX`/`posY` land in r5/r6 swapped relative to the target (same instructions).
 s32 func_ov006_020ed814(TaskPool* pool, Task* task, void* args) {
     BtlFeat21_Multi* multi = task->data;
-    fx32             posX;
-    fx32             posY;
+    s32              posX;
+    s32              posY;
 
     multi->lastPosX = multi->state.posX;
     multi->lastPosY = multi->state.posY;
-    posX            = (multi->state.posX << 4) >> 16;
-    posY            = (multi->state.posY << 4) >> 16;
+    posX            = (s16)(multi->state.posX >> FX32_SHIFT);
+    posY            = (s16)(multi->state.posY >> FX32_SHIFT);
 
     BtlSprite_SetPosition(&multi->sprite2, posX, posY);
     BtlSprite_SetSortKey(&multi->sprite2, 2);

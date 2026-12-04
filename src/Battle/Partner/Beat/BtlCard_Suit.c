@@ -9,6 +9,7 @@
 #include "Engine/Resources/TexVram.h"
 #include "Save/Savefile.h"
 #include "SpriteMgr.h"
+#include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>
 
 extern s32  func_ov006_020e7494(void);
@@ -382,15 +383,15 @@ void func_ov006_020eade8(BeatCardManager* mgr, BattleSprite* icon) {
 }
 
 /// Renders every active card plus the icon sprite used by the face-off marker.
-// Nonmatching: x/y intermediate registers are swapped (pure register allocation).
 void func_ov006_020eae28(BeatCardManager* mgr, BattleSprite* icon) {
     BeatCard* entry = BtlList_GetHead(&mgr->active);
     s32       x;
     s32       y;
     if (entry != NULL) {
         do {
-            x = (s32)(entry->x * 0x10) >> 0x10;
-            y = (s32)(entry->y + entry->offsetY) * 0x10 >> 0x10;
+            s32 adjustedY = (s32)((u32)entry->y + (u32)entry->offsetY);
+            x             = (s16)(entry->x >> FX32_SHIFT);
+            y             = (s16)(adjustedY >> FX32_SHIFT);
             BtlSprite_SetPosition(&entry->sprite, x, y);
             BtlSprite_Render(&entry->sprite);
             if (entry->order == mgr->order) {
