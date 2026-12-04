@@ -296,6 +296,17 @@ typedef struct BtlCmdNumArgs {
 } BtlCmdNumArgs;
 
 typedef struct BtlFeat10 BtlFeat10;
+
+typedef struct {
+    u16 command;
+    u16 x;
+    u16 delay;
+    u16 variant;
+} BtlFeat10ScriptEntry;
+
+typedef struct {
+    BtlFeat10ScriptEntry entries[19];
+} BtlFeat10Script;
 /// One step of the state list; 2 runs the next step at once.
 typedef s32 (*BtlFeat10State)(BtlFeat10*);
 
@@ -317,8 +328,8 @@ struct BtlFeat10 {
     /* 0x38 */ u8               unk_38[0x82];
     /* 0xBA */ s16              unk_BA;
     /* 0xBC */ s16              unk_BC;
-    /* 0xBE */ s16              unk_BE;
-    /* 0xC0 */ s16              unk_C0;
+    /* 0xBE */ u16              unk_BE;
+    /* 0xC0 */ u16              unk_C0;
     /* 0xC2 */ u8               unk_C2[0xE];
     /* 0xD0 */ s16              unk_D0;
     /* 0xD2 */ s16              unk_D2;
@@ -399,6 +410,10 @@ struct BtlFeat10Obj {
 }; // Size: 0x114
 
 typedef struct BtlFeat11 BtlFeat11;
+
+typedef struct {
+    fx32 values[9];
+} BtlFeat11MeteorPositions;
 /// One step of the state list; 2 runs the next step at once.
 typedef s32 (*BtlFeat11State)(BtlFeat11*);
 
@@ -844,28 +859,28 @@ extern const BattleSpriteAnim             data_ov005_020f03b0[56];
 #define data_ov005_020f0498 (&data_ov005_020f03b0[29])
 #define data_ov005_020f0524 (&data_ov005_020f03b0[46].cellDataIndex)
 
-extern const TaskHandle              Tsk_BtlFeat10;
-extern const TaskStages              data_ov005_020f057c;
-extern const u32                     data_ov005_020f058c[38];
-extern const TaskHandle              data_ov005_020f0624;
-extern const TaskStages              data_ov005_020f0630;
-extern const BattleSpriteAnim        data_ov005_020f0640[3];
-extern BtlFeat10AuraState* const     data_ov005_020f0658[6];
-extern const BattleSpriteAnim        data_ov005_020f0670[3];
-extern const TaskHandle              data_ov005_020f0688;
-extern const TaskStages              data_ov005_020f0694;
-extern const struct BtlFeat11Pattern data_ov005_020f06a4[10];
-extern const TaskHandle              Tsk_BtlFeat11;
-extern const TaskStages              data_ov005_020f0714;
-extern const u32                     data_ov005_020f0724[9];
-extern const TaskHandle              data_ov005_020f0748;
-extern const TaskStages              data_ov005_020f0754;
-extern const TaskHandle              Tsk_BtlFeat12;
-extern const u16                     data_ov005_020f0770[6];
-extern const TaskStages              data_ov005_020f077c;
-extern const BtlFeat12ScreenPacks    data_ov005_020f078c;
-extern const BattleSpriteAnim        data_ov005_020f07a4[6];
-extern const BattleSpriteAnim        data_ov005_020f07d4[6];
+extern const TaskHandle               Tsk_BtlFeat10;
+extern const TaskStages               data_ov005_020f057c;
+extern const BtlFeat10Script          data_ov005_020f058c;
+extern const TaskHandle               data_ov005_020f0624;
+extern const TaskStages               data_ov005_020f0630;
+extern const BattleSpriteAnim         data_ov005_020f0640[3];
+extern BtlFeat10AuraState* const      data_ov005_020f0658[6];
+extern const BattleSpriteAnim         data_ov005_020f0670[3];
+extern const TaskHandle               data_ov005_020f0688;
+extern const TaskStages               data_ov005_020f0694;
+extern const struct BtlFeat11Pattern  data_ov005_020f06a4[10];
+extern const TaskHandle               Tsk_BtlFeat11;
+extern const TaskStages               data_ov005_020f0714;
+extern const BtlFeat11MeteorPositions data_ov005_020f0724;
+extern const TaskHandle               data_ov005_020f0748;
+extern const TaskStages               data_ov005_020f0754;
+extern const TaskHandle               Tsk_BtlFeat12;
+extern const u16                      data_ov005_020f0770[6];
+extern const TaskStages               data_ov005_020f077c;
+extern const BtlFeat12ScreenPacks     data_ov005_020f078c;
+extern const BattleSpriteAnim         data_ov005_020f07a4[6];
+extern const BattleSpriteAnim         data_ov005_020f07d4[6];
 
 u32 data_ov005_020f0c20[1];
 
@@ -1192,11 +1207,13 @@ const TaskStages data_ov005_020f057c = {
     func_ov005_020ec1b4,
 };
 
-const u32 data_ov005_020f058c[38] = {
-    0x001E0000, 0x0002000D, 0x00E20000, 0x0000000A, 0x005A0001, 0x0002000D, 0x00A60001, 0x0001000A, 0x00500002, 0x0000000D,
-    0x00B00002, 0x0002000A, 0x000A0003, 0x0002000D, 0x00F60003, 0x0001000A, 0x00500005, 0x0002000D, 0x00B00005, 0x0000000A,
-    0x003C0006, 0x0002000D, 0x00C40006, 0x0002000A, 0x000A0007, 0x0000000D, 0x00F60007, 0x0001003C, 0x003C0008, 0x00000003,
-    0x00BE0009, 0x0000000A, 0x003C0009, 0x00010003, 0x00BE0008, 0x00010003, 0x0000FFFF, 0x00000000,
+const BtlFeat10Script data_ov005_020f058c = {
+    {
+     {0, 30, 13, 2},  {0, 226, 10, 0}, {1, 90, 13, 2},  {1, 166, 10, 1},   {2, 80, 13, 0},
+     {2, 176, 10, 2}, {3, 10, 13, 2},  {3, 246, 10, 1}, {5, 80, 13, 2},    {5, 176, 10, 0},
+     {6, 60, 13, 2},  {6, 196, 10, 2}, {7, 10, 13, 0},  {7, 246, 60, 1},   {8, 60, 3, 0},
+     {9, 190, 10, 0}, {9, 60, 3, 1},   {8, 190, 3, 1},  {0xFFFF, 0, 0, 0},
+     }
 };
 
 const TaskHandle data_ov005_020f0624 = {data_ov005_020f08f4, func_ov005_020ec934, 0x170};
@@ -1257,8 +1274,8 @@ const TaskStages data_ov005_020f0714 = {
     func_ov005_020ee028,
 };
 
-const u32 data_ov005_020f0724[9] = {
-    0xFFFEC000, 0x00032000, 0x00064000, 0x00000000, 0xFFFCE000, 0xFFF9C000, 0x00032000, 0x00096000, 0x000C8000,
+const BtlFeat11MeteorPositions data_ov005_020f0724 = {
+    {-0x14000, 0x32000, 0x64000, 0x0, -0x32000, -0x64000, 0x32000, 0x96000, 0xC8000}
 };
 
 const TaskHandle data_ov005_020f0748 = {data_ov005_020f0a50, func_ov005_020ee3ec, 0x104};
@@ -2302,7 +2319,6 @@ s32 func_ov005_020e8f68(BattleEnemyActor* target, BattleList* list, s32 maxLocks
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 void* func_ov005_020e8fb8(BtlArmLockOn* lockOn) {
     BattleEnemyActor* unit;
     void*             closest;
@@ -2327,10 +2343,7 @@ void* func_ov005_020e8fb8(BtlArmLockOn* lockOn) {
                 delta    = unit->actor.position.x - gBattle->partner->position.x;
                 distance = delta < 0 ? -delta : delta;
                 if (closestDistance > distance) {
-                    if (delta < 0) {
-                        delta = 0 - delta;
-                    }
-                    closestDistance = delta;
+                    closestDistance = delta < 0 ? -delta : delta;
                     closest         = unit;
                 }
             }
@@ -3897,42 +3910,35 @@ s32 func_ov005_020eba14(BtlFeat10* feat) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020eba58(BtlFeat10* feat) {
-    typedef struct {
-        u16 command, x, delay, variant;
-    } Entry;
-    typedef struct {
-        Entry entries[19];
-    } Sequence;
-    Sequence script = *(const Sequence*)data_ov005_020f058c;
-    u16*     index  = (u16*)&feat->unk_BE;
-    u16*     timer  = (u16*)&feat->unk_C0;
-    u16      command;
-    if (*timer != 0) {
-        --*timer;
+    BtlFeat10Script script = data_ov005_020f058c;
+    u16             command;
+    u16             x;
+    if (feat->unk_C0 != 0) {
+        --feat->unk_C0;
         return 0;
     }
-    command = script.entries[*index].command;
+    command = script.entries[feat->unk_BE].command;
+    x       = script.entries[feat->unk_BE].x;
     if ((command & 0xFFF0) != 0xFFF0) {
-        func_ov005_020ed0e0(command, script.entries[*index].x << 12, script.entries[*index].variant);
+        func_ov005_020ed0e0(command, x << 12, script.entries[feat->unk_BE].variant);
     }
-    *timer = script.entries[*index].delay;
-    ++*index;
-    command = script.entries[*index].command;
+    feat->unk_C0 = script.entries[feat->unk_BE].delay;
+    ++feat->unk_BE;
+    command = script.entries[feat->unk_BE].command;
     switch (command) {
-        case 0xFFFE:
-            data_ov005_020f0c20[0] = 0;
-            break;
         case 0xEEEE:
             EasyFade_FadeBothDisplays(FADER_LINEAR, 0x10, 0x800);
-            ++*index;
+            ++feat->unk_BE;
             break;
         case 0xFFFD:
             data_ov005_020f0c20[0] = 1;
             break;
+        case 0xFFFE:
+            data_ov005_020f0c20[0] = 0;
+            break;
     }
-    if (script.entries[*index].command == 0xFFFF) {
+    if (script.entries[feat->unk_BE].command == 0xFFFF) {
         func_ov005_020eb9e4(feat);
     }
     return 0;
@@ -3965,9 +3971,9 @@ s32 func_ov005_020ebc18(BtlFeat10* feat) {
 s32 func_ov005_020ebc30(BtlFeat10* feat) {
     u16 temp_r1;
 
-    temp_r1 = *(u16*)&feat->unk_BE;
+    temp_r1 = *&feat->unk_BE;
     if (temp_r1 != 0) {
-        *(u16*)&feat->unk_BE = (u16)(temp_r1 - 1);
+        *&feat->unk_BE = (u16)(temp_r1 - 1);
     } else {
         func_ov005_020eb9e4(feat);
     }
@@ -4827,12 +4833,9 @@ s32 func_ov005_020ed7ac(BtlFeat11* feat) {
 }
 
 s32 func_ov005_020edb7c(BtlFeat11* feat) {
-    typedef struct {
-        s32 values[9];
-    } Positions;
-    Positions positions = *(const Positions*)data_ov005_020f0724;
-    u16       spawnTimer;
-    u16       positionIndex;
+    BtlFeat11MeteorPositions positions = data_ov005_020f0724;
+    u16                      spawnTimer;
+    u16                      positionIndex;
 
     spawnTimer = feat->unk_106;
     if (spawnTimer == 0) {
