@@ -343,8 +343,6 @@ void func_ov006_020e772c(BtlPlayer03* player, s32 arg1) {
 }
 
 /// Plays one of the longer attack voice clips.
-// Nonmatching: the out-of-range path branches to the last body epilogue instead
-// of emitting its own pop next to the jump table.
 void func_ov006_020e77f8(BtlPlayer03* player, s32 arg1) {
     if (arg1 != 0) {
         switch (RNG_Next(9)) {
@@ -376,43 +374,38 @@ void func_ov006_020e77f8(BtlPlayer03* player, s32 arg1) {
                 BtlSe_PlayAtSubX(0x3DB, player->actor.position.x);
                 return;
         }
-        return;
+    } else if (player->unk_15A <= 0) {
+        switch (RNG_Next(8)) {
+            case 0:
+                BtlSe_PlayAtSubX(0x3CB, player->actor.position.x);
+                break;
+            case 1:
+                BtlSe_PlayAtSubX(0x3CC, player->actor.position.x);
+                break;
+            case 2:
+                BtlSe_PlayAtSubX(0x3CD, player->actor.position.x);
+                break;
+            case 3:
+                BtlSe_PlayAtSubX(0x3CE, player->actor.position.x);
+                break;
+            case 4:
+                BtlSe_PlayAtSubX(0x3CF, player->actor.position.x);
+                break;
+            case 5:
+                BtlSe_PlayAtSubX(0x3D0, player->actor.position.x);
+                break;
+            case 6:
+                BtlSe_PlayAtSubX(0x3D1, player->actor.position.x);
+                break;
+            case 7:
+                BtlSe_PlayAtSubX(0x3D2, player->actor.position.x);
+                break;
+        }
+        player->unk_15A = BEAT_TIMING(45, 30);
     }
-    if (player->unk_15A > 0) {
-        return;
-    }
-    switch (RNG_Next(8)) {
-        case 0:
-            BtlSe_PlayAtSubX(0x3CB, player->actor.position.x);
-            break;
-        case 1:
-            BtlSe_PlayAtSubX(0x3CC, player->actor.position.x);
-            break;
-        case 2:
-            BtlSe_PlayAtSubX(0x3CD, player->actor.position.x);
-            break;
-        case 3:
-            BtlSe_PlayAtSubX(0x3CE, player->actor.position.x);
-            break;
-        case 4:
-            BtlSe_PlayAtSubX(0x3CF, player->actor.position.x);
-            break;
-        case 5:
-            BtlSe_PlayAtSubX(0x3D0, player->actor.position.x);
-            break;
-        case 6:
-            BtlSe_PlayAtSubX(0x3D1, player->actor.position.x);
-            break;
-        case 7:
-            BtlSe_PlayAtSubX(0x3D2, player->actor.position.x);
-            break;
-    }
-    player->unk_15A = 0x2D;
 }
 
 /// Spawns the suit actor the player attacks with.
-// Nonmatching: moveq r6, r4 reuses the live result (1) where the target
-// materialises a fresh #1.
 s32 func_ov006_020e79d4(BtlPlayer03* player) {
     BattleEnemyActor* target;
     s32               result;
