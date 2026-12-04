@@ -609,44 +609,21 @@ void func_ov006_020ee8a0(BtlFeat22* feat, s32 index) {
     BtlSprite_SetFlip(&feat->spriteMainRight, flipped);
 }
 
+static inline void BtlFeat22_LoadBackground(s32 entry, s32 (*getDestination)(void), s32 size) {
+    Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, entry, 0);
+    DC_PurgeAll();
+    u8* payload = ((BgResourceData*)data->buffer)->payload;
+    func_0203ab7c(3, payload, getDestination(), size);
+    DatMgr_ReleaseData(data);
+}
+
 /// First screen-attack load: background layer B and the palettes.
-// Nonmatching: instruction-identical apart from register allocation in the
-// pack-blit argument setup.
+// Nonmatching: resource and palette setup after the background uploads.
 s32 func_ov006_020eebfc(BtlFeat22* feat) {
-    u8* buffer;
-
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 3, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, func_02036974(), 0x7EC0);
-        DatMgr_ReleaseData(data);
-    }
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 4, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, func_02036a0c(), 0x30C0);
-        DatMgr_ReleaseData(data);
-    }
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 5, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, G2_GetBG2CharPtr(), 0x7960);
-        DatMgr_ReleaseData(data);
-    }
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 6, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, G2_GetBG3CharPtr(), 0x4060);
-        DatMgr_ReleaseData(data);
-    }
+    BtlFeat22_LoadBackground(3, func_02036974, 0x7EC0);
+    BtlFeat22_LoadBackground(4, func_02036a0c, 0x30C0);
+    BtlFeat22_LoadBackground(5, G2_GetBG2CharPtr, 0x7960);
+    BtlFeat22_LoadBackground(6, G2_GetBG3CharPtr, 0x4060);
 
     func_ov006_020edbec(feat);
 
@@ -782,43 +759,12 @@ s32 func_ov006_020ef050(BtlFeat22* feat) {
 }
 
 /// Second screen-attack load: layer C of both engines.
-// Nonmatching: instruction-identical apart from register allocation in the
-// pack-blit argument setup.
+// Nonmatching: resource and palette setup after the background uploads.
 s32 func_ov006_020ef238(BtlFeat22* feat) {
-    u8* buffer;
-
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 7, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, func_02036974(), 0x7EC0);
-        DatMgr_ReleaseData(data);
-    }
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 8, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, func_02036a0c(), 0x3C40);
-        DatMgr_ReleaseData(data);
-    }
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 9, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, G2_GetBG2CharPtr(), 0x7960);
-        DatMgr_ReleaseData(data);
-    }
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 0xA, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, G2_GetBG3CharPtr(), 0x3DA0);
-        DatMgr_ReleaseData(data);
-    }
+    BtlFeat22_LoadBackground(7, func_02036974, 0x7EC0);
+    BtlFeat22_LoadBackground(8, func_02036a0c, 0x3C40);
+    BtlFeat22_LoadBackground(9, G2_GetBG2CharPtr, 0x7960);
+    BtlFeat22_LoadBackground(0xA, G2_GetBG3CharPtr, 0x3DA0);
 
     func_ov006_020edbec(feat);
 
@@ -950,43 +896,12 @@ s32 func_ov006_020ef6fc(BtlFeat22* feat) {
 }
 
 /// Third screen-attack load: layer D of both engines plus the full display setup.
-// Nonmatching: instruction-identical apart from register allocation in the
-// pack-blit and BG2CNT setup sequences.
+// Nonmatching: display and resource setup after the background uploads.
 s32 func_ov006_020ef8bc(BtlFeat22* feat) {
-    u8* buffer;
-
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 0xB, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, func_02036974(), 0x6280);
-        DatMgr_ReleaseData(data);
-    }
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 0xC, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, func_02036a0c(), 0x8000);
-        DatMgr_ReleaseData(data);
-    }
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 0xD, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, G2_GetBG2CharPtr(), 0x6280);
-        DatMgr_ReleaseData(data);
-    }
-    {
-        Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 0xE, 0);
-
-        DC_PurgeAll();
-        buffer = data->buffer;
-        func_0203ab7c(3, buffer + 4, G2_GetBG3CharPtr(), 0x8000);
-        DatMgr_ReleaseData(data);
-    }
+    BtlFeat22_LoadBackground(0xB, func_02036974, 0x6280);
+    BtlFeat22_LoadBackground(0xC, func_02036a0c, 0x8000);
+    BtlFeat22_LoadBackground(0xD, G2_GetBG2CharPtr, 0x6280);
+    BtlFeat22_LoadBackground(0xE, G2_GetBG3CharPtr, 0x8000);
 
     g_DisplaySettings.controls[0].layers |= 2;
     g_DisplaySettings.controls[1].layers |= 2;
