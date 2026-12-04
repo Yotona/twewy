@@ -1366,8 +1366,8 @@ s16 func_ov005_020e74fc(u16* deck, u32 capacity, BtlNumberCardMgr* mgr) {
     u16 shiftedNumber;
     u16 number;
 
-    cardCount = 0;
     number    = 0;
+    cardCount = 0;
     if (capacity != 0) {
         do {
             if (func_ov005_020e73a4(number, mgr) == 0) {
@@ -1375,9 +1375,9 @@ s16 func_ov005_020e74fc(u16* deck, u32 capacity, BtlNumberCardMgr* mgr) {
                 shiftIndex  = cardCount;
                 if (cardCount > insertIndex) {
                     do {
-                        shiftedNumber = deck[shiftIndex - 1];
+                        shiftedNumber    = deck[shiftIndex - 1];
+                        deck[shiftIndex] = shiftedNumber;
                         shiftIndex -= 1;
-                        deck[shiftIndex + 1] = shiftedNumber;
                     } while (shiftIndex > insertIndex);
                 }
                 deck[insertIndex] = number;

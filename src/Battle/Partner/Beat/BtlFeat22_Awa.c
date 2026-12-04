@@ -113,13 +113,11 @@ s32 func_ov006_020f0494(Awa* awa) {
     return 2;
 }
 
-// Nonmatching: the 12.12 fixed-point multiply is instruction-identical but
-// mwcc schedules the two field update halves the other way round.
 s32 func_ov006_020f04d4(Awa* awa) {
     s32 delta;
 
-    awa->core.posX += awa->core.horizontalStep;
     delta = FX_Mul(awa->core.verticalStep, awa->gravityScale);
+    awa->core.posX += awa->core.horizontalStep;
     awa->unk_98++;
     awa->unk_98 &= 1;
     awa->core.posY += delta;

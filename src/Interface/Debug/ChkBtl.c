@@ -580,6 +580,7 @@ void func_ov027_020e7908(ChkBtlBattleState* state) {
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e7a58(ChkBtlBattleState* state) {
     TouchCoord touch;
+    TouchCoord sampledTouch;
 
     s32 pressed;
     s32 lastPressed;
@@ -588,7 +589,8 @@ void func_ov027_020e7a58(ChkBtlBattleState* state) {
     s32 button;
     s32 released;
 
-    TouchInput_GetCoord(&touch);
+    TouchInput_GetCoord(&sampledTouch);
+    touch    = sampledTouch;
     previous = state->common.pressedAction;
     released = -1;
     if (TouchInput_IsTouchActive() != 0) {
@@ -1200,14 +1202,13 @@ void func_ov027_020e9258(ChkBtlEnemyState* state) {
     BtlSprite_SetPosition(&state->selector, 0x80, 0xB0);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 s8 func_ov027_020e92dc(s32 unused0, s32 enemyType) {
-    s8 index;
+    s32 index;
 
     for (index = 0; (u32)index < sizeof(data_ov027_020e99ac) / sizeof(data_ov027_020e99ac[0]); index++) {
         if (enemyType == data_ov027_020e99ac[index]) {
             if (enemyType < 0x11) {
-                return index;
+                return (s8)index;
             }
             return 5;
         }

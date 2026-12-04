@@ -52,6 +52,7 @@ src/Battle/Partner/Beat/BtlFeat22.c:
     .bss        start:0x020f1500 end:0x020f1520
 
 src/Battle/Partner/Beat/BtlFeat22_Awa.c:
+    complete
     .text       start:0x020f08f8 end:0x020f0c34
     .rodata     start:0x020f12ac end:0x020f12c8
     .data       start:0x020f14d4 end:0x020f1500
