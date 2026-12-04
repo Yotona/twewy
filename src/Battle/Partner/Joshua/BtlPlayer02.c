@@ -3693,8 +3693,6 @@ void func_ov005_020eb3b0(BtlNumberCardMgr* mgr, s16 arg1, s16 arg2, s16 arg3) {
 void func_ov005_020eb4a4(BtlNumberCard* arg0) {
 
     switch (arg0->visible) {
-        default:
-            return;
         case 0:
             if (arg0->timer == 0) {
                 BtlSprite_SetAnimFromTable(&arg0->face, 0xDU, 1);
@@ -3728,6 +3726,7 @@ void func_ov005_020eb4a4(BtlNumberCard* arg0) {
             return;
         case 3:
         case 4:
+        default:
             return;
     }
 }
@@ -4014,43 +4013,19 @@ void func_ov005_020ebc7c(BtlFeat10* feat) {
 
     g_DisplaySettings.engineState[0].bgSettings[1].priority = 2;
     g_DisplaySettings.controls[0].layers                    = g_DisplaySettings.controls[0].layers & ~4 & ~8;
-    switch (g_DisplaySettings.engineState[0].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[0].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[0].bgOffsets[1].hOffset   = 0;
-    g_DisplaySettings.engineState[0].bgOffsets[1].vOffset   = 0;
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0);
     g_DisplaySettings.engineState[1].bgSettings[1].priority = 2;
     g_DisplaySettings.controls[1].layers                    = g_DisplaySettings.controls[1].layers & ~4 & ~8;
-    switch (g_DisplaySettings.engineState[1].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[1].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[1].bgOffsets[1].hOffset = 0;
-    g_DisplaySettings.engineState[1].bgOffsets[1].vOffset = 0;
-    feat->unk_10                                          = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 1, 0);
-    feat->unk_0C                                          = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 2, 0);
-    temp_r2                                               = feat->unk_10;
-    var_r1                                                = Data_GetPackEntryData(temp_r2, 3);
-    var_r4                                                = Data_GetPackEntryData(temp_r2, 4);
-    temp_r0                                               = feat->unk_0C;
-    var_r5                                                = Data_GetPackEntryData(temp_r0, 2);
-    feat->unk_14                                          = BgResMgr_AllocChar32(g_BgResourceManagers[0], var_r1,
-                                                                                 g_DisplaySettings.engineState[0].bgSettings[1].charBase, 0, 0x7B60);
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0);
+    feat->unk_10 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 1, 0);
+    feat->unk_0C = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 2, 0);
+    temp_r2      = feat->unk_10;
+    var_r1       = Data_GetPackEntryData(temp_r2, 3);
+    var_r4       = Data_GetPackEntryData(temp_r2, 4);
+    temp_r0      = feat->unk_0C;
+    var_r5       = Data_GetPackEntryData(temp_r0, 2);
+    feat->unk_14 = BgResMgr_AllocChar32(g_BgResourceManagers[0], var_r1,
+                                        g_DisplaySettings.engineState[0].bgSettings[1].charBase, 0, 0x7B60);
     feat->unk_1C =
         BgResMgr_AllocScreen(g_BgResourceManagers[0], var_r4, g_DisplaySettings.engineState[0].bgSettings[1].screenBase,
                              g_DisplaySettings.engineState[0].bgSettings[1].screenSizeText);
@@ -4773,34 +4748,10 @@ s32 func_ov005_020ed524(BtlFeat11* feat) {
     g_DisplaySettings.engineState[0].bgSettings[2].mosaic   = 0;
     g_DisplaySettings.engineState[0].bgSettings[3].mosaic   = 0;
     g_DisplaySettings.controls[0].layers                    = 0x1F;
-    switch (g_DisplaySettings.engineState[0].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[0].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[0].bgOffsets[1].hOffset = 0;
-    g_DisplaySettings.engineState[0].bgOffsets[1].vOffset = 0x8000;
-    switch (g_DisplaySettings.engineState[1].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[1].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[1].bgOffsets[1].hOffset = 0;
-    g_DisplaySettings.engineState[1].bgOffsets[1].vOffset = 0x8000;
-    g_DisplaySettings.controls[0].hBlank                  = 1;
-    g_DisplaySettings.controls[1].hBlank                  = 1;
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0x8000);
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0x8000);
+    g_DisplaySettings.controls[0].hBlank = 1;
+    g_DisplaySettings.controls[1].hBlank = 1;
     Display_Commit();
     func_ov005_020ed134(feat);
     return 2;
@@ -4889,44 +4840,45 @@ s32 func_ov005_020ed7ac(BtlFeat11* feat) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020edb7c(BtlFeat11* feat) {
     typedef struct {
         s32 values[9];
     } Positions;
     Positions positions = *(const Positions*)data_ov005_020f0724;
-    u16       temp_r1;
-    u16       temp_r1_2;
+    u16       spawnTimer;
+    u16       positionIndex;
 
-    temp_r1 = feat->unk_106;
-    if (temp_r1 == 0) {
+    spawnTimer = feat->unk_106;
+    if (spawnTimer == 0) {
         feat->unk_106 = 6U;
-        temp_r1_2     = feat->unk_114;
-        if (feat->unk_11A & 1) {
-            func_ov005_020ee434(0, 0x100000 - positions.values[temp_r1_2]);
-            feat->unk_114 = (u16)(feat->unk_114 + 1);
-        } else {
-            func_ov005_020ee434(1, positions.values[temp_r1_2]);
-            feat->unk_116 = (u16)(feat->unk_116 + 1);
-        }
-        if (feat->unk_11A == 1) {
-            EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x800);
-        }
-        feat->unk_11A = (u16)(feat->unk_11A + 1);
-        if (feat->unk_116 == 9) {
-            if (feat->unk_118 == 1) {
-                EasyFade_FadeBothDisplays(FADER_LINEAR, 0x10, 0xCCD);
-                func_ov005_020ed134(feat);
-            } else {
-                feat->unk_114 = 0U;
-                feat->unk_116 = 0U;
-                feat->unk_118 = (u16)(feat->unk_118 + 1);
-                feat->unk_11A = 0U;
-            }
-        }
+    } else {
+        feat->unk_106 = (u16)(spawnTimer - 1);
         return 0;
     }
-    feat->unk_106 = (u16)(temp_r1 - 1);
+    if (feat->unk_11A & 1) {
+        positionIndex = feat->unk_114;
+        func_ov005_020ee434(0, 0x100000 - positions.values[positionIndex]);
+        feat->unk_114 = (u16)(feat->unk_114 + 1);
+    } else {
+        positionIndex = feat->unk_114;
+        func_ov005_020ee434(1, positions.values[positionIndex]);
+        feat->unk_116 = (u16)(feat->unk_116 + 1);
+    }
+    if (feat->unk_11A == 1) {
+        EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x800);
+    }
+    feat->unk_11A = (u16)(feat->unk_11A + 1);
+    if (feat->unk_116 == 9) {
+        if (feat->unk_118 == 1) {
+            EasyFade_FadeBothDisplays(FADER_LINEAR, 0x10, 0xCCD);
+            func_ov005_020ed134(feat);
+        } else {
+            feat->unk_114 = 0U;
+            feat->unk_116 = 0U;
+            feat->unk_118 = (u16)(feat->unk_118 + 1);
+            feat->unk_11A = 0U;
+        }
+    }
     return 0;
 }
 
@@ -4989,32 +4941,8 @@ s32 func_ov005_020edd9c(TaskPool* pool, Task* task, void* args) {
     }
     temp_r2      = feat->unk_E8 - 0xC000;
     feat->unk_E8 = temp_r2;
-    switch (g_DisplaySettings.engineState[0].bgSettings[3].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[0].bgAffines[3].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[0].bgOffsets[3].hOffset = 0;
-    g_DisplaySettings.engineState[0].bgOffsets[3].vOffset = temp_r2;
-    switch (g_DisplaySettings.engineState[1].bgSettings[3].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[1].bgAffines[3].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[1].bgOffsets[3].hOffset = 0;
-    g_DisplaySettings.engineState[1].bgOffsets[3].vOffset = feat->unk_E8;
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG3, 0, temp_r2);
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG3, 0, feat->unk_E8);
     if (SysControl.buttonState.pressedButtons & 0x200) {
         func_0200f8f8(&gBattle->specialPool);
     }
@@ -5055,32 +4983,8 @@ s32 func_ov005_020edd9c(TaskPool* pool, Task* task, void* args) {
     feat->unk_EC = (s32)(feat->unk_EC + 0x3000);
     temp_ip      = feat->unk_F0 + 0x6000;
     feat->unk_F0 = temp_ip;
-    switch (g_DisplaySettings.engineState[0].bgSettings[2].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[0].bgAffines[2].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[0].bgOffsets[2].hOffset = feat->unk_EC + feat->unk_F4;
-    g_DisplaySettings.engineState[0].bgOffsets[2].vOffset = feat->unk_F8 - temp_ip;
-    switch (g_DisplaySettings.engineState[1].bgSettings[2].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[1].bgAffines[2].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[1].bgOffsets[2].vOffset = feat->unk_F8 - feat->unk_F0;
-    g_DisplaySettings.engineState[1].bgOffsets[2].hOffset = feat->unk_F4 - feat->unk_EC;
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG2, feat->unk_EC + feat->unk_F4, feat->unk_F8 - temp_ip);
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG2, feat->unk_F4 - feat->unk_EC, feat->unk_F8 - feat->unk_F0);
     do {
         temp_r0_7 = feat->states[feat->unk_108](feat);
     } while (temp_r0_7 == 2);
@@ -5604,34 +5508,10 @@ s32 func_ov005_020ef28c(BtlFeat12* feat) {
     (*(s16*)&feat->sequence)             = 0;
     temp_r1_5                            = g_DisplaySettings.controls[0].layers & ~4;
     g_DisplaySettings.controls[0].layers = temp_r1_5;
-    Display_SetMainLayers(temp_r1_5 | 2);
+    g_DisplaySettings.controls[0].layers = temp_r1_5 | LAYER_BG1;
     g_DisplaySettings.controls[1].layers |= 2;
-    switch (g_DisplaySettings.engineState[0].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[0].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[0].bgOffsets[1].hOffset = 0;
-    g_DisplaySettings.engineState[0].bgOffsets[1].vOffset = 0x8000;
-    switch (g_DisplaySettings.engineState[1].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[1].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[1].bgOffsets[1].hOffset = 0;
-    g_DisplaySettings.engineState[1].bgOffsets[1].vOffset = 0x8000;
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0x8000);
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0x8000);
     Display_Commit();
     BtlFeat_SplashEnm_Spawn(4, 0x19, 0x173);
     BtlFeat_SplashBg_Spawn(0, 1, 2, 0x91);
