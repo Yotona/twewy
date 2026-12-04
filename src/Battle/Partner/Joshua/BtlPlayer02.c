@@ -477,7 +477,7 @@ typedef struct BtlArmObstacleArgs {
     s32 delay;
 } BtlArmObstacleArgs;
 
-typedef struct DataOv005020f026c {
+typedef struct BtlArmObs {
     /* 0x00 */ BattleSprite       sprites[3];
     /* 0x120 */ BattleActor       actor;
     /* 0x19C */ BattleEnemyActor* owner;
@@ -491,9 +491,17 @@ typedef struct DataOv005020f026c {
     /* 0x1B0 */ s32               unk_1B0;
     /* 0x1B4 */ s32               unk_1B4;
     /* 0x1B8 */ s32               unk_1B8;
-    /* 0x1BC */ s32               unk_1BC;
-    /* 0x1C0 */ s32               unk_1C0;
-} DataOv005020f026c; // Size: 0x1C4
+#ifdef REGION_USA
+    /* 0x1BC */ s32 facingAtSpawn;
+#endif
+    s32 active;
+} BtlArmObs; // Size: 0x1C4 in USA, 0x1C0 in JP
+
+#ifdef REGION_USA
+typedef char BtlArmObsSizeCheck[sizeof(BtlArmObs) == 0x1C4 ? 1 : -1];
+#else
+typedef char BtlArmObsSizeCheck[sizeof(BtlArmObs) == 0x1C0 ? 1 : -1];
+#endif
 
 s32 OS_WaitForever();
 s32 SndMgr_StartPlayingSE(s32);
@@ -582,12 +590,11 @@ s32            func_ov005_020e9b4c(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020e9b78(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020e9bbc(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020e9bd0(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
-void           func_ov005_020e9c38(DataOv005020f026c* arg0, void (*arg1)(DataOv005020f026c*));
+void           func_ov005_020e9c38(BtlArmObs* arg0, void (*arg1)(BtlArmObs*));
 void           func_ov005_020e9c50(s32 attackId, void* arg1);
-void           func_ov005_020e9cc8(s32 facing);
-void           func_ov005_020e9d28(DataOv005020f026c* arg0);
-void           func_ov005_020e9db0(DataOv005020f026c* arg0);
-void           func_ov005_020e9e58(DataOv005020f026c* arg0);
+void           func_ov005_020e9d28(BtlArmObs* arg0);
+void           func_ov005_020e9db0(BtlArmObs* arg0);
+void           func_ov005_020e9e58(BtlArmObs* arg0);
 s32            func_ov005_020e9ed8(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea078(TaskPool* arg0, Task* arg1, void* arg2);
 s32            func_ov005_020ea0fc(TaskPool* arg0, Task* arg1, void* arg2);
@@ -1029,7 +1036,7 @@ const u16 data_ov005_020f0264[2] = {3, 6};
 
 const u16 data_ov005_020f0268[2] = {4, 7};
 
-const TaskHandle data_ov005_020f026c = {data_ov005_020f0844, func_ov005_020ea1bc, 0x1C4};
+const TaskHandle data_ov005_020f026c = {data_ov005_020f0844, func_ov005_020ea1bc, sizeof(BtlArmObs)};
 
 const TaskStages data_ov005_020f0278 = {
     func_ov005_020e9ed8,
@@ -2812,7 +2819,7 @@ s32 func_ov005_020e9bd0(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
     return stages.iter[arg3](pool, task, arg2);
 }
 
-void func_ov005_020e9c38(DataOv005020f026c* arg0, void (*arg1)(DataOv005020f026c*)) {
+void func_ov005_020e9c38(BtlArmObs* arg0, void (*arg1)(BtlArmObs*)) {
     arg0->unk_1A8 = arg1;
     arg0->unk_1AC = 0;
     arg0->unk_1AE = 0;
@@ -2831,7 +2838,12 @@ void func_ov005_020e9c50(s32 attackId, void* arg1) {
     BtlHit_AttackActor(&attack, &partner->baseArgs, arg1, partner->position.x);
 }
 
-void func_ov005_020e9cc8(s32 facing) {
+#ifdef REGION_USA
+void func_ov005_020e9cc8(s32 facing)
+#else
+void func_ov005_020e9cc8(void)
+#endif
+{
     BattleEnemyActor* var_r5;
 
     var_r5 = BtlList_GetHead(&gBattle->enemiesSub);
@@ -2840,7 +2852,7 @@ void func_ov005_020e9cc8(s32 facing) {
     }
     do {
 #ifdef REGION_JP
-        facing = gBattle->partner->isFlipped == 0 ? 1 : 0;
+        s32 facing = gBattle->partner->isFlipped == 0 ? 1 : 0;
 #endif
         if (BtlMgr_IsTargetOnSide(var_r5, facing) != 0) {
             func_ov005_020e9c50(0x17, var_r5);
@@ -2849,7 +2861,7 @@ void func_ov005_020e9cc8(s32 facing) {
     } while (var_r5 != NULL);
 }
 
-void func_ov005_020e9d28(DataOv005020f026c* arg0) {
+void func_ov005_020e9d28(BtlArmObs* arg0) {
 
     arg0->actor.zVelocity = 0;
     switch (arg0->unk_1AC) {
@@ -2872,7 +2884,7 @@ void func_ov005_020e9d28(DataOv005020f026c* arg0) {
     }
 }
 
-void func_ov005_020e9db0(DataOv005020f026c* arg0) {
+void func_ov005_020e9db0(BtlArmObs* arg0) {
     s32 facing;
 
     if ((s32)(arg0->actor.position.z) < 0) {
@@ -2881,7 +2893,11 @@ void func_ov005_020e9db0(DataOv005020f026c* arg0) {
     if (arg0->unk_1B0 == 0) {
         BtlObsMgr_PlaySe(1, arg0->unk_1A0, arg0->actor.position.x);
         if (arg0->unk_1A2 == 0x17) {
-            func_ov005_020e9cc8(arg0->unk_1BC);
+#ifdef REGION_USA
+            func_ov005_020e9cc8(arg0->facingAtSpawn);
+#else
+            func_ov005_020e9cc8();
+#endif
         } else {
             if (gBattle->partner->isFlipped == 0) {
                 facing = 1;
@@ -2896,7 +2912,7 @@ void func_ov005_020e9db0(DataOv005020f026c* arg0) {
     func_ov005_020e9c38(arg0, func_ov005_020e9e58);
 }
 
-void func_ov005_020e9e58(DataOv005020f026c* arg0) {
+void func_ov005_020e9e58(BtlArmObs* arg0) {
     if (arg0->unk_1AE < 10) {
         arg0->unk_1B8 = !arg0->unk_1B8;
     } else if (arg0->unk_1AE % 3 == 0) {
@@ -2907,34 +2923,40 @@ void func_ov005_020e9e58(DataOv005020f026c* arg0) {
 
     if (arg0->unk_1AE > 20) {
         arg0->unk_1B8 = 0;
-        arg0->unk_1C0 = 0;
+        arg0->active  = 0;
     } else {
         arg0->unk_1AE++;
     }
 }
 
 s32 func_ov005_020e9ed8(TaskPool* pool, Task* task, void* args) {
-    const BtlArmObstacleArgs*           params = args;
-    DataOv005020f026c*                  temp_r4;
-    s32                                 var_r3;
+    const BtlArmObstacleArgs* params = args;
+    BtlArmObs*                temp_r4;
+#ifdef REGION_USA
+    s32 var_r3;
+#endif
     const struct BtlArmObstaclePattern* temp_r5;
     u16                                 temp_r1;
 
-    temp_r4 = (DataOv005020f026c*)((BattleSprite*)task->data);
-    MI_CpuSet(temp_r4, 0U, 0x1C4U);
+    temp_r4 = (BtlArmObs*)((BattleSprite*)task->data);
+    MI_CpuSet(temp_r4, 0U, sizeof(*temp_r4));
     BtlObsMgr_InitActor(&temp_r4->actor, params->variant);
-    var_r3           = 0;
+#ifdef REGION_USA
+    var_r3 = 0;
+#endif
     temp_r4->unk_1A0 = (u16)params->variant;
     temp_r4->owner   = params->owner;
     temp_r4->unk_1A4 = (s16)params->attackParam;
     temp_r4->unk_1B0 = (s32)params->delay;
     temp_r4->unk_1B4 = 0;
     temp_r4->unk_1B8 = 0;
+#ifdef REGION_USA
     if (gBattle->partner->isFlipped == 0) {
         var_r3 = 1;
     }
-    temp_r4->unk_1BC          = var_r3;
-    temp_r4->unk_1C0          = 1;
+    temp_r4->facingAtSpawn = var_r3;
+#endif
+    temp_r4->active           = 1;
     temp_r4->actor.position.x = (s32)params->position.x;
     temp_r4->actor.position.y = (s32)params->position.y;
     temp_r4->actor.position.z = -0x80000;
@@ -2954,10 +2976,10 @@ s32 func_ov005_020e9ed8(TaskPool* pool, Task* task, void* args) {
 }
 
 s32 func_ov005_020ea078(TaskPool* pool, Task* task, void* args) {
-    DataOv005020f026c* temp_r4;
+    BtlArmObs* temp_r4;
     s32 (*temp_r1)(BattleSprite*);
 
-    temp_r4 = (DataOv005020f026c*)((BattleSprite*)task->data);
+    temp_r4 = (BtlArmObs*)((BattleSprite*)task->data);
     if (gBattle->flags & (BATTLE_FLAG_SPECIAL | BATTLE_FLAG_FEAT)) {
         return 0;
     }
@@ -2974,15 +2996,15 @@ s32 func_ov005_020ea078(TaskPool* pool, Task* task, void* args) {
     }
     BtlSprite_Update((void*)temp_r4);
     BtlSprite_Update((void*)&temp_r4->sprites[1]);
-    return (temp_r4->unk_1C0);
+    return (temp_r4->active);
 }
 
 s32 func_ov005_020ea0fc(TaskPool* pool, Task* task, void* args) {
-    DataOv005020f026c* temp_r4;
-    s32                temp_r1;
-    s32                var_r0;
+    BtlArmObs* temp_r4;
+    s32        temp_r1;
+    s32        var_r0;
 
-    temp_r4 = (DataOv005020f026c*)((BattleSprite*)task->data);
+    temp_r4 = (BtlArmObs*)((BattleSprite*)task->data);
     if (temp_r4->unk_1B8 != 0) {
         BtlActor_Render((void*)&temp_r4->actor, (void*)temp_r4);
         BtlHit_DrawSparkOnActor(&temp_r4->sprites[1], &temp_r4->actor);
@@ -3002,9 +3024,9 @@ s32 func_ov005_020ea0fc(TaskPool* pool, Task* task, void* args) {
 }
 
 s32 func_ov005_020ea194(TaskPool* pool, Task* task, void* args) {
-    DataOv005020f026c* temp_r4;
+    BtlArmObs* temp_r4;
 
-    temp_r4 = (DataOv005020f026c*)((BattleSprite*)task->data);
+    temp_r4 = (BtlArmObs*)((BattleSprite*)task->data);
     BtlSprite_Release((void*)temp_r4);
     BtlSprite_Release((void*)&temp_r4->sprites[1]);
     BtlSprite_Release((void*)&temp_r4->sprites[2]);

@@ -934,7 +934,6 @@ void func_ov027_020e885c(void) {
     Interrupts_RegisterVBlankCallback(NULL, 1);
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov027_020e8874(char* output, s32 index) {
     if (index % 3 == 0) {
         sprintf(output, data_ov027_020ea220, data_ov027_020e96c4[0].types[gBattleEnemySave.slots[index]].id,
