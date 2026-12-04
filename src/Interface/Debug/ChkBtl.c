@@ -1,5 +1,6 @@
 #ifdef REGION_JP
     #define func_02010b84 func_02010b20
+    #define func_02024558 func_020244cc
 #endif
 
 #include "Interface/Debug/ChkBtl.h"
@@ -8,6 +9,12 @@
 #include "Battle/Enemy/BtlEnmMgr.h"
 #include "Engine/ColorTables.h"
 #include "Save/Inventory.h"
+
+#ifdef REGION_JP
+    #define MENU_BADGE_OVERLAY_ID OVERLAY_42_ID
+#else
+    #define MENU_BADGE_OVERLAY_ID OVERLAY_43_ID
+#endif
 
 void ProcessOverlay_MenuBadge(void* state);
 #include <nitro/hw.h>
@@ -721,7 +728,6 @@ void func_ov027_020e8148(ChkBtlBattleState* state) {
     } while (var_r4 < 5);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e8184(ChkBtlBattleState* state) {
     s32                  var_r5;
     s32                  var_r7;
@@ -768,18 +774,19 @@ void func_ov027_020e8184(ChkBtlBattleState* state) {
         switch (state->common.releasedAction) {
             case 0: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, 0x2B, (void*)ProcessOverlay_MenuBadge, NULL, PROCESS_STAGE_INIT);
+                MainOvlDisp_ReplaceTop(&tag, (s32)&MENU_BADGE_OVERLAY_ID, (void*)ProcessOverlay_MenuBadge, NULL,
+                                       PROCESS_STAGE_INIT);
                 return;
             }
             case 1: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, 0x1B, (void*)func_ov027_020e9670, NULL, PROCESS_STAGE_INIT);
+                MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_27_ID, (void*)func_ov027_020e9670, NULL, PROCESS_STAGE_INIT);
                 return;
             }
             case 5:
             default: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, 3, (void*)ProcessOverlay_Battle, NULL, PROCESS_STAGE_INIT);
+                MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_3_ID, (void*)ProcessOverlay_Battle, NULL, PROCESS_STAGE_INIT);
                 return;
             }
         }
@@ -792,7 +799,6 @@ void func_ov027_020e8184(ChkBtlBattleState* state) {
     }
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e8424(ChkBtlBattleState* state) {
     ChkBtlBattleState* var_r5;
     s8*                temp_r4;
@@ -805,7 +811,7 @@ void func_ov027_020e8424(ChkBtlBattleState* state) {
         MainOvlDisp_SetCbArg((void*)var_r5);
     }
     MI_CpuFill(0U, (void*)var_r5, (u32)Mem_GetBlockSize((void*)&gDebugHeap, (void*)var_r5));
-    OvlMgr_LoadOverlay(3, 3U);
+    OvlMgr_LoadOverlay(3, (u32)&OVERLAY_3_ID);
     gSaveData.unk_3130 = 3;
     BtlDebug_InitSettings();
     func_02024558();
@@ -1246,9 +1252,8 @@ block_10:
     goto loop_1;
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov027_020e93b8(ChkBtlEnemyState* state) {
-    OverlayTag value;
+    OverlayTag tag;
 
     BattleEnemySave* settings;
 
@@ -1266,7 +1271,7 @@ void func_ov027_020e93b8(ChkBtlEnemyState* state) {
         if (func_ov027_020e931c((s32)state) == 0) {
             return;
         }
-        MainOvlDisp_ReplaceTop((void*)&value, 0x1B, (void*)func_ov027_020e860c, NULL, PROCESS_STAGE_INIT);
+        MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_27_ID, (void*)func_ov027_020e860c, NULL, PROCESS_STAGE_INIT);
         return;
     }
     if (!(InputStatus.buttonState.pressedButtons & 4)) {
@@ -1288,7 +1293,7 @@ void func_ov027_020e9494(ChkBtlEnemyState* state) {
         MainOvlDisp_SetCbArg((void*)var_r5);
     }
     MI_CpuFill(0U, (void*)var_r5, (u32)Mem_GetBlockSize((void*)&gDebugHeap, (void*)var_r5));
-    OvlMgr_LoadOverlay(3, 3U);
+    OvlMgr_LoadOverlay(3, (u32)&OVERLAY_3_ID);
     gSaveData.unk_3130 = 3;
     BtlDebug_InitSettings();
     BtlEnmMgr_InitSave();

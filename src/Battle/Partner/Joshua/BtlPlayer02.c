@@ -44,6 +44,12 @@
 #include <nitro/mi/cpumem.h>
 #include <stddef.h>
 
+#ifdef REGION_JP
+    #define BTL_PLAYER02_VOICE_COOLDOWN 30
+#else
+    #define BTL_PLAYER02_VOICE_COOLDOWN 45
+#endif
+
 /// Joshua's battle task (retail allocation: 0x150 bytes).
 typedef struct BtlPlayer02 {
     /* 0x000 */ BattleActor  actor;
@@ -1473,15 +1479,10 @@ void func_ov005_020e7634(void* arg0, s32 arg1) {
                 BtlSe_PlayAtSubX(0x3BC, ((BtlPlayer02*)arg0)->actor.position.x);
                 break;
         }
-#ifdef REGION_JP
-        ((BtlPlayer02*)arg0)->timer142 = 30;
-#else
-        ((BtlPlayer02*)arg0)->timer142 = 45;
-#endif
+        ((BtlPlayer02*)arg0)->timer142 = BTL_PLAYER02_VOICE_COOLDOWN;
     }
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020e7700(void* arg0, s32 arg1) {
 
     if (arg1 != 0) {
@@ -1512,8 +1513,6 @@ void func_ov005_020e7700(void* arg0, s32 arg1) {
                 return;
             case 8:
                 BtlSe_PlayAtSubX(0x3B3, ((BtlPlayer02*)arg0)->actor.position.x);
-                return;
-            default:
                 return;
         }
     } else {
@@ -1548,7 +1547,7 @@ void func_ov005_020e7700(void* arg0, s32 arg1) {
                 BtlSe_PlayAtSubX(0x3AA, ((BtlPlayer02*)arg0)->actor.position.x);
                 break;
         }
-        ((BtlPlayer02*)arg0)->timer140 = 0x2D;
+        ((BtlPlayer02*)arg0)->timer140 = BTL_PLAYER02_VOICE_COOLDOWN;
     }
 }
 
@@ -2173,7 +2172,6 @@ void func_ov005_020e8ae8(void* arg0) {
     player->timer = 0;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020e8b3c(TaskPool* pool, Task* task, void* args) {
     BtlPlayer02* player;
 
@@ -2196,10 +2194,10 @@ s32 func_ov005_020e8b3c(TaskPool* pool, Task* task, void* args) {
     player->actor.attack       = BtlMgr_GetAttack(1);
     player->actor.defense      = BtlMgr_GetDefense(1);
     if (BtlAbility_IsActiveForPartner(1) != 0) {
-        player->actor.attack += BtlAbility_GetPartnerValue(1);
+        player->actor.attack += (s16)BtlAbility_GetPartnerValue(1);
     }
     if (BtlAbility_IsActiveForPartner(2) != 0) {
-        player->actor.defense += BtlAbility_GetPartnerValue(2);
+        player->actor.defense += (s16)BtlAbility_GetPartnerValue(2);
     }
     player->actor.baseArgs.power = player->actor.attack;
     *(s16*)&player->action       = 0;
@@ -4442,19 +4440,18 @@ s32 func_ov005_020ecb54(BtlFeat10Obj* feat) {
     return 2;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ecb88(BtlFeat10Obj* feat) {
     s32 temp_r0_2;
     s32 var_r0;
     s32 var_r1;
     u32 temp_r2;
 
-    feat->params.y = (s32)(feat->params.y + feat->unk_100);
-    temp_r2        = feat->params.sprites[0].sprite.bits_0_1;
-    if (feat->params.unk_DC == 0) {
-        var_r0 = feat->unk_100 + feat->unk_104;
-    } else {
+    temp_r2 = feat->params.sprites[0].sprite.bits_0_1;
+    feat->params.y += feat->unk_100;
+    if (feat->params.unk_DC != 0) {
         var_r0 = feat->unk_100 + 0x4CD;
+    } else {
+        var_r0 = feat->unk_100 + feat->unk_104;
     }
     feat->unk_100 = var_r0;
     switch (feat->params.mode) {
@@ -4484,6 +4481,9 @@ s32 func_ov005_020ecb88(BtlFeat10Obj* feat) {
                     feat->params.unk_D4 = 0x5000;
                 }
             }
+            break;
+        case 2:
+        default:
             break;
     }
     func_ov005_020ec9dc(feat);
@@ -5084,7 +5084,7 @@ s32 func_ov005_020ee1c8(TaskPool* pool, Task* task, void* args) {
     feat->params.flipped = (s32)params->flipped;
     feat->params.x       = (s32)params->x;
     feat->params.y       = -0x14000;
-    if (params->engine == 0) {
+    if (feat->params.engine == 0) {
         BtlSprite_LoadDirect(params->engine, (void*)&feat->params.sprites[0], (void*)&Iden_BtlSpecialYoshua1, 5, 7U, 6U, 8U,
                              0U);
     } else {
