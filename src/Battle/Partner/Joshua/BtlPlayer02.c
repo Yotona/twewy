@@ -5408,8 +5408,8 @@ static s32 BtlPlayer02_TrajectoryWord(u32 offset) {
 // Nonmatching: Instruction matching remains.
 void func_ov005_020ef05c(BtlFeat12* self, u16 elapsed) {
     u16 sequence   = self->sequence;
-    u16 slot       = sequence % 15;
     u16 trajectory = sequence % 25;
+    u16 slot       = sequence % 15;
     u16 animation;
     s32 scaleSpeed;
     if (elapsed % 5 != 0) {
