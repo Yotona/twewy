@@ -140,17 +140,27 @@ extern void func_ov006_020ef66c(s32 engine, BtlFeatEnmSnapshot* target, void* ar
 
 /// MARK: Data
 
-/// Sprite frame pairs for the two paired sprites of one screen attack variant.
-const u16 data_ov006_020f0db8[3][2][4] = {
-    {{0x03, 0x04, 0x03, 0x05}, {0x06, 0x07, 0x06, 0x08}},
-    {{0x14, 0x15, 0x14, 0x16}, {0x17, 0x18, 0x17, 0x19}},
-    {{0x28, 0x29, 0x28, 0x2A}, {0x25, 0x26, 0x25, 0x27}},
+/// Frame pairs for the two sprites in each screen-attack variant.
+typedef struct {
+    u16 frames[3][2][4];
+} BtlFeat22Frames;
+
+const BtlFeat22Frames data_ov006_020f0db8 = {
+    .frames =
+        {
+                 {{0x03, 0x04, 0x03, 0x05}, {0x06, 0x07, 0x06, 0x08}},
+                 {{0x14, 0x15, 0x14, 0x16}, {0x17, 0x18, 0x17, 0x19}},
+                 {{0x28, 0x29, 0x28, 0x2A}, {0x25, 0x26, 0x25, 0x27}},
+                 },
 };
 
-const u16 data_ov006_020f0de8[3][2][4] = {
-    {{0x0B, 0x0C, 0x0B, 0x0D}, {0x0E, 0x0F, 0x0E, 0x10}},
-    {{0x1C, 0x1D, 0x1C, 0x1E}, {0x1F, 0x20, 0x1F, 0x21}},
-    {{0x31, 0x32, 0x31, 0x33}, {0x2E, 0x2F, 0x2E, 0x30}},
+const BtlFeat22Frames data_ov006_020f0de8 = {
+    .frames =
+        {
+                 {{0x0B, 0x0C, 0x0B, 0x0D}, {0x0E, 0x0F, 0x0E, 0x10}},
+                 {{0x1C, 0x1D, 0x1C, 0x1E}, {0x1F, 0x20, 0x1F, 0x21}},
+                 {{0x31, 0x32, 0x31, 0x33}, {0x2E, 0x2F, 0x2E, 0x30}},
+                 },
 };
 
 /// Animation table and start position of the two large paired sprites.
@@ -299,47 +309,30 @@ void func_ov006_020edd98(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
 
 /// Loads the four BG tilemap layers for one Awa attack variant (`index` is the
 /// engine pair selector, `variant` picks the frame pair).
-// Nonmatching: instruction-identical apart from the register the table-copy
-// loop keeps its counter and pointers in.
 void func_ov006_020eddc0(BtlFeat22* feat, u32 index, u16 variant) {
-    u16        spriteFrames[3][2][4];
-    u16        subFrames[3][2][4];
-    u16*       dst;
-    const u16* src;
-    u32        n;
-
-    dst = &spriteFrames[0][0][0];
-    src = &data_ov006_020f0db8[0][0][0];
-    n   = 12;
-    do {
-        *dst++ = *src++;
-        *dst++ = *src++;
-    } while (--n != 0);
-
-    dst = &subFrames[0][0][0];
-    src = &data_ov006_020f0de8[0][0][0];
-    n   = 12;
-    do {
-        *dst++ = *src++;
-        *dst++ = *src++;
-    } while (--n != 0);
+    BtlFeat22Frames spriteFrames = data_ov006_020f0db8;
+    BtlFeat22Frames subFrames    = data_ov006_020f0de8;
 
     func_ov006_020edc28(feat);
 
     if (index < 2) {
         feat->packDataSubBG2[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 1, 0);
         feat->bgTilesSubBG2[0]  = ((BgResourceData*)feat->packDataSubBG2[0]->buffer)->payload;
-        feat->packDataSubBG2[1] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, spriteFrames[index][0][variant], 0);
-        feat->bgTilesSubBG2[1]  = ((BgResourceData*)feat->packDataSubBG2[1]->buffer)->payload;
-        feat->packDataSubBG2[2] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, spriteFrames[index][1][variant], 0);
-        feat->bgTilesSubBG2[2]  = ((BgResourceData*)feat->packDataSubBG2[2]->buffer)->payload;
+        feat->packDataSubBG2[1] =
+            DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, spriteFrames.frames[index][0][variant], 0);
+        feat->bgTilesSubBG2[1] = ((BgResourceData*)feat->packDataSubBG2[1]->buffer)->payload;
+        feat->packDataSubBG2[2] =
+            DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, spriteFrames.frames[index][1][variant], 0);
+        feat->bgTilesSubBG2[2] = ((BgResourceData*)feat->packDataSubBG2[2]->buffer)->payload;
 
         feat->packDataMainBG2[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 1, 0);
         feat->bgTilesMainBG2[0]  = ((BgResourceData*)feat->packDataMainBG2[0]->buffer)->payload;
-        feat->packDataMainBG2[1] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subFrames[index][0][variant], 0);
-        feat->bgTilesMainBG2[1]  = ((BgResourceData*)feat->packDataMainBG2[1]->buffer)->payload;
-        feat->packDataMainBG2[2] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subFrames[index][1][variant], 0);
-        feat->bgTilesMainBG2[2]  = ((BgResourceData*)feat->packDataMainBG2[2]->buffer)->payload;
+        feat->packDataMainBG2[1] =
+            DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subFrames.frames[index][0][variant], 0);
+        feat->bgTilesMainBG2[1] = ((BgResourceData*)feat->packDataMainBG2[1]->buffer)->payload;
+        feat->packDataMainBG2[2] =
+            DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subFrames.frames[index][1][variant], 0);
+        feat->bgTilesMainBG2[2] = ((BgResourceData*)feat->packDataMainBG2[2]->buffer)->payload;
 
         func_0200d1d8(&feat->screenMapSubBG2, 1, 2, NULL, feat->bgTilesSubBG2, 3, 1);
         func_0200d1d8(&feat->screenMapMainBG2, 0, 2, NULL, feat->bgTilesMainBG2, 3, 1);
@@ -348,16 +341,18 @@ void func_ov006_020eddc0(BtlFeat22* feat, u32 index, u16 variant) {
 
     feat->packDataSubBG2[2] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 1, 0);
     feat->bgTilesSubBG2[2]  = ((BgResourceData*)feat->packDataSubBG2[2]->buffer)->payload;
-    feat->packDataSubBG2[1] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, spriteFrames[index][0][variant], 0);
-    feat->bgTilesSubBG2[1]  = ((BgResourceData*)feat->packDataSubBG2[1]->buffer)->payload;
-    feat->packDataSubBG2[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, spriteFrames[index][1][variant], 0);
-    feat->bgTilesSubBG2[0]  = ((BgResourceData*)feat->packDataSubBG2[0]->buffer)->payload;
+    feat->packDataSubBG2[1] =
+        DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, spriteFrames.frames[index][0][variant], 0);
+    feat->bgTilesSubBG2[1] = ((BgResourceData*)feat->packDataSubBG2[1]->buffer)->payload;
+    feat->packDataSubBG2[0] =
+        DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, spriteFrames.frames[index][1][variant], 0);
+    feat->bgTilesSubBG2[0] = ((BgResourceData*)feat->packDataSubBG2[0]->buffer)->payload;
 
     feat->packDataMainBG2[2] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 1, 0);
     feat->bgTilesMainBG2[2]  = ((BgResourceData*)feat->packDataMainBG2[2]->buffer)->payload;
-    feat->packDataMainBG2[1] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subFrames[index][0][variant], 0);
+    feat->packDataMainBG2[1] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subFrames.frames[index][0][variant], 0);
     feat->bgTilesMainBG2[1]  = ((BgResourceData*)feat->packDataMainBG2[1]->buffer)->payload;
-    feat->packDataMainBG2[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subFrames[index][1][variant], 0);
+    feat->packDataMainBG2[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subFrames.frames[index][1][variant], 0);
     feat->bgTilesMainBG2[0]  = ((BgResourceData*)feat->packDataMainBG2[0]->buffer)->payload;
 
     func_0200d1d8(&feat->screenMapSubBG2, 1, 2, NULL, feat->bgTilesSubBG2, 1, 3);

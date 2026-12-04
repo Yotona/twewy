@@ -179,7 +179,6 @@ s32 func_ov006_020ec054(BtlFeat20_Multi* multi) {
 }
 
 /// Spawns the hit effect on the mid-point of the flight, once per state run.
-// Nonmatching: the bitfield test is materialised and the branch scheduled after the argument setup
 s32 func_ov006_020ec070(BtlFeat20_Multi* multi) {
     s32 offset;
     s32 x;
@@ -187,10 +186,11 @@ s32 func_ov006_020ec070(BtlFeat20_Multi* multi) {
 
     multi->timer--;
     if (multi->timer == 5) {
-        offset = (multi->screens[0].flip != 0) ? 0x20000 : -0x20000;
-        x      = multi->screens[0].x + offset;
-        y      = multi->screens[0].y - 0xA000;
-        if (multi->screens[0].sprite.sprite.bits_0_1 == 0) {
+        u32 screen = multi->screens[0].sprite.sprite.bits_0_1;
+        offset     = (multi->screens[0].flip != 0) ? 0x20000 : -0x20000;
+        x          = multi->screens[0].x + offset;
+        y          = multi->screens[0].y - 0xA000;
+        if (screen == 0) {
             BtlEff_Splash_Spawn(2, x, y, multi->screens[0].z, 4, 1);
         } else {
             BtlEff_Splash_Spawn(1, x, y, multi->screens[0].z, 4, 1);
