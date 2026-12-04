@@ -280,7 +280,6 @@ Tsk_BtlFeat12 kind:data(any) addr:0x020f0c04 ambiguous
 data_ov005_020f0770 kind:data(any) addr:0x020f0c10
 data_ov005_020f077c kind:data(any) addr:0x020f0c1c
 data_ov005_020f078c kind:data(any) addr:0x020f0c2c
-data_ov005_020f0c34 kind:data(any) addr:0x020f0c34 ambiguous
 data_ov005_020f07a4 kind:data(any) addr:0x020f0c44
 data_ov005_020f07d4 kind:data(any) addr:0x020f0c74
 data_ov005_020f0820 kind:data(any) addr:0x020f0cc0

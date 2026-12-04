@@ -131,6 +131,10 @@ typedef struct BtlFeat12Object {
 } BtlFeat12Object;
 
 typedef struct BtlFeat12 BtlFeat12;
+
+typedef struct {
+    u16 entries[4][3];
+} BtlFeat12ScreenPacks;
 /// One step of the state list; 2 runs the next step at once, 1 ends the task.
 typedef s32 (*BtlFeat12State)(BtlFeat12*);
 
@@ -859,8 +863,7 @@ extern const TaskStages              data_ov005_020f0754;
 extern const TaskHandle              Tsk_BtlFeat12;
 extern const u16                     data_ov005_020f0770[6];
 extern const TaskStages              data_ov005_020f077c;
-extern const u32                     data_ov005_020f078c[5];
-extern const u32                     data_ov005_020f07a0[1];
+extern const BtlFeat12ScreenPacks    data_ov005_020f078c;
 extern const BattleSpriteAnim        data_ov005_020f07a4[6];
 extern const BattleSpriteAnim        data_ov005_020f07d4[6];
 
@@ -1278,12 +1281,8 @@ const TaskStages data_ov005_020f077c = {
     func_ov005_020f0074,
 };
 
-const u32 data_ov005_020f078c[5] = {
-    0x00020001, 0x00040003, 0x00060005, 0x00080007, 0x000A0009,
-};
-
-const u32 data_ov005_020f07a0[1] = {
-    0x000C000B,
+const BtlFeat12ScreenPacks data_ov005_020f078c = {
+    {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}}
 };
 
 const BattleSpriteAnim data_ov005_020f07a4[6] = {
@@ -5072,7 +5071,6 @@ s32 func_ov005_020ee144(BtlFeat11Meteo* feat) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 s32 func_ov005_020ee1c8(TaskPool* pool, Task* task, void* args) {
     const BtlFeat11MeteoParams* params = args;
     BtlFeat11Meteo*             feat;
@@ -5084,7 +5082,7 @@ s32 func_ov005_020ee1c8(TaskPool* pool, Task* task, void* args) {
     feat->params.flipped = (s32)params->flipped;
     feat->params.x       = (s32)params->x;
     feat->params.y       = -0x14000;
-    if (feat->params.engine == 0) {
+    if (((const BtlFeat11MeteoParams*)args)->engine == DISPLAY_MAIN) {
         BtlSprite_LoadDirect(params->engine, (void*)&feat->params.sprites[0], (void*)&Iden_BtlSpecialYoshua1, 5, 7U, 6U, 8U,
                              0U);
     } else {
@@ -5288,17 +5286,15 @@ s32 func_ov005_020ee848(BtlFeat12* feat) {
     return 0;
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020eea28(BtlFeat12* feat, u16 set) {
-    u16 packIndices[4][3];
-    u16 i;
+    BtlFeat12ScreenPacks packIndices = data_ov005_020f078c;
+    u16                  i;
 
-    MI_CpuCopy16(data_ov005_020f078c, packIndices, sizeof(packIndices));
     for (i = 0; i < 4; i++) {
         if (feat->screenData[i] != NULL) {
             DatMgr_ReleaseData(feat->screenData[i]);
         }
-        feat->screenData[i] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecialYoshua2a, packIndices[i][set], 0);
+        feat->screenData[i] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecialYoshua2a, packIndices.entries[i][set], 0);
     }
     feat->tiles0[0] = ((BgResourceData*)feat->screenData[0]->buffer)->payload;
     feat->tiles0[1] = ((BgResourceData*)feat->screenData[1]->buffer)->payload;
