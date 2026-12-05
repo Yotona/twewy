@@ -4664,6 +4664,18 @@ static inline void BtlPlayer02_InitSpecialMainBG2(void) {
     bgMain2->bgMode            = DISPLAY_BGMODE_TEXT;
 }
 
+static inline void BtlPlayer02_InitSpecialSubBG3(void) {
+    DisplayBGSettings* bgSub3 = Display_GetBG3Settings(DISPLAY_SUB);
+    bgSub3->bgMode            = DISPLAY_BGMODE_TEXT;
+    bgSub3->screenSizeText    = GX_BG_SIZE_TEXT_256x256;
+    bgSub3->colorMode         = GX_BG_COLORS_256;
+    bgSub3->screenBase        = 4;
+    bgSub3->charBase          = 5;
+    bgSub3->extPlttSlot       = 1;
+    // The preserved priority and mosaic bits are disjoint from the new settings.
+    REG_BG3CNT_SUB = (REG_BG3CNT_SUB & 0x43) + 0x494;
+}
+
 // Nonmatching: Instruction matching remains.
 s32 func_ov005_020ed23c(BtlFeat11* feat) {
     g_DisplaySettings.controls[0].brightness = 0x10;
@@ -4692,7 +4704,7 @@ s32 func_ov005_020ed23c(BtlFeat11* feat) {
     Display_InitSubBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_256, 6, 5, 0, 0x4694);
     Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_256, 0, 1, 0, 0x4084);
     Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_256, 2, 3, 1, 0x428C);
-    Display_InitSubBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_256, 4, 5, 1, 0x494);
+    BtlPlayer02_InitSpecialSubBG3();
     g_DisplaySettings.engineState[1].bgSettings[0].priority = 1;
     g_DisplaySettings.engineState[1].bgSettings[1].priority = 2;
     g_DisplaySettings.engineState[1].bgSettings[2].priority = 2;
@@ -5204,7 +5216,7 @@ s32 func_ov005_020ee4b8(BtlFeat12* feat) {
     Display_InitSubBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_256, 6, 5, 0, 0x4694);
     Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_256, 0, 1, 0, 0x4084);
     Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_256, 2, 3, 1, 0x428C);
-    Display_InitSubBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_256, 4, 5, 1, 0x494);
+    BtlPlayer02_InitSpecialSubBG3();
     g_DisplaySettings.engineState[1].bgSettings[0].priority = 1;
     g_DisplaySettings.engineState[1].bgSettings[1].priority = 2;
     g_DisplaySettings.engineState[1].bgSettings[2].priority = 2;
