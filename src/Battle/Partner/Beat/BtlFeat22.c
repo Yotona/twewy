@@ -420,15 +420,15 @@ s32 func_ov006_020ee3cc(BtlFeat22* feat) {
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX2D3D_MODE_3D);
 
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_16, 0, 1, 0, 0x4004);
-    // Write BG2CNT before finishing the BG2 state setup to improve the instruction match.
+    // The field order here improves the retail instruction match.
     DisplayBGSettings* bgMain2 = Display_GetBG2Settings(DISPLAY_MAIN);
     bgMain2->screenBase        = 2;
     bgMain2->screenSizeText    = GX_BG_SIZE_TEXT_512x256;
     bgMain2->colorMode         = GX_BG_COLORS_16;
     bgMain2->charBase          = 3;
-    REG_BG2CNT                 = (REG_BG2CNT & 0x43) | 0x420C;
-    bgMain2->extPlttSlot       = 1;
     bgMain2->bgMode            = DISPLAY_BGMODE_TEXT;
+    bgMain2->extPlttSlot       = 1;
+    REG_BG2CNT                 = (REG_BG2CNT & 0x43) | 0x420C;
     Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 4, 1, 1, 0x404);
 
     g_DisplaySettings.engineState[0].bgSettings[0].priority = 1;
