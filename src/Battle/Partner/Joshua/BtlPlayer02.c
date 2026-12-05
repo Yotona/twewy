@@ -4315,18 +4315,15 @@ s32 func_ov005_020ec848(TaskPool* pool, Task* task, void* args) {
     BtlFeat10Aura* feat;
 
     feat = task->data;
-    BtlSprite_SetPosition((void*)((void*)&feat->sprite_78), (s32)(feat->unk_D8 * 0x10) >> 0x10,
-                          (s32)(feat->unk_DC * 0x10) >> 0x10);
-    BtlSprite_SetSortKey((void*)&feat->sprite_78, 0x7FFFFFFF - feat->unk_74);
-    BtlSprite_Render((void*)((void*)&feat->sprite_78));
-    BtlSprite_SetPosition((void*)((void*)&feat->sprite_10), (s32)(feat->unk_70 * 0x10) >> 0x10,
-                          (s32)(feat->unk_74 * 0x10) >> 0x10);
-    BtlSprite_SetSortKey((void*)&feat->sprite_10, 0x7FFFFFFF - feat->unk_74);
-    BtlSprite_Render((void*)((void*)&feat->sprite_10));
-    BtlSprite_SetPosition((void*)((void*)&feat->sprite_E0), (s32)(feat->unk_140 * 0x10) >> 0x10,
-                          (s32)(feat->unk_144 * 0x10) >> 0x10);
-    BtlSprite_SetSortKey((void*)&feat->sprite_E0, 0x7FFFFFFF - feat->unk_144);
-    BtlSprite_Render((void*)((void*)&feat->sprite_E0));
+    BtlSprite_SetPosition(&feat->sprite_78, (s16)(feat->unk_D8 >> FX32_SHIFT), (s16)(feat->unk_DC >> FX32_SHIFT));
+    BtlSprite_SetSortKey(&feat->sprite_78, 0x7FFFFFFF - feat->unk_74);
+    BtlSprite_Render(&feat->sprite_78);
+    BtlSprite_SetPosition(&feat->sprite_10, (s16)(feat->unk_70 >> FX32_SHIFT), (s16)(feat->unk_74 >> FX32_SHIFT));
+    BtlSprite_SetSortKey(&feat->sprite_10, 0x7FFFFFFF - feat->unk_74);
+    BtlSprite_Render(&feat->sprite_10);
+    BtlSprite_SetPosition(&feat->sprite_E0, (s16)(feat->unk_140 >> FX32_SHIFT), (s16)(feat->unk_144 >> FX32_SHIFT));
+    BtlSprite_SetSortKey(&feat->sprite_E0, 0x7FFFFFFF - feat->unk_144);
+    BtlSprite_Render(&feat->sprite_E0);
     return 1;
 }
 
