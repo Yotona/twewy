@@ -4736,8 +4736,8 @@ s32 func_ov005_020ed524(BtlFeat11* feat) {
     g_DisplaySettings.engineState[1].bgSettings[1].mosaic   = 0;
     g_DisplaySettings.engineState[1].bgSettings[2].mosaic   = 0;
     g_DisplaySettings.engineState[1].bgSettings[3].mosaic   = 0;
-    g_DisplaySettings.controls[1].layers                    = 0xE;
-    Display_SetSubLayers(0xE | 0x10);
+    Display_SetSubLayers(LAYER_BG1 | LAYER_BG2 | LAYER_BG3);
+    g_DisplaySettings.controls[DISPLAY_SUB].layers |= LAYER_OBJ;
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 3, 0, 0xC);
     Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 3, 1, 0x20C);
     Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_16, 4, 1, 1, 0x4404);
@@ -4749,7 +4749,7 @@ s32 func_ov005_020ed524(BtlFeat11* feat) {
     g_DisplaySettings.engineState[0].bgSettings[1].mosaic   = 0;
     g_DisplaySettings.engineState[0].bgSettings[2].mosaic   = 0;
     g_DisplaySettings.engineState[0].bgSettings[3].mosaic   = 0;
-    g_DisplaySettings.controls[0].layers                    = 0x1F;
+    Display_SetMainLayers(LAYER_BG0 | LAYER_BG1 | LAYER_BG2 | LAYER_BG3 | LAYER_OBJ);
     Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0x8000);
     Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0x8000);
     g_DisplaySettings.controls[0].hBlank = 1;
