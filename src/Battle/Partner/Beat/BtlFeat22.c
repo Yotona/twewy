@@ -617,7 +617,7 @@ static inline void BtlFeat22_LoadBackground(s32 entry, s32 (*getDestination)(voi
     DatMgr_ReleaseData(data);
 }
 
-static inline void BtlFeat22_LoadPalettes(BtlFeat22* feat, s32 subIndex, s32 mainIndex) {
+static inline void BtlFeat22_LoadPalettes(BtlFeat22* feat, s32 subIndex, s32 mainIndex, u16 count) {
     Data* subPack = feat->unk_1E8 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subIndex, 0);
     u8*   subBuffer;
     Data* mainPack;
@@ -626,8 +626,8 @@ static inline void BtlFeat22_LoadPalettes(BtlFeat22* feat, s32 subIndex, s32 mai
     subBuffer = subPack->buffer;
     mainPack = feat->unk_1E4 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, mainIndex, 0);
     mainBuffer               = mainPack->buffer;
-    feat->subPalette         = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], subBuffer, 0, 0, 0xC);
-    feat->mainPalette        = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], mainBuffer, 0, 0, 0xC);
+    feat->subPalette         = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], subBuffer, 0, 0, count);
+    feat->mainPalette        = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], mainBuffer, 0, 0, count);
 }
 
 /// First screen-attack load: background layer B and the palettes.
@@ -639,7 +639,7 @@ s32 func_ov006_020eebfc(BtlFeat22* feat) {
 
     func_ov006_020edbec(feat);
 
-    BtlFeat22_LoadPalettes(feat, 2, 0xA);
+    BtlFeat22_LoadPalettes(feat, 2, 0xA, 0xC);
 
     func_ov006_020edc8c(feat);
 
@@ -766,7 +766,7 @@ s32 func_ov006_020ef238(BtlFeat22* feat) {
 
     func_ov006_020edbec(feat);
 
-    BtlFeat22_LoadPalettes(feat, 0x13, 0x1B);
+    BtlFeat22_LoadPalettes(feat, 0x13, 0x1B, 0xC);
 
     func_ov006_020edc8c(feat);
 
@@ -881,7 +881,6 @@ s32 func_ov006_020ef6fc(BtlFeat22* feat) {
 }
 
 /// Third screen-attack load: layer D of both engines plus the full display setup.
-// Nonmatching: display and resource setup after the background uploads.
 s32 func_ov006_020ef8bc(BtlFeat22* feat) {
     BtlFeat22_LoadBackground(0xB, func_02036974, 0x6280);
     BtlFeat22_LoadBackground(0xC, func_02036a0c, 0x8000);
@@ -895,11 +894,11 @@ s32 func_ov006_020ef8bc(BtlFeat22* feat) {
     Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0x8000);
 
     Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 5, 0, 0x14);
-    Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 3, 1, 0x420C);
+    Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 3, 1, 0x20C);
     Display_InitSubBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 4, 5, 1, 0x414);
 
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 1, 0, 0x4);
-    Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 3, 1, 0x420C);
+    Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 3, 1, 0x20C);
     Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 4, 1, 1, 0x404);
 
     g_DisplaySettings.engineState[0].bgSettings[2].priority = 0;
@@ -907,7 +906,7 @@ s32 func_ov006_020ef8bc(BtlFeat22* feat) {
 
     func_ov006_020edbec(feat);
 
-    BtlFeat22_LoadPalettes(feat, 0x24, 0x2D);
+    BtlFeat22_LoadPalettes(feat, 0x24, 0x2D, 6);
 
     func_ov006_020edc8c(feat);
 
@@ -920,8 +919,8 @@ s32 func_ov006_020ef8bc(BtlFeat22* feat) {
     feat->packDataMainBG3[1] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x35, 0);
     feat->bgTilesMainBG3[1]  = ((BgResourceData*)feat->packDataMainBG3[1]->buffer)->payload;
 
-    func_0200d1d8(&feat->screenMapSubBG3, 1, 3, NULL, feat->bgTilesSubBG3, 2, 3);
-    func_0200d1d8(&feat->screenMapMainBG3, 0, 3, NULL, feat->bgTilesMainBG3, 2, 3);
+    func_0200d1d8(&feat->screenMapSubBG3, 1, 3, NULL, feat->bgTilesSubBG3, 1, 2);
+    func_0200d1d8(&feat->screenMapMainBG3, 0, 3, NULL, feat->bgTilesMainBG3, 1, 2);
 
     feat->animVariant = 0;
     feat->animTimer   = 4;
@@ -938,9 +937,9 @@ s32 func_ov006_020ef8bc(BtlFeat22* feat) {
     feat->mainBG3OffsetX = 0;
     feat->subBG3OffsetX  = 0;
     feat->subBG2OffsetY  = -0x228000;
-    feat->subBG3OffsetY  = -0x328000;
+    feat->subBG3OffsetY  = feat->subBG2OffsetY - 0x100000;
     feat->mainBG2OffsetY = 0x138000;
-    feat->mainBG3OffsetY = 0x238000;
+    feat->mainBG3OffsetY = feat->mainBG2OffsetY + 0x100000;
     feat->bgOffsetStep   = 0x5000;
     feat->unk_22E        = 0;
 
