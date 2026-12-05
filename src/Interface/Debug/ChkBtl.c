@@ -639,7 +639,10 @@ static inline void ChkBtl_ConfigureDisplayAndInput(void) {
     g_DisplaySettings.engineState[0].bgSettings[1].mosaic   = 0;
     g_DisplaySettings.engineState[0].bgSettings[2].mosaic   = 0;
     g_DisplaySettings.engineState[0].bgSettings[3].mosaic   = 0;
-    Display_SetMainLayers(0x16);
+    Display_SetMainLayers(LAYER_BG1 | LAYER_BG2);
+    // Keep the masked sprite-layer update for the retail instruction match.
+    g_DisplaySettings.controls[DISPLAY_MAIN].layers =
+        (g_DisplaySettings.controls[DISPLAY_MAIN].layers & ~LAYER_OBJ) | LAYER_OBJ;
     g_DisplaySettings.controls[1].bgMode = GX_BGMODE_0;
     GXs_SetGraphicsMode(GX_BGMODE_0);
     Display_InitSubBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 2, 0, 8);
