@@ -264,7 +264,6 @@ s32 func_ov006_020ec1b8(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: the if-converted return emits its two conditional moves the other way around
 s32 func_ov006_020ec39c(TaskPool* pool, Task* task, void* args) {
     BtlFeat20_Multi* multi = task->data;
     s32              result;
@@ -290,37 +289,38 @@ s32 func_ov006_020ec39c(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: instruction schedule of the second affine-transform block
+// Nonmatching: instruction scheduling for the main affine transform and both sort keys
 s32 func_ov006_020ec430(TaskPool* pool, Task* task, void* args) {
-    BtlFeat20_Multi* multi = task->data;
-    s32              depth;
-    s32              posX;
-    s32              posY;
+    BtlFeat20_Multi*  multi      = task->data;
+    BtlFeat20_Screen* mainScreen = &multi->screens[0];
+    BtlFeat20_Screen* subScreen  = &multi->screens[1];
+    s32               depth;
+    s32               posX;
+    s32               posY;
 
-    // The sprite rises as it shrinks: half a tile per unit of lost height. The original keeps
-    // the shifted height in a 64-bit temporary, so the halving stays two 12-bit shifts.
-    depth = (s32)((0x800 + ((s64)(0x1000 - multi->screens[0].scaleY) << 16)) >> 12);
-    if (multi->screens[0].sprite.sprite.bits_0_1 == 0) {
-        posX = BtlStage_ToScreenX(0, multi->screens[0].x);
-        posY = BtlStage_ToScreenY(0, multi->screens[0].y, multi->screens[0].z);
+    // The sprite rises as it shrinks. Keep both fixed-point shifts to preserve rounding.
+    depth = (s32)(((FX32_ONE / 2) + (s64)(FX32_ONE - mainScreen->scaleY) * 0x10000) >> FX32_SHIFT);
+    if (mainScreen->sprite.sprite.bits_0_1 == 0) {
+        posX = BtlStage_ToScreenX(0, mainScreen->x);
+        posY = BtlStage_ToScreenY(0, mainScreen->y, mainScreen->z);
     } else {
-        posX = BtlStage_ToScreenX(1, multi->screens[0].x);
-        posY = BtlStage_ToScreenY(1, multi->screens[0].y, multi->screens[0].z);
+        posX = BtlStage_ToScreenX(1, mainScreen->x);
+        posY = BtlStage_ToScreenY(1, mainScreen->y, mainScreen->z);
     }
-    posY = (s16)(posY - (depth >> 12));
+    posY = (s16)(posY - (depth >> FX32_SHIFT));
 
-    BtlSprite_SetPosition(&multi->screens[1].sprite, posX, posY);
-    BtlSprite_SetPosition(&multi->screens[0].sprite, posX, posY);
-    BtlSprite_SetAffineTransform(&multi->screens[1].sprite, 0, multi->screens[0].scaleX, multi->screens[0].scaleY, 1);
-    BtlSprite_SetAffineTransform(&multi->screens[0].sprite, 0, multi->screens[0].scaleX, multi->screens[0].scaleY, 1);
-    BtlSprite_SetSortKey(&multi->screens[1].sprite, 0x7FFFFFFF - multi->screens[0].y);
-    BtlSprite_SetSortKey(&multi->screens[0].sprite, 0x7FFFFFFF - multi->screens[0].y);
+    BtlSprite_SetPosition(&subScreen->sprite, posX, posY);
+    BtlSprite_SetPosition(&mainScreen->sprite, posX, posY);
+    BtlSprite_SetAffineTransform(&subScreen->sprite, 0, mainScreen->scaleX, mainScreen->scaleY, 1);
+    BtlSprite_SetAffineTransform(&mainScreen->sprite, 0, mainScreen->scaleX, mainScreen->scaleY, 1);
+    BtlSprite_SetSortKey(&subScreen->sprite, 0x7FFFFFFF - mainScreen->y);
+    BtlSprite_SetSortKey(&mainScreen->sprite, 0x7FFFFFFF - mainScreen->y);
     if (multi->drawSubSprite != 0) {
-        if (SpriteMgr_IsAnimationFinished(&multi->screens[1].sprite.sprite) == 0) {
-            BtlSprite_Render(&multi->screens[1].sprite);
+        if (SpriteMgr_IsAnimationFinished(&subScreen->sprite.sprite) == 0) {
+            BtlSprite_Render(&subScreen->sprite);
         }
     }
-    BtlSprite_Render(&multi->screens[0].sprite);
+    BtlSprite_Render(&mainScreen->sprite);
     return 1;
 }
 
