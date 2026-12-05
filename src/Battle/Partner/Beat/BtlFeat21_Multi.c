@@ -292,8 +292,6 @@ s32 func_ov006_020ed8b4(TaskPool* pool, Task* task, void* args, s32 stage) {
 
 /// Spawns one shard: picks the flight path for `row`/`column`, turns it into a position,
 /// a normalised direction and a speed, then hands the pre-filled state to a new task.
-// Nonmatching: only the field load order inside the two path-selection branches differs (the
-// scheduler picks endY before endX and keeps the shifted start values in different registers).
 void func_ov006_020ed8fc(u16 screen, u16 row, u16 column, u16 frame) {
     BtlFeat21_Multi_Args args;
     BtlFeat21_Multi_Path pathsSub[2][2];
@@ -301,29 +299,25 @@ void func_ov006_020ed8fc(u16 screen, u16 row, u16 column, u16 frame) {
     fx32                 dx;
     fx32                 dy;
     fx32                 length;
-    s32                  deltaY;
-    s32                  deltaX;
 
     pathsSub  = data_ov006_020f0c60;
     pathsMain = data_ov006_020f0cb0;
 
     args.screen = screen;
     if (screen == 0) {
-        deltaX          = pathsMain[row][column].endX - pathsMain[row][column].startX;
-        deltaY          = pathsMain[row][column].endY - pathsMain[row][column].startY;
         args.state.posX = pathsMain[row][column].startX << 12;
         args.state.posY = pathsMain[row][column].startY << 12;
         args.state.flip = pathsMain[row][column].flip;
+        dx              = (pathsMain[row][column].endX - pathsMain[row][column].startX) * FX32_ONE;
+        dy              = (pathsMain[row][column].endY - pathsMain[row][column].startY) * FX32_ONE;
     } else {
-        deltaX          = pathsSub[row][column].endX - pathsSub[row][column].startX;
-        deltaY          = pathsSub[row][column].endY - pathsSub[row][column].startY;
         args.state.posX = pathsSub[row][column].startX << 12;
         args.state.posY = pathsSub[row][column].startY << 12;
         args.state.flip = pathsSub[row][column].flip;
+        dx              = (pathsSub[row][column].endX - pathsSub[row][column].startX) * FX32_ONE;
+        dy              = (pathsSub[row][column].endY - pathsSub[row][column].startY) * FX32_ONE;
     }
 
-    dx              = deltaX << 12;
-    dy              = deltaY << 12;
     length          = FX_Sqrt(FX_Mul(dx, dx) + FX_Mul(dy, dy));
     args.state.velX = FX_Divide(dx, length);
     args.state.velY = FX_Divide(dy, length);
