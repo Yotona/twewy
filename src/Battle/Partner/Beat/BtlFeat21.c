@@ -155,7 +155,8 @@ s32 func_ov006_020ec67c(BtlFeat21* feat) {
     g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG2].mosaic = 0;
     g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].mosaic = 0;
 
-    Display_SetSubLayers(LAYER_BG2 | LAYER_BG3 | LAYER_OBJ);
+    Display_SetSubLayers(LAYER_BG2 | LAYER_BG3);
+    g_DisplaySettings.controls[DISPLAY_SUB].layers |= LAYER_OBJ;
 
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 3, 0, 0xC);
     Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_16, 2, 3, 1, 0x420C);
