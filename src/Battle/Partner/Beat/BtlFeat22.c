@@ -617,8 +617,20 @@ static inline void BtlFeat22_LoadBackground(s32 entry, s32 (*getDestination)(voi
     DatMgr_ReleaseData(data);
 }
 
+static inline void BtlFeat22_LoadPalettes(BtlFeat22* feat, s32 subIndex, s32 mainIndex) {
+    Data* subPack = feat->unk_1E8 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subIndex, 0);
+    u8*   subBuffer;
+    Data* mainPack;
+    u8*   mainBuffer;
+
+    subBuffer = subPack->buffer;
+    mainPack = feat->unk_1E4 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, mainIndex, 0);
+    mainBuffer               = mainPack->buffer;
+    feat->subPalette         = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], subBuffer, 0, 0, 0xC);
+    feat->mainPalette        = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], mainBuffer, 0, 0, 0xC);
+}
+
 /// First screen-attack load: background layer B and the palettes.
-// Nonmatching: resource and palette setup after the background uploads.
 s32 func_ov006_020eebfc(BtlFeat22* feat) {
     BtlFeat22_LoadBackground(3, func_02036974, 0x7EC0);
     BtlFeat22_LoadBackground(4, func_02036a0c, 0x30C0);
@@ -627,20 +639,7 @@ s32 func_ov006_020eebfc(BtlFeat22* feat) {
 
     func_ov006_020edbec(feat);
 
-    {
-        Data* palDataA = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 2, 0);
-        u8*   palBufA;
-        Data* palDataB;
-        u8*   palBufB;
-
-        feat->unk_1E8     = palDataA;
-        palBufA           = palDataA->buffer;
-        palDataB          = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0xA, 0);
-        feat->unk_1E4     = palDataB;
-        palBufB           = palDataB->buffer;
-        feat->subPalette  = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], palBufA, 0, 0, 0xC);
-        feat->mainPalette = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], palBufB, 0, 0, 0xC);
-    }
+    BtlFeat22_LoadPalettes(feat, 2, 0xA);
 
     func_ov006_020edc8c(feat);
 
@@ -651,10 +650,10 @@ s32 func_ov006_020eebfc(BtlFeat22* feat) {
 
     func_0200d1d8(&feat->screenMapSubBG3, 1, 3, NULL, feat->bgTilesSubBG3, 1, 1);
     func_0200d1d8(&feat->screenMapMainBG3, 0, 3, NULL, feat->bgTilesMainBG3, 1, 1);
-    func_0200d858(&feat->screenMapSubBG2, 1, 0, NULL);
-    func_0200d858(&feat->screenMapSubBG3, 1, 0, NULL);
-    func_0200d858(&feat->screenMapMainBG2, 1, 0, NULL);
-    func_0200d858(&feat->screenMapMainBG3, 1, 0, NULL);
+    func_0200d858(&feat->screenMapSubBG2, 0, 0, NULL);
+    func_0200d858(&feat->screenMapSubBG3, 0, 0, NULL);
+    func_0200d858(&feat->screenMapMainBG2, 0, 0, NULL);
+    func_0200d858(&feat->screenMapMainBG3, 0, 0, NULL);
 
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], feat->subPalette);
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
@@ -759,7 +758,6 @@ s32 func_ov006_020ef050(BtlFeat22* feat) {
 }
 
 /// Second screen-attack load: layer C of both engines.
-// Nonmatching: resource and palette setup after the background uploads.
 s32 func_ov006_020ef238(BtlFeat22* feat) {
     BtlFeat22_LoadBackground(7, func_02036974, 0x7EC0);
     BtlFeat22_LoadBackground(8, func_02036a0c, 0x3C40);
@@ -768,20 +766,7 @@ s32 func_ov006_020ef238(BtlFeat22* feat) {
 
     func_ov006_020edbec(feat);
 
-    {
-        Data* palDataA = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x13, 0);
-        u8*   palBufA;
-        Data* palDataB;
-        u8*   palBufB;
-
-        feat->unk_1E8     = palDataA;
-        palBufA           = palDataA->buffer;
-        palDataB          = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x1B, 0);
-        feat->unk_1E4     = palDataB;
-        palBufB           = palDataB->buffer;
-        feat->subPalette  = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], palBufA, 0, 0, 0xC);
-        feat->mainPalette = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], palBufB, 0, 0, 0xC);
-    }
+    BtlFeat22_LoadPalettes(feat, 0x13, 0x1B);
 
     func_ov006_020edc8c(feat);
 
@@ -922,20 +907,7 @@ s32 func_ov006_020ef8bc(BtlFeat22* feat) {
 
     func_ov006_020edbec(feat);
 
-    {
-        Data* palDataA = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x24, 0);
-        u8*   palBufA;
-        Data* palDataB;
-        u8*   palBufB;
-
-        feat->unk_1E8     = palDataA;
-        palBufA           = palDataA->buffer;
-        palDataB          = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x2D, 0);
-        feat->unk_1E4     = palDataB;
-        palBufB           = palDataB->buffer;
-        feat->subPalette  = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], palBufA, 0, 0, 0xC);
-        feat->mainPalette = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], palBufB, 0, 0, 0xC);
-    }
+    BtlFeat22_LoadPalettes(feat, 0x24, 0x2D);
 
     func_ov006_020edc8c(feat);
 
