@@ -3033,7 +3033,6 @@ s32 func_ov005_020ea1bc(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
     return stages.iter[arg3](pool, task, arg2);
 }
 
-// Nonmatching: Instruction matching remains.
 void func_ov005_020ea204(BattleEnemyActor* enemy, u32 group, s32 variant, s16 attackParam) {
     BtlArmObstacleArgs params;
     s32                offsetX;
@@ -3060,13 +3059,9 @@ void func_ov005_020ea204(BattleEnemyActor* enemy, u32 group, s32 variant, s16 at
     params.attackParam = attackParam;
     params.owner       = enemy;
     params.engine      = 1;
-    offsetX            = RNG_Next(enemy->actor.radius * 2 + 1);
-    s32 left           = (s32)(0U - enemy->actor.radius);
-    offsetX            = left + offsetX;
+    offsetX            = -enemy->actor.radius + RNG_Next(enemy->actor.radius * 2 + 1);
     params.position.x  = enemy->actor.position.x + offsetX * FX32_ONE;
-    offsetY            = RNG_Next((enemy->actor.radius / 2) * 2 + 1);
-    s32 top            = (s32)(0U - (enemy->actor.radius / 2));
-    offsetY            = top + offsetY;
+    offsetY            = -(enemy->actor.radius / 2) + RNG_Next((enemy->actor.radius / 2) * 2 + 1);
     params.position.y  = enemy->actor.position.y + offsetY * FX32_ONE;
     params.delay       = 0;
     EasyTask_CreateTask(&gBattle->subPool, &data_ov005_020f026c, NULL, 0, NULL, &params);
