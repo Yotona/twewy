@@ -507,7 +507,6 @@ s32 func_ov006_020ee6ac(BtlFeat22* feat) {
     return 2;
 }
 
-// Nonmatching: pure register allocation around the sub BG2CNT setup.
 s32 func_ov006_020ee708(BtlFeat22* feat) {
     g_DisplaySettings.engineState[0].blendMode = 1;
     Display_SetBlendLayers(0, 0, 0x2F);
@@ -527,7 +526,8 @@ s32 func_ov006_020ee708(BtlFeat22* feat) {
     g_DisplaySettings.engineState[1].bgSettings[2].mosaic = 0;
     g_DisplaySettings.engineState[1].bgSettings[3].mosaic = 0;
     Display_SetSubLayers(LAYER_BG2 | LAYER_BG3);
-    g_DisplaySettings.controls[DISPLAY_SUB].layers |= LAYER_OBJ;
+    // Keep the masked sprite-layer update for the retail instruction match.
+    g_DisplaySettings.controls[DISPLAY_SUB].layers = (g_DisplaySettings.controls[DISPLAY_SUB].layers & ~LAYER_OBJ) | LAYER_OBJ;
 
     Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_16, 2, 3, 1, 0x420C);
     Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 4, 1, 1, 0x404);

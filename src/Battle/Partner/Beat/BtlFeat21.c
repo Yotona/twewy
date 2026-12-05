@@ -2,6 +2,7 @@
     #define func_0203aafc func_0203b460
 #endif
 
+#include "Battle/BattleRegion.h"
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
@@ -132,7 +133,6 @@ s32 func_ov006_020ec674(BtlFeat21* feat) {
     return 1;
 }
 
-// Nonmatching: instruction scheduling differs between sub-screen layers and main BG1 setup.
 s32 func_ov006_020ec67c(BtlFeat21* feat) {
     g_DisplaySettings.engineState[DISPLAY_MAIN].blendMode   = 1;
     g_DisplaySettings.engineState[DISPLAY_MAIN].blendLayer0 = 0;
@@ -156,7 +156,8 @@ s32 func_ov006_020ec67c(BtlFeat21* feat) {
     g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].mosaic = 0;
 
     Display_SetSubLayers(LAYER_BG2 | LAYER_BG3);
-    g_DisplaySettings.controls[DISPLAY_SUB].layers |= LAYER_OBJ;
+    // Keep the masked sprite-layer update for the retail instruction match.
+    g_DisplaySettings.controls[DISPLAY_SUB].layers = (g_DisplaySettings.controls[DISPLAY_SUB].layers & ~LAYER_OBJ) | LAYER_OBJ;
 
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 3, 0, 0xC);
     Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_16, 2, 3, 1, 0x420C);

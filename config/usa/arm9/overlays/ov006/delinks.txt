@@ -42,6 +42,7 @@ src/Battle/Partner/Beat/BtlFeat20_Multi.c:
     .data       start:0x020f0eb8 end:0x020f0f14
 
 src/Battle/Partner/Beat/BtlFeat21.c:
+    complete
     .text       start:0x020ec644 end:0x020ed3f4
     .rodata     start:0x020f0b60 end:0x020f0bc4
     .data       start:0x020f0f14 end:0x020f0f5c
