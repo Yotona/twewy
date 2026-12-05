@@ -679,7 +679,7 @@ void func_ov006_020e8038(BtlPlayer03* player) {
 
             if (player->actionTimer == 0) {
                 gBattle->cmdCancelRequest = 1;
-                player->actor.flags |= 0x4002;
+                player->actor.flags |= ACTOR_FLAG_STAGGERED | ACTOR_FLAG_LAUNCHED;
                 midX = player->actor.hit.sourceX;
                 if (player->actor.position.x > midX) {
                     player->actor.isFlipped = 0;
@@ -701,10 +701,11 @@ void func_ov006_020e8038(BtlPlayer03* player) {
             break;
         }
         case 1:
-            if ((InputStatus.buttonState.pressedButtons & 0xCF3) && !(player->actor.flags & 0x20000) &&
-                (Inventory_GetOwnedCount(0x2C1) != 0))
+            if ((InputStatus.buttonState.pressedButtons & 0xCF3) && !(player->actor.flags & ACTOR_FLAG_NO_RECOVERY) &&
+                (Inventory_GetOwnedCount(ITEM_STICKER_SAFE_LANDING_BEAT) != 0))
             {
-                player->actor.flags = (player->actor.flags | 0x10) & 0xFFFFBFFD;
+                player->actor.flags |= ACTOR_FLAG_INTANGIBLE;
+                player->actor.flags &= ~(ACTOR_FLAG_STAGGERED | ACTOR_FLAG_LAUNCHED);
                 func_ov006_020e75bc(player, func_ov006_020e834c);
                 return;
             }
@@ -720,7 +721,8 @@ void func_ov006_020e8038(BtlPlayer03* player) {
         case 2:
             if (player->actionTimer == 0) {
                 BtlSprite_SetAnimFromTable(&player->sprite, 0xC, 1);
-                player->actor.flags = (player->actor.flags | 0x10) & 0xFFFFBFFD;
+                player->actor.flags |= ACTOR_FLAG_INTANGIBLE;
+                player->actor.flags &= ~(ACTOR_FLAG_STAGGERED | ACTOR_FLAG_LAUNCHED);
                 player->actionTimer++;
             }
             if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
