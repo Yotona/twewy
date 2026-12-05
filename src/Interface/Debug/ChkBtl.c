@@ -657,7 +657,9 @@ static inline void ChkBtl_ConfigureDisplayAndInput(void) {
     g_DisplaySettings.engineState[1].bgSettings[1].mosaic   = 0;
     g_DisplaySettings.engineState[1].bgSettings[2].mosaic   = 0;
     g_DisplaySettings.engineState[1].bgSettings[3].mosaic   = 0;
-    Display_SetSubLayers(0x11);
+    Display_SetSubLayers(LAYER_BG0);
+    // Keep the masked sprite-layer update for the retail instruction match.
+    g_DisplaySettings.controls[DISPLAY_SUB].layers = (g_DisplaySettings.controls[DISPLAY_SUB].layers & ~LAYER_OBJ) | LAYER_OBJ;
     Input_Init((void*)&InputStatus, 0xC, 2, 1);
     TouchInput_Init();
 }
