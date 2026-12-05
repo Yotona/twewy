@@ -17,16 +17,16 @@ void OtuScene_InitGraphics(void) {
     DMA_Init(0x100);
     Display_Init();
 
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(GX_VRAM_ALL);
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(GX_VRAM_ALL);
     GX_SetBankForTex(GX_VRAM_A);
     GX_SetBankForTexPltt(GX_VRAM_G);
-    GX_SetBankForBg(GX_VRAM_B);
-    GX_SetBankForObj(GX_VRAM_E);
-    GX_SetBankForSubObj(GX_VRAM_D);
-    GX_SetBankForSubBg(GX_VRAM_C);
-    GX_SetBankForSubObjExtPltt(GX_VRAM_I);
-    GX_SetBankForSubBgExtPltt(GX_VRAM_H);
+    GX_SetBankForBG(GX_VRAM_B);
+    GX_SetBankForOBJ(GX_VRAM_E);
+    GX_SetBankForSubOBJ(GX_VRAM_D);
+    GX_SetBankForSubBG(GX_VRAM_C);
+    GX_SetBankForSubOBJExtPltt(GX_VRAM_I);
+    GX_SetBankForSubBGExtPltt(GX_VRAM_H);
 
     MI_CpuFill(0, (void*)0x06800000, 0xA4000);
     MI_CpuFill(0, (void*)0x06000000, 0x80000);

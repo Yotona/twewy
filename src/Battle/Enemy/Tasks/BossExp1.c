@@ -24,7 +24,7 @@
 #include "Field/FieldRegion.h"
 #include "SpriteMgr.h"
 
-#include <nitro/g2.h>
+#include <nitro/gx/gx_bg.h>
 #include <nitro/mi/cpumem.h>
 
 // The boss defeat sequence (`Tsk_BossExp1`) and the tables that describe every enemy sprite. The task replays the

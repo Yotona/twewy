@@ -569,8 +569,21 @@ libs/nitro/src/gx/gx.c:
 
 libs/nitro/src/gx/gx_state.c:
     categories: Library, NitroSDK
-    .text       start:0x02035568 end:0x020365e4
+    complete
+    .text       start:0x02035568 end:0x020355c8
     .bss        start:0x0207dc24 end:0x0207dc40
+
+libs/nitro/src/gx/gx_bank.c:
+    categories: Library, NitroSDK
+    .text       start:0x020355c8 end:0x020365e4
+
+libs/nitro/src/gx/gx_bg.c:
+    categories: Library, NitroSDK
+    .text       start:0x020365e4 end:0x02036ab8
+
+libs/nitro/src/gx/g3.c:
+    categories: Library, NitroSDK
+    .text       start:0x02036ab8 end:0x020370cc
 
 libs/nitro/src/os/interrupt.c:
     categories: Library, NitroSDK

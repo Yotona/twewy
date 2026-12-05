@@ -70,12 +70,12 @@ static void Tutorial_InitHardware(void) {
     GX_Init();
     DMA_Init(0x100);
     Display_Init();
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(GX_VRAM_ALL);
-    GX_SetBankForBg(GX_VRAM_A);
-    GX_SetBankForObj(GX_VRAM_B);
-    GX_SetBankForSubBg(GX_VRAM_C);
-    GX_SetBankForSubObj(GX_VRAM_D);
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(GX_VRAM_ALL);
+    GX_SetBankForBG(GX_VRAM_A);
+    GX_SetBankForOBJ(GX_VRAM_B);
+    GX_SetBankForSubBG(GX_VRAM_C);
+    GX_SetBankForSubOBJ(GX_VRAM_D);
     g_DisplaySettings.controls[0].objTileMode = GX_OBJTILEMODE_1D_128K;
     g_DisplaySettings.controls[1].objTileMode = GX_OBJTILEMODE_1D_128K;
     OamMgr_InitEngine(0, DISPLAY_MAIN);

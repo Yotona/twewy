@@ -15,7 +15,7 @@
 #include "FixedPoint.h"
 #include "Save/Savefile.h"
 
-#include <nitro/g2.h>
+#include <nitro/gx/gx_bg.h>
 #include <nitro/math.h>
 #include <nitro/mi/cpumem.h>
 

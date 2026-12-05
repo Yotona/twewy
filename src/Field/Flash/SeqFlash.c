@@ -888,13 +888,13 @@ void SeqFlash_InitDisplay(void) {
 }
 
 void SeqFlash_ClearVram(void) {
-    GX_SetBankForLcdc(0x1FF);
+    GX_SetBankForLCDC(0x1FF);
     MI_CpuFill(0, (void*)0x6800000, 0xA4000);
     MI_CpuFill(0, (void*)0x6000000, 0x80000);
     MI_CpuFill(0, (void*)0x6200000, 0x20000);
     MI_CpuFill(0, (void*)0x6400000, 0x40000);
     MI_CpuFill(0, (void*)0x6600000, 0x20000);
-    GX_DisableBankForLcdc();
+    GX_DisableBankForLCDC();
     MI_CpuFill(0xC0, (void*)0x7000000, 0x400);
     MI_CpuFill(0, (void*)0x5000000, 0x400);
     MI_CpuFill(0xC0, (void*)0x7000400, 0x400);

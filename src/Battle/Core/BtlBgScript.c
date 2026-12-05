@@ -7,7 +7,7 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 
-#include <nitro/g2.h>
+#include <nitro/gx/gx_bg.h>
 
 void BtlBgScript_Init(BattleBgScriptState* state, DisplayEngine engine, const BinIdentifier* iden) {
     s32 i;
@@ -122,7 +122,7 @@ s32 BtlBgScript_CmdLoadChar(BattleBgScriptState* state) {
         if (bgIndex == 1) {
             charDest = G2S_GetBG1CharPtr() + (charTile << 6);
         } else {
-            charDest = func_02036974() + (charTile << 6);
+            charDest = G2S_GetBG2CharPtr() + (charTile << 6);
         }
     }
     size = (((const BattleBgTiles*)source)->header & ~0xFF) >> 8;
@@ -156,7 +156,7 @@ s32 BtlBgScript_CmdLoadSlot(BattleBgScriptState* state) {
     } else if (bgIndex == 1) {
         charDest = G2S_GetBG1CharPtr() + (charTile << 6);
     } else {
-        charDest = func_02036974() + (charTile << 6);
+        charDest = G2S_GetBG2CharPtr() + (charTile << 6);
     }
 
     BattleBgAnimSlot* slot = &state->slots[slotIndex];

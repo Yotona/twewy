@@ -93,12 +93,12 @@ typedef struct {
 } NNSG3dResAnmCommon;
 
 typedef struct {
-    /* 0x00 */ u32   flag;
-    /* 0x04 */ Vec   scale;
-    /* 0x10 */ Vec   scaleEx0;
-    /* 0x1C */ Vec   scaleEx1;
-    /* 0x28 */ Mtx33 rot;
-    /* 0x4C */ Vec   trans;
+    /* 0x00 */ u32     flag;
+    /* 0x04 */ Vec     scale;
+    /* 0x10 */ Vec     scaleEx0;
+    /* 0x1C */ Vec     scaleEx1;
+    /* 0x28 */ MtxFx33 rot;
+    /* 0x4C */ Vec     trans;
 } NNSG3dJntAnmResult; // Size: 0x58
 
 typedef struct {
@@ -156,22 +156,22 @@ typedef struct {
 } NNSG3dRenderObj; // Size: 0x54
 
 typedef struct Field3DObject {
-    /* 0x00 */ s32   x;
-    /* 0x04 */ s32   y;
-    /* 0x08 */ s32   z;
-    /* 0x0C */ s32   unk_0C;
-    /* 0x10 */ s32   unk_10;
-    /* 0x14 */ s32   unk_14;
-    /* 0x18 */ s32   unk_18;
-    /* 0x1C */ s32   unk_1C;
-    /* 0x20 */ Mtx33 rotMtx;
-    /* 0x44 */ u16   rotY;
-    /* 0x46 */ char  unk_46[0x48 - 0x46];
-    /* 0x48 */ s32   unk_48;
-    /* 0x4C */ s32   unk_4C;
-    /* 0x50 */ s32   unk_50;
-    /* 0x54 */ s32   unk_54;
-    /* 0x58 */ s32   unk_58;
+    /* 0x00 */ s32     x;
+    /* 0x04 */ s32     y;
+    /* 0x08 */ s32     z;
+    /* 0x0C */ s32     unk_0C;
+    /* 0x10 */ s32     unk_10;
+    /* 0x14 */ s32     unk_14;
+    /* 0x18 */ s32     unk_18;
+    /* 0x1C */ s32     unk_1C;
+    /* 0x20 */ MtxFx33 rotMtx;
+    /* 0x44 */ u16     rotY;
+    /* 0x46 */ char    unk_46[0x48 - 0x46];
+    /* 0x48 */ s32     unk_48;
+    /* 0x4C */ s32     unk_4C;
+    /* 0x50 */ s32     unk_50;
+    /* 0x54 */ s32     unk_54;
+    /* 0x58 */ s32     unk_58;
 } Field3DObject; // Size: 0x5C
 
 typedef struct FO3DModel {
@@ -181,7 +181,7 @@ typedef struct FO3DModel {
     /* 0x0C */ NNSG3dAnmObj*   anmObj[3];
     /* 0x18 */ Vec*            jntTrans;
     /* 0x1C */ Vec*            jntScale;
-    /* 0x20 */ Mtx33*          jntRot;
+    /* 0x20 */ MtxFx33*        jntRot;
     /* 0x24 */ u16*            matAmbient;
     /* 0x28 */ u16*            matDiffuse;
     /* 0x2C */ u8*             matAlpha;

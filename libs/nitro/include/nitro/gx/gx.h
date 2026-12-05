@@ -46,8 +46,6 @@ typedef enum {
     GX_OBJBMPMODE_1D_256K = (2 << 5) | (1 << 22), // 1D mapping, max 256KB
 } GXOBJBmpMode;
 
-extern u16 GX_LockID;
-
 /// MARK: Functions
 
 /**

@@ -43,6 +43,22 @@ typedef s32 BOOL;
 #define ARRAY_LEN(arr)   (s32)((sizeof(arr) / sizeof(*arr)))
 #define ARRAY_LEN_U(arr) (u32)((sizeof(arr) / sizeof(*arr)))
 
+#define PAD(start, end) u8 unk_##start[end - start]
+
+#if !defined(NITRO_NO_ASM) && !defined(__MWERKS__) && !defined(__CLANGD__) && !defined(__M2CTX__)
+    #error NITRO_NO_ASM is required for compilers other than mwccarm
+#endif
+
+#ifdef __MWERKS__
+    #define ASM             asm
+    #define THUMB_DISABLE() _Pragma("push") _Pragma("thumb off")
+    #define THUMB_ENABLE()  _Pragma("pop")
+#else
+    #define ASM
+    #define THUMB_DISABLE()
+    #define THUMB_ENABLE()
+#endif
+
 #ifdef __cplusplus
 } // extern "C"
 #endif

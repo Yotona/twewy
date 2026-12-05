@@ -6,21 +6,21 @@ static u16 IsDisplayOn   = TRUE;
 u32        data_0206625c = 3;
 
 static u16 DisplayMode = 0;
-u16        GX_LockID   = 0;
+u16        GX_lockId   = 0;
 
 void GX_Init(void) {
     REG_POWER_CNT |= (1 << 15);
     REG_POWER_CNT = (REG_POWER_CNT & ~526) | 526;
     REG_POWER_CNT |= 1;
-    GX_InitGxState();
+    GX_InitGXState();
 
     s32 lockId;
-    while (GX_LockID == 0) {
+    while (GX_lockId == 0) {
         lockId = OS_GetLockID();
         if (lockId == -3) {
             OS_WaitForever();
         }
-        GX_LockID = lockId;
+        GX_lockId = lockId;
     }
 
     REG_DISPSTAT = 0;

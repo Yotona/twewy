@@ -2057,7 +2057,7 @@ Mtx_LookAt kind:function(arm,size=0x108) addr:0x020341e8
 Mtx_Identity44 kind:function(arm,size=0x2c) addr:0x020342f0
 Mtx_Copy44To43 kind:function(arm,size=0x34) addr:0x0203431c
 Mtx_Concat44 kind:function(arm,size=0x664) addr:0x02034350
-Mtx_OrthoW kind:function(arm,size=0x208) addr:0x020349b4
+MTX_OrthoW kind:function(arm,size=0x208) addr:0x020349b4
 
 /////////////////////////////////////////////////////////////
 // libs/nitro/fx/fx_division.c
@@ -2110,69 +2110,79 @@ GXx_GetMasterBrightness kind:function(arm,size=0x44) addr:0x02035524
 /////////////////////////////////////////////////////////////
 // libs/nitro/gx/gx_state.c
 /////////////////////////////////////////////////////////////
-GX_InitGxState kind:function(arm,size=0x60) addr:0x02035568
-SetLCDC kind:function(arm,size=0xb8) addr:0x020355c8 local
-GX_SetBankForBg kind:function(arm,size=0x290) addr:0x02035680
-GX_SetBankForObj kind:function(arm,size=0x150) addr:0x02035910
-GX_SetBankForBgExtPltt kind:function(arm,size=0x100) addr:0x02035a60
-GX_SetBankForObjExtPltt kind:function(arm,size=0xac) addr:0x02035b60
+GX_InitGXState kind:function(arm,size=0x60) addr:0x02035568
+
+/////////////////////////////////////////////////////////////
+// libs/nitro/gx/gx_bank.c
+/////////////////////////////////////////////////////////////
+GX_VRAMCNT_SetLCDC_ kind:function(arm,size=0xb8) addr:0x020355c8 local
+GX_SetBankForBG kind:function(arm,size=0x290) addr:0x02035680
+GX_SetBankForOBJ kind:function(arm,size=0x150) addr:0x02035910
+GX_SetBankForBGExtPltt kind:function(arm,size=0x100) addr:0x02035a60
+GX_SetBankForOBJExtPltt kind:function(arm,size=0xac) addr:0x02035b60
 GX_SetBankForTex kind:function(arm,size=0x1d8) addr:0x02035c0c
 GX_SetBankForTexPltt kind:function(arm,size=0xe8) addr:0x02035de4
 GX_SetBankForClearImage kind:function(arm,size=0x134) addr:0x02035ecc
-GX_SetBankForLcdc kind:function(arm,size=0x20) addr:0x02036000
-GX_SetBankForSubBg kind:function(arm,size=0xa8) addr:0x02036020
-GX_SetBankForSubObj kind:function(arm,size=0x70) addr:0x020360c8
-GX_SetBankForSubBgExtPltt kind:function(arm,size=0x80) addr:0x02036138
-GX_SetBankForSubObjExtPltt kind:function(arm,size=0x80) addr:0x020361b8
-ResetBank kind:function(arm,size=0x34) addr:0x02036238
-GX_ResetBankForBgExtPltt kind:function(arm,size=0x24) addr:0x0203626c
-GX_ResetBankForObjExtPltt kind:function(arm,size=0x24) addr:0x02036290
+GX_SetBankForLCDC kind:function(arm,size=0x20) addr:0x02036000
+GX_SetBankForSubBG kind:function(arm,size=0xa8) addr:0x02036020
+GX_SetBankForSubOBJ kind:function(arm,size=0x70) addr:0x020360c8
+GX_SetBankForSubBGExtPltt kind:function(arm,size=0x80) addr:0x02036138
+GX_SetBankForSubOBJExtPltt kind:function(arm,size=0x80) addr:0x020361b8
+resetBankForX_ kind:function(arm,size=0x34) addr:0x02036238
+GX_ResetBankForBGExtPltt kind:function(arm,size=0x24) addr:0x0203626c
+GX_ResetBankForOBJExtPltt kind:function(arm,size=0x24) addr:0x02036290
 GX_ResetBankForTex kind:function(arm,size=0x14) addr:0x020362b4
 GX_ResetBankForTexPltt kind:function(arm,size=0x14) addr:0x020362c8
 GX_ResetBankForClearImage kind:function(arm,size=0x14) addr:0x020362dc
-GX_ResetBankForSubBg kind:function(arm,size=0x14) addr:0x020362f0
-GX_ResetBankForSubObj kind:function(arm,size=0x14) addr:0x02036304
-GX_ResetBankForSubBgExtPltt kind:function(arm,size=0x28) addr:0x02036318
-GX_ResetBankForSubObjExtPltt kind:function(arm,size=0x28) addr:0x02036340
-DisableBank kind:function(arm,size=0xe0) addr:0x02036368
-GX_DisableBankForBg kind:function(arm,size=0x14) addr:0x02036448
-GX_DisableBankForObj kind:function(arm,size=0x14) addr:0x0203645c
-GX_DisableBankForObjExtPltt kind:function(arm,size=0x24) addr:0x02036470
+GX_ResetBankForSubBG kind:function(arm,size=0x14) addr:0x020362f0
+GX_ResetBankForSubOBJ kind:function(arm,size=0x14) addr:0x02036304
+GX_ResetBankForSubBGExtPltt kind:function(arm,size=0x28) addr:0x02036318
+GX_ResetBankForSubOBJExtPltt kind:function(arm,size=0x28) addr:0x02036340
+disableBankForX_ kind:function(arm,size=0xe0) addr:0x02036368
+GX_DisableBankForBG kind:function(arm,size=0x14) addr:0x02036448
+GX_DisableBankForOBJ kind:function(arm,size=0x14) addr:0x0203645c
+GX_DisableBankForOBJExtPltt kind:function(arm,size=0x24) addr:0x02036470
 GX_DisableBankForTex kind:function(arm,size=0x14) addr:0x02036494
 GX_DisableBankForTexPltt kind:function(arm,size=0x14) addr:0x020364a8
-GX_DisableBankForLcdc kind:function(arm,size=0x14) addr:0x020364bc
-GX_GetBankForBg kind:function(arm,size=0x10) addr:0x020364d0
-GX_GetBankForObj kind:function(arm,size=0x10) addr:0x020364e0
-GX_GetBankForBgExtPltt kind:function(arm,size=0x10) addr:0x020364f0
-GX_GetBankForObjExtPltt kind:function(arm,size=0x10) addr:0x02036500
+GX_DisableBankForLCDC kind:function(arm,size=0x14) addr:0x020364bc
+GX_GetBankForBG kind:function(arm,size=0x10) addr:0x020364d0
+GX_GetBankForOBJ kind:function(arm,size=0x10) addr:0x020364e0
+GX_GetBankForBGExtPltt kind:function(arm,size=0x10) addr:0x020364f0
+GX_GetBankForOBJExtPltt kind:function(arm,size=0x10) addr:0x02036500
 GX_GetBankForTex kind:function(arm,size=0x10) addr:0x02036510
-GX_GetBankForSubBg kind:function(arm,size=0x10) addr:0x02036520
-GX_GetBankForSubObj kind:function(arm,size=0x10) addr:0x02036530
-GX_GetBankForSubBgExtPltt kind:function(arm,size=0x10) addr:0x02036540
-GX_GetBankForSubObjExtPltt kind:function(arm,size=0x10) addr:0x02036550
+GX_GetBankForSubBG kind:function(arm,size=0x10) addr:0x02036520
+GX_GetBankForSubOBJ kind:function(arm,size=0x10) addr:0x02036530
+GX_GetBankForSubBGExtPltt kind:function(arm,size=0x10) addr:0x02036540
+GX_GetBankForSubOBJExtPltt kind:function(arm,size=0x10) addr:0x02036550
 GetBankSize kind:function(arm,size=0x54) addr:0x02036560 local
-GX_GetSizeOfBg kind:function(arm,size=0x18) addr:0x020365b4
-GX_GetSizeOfSubBg kind:function(arm,size=0x18) addr:0x020365cc
+GX_GetSizeOfBG kind:function(arm,size=0x18) addr:0x020365b4
+GX_GetSizeOfSubBG kind:function(arm,size=0x18) addr:0x020365cc
 
-
+/////////////////////////////////////////////////////////////
+// libs/nitro/gx/gx_bg.c
+/////////////////////////////////////////////////////////////
 G2_GetBG0ScrPtr kind:function(arm,size=0x34) addr:0x020365e4
 G2S_GetBG0ScrPtr kind:function(arm,size=0x20) addr:0x02036618
 G2_GetBG1ScrPtr kind:function(arm,size=0x34) addr:0x02036638
 G2S_GetBG1ScrPtr kind:function(arm,size=0x20) addr:0x0203666c
 G2_GetBG2ScrPtr kind:function(arm,size=0x84) addr:0x0203668c
-func_02036710 kind:function(arm,size=0x74) addr:0x02036710
+G2S_GetBG2ScrPtr kind:function(arm,size=0x74) addr:0x02036710
 G2_GetBG3ScrPtr kind:function(arm,size=0x84) addr:0x02036784
-func_02036808 kind:function(arm,size=0x74) addr:0x02036808
+G2S_GetBG3ScrPtr kind:function(arm,size=0x74) addr:0x02036808
 G2_GetBG0CharPtr kind:function(arm,size=0x34) addr:0x0203687c
 G2S_GetBG0CharPtr kind:function(arm,size=0x20) addr:0x020368b0
 G2_GetBG1CharPtr kind:function(arm,size=0x34) addr:0x020368d0
 G2S_GetBG1CharPtr kind:function(arm,size=0x20) addr:0x02036904
 G2_GetBG2CharPtr kind:function(arm,size=0x50) addr:0x02036924
-func_02036974 kind:function(arm,size=0x40) addr:0x02036974
+G2S_GetBG2CharPtr kind:function(arm,size=0x40) addr:0x02036974
 G2_GetBG3CharPtr kind:function(arm,size=0x58) addr:0x020369b4
-func_02036a0c kind:function(arm,size=0x48) addr:0x02036a0c
+G2S_GetBG3CharPtr kind:function(arm,size=0x48) addr:0x02036a0c
 G2x_SetBlendAlpha kind:function(arm,size=0x1c) addr:0x02036a54
 func_02036a70 kind:function(arm,size=0x48) addr:0x02036a70
+
+/////////////////////////////////////////////////////////////
+// libs/nitro/src/gx/g3.c
+/////////////////////////////////////////////////////////////
 G3_LoadMtx44 kind:function(arm,size=0x1c) addr:0x02036ab8
 G3_LoadMtx43 kind:function(arm,size=0x1c) addr:0x02036ad4
 G3_MultMtx43 kind:function(arm,size=0x1c) addr:0x02036af0
@@ -2189,9 +2199,11 @@ G3X_InitTable kind:function(arm,size=0xa0) addr:0x02036e78
 G3X_GetMtxStackLevelPV kind:function(arm,size=0x30) addr:0x02036f18
 G3X_GetMtxStackLevelPJ kind:function(arm,size=0x30) addr:0x02036f48
 func_02036f78 kind:function(arm,size=0x10) addr:0x02036f78
-GXi_NopClearFifo128 kind:function(arm,size=0x94) addr:0x02036f88
-G3i_OrthoW kind:function(arm,size=0x64) addr:0x0203701c
+GXi_NopClearFifo128_ kind:function(arm,size=0x94) addr:0x02036f88
+G3i_OrthoW_ kind:function(arm,size=0x64) addr:0x0203701c
 G3i_LookAt kind:function(arm,size=0x4c) addr:0x02037080
+
+
 func_020370cc kind:function(arm,size=0x3c) addr:0x020370cc
 GX_LoadBgPltt kind:function(arm,size=0x54) addr:0x02037108
 GXs_LoadBgPltt kind:function(arm,size=0x58) addr:0x0203715c
@@ -2239,7 +2251,7 @@ func_02038054 kind:function(arm,size=0x90) addr:0x02038054
 func_020380e4 kind:function(arm,size=0x68) addr:0x020380e4
 func_0203814c kind:function(arm,size=0x6c) addr:0x0203814c
 func_020381b8 kind:function(arm,size=0x44) addr:0x020381b8
-GeomGxFifoSendMtx4x3 kind:function(arm,size=0x24) addr:0x020381fc
+GX_SendFifo48B kind:function(arm,size=0x24) addr:0x020381fc
 GX_SendFifo64B kind:function(arm,size=0x1c) addr:0x02038220
 func_0203823c kind:function(arm,size=0x74) addr:0x0203823c
 func_020382b0 kind:function(arm,size=0x4) addr:0x020382b0
@@ -2442,7 +2454,7 @@ func_0203a96c kind:function(arm,size=0x1c) addr:0x0203a96c
 OS_GetOwnerInfo kind:function(arm,size=0x84) addr:0x0203a988
 CountLeadingZeros kind:function(arm,size=0x8) addr:0x0203aa0c
 func_0203aa14 kind:function(arm,size=0x34) addr:0x0203aa14
-func_0203aa48 kind:function(arm,size=0x88) addr:0x0203aa48
+OSi_UnlockVram kind:function(arm,size=0x88) addr:0x0203aa48
 OS_WaitForever kind:function(arm,size=0x10) addr:0x0203aad0
 OS_WaitForInterrupt kind:function(arm,size=0xc) addr:0x0203aae0
 func_0203aaec kind:function(arm,size=0x10) addr:0x0203aaec
@@ -4670,7 +4682,7 @@ data_0207da20 kind:bss addr:0x0207da20
 // libs/nitro/gx/gx.c
 /////////////////////////////////////////////////////////////
 DisplayMode kind:bss addr:0x0207dc20 local
-GX_LockID kind:bss addr:0x0207dc22
+GX_lockId kind:bss addr:0x0207dc22
 
 /////////////////////////////////////////////////////////////
 // libs/nitro/gx/gx_state.c

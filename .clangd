@@ -1,6 +1,7 @@
 CompileFlags:
   Add:
   - -m32
+  - -D__MWERKS__ # Define the Metrowerks compiler macro
 
   - -ferror-limit=0 # Allow all warnings to be displayed
 

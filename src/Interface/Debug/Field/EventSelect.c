@@ -2128,16 +2128,16 @@ void func_ov030_020b17f4(void) {
     g_DisplaySettings.controls[DISPLAY_SUB].brightness = brightness;
 
     Display_Commit();
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(0x1FF);
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(0x1FF);
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x40);
-    GX_SetBankForBg(0x20);
-    GX_SetBankForObj(0x10);
-    GX_SetBankForSubObj(8);
-    GX_SetBankForSubBg(4);
-    GX_SetBankForSubObjExtPltt(0x100);
-    GX_SetBankForSubBgExtPltt(0x80);
+    GX_SetBankForBG(0x20);
+    GX_SetBankForOBJ(0x10);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJExtPltt(0x100);
+    GX_SetBankForSubBGExtPltt(0x80);
 
     g_DisplaySettings.controls[DISPLAY_MAIN].dispMode  = GX_DISPMODE_GRAPHICS;
     g_DisplaySettings.controls[DISPLAY_MAIN].bgMode    = GX_BGMODE_0;

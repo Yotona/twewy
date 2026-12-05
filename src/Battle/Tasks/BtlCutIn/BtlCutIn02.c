@@ -13,7 +13,7 @@
 #include "Engine/Resources/ScreenMapper.h"
 #include "FixedPoint.h"
 #include "SpriteMgr.h"
-#include <nitro/g2.h>
+#include <nitro/gx/gx_bg.h>
 #include <nitro/mi/cpumem.h>
 #include <nitro/reg.h>
 

@@ -54,11 +54,11 @@ void Input_PollState(InputState* input);
 void Input_UpdateRepeat(InputState* state, u16 mask);
 
 static inline BOOL Input_IsSystemHingeClosed(void) {
-    return (REG_EXTRA_BUTTONS & INPUT_MASK_HINGE) >> 15;
+    return (REG_PAD & INPUT_MASK_HINGE) >> 15;
 }
 
 static inline u16 Input_ReadState(void) {
-    return ((REG_KEYINPUT | REG_EXTRA_BUTTONS) ^ INPUT_MASK_ALLBTNS) & INPUT_MASK_ALLBTNS;
+    return ((REG_KEYINPUT | REG_PAD) ^ INPUT_MASK_ALLBTNS) & INPUT_MASK_ALLBTNS;
 }
 
 #endif // INPUT_H

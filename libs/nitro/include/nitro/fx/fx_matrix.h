@@ -14,8 +14,44 @@
 #include <nitro/fx/fx_vector.h>
 #include <nitro/types.h>
 
+typedef s64 fx64c;
+typedef s64 fx64;
+typedef s32 fx32;
+typedef s16 fx16;
+
+typedef union VecFx16 {
+    struct {
+        /* 00 */ fx16 x;
+        /* 02 */ fx16 y;
+        /* 04 */ fx16 z;
+        /* 06 */
+    };
+    fx16 values[3];
+} VecFx16;
+
+typedef union VecFx32 {
+    struct {
+        /* 00 */ fx32 x;
+        /* 04 */ fx32 y;
+        /* 08 */ fx32 z;
+        /* 0c */
+    };
+    fx32 coords[3];
+} VecFx32;
+
+typedef union MtxFx22 {
+    struct {
+        /* 00 */ fx32 x;
+        /* 04 */ fx32 y;
+        /* 08 */ fx32 z;
+        /* 0c */ fx32 w;
+        /* 10 */
+    };
+    fx32 coords[4];
+} MtxFx22;
+
 /**
- * @typedef Mtx33
+ * @typedef MtxFx33
  * @brief 3x3 matrix struct for 3D rotations and scaling transformations.
  *
  * This struct provides access to a 3x3 matrix used for 3D transformations
@@ -25,14 +61,24 @@
  *
  * The matrix can be accessed via struct members (_00 through _22).
  */
-typedef struct {
-    s32 _00, _01, _02;
-    s32 _10, _11, _12;
-    s32 _20, _21, _22;
-} Mtx33;
+typedef union MtxFx3 {
+    struct {
+        /* 00 */ fx32 _00;
+        /* 04 */ fx32 _01;
+        /* 08 */ fx32 _02;
+        /* 0c */ fx32 _10;
+        /* 10 */ fx32 _11;
+        /* 14 */ fx32 _12;
+        /* 18 */ fx32 _20;
+        /* 1c */ fx32 _21;
+        /* 20 */ fx32 _22;
+        /* 24 */
+    };
+    fx32 values[9];
+} MtxFx33;
 
 /**
- * @typedef Mtx43
+ * @typedef MtxFx43
  * @brief 4x3 matrix struct for 3D affine transformations including translation.
  *
  * This struct represents a 4x3 transformation matrix commonly used in 3D graphics
@@ -42,15 +88,27 @@ typedef struct {
  *
  * Access via struct members _00-_32 for individual elements.
  */
-typedef struct {
-    s32 _00, _01, _02;
-    s32 _10, _11, _12;
-    s32 _20, _21, _22;
-    s32 _30, _31, _32;
-} Mtx43;
+typedef union MtxFx43 {
+    struct {
+        /* 00 */ fx32 _00;
+        /* 04 */ fx32 _01;
+        /* 08 */ fx32 _02;
+        /* 0c */ fx32 _10;
+        /* 10 */ fx32 _11;
+        /* 14 */ fx32 _12;
+        /* 18 */ fx32 _20;
+        /* 1c */ fx32 _21;
+        /* 20 */ fx32 _22;
+        /* 24 */ fx32 _30;
+        /* 28 */ fx32 _31;
+        /* 2c */ fx32 _32;
+        /* 30 */
+    };
+    fx32 values[12];
+} MtxFx43;
 
 /**
- * @typedef Mtx44
+ * @typedef MtxFx44
  * @brief 4x4 matrix struct for 3D projective and general transformations.
  *
  * This struct provides access to a full 4x4 transformation matrix used for
@@ -60,12 +118,28 @@ typedef struct {
  *
  * Access via struct members _00-_33.
  */
-typedef struct {
-    s32 _00, _01, _02, _03;
-    s32 _10, _11, _12, _13;
-    s32 _20, _21, _22, _23;
-    s32 _30, _31, _32, _33;
-} Mtx44;
+typedef union MtxFx44 {
+    struct {
+        /* 00 */ fx32 _00;
+        /* 04 */ fx32 _01;
+        /* 08 */ fx32 _02;
+        /* 0c */ fx32 _03;
+        /* 10 */ fx32 _10;
+        /* 14 */ fx32 _11;
+        /* 18 */ fx32 _12;
+        /* 1c */ fx32 _13;
+        /* 20 */ fx32 _20;
+        /* 24 */ fx32 _21;
+        /* 28 */ fx32 _22;
+        /* 2c */ fx32 _23;
+        /* 30 */ fx32 _30;
+        /* 34 */ fx32 _31;
+        /* 38 */ fx32 _32;
+        /* 3c */ fx32 _33;
+        /* 40 */
+    };
+    fx32 values[16];
+} MtxFx44;
 
 /**
  * @brief Creates an identity 3x3 matrix.
@@ -76,7 +150,7 @@ typedef struct {
  *
  * @param dest Pointer to the 3x3 matrix to initialize as identity.
  */
-void Mtx_Identity33(Mtx33* dest);
+void Mtx_Identity33(MtxFx33* dest);
 
 /**
  * @brief Scales a 3x3 matrix by independent X, Y, and Z factors.
@@ -91,7 +165,7 @@ void Mtx_Identity33(Mtx33* dest);
  * @param scaleY Y-axis scaling factor.
  * @param scaleZ Z-axis scaling factor.
  */
-void Mtx_Scale33(const Mtx33* src, Mtx33* dest, s32 scaleX, s32 scaleY, s32 scaleZ);
+void Mtx_Scale33(const MtxFx33* src, MtxFx33* dest, s32 scaleX, s32 scaleY, s32 scaleZ);
 
 /**
  * @brief Creates a 3x3 matrix representing rotation around the Y-axis.
@@ -104,7 +178,7 @@ void Mtx_Scale33(const Mtx33* src, Mtx33* dest, s32 scaleX, s32 scaleY, s32 scal
  * @param sin Sine of the rotation angle (fixed-point).
  * @param cos Cosine of the rotation angle (fixed-point).
  */
-void Mtx_YRot33(Mtx33* matrix, s32 sin, s32 cos);
+void Mtx_YRot33(MtxFx33* matrix, s32 sin, s32 cos);
 
 /**
  * @brief Creates an identity 4x3 matrix.
@@ -114,7 +188,7 @@ void Mtx_YRot33(Mtx33* matrix, s32 sin, s32 cos);
  *
  * @param matrix Pointer to the 4x3 matrix to initialize.
  */
-void Mtx_Identity43(Mtx43* matrix);
+void Mtx_Identity43(MtxFx43* matrix);
 
 /**
  * @brief Copies a 4x3 matrix to a 4x4 matrix with homogeneous coordinates.
@@ -126,7 +200,7 @@ void Mtx_Identity43(Mtx43* matrix);
  * @param src Pointer to the source 4x3 matrix.
  * @param dest Pointer to the destination 4x4 matrix.
  */
-void Mtx_Copy43To44(const Mtx43* src, Mtx44* dest);
+void Mtx_Copy43To44(const MtxFx43* src, MtxFx44* dest);
 
 /**
  * @brief Scales a 4x3 matrix by independent X, Y, and Z factors.
@@ -141,7 +215,7 @@ void Mtx_Copy43To44(const Mtx43* src, Mtx44* dest);
  * @param scaleY Y-axis scaling factor.
  * @param scaleZ Z-axis scaling factor.
  */
-void Mtx_Scale43(const Mtx43* src, Mtx43* dest, s32 scaleX, s32 scaleY, s32 scaleZ);
+void Mtx_Scale43(const MtxFx43* src, MtxFx43* dest, s32 scaleX, s32 scaleY, s32 scaleZ);
 
 /**
  * @brief Computes the inverse of a 4x3 transformation matrix.
@@ -154,7 +228,7 @@ void Mtx_Scale43(const Mtx43* src, Mtx43* dest, s32 scaleX, s32 scaleY, s32 scal
  * @param dest Pointer to the destination 4x3 matrix for the inverse.
  * @return 0 on success, -1 if the matrix is singular.
  */
-s32 MTX_Inverse43(const Mtx43* src, Mtx43* dest);
+s32 MTX_Inverse43(const MtxFx43* src, MtxFx43* dest);
 
 /**
  * @brief Multiplies two 4x3 transformation matrices.
@@ -167,7 +241,7 @@ s32 MTX_Inverse43(const Mtx43* src, Mtx43* dest);
  * @param b Pointer to the right-hand matrix.
  * @param dest Pointer to the destination matrix for the result.
  */
-void Mtx_Concat43(const Mtx43* a, const Mtx43* b, Mtx43* dest);
+void Mtx_Concat43(const MtxFx43* a, const MtxFx43* b, MtxFx43* dest);
 
 /**
  * @brief Creates a view transformation matrix from camera parameters.
@@ -181,7 +255,7 @@ void Mtx_Concat43(const Mtx43* a, const Mtx43* b, Mtx43* dest);
  * @param targetPosition Position the camera is looking at.
  * @param matrix Pointer to the 4x3 matrix to store the view transformation.
  */
-void Mtx_LookAt(const Vec* camPosition, const Vec* upDirection, const Vec* targetPosition, Mtx43* matrix);
+void Mtx_LookAt(const Vec* camPosition, const Vec* upDirection, const Vec* targetPosition, MtxFx43* matrix);
 
 /**
  * @brief Creates an identity 4x4 matrix.
@@ -191,7 +265,7 @@ void Mtx_LookAt(const Vec* camPosition, const Vec* upDirection, const Vec* targe
  *
  * @param matrix Pointer to the 4x4 matrix to initialize.
  */
-void Mtx_Identity44(Mtx44* matrix);
+void Mtx_Identity44(MtxFx44* matrix);
 
 /**
  * @brief Copies a 4x4 matrix to a 4x3 matrix, discarding homogeneous row.
@@ -202,7 +276,7 @@ void Mtx_Identity44(Mtx44* matrix);
  * @param src Pointer to the source 4x4 matrix.
  * @param dest Pointer to the destination 4x3 matrix.
  */
-void Mtx_Copy44To43(const Mtx44* src, Mtx43* dest);
+void Mtx_Copy44To43(const MtxFx44* src, MtxFx43* dest);
 
 /**
  * @brief Multiplies two 4x4 transformation matrices.
@@ -214,7 +288,7 @@ void Mtx_Copy44To43(const Mtx44* src, Mtx43* dest);
  * @param b Pointer to the right-hand 4x4 matrix.
  * @param dest Pointer to the destination 4x4 matrix.
  */
-void Mtx_Concat44(const Mtx44* a, const Mtx44* b, Mtx44* dest);
+void Mtx_Concat44(const MtxFx44* a, const MtxFx44* b, MtxFx44* dest);
 
 /**
  * @brief Creates an orthographic projection matrix with scaling.
@@ -232,6 +306,6 @@ void Mtx_Concat44(const Mtx44* a, const Mtx44* b, Mtx44* dest);
  * @param scale Scaling factor for the projection.
  * @param mtx Pointer to the 4x4 matrix to store the projection.
  */
-void Mtx_OrthoW(s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far, s32 scale, Mtx44* mtx);
+void MTX_OrthoW(s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far, s32 scale, MtxFx44* mtx);
 
 #endif // FX_MATRIX_H

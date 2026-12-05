@@ -295,7 +295,7 @@ void BgResMgr_Init(BgResMgr* mgr, DisplayEngine engine) {
     }
 
     if (engine == DISPLAY_MAIN) {
-        s32 bank = GX_GetBankForBg();
+        s32 bank = GX_GetBankForBG();
         switch (bank) {
             case GX_VRAM_NONE:
                 var_r4 = 0;
@@ -386,7 +386,7 @@ void BgResMgr_Init(BgResMgr* mgr, DisplayEngine engine) {
         mgr->vramBase = 0x06000000;
         mgr->vramSize = GX_GetSizeOfBg();
     } else {
-        s32 bank = GX_GetBankForSubBg();
+        s32 bank = GX_GetBankForSubBG();
         switch (bank) {
             case GX_VRAM_C:
                 var_r4 = 7;

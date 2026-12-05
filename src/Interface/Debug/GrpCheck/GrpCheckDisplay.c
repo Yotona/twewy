@@ -19,19 +19,19 @@ void GrpCheck_InitDisplay(void) {
     GX_DispOn();
     REG_DISPCNT_SUB |= 0x10000;
     Display_Init();
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(0x1FF);
-    GX_SetBankForBg(1);
-    GX_SetBankForObj(2);
-    GX_SetBankForBgExtPltt(0x20);
-    GX_SetBankForObjExtPltt(0x40);
-    GX_SetBankForSubBg(4);
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(0x1FF);
+    GX_SetBankForBG(1);
+    GX_SetBankForOBJ(2);
+    GX_SetBankForBGExtPltt(0x20);
+    GX_SetBankForOBJExtPltt(0x40);
+    GX_SetBankForSubBG(4);
     if (GrpCheck_SpriteMode == 2) {
         GX_SetBankForTex(8);
         GX_SetBankForTexPltt(0x10);
     } else {
-        GX_SetBankForSubObj(8);
-        GX_SetBankForSubObjExtPltt(0x100);
+        GX_SetBankForSubOBJ(8);
+        GX_SetBankForSubOBJExtPltt(0x100);
     }
     OamMgr_Init3DSpritePipeline();
     REG_POWER_CNT &= ~0x8000;

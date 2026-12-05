@@ -108,7 +108,7 @@ void FO3DObjMgr_CaptureJointSample(NNSG3dRS* rs) {
     long                idx;
     Vec*                trans;
     Vec*                scale;
-    Mtx33*              rot;
+    MtxFx33*            rot;
 
     if (rs->flag & 0x10) {
         node = rs->currentNodeDesc;
@@ -163,7 +163,7 @@ void FO3DObjMgr_CaptureJointSample(NNSG3dRS* rs) {
         *rot = result->rot;
     }
     if (sample > 0 && gFO3DObjMgr.model->blendMode == 3) {
-        Mtx33* first = &gFO3DObjMgr.model->jntRot[base];
+        MtxFx33* first = &gFO3DObjMgr.model->jntRot[base];
 
         rot->_00 -= first->_00;
         rot->_01 -= first->_01;
@@ -338,9 +338,9 @@ void FO3DObjMgr_BlendScaleAdditive(NNSG3dJntAnmResult* result, s32 base) {
 }
 
 void FO3DObjMgr_BlendRotAdditive(NNSG3dJntAnmResult* result, s32 base) {
-    Mtx33* rot = gFO3DObjMgr.model->jntRot;
-    Mtx33* p1  = &rot[base + gFO3DObjMgr.sampleIdx[1]];
-    Mtx33* p2  = &rot[base + gFO3DObjMgr.sampleIdx[2]];
+    MtxFx33* rot = gFO3DObjMgr.model->jntRot;
+    MtxFx33* p1  = &rot[base + gFO3DObjMgr.sampleIdx[1]];
+    MtxFx33* p2  = &rot[base + gFO3DObjMgr.sampleIdx[2]];
 
     result->rot = rot[base];
     result->rot._00 += FX_Mul(p1->_00, gFO3DObjMgr.sampleWeight[1]);
@@ -406,10 +406,10 @@ void FO3DObjMgr_BlendScale(NNSG3dJntAnmResult* result, s32 base) {
 }
 
 void FO3DObjMgr_BlendRot(NNSG3dJntAnmResult* result, s32 base) {
-    Mtx33* rot = gFO3DObjMgr.model->jntRot;
-    Mtx33* r0  = &rot[base + gFO3DObjMgr.sampleIdx[0]];
-    Mtx33* r1  = &rot[base + gFO3DObjMgr.sampleIdx[1]];
-    Mtx33* r2  = &rot[base + gFO3DObjMgr.sampleIdx[2]];
+    MtxFx33* rot = gFO3DObjMgr.model->jntRot;
+    MtxFx33* r0  = &rot[base + gFO3DObjMgr.sampleIdx[0]];
+    MtxFx33* r1  = &rot[base + gFO3DObjMgr.sampleIdx[1]];
+    MtxFx33* r2  = &rot[base + gFO3DObjMgr.sampleIdx[2]];
 
     result->rot = *r0;
     result->rot._00 += FX_Mul(r1->_00 - r0->_00, gFO3DObjMgr.sampleWeight[1]);
@@ -907,7 +907,7 @@ void FO3DObjMgr_SetModel(FieldResourceState* res) {
     size                         = count * sizeof(Vec);
     gFO3DObjMgr.model->jntTrans  = FO3DObj_Alloc(size);
     gFO3DObjMgr.model->jntScale  = FO3DObj_Alloc(size);
-    gFO3DObjMgr.model->jntRot    = FO3DObj_Alloc(count * sizeof(Mtx33));
+    gFO3DObjMgr.model->jntRot    = FO3DObj_Alloc(count * sizeof(MtxFx33));
     gFO3DObjMgr.model->nodeTrans = FO3DObj_Alloc(numNode * sizeof(Vec));
     gFO3DObjMgr.model->nodeMask  = 0;
     gFO3DObjMgr.model->name      = res->name;

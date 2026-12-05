@@ -10,7 +10,7 @@ typedef struct {
     /* 0xFC */ s32  unk_FC;
 } Data02076A44; // Size: 0x100
 extern Data02076A44 data_02076a44;
-extern Mtx44        data_02076a4c;
+extern MtxFx44      data_02076a4c;
 
 struct Ov030B5C58Root;
 
