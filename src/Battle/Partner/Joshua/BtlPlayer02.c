@@ -3107,19 +3107,18 @@ s32 func_ov005_020ea460(TaskPool* pool, Task* task, void* args) {
     BattleActor* owner = args;
     BtlArmLaser* laser;
 
-    laser = (BtlArmLaser*)((BattleSprite*)task->data);
+    laser = task->data;
     MI_CpuSet(laser, 0U, 0xD8U);
     laser->unk_C0 = args;
     laser->unk_C4 = owner->position.x;
     laser->unk_C8 = ((BattleActor*)laser->unk_C0)->position.y;
     laser->unk_D4 = 1;
     laser->unk_CC = func_ov005_020ea3fc;
-    laser->unk_D0 = 0;
-    laser->unk_D2 = 0;
-    BtlSprite_LoadFromTable(1, (void*)laser, (void*)&Iden_BtlPly02, data_ov005_020f0330, 0U, 0x2CU, 0x10U);
-    BtlSprite_SetAnimFromTable((void*)laser, 0U, 1);
-    BtlSprite_LoadFromTable(1, (void*)&laser->sprites[1], (void*)&Iden_BtlPly02, data_ov005_020f0330, 1U, 0x2CU, 0x34U);
-    BtlSprite_SetAnimFromTable((void*)&laser->sprites[1], 1U, 1);
+    laser->unk_D2 = laser->unk_D0 = 0;
+    BtlSprite_LoadFromTable(1, &laser->sprites[0], &Iden_BtlPly02, data_ov005_020f0330, 0U, 0x2CU, 0x10U);
+    BtlSprite_SetAnimFromTable(&laser->sprites[0], 0U, 1);
+    BtlSprite_LoadFromTable(1, &laser->sprites[1], &Iden_BtlPly02, data_ov005_020f0330, 1U, 0x2CU, 0x34U);
+    BtlSprite_SetAnimFromTable(&laser->sprites[1], 1U, 1);
     BtlSe_PlayAtSubX(0x167, laser->unk_C4);
     return 1;
 }

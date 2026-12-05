@@ -231,7 +231,7 @@ s32 func_ov006_020ed58c(TaskPool* pool, Task* task, void* args) {
     BtlSprite_SetAnimFromTable(&multi->sprite2, (u16)(multiArgs->state.animIndex2 + 2), 0);
     BtlSprite_SetFlip(&multi->sprite2, 0);
 
-    if (multiArgs->screen == DISPLAY_MAIN) {
+    if (multi->screen == DISPLAY_MAIN) {
         func_ov006_020ed418(multi, data_ov006_020f0f5c);
     } else {
         func_ov006_020ed418(multi, data_ov006_020f0f70);
