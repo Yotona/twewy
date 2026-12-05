@@ -4655,21 +4655,21 @@ s32 func_ov005_020ed234(BtlFeat11* feat) {
 static inline void BtlPlayer02_InitSpecialMainBG2(void) {
     // The field order here improves the retail instruction match.
     DisplayBGSettings* bgMain2 = Display_GetBG2Settings(DISPLAY_MAIN);
-    bgMain2->screenBase        = 2;
+    bgMain2->bgMode            = DISPLAY_BGMODE_TEXT;
     bgMain2->screenSizeText    = GX_BG_SIZE_TEXT_512x256;
     bgMain2->colorMode         = GX_BG_COLORS_16;
-    bgMain2->charBase          = 3;
-    bgMain2->bgMode            = DISPLAY_BGMODE_TEXT;
+    bgMain2->screenBase        = 2;
     bgMain2->extPlttSlot       = 1;
+    bgMain2->charBase          = 3;
     REG_BG2CNT                 = (REG_BG2CNT & 0x43) | 0x420C;
 }
 
 static inline void BtlPlayer02_InitSpecialSubBG3(void) {
     DisplayBGSettings* bgSub3 = Display_GetBG3Settings(DISPLAY_SUB);
-    bgSub3->bgMode            = DISPLAY_BGMODE_TEXT;
+    bgSub3->screenBase        = 4;
     bgSub3->screenSizeText    = GX_BG_SIZE_TEXT_256x256;
     bgSub3->colorMode         = GX_BG_COLORS_256;
-    bgSub3->screenBase        = 4;
+    bgSub3->bgMode            = DISPLAY_BGMODE_TEXT;
     bgSub3->charBase          = 5;
     bgSub3->extPlttSlot       = 1;
     // The preserved priority and mosaic bits are disjoint from the new settings.
