@@ -5437,8 +5437,13 @@ void func_ov005_020ef05c(BtlFeat12* self, u16 elapsed) {
     if (self->objects[slot].active != 0) {
         BtlSprite_Release(&self->objects[slot].sprite);
     }
-    self->objects[slot].active    = 1;
-    self->objects[slot].animation = data_ov005_020f0aa8[slot * 4 + 2];
+    self->objects[slot].active = 1;
+    enum {
+        TRAJECTORY_ANIMATION_COLUMN = 2,
+        TRAJECTORY_COLUMNS          = 4
+    };
+    const s32* animations         = &data_ov005_020f0aa8[TRAJECTORY_ANIMATION_COLUMN];
+    self->objects[slot].animation = animations[slot * TRAJECTORY_COLUMNS];
     animation                     = self->objects[slot].animation;
     BtlSprite_LoadFromTable(2, &self->objects[slot].sprite, &Iden_BtlSpecialYoshua2b, data_ov005_020f07a4, animation,
                             data_ov005_020f0770[animation % 3], 0x118);
