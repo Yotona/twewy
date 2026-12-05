@@ -3106,7 +3106,7 @@ s32 func_ov005_020ea460(TaskPool* pool, Task* task, void* args) {
     MI_CpuSet(laser, 0U, 0xD8U);
     laser->unk_C0 = args;
     laser->unk_C4 = owner->position.x;
-    laser->unk_C8 = ((BattleActor*)laser->unk_C0)->position.y;
+    laser->unk_C8 = owner->position.y;
     laser->unk_D4 = 1;
     laser->unk_CC = func_ov005_020ea3fc;
     laser->unk_D2 = laser->unk_D0 = 0;
