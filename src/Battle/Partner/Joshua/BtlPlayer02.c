@@ -5425,14 +5425,17 @@ s32 func_ov005_020eef64(BtlFeat12* feat) {
 }
 
 /// Read a trajectory word using the retail overlay's data/BSS boundary.
-static s32 BtlPlayer02_TrajectoryWord(u32 offset) {
-    if (offset < 376)
-        return data_ov005_020f0aa8[offset / 4];
-    if (offset == 376)
+static s32 BtlPlayer02_TrajectoryWord(u32 wordIndex) {
+    enum {
+        INITIALIZED_WORDS = sizeof(data_ov005_020f0aa8) / sizeof(data_ov005_020f0aa8[0])
+    };
+    if (wordIndex < INITIALIZED_WORDS)
+        return data_ov005_020f0aa8[wordIndex];
+    if (wordIndex == INITIALIZED_WORDS)
         return data_ov005_020f0c20[0];
-    if (offset == 380)
+    if (wordIndex == INITIALIZED_WORDS + 1)
         return data_ov005_020f0c24[0];
-    return data_ov005_020f0c28[(offset - 384) / 4];
+    return data_ov005_020f0c28[wordIndex - (INITIALIZED_WORDS + 2)];
 }
 
 // Nonmatching: Instruction matching remains.
@@ -5451,8 +5454,11 @@ void func_ov005_020ef05c(BtlFeat12* self, u16 elapsed) {
     }
     self->objects[slot].active = 1;
     enum {
-        TRAJECTORY_ANIMATION_COLUMN = 2,
-        TRAJECTORY_COLUMNS          = 4
+        TRAJECTORY_VELOCITY_X_COLUMN  = 0,
+        TRAJECTORY_VELOCITY_Y_COLUMN  = 1,
+        TRAJECTORY_ANIMATION_COLUMN   = 2,
+        TRAJECTORY_SCALE_SPEED_COLUMN = 3,
+        TRAJECTORY_COLUMNS            = 4
     };
     const s32* animations         = &data_ov005_020f0aa8[TRAJECTORY_ANIMATION_COLUMN];
     self->objects[slot].animation = animations[slot * TRAJECTORY_COLUMNS];
@@ -5463,9 +5469,10 @@ void func_ov005_020ef05c(BtlFeat12* self, u16 elapsed) {
     self->objects[slot].x   = (RNG_Next(21) + 118) << 12;
     BtlFeat12Object* object = &self->objects[slot];
     object->y               = (RNG_Next(31) + 325) << 12;
-    object->velocityX       = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16), 0x3000);
-    scaleSpeed              = BtlPlayer02_TrajectoryWord(trajectory * 16 + 12);
-    object->velocityY       = FX_Mul(BtlPlayer02_TrajectoryWord(trajectory * 16 + 4), 0x3000);
+    u32 trajectoryWord      = trajectory * TRAJECTORY_COLUMNS;
+    object->velocityX       = FX_Mul(BtlPlayer02_TrajectoryWord(trajectoryWord + TRAJECTORY_VELOCITY_X_COLUMN), 0x3000);
+    scaleSpeed              = BtlPlayer02_TrajectoryWord(trajectoryWord + TRAJECTORY_SCALE_SPEED_COLUMN);
+    object->velocityY       = FX_Mul(BtlPlayer02_TrajectoryWord(trajectoryWord + TRAJECTORY_VELOCITY_Y_COLUMN), 0x3000);
     object->rotation        = slot * 2000;
     object->rotationSpeed   = (slot + 1) * 50 + 100;
     object->scale           = 410;
