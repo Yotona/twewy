@@ -133,61 +133,41 @@ void func_0200fa2c(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5,
 
 void func_0200fad4(u32* arg0, u8*arg1, u32*arg2, s32 arg3, s32 arg4, u32 arg5, u32* arg6, u32* arg7) {
     // Not yet implemented
-    // s32 temp_r4 = arg4;    // Primero en ser cargado
-    // arg4 primero
-    // arg7 segundo
-    // u32 * temp_r10 = arg7; // Segundo en ser cargado
-    //u32 * temp_r10 ;
-    // s32 temp_r4;
-  u32 temp_r5;
-  u32 temp_r6;
-  u32 temp_r9 ;
-  u32 temp_r8;
-    // u32* temp_r12;
-    //temp_r10 =  arg7;
-    // temp_r4= arg4;
+    u32 temp_r5;
+    u32 temp_r6;
+    s32 temp_r7 ;
+    u32 temp_r8;
     arg3 *= 4; // 0xC
-  s32 temp_r7 = 0;
-  temp_r9 = temp_r7;
-  if (arg4 <= 0){ // 0x14
-        return;        // 0x20
+    temp_r7 = 0;
+    if (arg4 <= 0){ // 0x14
+          return;        // 0x20
     }
-     // temp_r12 = arg6; // 0x1C
-    // u32 temp_lr = arg5;
+    u32 temp_r9 = temp_r7;
     do { 
-       temp_r5 = arg1[temp_r9]; // 0x30
-       temp_r6 = 0;
-       temp_r8 = temp_r6;
-      temp_r5 |= (s32)( ( arg1 + temp_r9 )[0x1] ) << 0x8;
-      if (arg3 > 0x0){
+        temp_r5 = arg1[temp_r9]; // 0x30
+        temp_r6 = 0;
+        temp_r8 = temp_r6;
+        temp_r5 |= (s32)( ( arg1 + temp_r9 )[0x1] ) << 0x8;
+        if (arg3 > 0x0){
 
-        do {// 0x48
-          temp_r5  = (s32) temp_r5>> 0x2;
-          temp_r6 |= arg2[temp_r5 & 0x3] << temp_r8;
-          temp_r8 += 0x4; 
-        } while ((s32) temp_r8 < arg4); // 0x5C
-      }
-    //
-      // temp_r8 = *temp_r12;
-      u32 * unk_temp_r5 = ( arg0 + ( (u32)temp_r7   ) ); // 0x6c
-      // temp_r12= arg6;
-      // El pana agarra el add (0x6c) pero no 0x68
-    // u32 temp_r8_68 = *arg6;
-      arg0[temp_r7 ] = arg0[temp_r7] & *arg6; 
+            do {// 0x48
+                temp_r5  = (s32) temp_r5>> 0x2;
+                temp_r6 |= arg2[temp_r5 & 0x3] << temp_r8;
+                temp_r8 += 0x4; 
+            } while ((s32) temp_r8 < arg3); // 0x5C
+        }
+        u32 * unk_temp_r5 = ( arg0 + ( (u32)temp_r7   ) ); // 0x6c
+        arg0[temp_r7 ] = arg0[temp_r7] & *arg6; 
+        arg0[temp_r7 ] |= temp_r6 << *arg7; 
 
-    // temp_r8 = *temp_r10;
-      arg0[temp_r7 ] |= temp_r6 << *arg7; 
 
-      // temp_r8 = *arg7;
-      temp_r8 = arg6[1];
-    
-      unk_temp_r5[8] &= temp_r8;
-      // temp_r8 = temp_r10[1];
-    temp_r7 += 1; //0x90
-    unk_temp_r5[8] =  unk_temp_r5[8] |  temp_r6 >>  arg7[1];
-    
-      // unk_temp_r5[8] = temp_r6;
-    temp_r9 += arg5; // 0x7C
+        temp_r8 = arg6[1];
+      
+        unk_temp_r5[8] &= temp_r8;
+        temp_r7 += 1; //0x90
+        unk_temp_r5[8] =  unk_temp_r5[8] |  temp_r6 >>  arg7[1];
+        
+        temp_r9 += arg5; // 0x7C
 
     } while (temp_r7 < arg4); // 0xA0
 
