@@ -131,8 +131,46 @@ void func_0200fa2c(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5,
     } while (temp_r7 < arg4);
 }
 
-void func_0200fad4(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {
-    // Not yet implemented
+void func_0200fad4(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5, u32* arg6, u32* arg7) {
+
+    u32 temp_r5;
+    u32 temp_r6;
+    s32 arg0Index;
+    u32 arg2BitOffset;
+    u32 arg1Index;
+    arg3 *= 4;
+    arg0Index = 0;
+    if (arg4 <= 0) {
+        return;
+    }
+    arg1Index = 0;
+    do {
+        temp_r5       = *(arg1 + arg1Index + 1);
+        temp_r6       = 0;
+        arg2BitOffset = temp_r6;
+        temp_r5       = (temp_r5 << 0x8) | arg1[arg1Index];
+        if (arg3 > 0) {
+
+            do {
+                u32 arg2Index = temp_r5 % 4;
+                temp_r5       = (s32)temp_r5 >> 0x2;
+                temp_r6 |= arg2[arg2Index] << arg2BitOffset;
+                arg2BitOffset += 4;
+            } while ((s32)arg2BitOffset < arg3);
+        }
+
+        u32* arg0_offset = (arg0 + ((u32)arg0Index));
+
+        arg0[arg0Index] = arg0[arg0Index] & *arg6;
+        arg0[arg0Index] |= temp_r6 << *arg7;
+
+        arg0_offset[8] &= arg6[1];
+        arg0Index += 1;
+        arg0_offset[8] |= temp_r6 >> arg7[1];
+
+        arg1Index += arg5;
+
+    } while (arg0Index < arg4);
 }
 
 void func_0200fb88(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {
