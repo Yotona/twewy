@@ -18,7 +18,9 @@ const FuncPtr data_0205aea4[20] = {
     func_0200fa28, func_0200fa28, func_0200fa28, func_0200fa28, func_0200fa28, func_0200fa28,
 };
 
-s32 data_0205ae64;
+const s32 data_0205ae64[16] = {
+    0xf, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+};
 s32 data_0205ae24;
 s32 data_0205b0f4;
 
@@ -173,8 +175,60 @@ void func_0200fad4(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5,
     } while (arg0Index < arg4);
 }
 
-void func_0200fb88(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {
+void func_0200fb88(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5, u32* arg6, u32* arg7) {
     // Not yet implemented
+    // s32 temp_r4 = arg3;
+    s32 temp_r12;
+    s32 temp_r6;
+    s32 temp_r4;
+    s32 temp_r5 = 0;
+    s32 temp_lr;
+    u32 temp_r9;
+    s32 temp_r8;
+    s32 temp_r11;
+    // temp_r5 = 0;
+    arg3 *= 4;
+    if (arg4 <= 0) {
+        return;
+    }
+    temp_r11 = temp_r5;
+    do {
+
+        temp_r12 = 0;
+        temp_r6  = 0;
+        temp_lr  = 0;
+
+        temp_r4 = arg1[temp_r11];
+        if (arg3 > 0) {
+            // temp_r9 = data_0205ae64;
+            do {
+                temp_r8 = temp_r4 & 0x1;
+                // u32 temp_r10 = arg2[temp_r8];
+                // temp_r8      = data_0205ae64[temp_r8]; // ? 58
+                temp_r12 |= arg2[temp_r8] << temp_r6;         // 5c
+                temp_lr |= data_0205ae64[temp_r8] << temp_r6; // 60
+                temp_r4 = temp_r4 >> 0x1;
+                temp_r6 += 4;
+            } while (temp_r6 < arg3);
+        }
+        temp_r8 = *arg6;
+        temp_r11 += arg5; // 98
+        // temp_r9 = arg0[temp_r5];
+        // u32* unk_temp_r6 = arg0 + temp_r5;
+        temp_r8 |= temp_lr << *arg7;
+        // temp_r8       = temp_r9 & temp_r8;
+        arg0[temp_r5] = arg0[temp_r5] & temp_r8;
+        arg0[temp_r5] = temp_r8 | temp_r12 << arg7[1];
+
+        arg0[temp_r5 + 8] &= arg6[1] | (u32)temp_lr >> *arg6;
+
+        arg0[temp_r5 + 8] = arg0[temp_r5 + 8] | temp_r6 >> arg7[1];
+        temp_r5++;
+
+        // temp_r8         = arg6[4] | (u32)temp_lr >> *arg6;
+        //  temp_r8         = unk_temp_r6[20] & temp_r8;
+
+    } while (temp_r5 < arg4);
 }
 
 void func_0200fc70(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {
