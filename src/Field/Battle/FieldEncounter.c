@@ -1256,12 +1256,12 @@ void Field_LoadTouchEventBg(FieldEventManager* mgr) {
 void Field_SetupDisplay2D(FieldEventManager* mgr, s32 use256Colors) {
     GX_DisableBankForTex();
     GX_DisableBankForTexPltt();
-    GX_DisableBankForBg();
-    GX_DisableBankForObj();
-    GX_DisableBankForObjExtPltt();
-    GX_SetBankForBg(GX_VRAM_A);
-    GX_SetBankForObj(GX_VRAM_B);
-    GX_SetBankForObjExtPltt(GX_VRAM_F);
+    GX_DisableBankForBG();
+    GX_DisableBankForOBJ();
+    GX_DisableBankForOBJExtPltt();
+    GX_SetBankForBG(GX_VRAM_A);
+    GX_SetBankForOBJ(GX_VRAM_B);
+    GX_SetBankForOBJExtPltt(GX_VRAM_F);
     g_DisplaySettings.controls[DISPLAY_MAIN].objTileMode = GX_OBJTILEMODE_1D_128K;
     Display_CommitSynced();
     g_DisplaySettings.controls[DISPLAY_MAIN].dispMode  = GX_DISPMODE_GRAPHICS;
@@ -1290,13 +1290,13 @@ void Field_SetupDisplay2D(FieldEventManager* mgr, s32 use256Colors) {
 void Field_SetupDisplay3D(FieldEventManager* mgr) {
     GX_DisableBankForTex();
     GX_DisableBankForTexPltt();
-    GX_DisableBankForBg();
-    GX_DisableBankForObj();
-    GX_DisableBankForObjExtPltt();
+    GX_DisableBankForBG();
+    GX_DisableBankForOBJ();
+    GX_DisableBankForOBJExtPltt();
     GX_SetBankForTex(GX_VRAM_AB);
     GX_SetBankForTexPltt(GX_VRAM_G);
-    GX_SetBankForBg(GX_VRAM_F);
-    GX_SetBankForObj(GX_VRAM_E);
+    GX_SetBankForBG(GX_VRAM_F);
+    GX_SetBankForOBJ(GX_VRAM_E);
     Display_CommitSynced();
     g_DisplaySettings.controls[DISPLAY_MAIN].dispMode  = GX_DISPMODE_GRAPHICS;
     g_DisplaySettings.controls[DISPLAY_MAIN].bgMode    = GX_BGMODE_0;

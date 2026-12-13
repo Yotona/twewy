@@ -17,7 +17,7 @@ The entirety of USA's overlay 36 is not present in the JP release, leaving it wi
 ### libs/nitro/src/fx/fx_matrix.c
 
 - **[USA only](../libs/nitro/src/fx/fx_matrix.c#L198)**: `Mtx_LookAt` function is defined.
-- **[USA only](../libs/nitro/src/fx/fx_matrix.c#L333)**: `Mtx_OrthoW` function is defined.
+- **[USA only](../libs/nitro/src/fx/fx_matrix.c#L333)**: `MTX_OrthoW` function is defined.
 
 ### include/Util/SysFont.h
 

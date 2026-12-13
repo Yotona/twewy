@@ -1433,15 +1433,15 @@ static void BtlMgr_InitHardware(void) {
     g_DisplaySettings.controls[DISPLAY_MAIN].hBlank = 0;
     g_DisplaySettings.controls[DISPLAY_SUB].hBlank  = 0;
 
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(0x1FF);
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(0x1FF);
     GX_SetBankForTex(1);
-    GX_SetBankForObj(2);
-    GX_SetBankForBg(0x30);
+    GX_SetBankForOBJ(2);
+    GX_SetBankForBG(0x30);
     GX_SetBankForTexPltt(0x40);
-    GX_SetBankForSubBg(4);
-    GX_SetBankForSubObj(8);
-    GX_SetBankForSubObjExtPltt(0x100);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubOBJExtPltt(0x100);
 
     OamMgr_Init3DSpritePipeline();
 

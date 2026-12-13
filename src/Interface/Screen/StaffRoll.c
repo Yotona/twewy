@@ -974,10 +974,10 @@ void func_ov042_020842e4(void) {
     g_DisplaySettings.controls[0].brightness = -16;
     g_DisplaySettings.controls[1].brightness = -16;
     Display_Commit();
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(GX_VRAM_ALL);
-    GX_SetBankForBg(GX_VRAM_A);
-    GX_SetBankForSubBg(GX_VRAM_C);
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(GX_VRAM_ALL);
+    GX_SetBankForBG(GX_VRAM_A);
+    GX_SetBankForSubBG(GX_VRAM_C);
     g_DisplaySettings.unk_000 = 0;
     *(u16*)0x04000304 &= ~0x8000;
     Display_CommitSynced();

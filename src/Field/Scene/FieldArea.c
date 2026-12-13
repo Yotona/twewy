@@ -50,7 +50,7 @@ s32 func_ov030_020b7d74(s32 value);
 
 void func_ov030_020b7a00(void* arg1, FieldPos origin) {
     FO3DViewer_SetOffset(gSaveData.fieldPos.x - origin.x, gSaveData.fieldPos.y - origin.y);
-    Mtx_OrthoW(-origin.y, -0xC0000 - origin.y, origin.x, origin.x + 0x100000, -0x400000, 0x400000, 0x20000, &data_02076a4c);
+    MTX_OrthoW(-origin.y, -0xC0000 - origin.y, origin.x, origin.x + 0x100000, -0x400000, 0x400000, 0x20000, &data_02076a4c);
     data_02076a44.unk_FC &= ~0x50;
     func_02028a44();
     FO3DViewer_Update(origin.x + 0x80000, -(origin.y + 0x60000));

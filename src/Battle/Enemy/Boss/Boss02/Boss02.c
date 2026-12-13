@@ -29,7 +29,7 @@
 #include "Field/FieldRegion.h"
 #include "SpriteMgr.h"
 #include <nitro/fx.h>
-#include <nitro/g2.h>
+#include <nitro/gx/gx_bg.h>
 #include <nitro/mi/cpumem.h>
 
 static void func_ov017_02128568(void* arg0);
@@ -221,7 +221,7 @@ static void func_ov017_021264e4(void* arg0) {
     if (!((u8)*var_r4 & 0xF0)) {
         var_r5 -= 4;
     }
-    func_02001b44(7, func_02036974() + 0x7800, var_r4 + 4, var_r5);
+    func_02001b44(7, G2S_GetBG2CharPtr() + 0x7800, var_r4 + 4, var_r5);
 }
 
 static void func_ov017_021265e4(void* arg0) {

@@ -282,17 +282,17 @@ void func_ov000_020825c0(void) {
     G3X_InitMtxStack();
     DMA_Init(0x100);
     Display_Init();
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(GX_VRAM_ALL);
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(GX_VRAM_ALL);
     GX_SetBankForTex(GX_VRAM_A);
-    GX_SetBankForBg(GX_VRAM_B);
-    GX_SetBankForObj(GX_VRAM_E);
+    GX_SetBankForBG(GX_VRAM_B);
+    GX_SetBankForOBJ(GX_VRAM_E);
     GX_SetBankForTexPltt(GX_VRAM_F);
-    GX_SetBankForBgExtPltt(GX_VRAM_G);
-    GX_SetBankForSubBg(GX_VRAM_C);
-    GX_SetBankForSubObj(GX_VRAM_D);
-    GX_SetBankForSubBgExtPltt(GX_VRAM_H);
-    GX_SetBankForSubObjExtPltt(GX_VRAM_I);
+    GX_SetBankForBGExtPltt(GX_VRAM_G);
+    GX_SetBankForSubBG(GX_VRAM_C);
+    GX_SetBankForSubOBJ(GX_VRAM_D);
+    GX_SetBankForSubBGExtPltt(GX_VRAM_H);
+    GX_SetBankForSubOBJExtPltt(GX_VRAM_I);
 
     REG_DISP3DCNT = REG_DISP3DCNT & ~0x3002;
     REG_DISP3DCNT = REG_DISP3DCNT & ~0x3000 | 0x08;

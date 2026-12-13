@@ -264,11 +264,11 @@ void PaletteMgr_Init(PaletteMgr* mgr, DisplayEngine engine) {
     switch (engine) {
         case DISPLAY_MAIN:
             mgr->unk_04 = g_PaletteBuffers[engine].bg;
-            vramBank    = GX_GetBankForBgExtPltt();
+            vramBank    = GX_GetBankForBGExtPltt();
             break;
         case DISPLAY_SUB:
             mgr->unk_04 = g_PaletteBuffers[engine].bg;
-            vramBank    = GX_GetBankForSubBgExtPltt();
+            vramBank    = GX_GetBankForSubBGExtPltt();
             break;
         case DISPLAY_EXTENDED: {
             PalSlot slot;
@@ -342,11 +342,11 @@ void PaletteMgr_Init(PaletteMgr* mgr, DisplayEngine engine) {
     switch (engine) {
         case DISPLAY_MAIN:
             mgr->unk_18 = g_PaletteBuffers[engine].obj;
-            vramBank    = GX_GetBankForObjExtPltt();
+            vramBank    = GX_GetBankForOBJExtPltt();
             break;
         case DISPLAY_SUB:
             mgr->unk_18 = g_PaletteBuffers[engine].obj;
-            vramBank    = GX_GetBankForSubObjExtPltt();
+            vramBank    = GX_GetBankForSubOBJExtPltt();
             break;
     }
 

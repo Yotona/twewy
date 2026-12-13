@@ -3,8 +3,8 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Text/Text.h"
-#include <nitro/g2.h>
 #include <nitro/gx.h>
+#include <nitro/gx/gx_bg.h>
 #include <nitro/mi/cpumem.h>
 
 /**

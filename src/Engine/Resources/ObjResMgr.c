@@ -410,7 +410,7 @@ void ObjResMgr_Init(ObjResMgr* mgr, DisplayEngine engine) {
     s32 sizeMode;
     switch (engine) {
         case 0:
-            switch (GX_GetBankForObj()) {
+            switch (GX_GetBankForOBJ()) {
                 case GX_VRAM_F:
                     sizeMode = 1;
                     break;
@@ -445,7 +445,7 @@ void ObjResMgr_Init(ObjResMgr* mgr, DisplayEngine engine) {
             mgr->vramBase = 0x06400000;
             break;
         case 1:
-            switch (GX_GetBankForSubObj()) {
+            switch (GX_GetBankForSubOBJ()) {
                 case GX_VRAM_D:
                     sizeMode = 5;
                     break;

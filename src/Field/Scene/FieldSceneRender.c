@@ -326,7 +326,7 @@ void func_ov030_020b6014(Ov030B5C58Root* arg0) {
     REG_GFX_FIFO_VIEWPORT = 0xBFFF0000;
     func_02028ad0(0, 0, 0, 0xFFFFF001);
     func_02028b0c(0, 0x7FFF);
-    Mtx_OrthoW(0, -0xC0000, 0, 0x100000, -0x800000, 0x800000, 0x800000, &data_02076a4c);
+    MTX_OrthoW(0, -0xC0000, 0, 0x100000, -0x800000, 0x800000, 0x800000, &data_02076a4c);
     data_02076a44.unk_FC = data_02076a44.unk_FC & ~0x50;
     TexVram_Init(0x80);
     func_02027b0c(0x4000, 1);

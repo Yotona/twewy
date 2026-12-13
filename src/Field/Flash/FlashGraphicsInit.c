@@ -31,16 +31,16 @@ void FlashGfx_InitDisplay(void) {
     g_DisplaySettings.controls[DISPLAY_MAIN].brightness = -16;
     g_DisplaySettings.controls[DISPLAY_SUB].brightness  = -16;
     Display_Commit();
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(0x1FF);
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(0x1FF);
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x40);
-    GX_SetBankForBg(0x20);
-    GX_SetBankForObj(0x10);
-    GX_SetBankForSubObj(8);
-    GX_SetBankForSubBg(4);
-    GX_SetBankForSubObjExtPltt(0x100);
-    GX_SetBankForSubBgExtPltt(0x80);
+    GX_SetBankForBG(0x20);
+    GX_SetBankForOBJ(0x10);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJExtPltt(0x100);
+    GX_SetBankForSubBGExtPltt(0x80);
     MI_CpuFill(0, (void*)0x06800000, 0xA4000);
     MI_CpuFill(0, (void*)0x06000000, 0x80000);
     MI_CpuFill(0, (void*)0x06200000, 0x20000);
@@ -122,9 +122,9 @@ void FlashGfx_Init(void) {
 
 void FlashGfx_ShowMainOnTop(void) {
     REG_POWER_CNT |= 0x8000;
-    GX_ResetBankForSubObj();
-    GX_SetBankForSubBg(4);
-    GX_SetBankForLcdc(8);
+    GX_ResetBankForSubOBJ();
+    GX_SetBankForSubBG(4);
+    GX_SetBankForLCDC(8);
     REG_DISPCAPCNT = 0x81330010;
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX2D3D_MODE_3D);
     REG_DISPCNT = (REG_DISPCNT & ~0x1F00) | 0x100;
@@ -138,9 +138,9 @@ void FlashGfx_ShowMainOnTop(void) {
 
 void FlashGfx_ShowMainOnBottom(void) {
     REG_POWER_CNT &= ~0x8000;
-    GX_ResetBankForSubBg();
-    GX_SetBankForSubObj(8);
-    GX_SetBankForLcdc(4);
+    GX_ResetBankForSubBG();
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForLCDC(4);
     REG_DISPCAPCNT = 0x81320010;
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX2D3D_MODE_3D);
     REG_DISPCNT = (REG_DISPCNT & ~0x1F00) | 0x100;

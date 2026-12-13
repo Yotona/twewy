@@ -30,7 +30,7 @@ typedef struct {
     /** @brief VRAM banks allocated for object (sprite) graphics. */
     /* 0x04 */ u16 obj;
     /** @brief Unknown/unused field. */
-    /* 0x06 */ u16 unk_06;
+    /* 0x06 */ u16 arm7;
     /** @brief VRAM banks allocated for textures. */
     /* 0x08 */ u16 tex;
     /** @brief VRAM banks allocated for texture palettes. */
@@ -49,7 +49,9 @@ typedef struct {
     /* 0x16 */ u16 subBgExtPltt;
     /** @brief VRAM banks allocated for sub-display object extended palettes. */
     /* 0x18 */ u16 subObjExtPltt;
+    /* 0x1A */ u16 _padding;
 } GXState;
+extern GXState GxState;
 
 /**
  * @enum GXVRam
@@ -134,7 +136,7 @@ void GX_InitGxState(void);
  *
  * @param bg Bitmask of VRAM banks to allocate for backgrounds (e.g., GX_VRAM_ABCD).
  */
-void GX_SetBankForBg(GXVRam bg);
+void GX_SetBankForBG(GXVRam bg);
 
 /**
  * @brief Allocates VRAM banks for object (sprite) graphics on the main display.
@@ -144,7 +146,7 @@ void GX_SetBankForBg(GXVRam bg);
  *
  * @param obj Bitmask of VRAM banks to allocate for objects (e.g., GX_VRAM_AB).
  */
-void GX_SetBankForObj(GXVRam obj);
+void GX_SetBankForOBJ(GXVRam obj);
 
 /**
  * @brief Allocates VRAM banks for background extended palettes on the main display.
@@ -154,7 +156,7 @@ void GX_SetBankForObj(GXVRam obj);
  *
  * @param bgExtPltt Bitmask of VRAM banks to allocate for background extended palettes (e.g., GX_VRAM_F).
  */
-void GX_SetBankForBgExtPltt(GXVRam bgExtPltt);
+void GX_SetBankForBGExtPltt(GXVRam bgExtPltt);
 
 /**
  * @brief Allocates VRAM banks for object extended palettes on the main display.
@@ -164,7 +166,7 @@ void GX_SetBankForBgExtPltt(GXVRam bgExtPltt);
  *
  * @param objExtPltt Bitmask of VRAM banks to allocate for object extended palettes (e.g., GX_VRAM_G).
  */
-void GX_SetBankForObjExtPltt(GXVRam objExtPltt);
+void GX_SetBankForOBJExtPltt(GXVRam objExtPltt);
 
 /**
  * @brief Allocates VRAM banks for textures used by the 3D graphics engine.
@@ -203,7 +205,7 @@ void GX_SetBankForClearImage(GXVRam clearImage);
  *
  * @param lcdc Bitmask of VRAM banks to allocate for LCDC access.
  */
-void GX_SetBankForLcdc(GXVRam lcdc);
+void GX_SetBankForLCDC(GXVRam lcdc);
 
 /**
  * @brief Allocates VRAM banks for background graphics on the sub-display.
@@ -212,7 +214,7 @@ void GX_SetBankForLcdc(GXVRam lcdc);
  *
  * @param subBg Bitmask of VRAM banks to allocate for sub-display backgrounds (e.g., GX_VRAM_C).
  */
-void GX_SetBankForSubBg(GXVRam subBg);
+void GX_SetBankForSubBG(GXVRam subBg);
 
 /**
  * @brief Allocates VRAM banks for object graphics on the sub-display.
@@ -221,7 +223,7 @@ void GX_SetBankForSubBg(GXVRam subBg);
  *
  * @param subObj Bitmask of VRAM banks to allocate for sub-display objects (e.g., GX_VRAM_D).
  */
-void GX_SetBankForSubObj(GXVRam subObj);
+void GX_SetBankForSubOBJ(GXVRam subObj);
 
 /**
  * @brief Allocates VRAM banks for background extended palettes on the sub-display.
@@ -231,7 +233,7 @@ void GX_SetBankForSubObj(GXVRam subObj);
  *
  * @param subBgExtPltt Bitmask of VRAM banks to allocate for sub-display background extended palettes (e.g., GX_VRAM_H).
  */
-void GX_SetBankForSubBgExtPltt(GXVRam subBgExtPltt);
+void GX_SetBankForSubBGExtPltt(GXVRam subBgExtPltt);
 
 /**
  * @brief Allocates VRAM banks for object extended palettes on the sub-display.
@@ -241,7 +243,7 @@ void GX_SetBankForSubBgExtPltt(GXVRam subBgExtPltt);
  *
  * @param subObjExtPltt Bitmask of VRAM banks to allocate for sub-display object extended palettes (e.g., GX_VRAM_I).
  */
-void GX_SetBankForSubObjExtPltt(GXVRam subObjExtPltt);
+void GX_SetBankForSubOBJExtPltt(GXVRam subObjExtPltt);
 
 /**
  * @brief Resets VRAM bank allocation for background extended palettes on the main display.
@@ -251,7 +253,7 @@ void GX_SetBankForSubObjExtPltt(GXVRam subObjExtPltt);
  *
  * @return Bitmask of VRAM banks that were previously allocated for background extended palettes.
  */
-GXVRam GX_ResetBankForBgExtPltt(void);
+GXVRam GX_ResetBankForBGExtPltt(void);
 
 /**
  * @brief Resets VRAM bank allocation for object extended palettes on the main display.
@@ -261,7 +263,7 @@ GXVRam GX_ResetBankForBgExtPltt(void);
  *
  * @return Bitmask of VRAM banks that were previously allocated for object extended palettes.
  */
-GXVRam GX_ResetBankForObjExtPltt(void);
+GXVRam GX_ResetBankForOBJExtPltt(void);
 
 /**
  * @brief Resets VRAM bank allocation for textures.
@@ -297,7 +299,7 @@ GXVRam GX_ResetBankForClearImage(void);
  *
  * @return Bitmask of VRAM banks that were previously allocated for sub-display backgrounds.
  */
-GXVRam GX_ResetBankForSubBg(void);
+GXVRam GX_ResetBankForSubBG(void);
 
 /**
  * @brief Resets VRAM bank allocation for sub-display objects.
@@ -306,7 +308,7 @@ GXVRam GX_ResetBankForSubBg(void);
  *
  * @return Bitmask of VRAM banks that were previously allocated for sub-display objects.
  */
-GXVRam GX_ResetBankForSubObj(void);
+GXVRam GX_ResetBankForSubOBJ(void);
 
 /**
  * @brief Resets VRAM bank allocation for sub-display background extended palettes.
@@ -316,7 +318,7 @@ GXVRam GX_ResetBankForSubObj(void);
  *
  * @return Bitmask of VRAM banks that were previously allocated for sub-display background extended palettes.
  */
-GXVRam GX_ResetBankForSubBgExtPltt(void);
+GXVRam GX_ResetBankForSubBGExtPltt(void);
 
 /**
  * @brief Resets VRAM bank allocation for sub-display object extended palettes.
@@ -326,7 +328,7 @@ GXVRam GX_ResetBankForSubBgExtPltt(void);
  *
  * @return Bitmask of VRAM banks that were previously allocated for sub-display object extended palettes.
  */
-GXVRam GX_ResetBankForSubObjExtPltt(void);
+GXVRam GX_ResetBankForSubOBJExtPltt(void);
 
 /**
  * @brief Disables VRAM bank allocation for backgrounds on the main display.
@@ -336,7 +338,7 @@ GXVRam GX_ResetBankForSubObjExtPltt(void);
  *
  * @return Bitmask of VRAM banks that were previously allocated for backgrounds.
  */
-GXVRam GX_DisableBankForBg(void);
+GXVRam GX_DisableBankForBG(void);
 
 /**
  * @brief Disables VRAM bank allocation for objects on the main display.
@@ -346,7 +348,7 @@ GXVRam GX_DisableBankForBg(void);
  *
  * @return Bitmask of VRAM banks that were previously allocated for objects.
  */
-GXVRam GX_DisableBankForObj(void);
+GXVRam GX_DisableBankForOBJ(void);
 
 /**
  * @brief Disables VRAM bank allocation for object extended palettes on the main display.
@@ -356,7 +358,7 @@ GXVRam GX_DisableBankForObj(void);
  *
  * @return Bitmask of VRAM banks that were previously allocated for object extended palettes.
  */
-GXVRam GX_DisableBankForObjExtPltt(void);
+GXVRam GX_DisableBankForOBJExtPltt(void);
 
 /**
  * @brief Disables VRAM bank allocation for textures.
@@ -386,35 +388,35 @@ GXVRam GX_DisableBankForTexPltt(void);
  *
  * @return Bitmask of VRAM banks that were previously allocated for LCDC access.
  */
-GXVRam GX_DisableBankForLcdc(void);
+GXVRam GX_DisableBankForLCDC(void);
 
 /**
  * @brief Gets the current VRAM bank allocation for backgrounds on the main display.
  *
  * @return Bitmask of VRAM banks currently allocated for backgrounds.
  */
-GXVRam GX_GetBankForBg(void);
+GXVRam GX_GetBankForBG(void);
 
 /**
  * @brief Gets the current VRAM bank allocation for objects on the main display.
  *
  * @return Bitmask of VRAM banks currently allocated for objects.
  */
-GXVRam GX_GetBankForObj(void);
+GXVRam GX_GetBankForOBJ(void);
 
 /**
  * @brief Gets the current VRAM bank allocation for background extended palettes on the main display.
  *
  * @return Bitmask of VRAM banks currently allocated for background extended palettes.
  */
-GXVRam GX_GetBankForBgExtPltt(void);
+GXVRam GX_GetBankForBGExtPltt(void);
 
 /**
  * @brief Gets the current VRAM bank allocation for object extended palettes on the main display.
  *
  * @return Bitmask of VRAM banks currently allocated for object extended palettes.
  */
-GXVRam GX_GetBankForObjExtPltt(void);
+GXVRam GX_GetBankForOBJExtPltt(void);
 
 /**
  * @brief Gets the current VRAM bank allocation for textures.
@@ -428,28 +430,28 @@ GXVRam GX_GetBankForTex(void);
  *
  * @return Bitmask of VRAM banks currently allocated for sub-display backgrounds.
  */
-GXVRam GX_GetBankForSubBg(void);
+GXVRam GX_GetBankForSubBG(void);
 
 /**
  * @brief Gets the current VRAM bank allocation for sub-display objects.
  *
  * @return Bitmask of VRAM banks currently allocated for sub-display objects.
  */
-GXVRam GX_GetBankForSubObj(void);
+GXVRam GX_GetBankForSubOBJ(void);
 
 /**
  * @brief Gets the current VRAM bank allocation for sub-display background extended palettes.
  *
  * @return Bitmask of VRAM banks currently allocated for sub-display background extended palettes.
  */
-GXVRam GX_GetBankForSubBgExtPltt(void);
+GXVRam GX_GetBankForSubBGExtPltt(void);
 
 /**
  * @brief Gets the current VRAM bank allocation for sub-display object extended palettes.
  *
  * @return Bitmask of VRAM banks currently allocated for sub-display object extended palettes.
  */
-GXVRam GX_GetBankForSubObjExtPltt(void);
+GXVRam GX_GetBankForSubOBJExtPltt(void);
 
 /**
  * @brief Gets the total size in bytes of VRAM allocated for backgrounds on the main display.

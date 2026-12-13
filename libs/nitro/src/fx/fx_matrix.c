@@ -2,7 +2,7 @@
 #include <nitro/fx/fx_matrix.h>
 
 // clang-format off
-asm void Mtx_Identity33(register Mtx33* matrix) {
+asm void Mtx_Identity33(register MtxFx33* matrix) {
     mov     r2, #0x1000
     str     r2, [matrix, #0x20]
     mov     r3, #0
@@ -15,7 +15,7 @@ asm void Mtx_Identity33(register Mtx33* matrix) {
 }
 // clang-format on
 
-void Mtx_Scale33(const Mtx33* src, Mtx33* dest, s32 scaleX, s32 scaleY, s32 scaleZ) {
+void Mtx_Scale33(const MtxFx33* src, MtxFx33* dest, s32 scaleX, s32 scaleY, s32 scaleZ) {
     dest->_00 = (((u64)scaleX * src->_00) >> 12);
     dest->_01 = (((u64)scaleX * src->_01) >> 12);
     dest->_02 = (((u64)scaleX * src->_02) >> 12);
@@ -31,7 +31,7 @@ void Mtx_Scale33(const Mtx33* src, Mtx33* dest, s32 scaleX, s32 scaleY, s32 scal
 
 // clang-format off
 #pragma thumb on
-asm void Mtx_YRot33(register Mtx33* matrix, register s32 sin, register s32 cos) {
+asm void Mtx_YRot33(register MtxFx33* matrix, register s32 sin, register s32 cos) {
     str     cos, [matrix, #0]
     str     cos, [matrix, #0x20]
     mov     r3, #0
@@ -49,7 +49,7 @@ asm void Mtx_YRot33(register Mtx33* matrix, register s32 sin, register s32 cos) 
 }
 #pragma thumb off
 
-asm void Mtx_Identity43(register Mtx43* matrix) {
+asm void Mtx_Identity43(register MtxFx43* matrix) {
     mov     r2, #0x1000
     mov     r3, #0
     stmia   matrix!, {r2, r3}
@@ -62,7 +62,7 @@ asm void Mtx_Identity43(register Mtx43* matrix) {
     bx      lr
 }
 
-asm void Mtx_Copy43To44(register const Mtx43* src, register Mtx44* dest) {
+asm void Mtx_Copy43To44(register const MtxFx43* src, register MtxFx44* dest) {
     stmdb   sp!, {r4}
     mov     r12, #0
     ldmia   src!, {r2-r4}
@@ -79,16 +79,16 @@ asm void Mtx_Copy43To44(register const Mtx43* src, register Mtx44* dest) {
 }
 // clang-format on
 
-void Mtx_Scale43(const Mtx43* src, Mtx43* dest, s32 scaleX, s32 scaleY, s32 scaleZ) {
-    Mtx_Scale33((const Mtx33*)src, (Mtx33*)dest, scaleX, scaleY, scaleZ);
+void Mtx_Scale43(const MtxFx43* src, MtxFx43* dest, s32 scaleX, s32 scaleY, s32 scaleZ) {
+    Mtx_Scale33((const MtxFx33*)src, (MtxFx33*)dest, scaleX, scaleY, scaleZ);
     dest->_30 = src->_30;
     dest->_31 = src->_31;
     dest->_32 = src->_32;
 }
 
-s32 MTX_Inverse43(const Mtx43* src, Mtx43* dest) {
-    Mtx43  temp;
-    Mtx43* mtx;
+s32 MTX_Inverse43(const MtxFx43* src, MtxFx43* dest) {
+    MtxFx43  temp;
+    MtxFx43* mtx;
 
     if (src == dest) {
         mtx = &temp;
@@ -134,9 +134,9 @@ s32 MTX_Inverse43(const Mtx43* src, Mtx43* dest) {
     return 0;
 }
 
-void Mtx_Concat43(const Mtx43* a, const Mtx43* b, Mtx43* dest) {
-    Mtx43  temp;
-    Mtx43* mtx;
+void Mtx_Concat43(const MtxFx43* a, const MtxFx43* b, MtxFx43* dest) {
+    MtxFx43  temp;
+    MtxFx43* mtx;
 
     if (dest == b) {
         mtx = &temp;
@@ -196,7 +196,7 @@ void Mtx_Concat43(const Mtx43* a, const Mtx43* b, Mtx43* dest) {
 }
 
 #ifdef REGION_USA
-void Mtx_LookAt(const Vec* camPosition, const Vec* upDirection, const Vec* targetPosition, Mtx43* matrix) {
+void Mtx_LookAt(const Vec* camPosition, const Vec* upDirection, const Vec* targetPosition, MtxFx43* matrix) {
     Vec forward, right, up;
 
     forward.x = camPosition->x - targetPosition->x;
@@ -222,7 +222,7 @@ void Mtx_LookAt(const Vec* camPosition, const Vec* upDirection, const Vec* targe
 #endif
 
 // clang-format off
-asm void Mtx_Identity44(register Mtx44* matrix) {
+asm void Mtx_Identity44(register MtxFx44* matrix) {
     mov     r2, #0x1000
     mov     r3, #0
     stmia   matrix!, {r2, r3}
@@ -236,7 +236,7 @@ asm void Mtx_Identity44(register Mtx44* matrix) {
     bx      lr
 }
 
-asm void Mtx_Copy44To43(register const Mtx44* src, register Mtx43* dest) {
+asm void Mtx_Copy44To43(register const MtxFx44* src, register MtxFx43* dest) {
     ldmia   src!, {r2-r3, r12}
     add     src, src, #4
     stmia   dest!, {r2-r3, r12}
@@ -253,9 +253,9 @@ asm void Mtx_Copy44To43(register const Mtx44* src, register Mtx43* dest) {
 }
 // clang-format on
 
-void Mtx_Concat44(const Mtx44* a, const Mtx44* b, Mtx44* dest) {
-    Mtx44  temp;
-    Mtx44* mtx;
+void Mtx_Concat44(const MtxFx44* a, const MtxFx44* b, MtxFx44* dest) {
+    MtxFx44  temp;
+    MtxFx44* mtx;
 
     if (dest == b) {
         mtx = &temp;
@@ -331,7 +331,7 @@ static inline s32 FX_Mul_32x64(s32 a, s64 b) {
 }
 
 #ifdef REGION_USA
-void Mtx_OrthoW(s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far, s32 scale, Mtx44* mtx) {
+void MTX_OrthoW(s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far, s32 scale, MtxFx44* mtx) {
     FX_InvAsync(right - left);
     mtx->_01 = 0;
     mtx->_02 = 0;

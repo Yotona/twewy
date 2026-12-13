@@ -9,7 +9,7 @@
 #include "FixedPoint.h"
 #include "nitro/gx/gx_bgcnt.h"
 
-#include <nitro/g2.h>
+#include <nitro/gx/gx_bg.h>
 
 typedef struct BtlSandstorm {
     /* 0x00 */ Data*            data;

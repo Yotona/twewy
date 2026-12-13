@@ -296,23 +296,6 @@ typedef u32 GXTexPlttColor0;
 
 typedef u32 GXCaptureSrcB;
 
-typedef struct GX_UnkStruct2 {
-    /* 00 */ u16 unk_00;
-    /* 02 */ u16 unk_02;
-    /* 04 */ u16 unk_04;
-    /* 06 */ u16 unk_06;
-    /* 08 */ u16 unk_08;
-    /* 0a */ u16 unk_0a;
-    /* 0c */ u16 unk_0c;
-    /* 0e */ u16 unk_0e;
-    /* 10 */ u16 unk_10;
-    /* 12 */ u16 unk_12;
-    /* 14 */ u16 unk_14;
-    /* 16 */ u16 unk_16;
-    /* 18 */ u16 unk_18;
-    /* 1a */
-} GX_UnkStruct2;
-
 void GX_Init(void);
 void GX_DispOff(void);
 void GX_DispOn(void);
@@ -320,12 +303,6 @@ void GX_DispOn(void);
 // u16 GX_VBlankIntr(BOOL);
 // u16 GX_HBlankIntr(BOOL);
 
-void GX_SetBankForLCDC(s32);
-void GX_DisableBankForLCDC(void);
-void GX_SetBankForBG(s32);
-void GX_SetBankForOBJ(s32);
-void GX_SetBankForSubBG(s32);
-void GX_SetBankForSubOBJ(s32);
 void GXS_SetGraphicsMode(u32);
 
 void GX_LoadOAM(GXOamAttr* oam, u32 offset, u32 size);
@@ -365,10 +342,6 @@ BOOL GX_TrySetBankForBGExtPltt(s32);
 BOOL GX_TrySetBankForSubBGExtPltt(s32);
 BOOL GX_TrySetBankForOBJExtPltt(s32);
 BOOL GX_TrySetBankForSubOBJExtPltt(s32);
-u16  GX_ResetBankForBGExtPltt(void);
-u16  GX_ResetBankForSubBGExtPltt(void);
-u16  GX_ResetBankForOBJExtPltt(void);
-u16  GX_ResetBankForSubOBJExtPltt(void);
 
 void GX_BeginLoadBGExtPltt(void);
 void GX_LoadBGExtPltt(void* ptr, u32 offset, u32 size);
@@ -399,9 +372,9 @@ void GX_func_0008(void*, s32, s32);
 extern u16 data_020a7088;
 extern u32 data_020a708c;
 
-extern u16           data_0216a0dc;
-extern u16           data_0216a0de;
-extern GX_UnkStruct2 data_0216a0e0;
+extern u16     data_0216a0dc;
+extern u16     data_0216a0de;
+extern GXState data_0216a0e0;
 
 inline void GXS_DispOff(void) {
     REG_DISPCNT_SUB &= ~0x10000;
@@ -437,14 +410,6 @@ inline void GX_SetVisiblePlane(s32 plane) {
 
 inline void GXS_SetVisiblePlane(s32 plane) {
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (plane << 8);
-}
-
-inline void GX_SetBGCharOffset(u32 offset) {
-    REG_DISPCNT = (REG_DISPCNT & ~0x7000000) | offset;
-}
-
-inline void GX_SetBGScrOffset(u32 offset) {
-    REG_DISPCNT = (REG_DISPCNT & ~0x38000000) | offset;
 }
 
 inline void GX_SetCapture(u32 size, u32 mode, u32 srcA, GXCaptureSrcB srcB, u32 dest, u32 param6, u32 param7) {

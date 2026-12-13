@@ -153,6 +153,8 @@ if __name__ == "__main__":
                     str(base_c),
                     "-D",
                     region_define(version),
+                    "-D",
+                    "__M2CTX__",
                 ],
                 check=False,
                 cwd=ROOT_PATH,
