@@ -1798,11 +1798,11 @@ data_ov043_020c78dc kind:data(any) addr:0x020c4124
 OvlProc_MenuTop kind:data(any) addr:0x020c4150
 MenuTop_AreaMapPos kind:data(any) addr:0x020c415c
 MenuTop_BinIdentifiers kind:data(any) addr:0x020c41b8
-data_ov042_020c4228 kind:data(any) addr:0x020c4228
-data_ov042_020c4290 kind:data(any) addr:0x020c4290
-data_ov042_020c42a0 kind:data(any) addr:0x020c42a0
-data_ov042_020c42b0 kind:data(any) addr:0x020c42b0
-data_ov042_020c42d0 kind:data(any) addr:0x020c42d0
+@1767 kind:data(any) addr:0x020c4228 local
+@1815 kind:data(any) addr:0x020c4290 local
+@1786 kind:data(any) addr:0x020c42a0 local
+@1748 kind:data(any) addr:0x020c42b0 local
+@1778 kind:data(any) addr:0x020c42d0 local
 Tsk_MenuTop_select kind:data(any) addr:0x020c42f0
 data_ov042_020c42fc kind:data(any) addr:0x020c42fc
 MenuTop_select_Frames kind:data(any) addr:0x020c430c

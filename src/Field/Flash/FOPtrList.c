@@ -16,7 +16,7 @@
 
 extern void func_0202b878(void);
 
-extern FieldPtrList* gFOPtrList;
+FieldPtrList* gFOPtrList;
 
 void FOPtrList_Clear(void);
 
@@ -78,7 +78,6 @@ s32 FOPtrList_Add(void* item) {
     return result;
 }
 
-// Nonmatching
 void FO3D_InitGraphics(void) {
     Interrupts_Init();
     HBlank_Init();
@@ -111,6 +110,7 @@ void FO3D_InitGraphics(void) {
     Display_InitMainBG1(0, 0, 0, 16, 0, 0, 0x1000);
 
     g_DisplaySettings.engineState[0].bgSettings[0].priority = 1;
+    g_DisplaySettings.engineState[0].bgSettings[0].priority = 1; // intentionally duplicated line for match
     g_DisplaySettings.engineState[0].bgSettings[1].priority = 1;
     g_DisplaySettings.engineState[0].bgSettings[2].priority = 1;
     g_DisplaySettings.engineState[0].bgSettings[3].priority = 1;

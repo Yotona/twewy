@@ -572,6 +572,9 @@ void MenuTop_InitDisplay(void) {
     Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 3, 1, 1, 0x304);
 
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].priority = 0;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].priority = 0; // intentionally duplicated line for match
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].priority = 0; // intentionally duplicated line for match
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].priority = 0; // intentionally duplicated line for match
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[1].priority = 1;
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[2].priority = 2;
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[3].priority = 3;

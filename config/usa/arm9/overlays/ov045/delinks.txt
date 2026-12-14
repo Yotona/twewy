@@ -61,6 +61,7 @@ src/Interface/Phone/TusinSet.c:
     .bss        start:0x0209a21c end:0x0209a220
 
 src/Interface/Phone/TusinSetData.c:
+    complete
     .text       start:0x02088c94 end:0x0208a884
     .rodata     start:0x02098a60 end:0x02098acc
     .data       start:0x02099bfc end:0x02099c40

@@ -579,8 +579,8 @@ Tusin_beltU_Anim kind:data(any) addr:0x02098960 local
 OvlProc_TusinSet kind:data(any) addr:0x0209898c local
 TusinSet_SlotPositions kind:data(any) addr:0x02098998
 TusinSet_BinIdentifiers kind:data(any) addr:0x020989d8
-data_ov045_02098a60 kind:data(any) addr:0x02098a60
-data_ov045_02098aba kind:data(any) addr:0x02098aba
+@2218 kind:data(any) addr:0x02098a60 local
+@2164 kind:data(any) addr:0x02098aba local
 Tsk_TusinSet_textScr kind:data(any) addr:0x02098acc local
 @1644 kind:data(any) addr:0x02098ad8 local
 @1568 kind:data(any) addr:0x02098ae8 local
@@ -774,11 +774,11 @@ data_ov045_02099b88 kind:data(any) addr:0x02099b88
 data_ov045_02099ba4 kind:data(any) addr:0x02099ba4
 data_ov045_02099bc0 kind:data(any) addr:0x02099bc0
 data_ov045_02099bdc kind:data(any) addr:0x02099bdc
-data_ov045_02099bfc kind:data(any) addr:0x02099bfc
-data_ov045_02099c0c kind:data(any) addr:0x02099c0c
-data_ov045_02099c18 kind:data(any) addr:0x02099c18
-data_ov045_02099c24 kind:data(any) addr:0x02099c24
-data_ov045_02099c30 kind:data(any) addr:0x02099c30
+@2710 kind:data(any) addr:0x02099bfc local
+@2927 kind:data(any) addr:0x02099c0c local
+@2928 kind:data(any) addr:0x02099c18 local
+@2929 kind:data(any) addr:0x02099c24 local
+@2930 kind:data(any) addr:0x02099c30 local
 @1562 kind:data(any) addr:0x02099c40 local
 @1499 kind:data(any) addr:0x02099c58 local
 @1436 kind:data(any) addr:0x02099c6c local
