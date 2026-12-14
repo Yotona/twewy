@@ -136,7 +136,7 @@ typedef struct MainData {
     /* 0x1D98 */ u8             unk_1D98[41];
     /* 0x1DC1 */ char           unk_1DC1[1];
     /* 0x1DC2 */ EquippedPin    pinLayouts[4][6];
-    /* 0x1EB2 */ u8             unk_1EB2[280];
+    /* 0x1EB2 */ ThreadFlags    threadFlags[280];
     /* 0x1FCA */ u16            unk_1FCA;
     /* 0x1FCC */ UnkSmallStruct unk_1FCC[96];
     /* 0x214C */ u32            bestDefeatTimes[96];

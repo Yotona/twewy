@@ -55,6 +55,20 @@ typedef struct {
     /* 0x31 */ char unk_31[0x34 - 0x31];
 } RawPinData;                  // Size: 0x34
 
+// A pin's Tin Pin Slammer stats
+typedef struct {
+    /* 0x00 */ u8   whammyStinger;
+    /* 0x01 */ u8   whammyBomber;
+    /* 0x02 */ u8   whammyHammer;
+    /* 0x03 */ u8   whammyHand;
+    /* 0x04 */ u8   weight;   // 0-based
+    /* 0x05 */ char unk_05[0x06 - 0x05];
+    /* 0x06 */ s16  spin;     // shown divided by 409
+    /* 0x08 */ char unk_08[0x18 - 0x08];
+    /* 0x18 */ u16  koLength; // frames
+    /* 0x1A */ char unk_1A[0x1C - 0x1A];
+} RawPinParmData;             // Size: 0x1C
+
 typedef struct {
     /* 0x00 */ u16      pinID;
     /* 0x02 */ u16      battlePP;

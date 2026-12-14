@@ -1,7 +1,5 @@
 #include "Interface/Screen/Shop.h"
 
-extern void func_ov043_020af42c(Sprite* sprite, s16 frame);
-
 typedef struct {
     /* 0x000 */ Sprite      sprites[8];
     /* 0x200 */ BOOL        visible[8];
@@ -44,7 +42,7 @@ static const SpriteAnimation data_ov043_020ca39c = {
     .frameInfoCallback = func_ov043_020b2e70,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1d8,
+    .binIden           = &Shop_BinIdentifiers[8],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -61,41 +59,41 @@ static const SpriteAnimation data_ov043_020ca39c = {
 void func_ov043_020b2b48(Shop_nameD* name) {
     ShopObject* shop = name->shop;
 
-    u16 state = shop->unk_738[shop->unk_848]->unk_04;
+    u16 state = shop->visibleSlots[shop->selectedSlot]->category;
 
     if (state == 0) {
         if (shop->unk_854 == 0) {
-            func_ov043_020af42c(&name->sprites[4], 15);
-            func_ov043_020af42c(&name->sprites[6], 16);
-            func_ov043_020af42c(&name->sprites[7], 17);
+            Shop_SetSpriteFrame(&name->sprites[4], 15);
+            Shop_SetSpriteFrame(&name->sprites[6], 16);
+            Shop_SetSpriteFrame(&name->sprites[7], 17);
             name->visible[2] = FALSE;
             name->visible[4] = TRUE;
             name->visible[5] = FALSE;
             name->visible[6] = TRUE;
             name->visible[7] = TRUE;
         } else if (shop->unk_854 == 1) {
-            func_ov043_020af42c(&name->sprites[2], 5);
+            Shop_SetSpriteFrame(&name->sprites[2], 5);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
             name->visible[6] = FALSE;
             name->visible[7] = FALSE;
         } else if (shop->unk_854 == 2) {
-            func_ov043_020af42c(&name->sprites[2], 6);
+            Shop_SetSpriteFrame(&name->sprites[2], 6);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
             name->visible[6] = FALSE;
             name->visible[7] = FALSE;
         } else if (shop->unk_854 == 3) {
-            func_ov043_020af42c(&name->sprites[2], 9);
+            Shop_SetSpriteFrame(&name->sprites[2], 9);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
             name->visible[6] = FALSE;
             name->visible[7] = FALSE;
         } else {
-            func_ov043_020af42c(&name->sprites[2], 10);
+            Shop_SetSpriteFrame(&name->sprites[2], 10);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
@@ -104,31 +102,31 @@ void func_ov043_020b2b48(Shop_nameD* name) {
         }
     } else if (state == 1) {
         if (shop->unk_854 == 0) {
-            func_ov043_020af42c(&name->sprites[4], 64);
-            func_ov043_020af42c(&name->sprites[5], 12);
-            func_ov043_020af42c(&name->sprites[6], 13);
-            func_ov043_020af42c(&name->sprites[7], 14);
+            Shop_SetSpriteFrame(&name->sprites[4], 64);
+            Shop_SetSpriteFrame(&name->sprites[5], 12);
+            Shop_SetSpriteFrame(&name->sprites[6], 13);
+            Shop_SetSpriteFrame(&name->sprites[7], 14);
             name->visible[2] = FALSE;
             name->visible[4] = TRUE;
             name->visible[5] = TRUE;
             name->visible[6] = TRUE;
             name->visible[7] = TRUE;
         } else if (shop->unk_854 == 1) {
-            func_ov043_020af42c(&name->sprites[2], 4);
+            Shop_SetSpriteFrame(&name->sprites[2], 4);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
             name->visible[6] = FALSE;
             name->visible[7] = FALSE;
         } else if (shop->unk_854 == 2) {
-            func_ov043_020af42c(&name->sprites[2], 8);
+            Shop_SetSpriteFrame(&name->sprites[2], 8);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
             name->visible[6] = FALSE;
             name->visible[7] = FALSE;
         } else {
-            func_ov043_020af42c(&name->sprites[2], 10);
+            Shop_SetSpriteFrame(&name->sprites[2], 10);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
@@ -137,21 +135,21 @@ void func_ov043_020b2b48(Shop_nameD* name) {
         }
     } else if (state == 2) {
         if (shop->unk_854 == 0) {
-            func_ov043_020af42c(&name->sprites[2], 4);
+            Shop_SetSpriteFrame(&name->sprites[2], 4);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
             name->visible[6] = FALSE;
             name->visible[7] = FALSE;
         } else if (shop->unk_854 == 1) {
-            func_ov043_020af42c(&name->sprites[2], 7);
+            Shop_SetSpriteFrame(&name->sprites[2], 7);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
             name->visible[6] = FALSE;
             name->visible[7] = FALSE;
         } else {
-            func_ov043_020af42c(&name->sprites[2], 0xA);
+            Shop_SetSpriteFrame(&name->sprites[2], 0xA);
             name->visible[2] = TRUE;
             name->visible[4] = FALSE;
             name->visible[5] = FALSE;
@@ -159,14 +157,14 @@ void func_ov043_020b2b48(Shop_nameD* name) {
             name->visible[7] = FALSE;
         }
     } else if (shop->unk_854 == 0) {
-        func_ov043_020af42c(&name->sprites[2], 4);
+        Shop_SetSpriteFrame(&name->sprites[2], 4);
         name->visible[2] = TRUE;
         name->visible[4] = FALSE;
         name->visible[5] = FALSE;
         name->visible[6] = FALSE;
         name->visible[7] = FALSE;
     } else {
-        func_ov043_020af42c(&name->sprites[2], 0xA);
+        Shop_SetSpriteFrame(&name->sprites[2], 0xA);
         name->visible[2] = TRUE;
         name->visible[4] = FALSE;
         name->visible[5] = FALSE;
@@ -186,7 +184,7 @@ void func_ov043_020b2f0c(Shop_nameD* name, Sprite* sprites, Shop_nameD_Args* arg
     SpriteAnimation anim          = data_ov043_020ca39c;
     s16             frameIndex[8] = {1, 1, 4, 1, 1, 1, 1, 1};
 
-    u16 state = shop->unk_738[shop->unk_848]->unk_04;
+    u16 state = shop->visibleSlots[shop->selectedSlot]->category;
 
     anim.dataType = args->dataType;
 

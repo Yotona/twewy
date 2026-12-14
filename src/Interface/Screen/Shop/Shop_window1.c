@@ -20,8 +20,6 @@ typedef struct {
     /* 0x8 */ char        unk_8[4];
 } Shop_window1_Args;
 
-extern void func_ov043_020af42c(Sprite* sprite, s16 frame);
-
 SpriteFrameInfo* Shop_window1_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 void             Shop_window1_Load(Shop_window1* arg0, Sprite* arg1, Shop_window1_Args* arg2);
 void             func_ov043_020ba2f0(Shop_window1* arg0);
@@ -55,7 +53,7 @@ static const SpriteAnimation data_ov043_020caa64 = {
     .frameInfoCallback = Shop_window1_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1c0,
+    .binIden           = &Shop_BinIdentifiers[5],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -112,10 +110,10 @@ void func_ov043_020ba33c(Shop_window1* window) {
         SysFont_SetHAlign(&window->fonts[i], 0, 224);
     }
 
-    u16          itemID    = shop->slots[shop->unk_848].itemID;
+    u16          itemID    = shop->slots[shop->selectedSlot].itemID;
     u16          itemIndex = Inventory_GetCategorizedIndex(itemID);
     ItemCategory category  = Inventory_GetCategory(itemID);
-    u32          itemCost  = shop->slots[shop->unk_848].cost;
+    u32          itemCost  = shop->slots[shop->selectedSlot].cost;
     s32          msgBase;
 
     if (category == ITEM_CATEGORY_PIN) {
@@ -130,7 +128,7 @@ void func_ov043_020ba33c(Shop_window1* window) {
 
     SysFont_SetMsg(&window->fonts[0], msgBase + itemIndex);
 
-    if (shop->slots[shop->unk_848].unk_10 == 0) {
+    if (shop->slots[shop->selectedSlot].isQuest == FALSE) {
         SysCode* fmt;
 
 #ifdef REGION_USA
@@ -212,15 +210,15 @@ s32 Shop_window1_Update(TaskPool* arg0, Task* arg1, void* arg2) {
     ShopObject*   shop   = window->shop;
 
     for (u16 i = 0; i < 2; i++) {
-        if (shop->unk_864[i] == 1) {
-            func_ov043_020af42c(&window->sprites[i + 1], (s16)(i * 2 + 3));
-            if (shop->unk_839 != 0) {
-                shop->unk_839--;
+        if (shop->confirmButtons[i] == 1) {
+            Shop_SetSpriteFrame(&window->sprites[i + 1], (s16)(i * 2 + 3));
+            if (shop->buttonTimer != 0) {
+                shop->buttonTimer--;
             } else {
-                shop->unk_864[i] = 0;
+                shop->confirmButtons[i] = 0;
             }
         } else {
-            func_ov043_020af42c(&window->sprites[i + 1], (s16)(i * 2 + 2));
+            Shop_SetSpriteFrame(&window->sprites[i + 1], (s16)(i * 2 + 2));
         }
     }
 

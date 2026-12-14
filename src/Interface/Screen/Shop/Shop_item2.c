@@ -24,17 +24,8 @@ typedef struct {
     /* 0x0E */ u16         arg_0E;
 } Shop_item2_Args; // Size: 0x10
 
-extern void func_ov043_020af42c(Sprite* sprite, s16 frame);
-extern void func_ov043_020af4c4(RawPinData* pinData, u16 categorizedIndex);
-extern void func_ov043_020af4f0(RawItemData* itemData, u16 categorizedIndex);
-extern void func_ov043_020af51c(RawFoodData* foodData, u16 categorizedIndex);
-extern void func_ov043_020af548(RawTreasureData* treasureData, u16 categorizedIndex);
-
 static SpriteFrameInfo* Shop_item2_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              Shop_item2_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
-
-extern BinIdentifier data_ov043_020ca198[];
-extern BinIdentifier data_ov043_020ca258;
 
 static const TaskHandle Tsk_Shop_item2 = {"Tsk_Shop_item2", Shop_item2_RunTask, sizeof(Shop_item2)};
 
@@ -52,7 +43,7 @@ static const SpriteAnimation data_ov043_020ca690 = {
     .frameInfoCallback = Shop_item2_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca258,
+    .binIden           = &Shop_BinIdentifiers[24],
     .unk_18            = 2,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -71,7 +62,7 @@ static SpriteFrameInfo* Shop_item2_GetFrameInfo(Sprite* sprite, s32 arg, s32 mod
 
 void func_ov043_020b6e80(Shop_item2* item, Sprite* sprite, Shop_item2_Args* args, s32 resourceIndex, u16 packIndex) {
     s32            dataType = args->dataType;
-    BinIdentifier* binIden  = &data_ov043_020ca198[resourceIndex];
+    BinIdentifier* binIden  = &Shop_BinIdentifiers[resourceIndex];
 
     Data* data;
     if (BinMgr_FindById((s32)binIden) == NULL) {
@@ -113,7 +104,7 @@ void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* args) {
     SpriteAnimation anim = data_ov043_020ca690;
 
     anim.dataType  = args->dataType;
-    anim.binIden   = &data_ov043_020ca1b0;
+    anim.binIden   = &Shop_BinIdentifiers[3];
     anim.unk_18    = 0;
     anim.packIndex = 1;
     anim.animIndex = 66;
@@ -129,7 +120,7 @@ void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* args) {
         item->visible[1] = TRUE;
         item->visible[2] = TRUE;
 
-        anim.binIden   = &data_ov043_020ca258;
+        anim.binIden   = &Shop_BinIdentifiers[24];
         anim.unk_18    = 2;
         anim.packIndex = 2;
         anim.animIndex = 1;
@@ -145,7 +136,7 @@ void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* args) {
         item->visible[1] = TRUE;
         item->visible[2] = FALSE;
 
-        anim.binIden   = &data_ov043_020ca258;
+        anim.binIden   = &Shop_BinIdentifiers[24];
         anim.unk_18    = 2;
         anim.packIndex = 2;
         anim.animIndex = 1;
@@ -158,7 +149,7 @@ void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* args) {
         func_ov043_020b6e80(item, &sprites[1], args, 12, args->iconPackIndex + 1);
     }
 
-    anim.binIden   = &data_ov043_020ca1b0;
+    anim.binIden   = &Shop_BinIdentifiers[3];
     anim.unk_18    = 0;
     anim.packIndex = 1;
     anim.animIndex = 0x46;
@@ -198,7 +189,7 @@ static s32 Shop_item2_Update(TaskPool* pool, Task* task, void* args) {
                         item->animState = 1;
                     } else {
                         item->visible[0] = TRUE;
-                        func_ov043_020af42c(&item->sprites[0], 0x41);
+                        Shop_SetSpriteFrame(&item->sprites[0], 0x41);
                         item->animState = 2;
                     }
                 }
@@ -212,7 +203,7 @@ static s32 Shop_item2_Update(TaskPool* pool, Task* task, void* args) {
             if (item->animTimer != 0) {
                 item->animTimer--;
             } else {
-                func_ov043_020af42c(&item->sprites[0], 0x42);
+                Shop_SetSpriteFrame(&item->sprites[0], 0x42);
                 item->animState = 1;
             }
             break;
@@ -273,28 +264,28 @@ s32 Shop_item2_CreateTask(TaskPool* pool, s32 dataType, u16 itemID, s16 arg3, Sh
     switch (args.category) {
         case ITEM_CATEGORY_PIN: {
             RawPinData pinData;
-            func_ov043_020af4c4(&pinData, args.categorizedIndex);
+            Shop_LoadPinEntry(&pinData, args.categorizedIndex);
             args.iconPackIndex = pinData.iconIndex;
             break;
         }
 
         case ITEM_CATEGORY_THREAD: {
             RawItemData itemData;
-            func_ov043_020af4f0(&itemData, args.categorizedIndex);
+            Shop_LoadItemEntry(&itemData, args.categorizedIndex);
             args.iconPackIndex = itemData.unk_00;
             break;
         }
 
         case ITEM_CATEGORY_FOOD: {
             RawFoodData foodData;
-            func_ov043_020af51c(&foodData, args.categorizedIndex);
+            Shop_LoadFoodEntry(&foodData, args.categorizedIndex);
             args.iconPackIndex = foodData.unk_00;
             break;
         }
 
         case ITEM_CATEGORY_SWAG: {
             RawTreasureData treasureData;
-            func_ov043_020af548(&treasureData, args.categorizedIndex);
+            Shop_LoadTreasureEntry(&treasureData, args.categorizedIndex);
             args.iconPackIndex = treasureData.unk_00;
             break;
         }

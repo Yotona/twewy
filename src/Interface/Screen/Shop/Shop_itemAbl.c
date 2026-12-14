@@ -34,7 +34,7 @@ static const SpriteAnimation Shop_itemAbl_Anim = {
     .frameInfoCallback = Shop_itemAbl_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -70,7 +70,7 @@ static void Shop_itemAbl_Load(Shop_itemAbl* abl, Sprite* sprites, Shop_itemAbl_A
     anim.animIndex = 0x10;
     _Sprite_Load(&sprites[1], &anim);
 
-    if (shop->unk_738[abl->itemIndex]->unk_20 == 1) {
+    if (shop->visibleSlots[abl->itemIndex]->abilityRevealed == TRUE) {
         abl->visible[0] = TRUE;
     } else {
         abl->visible[0] = FALSE;
@@ -89,7 +89,7 @@ static s32 Shop_itemAbl_Init(TaskPool* arg0, Task* arg1, void* arg2) {
 static s32 Shop_itemAbl_Update(TaskPool* arg0, Task* arg1, void* arg2) {
     Shop_itemAbl* itemAbl = arg1->data;
 
-    if (itemAbl->shop->unk_738[itemAbl->itemIndex]->unk_20 == 1) {
+    if (itemAbl->shop->visibleSlots[itemAbl->itemIndex]->abilityRevealed == TRUE) {
         itemAbl->visible[0] = TRUE;
     } else {
         itemAbl->visible[0] = FALSE;
@@ -132,7 +132,7 @@ static s32 Shop_itemAbl_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3
     return stages.iter[arg3](arg0, arg1, arg2);
 }
 
-s32 Shop_itemAbl_CreateTask(TaskPool* pool, s32 dataType, s16 itemIndex, ShopObject* shop) {
+s32 Shop_itemAbl_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop) {
     Shop_itemAbl_Args args;
 
     args.dataType  = dataType;

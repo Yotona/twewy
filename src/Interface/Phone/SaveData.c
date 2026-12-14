@@ -102,10 +102,10 @@ void Save_LoadFromSave(SaveMenuObject* save) {
         if (index == 0xFFFF) {
             save->threads[i].abilityUnlocked = 0;
         } else {
-            save->threads[i].abilityUnlocked = (u32)(((u8*)gSaveData.unk_1EB2)[index] << 0x1F) >> 0x1F;
+            save->threads[i].abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
         }
 #else
-        save->threads[i].abilityUnlocked = (u32)(((u8*)gSaveData.unk_1EB2)[index] << 0x1F) >> 0x1F;
+        save->threads[i].abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
 #endif
     }
 
@@ -126,10 +126,10 @@ void Save_LoadFromSave(SaveMenuObject* save) {
                 if (index == 0xFFFF) {
                     save->threads[4 + j * 4 + i].abilityUnlocked = 0;
                 } else {
-                    save->threads[4 + j * 4 + i].abilityUnlocked = (u32)(((u8*)gSaveData.unk_1EB2)[index] << 0x1F) >> 0x1F;
+                    save->threads[4 + j * 4 + i].abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
                 }
 #else
-                save->threads[4 + j * 4 + i].abilityUnlocked = (u32)(((u8*)gSaveData.unk_1EB2)[index] << 0x1F) >> 0x1F;
+                save->threads[4 + j * 4 + i].abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
 #endif
             }
         }

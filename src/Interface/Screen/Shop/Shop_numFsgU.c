@@ -81,6 +81,6 @@ s32 Shop_numFsgU_CreateTask(TaskPool* arg0, s32 arg1, ShopObject* shop) {
     Shop_numFsgU_Args args;
     args.unk_0 = arg1;
     args.shop  = shop;
-    args.unk_8 = shop->unk_788;
+    args.unk_8 = shop->friendshipPermille;
     return EasyTask_CreateTask(arg0, &Tsk_Shop_numFsgU, NULL, 0, NULL, &args);
 }

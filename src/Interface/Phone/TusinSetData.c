@@ -186,8 +186,7 @@ void TusinSet_SortInventory(TusinSetObject* tusinSet) {
     Mem_Free(&gDebugHeap, buffer);
 }
 
-// Nonmatching: register rotation around the hoisted ability-flag table base (the (u8*) cast is what makes mwcc
-// load gSaveData+0x1EB2 as its own constant, as the target does)
+// Nonmatching: JP register rotation around the hoisted ability-flag table base
 void TusinSet_LoadFromSave(TusinSetObject* tusinSet) {
     RawPinData*      pinData;
     RawItemData*     itemData;
@@ -222,10 +221,10 @@ void TusinSet_LoadFromSave(TusinSetObject* tusinSet) {
         if (index == 0xFFFF) {
             tusinSet->threads[i].abilityUnlocked = 0;
         } else {
-            tusinSet->threads[i].abilityUnlocked = (u32)(((u8*)gSaveData.unk_1EB2)[index] << 0x1F) >> 0x1F;
+            tusinSet->threads[i].abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
         }
 #else
-        tusinSet->threads[i].abilityUnlocked = (u32)(((u8*)gSaveData.unk_1EB2)[index] << 0x1F) >> 0x1F;
+        tusinSet->threads[i].abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
 #endif
     }
 
@@ -246,10 +245,10 @@ void TusinSet_LoadFromSave(TusinSetObject* tusinSet) {
                 if (index == 0xFFFF) {
                     tusinSet->threads[4 + j * 4 + i].abilityUnlocked = 0;
                 } else {
-                    tusinSet->threads[4 + j * 4 + i].abilityUnlocked = (u32)(((u8*)gSaveData.unk_1EB2)[index] << 0x1F) >> 0x1F;
+                    tusinSet->threads[4 + j * 4 + i].abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
                 }
 #else
-                tusinSet->threads[4 + j * 4 + i].abilityUnlocked = (u32)(((u8*)gSaveData.unk_1EB2)[index] << 0x1F) >> 0x1F;
+                tusinSet->threads[4 + j * 4 + i].abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
 #endif
             }
         }

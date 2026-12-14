@@ -37,7 +37,7 @@ static const SpriteAnimation data_ov043_020ca9a8 = {
     .frameInfoCallback = Shop_brdLogo_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca208,
+    .binIden           = &Shop_BinIdentifiers[14],
     .unk_18            = 2,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -56,7 +56,7 @@ static SpriteFrameInfo* Shop_brdLogo_GetFrameInfo(Sprite* sprite, s32 arg, s32 m
 
 BOOL Shop_brdLogo_ShouldRender(Shop_brdLogo* brdLogo) {
     ShopObject* shop   = brdLogo->shop;
-    u16         itemId = *((u16*)((u8*)shop + shop->unk_848 * 0x2C + 6));
+    u16         itemId = *((u16*)((u8*)shop + shop->selectedSlot * 0x2C + 6));
 
     if ((u32)(u8)itemId <= 0xC && shop->unk_854 == 0) {
         return TRUE;
@@ -70,7 +70,7 @@ void Shop_brdLogo_Load(Shop_brdLogo* brdLogo, Sprite* sprite, Shop_brdLogo_Args*
     SpriteAnimation anim = data_ov043_020ca9a8;
     anim.dataType        = args->dataType;
 
-    u8 itemId = *((u16*)((u8*)shop + shop->unk_848 * 0x2C + 6));
+    u8 itemId = *((u16*)((u8*)shop + shop->selectedSlot * 0x2C + 6));
     if (itemId <= 12) {
         anim.packIndex = itemId + 1;
 

@@ -36,7 +36,7 @@ static const SpriteAnimation Shop_itemPlate_Anim = {
     .frameInfoCallback = Shop_itemPlate_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -118,15 +118,15 @@ static s32 Shop_itemPlate_RunTask(TaskPool* pool, Task* task, void* args, s32 st
     return stages.iter[stage](pool, task, args);
 }
 
-s32 Shop_itemPlate_CreateTask(TaskPool* pool, s32 dataType, s16 itemIndex, ShopObject* shop) {
+s32 Shop_itemPlate_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop) {
     Shop_itemPlate_Args args;
 
     args.dataType  = dataType;
     args.shop      = shop;
     args.itemIndex = itemIndex;
-    args.itemFrame = shop->unk_738[itemIndex]->unk_00;
-    args.unk_0C    = shop->unk_738[itemIndex]->unk_0C;
-    args.unk_10    = shop->unk_738[itemIndex]->unk_10;
+    args.itemFrame = shop->visibleSlots[itemIndex]->itemID;
+    args.unk_0C    = shop->visibleSlots[itemIndex]->repeatable;
+    args.unk_10    = shop->visibleSlots[itemIndex]->isQuest;
 
     return EasyTask_CreateTask(pool, &Tsk_Shop_itemPlate, NULL, 0, NULL, &args);
 }

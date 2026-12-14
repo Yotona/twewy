@@ -35,7 +35,7 @@ static const SpriteAnimation data_ov043_020ca768 = {
     .frameInfoCallback = Shop_itemPrice_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -174,16 +174,16 @@ static s32 Shop_itemPrice_RunTask(TaskPool* pool, Task* task, void* args, s32 st
 }
 
 // Nonmatching
-s32 Shop_itemPrice_CreateTask(TaskPool* arg0, s32 dataType, s16 arg2, ShopObject* shop) {
+s32 Shop_itemPrice_CreateTask(TaskPool* arg0, s32 dataType, u16 arg2, ShopObject* shop) {
     Shop_itemPrice_Args args;
 
     args.dataType = dataType;
     args.shop     = shop;
 
     args.unk_08 = shop->slots[arg2].cost;
-    args.unk_0A = shop->unk_738[arg2]->unk_00;
-    args.unk_0C = shop->unk_738[arg2]->unk_08;
-    args.unk_10 = shop->unk_738[arg2]->unk_0C;
-    args.unk_14 = shop->unk_738[arg2]->unk_10;
+    args.unk_0A = shop->visibleSlots[arg2]->itemID;
+    args.unk_0C = shop->visibleSlots[arg2]->cost;
+    args.unk_10 = shop->visibleSlots[arg2]->repeatable;
+    args.unk_14 = shop->visibleSlots[arg2]->isQuest;
     return EasyTask_CreateTask(arg0, &Tsk_Shop_itemPrice, NULL, 0, NULL, &args);
 }

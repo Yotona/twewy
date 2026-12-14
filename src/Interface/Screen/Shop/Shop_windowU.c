@@ -40,7 +40,7 @@ static const SpriteAnimation Shop_windowU_Anim = {
     .frameInfoCallback = Shop_windowU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1e0,
+    .binIden           = &Shop_BinIdentifiers[9],
     .unk_18            = 2,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -95,7 +95,7 @@ static void Shop_windowU_Load(Shop_windowU* window, Sprite* sprite, Shop_windowU
 
     Sprite_UpdateAndCheck(sprite);
 
-    window->unk_10C = DatMgr_LoadPackEntry(windowArgs->dataType, NULL, 0, &data_ov043_020ca1e0, 23, 0);
+    window->unk_10C = DatMgr_LoadPackEntry(windowArgs->dataType, NULL, 0, &Shop_BinIdentifiers[9], 23, 0);
     window->unk_110 = Data_GetPackEntryData(window->unk_10C, 1);
     window->unk_114 = PaletteMgr_AcquireContiguous(g_PaletteManagers[DISPLAY_SUB], window->unk_110, 5, 1);
 }
@@ -160,7 +160,7 @@ static s32 Shop_windowU_RunTask(TaskPool* pool, Task* task, void* args, s32 stag
     return stages.iter[stage](pool, task, args);
 }
 
-s32 Shop_windowU_CreateTask(TaskPool* pool, s32 dataType, s16 msgIndex, ShopObject* shop) {
+s32 Shop_windowU_CreateTask(TaskPool* pool, s32 dataType, u16 msgIndex, ShopObject* shop) {
     Shop_windowU_Args args;
     args.dataType = dataType;
     args.msgIndex = msgIndex;

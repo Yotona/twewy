@@ -31,7 +31,7 @@ static const SpriteAnimation data_ov043_020cad38 = {
     .frameInfoCallback = Shop_boardU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca200,
+    .binIden           = &Shop_BinIdentifiers[13],
     .unk_18            = 2,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -69,15 +69,15 @@ static void Shop_boardU_Load(Shop_boardU* board, Sprite* sprite, Shop_boardU_Arg
         ItemCategory category = Inventory_GetCategory(args->unk_8);
         if (category == ITEM_CATEGORY_THREAD) {
             RawItemData itemData;
-            func_ov043_020af4f0(&itemData, Inventory_GetCategorizedIndex(args->unk_8));
+            Shop_LoadItemEntry(&itemData, Inventory_GetCategorizedIndex(args->unk_8));
             val = itemData.unk_00;
         } else if (category == ITEM_CATEGORY_FOOD) {
             RawFoodData foodData;
-            func_ov043_020af51c(&foodData, Inventory_GetCategorizedIndex(args->unk_8));
+            Shop_LoadFoodEntry(&foodData, Inventory_GetCategorizedIndex(args->unk_8));
             val = foodData.unk_00;
         } else {
             RawTreasureData treasureData;
-            func_ov043_020af548(&treasureData, Inventory_GetCategorizedIndex(args->unk_8));
+            Shop_LoadTreasureEntry(&treasureData, Inventory_GetCategorizedIndex(args->unk_8));
             val = treasureData.unk_00;
         }
         board->visible = TRUE;

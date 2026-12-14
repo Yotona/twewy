@@ -96,7 +96,7 @@ extern void ProcessOverlay_MenuTop(void* state);
 extern void ProcessOverlay_MenuBadge(void* state);
 extern void func_ov043_0209bce4(void* state);
 extern void ProcessOverlay_MenuEquip(void* state);
-extern void func_ov043_020aeee0(void* state);
+extern void ProcessOverlay_Shop(void* state);
 extern void func_ov043_020bd414(void* state);
 extern void func_ov043_020c04f0(void* state);
 extern void func_ov043_020c6644(void* state);
@@ -133,7 +133,7 @@ const DebugLauncherOption Options_Takami[14] = {
     // "Feature: Result", "Description: Result screen after battle"
     {6,         "機能\:リザルト", "説明:バトル終了後のリザルト画面",                  44,    ProcessOverlay_Result},
     // "Feature: Shop", "Description: Shop screen"
-    {7,         "機能\:ショップ",               "説明:ショップ画面",                  43,      func_ov043_020aeee0},
+    {7,         "機能\:ショップ",               "説明:ショップ画面",                  43,      ProcessOverlay_Shop},
     // "Feature: Department Store", "Description: Department store screen"
     {8,         "機能\:デパート",               "説明:デパート画面",                  43,      func_ov043_020bd414},
     // "Feature: Save", "Description: Save screen"

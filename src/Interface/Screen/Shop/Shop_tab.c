@@ -16,9 +16,6 @@ typedef struct {
     /* 0x04 */ ShopObject* unk_04;
 } Shop_tab_Args;
 
-extern void func_ov043_020af42c(Sprite* sprite, s16 frame);
-extern u32  func_ov043_020b1830(s16 arg0, s16 arg1);
-
 SpriteFrameInfo* func_ov043_020b4bc8(Sprite* sprite, s32 arg, s32 mode);
 s32              func_ov043_020b4e50(TaskPool* arg0, Task* arg1, void* arg2);
 s32              func_ov043_020b4e70(TaskPool* arg0, Task* arg1, void* arg2);
@@ -53,7 +50,7 @@ static const SpriteAnimation data_ov043_020ca5c8 = {
     .frameInfoCallback = func_ov043_020b4bc8,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b0,
+    .binIden           = &Shop_BinIdentifiers[3],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -99,7 +96,7 @@ void func_ov043_020b4af8(ShopObject* arg0, u32 arg1, u16 arg2) {
             break;
     }
 
-    func_ov043_020b28d4(&arg0->resources[7], arg0->resources[7].data, DISPLAY_MAIN, 3, arg1 + 2);
+    Shop_ReloadBgScreen(&arg0->resources[7], arg0->resources[7].data, DISPLAY_MAIN, 3, arg1 + 2);
 }
 
 // Nonmatching
@@ -141,7 +138,7 @@ void func_ov043_020b4c64(Shop_tab* arg0, Sprite* arg1, Shop_tab_Args* arg2) {
 
     anim.dataType = arg2->unk_00;
 
-    currentTab  = sp0->unk_848;
+    currentTab  = sp0->selectedSlot;
     tabEntry    = (const u8*)sp0 + (currentTab * 0x2C);
     canUseFifth = *(s32*)(tabEntry + 0x10);
 
@@ -174,7 +171,7 @@ void func_ov043_020b4c64(Shop_tab* arg0, Sprite* arg1, Shop_tab_Args* arg2) {
         }
     }
 
-    arg0->unk_158 = sp0->unk_848;
+    arg0->unk_158 = sp0->selectedSlot;
 }
 
 s32 func_ov043_020b4e50(TaskPool* arg0, Task* arg1, void* arg2) {
@@ -191,14 +188,14 @@ s32 func_ov043_020b4e70(TaskPool* pool, Task* task, void* args) {
     Shop_tab*   tab     = task->data;
     ShopObject* temp_r5 = tab->shop;
 
-    if (temp_r5->unk_836 != 0) {
+    if (temp_r5->inputLocked != 0) {
         for (s32 var_r4 = 0; var_r4 < 5; var_r4++) {
             Sprite_Update(&tab->unk_000[var_r4]);
         }
         return 1;
     }
 
-    const u8* temp_r0 = (const u8*)temp_r5 + (temp_r5->unk_848 * 0x2C);
+    const u8* temp_r0 = (const u8*)temp_r5 + (temp_r5->selectedSlot * 0x2C);
     u16       temp_r7 = *(u16*)(temp_r0 + 0x04);
     s32       temp_r6 = *(s32*)(temp_r0 + 0x10);
 
@@ -206,18 +203,18 @@ s32 func_ov043_020b4e70(TaskPool* pool, Task* task, void* args) {
         TouchCoord coord;
 
         TouchInput_GetCoord(&coord);
-        u32 temp_r0_2 = func_ov043_020b1830(coord.x, coord.y);
+        u32 temp_r0_2 = Shop_GetTabAtPoint(coord.x, coord.y);
 
         if ((temp_r0_2 != -1) && (func_ov043_020b4b80(temp_r0_2, temp_r7, temp_r6) == 1) && (temp_r0_2 != temp_r5->unk_854)) {
             SndMgr_StartPlayingSE(0x11A);
-            temp_r5->unk_85E = 0;
-            temp_r5->unk_834 |= 0x40;
+            temp_r5->messageType = 0;
+            temp_r5->flags |= 0x40;
             func_ov043_020b4af8(temp_r5, temp_r0_2, temp_r7);
             temp_r5->unk_854 = temp_r0_2;
         }
     }
 
-    if (temp_r5->unk_848 != tab->unk_158) {
+    if (temp_r5->selectedSlot != tab->unk_158) {
         if (data_ov043_020cc920[temp_r7][temp_r5->unk_854] == 0) {
             temp_r5->unk_854 = 0;
         }
@@ -226,15 +223,15 @@ s32 func_ov043_020b4e70(TaskPool* pool, Task* task, void* args) {
             temp_r5->unk_854 = 0;
         }
 
-        temp_r5->unk_85E = 0;
-        temp_r5->unk_834 |= 0x40;
+        temp_r5->messageType = 0;
+        temp_r5->flags |= 0x40;
         func_ov043_020b4af8(temp_r5, temp_r5->unk_854, temp_r7);
     }
 
     const s16* temp_r8 = data_ov043_020cc920[temp_r7];
     s32        var_r10 = 0;
     Sprite*    var_r7  = &tab->unk_000[0];
-    tab->unk_158       = temp_r5->unk_848;
+    tab->unk_158       = temp_r5->selectedSlot;
 
     do {
         if (var_r10 == 4) {
@@ -250,9 +247,9 @@ s32 func_ov043_020b4e70(TaskPool* pool, Task* task, void* args) {
         }
 
         if (var_r10 == temp_r5->unk_854) {
-            func_ov043_020af42c(var_r7, temp_r8[var_r10]);
+            Shop_SetSpriteFrame(var_r7, temp_r8[var_r10]);
         } else {
-            func_ov043_020af42c(var_r7, (s16)(temp_r8[var_r10] + 1));
+            Shop_SetSpriteFrame(var_r7, (s16)(temp_r8[var_r10] + 1));
         }
 
         var_r10 += 1;

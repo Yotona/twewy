@@ -578,7 +578,7 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
             entry->healthBonus     = itemData[index].health;
             entry->count           = 1;
             entry->unk_11          = 0;
-            entry->abilityUnlocked = (u32)(gSaveData.unk_1EB2[index] << 0x1F) >> 0x1F;
+            entry->abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
             entry->brand           = itemData[index].brand;
             entry->unk_14          = itemData[index].unk_04;
             entry->abilityId       = itemData[index].unk_10;
@@ -613,7 +613,7 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
                 entry->healthBonus     = itemData[index].health;
                 entry->count           = 1;
                 entry->unk_11          = 0;
-                entry->abilityUnlocked = (u32)(gSaveData.unk_1EB2[index] << 0x1F) >> 0x1F;
+                entry->abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
                 entry->brand           = itemData[index].brand;
                 entry->unk_14          = itemData[index].unk_04;
                 entry->abilityId       = itemData[index].unk_10;
@@ -716,7 +716,7 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
                     entry->healthBonus     = itemData[index].health;
                     entry->count           = gSaveData.inventoryItems[i].flags.bits.count;
                     entry->unk_11          = gSaveData.inventoryItems[i].flags.bits.unk_04;
-                    entry->abilityUnlocked = (u32)(gSaveData.unk_1EB2[index] << 0x1F) >> 0x1F;
+                    entry->abilityUnlocked = gSaveData.threadFlags[index].abilityRevealed;
                     entry->brand           = itemData[index].brand;
                     entry->unk_14          = itemData[index].unk_04;
                     entry->abilityId       = itemData[index].unk_10;

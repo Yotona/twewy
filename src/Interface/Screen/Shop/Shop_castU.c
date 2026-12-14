@@ -1,7 +1,5 @@
 #include "Interface/Screen/Shop.h"
 
-extern void func_ov043_020af478(void*, s16);
-
 typedef struct {
     /* 0x00 */ Sprite      sprite;
     /* 0x40 */ BOOL        visible;
@@ -34,7 +32,7 @@ static const SpriteAnimation Shop_castU_Anim = {
     .frameInfoCallback = Shop_castU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1e8,
+    .binIden           = &Shop_BinIdentifiers[10],
     .unk_18            = 2,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -62,7 +60,7 @@ static void Shop_castU_Load(Shop_castU* cast, Sprite* sprite, Shop_castU_Args* c
     anim.unk_26    = 3;
     anim.unk_28    = 4;
     anim.animIndex = castArgs->unk_8 + 1;
-    anim.packIndex = shop->unk_776 + 30;
+    anim.packIndex = shop->portraitIndex + 30;
 
     cast->visible = TRUE;
     cast->unk_48  = castArgs->unk_8;
@@ -83,9 +81,9 @@ static s32 Shop_castU_Update(TaskPool* pool, Task* task, void* args) {
     Shop_castU* cast = task->data;
     ShopObject* shop = cast->shop;
 
-    if (cast->unk_48 != shop->unk_7B6) {
-        func_ov043_020af478(cast, shop->unk_7B6 + 1);
-        cast->unk_48 = shop->unk_7B6;
+    if (cast->unk_48 != shop->hasMaxFriendship) {
+        Shop_SetCastSpriteFrame(&cast->sprite, shop->hasMaxFriendship + 1);
+        cast->unk_48 = shop->hasMaxFriendship;
     }
     Sprite_Update(&cast->sprite);
     return 1;
@@ -121,6 +119,6 @@ s32 Shop_castU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) {
     Shop_castU_Args args;
     args.dataType = dataType;
     args.shop     = shop;
-    args.unk_8    = shop->unk_7B6;
+    args.unk_8    = shop->hasMaxFriendship;
     return EasyTask_CreateTask(pool, &Tsk_Shop_castU, NULL, 0, NULL, &args);
 }

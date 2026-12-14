@@ -31,7 +31,7 @@ static const SpriteAnimation data_ov043_020ca960 = {
     .frameInfoCallback = Shop_movShadow_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -55,8 +55,8 @@ static void Shop_movShadow_Load(Shop_movShadow* shadow, Sprite* sprite, Shop_mov
 
     anim.animIndex = 36;
     anim.dataType  = args->dataType;
-    anim.posX      = shop->unk_840 + 4;
-    anim.posY      = shop->unk_842 + 6;
+    anim.posX      = shop->touchX + 4;
+    anim.posY      = shop->touchY + 6;
 
     data_0206a890.unk_0C = 20;
     _Sprite_Load(sprite, &anim);
@@ -76,8 +76,8 @@ static s32 Shop_movShadow_Update(TaskPool* pool, Task* task, void* arg2) {
     Shop_movShadow* shadow = task->data;
     ShopObject*     shop   = shadow->shop;
 
-    shadow->sprite.posX = shop->unk_840 + 4;
-    shadow->sprite.posY = shop->unk_842 + 6;
+    shadow->sprite.posX = shop->touchX + 4;
+    shadow->sprite.posY = shop->touchY + 6;
     Sprite_Update(&shadow->sprite);
     return 1;
 }

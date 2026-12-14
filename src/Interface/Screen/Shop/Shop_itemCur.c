@@ -33,7 +33,7 @@ static const SpriteAnimation Shop_itemCur_Anim = {
     .frameInfoCallback = Shop_itemCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -75,8 +75,8 @@ static s32 Shop_itemCur_Init(TaskPool* pool, Task* task, void* args) {
 
 static s32 Shop_itemCur_Update(TaskPool* pool, Task* task, void* args) {
     Shop_itemCur* itemCur = task->data;
-    u16           start   = itemCur->shop->unk_850;
-    u16           cursor  = itemCur->shop->unk_848;
+    u16           start   = itemCur->shop->scrollTop;
+    u16           cursor  = itemCur->shop->selectedSlot;
 
     if (cursor >= start && cursor < start + 0xC) {
         u16 index = cursor - start;

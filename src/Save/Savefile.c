@@ -187,10 +187,10 @@ static void func_0202254c(void*) {
     // Not yet implemented
 }
 
-// Nonmatching: Incorrect registers used
-static void func_0202255c(u8* arg0) {
+static void func_0202255c(ThreadFlags* flags) {
     for (u16 i = 0; i < 280; i++) {
-        arg0[i] = (u8)(arg0[i] & ~1) & ~2;
+        flags[i].abilityRevealed = 0;
+        flags[i].unk_01          = 0;
     }
 }
 
@@ -266,7 +266,7 @@ void Savefile_ResetAllGameplay(MainData* arg0) {
         }
     }
 
-    func_0202255c(arg0->unk_1EB2);
+    func_0202255c(arg0->threadFlags);
     func_0202258c(&arg0->battleTouchSlots);
     func_020225c4(&arg0->unk_1FCA);
     func_020225ec(arg0->bestDefeatTimes);
@@ -844,7 +844,7 @@ s32 func_02023b7c(u16 itemID) {
     if (itemIdx > 279) {
         return 0;
     }
-    return (((u32)(gSaveData.unk_1EB2[itemIdx] << 0x1F) >> 0x1F) != 0);
+    return gSaveData.threadFlags[itemIdx].abilityRevealed != 0;
 }
 
 s32 func_02023be8(u16 itemID, s32 arg1) {

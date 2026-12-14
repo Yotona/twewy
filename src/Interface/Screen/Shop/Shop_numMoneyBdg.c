@@ -13,8 +13,6 @@ typedef struct {
     /* 0x4 */ ShopObject* shop;
 } Shop_numMoneyBdg_Args;
 
-extern void func_ov043_020af42c(Sprite* sprite, s16 frame);
-
 static SpriteFrameInfo* Shop_numMoneyBdg_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              Shop_numMoneyBdg_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
 
@@ -34,7 +32,7 @@ static const SpriteAnimation Shop_numMoneyBdg_Anim = {
     .frameInfoCallback = Shop_numMoneyBdg_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b0,
+    .binIden           = &Shop_BinIdentifiers[3],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -52,8 +50,8 @@ static void Shop_numMoneyBdg_CalcDigits(Shop_numMoneyBdg* arg0, u32* arg1) {
     u32         temp;
     s32         i;
 
-    if (shop->slots[shop->unk_848].unk_10 == 0) {
-        temp    = shop->slots[shop->unk_848].cost;
+    if (shop->slots[shop->selectedSlot].isQuest == FALSE) {
+        temp    = shop->slots[shop->selectedSlot].cost;
         arg1[0] = temp / 1000000;
         temp %= 1000000;
         arg1[1] = temp / 100000;
@@ -80,9 +78,9 @@ static void Shop_numMoneyBdg_CalcDigits(Shop_numMoneyBdg* arg0, u32* arg1) {
             arg0->unk_2AC--;
         }
 
-        if (shop->slots[shop->unk_848].cost < 1000000) {
+        if (shop->slots[shop->selectedSlot].cost < 1000000) {
             arg0->unk_280[8] = FALSE;
-            if (shop->slots[shop->unk_848].cost < 1000) {
+            if (shop->slots[shop->selectedSlot].cost < 1000) {
                 arg0->unk_280[9] = FALSE;
             }
         }
@@ -102,7 +100,7 @@ static void Shop_numMoneyBdg_UpdateDigits(Shop_numMoneyBdg* arg0) {
 
     Shop_numMoneyBdg_CalcDigits(arg0, digits);
     for (u16 i = 0; i < 7; i++) {
-        func_ov043_020af42c(&arg0->unk_000[i + 1], (s16)(digits[i] + 0x12));
+        Shop_SetSpriteFrame(&arg0->unk_000[i + 1], (s16)(digits[i] + 0x12));
     }
 }
 

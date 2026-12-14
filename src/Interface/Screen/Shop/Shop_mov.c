@@ -33,7 +33,7 @@ static const SpriteAnimation data_ov043_020ca918 = {
     .frameInfoCallback = Shop_mov_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -62,21 +62,21 @@ static void Shop_mov_Load(Shop_mov* mov, Sprite* sprites, Shop_mov_Args* args) {
 
     anim.dataType = args->dataType;
     anim.bits_7_9 = 6;
-    anim.posX     = shop->unk_840;
-    anim.posY     = shop->unk_842;
+    anim.posX     = shop->touchX;
+    anim.posY     = shop->touchY;
 
     if (args->unk_0A == 0) {
         mov->visible[0] = TRUE;
         mov->visible[1] = TRUE;
 
-        anim.binIden   = &data_ov043_020ca1f0;
+        anim.binIden   = &Shop_BinIdentifiers[11];
         anim.unk_18    = 2;
         anim.packIndex = args->unk_0C + 1;
         anim.animIndex = 1;
         anim.unk_22    = 1;
         _Sprite_Load(sprites, &anim);
 
-        anim.binIden   = &data_ov043_020ca1b8;
+        anim.binIden   = &Shop_BinIdentifiers[4];
         anim.unk_18    = 0;
         anim.packIndex = 1;
         anim.animIndex = 0x17;
@@ -86,7 +86,7 @@ static void Shop_mov_Load(Shop_mov* mov, Sprite* sprites, Shop_mov_Args* args) {
         mov->visible[0] = TRUE;
         mov->visible[1] = FALSE;
 
-        anim.binIden   = &data_ov043_020ca1f8;
+        anim.binIden   = &Shop_BinIdentifiers[12];
         anim.unk_18    = 2;
         anim.packIndex = args->unk_0C + 1;
         anim.animIndex = 1;
@@ -112,8 +112,8 @@ static s32 Shop_mov_Update(TaskPool* pool, Task* task, void* args) {
     ShopObject* shop = mov->shop;
 
     for (s32 i = 0; i < 2; i++) {
-        mov->sprites[i].posX = shop->unk_840;
-        mov->sprites[i].posY = shop->unk_842;
+        mov->sprites[i].posX = shop->touchX;
+        mov->sprites[i].posY = shop->touchY;
         Sprite_Update(&mov->sprites[i]);
     }
 
@@ -157,9 +157,9 @@ s32 Shop_mov_CreateTask(TaskPool* arg0, s32 dataType, s32 arg2, ShopObject* shop
 
     args.dataType = dataType;
     args.shop     = shop;
-    args.unk_08   = shop->unk_738[arg2]->unk_00;
-    args.unk_0A   = shop->unk_738[arg2]->unk_04;
-    args.unk_0C   = shop->unk_738[arg2]->unk_02;
+    args.unk_08   = shop->visibleSlots[arg2]->itemID;
+    args.unk_0A   = shop->visibleSlots[arg2]->category;
+    args.unk_0C   = shop->visibleSlots[arg2]->iconIndex;
 
     return EasyTask_CreateTask(arg0, &Tsk_Shop_mov, NULL, 0, NULL, &args);
 }

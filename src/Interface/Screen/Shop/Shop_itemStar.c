@@ -40,7 +40,7 @@ static const SpriteAnimation Shop_itemStar_Anim = {
     .frameInfoCallback = Shop_itemStar_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -71,7 +71,7 @@ static void Shop_itemStar_Load(Shop_itemStar* itemStar, Sprite* sprite, Shop_ite
 
     _Sprite_Load(sprite, &anim);
 
-    Shop_itemStar_ItemInfo* itemInfo = (Shop_itemStar_ItemInfo*)shop->unk_738[itemStar->itemIndex];
+    Shop_itemStar_ItemInfo* itemInfo = (Shop_itemStar_ItemInfo*)shop->visibleSlots[itemStar->itemIndex];
 
     u32 val = itemInfo->unk_14;
     if (itemInfo->unk_10 == 1 && func_02023d88(val) == 1) {
@@ -94,7 +94,7 @@ static s32 Shop_itemStar_Update(TaskPool* pool, Task* task, void* args) {
     Shop_itemStar* itemStar = task->data;
     ShopObject*    shop     = itemStar->shop;
 
-    Shop_itemStar_ItemInfo* itemInfo = (Shop_itemStar_ItemInfo*)shop->unk_738[itemStar->itemIndex];
+    Shop_itemStar_ItemInfo* itemInfo = (Shop_itemStar_ItemInfo*)shop->visibleSlots[itemStar->itemIndex];
 
     u32 val = itemInfo->unk_14;
     if (itemInfo->unk_10 == 1 && func_02023d88(val) == 1) {
@@ -132,7 +132,7 @@ static s32 Shop_itemStar_RunTask(TaskPool* pool, Task* task, void* args, s32 sta
     return stages.iter[stage](pool, task, args);
 }
 
-s32 Shop_itemStar_CreateTask(TaskPool* pool, s32 dataType, s16 itemIndex, ShopObject* shop) {
+s32 Shop_itemStar_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop) {
     Shop_itemStar_Args args;
 
     args.dataType  = dataType;

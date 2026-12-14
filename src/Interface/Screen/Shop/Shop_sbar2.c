@@ -34,7 +34,7 @@ static const SpriteAnimation Shop_sbar2_Anim = {
     .frameInfoCallback = Shop_sbar2_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b0,
+    .binIden           = &Shop_BinIdentifiers[3],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -79,7 +79,7 @@ static s32 Shop_sbar2_Init(TaskPool* arg0, Task* task, void* args) {
     Shop_sbar2* sbar = task->data;
 
     sbar->unk_C4 = shop;
-    sbar->unk_C8 = shop->unk_850;
+    sbar->unk_C8 = shop->scrollTop;
     Shop_sbar2_Load(sbar->unk_00, sbarArgs);
     return 1;
 }

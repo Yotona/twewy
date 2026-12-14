@@ -1,7 +1,5 @@
 #include "Interface/Screen/Shop.h"
 
-extern void func_ov043_020af42c(Sprite* sprite, s16 frame);
-
 typedef struct {
     /* 0x00 */ Sprite      sprites[2];
     /* 0x80 */ BOOL        visible[2];
@@ -33,7 +31,7 @@ static const SpriteAnimation data_ov043_020cab60 = {
     .frameInfoCallback = Shop_numLvU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1d8,
+    .binIden           = &Shop_BinIdentifiers[8],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -47,7 +45,7 @@ static const SpriteAnimation data_ov043_020cab60 = {
 };
 
 static void func_ov043_020bae58(Shop_numLvU* num) {
-    u32 value = num->shop->unk_778;
+    u32 value = num->shop->level;
     u32 digit[2];
     s16 offsetX;
     u16 i;
@@ -72,7 +70,7 @@ static void func_ov043_020bae58(Shop_numLvU* num) {
     for (i = 0; i < 2; i++) {
         num->sprites[i].posX = offsetX + (i * 6 + 31);
         num->sprites[i].posY = 183;
-        func_ov043_020af42c(&num->sprites[i], digit[i] + 10);
+        Shop_SetSpriteFrame(&num->sprites[i], digit[i] + 10);
     }
 }
 
@@ -167,7 +165,7 @@ s32 Shop_numLvU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) {
 
     args.dataType = dataType;
     args.shop     = shop;
-    args.unk_8    = shop->unk_778;
+    args.unk_8    = shop->level;
 
     return EasyTask_CreateTask(pool, &Tsk_Shop_numLvU, NULL, 0, NULL, &args);
 }

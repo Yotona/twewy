@@ -28,7 +28,7 @@ typedef struct {
 typedef struct {
     /* 0x00 */ u16 unk_00;
     /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ u32 unk_04;
     /* 0x08 */ u16 stat;
     /* 0x0A */ s16 statBonus;
     /* 0x0C */ s16 unk_0C;
@@ -42,11 +42,16 @@ typedef struct {
 typedef struct {
     /* 0x00 */ u16  unk_00;
     /* 0x02 */ char unk_02[0x2];
-    /* 0x04 */ s32  unk_04;
+    /* 0x04 */ u32  unk_04;
 } RawTreasureData; // Size: 0x8
 
 typedef struct {
-    /* 0x00 */ char unk_00[0xC];
+    /* 0x00 */ u16 unk_00;
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ u16 unk_04;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u16 unk_08;
+    /* 0x0A */ u16 unk_0A;
 } RawShopData; // Size: 0xC
 
 typedef union {
@@ -58,6 +63,13 @@ typedef union {
     } bits;
     u8 raw;
 } InventoryItemFlags;
+
+// Per-thread save flags, indexed by the thread's categorized index
+typedef struct {
+    u8 abilityRevealed : 1; // a shop clerk has revealed the thread's hidden ability
+    u8 unk_01          : 1;
+    u8 unk_02          : 6;
+} ThreadFlags;
 
 typedef struct {
     /* 0x0 */ u16                itemID;

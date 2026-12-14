@@ -41,8 +41,8 @@ static s32 Shop_fsgGaugeU_Update(TaskPool* pool, Task* task, void* args) {
     Shop_fsgGaugeU* gauge = task->data;
     ShopObject*     shop  = gauge->shop;
 
-    func_ov043_020bbcc8(gauge, 1, shop->unk_788);
-    func_ov043_020bbcc8(gauge, 2, shop->unk_78A);
+    func_ov043_020bbcc8(gauge, 1, shop->friendshipPermille);
+    func_ov043_020bbcc8(gauge, 2, shop->nextLevelPermille);
 
     for (s32 i = 0; i < 3; i++) {
         Sprite_Update(&gauge->sprites[i]);

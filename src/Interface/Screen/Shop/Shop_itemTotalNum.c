@@ -34,7 +34,7 @@ static const SpriteAnimation Shop_itemTotalNum_Anim = {
     .frameInfoCallback = Shop_itemTotalNum_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -83,7 +83,7 @@ static void Shop_itemTotalNum_Load(Shop_itemTotalNum* totalNum, Sprite* sprites,
 
     anim.dataType = args->dataType;
 
-    Shop_itemTotalNum_CalcDigits(totalNum, Inventory_GetOwnedCount(shop->slots[shop->unk_848].itemID), digits);
+    Shop_itemTotalNum_CalcDigits(totalNum, Inventory_GetOwnedCount(shop->slots[shop->selectedSlot].itemID), digits);
 
     anim.animIndex = 0x0C;
     anim.posX      = ((3 - totalNum->unk_114) * 4) + 0xEF;

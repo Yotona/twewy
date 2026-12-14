@@ -3,8 +3,6 @@
 #include "Interface/Screen/Shop.h"
 #include "SpriteMgr.h"
 
-extern s32 func_ov043_020b18e4(s16, s16);
-
 typedef struct {
     /* 0x00 */ Sprite      sprite;
     /* 0x40 */ BOOL        visible;
@@ -35,7 +33,7 @@ static const SpriteAnimation data_ov043_020ca574 = {
     .frameInfoCallback = func_ov043_020b4838,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b0,
+    .binIden           = &Shop_BinIdentifiers[3],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -58,7 +56,7 @@ void func_ov043_020b48d4(Shop_check* check, Sprite* sprite, Shop_check_Args* arg
     SpriteAnimation anim = data_ov043_020ca574;
 
     anim.dataType  = args->dataType;
-    check->visible = (shop->unk_834 & 4) ? TRUE : FALSE;
+    check->visible = (shop->flags & 4) ? TRUE : FALSE;
     anim.animIndex = 47;
     _Sprite_Load(sprite, &anim);
 }
@@ -76,7 +74,7 @@ s32 func_ov043_020b4984(TaskPool* pool, Task* task, void* args) {
     Shop_check* check = task->data;
     ShopObject* shop  = check->shop;
 
-    if (shop->unk_836 != 0) {
+    if (shop->inputLocked != 0) {
         Sprite_Update(&check->sprite);
         return 1;
     }
@@ -85,14 +83,14 @@ s32 func_ov043_020b4984(TaskPool* pool, Task* task, void* args) {
         TouchCoord coord;
 
         TouchInput_GetCoord(&coord);
-        if (func_ov043_020b18e4(coord.x, coord.y) == 1) {
+        if (Shop_IsPointOnDropZone(coord.x, coord.y) == TRUE) {
             SndMgr_StartPlayingSE(0x11A);
-            if (shop->unk_834 & 4) {
+            if (shop->flags & 4) {
                 check->visible = FALSE;
-                shop->unk_834 &= ~4;
+                shop->flags &= ~4;
             } else {
                 check->visible = TRUE;
-                shop->unk_834 |= 4;
+                shop->flags |= 4;
             }
         }
     }

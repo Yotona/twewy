@@ -14,8 +14,6 @@ typedef struct {
     /* 0x8 */ u32         unk_8;
 } Shop_numMoneyNek_Args;
 
-extern void func_ov043_020af42c(Sprite* sprite, s16 frame);
-
 SpriteFrameInfo* func_ov043_020b3684(Sprite* sprite, s32 arg, s32 mode);
 s32              func_ov043_020b394c(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
 
@@ -42,7 +40,7 @@ static const SpriteAnimation data_ov043_020ca440 = {
     .frameInfoCallback = func_ov043_020b3684,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b0,
+    .binIden           = &Shop_BinIdentifiers[3],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -99,7 +97,7 @@ void func_ov043_020b3628(Shop_numMoneyNek* arg0) {
 
     func_ov043_020b34a0(arg0, *(u32*)((u8*)arg0->unk_2A8 + 0x858), digits);
     for (i = 0; i < 7; i++) {
-        func_ov043_020af42c(&arg0->unk_000[i + 1], (s16)(digits[i] + 0x1D));
+        Shop_SetSpriteFrame(&arg0->unk_000[i + 1], (s16)(digits[i] + 0x1D));
     }
 }
 
@@ -203,6 +201,6 @@ s32 Shop_numMoneyNek_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) 
 
     args.dataType = dataType;
     args.shop     = shop;
-    args.unk_8    = shop->unk_858;
+    args.unk_8    = shop->money;
     return EasyTask_CreateTask(pool, &Tsk_Shop_numMoneyNek, NULL, 0, NULL, &args);
 }

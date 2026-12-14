@@ -34,7 +34,7 @@ static const SpriteAnimation data_ov043_020ca840 = {
     .frameInfoCallback = Shop_itemTotal_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -71,14 +71,14 @@ static void Shop_itemTotal_Load(Shop_itemTotal* taskData, Sprite* sprites, Shop_
         if (args->unk_0A == 0) {
             taskData->unk_080[0] = TRUE;
             taskData->unk_080[1] = TRUE;
-            anim.binIden         = &data_ov043_020ca1f0;
+            anim.binIden         = &Shop_BinIdentifiers[11];
             anim.unk_18          = 2;
             anim.packIndex       = args->unk_0C + 1;
             anim.animIndex       = 1;
             anim.unk_22          = 1;
             _Sprite_Load(&sprites[0], &anim);
 
-            anim.binIden   = &data_ov043_020ca1b8;
+            anim.binIden   = &Shop_BinIdentifiers[4];
             anim.unk_18    = 0;
             anim.packIndex = 1;
             anim.animIndex = 0x17;
@@ -89,7 +89,7 @@ static void Shop_itemTotal_Load(Shop_itemTotal* taskData, Sprite* sprites, Shop_
 
             taskData->unk_080[0] = TRUE;
             taskData->unk_080[1] = FALSE;
-            anim.binIden         = &data_ov043_020ca1f8;
+            anim.binIden         = &Shop_BinIdentifiers[12];
             anim.unk_18          = 2;
             anim.packIndex       = args->unk_0C + 1;
             anim.animIndex       = 1;
@@ -156,8 +156,8 @@ s32 Shop_itemTotal_CreateTask(TaskPool* pool, s32 dataType, u16 arg2, ShopObject
 
     args.dataType = dataType;
     args.shop     = shop;
-    args.unk_08   = shop->slots[shop->unk_848].itemID;
-    args.unk_0A   = shop->slots[shop->unk_848].unk_04;
-    args.unk_0C   = shop->slots[shop->unk_848].unk_02;
+    args.unk_08   = shop->slots[shop->selectedSlot].itemID;
+    args.unk_0A   = shop->slots[shop->selectedSlot].category;
+    args.unk_0C   = shop->slots[shop->selectedSlot].iconIndex;
     return EasyTask_CreateTask(pool, &Tsk_Shop_itemTotal, NULL, 0, NULL, &args);
 }

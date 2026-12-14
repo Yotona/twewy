@@ -14,7 +14,7 @@
 #include "common_data.h"
 
 extern void func_ov030_020ae92c();
-extern void func_ov043_020aeee0();
+extern void ProcessOverlay_Shop();
 
 Point data_ov043_020ccd00[6] = {
     {  0,  0},
@@ -149,7 +149,7 @@ void Depart_Update(DepartState* state) {
             } break;
             case 1: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_43_ID, func_ov043_020aeee0, NULL, PROCESS_STAGE_INIT);
+                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_43_ID, ProcessOverlay_Shop, NULL, PROCESS_STAGE_INIT);
             } break;
             default: {
                 OverlayTag tag;

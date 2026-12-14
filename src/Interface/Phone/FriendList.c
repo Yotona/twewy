@@ -56,16 +56,13 @@ typedef struct {
 
 void func_0202b878(void);
 
-extern void func_ov043_020aeee0();
+extern void ProcessOverlay_Shop();
 
 // JP has no counterpart to USA's ov036, so every later overlay number is one lower there.
 #ifdef REGION_USA
-    #define FRIENDLIST_OVL_MENU       OVERLAY_43_ID
-    #define FRIENDLIST_OVL_SHOP_ENTRY func_ov043_020aeee0
+    #define FRIENDLIST_OVL_MENU OVERLAY_43_ID
 #else
-    #define FRIENDLIST_OVL_MENU       OVERLAY_42_ID
-    #define FRIENDLIST_OVL_SHOP_ENTRY func_ov042_020ace7c
-extern void func_ov042_020ace7c();
+    #define FRIENDLIST_OVL_MENU OVERLAY_42_ID
 #endif
 extern void ProcessOverlay_MenuTop(void* state);
 extern void ProcessOverlay_OtosuMenu_DataLoadFailure(void* state);
@@ -739,7 +736,7 @@ void FriendList_Update(FriendListState* state) {
         } break;
         case 1: {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&FRIENDLIST_OVL_MENU, FRIENDLIST_OVL_SHOP_ENTRY, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&FRIENDLIST_OVL_MENU, ProcessOverlay_Shop, NULL, PROCESS_STAGE_INIT);
         } break;
         case 2: {
             OverlayTag tag;
