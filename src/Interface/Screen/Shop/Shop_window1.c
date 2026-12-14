@@ -5,14 +5,18 @@
 
 typedef struct {
     /* 0x000 */ Sprite      sprites[3];
-    /* 0x0C0 */ BOOL        unk_0C0;
+    /* 0x0C0 */ BOOL        visible;
     /* 0x0C4 */ ShopObject* shop;
     /* 0x0C8 */ SysFont     fonts[3];
     /* 0x23C */ char        unk_23C[0x23E - 0x23C];
-    /* 0x23E */ SysCode     textBuf[(0x2DC - 0x23E) / 2];
-    /* 0x2DC */ u16         unk_2DC;
-    /* 0x2DE */ u16         unk_2DE;
-} Shop_window1; // Size: 0x2E0
+#ifdef REGION_USA
+    /* 0x23E */ SysCode textBuf[79];
+#else
+    /* 0x23E */ SysCode textBuf[49];
+#endif
+    /* 0x2DC */ u16 drawDelay;
+    /* 0x2DE */ u16 unk_2DE;
+} Shop_window1; // Size: 0x2E0 (JP: 0x2A4)
 
 typedef struct {
     /* 0x0 */ s32         dataType;
@@ -21,25 +25,25 @@ typedef struct {
 } Shop_window1_Args;
 
 SpriteFrameInfo* Shop_window1_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
-void             Shop_window1_Load(Shop_window1* arg0, Sprite* arg1, Shop_window1_Args* arg2);
-void             func_ov043_020ba2f0(Shop_window1* arg0);
-void             func_ov043_020ba33c(Shop_window1* arg0);
-void             func_ov043_020ba6d4(Shop_window1* arg0);
-s32              Shop_window1_Init(TaskPool* arg0, Task* arg1, void* arg2);
-s32              Shop_window1_Update(TaskPool* arg0, Task* arg1, void* arg2);
-s32              Shop_window1_Render(TaskPool* arg0, Task* arg1, void* arg2);
-s32              Shop_window1_Destroy(TaskPool* arg0, Task* arg1, void* arg2);
-s32              Shop_window1_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
+void             Shop_window1_Load(Shop_window1* window, Sprite* sprites, Shop_window1_Args* args);
+void             Shop_window1_InitFonts(Shop_window1* window);
+void             Shop_window1_SetupText(Shop_window1* window);
+void             Shop_window1_DrawTextDelayed(Shop_window1* window);
+s32              Shop_window1_Init(TaskPool* pool, Task* task, void* args);
+s32              Shop_window1_Update(TaskPool* pool, Task* task, void* args);
+s32              Shop_window1_Render(TaskPool* pool, Task* task, void* args);
+s32              Shop_window1_Destroy(TaskPool* pool, Task* task, void* args);
+s32              Shop_window1_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_Shop_window1 = {"Tsk_Shop_window1", Shop_window1_RunTask, sizeof(Shop_window1)};
 
-static const Point data_ov043_020caa48[3] = {
+static const Point Shop_window1_FontPos[3] = {
     {0, 0x06},
     {0, 0x15},
     {0, 0x24},
 };
 
-static const SpriteAnimation data_ov043_020caa64 = {
+static const SpriteAnimation Shop_window1_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -71,10 +75,10 @@ SpriteFrameInfo* Shop_window1_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
 }
 
 void Shop_window1_Load(Shop_window1* window, Sprite* sprites, Shop_window1_Args* args) {
-    SpriteAnimation anim = data_ov043_020caa64;
+    SpriteAnimation anim = Shop_window1_Anim;
 
-    window->unk_0C0 = TRUE;
-    window->unk_2DC = 2;
+    window->visible   = TRUE;
+    window->drawDelay = 2;
 
     anim.dataType  = (u16)args->dataType;
     anim.animIndex = 6;
@@ -93,17 +97,18 @@ void Shop_window1_Load(Shop_window1* window, Sprite* sprites, Shop_window1_Args*
     _Sprite_Load(&sprites[2], &anim);
 }
 
-void func_ov043_020ba2f0(Shop_window1* window) {
+void Shop_window1_InitFonts(Shop_window1* window) {
     for (u16 i = 0; i < 3; i++) {
         SysFont_Init(&window->fonts[i]);
+#ifdef REGION_USA
         SysFont_SetSpacing(&window->fonts[i], TRUE, 0);
+#endif
     }
 }
 
-// Nonmatching: register allocation in the price-formatting branches
-void func_ov043_020ba33c(Shop_window1* window) {
+void Shop_window1_SetupText(Shop_window1* window) {
     ShopObject* shop       = window->shop;
-    const Point fontPos[3] = {data_ov043_020caa48[0], data_ov043_020caa48[1], data_ov043_020caa48[2]};
+    const Point fontPos[3] = {Shop_window1_FontPos[0], Shop_window1_FontPos[1], Shop_window1_FontPos[2]};
 
     for (u16 i = 0; i < 3; i++) {
         SysFont_SetPos(&window->fonts[i], fontPos[i].x, fontPos[i].y);
@@ -137,32 +142,37 @@ void func_ov043_020ba33c(Shop_window1* window) {
             SysFont_Format(window->textBuf, fmt, itemCost);
         } else if (itemCost < 1000000) {
             u32 remainder = itemCost;
-            u32 thousands = remainder / 1000;
             remainder %= 1000;
             u32 hundreds = remainder / 100;
             remainder %= 100;
             u32 tens = remainder / 10;
-            u32 ones = remainder - tens * 10;
+            remainder %= 10;
 
             fmt = SysFont_GetMsgBuf(&window->fonts[1], SYSMSG_SHOP_PRICE_THOUSANDS_FMT);
-            SysFont_Format(window->textBuf, fmt, thousands, hundreds, tens, ones);
+            SysFont_Format(window->textBuf, fmt, itemCost / 1000, hundreds, tens, remainder);
         } else {
+            u32 thousands;
+            u32 hundreds;
+            u32 tens;
             u32 remainder = itemCost;
-            u32 millions  = remainder / 1000000;
+            u32 hundredThousands;
+            u32 tenThousands;
+
             remainder %= 1000000;
-            u32 hundredThousands = remainder / 100000;
+            hundredThousands = remainder / 100000;
             remainder %= 100000;
-            u32 tenThousands = remainder / 10000;
+            tenThousands = remainder / 10000;
             remainder %= 10000;
-            u32 thousands = remainder / 1000;
+            thousands = remainder / 1000;
             remainder %= 1000;
-            u32 hundreds = remainder / 100;
+            hundreds = remainder / 100;
             remainder %= 100;
-            u32 tens = remainder / 10;
-            u32 ones = remainder - tens * 10;
+            tens = remainder / 10;
+            remainder %= 10;
 
             fmt = SysFont_GetMsgBuf(&window->fonts[1], SYSMSG_SHOP_PRICE_MILLIONS_FMT);
-            SysFont_Format(window->textBuf, fmt, millions, hundredThousands, tenThousands, thousands, hundreds, tens, ones);
+            SysFont_Format(window->textBuf, fmt, itemCost / 1000000, hundredThousands, tenThousands, thousands, hundreds, tens,
+                           remainder);
         }
 #else
         fmt = SysFont_GetMsgBuf(&window->fonts[1], SYSMSG_SHOP_PRICE_FMT);
@@ -179,13 +189,13 @@ void func_ov043_020ba33c(Shop_window1* window) {
     SysFont_SetMsg(&window->fonts[2], SYSMSG_SHOP_TRADE_CONFIRM);
 }
 
-void func_ov043_020ba6d4(Shop_window1* window) {
-    if (window->unk_2DC == 0) {
+void Shop_window1_DrawTextDelayed(Shop_window1* window) {
+    if (window->drawDelay == 0) {
         return;
     }
 
-    window->unk_2DC--;
-    if (window->unk_2DC != 0) {
+    window->drawDelay--;
+    if (window->drawDelay != 0) {
         return;
     }
 
@@ -194,19 +204,19 @@ void func_ov043_020ba6d4(Shop_window1* window) {
     SysFont_DrawCurrentToSprite(&window->fonts[2], window->sprites, TRUE);
 }
 
-s32 Shop_window1_Init(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_window1*      window = arg1->data;
-    Shop_window1_Args* args   = arg2;
+s32 Shop_window1_Init(TaskPool* pool, Task* task, void* args) {
+    Shop_window1*      window   = task->data;
+    Shop_window1_Args* taskArgs = args;
 
-    window->shop = args->shop;
-    Shop_window1_Load(window, window->sprites, args);
-    func_ov043_020ba2f0(window);
-    func_ov043_020ba33c(window);
+    window->shop = taskArgs->shop;
+    Shop_window1_Load(window, window->sprites, taskArgs);
+    Shop_window1_InitFonts(window);
+    Shop_window1_SetupText(window);
     return 1;
 }
 
-s32 Shop_window1_Update(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_window1* window = arg1->data;
+s32 Shop_window1_Update(TaskPool* pool, Task* task, void* args) {
+    Shop_window1* window = task->data;
     ShopObject*   shop   = window->shop;
 
     for (u16 i = 0; i < 2; i++) {
@@ -228,19 +238,19 @@ s32 Shop_window1_Update(TaskPool* arg0, Task* arg1, void* arg2) {
     return 1;
 }
 
-s32 Shop_window1_Render(TaskPool* arg0, Task* task, void* args) {
+s32 Shop_window1_Render(TaskPool* pool, Task* task, void* args) {
     Shop_window1* window = task->data;
 
     for (u16 i = 0; i < 3; i++) {
-        if (window->unk_0C0 != 0) {
+        if (window->visible != 0) {
             Sprite_RenderFrame(&window->sprites[i]);
         }
     }
-    func_ov043_020ba6d4(window);
+    Shop_window1_DrawTextDelayed(window);
     return 1;
 }
 
-s32 Shop_window1_Destroy(TaskPool* arg0, Task* task, void* args) {
+s32 Shop_window1_Destroy(TaskPool* pool, Task* task, void* args) {
     Shop_window1* window = task->data;
 
     for (u16 i = 0; i < 3; i++) {

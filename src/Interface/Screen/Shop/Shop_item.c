@@ -20,7 +20,7 @@ static s32              Shop_item_RunTask(TaskPool* pool, Task* task, void* args
 
 static const TaskHandle Tsk_Shop_item = {"Tsk_Shop_item", Shop_item_RunTask, sizeof(Shop_item)};
 
-static const SpriteAnimation data_ov043_020ca648 = {
+static const SpriteAnimation Shop_item_Anim = {
     .bits_0_1          = 2,
     .dataType          = 0,
     .bit_6             = 0,
@@ -52,7 +52,7 @@ static SpriteFrameInfo* Shop_item_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode
 }
 
 static void Shop_item_Load(Shop_item* item, Sprite* sprites, Shop_item_Args* args) {
-    SpriteAnimation anim = data_ov043_020ca648;
+    SpriteAnimation anim = Shop_item_Anim;
 
     anim.dataType = args->dataType;
 
@@ -158,12 +158,11 @@ static s32 Shop_item_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) 
     return stages.iter[stage](pool, task, args);
 }
 
-// Nonmatching
 s32 Shop_item_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop) {
     Shop_item_Args args;
     args.dataType  = dataType;
-    args.itemIndex = itemIndex;
     args.shop      = shop;
+    args.itemIndex = itemIndex;
 
     args.itemFrame  = shop->visibleSlots[itemIndex]->itemID;
     args.badgeFrame = shop->visibleSlots[itemIndex]->iconIndex;
@@ -171,7 +170,7 @@ s32 Shop_item_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject
     return EasyTask_CreateTask(pool, &Tsk_Shop_item, NULL, 0, NULL, &args);
 }
 
-void func_ov043_020b6dc8(TaskPool* pool, u32 taskId) {
+void Shop_item_ReleaseSprites(TaskPool* pool, u32 taskId) {
     Shop_item* item = EasyTask_GetTaskData(pool, taskId);
 
     Sprite_Release(&item->sprites[0]);

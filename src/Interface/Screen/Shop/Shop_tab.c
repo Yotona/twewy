@@ -4,39 +4,35 @@
 #include "Interface/Screen/Shop.h"
 
 typedef struct {
-    /* 0x000 */ Sprite      unk_000[5];
-    /* 0x140 */ s32         unk_140[5];
+    /* 0x000 */ Sprite      sprites[5];
+    /* 0x140 */ s32         visible[5];
     /* 0x154 */ ShopObject* shop;
-    /* 0x158 */ u16         unk_158;
+    /* 0x158 */ u16         prevSelectedSlot;
     /* 0x15A */ u16         unk_15A;
 } Shop_tab; // Size: 0x15C
 
 typedef struct {
-    /* 0x00 */ s32         unk_00;
-    /* 0x04 */ ShopObject* unk_04;
+    /* 0x00 */ s32         dataType;
+    /* 0x04 */ ShopObject* shop;
 } Shop_tab_Args;
 
-SpriteFrameInfo* func_ov043_020b4bc8(Sprite* sprite, s32 arg, s32 mode);
-s32              func_ov043_020b4e50(TaskPool* arg0, Task* arg1, void* arg2);
-s32              func_ov043_020b4e70(TaskPool* arg0, Task* arg1, void* arg2);
-s32              func_ov043_020b50b0(TaskPool* arg0, Task* arg1, void* arg2);
-s32              func_ov043_020b50f0(TaskPool* arg0, Task* arg1, void* arg2);
-s32              func_ov043_020b511c(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
+SpriteFrameInfo* Shop_tab_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
+s32              Shop_tab_Init(TaskPool* pool, Task* task, void* args);
+s32              Shop_tab_Update(TaskPool* pool, Task* task, void* args);
+s32              Shop_tab_Render(TaskPool* pool, Task* task, void* args);
+s32              Shop_tab_Destroy(TaskPool* pool, Task* task, void* args);
+s32              Shop_tab_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static s16 data_ov043_020cc920[4][5] = {
+static s16 Shop_tab_Frames[4][5] = {
     {0x30, 0x34, 0x36, 0x3C, 0x3E},
     {0x30, 0x32, 0x3A, 0x00, 0x3E},
     {0x32, 0x38, 0x00, 0x00, 0x3E},
     {0x32, 0x00, 0x00, 0x00, 0x3E},
 };
 
-static const s16 data_ov043_020ca5a0[6] = {
-    0x1F, 0x50, 0x81, 0xB2, 0xE3, 0x00,
-};
+static const TaskHandle Tsk_Shop_tab = {"Tsk_Shop_tab", Shop_tab_RunTask, sizeof(Shop_tab)};
 
-static const TaskHandle Tsk_Shop_tab = {"Tsk_Shop_tab", func_ov043_020b511c, sizeof(Shop_tab)};
-
-static const SpriteAnimation data_ov043_020ca5c8 = {
+static const SpriteAnimation Shop_tab_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -47,7 +43,7 @@ static const SpriteAnimation data_ov043_020ca5c8 = {
     .unk_02.raw        = 0x0C00,
     .posX              = 0x50,
     .posY              = 0x50,
-    .frameInfoCallback = func_ov043_020b4bc8,
+    .frameInfoCallback = Shop_tab_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
     .binIden           = &Shop_BinIdentifiers[3],
@@ -63,49 +59,53 @@ static const SpriteAnimation data_ov043_020ca5c8 = {
     .animIndex         = 1,
 };
 
-void func_ov043_020b4af8(ShopObject* arg0, u32 arg1, u16 arg2) {
-    switch (arg1) {
+void Shop_tab_ShowPage(ShopObject* shop, u32 tab, u16 category) {
+    switch (tab) {
         case 0:
-            if (arg2 == 0) {
-                arg1 = 8;
-            } else if (arg2 == 1) {
-                arg1 = 0;
+            if (category == 0) {
+                tab = 8;
+            } else if (category == 1) {
+                tab = 0;
             } else {
-                arg1 = 2;
+                tab = 2;
             }
             break;
 
         case 1:
-            arg1 = 3;
+            tab = 3;
             break;
 
         case 2:
-            if (arg2 == 0) {
-                arg1 = 9;
+#ifdef REGION_USA
+            if (category == 0) {
+                tab = 9;
             } else {
-                arg1 = 4;
+                tab = 4;
             }
+#else
+            tab = 4;
+#endif
             break;
 
         case 3:
-            arg1 = 5;
+            tab = 5;
             break;
 
         case 4:
-            arg1 = 6;
+            tab = 6;
             break;
     }
 
-    Shop_ReloadBgScreen(&arg0->resources[7], arg0->resources[7].data, DISPLAY_MAIN, 3, arg1 + 2);
+    Shop_ReloadBgScreen(&shop->resources[7], shop->resources[7].data, DISPLAY_MAIN, 3, tab + 2);
 }
 
-// Nonmatching
-s32 func_ov043_020b4b80(u32 arg0, u16 arg1, s32 arg2) {
-    if (data_ov043_020cc920[arg1][arg0] != 0) {
-        if (arg0 != 4) {
-            return 1;
-        }
-        if (arg2 == 1) {
+s32 Shop_tab_IsAvailable(u32 tab, u16 category, s32 isQuest) {
+    if (Shop_tab_Frames[category][tab] != 0) {
+        if (tab == 4) {
+            if (isQuest == 1) {
+                return 1;
+            }
+        } else {
             return 1;
         }
     }
@@ -113,196 +113,182 @@ s32 func_ov043_020b4b80(u32 arg0, u16 arg1, s32 arg2) {
     return 0;
 }
 
-SpriteFrameInfo* func_ov043_020b4bc8(Sprite* sprite, s32 arg, s32 mode) {
+SpriteFrameInfo* Shop_tab_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching
-void func_ov043_020b4c64(Shop_tab* arg0, Sprite* arg1, Shop_tab_Args* arg2) {
-    ShopObject* sp0;
-    s16         xPos[5];
-    const u8*   tabEntry;
-    const s16*  frameData;
-    s32         canUseFifth;
-    u16         currentTab;
+void Shop_tab_Load(Shop_tab* tab, Sprite* sprites, Shop_tab_Args* args) {
+    ShopObject*     shop    = tab->shop;
+    SpriteAnimation anim    = Shop_tab_Anim;
+    s16             xPos[5] = {31, 80, 129, 178, 227};
 
-    sp0 = arg0->shop;
+    anim.dataType = args->dataType;
 
-    SpriteAnimation anim = data_ov043_020ca5c8;
+    ShopItemSlot* slot     = &shop->slots[shop->selectedSlot];
+    u16           category = slot->category;
+    BOOL          isQuest  = slot->isQuest;
 
-    xPos[0] = data_ov043_020ca5a0[0];
-    xPos[1] = data_ov043_020ca5a0[1];
-    xPos[2] = data_ov043_020ca5a0[2];
-    xPos[3] = data_ov043_020ca5a0[3];
-    xPos[4] = data_ov043_020ca5a0[4];
-
-    anim.dataType = arg2->unk_00;
-
-    currentTab  = sp0->selectedSlot;
-    tabEntry    = (const u8*)sp0 + (currentTab * 0x2C);
-    canUseFifth = *(s32*)(tabEntry + 0x10);
-
-    if (*(u16*)(tabEntry + 0x00) == 0xFFFF) {
+    if (slot->itemID == 0xFFFF) {
         for (u16 i = 0; i < 5; i++) {
-            anim.animIndex   = 0x30;
-            anim.posX        = xPos[i];
-            anim.posY        = 0xBB;
-            arg0->unk_140[i] = FALSE;
-            _Sprite_Load(&arg1[i], &anim);
+            anim.animIndex = 48;
+            anim.posX      = xPos[i];
+            anim.posY      = 187;
+            _Sprite_Load(&sprites[i], &anim);
+            tab->visible[i] = FALSE;
         }
     } else {
-        frameData = data_ov043_020cc920[*(u16*)(tabEntry + 0x04)];
+        const s16* frames = Shop_tab_Frames[category];
 
         for (u16 i = 0; i < 5; i++) {
-            if (frameData[i] == 0) {
-                anim.animIndex   = 0x30;
-                arg0->unk_140[i] = FALSE;
+            if (frames[i] == 0) {
+                anim.posX       = xPos[i];
+                anim.animIndex  = 48;
+                anim.posY       = 187;
+                tab->visible[i] = FALSE;
             } else {
-                anim.animIndex   = frameData[i] + (i != 0);
-                arg0->unk_140[i] = TRUE;
-                if ((i == 4) && (canUseFifth == 0)) {
-                    arg0->unk_140[4] = FALSE;
+                anim.animIndex  = frames[i] + (s16)(i != 0);
+                anim.posY       = 187;
+                anim.posX       = xPos[i];
+                tab->visible[i] = TRUE;
+                if (i == 4 && isQuest == FALSE) {
+                    tab->visible[4] = FALSE;
                 }
             }
-
-            anim.posX = xPos[i];
-            anim.posY = 0xBB;
-            _Sprite_Load(&arg1[i], &anim);
+            _Sprite_Load(&sprites[i], &anim);
         }
     }
 
-    arg0->unk_158 = sp0->selectedSlot;
+    tab->prevSelectedSlot = shop->selectedSlot;
 }
 
-s32 func_ov043_020b4e50(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_tab*      temp_r0 = arg1->data;
-    Shop_tab_Args* args    = arg2;
+s32 Shop_tab_Init(TaskPool* pool, Task* task, void* args) {
+    Shop_tab*      tab      = task->data;
+    Shop_tab_Args* taskArgs = args;
 
-    temp_r0->shop = args->unk_04;
-    func_ov043_020b4c64(temp_r0, temp_r0->unk_000, args);
+    tab->shop = taskArgs->shop;
+    Shop_tab_Load(tab, tab->sprites, taskArgs);
     return 1;
 }
 
-// Nonmatching
-s32 func_ov043_020b4e70(TaskPool* pool, Task* task, void* args) {
-    Shop_tab*   tab     = task->data;
-    ShopObject* temp_r5 = tab->shop;
+s32 Shop_tab_Update(TaskPool* pool, Task* task, void* args) {
+    Shop_tab*     tab  = task->data;
+    ShopObject*   shop = tab->shop;
+    ShopItemSlot* slot;
+    u16           category;
+    BOOL          isQuest;
+    Sprite*       sprite;
+    const s16*    frames;
+    s32           i;
 
-    if (temp_r5->inputLocked != 0) {
-        for (s32 var_r4 = 0; var_r4 < 5; var_r4++) {
-            Sprite_Update(&tab->unk_000[var_r4]);
+    if (shop->inputLocked) {
+        for (i = 0; i < 5; i++) {
+            Sprite_Update(&tab->sprites[i]);
         }
         return 1;
     }
 
-    const u8* temp_r0 = (const u8*)temp_r5 + (temp_r5->selectedSlot * 0x2C);
-    u16       temp_r7 = *(u16*)(temp_r0 + 0x04);
-    s32       temp_r6 = *(s32*)(temp_r0 + 0x10);
+    slot     = &shop->slots[shop->selectedSlot];
+    category = slot->category;
+    isQuest  = slot->isQuest;
 
     if (TouchInput_WasTouchPressed()) {
         TouchCoord coord;
 
         TouchInput_GetCoord(&coord);
-        u32 temp_r0_2 = Shop_GetTabAtPoint(coord.x, coord.y);
+        u32 touchedTab = Shop_GetTabAtPoint(coord.x, coord.y);
 
-        if ((temp_r0_2 != -1) && (func_ov043_020b4b80(temp_r0_2, temp_r7, temp_r6) == 1) && (temp_r0_2 != temp_r5->unk_854)) {
+        if (touchedTab != -1 && Shop_tab_IsAvailable(touchedTab, category, isQuest) == 1 && touchedTab != shop->selectedTab) {
             SndMgr_StartPlayingSE(0x11A);
-            temp_r5->messageType = 0;
-            temp_r5->flags |= 0x40;
-            func_ov043_020b4af8(temp_r5, temp_r0_2, temp_r7);
-            temp_r5->unk_854 = temp_r0_2;
+            shop->messageType = 0;
+            shop->flags |= 0x40;
+            Shop_tab_ShowPage(shop, touchedTab, category);
+            shop->selectedTab = touchedTab;
         }
     }
 
-    if (temp_r5->selectedSlot != tab->unk_158) {
-        if (data_ov043_020cc920[temp_r7][temp_r5->unk_854] == 0) {
-            temp_r5->unk_854 = 0;
+    if (shop->selectedSlot != tab->prevSelectedSlot) {
+        if (Shop_tab_Frames[category][shop->selectedTab] == 0) {
+            shop->selectedTab = 0;
         }
 
-        if ((temp_r5->unk_854 == 4) && (temp_r6 == 0)) {
-            temp_r5->unk_854 = 0;
+        if (shop->selectedTab == 4 && isQuest == FALSE) {
+            shop->selectedTab = 0;
         }
 
-        temp_r5->messageType = 0;
-        temp_r5->flags |= 0x40;
-        func_ov043_020b4af8(temp_r5, temp_r5->unk_854, temp_r7);
+        shop->messageType = 0;
+        shop->flags |= 0x40;
+        Shop_tab_ShowPage(shop, shop->selectedTab, category);
     }
 
-    const s16* temp_r8 = data_ov043_020cc920[temp_r7];
-    s32        var_r10 = 0;
-    Sprite*    var_r7  = &tab->unk_000[0];
-    tab->unk_158       = temp_r5->selectedSlot;
+    frames                = Shop_tab_Frames[category];
+    tab->prevSelectedSlot = shop->selectedSlot;
 
-    do {
-        if (var_r10 == 4) {
-            if (temp_r6 == 0) {
-                tab->unk_140[4] = 0;
+    sprite = tab->sprites;
+    for (i = 0; i < 5; i++, sprite++) {
+        if (i == 4) {
+            if (isQuest == FALSE) {
+                tab->visible[4] = FALSE;
             } else {
-                tab->unk_140[4] = 1;
+                tab->visible[4] = TRUE;
             }
-        } else if (temp_r8[var_r10] == 0) {
-            tab->unk_140[var_r10] = 0;
+        } else if (frames[i] == 0) {
+            tab->visible[i] = FALSE;
         } else {
-            tab->unk_140[var_r10] = 1;
+            tab->visible[i] = TRUE;
         }
 
-        if (var_r10 == temp_r5->unk_854) {
-            Shop_SetSpriteFrame(var_r7, temp_r8[var_r10]);
+        if (i == shop->selectedTab) {
+            Shop_SetSpriteFrame(sprite, frames[i]);
         } else {
-            Shop_SetSpriteFrame(var_r7, (s16)(temp_r8[var_r10] + 1));
+            Shop_SetSpriteFrame(sprite, frames[i] + 1);
         }
+    }
 
-        var_r10 += 1;
-        var_r7 += 1;
-    } while (var_r10 < 5);
-
-    s32 var_r4_2 = 0;
-    do {
-        Sprite_Update(&tab->unk_000[var_r4_2]);
-        var_r4_2 += 1;
-    } while (var_r4_2 < 5);
+    for (i = 0; i < 5; i++) {
+        Sprite_Update(&tab->sprites[i]);
+    }
 
     return 1;
 }
 
-s32 func_ov043_020b50b0(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_tab* temp_r4 = arg1->data;
-    s32       var_r5;
+s32 Shop_tab_Render(TaskPool* pool, Task* task, void* args) {
+    Shop_tab* tab = task->data;
+    s32       i;
 
-    for (var_r5 = 0; var_r5 < 5; var_r5++) {
-        if (temp_r4->unk_140[var_r5] != 0) {
-            Sprite_RenderFrame(&temp_r4->unk_000[var_r5]);
+    for (i = 0; i < 5; i++) {
+        if (tab->visible[i] != 0) {
+            Sprite_RenderFrame(&tab->sprites[i]);
         }
     }
 
     return 1;
 }
 
-s32 func_ov043_020b50f0(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_tab* var_r5 = arg1->data;
-    s32       var_r4;
+s32 Shop_tab_Destroy(TaskPool* pool, Task* task, void* args) {
+    Shop_tab* tab = task->data;
+    s32       i;
 
-    for (var_r4 = 0; var_r4 < 5; var_r4++) {
-        Sprite_Release(&var_r5->unk_000[var_r4]);
+    for (i = 0; i < 5; i++) {
+        Sprite_Release(&tab->sprites[i]);
     }
 
     return 1;
 }
 
-s32 func_ov043_020b511c(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3) {
+s32 Shop_tab_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
-        .initialize = func_ov043_020b4e50,
-        .update     = func_ov043_020b4e70,
-        .render     = func_ov043_020b50b0,
-        .cleanup    = func_ov043_020b50f0,
+        .initialize = Shop_tab_Init,
+        .update     = Shop_tab_Update,
+        .render     = Shop_tab_Render,
+        .cleanup    = Shop_tab_Destroy,
     };
-    return stages.iter[arg3](arg0, arg1, arg2);
+    return stages.iter[stage](pool, task, args);
 }
 
 s32 Shop_tab_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) {
     Shop_tab_Args args;
 
-    args.unk_00 = dataType;
-    args.unk_04 = shop;
+    args.dataType = dataType;
+    args.shop     = shop;
     return EasyTask_CreateTask(pool, &Tsk_Shop_tab, NULL, 0, NULL, &args);
 }

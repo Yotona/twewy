@@ -14,12 +14,12 @@ typedef struct {
     /* 0x4 */ ShopObject* shop;
 } Shop_check_Args;
 
-static SpriteFrameInfo* func_ov043_020b4838(Sprite* sprite, s32 arg, s32 mode);
-s32                     func_ov043_020b4a7c(TaskPool* pool, Task* task, void* args, s32 stage);
+static SpriteFrameInfo* Shop_check_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
+s32                     Shop_check_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const TaskHandle Tsk_Shop_check = {"Tsk_Shop_check", func_ov043_020b4a7c, 0x48};
+static const TaskHandle Tsk_Shop_check = {"Tsk_Shop_check", Shop_check_RunTask, 0x48};
 
-static const SpriteAnimation data_ov043_020ca574 = {
+static const SpriteAnimation Shop_check_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -30,7 +30,7 @@ static const SpriteAnimation data_ov043_020ca574 = {
     .unk_02.raw        = 0x800,
     .posX              = 0xF5,
     .posY              = 0x1B,
-    .frameInfoCallback = func_ov043_020b4838,
+    .frameInfoCallback = Shop_check_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
     .binIden           = &Shop_BinIdentifiers[3],
@@ -46,31 +46,34 @@ static const SpriteAnimation data_ov043_020ca574 = {
     .animIndex         = 1,
 };
 
-static SpriteFrameInfo* func_ov043_020b4838(Sprite* sprite, s32 arg, s32 mode) {
+static SpriteFrameInfo* Shop_check_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching: Instruction reordering
-void func_ov043_020b48d4(Shop_check* check, Sprite* sprite, Shop_check_Args* args) {
+void Shop_check_Load(Shop_check* check, Sprite* sprite, Shop_check_Args* args) {
     ShopObject*     shop = check->shop;
-    SpriteAnimation anim = data_ov043_020ca574;
+    SpriteAnimation anim = Shop_check_Anim;
 
-    anim.dataType  = args->dataType;
-    check->visible = (shop->flags & 4) ? TRUE : FALSE;
+    anim.dataType = args->dataType;
+    if (shop->flags & 4) {
+        check->visible = TRUE;
+    } else {
+        check->visible = FALSE;
+    }
     anim.animIndex = 47;
     _Sprite_Load(sprite, &anim);
 }
 
-s32 func_ov043_020b4964(TaskPool* pool, Task* task, void* args) {
+s32 Shop_check_Init(TaskPool* pool, Task* task, void* args) {
     Shop_check*      check     = task->data;
     Shop_check_Args* checkArgs = args;
 
     check->shop = checkArgs->shop;
-    func_ov043_020b48d4(check, &check->sprite, checkArgs);
+    Shop_check_Load(check, &check->sprite, checkArgs);
     return 1;
 }
 
-s32 func_ov043_020b4984(TaskPool* pool, Task* task, void* args) {
+s32 Shop_check_Update(TaskPool* pool, Task* task, void* args) {
     Shop_check* check = task->data;
     ShopObject* shop  = check->shop;
 
@@ -99,7 +102,7 @@ s32 func_ov043_020b4984(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-s32 func_ov043_020b4a48(TaskPool* pool, Task* task, void* args) {
+s32 Shop_check_Render(TaskPool* pool, Task* task, void* args) {
     Shop_check* check = task->data;
 
     if (check->visible) {
@@ -108,19 +111,19 @@ s32 func_ov043_020b4a48(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-s32 func_ov043_020b4a68(TaskPool* pool, Task* task, void* args) {
+s32 Shop_check_Destroy(TaskPool* pool, Task* task, void* args) {
     Shop_check* check = task->data;
 
     Sprite_Release(&check->sprite);
     return 1;
 }
 
-s32 func_ov043_020b4a7c(TaskPool* pool, Task* task, void* args, s32 stage) {
+s32 Shop_check_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
-        .initialize = func_ov043_020b4964,
-        .update     = func_ov043_020b4984,
-        .render     = func_ov043_020b4a48,
-        .cleanup    = func_ov043_020b4a68,
+        .initialize = Shop_check_Init,
+        .update     = Shop_check_Update,
+        .render     = Shop_check_Render,
+        .cleanup    = Shop_check_Destroy,
     };
     return stages.iter[stage](pool, task, args);
 }

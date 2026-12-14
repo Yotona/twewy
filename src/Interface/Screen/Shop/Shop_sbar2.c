@@ -3,10 +3,10 @@
 #include "Engine/EasyTask.h"
 
 typedef struct {
-    /* 0x00 */ Sprite      unk_00[3];
+    /* 0x00 */ Sprite      sprites[3];
     /* 0xC0 */ char        unk_C0[0xC4 - 0xC0];
-    /* 0xC4 */ ShopObject* unk_C4;
-    /* 0xC8 */ u16         unk_C8;
+    /* 0xC4 */ ShopObject* shop;
+    /* 0xC8 */ u16         prevValue;
     /* 0xCA */ u16         unk_CA;
 } Shop_sbar2; // Size: 0xCC
 
@@ -16,7 +16,7 @@ typedef struct {
 } Shop_sbar2_Args;
 
 static SpriteFrameInfo* Shop_sbar2_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
-static s32              Shop_sbar2_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
+static s32              Shop_sbar2_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_Shop_sbar2 = {"Tsk_Shop_sbar2", Shop_sbar2_RunTask, sizeof(Shop_sbar2)};
 
@@ -72,53 +72,53 @@ static void Shop_sbar2_Load(Sprite* sprites, Shop_sbar2_Args* args) {
     _Sprite_Load(&sprites[2], &anim);
 }
 
-static s32 Shop_sbar2_Init(TaskPool* arg0, Task* task, void* args) {
+static s32 Shop_sbar2_Init(TaskPool* pool, Task* task, void* args) {
     Shop_sbar2_Args* sbarArgs = args;
     ShopObject*      shop     = sbarArgs->shop;
 
     Shop_sbar2* sbar = task->data;
 
-    sbar->unk_C4 = shop;
-    sbar->unk_C8 = shop->scrollTop;
-    Shop_sbar2_Load(sbar->unk_00, sbarArgs);
+    sbar->shop      = shop;
+    sbar->prevValue = shop->scrollTop;
+    Shop_sbar2_Load(sbar->sprites, sbarArgs);
     return 1;
 }
 
-static s32 Shop_sbar2_Update(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_sbar2* sbar = arg1->data;
+static s32 Shop_sbar2_Update(TaskPool* pool, Task* task, void* args) {
+    Shop_sbar2* sbar = task->data;
 
     for (s32 i = 0; i < 3; i++) {
-        Sprite_Update(&sbar->unk_00[i]);
+        Sprite_Update(&sbar->sprites[i]);
     }
     return 1;
 }
 
-static s32 Shop_sbar2_Render(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_sbar2* sbar = arg1->data;
+static s32 Shop_sbar2_Render(TaskPool* pool, Task* task, void* args) {
+    Shop_sbar2* sbar = task->data;
 
     for (s32 i = 0; i < 3; i++) {
-        Sprite_RenderFrame(&sbar->unk_00[i]);
+        Sprite_RenderFrame(&sbar->sprites[i]);
     }
     return 1;
 }
 
-static s32 Shop_sbar2_Destroy(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_sbar2* sbar = arg1->data;
+static s32 Shop_sbar2_Destroy(TaskPool* pool, Task* task, void* args) {
+    Shop_sbar2* sbar = task->data;
 
     for (s32 i = 0; i < 3; i++) {
-        Sprite_Release(&sbar->unk_00[i]);
+        Sprite_Release(&sbar->sprites[i]);
     }
     return 1;
 }
 
-static s32 Shop_sbar2_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3) {
+static s32 Shop_sbar2_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
         .initialize = Shop_sbar2_Init,
         .update     = Shop_sbar2_Update,
         .render     = Shop_sbar2_Render,
         .cleanup    = Shop_sbar2_Destroy,
     };
-    return stages.iter[arg3](arg0, arg1, arg2);
+    return stages.iter[stage](pool, task, args);
 }
 
 s32 Shop_sbar2_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) {

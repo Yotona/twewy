@@ -24,7 +24,7 @@ static s32              Shop_sbar_RunTask(TaskPool* pool, Task* task, void* args
 
 static const TaskHandle Tsk_Shop_sbar = {"Tsk_Shop_sbar", Shop_sbar_RunTask, 0xCC};
 
-static const SpriteAnimation data_ov043_020ca4e4 = {
+static const SpriteAnimation Shop_sbar_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -32,9 +32,9 @@ static const SpriteAnimation data_ov043_020ca4e4 = {
     .bits_10_11        = 0,
     .bits_12_13        = 1,
     .bits_14_15        = 0,
-    .unk_02.raw        = 0,
-    .posX              = 0xD1,
-    .posY              = 0x38,
+    .unk_02.raw        = 0xC00,
+    .posX              = 0x50,
+    .posY              = 0x50,
     .frameInfoCallback = Shop_sbar_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -52,25 +52,22 @@ static const SpriteAnimation data_ov043_020ca4e4 = {
 };
 
 #ifdef REGION_USA
-// Nonmatching: regswap
-u16 func_ov043_020b3f68(ShopObject* shop, u16 arg1) {
-    u32 y = arg1;
+u16 Shop_sbar_KnobYToScrollTop(ShopObject* shop, u16 knobY) {
+    u32 y = knobY;
     if (y < 56) {
         y = 56;
     }
 
-    u32 tmp    = FX_Divide((y - 0x38) << 0xC, 0x27000 / (shop->maxScrollRow + 1)) * 0x10;
-    u32 scroll = tmp >> 0x10;
+    u16 scroll = F2I(FX_Divide(I2F(y - 56), I2F(39) / (shop->maxScrollRow + 1)));
 
-    if (shop->maxScrollRow < scroll) {
+    if (scroll > shop->maxScrollRow) {
         scroll = shop->maxScrollRow;
     }
     return scroll * 6;
 }
 
-// Nonmatching: casting difference
-u16 func_ov043_020b3fcc(ShopObject* shop, u16 arg1) {
-    u16 y = ((((arg1 / 6)) * 39) / shop->unk_872 + 56);
+u16 Shop_sbar_ScrollTopToKnobY(ShopObject* shop, u16 scrollTop) {
+    u16 y = (u16)(scrollTop / 6) * 39 / shop->unk_872 + 56;
     if (y > 95) {
         y = 95;
     }
@@ -78,7 +75,7 @@ u16 func_ov043_020b3fcc(ShopObject* shop, u16 arg1) {
 }
 #else
 // JP always shows 42 slots, so the bar spans a fixed 5 rows of scrolling.
-u16 func_ov043_020b3f68(u16 y) {
+u16 Shop_sbar_KnobYToScrollTop(u16 y) {
     if (y < 56) {
         y = 56;
     }
@@ -90,7 +87,7 @@ u16 func_ov043_020b3f68(u16 y) {
     return scroll * 6;
 }
 
-u16 func_ov043_020b3fcc(u16 offset) {
+u16 Shop_sbar_ScrollTopToKnobY(u16 offset) {
     u16 y = (u16)(offset / 6) * 39 / 5 + 56;
     if (y > 95) {
         y = 95;
@@ -104,7 +101,7 @@ static SpriteFrameInfo* Shop_sbar_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode
 }
 
 static void Shop_sbar_Load(Sprite* sprite, Shop_sbar_Args* args) {
-    SpriteAnimation anim = data_ov043_020ca4e4;
+    SpriteAnimation anim = Shop_sbar_Anim;
 
     anim.dataType = args->dataType;
 
@@ -151,16 +148,16 @@ static s32 Shop_sbar_Update(TaskPool* pool, Task* task, void* args) {
     if (shop->flags & 0x10) {
         TouchInput_GetCoord(&coord);
 #ifdef REGION_USA
-        shop->scrollTop = func_ov043_020b3f68(shop, coord.y + 10);
+        shop->scrollTop = Shop_sbar_KnobYToScrollTop(shop, coord.y + 10);
 #else
-        shop->scrollTop = func_ov043_020b3f68(coord.y + 10);
+        shop->scrollTop = Shop_sbar_KnobYToScrollTop(coord.y + 10);
 #endif
         shop->flags &= ~0x10;
         shop->flags |= 0x20;
 #ifdef REGION_USA
-        sbar->sprites[0].posY = func_ov043_020b3fcc(shop, shop->scrollTop);
+        sbar->sprites[0].posY = Shop_sbar_ScrollTopToKnobY(shop, shop->scrollTop);
 #else
-        sbar->sprites[0].posY = func_ov043_020b3fcc(shop->scrollTop);
+        sbar->sprites[0].posY = Shop_sbar_ScrollTopToKnobY(shop->scrollTop);
 #endif
     }
 
@@ -186,9 +183,9 @@ static s32 Shop_sbar_Update(TaskPool* pool, Task* task, void* args) {
         }
 
 #ifdef REGION_USA
-        shop->scrollTop = func_ov043_020b3f68(shop, sbar->sprites[0].posY);
+        shop->scrollTop = Shop_sbar_KnobYToScrollTop(shop, sbar->sprites[0].posY);
 #else
-        shop->scrollTop = func_ov043_020b3f68(sbar->sprites[0].posY);
+        shop->scrollTop = Shop_sbar_KnobYToScrollTop(sbar->sprites[0].posY);
 #endif
 
         if (TouchInput_WasTouchReleased()) {
@@ -237,9 +234,9 @@ static s32 Shop_sbar_Update(TaskPool* pool, Task* task, void* args) {
             }
         }
 #ifdef REGION_USA
-        sbar->sprites[0].posY = func_ov043_020b3fcc(shop, shop->scrollTop);
+        sbar->sprites[0].posY = Shop_sbar_ScrollTopToKnobY(shop, shop->scrollTop);
 #else
-        sbar->sprites[0].posY = func_ov043_020b3fcc(shop->scrollTop);
+        sbar->sprites[0].posY = Shop_sbar_ScrollTopToKnobY(shop->scrollTop);
 #endif
     }
 
@@ -284,9 +281,9 @@ static s32 Shop_sbar_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) 
     return stages.iter[stage](pool, task, args);
 }
 
-s32 Shop_sbar_CreateTask(TaskPool* arg0, s32 dataType, ShopObject* shop) {
+s32 Shop_sbar_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) {
     Shop_sbar_Args args;
     args.dataType = dataType;
     args.shop     = shop;
-    return EasyTask_CreateTask(arg0, &Tsk_Shop_sbar, NULL, 0, NULL, &args);
+    return EasyTask_CreateTask(pool, &Tsk_Shop_sbar, NULL, 0, NULL, &args);
 }

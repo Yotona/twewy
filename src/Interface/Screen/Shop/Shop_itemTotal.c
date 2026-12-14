@@ -1,26 +1,26 @@
 #include "Interface/Screen/Shop.h"
 
 typedef struct {
-    /* 0x000 */ Sprite      unk_000[2];
-    /* 0x080 */ BOOL        unk_080[2];
+    /* 0x000 */ Sprite      sprites[2];
+    /* 0x080 */ BOOL        visible[2];
     /* 0x088 */ ShopObject* shop;
 } Shop_itemTotal; // Size: 0x8C
 
 typedef struct {
     /* 0x00 */ s32         dataType;
     /* 0x04 */ ShopObject* shop;
-    /* 0x08 */ u16         unk_08;
-    /* 0x0A */ u16         unk_0A;
-    /* 0x0C */ u16         unk_0C;
+    /* 0x08 */ u16         itemID;
+    /* 0x0A */ u16         category;
+    /* 0x0C */ u16         iconIndex;
     /* 0x0E */ char        unk_0E[2];
 } Shop_itemTotal_Args; // Size: 0x10
 
 static SpriteFrameInfo* Shop_itemTotal_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
-static s32              Shop_itemTotal_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
+static s32              Shop_itemTotal_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_Shop_itemTotal = {"Tsk_Shop_itemTotal", Shop_itemTotal_RunTask, sizeof(Shop_itemTotal)};
 
-static const SpriteAnimation data_ov043_020ca840 = {
+static const SpriteAnimation Shop_itemTotal_Anim = {
     .bits_0_1          = 2,
     .dataType          = 0,
     .bit_6             = 0,
@@ -51,31 +51,31 @@ static SpriteFrameInfo* Shop_itemTotal_GetFrameInfo(Sprite* sprite, s32 arg, s32
     Sprite_FrameInfoCallbackSorted(sprite, mode, 0x3B6000);
 }
 
-static void Shop_itemTotal_Load(Shop_itemTotal* taskData, Sprite* sprites, Shop_itemTotal_Args* args) {
-    SpriteAnimation anim = data_ov043_020ca840;
+static void Shop_itemTotal_Load(Shop_itemTotal* itemTotal, Sprite* sprites, Shop_itemTotal_Args* args) {
+    SpriteAnimation anim = Shop_itemTotal_Anim;
 
     anim.dataType = (u16)args->dataType;
     anim.bits_7_9 = 5;
 
-    if (args->unk_08 == 0xFFFF) {
-        anim.posX            = 0;
-        anim.posY            = 0;
-        taskData->unk_080[0] = FALSE;
-        taskData->unk_080[1] = FALSE;
+    if (args->itemID == 0xFFFF) {
+        anim.posX             = 0;
+        anim.posY             = 0;
+        itemTotal->visible[0] = FALSE;
+        itemTotal->visible[1] = FALSE;
         _Sprite_Load(&sprites[0], &anim);
         _Sprite_Load(&sprites[1], &anim);
     } else {
         anim.posX = 0xEB;
         anim.posY = 0x54;
 
-        if (args->unk_0A == 0) {
-            taskData->unk_080[0] = TRUE;
-            taskData->unk_080[1] = TRUE;
-            anim.binIden         = &Shop_BinIdentifiers[11];
-            anim.unk_18          = 2;
-            anim.packIndex       = args->unk_0C + 1;
-            anim.animIndex       = 1;
-            anim.unk_22          = 1;
+        if (args->category == 0) {
+            itemTotal->visible[0] = TRUE;
+            itemTotal->visible[1] = TRUE;
+            anim.binIden          = &Shop_BinIdentifiers[11];
+            anim.unk_18           = 2;
+            anim.packIndex        = args->iconIndex + 1;
+            anim.animIndex        = 1;
+            anim.unk_22           = 1;
             _Sprite_Load(&sprites[0], &anim);
 
             anim.binIden   = &Shop_BinIdentifiers[4];
@@ -87,13 +87,13 @@ static void Shop_itemTotal_Load(Shop_itemTotal* taskData, Sprite* sprites, Shop_
             return;
         } else {
 
-            taskData->unk_080[0] = TRUE;
-            taskData->unk_080[1] = FALSE;
-            anim.binIden         = &Shop_BinIdentifiers[12];
-            anim.unk_18          = 2;
-            anim.packIndex       = args->unk_0C + 1;
-            anim.animIndex       = 1;
-            anim.unk_22          = 1;
+            itemTotal->visible[0] = TRUE;
+            itemTotal->visible[1] = FALSE;
+            anim.binIden          = &Shop_BinIdentifiers[12];
+            anim.unk_18           = 2;
+            anim.packIndex        = args->iconIndex + 1;
+            anim.animIndex        = 1;
+            anim.unk_22           = 1;
             _Sprite_Load(&sprites[0], &anim);
 
             anim.unk_22 = 4;
@@ -102,45 +102,45 @@ static void Shop_itemTotal_Load(Shop_itemTotal* taskData, Sprite* sprites, Shop_
     }
 }
 
-static s32 Shop_itemTotal_Init(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_itemTotal*      itemTotal = arg1->data;
-    Shop_itemTotal_Args* args      = arg2;
+static s32 Shop_itemTotal_Init(TaskPool* pool, Task* task, void* args) {
+    Shop_itemTotal*      itemTotal = task->data;
+    Shop_itemTotal_Args* taskArgs  = args;
 
-    itemTotal->shop = args->shop;
-    Shop_itemTotal_Load(itemTotal, itemTotal->unk_000, args);
+    itemTotal->shop = taskArgs->shop;
+    Shop_itemTotal_Load(itemTotal, itemTotal->sprites, taskArgs);
     return 1;
 }
 
-static s32 Shop_itemTotal_Update(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_itemTotal* itemTotal = arg1->data;
+static s32 Shop_itemTotal_Update(TaskPool* pool, Task* task, void* args) {
+    Shop_itemTotal* itemTotal = task->data;
 
     for (s32 i = 0; i < 2; i++) {
-        Sprite_Update(&itemTotal->unk_000[i]);
+        Sprite_Update(&itemTotal->sprites[i]);
     }
     return 1;
 }
 
-static s32 Shop_itemTotal_Render(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_itemTotal* itemTotal = arg1->data;
+static s32 Shop_itemTotal_Render(TaskPool* pool, Task* task, void* args) {
+    Shop_itemTotal* itemTotal = task->data;
 
     for (s32 i = 0; i < 2; i++) {
-        if (itemTotal->unk_080[i] != 0) {
-            Sprite_RenderFrame(&itemTotal->unk_000[i]);
+        if (itemTotal->visible[i] != 0) {
+            Sprite_RenderFrame(&itemTotal->sprites[i]);
         }
     }
     return 1;
 }
 
-static s32 Shop_itemTotal_Destroy(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_itemTotal* itemTotal = arg1->data;
+static s32 Shop_itemTotal_Destroy(TaskPool* pool, Task* task, void* args) {
+    Shop_itemTotal* itemTotal = task->data;
 
     for (s32 i = 0; i < 2; i++) {
-        Sprite_Release(&itemTotal->unk_000[i]);
+        Sprite_Release(&itemTotal->sprites[i]);
     }
     return 1;
 }
 
-static s32 Shop_itemTotal_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3) {
+static s32 Shop_itemTotal_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
         .initialize = Shop_itemTotal_Init,
         .update     = Shop_itemTotal_Update,
@@ -148,16 +148,16 @@ static s32 Shop_itemTotal_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 ar
         .cleanup    = Shop_itemTotal_Destroy,
     };
 
-    return stages.iter[arg3](arg0, arg1, arg2);
+    return stages.iter[stage](pool, task, args);
 }
 
-s32 Shop_itemTotal_CreateTask(TaskPool* pool, s32 dataType, u16 arg2, ShopObject* shop) {
+s32 Shop_itemTotal_CreateTask(TaskPool* pool, s32 dataType, u16 cursor, ShopObject* shop) {
     Shop_itemTotal_Args args;
 
-    args.dataType = dataType;
-    args.shop     = shop;
-    args.unk_08   = shop->slots[shop->selectedSlot].itemID;
-    args.unk_0A   = shop->slots[shop->selectedSlot].category;
-    args.unk_0C   = shop->slots[shop->selectedSlot].iconIndex;
+    args.dataType  = dataType;
+    args.shop      = shop;
+    args.itemID    = shop->slots[shop->selectedSlot].itemID;
+    args.category  = shop->slots[shop->selectedSlot].category;
+    args.iconIndex = shop->slots[shop->selectedSlot].iconIndex;
     return EasyTask_CreateTask(pool, &Tsk_Shop_itemTotal, NULL, 0, NULL, &args);
 }

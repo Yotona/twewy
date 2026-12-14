@@ -14,7 +14,7 @@ typedef struct {
 static SpriteFrameInfo* Shop_exit_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              Shop_exit_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const SpriteAnimation data_ov043_020ca3e4 = {
+static const SpriteAnimation Shop_exit_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -48,7 +48,7 @@ static SpriteFrameInfo* Shop_exit_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode
 }
 
 static void Shop_exit_Load(Shop_exit* exit, Sprite* sprite, Shop_exit_Args* exitArgs) {
-    SpriteAnimation anim = data_ov043_020ca3e4;
+    SpriteAnimation anim = Shop_exit_Anim;
     anim.dataType        = exitArgs->dataType;
     anim.animIndex       = 41;
     _Sprite_Load(sprite, &anim);

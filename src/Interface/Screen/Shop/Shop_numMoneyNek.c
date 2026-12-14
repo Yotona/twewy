@@ -1,32 +1,32 @@
 #include "Interface/Screen/Shop.h"
 
+// JP has no thousands separators: only the yen sign and seven digits.
+#ifdef REGION_USA
+    #define SHOP_NUMMONEYNEK_SPRITE_COUNT 10
+#else
+    #define SHOP_NUMMONEYNEK_SPRITE_COUNT 8
+#endif
+
 typedef struct {
-    /* 0x000 */ Sprite      unk_000[10];
-    /* 0x280 */ BOOL        unk_280[10];
-    /* 0x2A8 */ ShopObject* unk_2A8;
-    /* 0x2AC */ u8          unk_2AC;
+    /* 0x000 */ Sprite      sprites[SHOP_NUMMONEYNEK_SPRITE_COUNT];
+    /* 0x280 */ BOOL        visible[SHOP_NUMMONEYNEK_SPRITE_COUNT];
+    /* 0x2A8 */ ShopObject* shop;
+    /* 0x2AC */ u8          digitCount;
     /* 0x2AD */ char        unk_2AD[0x2B0 - 0x2AD];
-} Shop_numMoneyNek; // Size: 0x2B0
+} Shop_numMoneyNek; // Size: 0x2B0 (JP: 0x228)
 
 typedef struct {
     /* 0x0 */ s32         dataType;
     /* 0x4 */ ShopObject* shop;
-    /* 0x8 */ u32         unk_8;
+    /* 0x8 */ u32         money;
 } Shop_numMoneyNek_Args;
 
-SpriteFrameInfo* func_ov043_020b3684(Sprite* sprite, s32 arg, s32 mode);
-s32              func_ov043_020b394c(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
+SpriteFrameInfo* Shop_numMoneyNek_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
+s32              Shop_numMoneyNek_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const TaskHandle Tsk_Shop_numMoneyNek = {"Tsk_Shop_numMoneyNek", func_ov043_020b394c, 0x2B0};
+static const TaskHandle Tsk_Shop_numMoneyNek = {"Tsk_Shop_numMoneyNek", Shop_numMoneyNek_RunTask, sizeof(Shop_numMoneyNek)};
 
-static const Point data_ov043_020ca42c[5] = {
-    {-10,  0},
-    { 10, 16},
-    { 22, 32},
-    { 38, 44},
-    {  5, 27},
-};
-static const SpriteAnimation data_ov043_020ca440 = {
+static const SpriteAnimation Shop_numMoneyNek_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -37,7 +37,7 @@ static const SpriteAnimation data_ov043_020ca440 = {
     .unk_02.raw        = 0x800,
     .posX              = 0x50,
     .posY              = 0x50,
-    .frameInfoCallback = func_ov043_020b3684,
+    .frameInfoCallback = Shop_numMoneyNek_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
     .binIden           = &Shop_BinIdentifiers[3],
@@ -53,145 +53,170 @@ static const SpriteAnimation data_ov043_020ca440 = {
     .animIndex         = 1,
 };
 
-// Nonmatching
-void func_ov043_020b34a0(Shop_numMoneyNek* arg0, u32 arg1, u32* arg2) {
-    u16 i;
+void Shop_numMoneyNek_CalcDigits(Shop_numMoneyNek* numMoney, u32 value, u32* digits) {
+    u32 remainder;
+    s32 i;
 
-    arg2[0] = arg1 / 1000000;
-    arg1 %= 1000000;
-    arg2[1] = arg1 / 100000;
-    arg1 %= 100000;
-    arg2[2] = arg1 / 10000;
-    arg1 %= 10000;
-    arg2[3] = arg1 / 1000;
-    arg1 %= 1000;
-    arg2[4] = arg1 / 100;
-    arg1 %= 100;
-    arg2[5] = arg1 / 10;
-    arg2[6] = arg1 % 10;
+    remainder = value;
+    digits[0] = remainder / 1000000;
+    remainder %= 1000000;
+    digits[1] = remainder / 100000;
+    remainder %= 100000;
+    digits[2] = remainder / 10000;
+    remainder %= 10000;
+    digits[3] = remainder / 1000;
+    remainder %= 1000;
+    digits[4] = remainder / 100;
+    remainder %= 100;
+    digits[5] = remainder / 10;
+    digits[6] = remainder % 10;
 
-    for (i = 0; i < 10; i++) {
-        arg0->unk_280[i] = TRUE;
+    for (i = 0; i < SHOP_NUMMONEYNEK_SPRITE_COUNT; i++) {
+        numMoney->visible[i] = TRUE;
     }
 
-    arg0->unk_2AC = 7;
+    numMoney->digitCount = 7;
     for (i = 0; i < 6; i++) {
-        if (arg2[i] != 0) {
+        if (digits[i] != 0) {
             break;
         }
-        arg0->unk_280[i + 1] = FALSE;
-        arg0->unk_2AC--;
+        numMoney->visible[i + 1] = FALSE;
+        numMoney->digitCount--;
     }
 
-    if (arg2[0] == 0) {
-        arg0->unk_280[8] = FALSE;
-        if (arg2[0] == 0 && arg2[1] == 0 && arg2[2] == 0 && arg2[3] == 0) {
-            arg0->unk_280[9] = FALSE;
+#ifdef REGION_USA
+    if (value < 1000000) {
+        numMoney->visible[8] = FALSE;
+        if (value < 1000) {
+            numMoney->visible[9] = FALSE;
         }
     }
+#endif
 }
 
-void func_ov043_020b3628(Shop_numMoneyNek* arg0) {
+void Shop_numMoneyNek_UpdateDigits(Shop_numMoneyNek* numMoney) {
     u32 digits[7];
     u16 i;
 
-    func_ov043_020b34a0(arg0, *(u32*)((u8*)arg0->unk_2A8 + 0x858), digits);
+    Shop_numMoneyNek_CalcDigits(numMoney, numMoney->shop->money, digits);
     for (i = 0; i < 7; i++) {
-        Shop_SetSpriteFrame(&arg0->unk_000[i + 1], (s16)(digits[i] + 0x1D));
+        Shop_SetSpriteFrame(&numMoney->sprites[i + 1], (s16)(digits[i] + 0x1D));
     }
 }
 
-SpriteFrameInfo* func_ov043_020b3684(Sprite* sprite, s32 arg, s32 mode) {
+SpriteFrameInfo* Shop_numMoneyNek_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching
-void func_ov043_020b3720(Shop_numMoneyNek* arg0, Sprite* arg1, Shop_numMoneyNek_Args* arg2) {
-    SpriteAnimation anim = data_ov043_020ca440;
-    u32             digits[7];
-    const s16*      positions = &data_ov043_020ca42c[0].y;
-    u16             i;
+void Shop_numMoneyNek_Load(Shop_numMoneyNek* numMoney, Sprite* sprites, Shop_numMoneyNek_Args* numMoneyArgs) {
+    SpriteAnimation anim = Shop_numMoneyNek_Anim;
 
-    anim.dataType = arg2->dataType;
-    func_ov043_020b34a0(arg0, arg2->unk_8, digits);
+#ifdef REGION_USA
+    Point positions[5] = {
+        {-10,  0},
+        { 10, 16},
+        { 22, 32},
+        { 38, 44},
+        {  5, 27},
+    };
+#endif
+    u32 digits[7];
 
-    anim.animIndex = 0x27;
-    anim.posX      = data_ov043_020ca42c[0].x + 0x93;
+    anim.dataType = numMoneyArgs->dataType;
+
+    Shop_numMoneyNek_CalcDigits(numMoney, numMoneyArgs->money, digits);
+
+#ifdef REGION_USA
+    anim.animIndex = 39;
+    anim.posX      = positions[0].x + 147;
     anim.posY      = 9;
-    _Sprite_Load(&arg1[0], &anim);
+    _Sprite_Load(&sprites[0], &anim);
 
-    for (i = 0; i < 7; i++) {
-        anim.animIndex = (s16)(digits[i] + 0x1D);
-        anim.posX      = positions[i] + 0x93;
+    for (u16 i = 0; i < 7; i++) {
+        anim.animIndex = digits[i] + 29;
+        anim.posX      = ((s16*)positions)[i + 1] + 147;
         anim.posY      = 9;
-        _Sprite_Load(&arg1[i + 1], &anim);
+        _Sprite_Load(&sprites[i + 1], &anim);
     }
 
-    anim.animIndex = 0x45;
-    anim.posX      = data_ov043_020ca42c[4].x + 0x93;
+    anim.animIndex = 69;
+    anim.posX      = positions[4].x + 147;
     anim.posY      = 9;
-    _Sprite_Load(&arg1[8], &anim);
+    _Sprite_Load(&sprites[8], &anim);
 
-    anim.animIndex = 0x45;
-    anim.posX      = data_ov043_020ca42c[4].y + 0x93;
+    anim.animIndex = 69;
+    anim.posX      = positions[4].y + 147;
     anim.posY      = 9;
-    _Sprite_Load(&arg1[9], &anim);
+    _Sprite_Load(&sprites[9], &anim);
+#else
+    anim.animIndex = 39;
+    anim.posX      = 132;
+    anim.posY      = 9;
+    _Sprite_Load(&sprites[0], &anim);
+
+    for (u16 i = 0; i < 7; i++) {
+        anim.animIndex = digits[i] + 29;
+        anim.posX      = i * 8 + 140;
+        anim.posY      = 9;
+        _Sprite_Load(&sprites[i + 1], &anim);
+    }
+#endif
 }
 
-s32 func_ov043_020b388c(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_numMoneyNek*      temp_r0 = arg1->data;
-    Shop_numMoneyNek_Args* args    = arg2;
+s32 Shop_numMoneyNek_Init(TaskPool* pool, Task* task, void* args) {
+    Shop_numMoneyNek*      numMoney = task->data;
+    Shop_numMoneyNek_Args* taskArgs = args;
 
-    temp_r0->unk_2A8 = args->shop;
-    func_ov043_020b3720(temp_r0, temp_r0->unk_000, args);
+    numMoney->shop = taskArgs->shop;
+    Shop_numMoneyNek_Load(numMoney, numMoney->sprites, taskArgs);
     return 1;
 }
 
-s32 func_ov043_020b38ac(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_numMoneyNek* var_r5 = arg1->data;
-    s32               var_r4;
+s32 Shop_numMoneyNek_Update(TaskPool* pool, Task* task, void* args) {
+    Shop_numMoneyNek* numMoney = task->data;
+    s32               i;
 
-    func_ov043_020b3628(var_r5);
-    var_r4 = 0;
+    Shop_numMoneyNek_UpdateDigits(numMoney);
+    i = 0;
     do {
-        Sprite_Update(&var_r5->unk_000[var_r4]);
-        var_r4 += 1;
-    } while (var_r4 < 0xA);
+        Sprite_Update(&numMoney->sprites[i]);
+        i += 1;
+    } while (i < SHOP_NUMMONEYNEK_SPRITE_COUNT);
     return 1;
 }
 
-s32 func_ov043_020b38e0(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_numMoneyNek* temp_r4 = arg1->data;
-    s32               var_r5;
+s32 Shop_numMoneyNek_Render(TaskPool* pool, Task* task, void* args) {
+    Shop_numMoneyNek* numMoney = task->data;
+    s32               i;
 
-    var_r5 = 0;
+    i = 0;
     do {
-        if (temp_r4->unk_280[var_r5] != 0) {
-            Sprite_RenderFrame(&temp_r4->unk_000[var_r5]);
+        if (numMoney->visible[i] != 0) {
+            Sprite_RenderFrame(&numMoney->sprites[i]);
         }
-        var_r5 += 1;
-    } while (var_r5 < 0xA);
+        i += 1;
+    } while (i < SHOP_NUMMONEYNEK_SPRITE_COUNT);
     return 1;
 }
 
-s32 func_ov043_020b3920(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_numMoneyNek* var_r5 = arg1->data;
-    s32               var_r4;
+s32 Shop_numMoneyNek_Destroy(TaskPool* pool, Task* task, void* args) {
+    Shop_numMoneyNek* numMoney = task->data;
+    s32               i;
 
-    var_r4 = 0;
+    i = 0;
     do {
-        Sprite_Release(&var_r5->unk_000[var_r4]);
-        var_r4 += 1;
-    } while (var_r4 < 0xA);
+        Sprite_Release(&numMoney->sprites[i]);
+        i += 1;
+    } while (i < SHOP_NUMMONEYNEK_SPRITE_COUNT);
     return 1;
 }
 
-s32 func_ov043_020b394c(TaskPool* pool, Task* task, void* args, s32 stage) {
+s32 Shop_numMoneyNek_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
-        .initialize = func_ov043_020b388c,
-        .update     = func_ov043_020b38ac,
-        .render     = func_ov043_020b38e0,
-        .cleanup    = func_ov043_020b3920,
+        .initialize = Shop_numMoneyNek_Init,
+        .update     = Shop_numMoneyNek_Update,
+        .render     = Shop_numMoneyNek_Render,
+        .cleanup    = Shop_numMoneyNek_Destroy,
     };
     return stages.iter[stage](pool, task, args);
 }
@@ -201,6 +226,6 @@ s32 Shop_numMoneyNek_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) 
 
     args.dataType = dataType;
     args.shop     = shop;
-    args.unk_8    = shop->money;
+    args.money    = shop->money;
     return EasyTask_CreateTask(pool, &Tsk_Shop_numMoneyNek, NULL, 0, NULL, &args);
 }

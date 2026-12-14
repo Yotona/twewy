@@ -114,7 +114,7 @@ typedef struct {
 #endif
     /* 0x850 */ u16 scrollTop;
     /* 0x852 */ u16 shownScrollTop;
-    /* 0x854 */ u8  unk_854;
+    /* 0x854 */ u8  selectedTab;
 #ifdef REGION_USA
     /* 0x855 */ u8   pendingInputLocked; // pending inputLocked, applied once per frame
     /* 0x856 */ char unk_856[0x858 - 0x856];
@@ -149,23 +149,23 @@ s32  Shop_brdLogo_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_castU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_check_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_exit_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
-s32  Shop_fsgGaugeU_CreateTask(TaskPool* pool, s32 arg1, ShopObject* shop);
-s32  Shop_item2_CreateTask(TaskPool* pool, s32 dataType, u16 itemID, s16 arg3, ShopObject* shop);
+s32  Shop_fsgGaugeU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
+s32  Shop_item2_CreateTask(TaskPool* pool, s32 dataType, u16 itemID, s16 isAbilityReveal, ShopObject* shop);
 s32  Shop_itemAbl_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop);
 s32  Shop_itemCur_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_itemMask_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop);
 s32  Shop_itemPlate_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop);
-s32  Shop_itemPrice_CreateTask(TaskPool* pool, s32 dataType, u16 arg2, ShopObject* shop);
+s32  Shop_itemPrice_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop);
 s32  Shop_itemStar_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop);
 s32  Shop_itemTotalNum_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
-s32  Shop_itemTotal_CreateTask(TaskPool* pool, s32 dataType, u16 arg2, ShopObject* shop);
+s32  Shop_itemTotal_CreateTask(TaskPool* pool, s32 dataType, u16 cursor, ShopObject* shop);
 s32  Shop_item_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop);
 s32  Shop_movShadow_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
-s32  Shop_mov_CreateTask(TaskPool* pool, s32 dataType, s32 arg2, ShopObject* shop);
+s32  Shop_mov_CreateTask(TaskPool* pool, s32 dataType, s32 itemIndex, ShopObject* shop);
 s32  Shop_nameD_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_nameU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
-s32  Shop_numAblU_CreateTask(TaskPool* pool, s32 arg1, ShopObject* shop);
-s32  Shop_numFsgU_CreateTask(TaskPool* pool, s32 arg1, ShopObject* shop);
+s32  Shop_numAblU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
+s32  Shop_numFsgU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_numLvU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_numMoneyBdg_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_numMoneyNek_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
@@ -178,7 +178,7 @@ s32  Shop_textScr_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_window0_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_window1_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop);
 s32  Shop_windowU_CreateTask(TaskPool* pool, s32 dataType, u16 msgIndex, ShopObject* shop);
-void func_ov043_020b6dc8(TaskPool* pool, u32 taskId);
+void Shop_item_ReleaseSprites(TaskPool* pool, u32 taskId);
 
 // ShopData.c
 BOOL Shop_IsPointInRect(s32 x, s32 y, s32 left, s32 top, s16 width, s16 height);

@@ -1,3 +1,7 @@
+#ifndef REGION_USA
+    #define func_02023d88 func_02023ce0
+#endif
+
 #include "Interface/Screen/Shop.h"
 #include "Save/Inventory.h"
 
@@ -15,14 +19,8 @@ typedef struct {
     /* 0x08 */ u16         itemIndex;
 } Shop_itemStar_Args;
 
-typedef struct {
-    /* 0x00 */ char unk_00[0x10];
-    /* 0x10 */ u32  unk_10;
-    /* 0x14 */ u16  unk_14;
-} Shop_itemStar_ItemInfo;
-
 static SpriteFrameInfo* Shop_itemStar_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
-static s32              Shop_itemStar_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
+static s32              Shop_itemStar_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_Shop_itemStar = {"Tsk_Shop_itemStar", Shop_itemStar_RunTask, sizeof(Shop_itemStar)};
 
@@ -71,10 +69,10 @@ static void Shop_itemStar_Load(Shop_itemStar* itemStar, Sprite* sprite, Shop_ite
 
     _Sprite_Load(sprite, &anim);
 
-    Shop_itemStar_ItemInfo* itemInfo = (Shop_itemStar_ItemInfo*)shop->visibleSlots[itemStar->itemIndex];
+    ShopItemSlot* slot = shop->visibleSlots[itemStar->itemIndex];
 
-    u32 val = itemInfo->unk_14;
-    if (itemInfo->unk_10 == 1 && func_02023d88(val) == 1) {
+    u32 questIndex = slot->questIndex;
+    if (slot->isQuest == 1 && func_02023d88(questIndex) == 1) {
         itemStar->visible = TRUE;
     } else {
         itemStar->visible = FALSE;
@@ -94,10 +92,10 @@ static s32 Shop_itemStar_Update(TaskPool* pool, Task* task, void* args) {
     Shop_itemStar* itemStar = task->data;
     ShopObject*    shop     = itemStar->shop;
 
-    Shop_itemStar_ItemInfo* itemInfo = (Shop_itemStar_ItemInfo*)shop->visibleSlots[itemStar->itemIndex];
+    ShopItemSlot* slot = shop->visibleSlots[itemStar->itemIndex];
 
-    u32 val = itemInfo->unk_14;
-    if (itemInfo->unk_10 == 1 && func_02023d88(val) == 1) {
+    u32 questIndex = slot->questIndex;
+    if (slot->isQuest == 1 && func_02023d88(questIndex) == 1) {
         itemStar->visible = TRUE;
     } else {
         itemStar->visible = FALSE;

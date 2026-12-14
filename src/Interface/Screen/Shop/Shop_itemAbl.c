@@ -16,7 +16,7 @@ typedef struct {
 } Shop_itemAbl_Args;
 
 static SpriteFrameInfo* Shop_itemAbl_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
-static s32              Shop_itemAbl_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
+static s32              Shop_itemAbl_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_Shop_itemAbl = {"Tsk_Shop_itemAbl", Shop_itemAbl_RunTask, sizeof(Shop_itemAbl)};
 
@@ -77,17 +77,17 @@ static void Shop_itemAbl_Load(Shop_itemAbl* abl, Sprite* sprites, Shop_itemAbl_A
     }
 }
 
-static s32 Shop_itemAbl_Init(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_itemAbl*      itemAbl  = arg1->data;
-    Shop_itemAbl_Args* itemArgs = arg2;
+static s32 Shop_itemAbl_Init(TaskPool* pool, Task* task, void* args) {
+    Shop_itemAbl*      itemAbl  = task->data;
+    Shop_itemAbl_Args* itemArgs = args;
 
     itemAbl->shop = itemArgs->shop;
     Shop_itemAbl_Load(itemAbl, itemAbl->sprites, itemArgs);
     return 1;
 }
 
-static s32 Shop_itemAbl_Update(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_itemAbl* itemAbl = arg1->data;
+static s32 Shop_itemAbl_Update(TaskPool* pool, Task* task, void* args) {
+    Shop_itemAbl* itemAbl = task->data;
 
     if (itemAbl->shop->visibleSlots[itemAbl->itemIndex]->abilityRevealed == TRUE) {
         itemAbl->visible[0] = TRUE;
@@ -101,8 +101,8 @@ static s32 Shop_itemAbl_Update(TaskPool* arg0, Task* arg1, void* arg2) {
     return 1;
 }
 
-static s32 Shop_itemAbl_Render(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_itemAbl* itemAbl = arg1->data;
+static s32 Shop_itemAbl_Render(TaskPool* pool, Task* task, void* args) {
+    Shop_itemAbl* itemAbl = task->data;
 
     for (s32 i = 0; i < 2; i++) {
         if (itemAbl->visible[i]) {
@@ -112,8 +112,8 @@ static s32 Shop_itemAbl_Render(TaskPool* arg0, Task* arg1, void* arg2) {
     return 1;
 }
 
-static s32 Shop_itemAbl_Destroy(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_itemAbl* itemAbl = arg1->data;
+static s32 Shop_itemAbl_Destroy(TaskPool* pool, Task* task, void* args) {
+    Shop_itemAbl* itemAbl = task->data;
 
     for (s32 i = 0; i < 2; i++) {
         Sprite_Release(&itemAbl->sprites[i]);
@@ -121,7 +121,7 @@ static s32 Shop_itemAbl_Destroy(TaskPool* arg0, Task* arg1, void* arg2) {
     return 1;
 }
 
-static s32 Shop_itemAbl_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3) {
+static s32 Shop_itemAbl_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
         .initialize = Shop_itemAbl_Init,
         .update     = Shop_itemAbl_Update,
@@ -129,7 +129,7 @@ static s32 Shop_itemAbl_RunTask(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3
         .cleanup    = Shop_itemAbl_Destroy,
     };
 
-    return stages.iter[arg3](arg0, arg1, arg2);
+    return stages.iter[stage](pool, task, args);
 }
 
 s32 Shop_itemAbl_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop) {

@@ -17,7 +17,7 @@ s32              Shop_pointer_RunTask(TaskPool* pool, Task* task, void* args, s3
 
 static const TaskHandle Tsk_Shop_pointer = {"Tsk_Shop_pointer", Shop_pointer_RunTask, 0x48};
 
-static const SpriteAnimation data_ov043_020caaac = {
+static const SpriteAnimation Shop_pointer_Anim = {
 
     .bits_0_1          = 0,
     .dataType          = 0,
@@ -51,7 +51,7 @@ SpriteFrameInfo* Shop_pointer_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
 }
 
 void Shop_pointer_Load(Shop_pointer* pointer, Shop_pointer_Args* pointerArgs) {
-    SpriteAnimation anim = data_ov043_020caaac;
+    SpriteAnimation anim = Shop_pointer_Anim;
 
     anim.dataType  = pointerArgs->dataType;
     anim.animIndex = 67;
@@ -111,9 +111,9 @@ s32 Shop_pointer_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     return stages.iter[stage](pool, task, args);
 }
 
-s32 Shop_pointer_CreateTask(TaskPool* arg0, s32 dataType, ShopObject* shop) {
+s32 Shop_pointer_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) {
     Shop_pointer_Args args;
     args.dataType = dataType;
     args.shop     = shop;
-    return EasyTask_CreateTask(arg0, &Tsk_Shop_pointer, NULL, 0, NULL, &args);
+    return EasyTask_CreateTask(pool, &Tsk_Shop_pointer, NULL, 0, NULL, &args);
 }

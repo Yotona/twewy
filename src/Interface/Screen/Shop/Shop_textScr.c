@@ -1,36 +1,28 @@
+#ifndef REGION_USA
+    #define func_02024434 func_020243a8
+#endif
+
 #include "Interface/Screen/Shop.h"
 #include "Save/Inventory.h"
 #include "Util/SysFont.h"
 #include "common_data.h"
 
-#define SHOP_TEXTSCR_LAYOUT_SIZE 17
-#define SHOP_TEXTSCR_LAYOUT_A    (0 * SHOP_TEXTSCR_LAYOUT_SIZE)
-#define SHOP_TEXTSCR_LAYOUT_B    (1 * SHOP_TEXTSCR_LAYOUT_SIZE)
-#define SHOP_TEXTSCR_LAYOUT_C    (2 * SHOP_TEXTSCR_LAYOUT_SIZE)
-#define SHOP_TEXTSCR_LAYOUT_D    (3 * SHOP_TEXTSCR_LAYOUT_SIZE)
+// JP has no slammer stats tab, so it lacks the seven stat fonts.
+#ifdef REGION_USA
+    #define SHOP_TEXTSCR_FONT_COUNT 17
+#else
+    #define SHOP_TEXTSCR_FONT_COUNT 10
+#endif
+
+#define SHOP_TEXTSCR_LAYOUT_A (0 * SHOP_TEXTSCR_FONT_COUNT)
+#define SHOP_TEXTSCR_LAYOUT_B (1 * SHOP_TEXTSCR_FONT_COUNT)
+#define SHOP_TEXTSCR_LAYOUT_C (2 * SHOP_TEXTSCR_FONT_COUNT)
+#define SHOP_TEXTSCR_LAYOUT_D (3 * SHOP_TEXTSCR_FONT_COUNT)
 
 typedef struct {
     /* 0x00 */ void*   owner;
-    /* 0x04 */ SysFont fonts[17];
-} Shop_textScr; // Size: 0x840
-
-typedef struct {
-    /* 0x00 */ u8  unk_00[0x02];
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8  unk_04;
-    /* 0x05 */ u8  unk_05;
-    /* 0x06 */ u8  unk_06[0x08];
-    /* 0x0E */ u16 unk_0E;
-    /* 0x10 */ u16 unk_10;
-    /* 0x12 */ u16 unk_12;
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ u8  unk_18[0x0C];
-    /* 0x24 */ u8  unk_24;
-    /* 0x25 */ u8  unk_25[0x0B];
-    /* 0x30 */ u8  unk_30;
-    /* 0x31 */ u8  unk_31[0x4F];
-} Shop_textScr_PinData; // Size: 0x80
+    /* 0x04 */ SysFont fonts[SHOP_TEXTSCR_FONT_COUNT];
+} Shop_textScr; // Size: 0x840 (JP: 0x4DC)
 
 typedef struct {
     /* 0x00 */ s32         dataType;
@@ -39,13 +31,14 @@ typedef struct {
 
 extern void OS_WaitForever(void);
 
-static s32 func_ov043_020b6864(TaskPool* arg0, Task* arg1, void* arg2);
-static s32 func_ov043_020b688c(TaskPool* arg0, Task* arg1, void* arg2);
-static s32 func_ov043_020b68e8(TaskPool* arg0, Task* arg1, void* arg2);
-static s32 func_ov043_020b68f0(TaskPool* arg0, Task* arg1, void* arg2);
-static s32 func_ov043_020b6920(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
+static s32 Shop_textScr_Init(TaskPool* pool, Task* task, void* args);
+static s32 Shop_textScr_Update(TaskPool* pool, Task* task, void* args);
+static s32 Shop_textScr_Render(TaskPool* pool, Task* task, void* args);
+static s32 Shop_textScr_Destroy(TaskPool* pool, Task* task, void* args);
+static s32 Shop_textScr_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static Point data_ov043_020cc95c[68] = {
+static Point Shop_textScr_FontPos[4 * SHOP_TEXTSCR_FONT_COUNT] = {
+#ifdef REGION_USA
     // SHOP_TEXTSCR_LAYOUT_A
     { 43, 113},
     {  6, 131},
@@ -118,55 +111,105 @@ static Point data_ov043_020cc95c[68] = {
     {214, 153},
     {132, 165},
     {214, 165},
+#else
+    // SHOP_TEXTSCR_LAYOUT_A
+    {43, 113},
+    {6, 131},
+    {117, 143},
+    {148, 155},
+    {148, 167},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    // SHOP_TEXTSCR_LAYOUT_B
+    {43, 113},
+    {99, 129},
+    {10, 141},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    // SHOP_TEXTSCR_LAYOUT_C
+    {43, 113},
+    {6, 141},
+    {130, 141},
+    {160, 141},
+    {6, 154},
+    {130, 154},
+    {160, 154},
+    {6, 167},
+    {130, 167},
+    {160, 167},
+    // SHOP_TEXTSCR_LAYOUT_D
+    {43, 113},
+    {6, 131},
+    {148, 131},
+    {148, 143},
+    {148, 155},
+    {148, 167},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+    {0, 0},
+#endif
 };
 
-static const TaskHandle Tsk_Shop_textScr = {"Tsk_Shop_textScr", func_ov043_020b6920, 0x840};
+static const TaskHandle Tsk_Shop_textScr = {"Tsk_Shop_textScr", Shop_textScr_RunTask, sizeof(Shop_textScr)};
 
-u16 func_ov043_020b5198(u16 arg0, s16 arg1, s32 arg2) {
-    return (u16)((arg1 * (arg2 - 1)) + arg0);
+u16 Shop_textScr_GetAttackAtLevel(u16 base, s16 growth, s32 level) {
+    return (u16)((growth * (level - 1)) + base);
 }
 
-u16 func_ov043_020b51ac(u16 arg0, s16 arg1, s32 arg2) {
-    return (u16)((arg1 * (arg2 - 1)) + arg0);
+u16 Shop_textScr_GetDurationAtLevel(u16 base, s16 growth, s32 level) {
+    return (u16)((growth * (level - 1)) + base);
 }
 
-// Nonmatching: regswap
 // Splits a duration in frames into whole seconds and tenths of a second.
 // The clamp writes are dead: the original falls through and overwrites them.
-void func_ov043_020b51c0(u16 frames, u16* out) {
+void Shop_textScr_SplitSeconds(u16 frames, u16* out) {
     if (frames >= 6040) {
         out[0] = 99;
         out[1] = 9;
     }
 
-    u16 remainder  = frames % 60;
-    u16 hundredths = remainder * 100 / 60;
-
-    out[0] = frames / 60;
-    out[1] = hundredths / 10;
+    u16 remainder = frames % 60;
+    out[0]        = frames / 60;
+    remainder     = remainder * 100 / 60;
+    out[1]        = remainder / 10;
 }
 
-void func_ov043_020b525c(Shop_textScr* textScr) {
-    for (s32 i = 0; i < 17; i++) {
+void Shop_textScr_InitFonts(Shop_textScr* textScr) {
+    for (s32 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
         SysFont_Init(&textScr->fonts[i]);
         SysFont_SetColor(&textScr->fonts[i], 14);
         SysFont_SetSpacing(&textScr->fonts[i], TRUE, 0);
     }
 }
 
-// Nonmatching: regswap
 // Lists the items (and counts) that a trade-in slot asks for, one row of three fonts per entry.
-void func_ov043_020b52ac(Shop_textScr* textScr, u16* charData, u16* map) {
+void Shop_textScr_DrawTradeIn(Shop_textScr* textScr, u16* charData, u16* map) {
+    u16         i;
+    u16         itemID;
+    u16         nameBase;
     ShopObject* shop = textScr->owner;
-    SysCode     buffer[100];
+#ifdef REGION_USA
+    SysCode buffer[100];
+#else
+    SysCode buffer[20];
+#endif
 
-    for (u16 i = 0; i < 17; i++) {
-        SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_C + i].x,
-                       data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_C + i].y);
+    for (i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+        SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_C + i].x,
+                       Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_C + i].y);
     }
 
-    for (u16 i = 0; i < 3; i++) {
-        u16          itemID    = shop->slots[shop->selectedSlot].tradeInItemIDs[i];
+    for (i = 0; i < 3; i++) {
+        itemID                 = shop->slots[shop->selectedSlot].tradeInItemIDs[i];
         s32          itemIndex = Inventory_GetCategorizedIndex(itemID);
         ItemCategory category  = Inventory_GetCategory(itemID);
         u8           required  = shop->slots[shop->selectedSlot].tradeInCounts[i];
@@ -176,21 +219,20 @@ void func_ov043_020b52ac(Shop_textScr* textScr, u16* charData, u16* map) {
             continue;
         }
 
-        u16 nameBase;
         if (category == ITEM_CATEGORY_PIN) {
-            nameBase = 10177; // "Ice Blow"...
+            nameBase = SYSMSG_PIN_NAMES_START;
         } else if (category == ITEM_CATEGORY_THREAD) {
-            nameBase = 11284; // "M Cap"...
+            nameBase = SYSMSG_THREAD_NAMES_START;
         } else if (category == ITEM_CATEGORY_FOOD) {
-            nameBase = 10861; // "Hamburger"...
+            nameBase = SYSMSG_FOOD_NAMES_START;
         } else {
-            nameBase = 13502; // "Colorful Thread"...
+            nameBase = SYSMSG_SWAG_NAMES_START;
         }
 
         s32 row = i * 3;
 
         u16      nameRow = row + 1;
-        SysCode* fmt     = SysFont_GetMsgBuf(&textScr->fonts[nameRow], 13323); // "<c6><str><cE>"
+        SysCode* fmt     = SysFont_GetMsgBuf(&textScr->fonts[nameRow], SYSMSG_SHOP_TRADE_ITEM_FMT);
         SysCode* name    = SysFont_GetMsgBuf(&textScr->fonts[nameRow], nameBase + itemIndex);
 
         SysFont_Format(buffer, fmt, name);
@@ -200,164 +242,187 @@ void func_ov043_020b52ac(Shop_textScr* textScr, u16* charData, u16* map) {
         Mem_Free(&gDebugHeap, name);
 
         u16      requiredRow = row + 2;
-        SysCode* requiredFmt = SysFont_GetMsgBuf(&textScr->fonts[requiredRow], 13324); // "? <u32>"
+        SysCode* requiredFmt = SysFont_GetMsgBuf(&textScr->fonts[requiredRow], SYSMSG_SHOP_TRADE_REQUIRED_FMT);
 
         SysFont_Format(buffer, requiredFmt, required);
         SysFont_SetHAlign(&textScr->fonts[requiredRow], 1, SYSFONT_NO_LIMIT);
         SysFont_DrawToScreen(&textScr->fonts[requiredRow], buffer, map + 2, charData + 2, 0);
         Mem_Free(&gDebugHeap, requiredFmt);
 
-        u16      ownedRow = (i + 1) * 3;
-        SysCode* ownedFmt;
+        u16 ownedRow = (i + 1) * 3;
 
+#ifdef REGION_USA
         if (required > owned) {
-            ownedFmt = SysFont_GetMsgBuf(&textScr->fonts[ownedRow], 13326); // ". . . <cC>You own: <u32>"
+            requiredFmt = SysFont_GetMsgBuf(&textScr->fonts[ownedRow], SYSMSG_SHOP_TRADE_OWNED_LOW_FMT);
         } else {
-            ownedFmt = SysFont_GetMsgBuf(&textScr->fonts[ownedRow], 13325); // ". . . You own: <u32>"
+            requiredFmt = SysFont_GetMsgBuf(&textScr->fonts[ownedRow], SYSMSG_SHOP_TRADE_OWNED_FMT);
         }
-        SysFont_Format(buffer, ownedFmt, owned);
+#else
+        requiredFmt = SysFont_GetMsgBuf(&textScr->fonts[ownedRow], SYSMSG_SHOP_TRADE_OWNED_FMT);
+#endif
+        SysFont_Format(buffer, requiredFmt, owned);
         SysFont_SetHAlign(&textScr->fonts[ownedRow], 1, SYSFONT_NO_LIMIT);
         SysFont_DrawToScreen(&textScr->fonts[ownedRow], buffer, map + 2, charData + 2, 0);
-        Mem_Free(&gDebugHeap, ownedFmt);
+        Mem_Free(&gDebugHeap, requiredFmt);
     }
 }
 
-// Nonmatching: stack layout
-void func_ov043_020b55a4(Shop_textScr* textScr, u16* charData, u16* map, s32 itemIndex) {
-    ShopObject*          shop = textScr->owner;
-    Shop_textScr_PinData raw;
+void Shop_textScr_DrawPin(Shop_textScr* textScr, u16* charData, u16* map, u16 itemIndex) {
+    ShopObject* shop = textScr->owner;
+    RawPinData  raw;
 
-    Shop_LoadPinEntry((RawPinData*)&raw, itemIndex);
+    Shop_LoadPinEntry(&raw, itemIndex);
 
-    switch (shop->unk_854) {
+    switch (shop->selectedTab) {
         case 0: {
-            SysCode buffer[40];
-
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_A + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_A + i].y);
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_A + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_A + i].y);
             }
 
-            if (raw.unk_05 <= 0x0C) {
-                SysFont_SetMsg(&textScr->fonts[1], raw.unk_05 + 10785); // "Mus Rattus"...
+            if (raw.brand <= 0x0C) {
+                SysFont_SetMsg(&textScr->fonts[1], raw.brand + SYSMSG_BRAND_NAMES_START);
                 SysFont_SetHAlign(&textScr->fonts[1], 0, 107);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
             } else {
-                SysFont_SetMsg(&textScr->fonts[1], 10799); // "Unbranded"
+                SysFont_SetMsg(&textScr->fonts[1], SYSMSG_BRAND_UNBRANDED);
                 SysFont_SetHAlign(&textScr->fonts[1], 0, 107);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
             }
 
-            if (raw.unk_02 != 0xFFFF) {
-                SysFont_SetMsg(&textScr->fonts[2], raw.unk_02 + 10481); // "<ic_ne>Spark Core<ic_ci>"...
+            if (raw.psychId != 0xFFFF) {
+                SysFont_SetMsg(&textScr->fonts[2], raw.psychId + SYSMSG_PSYCH_NAMES_START);
                 SysFont_SetHAlign(&textScr->fonts[2], 0, 132);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
-            } else if (raw.unk_24 == 0xFF) {
-                SysFont_SetMsg(&textScr->fonts[2], 13113); // "â€•â€??"
+            } else if (raw.abilityId == 0xFF) {
+                SysFont_SetMsg(&textScr->fonts[2], SYSMSG_STAT_NONE);
                 SysFont_SetHAlign(&textScr->fonts[2], 0, 132);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
             } else {
-                SysFont_SetMsg(&textScr->fonts[2], raw.unk_24 + 8899); // "<ic_ab>Mother Lode"...
+                SysFont_SetMsg(&textScr->fonts[2], raw.abilityId + SYSMSG_THREAD_ABILITY_NAME_START);
                 SysFont_SetHAlign(&textScr->fonts[2], 0, 132);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
             }
 
             {
+#ifdef REGION_USA
+                SysCode buffer[40];
+#else
+                SysCode buffer[20];
+#endif
+                u16 attack          = raw.attack;
+                s16 attackGrowth    = raw.attackGrowth;
                 s32 recoveryPercent = func_02024434(itemIndex);
                 if (recoveryPercent != 0) {
-                    SysCode* fmt = SysFont_GetMsgBuf(&textScr->fonts[3], 13351); // "Recovery <cC><u32><cE>%"
+                    SysCode* fmt = SysFont_GetMsgBuf(&textScr->fonts[3], SYSMSG_PIN_RECOVERY_FMT);
                     SysFont_Format(buffer, fmt, recoveryPercent);
                     SysFont_SetHAlign(&textScr->fonts[3], 0, 101);
                     SysFont_DrawToScreen(&textScr->fonts[3], buffer, map + 2, charData + 2, 0);
                     Mem_Free(&gDebugHeap, fmt);
-                } else if (raw.unk_0E == 0) {
-                    SysFont_SetMsg(&textScr->fonts[3], 13143); // "â€•â€??"
+                } else if (attack == 0) {
+                    SysFont_SetMsg(&textScr->fonts[3], SYSMSG_PIN_STAT_NONE);
                     SysFont_SetHAlign(&textScr->fonts[3], 0, 101);
                     SysFont_DrawCurrentToScreen(&textScr->fonts[3], map + 2, charData + 2, 0);
                 } else {
                     SysCode fmt[5] = {SYSFONT_CODE_FMT_STR, SYSFONT_GLYPH_SPACE, SYSFONT_CODE_COLOR(12), SYSFONT_CODE_FMT_U32,
-                                      SYSFONT_CODE_STR_END};                       // "<str> <cC><u32>"
+                                      SYSFONT_CODE_STR_END}; // "<str> <cC><u32>"
 
-                    SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[3], 13090); // "Attack"
+                    SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[3], SYSMSG_STAT_ATTACK);
 
-                    SysFont_Format(buffer, fmt, label, func_ov043_020b5198(raw.unk_0E, raw.unk_10, 1));
+                    SysFont_Format(buffer, fmt, label, Shop_textScr_GetAttackAtLevel(attack, attackGrowth, 1));
                     SysFont_SetHAlign(&textScr->fonts[3], 0, 101);
                     SysFont_DrawToScreen(&textScr->fonts[3], buffer, map + 2, charData + 2, 0);
                     Mem_Free(&gDebugHeap, label);
                 }
             }
 
-            if (raw.unk_12 == 0) {
-                SysFont_SetMsg(&textScr->fonts[4], 13143); // "â€•â€??"
-                SysFont_SetHAlign(&textScr->fonts[4], 0, 101);
-                SysFont_DrawCurrentToScreen(&textScr->fonts[4], map + 2, charData + 2, 0);
-            } else if ((u16)(raw.unk_12 - 1) <= 1) {
-                u16      total = func_ov043_020b51ac(raw.unk_14, raw.unk_16, 1);
-                SysCode* fmt;
+            {
+#ifdef REGION_USA
+                SysCode buffer[40];
+#else
+                SysCode buffer[20];
+#endif
 
-                if (total == 1) {
-                    fmt = SysFont_GetMsgBuf(&textScr->fonts[4], 13146); // "Lasts <cC><u32><cE> use"
+                if (raw.durationType == 0) {
+                    SysFont_SetMsg(&textScr->fonts[4], SYSMSG_PIN_STAT_NONE);
+                    SysFont_SetHAlign(&textScr->fonts[4], 0, 101);
+                    SysFont_DrawCurrentToScreen(&textScr->fonts[4], map + 2, charData + 2, 0);
+                } else if (raw.durationType == 1 || raw.durationType == 2) {
+#ifdef REGION_USA
+                    u16      total = Shop_textScr_GetDurationAtLevel(raw.duration, raw.durationGrowth, 1);
+                    SysCode* fmt;
+
+                    if (total == 1) {
+                        fmt = SysFont_GetMsgBuf(&textScr->fonts[4], SYSMSG_PIN_DURATION_USE_FMT);
+                    } else {
+                        fmt = SysFont_GetMsgBuf(&textScr->fonts[4], SYSMSG_PIN_DURATION_USES_FMT);
+                    }
+
+                    SysFont_Format(buffer, fmt, total);
+#else
+                    SysCode* fmt = SysFont_GetMsgBuf(&textScr->fonts[4], SYSMSG_PIN_DURATION_USES_FMT);
+
+                    SysFont_Format(buffer, fmt, Shop_textScr_GetDurationAtLevel(raw.duration, raw.durationGrowth, 1));
+#endif
+                    SysFont_SetHAlign(&textScr->fonts[4], 0, 101);
+                    SysFont_DrawToScreen(&textScr->fonts[4], buffer, map + 2, charData + 2, 0);
+                    Mem_Free(&gDebugHeap, fmt);
                 } else {
-                    fmt = SysFont_GetMsgBuf(&textScr->fonts[4], 13145); // "Lasts <cC><u32><cE> uses"
+                    SysCode* fmt = SysFont_GetMsgBuf(&textScr->fonts[4], SYSMSG_PIN_DURATION_TIME_FMT);
+                    u16      duration[3];
+
+                    Shop_textScr_SplitSeconds(Shop_textScr_GetDurationAtLevel(raw.duration, raw.durationGrowth, 1), duration);
+                    SysFont_Format(buffer, fmt, duration[0], duration[1]);
+                    SysFont_SetHAlign(&textScr->fonts[4], 0, 101);
+                    SysFont_DrawToScreen(&textScr->fonts[4], buffer, map + 2, charData + 2, 0);
+                    Mem_Free(&gDebugHeap, fmt);
                 }
-
-                SysFont_Format(buffer, fmt, total);
-                SysFont_SetHAlign(&textScr->fonts[4], 0, 101);
-                SysFont_DrawToScreen(&textScr->fonts[4], buffer, map + 2, charData + 2, 0);
-                Mem_Free(&gDebugHeap, fmt);
-            } else {
-                SysCode* fmt         = SysFont_GetMsgBuf(&textScr->fonts[4], 13144); // "Lasts <cC><u32>.<u32><cE>s"
-                u16      duration[2] = {0};
-
-                func_ov043_020b51c0((u32)func_ov043_020b51ac(raw.unk_14, raw.unk_16, 1), duration);
-                SysFont_Format(buffer, fmt, duration[0], duration[1]);
-                SysFont_SetHAlign(&textScr->fonts[4], 0, 101);
-                SysFont_DrawToScreen(&textScr->fonts[4], buffer, map + 2, charData + 2, 0);
-                Mem_Free(&gDebugHeap, fmt);
             }
         } break;
 
         case 1: {
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].y);
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].y);
             }
 
-            if (raw.unk_30 != 0xFF) {
-                SysFont_SetMsg(&textScr->fonts[1], raw.unk_30 + 13119); // "Touch the pin"...
+            if (raw.inputType != 0xFF) {
+                SysFont_SetMsg(&textScr->fonts[1], raw.inputType + SYSMSG_PIN_INPUT_TYPES_START);
+                SysFont_SetHAlign(&textScr->fonts[1], 0, 149);
+                SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
             } else {
-                SysFont_SetMsg(&textScr->fonts[1], 13113);              // "â€•â€??"
+                SysFont_SetMsg(&textScr->fonts[1], SYSMSG_STAT_NONE);
+                SysFont_SetHAlign(&textScr->fonts[1], 0, 149);
+                SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
             }
-            SysFont_SetHAlign(&textScr->fonts[1], 0, 149);
-            SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
 
-            SysFont_SetMsg(&textScr->fonts[2], itemIndex + 9264); // "<cC>Slash vertically up on empty space<c"...
+            SysFont_SetMsg(&textScr->fonts[2], itemIndex + SYSMSG_PIN_EFFECT_HELP_START);
             SysFont_SetHAlign(&textScr->fonts[2], 1, SYSFONT_NO_LIMIT);
             SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
         } break;
 
         case 2: {
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].y);
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].y);
             }
 
-            SysFont_SetMsg(&textScr->fonts[2], itemIndex + 9568); // "Growth Bonus:   Power:<cC> Y    <cE>Uses"...
+            SysFont_SetMsg(&textScr->fonts[2], itemIndex + SYSMSG_PIN_GROWTH_HELP_START);
             SysFont_SetHAlign(&textScr->fonts[2], 1, SYSFONT_NO_LIMIT);
             SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
         } break;
 
 #ifdef REGION_USA
         case 3: {
-            SysCode buffer[20];
-            SysCode fmt[2] = {SYSFONT_CODE_FMT_U32, SYSFONT_CODE_STR_END}; // "<u32>"
 
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].y);
+            SysCode buffer[20];
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].y);
             }
 
-            SysFont_SetMsg(&textScr->fonts[2], 9872); // "Weight:                     Spin:       "...
+            SysCode fmt[2] = {SYSFONT_CODE_FMT_U32, SYSFONT_CODE_STR_END}; // "<u32>"
+            SysFont_SetMsg(&textScr->fonts[2], SYSMSG_PIN_TINPIN_HELP_START);
             SysFont_SetHAlign(&textScr->fonts[2], 1, SYSFONT_NO_LIMIT);
             SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
 
@@ -368,43 +433,57 @@ void func_ov043_020b55a4(Shop_textScr* textScr, u16* charData, u16* map, s32 ite
                 SysFont_DrawToScreen(&textScr->fonts[i + 10], buffer, map + 2, charData + 2, 0);
             }
         } break;
+#else
+        // JP prints the slammer stats inside the help text instead.
+        case 3: {
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].y);
+            }
 
+            SysFont_SetMsg(&textScr->fonts[2], itemIndex + SYSMSG_PIN_TINPIN_HELP_START);
+            SysFont_SetHAlign(&textScr->fonts[2], 1, SYSFONT_NO_LIMIT);
+            SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
+        } break;
 #endif
         case 4:
-            func_ov043_020b52ac(textScr, charData, map);
+            Shop_textScr_DrawTradeIn(textScr, charData, map);
             break;
     }
 
-    SysFont_SetMsg(&textScr->fonts[0], itemIndex + 10177); // "Ice Blow"...
+    SysFont_SetMsg(&textScr->fonts[0], itemIndex + SYSMSG_PIN_NAMES_START);
     SysFont_SetHAlign(&textScr->fonts[0], 0, 114);
     SysFont_DrawCurrentToScreen(&textScr->fonts[0], map + 2, charData + 2, 0);
 }
 
-// Nonmatching: regswap
-void func_ov043_020b5d18(Shop_textScr* textScr, u16* charData, u16* map, s32 itemIndex) {
+void Shop_textScr_DrawThread(Shop_textScr* textScr, u16* charData, u16* map, u16 itemIndex) {
     ShopObject* shop = textScr->owner;
     RawItemData raw;
 
     Shop_LoadItemEntry(&raw, itemIndex);
 
-    switch (shop->unk_854) {
+    switch (shop->selectedTab) {
         case 0: {
+#ifdef REGION_USA
             SysCode buffer[200];
+#else
+            SysCode buffer[50];
+#endif
 
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_D + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_D + i].y);
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_D + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_D + i].y);
             }
 
-            SysFont_SetMsg(&textScr->fonts[1], raw.brand + 10785); // "Mus Rattus"...
+            SysFont_SetMsg(&textScr->fonts[1], raw.brand + SYSMSG_BRAND_NAMES_START);
             SysFont_SetHAlign(&textScr->fonts[1], 0, 107);
             SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
 
             {
                 SysCode fmt[4] = {SYSFONT_CODE_FMT_STR, SYSFONT_CODE_COLOR(12), SYSFONT_CODE_FMT_U32,
-                                  SYSFONT_CODE_STR_END};                       // "<str><cC><u32>"
+                                  SYSFONT_CODE_STR_END}; // "<str><cC><u32>"
 
-                SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[2], 13096); // "Bravery Req."
+                SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[2], SYSMSG_BRAVERY_REQ);
                 SysFont_Format(buffer, fmt, label, raw.unk_08);
                 SysFont_SetHAlign(&textScr->fonts[2], 0, 101);
                 SysFont_DrawToScreen(&textScr->fonts[2], buffer, map + 2, charData + 2, 0);
@@ -412,17 +491,17 @@ void func_ov043_020b5d18(Shop_textScr* textScr, u16* charData, u16* map, s32 ite
             }
 
             if (raw.attack == 0) {
-                SysFont_SetMsg(&textScr->fonts[3], 13113); // "â€•â€??"
+                SysFont_SetMsg(&textScr->fonts[3], SYSMSG_STAT_NONE);
                 SysFont_SetHAlign(&textScr->fonts[3], 0, 101);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[3], map + 2, charData + 2, 0);
             } else {
+                SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[3], SYSMSG_STAT_ATTACK);
                 SysCode* fmt;
-                SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[3], 13090); // "Attack"
 
                 if (raw.attack > 0) {
-                    fmt = SysFont_GetMsgBuf(&textScr->fonts[3], 13115);        // "<str> <c6>+<s32>"
+                    fmt = SysFont_GetMsgBuf(&textScr->fonts[3], SYSMSG_STAT_BONUS_FMT);
                 } else {
-                    fmt        = SysFont_GetMsgBuf(&textScr->fonts[3], 13116); // "<str> <cC>-<s32>"
+                    fmt        = SysFont_GetMsgBuf(&textScr->fonts[3], SYSMSG_STAT_PENALTY_FMT);
                     raw.attack = -raw.attack;
                 }
 
@@ -434,17 +513,17 @@ void func_ov043_020b5d18(Shop_textScr* textScr, u16* charData, u16* map, s32 ite
             }
 
             if (raw.defense == 0) {
-                SysFont_SetMsg(&textScr->fonts[4], 13113); // "â€•â€??"
+                SysFont_SetMsg(&textScr->fonts[4], SYSMSG_STAT_NONE);
                 SysFont_SetHAlign(&textScr->fonts[4], 0, 101);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[4], map + 2, charData + 2, 0);
             } else {
                 SysCode* fmt;
-                SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[4], 13091); // "Defense"
+                SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[4], SYSMSG_STAT_DEFENSE);
 
                 if (raw.defense > 0) {
-                    fmt = SysFont_GetMsgBuf(&textScr->fonts[4], 13115);         // "<str> <c6>+<s32>"
+                    fmt = SysFont_GetMsgBuf(&textScr->fonts[4], SYSMSG_STAT_BONUS_FMT);
                 } else {
-                    fmt         = SysFont_GetMsgBuf(&textScr->fonts[4], 13116); // "<str> <cC>-<s32>"
+                    fmt         = SysFont_GetMsgBuf(&textScr->fonts[4], SYSMSG_STAT_PENALTY_FMT);
                     raw.defense = -raw.defense;
                 }
 
@@ -456,17 +535,17 @@ void func_ov043_020b5d18(Shop_textScr* textScr, u16* charData, u16* map, s32 ite
             }
 
             if (raw.health == 0) {
-                SysFont_SetMsg(&textScr->fonts[5], 13113); // "â€•â€??"
+                SysFont_SetMsg(&textScr->fonts[5], SYSMSG_STAT_NONE);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[5], map + 2, charData + 2, 0);
                 SysFont_SetHAlign(&textScr->fonts[5], 0, 101);
             } else {
                 SysCode* fmt;
-                SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[5], 13092); // "HP"
+                SysCode* label = SysFont_GetMsgBuf(&textScr->fonts[5], SYSMSG_STAT_HP);
 
                 if (raw.health > 0) {
-                    fmt = SysFont_GetMsgBuf(&textScr->fonts[5], 13115);        // "<str> <c6>+<s32>"
+                    fmt = SysFont_GetMsgBuf(&textScr->fonts[5], SYSMSG_STAT_BONUS_FMT);
                 } else {
-                    fmt        = SysFont_GetMsgBuf(&textScr->fonts[5], 13116); // "<str> <cC>-<s32>"
+                    fmt        = SysFont_GetMsgBuf(&textScr->fonts[5], SYSMSG_STAT_PENALTY_FMT);
                     raw.health = -raw.health;
                 }
 
@@ -479,17 +558,22 @@ void func_ov043_020b5d18(Shop_textScr* textScr, u16* charData, u16* map, s32 ite
         } break;
 
         case 1: {
+#ifdef REGION_USA
             SysCode buffer[40];
+#else
+            SysCode buffer[20];
+#endif
             SysCode fmt[3] = {SYSFONT_CODE_FMT_STR, SYSFONT_CODE_FMT_STR, SYSFONT_CODE_STR_END}; // "<str><str>"
 
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].y);
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].y);
             }
 
             {
-                SysCode* threadLabel = SysFont_GetMsgBuf(&textScr->fonts[1], 13151);              // "Threads: "
-                SysCode* slotName    = SysFont_GetMsgBuf(&textScr->fonts[1], raw.unk_03 + 13152); // "Headwear"...
+                SysCode* threadLabel = SysFont_GetMsgBuf(&textScr->fonts[1], SYSMSG_THREAD_ATTRIBUTE_LABEL);
+                SysCode* slotName =
+                    SysFont_GetMsgBuf(&textScr->fonts[1], (s16)(raw.unk_03 + SYSMSG_THREAD_ATTRIBUTE_NAMES_START));
 
                 SysFont_Format(buffer, fmt, threadLabel, slotName);
                 SysFont_SetHAlign(&textScr->fonts[1], 0, 149);
@@ -498,139 +582,151 @@ void func_ov043_020b5d18(Shop_textScr* textScr, u16* charData, u16* map, s32 ite
                 Mem_Free(&gDebugHeap, slotName);
             }
 
-            SysFont_SetMsg(&textScr->fonts[2], itemIndex + 11004); // "This baseball cap bears an "M" patch.\nA"...
+            SysFont_SetMsg(&textScr->fonts[2], itemIndex + SYSMSG_THREAD_DESC_START);
             SysFont_SetHAlign(&textScr->fonts[2], 1, SYSFONT_NO_LIMIT);
             SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
         } break;
 
         case 2: {
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].y);
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].y);
             }
 
+#ifdef REGION_USA
             ShopItemSlot* slot = &shop->slots[shop->selectedSlot];
+#else
+            ShopItemSlot* slot = shop->visibleSlots[shop->cursor];
+#endif
             if (slot->abilityRevealed == TRUE) {
-                SysFont_SetMsg(&textScr->fonts[1], raw.unk_10 + 8899); // "<ic_ab>Mother Lode"...
+                SysFont_SetMsg(&textScr->fonts[1], raw.unk_10 + SYSMSG_THREAD_ABILITY_NAME_START);
                 SysFont_SetHAlign(&textScr->fonts[1], 0, 149);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
 
-                SysFont_SetMsg(&textScr->fonts[2], raw.unk_10 + 8603); // "Increases your <cC>drop rate<cE> by 1."...
+                SysFont_SetMsg(&textScr->fonts[2], raw.unk_10 + SYSMSG_THREAD_ABILITY_HELP_START);
                 SysFont_SetHAlign(&textScr->fonts[2], 1, SYSFONT_NO_LIMIT);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
             } else {
-                SysFont_SetMsg(&textScr->fonts[1], 13280); // "Ability Locked"
+                SysFont_SetMsg(&textScr->fonts[1], SYSMSG_THREAD_ABILITY_LOCKED);
                 SysFont_SetHAlign(&textScr->fonts[1], 0, 149);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
 
-                SysFont_SetMsg(&textScr->fonts[2], 13281); // "You haven't acquired this item's ability"...
+                SysFont_SetMsg(&textScr->fonts[2], SYSMSG_THREAD_ABILITY_LOCKED_HELP);
                 SysFont_SetHAlign(&textScr->fonts[2], 1, SYSFONT_NO_LIMIT);
                 SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
             }
         } break;
 
         case 4:
-            func_ov043_020b52ac(textScr, charData, map);
+            Shop_textScr_DrawTradeIn(textScr, charData, map);
             break;
     }
 
-    SysFont_SetMsg(&textScr->fonts[0], itemIndex + 11284); // "M Cap"...
+    SysFont_SetMsg(&textScr->fonts[0], itemIndex + SYSMSG_THREAD_NAMES_START);
     SysFont_SetHAlign(&textScr->fonts[0], 0, 114);
     SysFont_DrawCurrentToScreen(&textScr->fonts[0], map + 2, charData + 2, 0);
 }
 
-void func_ov043_020b63fc(Shop_textScr* textScr, u16* charData, u16* map, s32 itemIndex) {
+void Shop_textScr_DrawFood(Shop_textScr* textScr, u16* charData, u16* map, s32 itemIndex) {
     ShopObject* shop = textScr->owner;
 
     RawFoodData raw;
 
     Shop_LoadFoodEntry(&raw, itemIndex);
 
-    switch (shop->unk_854) {
+    switch (shop->selectedTab) {
         case 0: {
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].y);
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].y);
             }
 
-            SysFont_SetMsg(&textScr->fonts[1], 13158); // "Food Item"
+            SysFont_SetMsg(&textScr->fonts[1], SYSMSG_FOOD_ITEM_LABEL);
             SysFont_SetHAlign(&textScr->fonts[1], 0, 149);
             SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
 
-            SysFont_SetMsg(&textScr->fonts[2], itemIndex + 10819); // "A regular hamburger.\nNothing special, b"...
+            SysFont_SetMsg(&textScr->fonts[2], itemIndex + SYSMSG_FOOD_DESC_START);
             SysFont_SetHAlign(&textScr->fonts[2], 1, SYSFONT_NO_LIMIT);
             SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
         } break;
 
         case 1: {
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].y);
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].y);
             }
 
             SysCode* fmt;
+#ifdef REGION_USA
             if (raw.unk_02 == 1) {
-                fmt = SysFont_GetMsgBuf(&textScr->fonts[1], 13299); // "Goes down in <u32> byte"
+                fmt = SysFont_GetMsgBuf(&textScr->fonts[1], SYSMSG_FOOD_DIGEST_BYTE);
             } else {
-                fmt = SysFont_GetMsgBuf(&textScr->fonts[1], 13298); // "Goes down in <u32> bytes"
+                fmt = SysFont_GetMsgBuf(&textScr->fonts[1], SYSMSG_FOOD_DIGEST_BYTES);
             }
+#else
+            fmt = SysFont_GetMsgBuf(&textScr->fonts[1], SYSMSG_FOOD_DIGEST_BYTES);
+#endif
 
+#ifdef REGION_USA
             SysCode buffer[200];
+#else
+            SysCode buffer[50];
+#endif
             SysFont_Format(buffer, fmt, raw.unk_02);
             SysFont_SetHAlign(&textScr->fonts[1], 0, 149);
             SysFont_DrawToScreen(&textScr->fonts[1], buffer, map + 2, charData + 2, 0);
             Mem_Free(&gDebugHeap, fmt);
 
-            s16      msgIndex = raw.stat + 13292;
-            SysCode* text = SysFont_GetMsgBuf(&textScr->fonts[2], msgIndex); // "Eat this to <cC>boost your sync rate rou"...
+            s16      msgIndex = raw.stat + SYSMSG_FOOD_EFFECT_START;
+            SysCode* text     = SysFont_GetMsgBuf(&textScr->fonts[2], msgIndex);
             SysFont_Format(buffer, text, raw.unk_0C, raw.statBonus);
             SysFont_DrawToScreen(&textScr->fonts[2], buffer, map + 2, charData + 2, 0);
             Mem_Free(&gDebugHeap, text);
         } break;
 
         case 4:
-            func_ov043_020b52ac(textScr, charData, map);
+            Shop_textScr_DrawTradeIn(textScr, charData, map);
             break;
     }
 
-    SysFont_SetMsg(&textScr->fonts[0], itemIndex + 10861); // "Hamburger"...
+    SysFont_SetMsg(&textScr->fonts[0], itemIndex + SYSMSG_FOOD_NAMES_START);
     SysFont_SetHAlign(&textScr->fonts[0], 0, 114);
     SysFont_DrawCurrentToScreen(&textScr->fonts[0], map + 2, charData + 2, 0);
 }
 
-void func_ov043_020b6668(Shop_textScr* textScr, u16* charData, u16* map, s32 itemIndex) {
+void Shop_textScr_DrawSwag(Shop_textScr* textScr, u16* charData, u16* map, s32 itemIndex) {
     ShopObject* shop = textScr->owner;
 
-    switch (shop->unk_854) {
+    switch (shop->selectedTab) {
         case 0: {
-            for (u16 i = 0; i < 17; i++) {
-                SysFont_SetPos(&textScr->fonts[i], data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].x,
-                               data_ov043_020cc95c[SHOP_TEXTSCR_LAYOUT_B + i].y);
+            for (u16 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
+                SysFont_SetPos(&textScr->fonts[i], Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].x,
+                               Shop_textScr_FontPos[SHOP_TEXTSCR_LAYOUT_B + i].y);
             }
 
-            SysFont_SetMsg(&textScr->fonts[1], 13159); // "Swag"
+            SysFont_SetMsg(&textScr->fonts[1], SYSMSG_SWAG_LABEL);
             SysFont_SetHAlign(&textScr->fonts[1], 0, 149);
             SysFont_DrawCurrentToScreen(&textScr->fonts[1], map + 2, charData + 2, 0);
 
-            SysFont_SetMsg(&textScr->fonts[2], itemIndex + 13352); // "Awe-inspiring thread, hand-dyed in Nishi"...
+            SysFont_SetMsg(&textScr->fonts[2], itemIndex + SYSMSG_SWAG_DESC_START);
             SysFont_SetHAlign(&textScr->fonts[2], 1, SYSFONT_NO_LIMIT);
             SysFont_DrawCurrentToScreen(&textScr->fonts[2], map + 2, charData + 2, 0);
         } break;
 
         case 4:
-            func_ov043_020b52ac(textScr, charData, map);
+            Shop_textScr_DrawTradeIn(textScr, charData, map);
             break;
 
         default:
             break;
     }
 
-    SysFont_SetMsg(&textScr->fonts[0], itemIndex + 13502); // "Colorful Thread"...
+    SysFont_SetMsg(&textScr->fonts[0], itemIndex + SYSMSG_SWAG_NAMES_START);
     SysFont_SetHAlign(&textScr->fonts[0], 0, 114);
     SysFont_DrawCurrentToScreen(&textScr->fonts[0], map + 2, charData + 2, 0);
 }
 
-void func_ov043_020b678c(Shop_textScr* textScr) {
+void Shop_textScr_DrawItem(Shop_textScr* textScr) {
     ShopObject* shop = textScr->owner;
 
     u16* map      = shop->resources[5].screenMap;
@@ -650,65 +746,65 @@ void func_ov043_020b678c(Shop_textScr* textScr) {
 
     switch (category) {
         case ITEM_CATEGORY_PIN:
-            func_ov043_020b55a4(textScr, charData, map, categoryIndex);
+            Shop_textScr_DrawPin(textScr, charData, map, categoryIndex);
             break;
         case ITEM_CATEGORY_THREAD:
-            func_ov043_020b5d18(textScr, charData, map, categoryIndex);
+            Shop_textScr_DrawThread(textScr, charData, map, categoryIndex);
             break;
         case ITEM_CATEGORY_FOOD:
-            func_ov043_020b63fc(textScr, charData, map, categoryIndex);
+            Shop_textScr_DrawFood(textScr, charData, map, categoryIndex);
             break;
         case ITEM_CATEGORY_SWAG:
-            func_ov043_020b6668(textScr, charData, map, categoryIndex);
+            Shop_textScr_DrawSwag(textScr, charData, map, categoryIndex);
             break;
         default:
             break;
     }
 }
 
-static s32 func_ov043_020b6864(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_textScr*      textScr = arg1->data;
-    Shop_textScr_Args* args    = arg2;
+static s32 Shop_textScr_Init(TaskPool* pool, Task* task, void* args) {
+    Shop_textScr*      textScr  = task->data;
+    Shop_textScr_Args* taskArgs = args;
 
-    textScr->owner = args->shop;
-    func_ov043_020b525c(textScr);
-    func_ov043_020b678c(textScr);
+    textScr->owner = taskArgs->shop;
+    Shop_textScr_InitFonts(textScr);
+    Shop_textScr_DrawItem(textScr);
     return 1;
 }
 
-static s32 func_ov043_020b688c(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_textScr* textScr = arg1->data;
+static s32 Shop_textScr_Update(TaskPool* pool, Task* task, void* args) {
+    Shop_textScr* textScr = task->data;
     ShopObject*   shop    = textScr->owner;
 
     if ((shop->flags & 0x40) != 0) {
         shop->flags = (u16)(shop->flags & ~0x40);
         Shop_ReloadBgResource(&shop->resources[5], 0, 1, 0, 15, 1);
-        func_ov043_020b678c(textScr);
+        Shop_textScr_DrawItem(textScr);
     }
 
     return 1;
 }
 
-static s32 func_ov043_020b68e8(TaskPool* arg0, Task* arg1, void* arg2) {
+static s32 Shop_textScr_Render(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-static s32 func_ov043_020b68f0(TaskPool* arg0, Task* arg1, void* arg2) {
-    Shop_textScr* textScr = arg1->data;
+static s32 Shop_textScr_Destroy(TaskPool* pool, Task* task, void* args) {
+    Shop_textScr* textScr = task->data;
 
-    for (s32 i = 0; i < 17; i++) {
+    for (s32 i = 0; i < SHOP_TEXTSCR_FONT_COUNT; i++) {
         SysFont_Destroy(&textScr->fonts[i]);
     }
 
     return 1;
 }
 
-static s32 func_ov043_020b6920(TaskPool* pool, Task* task, void* args, s32 stage) {
+static s32 Shop_textScr_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
-        .initialize = func_ov043_020b6864,
-        .update     = func_ov043_020b688c,
-        .render     = func_ov043_020b68e8,
-        .cleanup    = func_ov043_020b68f0,
+        .initialize = Shop_textScr_Init,
+        .update     = Shop_textScr_Update,
+        .render     = Shop_textScr_Render,
+        .cleanup    = Shop_textScr_Destroy,
     };
     return stages.iter[stage](pool, task, args);
 }

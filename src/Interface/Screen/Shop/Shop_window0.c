@@ -13,9 +13,9 @@ typedef struct {
 #else
     /* 0x142 */ SysCode textBuf[79];
 #endif
-    /* 0x2D0 */ u16 unk_2D0;
-    /* 0x2D2 */ u16 unk_2D2;
-} Shop_window0; // Size: 0x2D4 (JP: 0x1E4)
+    /* 0x2D0 */ u16 drawDelay;
+    /* 0x2D2 */ u16 textMode; // 1: both fonts draw their messages, 2: the second font draws textBuf
+} Shop_window0;               // Size: 0x2D4 (JP: 0x1E4)
 
 typedef struct {
     /* 0x0 */ s32         dataType;
@@ -60,9 +60,9 @@ SpriteFrameInfo* Shop_window0_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
 void Shop_window0_Load(Shop_window0* window, Sprite* sprite, Shop_window0_Args* windowArgs) {
     SpriteAnimation anim = Shop_window0_Anim;
 
-    window->visible = TRUE;
-    window->unk_2D0 = 2;
-    window->unk_2D2 = 2;
+    window->visible   = TRUE;
+    window->drawDelay = 2;
+    window->textMode  = 2;
 
     anim.dataType = windowArgs->dataType;
     anim.posX     = 0x80;
@@ -192,7 +192,11 @@ void Shop_window0_SetupBrowseAbilityText(Shop_window0* window) {
     ShopObject* shop       = window->shop;
     const Point fontPos[2] = {
         {24, 27},
+#ifdef REGION_USA
         { 0, 42}
+#else
+        {0, 47}
+#endif
     };
 
     for (u16 i = 0; i < 2; i++) {
@@ -227,14 +231,18 @@ void Shop_window0_SetupBrowseAbilityText(Shop_window0* window) {
 void Shop_window0_SetupBagFullText(Shop_window0* window) {
     const Point fontPos[2] = {
         {24, 27},
+#ifdef REGION_USA
         { 0, 42}
+#else
+        {0, 51}
+#endif
     };
 
     for (u16 i = 0; i < 2; i++) {
         SysFont_SetPos(&window->fonts[i], fontPos[i].x, fontPos[i].y);
     }
 
-    window->unk_2D2 = 1;
+    window->textMode = 1;
     SysFont_SetMsg(&window->fonts[0], SYSMSG_SHOP_BAG_FULL_TITLE);
     SysFont_SetHAlign(&window->fonts[0], 1, SYSFONT_NO_LIMIT);
     SysFont_SetMsg(&window->fonts[1], SYSMSG_SHOP_BAG_FULL_TEXT);
@@ -245,13 +253,13 @@ void Shop_window0_SetupBagFullText(Shop_window0* window) {
 }
 
 void Shop_window0_DrawTextDelayed(Shop_window0* window) {
-    if (window->unk_2D0 == 0) {
+    if (window->drawDelay == 0) {
         return;
     }
 
-    window->unk_2D0--;
-    if (window->unk_2D0 == 0) {
-        if (window->unk_2D2 == 1) {
+    window->drawDelay--;
+    if (window->drawDelay == 0) {
+        if (window->textMode == 1) {
             SysFont_DrawCurrentToSprite(&window->fonts[0], &window->sprite, TRUE);
             SysFont_DrawCurrentToSprite(&window->fonts[1], &window->sprite, TRUE);
         } else {

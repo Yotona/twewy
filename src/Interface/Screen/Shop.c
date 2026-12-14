@@ -205,7 +205,7 @@ void Shop_InitState(ShopState* state) {
     shop->exitTarget  = 0;
     shop->touchX      = 0;
     shop->touchY      = 0;
-    shop->unk_854     = 0;
+    shop->selectedTab = 0;
     shop->messageType = 0;
 #ifdef REGION_USA
     shop->revealedItemID = 0xFFFF;
@@ -303,7 +303,7 @@ void Shop_ReloadItemTasks(ShopObject* shop, s32 start) {
     s16        i;
 
     for (i = 0; i < 12; i++) {
-        func_ov043_020b6dc8(&state->base.taskPool, state->taskId_Item[i]);
+        Shop_item_ReleaseSprites(&state->base.taskPool, state->taskId_Item[i]);
         EasyTask_DeleteTask(&state->base.taskPool, state->taskId_Item[i]);
     }
     for (i = 0; i < 12; i++) {

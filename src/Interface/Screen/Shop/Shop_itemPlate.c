@@ -11,10 +11,10 @@ typedef struct {
     /* 0x00 */ s32         dataType;
     /* 0x04 */ ShopObject* shop;
     /* 0x08 */ u16         itemIndex;
-    /* 0x0A */ u16         itemFrame;
-    /* 0x0C */ u8          unk_0C;
+    /* 0x0A */ u16         itemID;
+    /* 0x0C */ u8          repeatable;
     /* 0x0E */ s16         unk_0E;
-    /* 0x10 */ s32         unk_10;
+    /* 0x10 */ s32         isQuest;
 } Shop_itemPlate_Args;
 
 static SpriteFrameInfo* Shop_itemPlate_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
@@ -60,13 +60,13 @@ static void Shop_itemPlate_Load(Shop_itemPlate* itemPlate, Sprite* sprite, Shop_
     anim.posX     = ((args->itemIndex % 6) * 33) + 22;
     anim.posY     = ((args->itemIndex / 6) * 41) + 39;
 
-    if (args->itemFrame == 0xFFFF) {
+    if (args->itemID == 0xFFFF) {
         itemPlate->visible = FALSE;
     } else {
         itemPlate->visible = TRUE;
-        if (args->unk_10 == 0) {
+        if (args->isQuest == 0) {
             anim.animIndex = 0x14;
-        } else if (args->unk_0C == 1) {
+        } else if (args->repeatable == 1) {
             anim.animIndex = 0x15;
         } else {
             anim.animIndex = 0x16;
@@ -121,12 +121,12 @@ static s32 Shop_itemPlate_RunTask(TaskPool* pool, Task* task, void* args, s32 st
 s32 Shop_itemPlate_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop) {
     Shop_itemPlate_Args args;
 
-    args.dataType  = dataType;
-    args.shop      = shop;
-    args.itemIndex = itemIndex;
-    args.itemFrame = shop->visibleSlots[itemIndex]->itemID;
-    args.unk_0C    = shop->visibleSlots[itemIndex]->repeatable;
-    args.unk_10    = shop->visibleSlots[itemIndex]->isQuest;
+    args.dataType   = dataType;
+    args.shop       = shop;
+    args.itemIndex  = itemIndex;
+    args.itemID     = shop->visibleSlots[itemIndex]->itemID;
+    args.repeatable = shop->visibleSlots[itemIndex]->repeatable;
+    args.isQuest    = shop->visibleSlots[itemIndex]->isQuest;
 
     return EasyTask_CreateTask(pool, &Tsk_Shop_itemPlate, NULL, 0, NULL, &args);
 }

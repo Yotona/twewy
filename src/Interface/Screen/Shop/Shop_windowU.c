@@ -7,12 +7,12 @@ typedef struct {
     /* 0x080 */ s32              unk_080;
     /* 0x084 */ ShopObject*      shop;
     /* 0x088 */ SysFont          font;
-    /* 0x104 */ BOOL             unk_104;
+    /* 0x104 */ BOOL             textDrawn;
     /* 0x108 */ u16              msgIndex;
     /* 0x10A */ char             unk_10A[2];
-    /* 0x10C */ Data*            unk_10C;
-    /* 0x110 */ void*            unk_110;
-    /* 0x114 */ PaletteResource* unk_114;
+    /* 0x10C */ Data*            shadowData;
+    /* 0x110 */ void*            shadowPalette;
+    /* 0x114 */ PaletteResource* shadowPaletteRes;
 } Shop_windowU; // Size: 0x118
 
 typedef struct {
@@ -58,8 +58,12 @@ static SpriteFrameInfo* Shop_windowU_GetFrameInfo(Sprite* sprite, s32 arg, s32 m
 }
 
 static void Shop_windowU_InitFont(Shop_windowU* window) {
+#ifdef REGION_USA
     SysFont_InitWithFont(&window->font, 3, TRUE);
     SysFont_SetSpacing(&window->font, TRUE, 0);
+#else
+    SysFont_Init(&window->font);
+#endif
 }
 
 // Centres the message on the window sprite.
@@ -95,19 +99,19 @@ static void Shop_windowU_Load(Shop_windowU* window, Sprite* sprite, Shop_windowU
 
     Sprite_UpdateAndCheck(sprite);
 
-    window->unk_10C = DatMgr_LoadPackEntry(windowArgs->dataType, NULL, 0, &Shop_BinIdentifiers[9], 23, 0);
-    window->unk_110 = Data_GetPackEntryData(window->unk_10C, 1);
-    window->unk_114 = PaletteMgr_AcquireContiguous(g_PaletteManagers[DISPLAY_SUB], window->unk_110, 5, 1);
+    window->shadowData       = DatMgr_LoadPackEntry(windowArgs->dataType, NULL, 0, &Shop_BinIdentifiers[9], 23, 0);
+    window->shadowPalette    = Data_GetPackEntryData(window->shadowData, 1);
+    window->shadowPaletteRes = PaletteMgr_AcquireContiguous(g_PaletteManagers[DISPLAY_SUB], window->shadowPalette, 5, 1);
 }
 
 static s32 Shop_windowU_Init(TaskPool* pool, Task* task, void* args) {
     Shop_windowU*      window     = task->data;
     Shop_windowU_Args* windowArgs = args;
 
-    window->shop     = windowArgs->shop;
-    window->msgIndex = windowArgs->msgIndex;
-    window->unk_080  = 0;
-    window->unk_104  = FALSE;
+    window->shop      = windowArgs->shop;
+    window->msgIndex  = windowArgs->msgIndex;
+    window->unk_080   = 0;
+    window->textDrawn = FALSE;
 
     Shop_windowU_Load(window, window->sprites, windowArgs);
     Shop_windowU_InitFont(window);
@@ -128,10 +132,10 @@ static s32 Shop_windowU_Render(TaskPool* pool, Task* task, void* args) {
     Shop_windowU* window = task->data;
 
     Sprite_RenderFrame(&window->sprites[0]);
-    Sprite_RenderAltPalette(&window->sprites[1], window->unk_114, window->unk_110, 0);
-    if (window->unk_104 == FALSE) {
+    Sprite_RenderAltPalette(&window->sprites[1], window->shadowPaletteRes, window->shadowPalette, 0);
+    if (window->textDrawn == FALSE) {
         SysFont_DrawCurrentToSprite(&window->font, window->sprites, FALSE);
-        window->unk_104 = TRUE;
+        window->textDrawn = TRUE;
     }
     return 1;
 }
@@ -142,10 +146,10 @@ static s32 Shop_windowU_Destroy(TaskPool* pool, Task* task, void* args) {
     for (s32 i = 0; i < 2; i++) {
         Sprite_Release(&window->sprites[i]);
     }
-    if (window->unk_114 != NULL) {
-        PaletteMgr_ReleaseResource(g_PaletteManagers[1], window->unk_114);
+    if (window->shadowPaletteRes != NULL) {
+        PaletteMgr_ReleaseResource(g_PaletteManagers[1], window->shadowPaletteRes);
     }
-    DatMgr_ReleaseData(window->unk_10C);
+    DatMgr_ReleaseData(window->shadowData);
     SysFont_Destroy(&window->font);
     return 1;
 }

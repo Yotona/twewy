@@ -12,7 +12,7 @@ typedef struct {
     /* 0xD8 */ u16         itemState;
     /* 0xDA */ u16         animState;
     /* 0xDC */ u16         animTimer;
-    /* 0xDE */ u16         arg_0E;
+    /* 0xDE */ u16         isAbilityReveal;
 } Shop_item2; // Size: 0xE0
 
 typedef struct {
@@ -21,7 +21,7 @@ typedef struct {
     /* 0x08 */ u16         categorizedIndex;
     /* 0x0A */ u16         category;
     /* 0x0C */ u16         iconPackIndex;
-    /* 0x0E */ u16         arg_0E;
+    /* 0x0E */ u16         isAbilityReveal;
 } Shop_item2_Args; // Size: 0x10
 
 static SpriteFrameInfo* Shop_item2_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
@@ -29,7 +29,7 @@ static s32              Shop_item2_RunTask(TaskPool* pool, Task* task, void* arg
 
 static const TaskHandle Tsk_Shop_item2 = {"Tsk_Shop_item2", Shop_item2_RunTask, sizeof(Shop_item2)};
 
-static const SpriteAnimation data_ov043_020ca690 = {
+static const SpriteAnimation Shop_item2_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -60,7 +60,8 @@ static SpriteFrameInfo* Shop_item2_GetFrameInfo(Sprite* sprite, s32 arg, s32 mod
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-void func_ov043_020b6e80(Shop_item2* item, Sprite* sprite, Shop_item2_Args* args, s32 resourceIndex, u16 packIndex) {
+static void Shop_item2_LoadIconGraphics(Shop_item2* item, Sprite* sprite, Shop_item2_Args* args, s32 resourceIndex,
+                                        u16 packIndex) {
     s32            dataType = args->dataType;
     BinIdentifier* binIden  = &Shop_BinIdentifiers[resourceIndex];
 
@@ -76,32 +77,32 @@ void func_ov043_020b6e80(Shop_item2* item, Sprite* sprite, Shop_item2_Args* args
     u8*   dest       = (u8*)sprite->unk34 + 4;
     MI_CpuCopyU8(paletteSrc, sprite->unk3C, 0x20);
 
-    s32 outer = 0;
-    while (outer < 4) {
-        s32 copyCount;
-        s32 x;
-        s32 y = 0;
-        while (y < 4) {
-            x = 0;
-            while (x < 8) {
-                copyCount = 0;
-                while (copyCount < 4) {
-                    *dest = *(src + outer * 0x80 + y * 4 + x * 0x10 + copyCount);
+    s32 blockY = 0;
+    while (blockY < 4) {
+        s32 col;
+        s32 row;
+        s32 blockX = 0;
+        while (blockX < 4) {
+            row = 0;
+            while (row < 8) {
+                col = 0;
+                while (col < 4) {
+                    *dest = *(src + blockY * 0x80 + blockX * 4 + row * 0x10 + col);
                     dest++;
-                    copyCount++;
+                    col++;
                 }
-                x++;
+                row++;
             }
-            y++;
+            blockX++;
         }
-        outer++;
+        blockY++;
     }
 
     DatMgr_ReleaseData(data);
 }
 
-void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* args) {
-    SpriteAnimation anim = data_ov043_020ca690;
+static void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* args) {
+    SpriteAnimation anim = Shop_item2_Anim;
 
     anim.dataType  = args->dataType;
     anim.binIden   = &Shop_BinIdentifiers[3];
@@ -130,7 +131,7 @@ void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* args) {
         anim.posY = 0x3C;
         _Sprite_Load(&sprites[1], &anim);
 
-        func_ov043_020b6e80(item, &sprites[1], args, 11, args->iconPackIndex + 1);
+        Shop_item2_LoadIconGraphics(item, &sprites[1], args, 11, args->iconPackIndex + 1);
     } else {
         item->visible[0] = FALSE;
         item->visible[1] = TRUE;
@@ -146,7 +147,7 @@ void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* args) {
         anim.posY = 0x40;
         _Sprite_Load(&sprites[1], &anim);
 
-        func_ov043_020b6e80(item, &sprites[1], args, 12, args->iconPackIndex + 1);
+        Shop_item2_LoadIconGraphics(item, &sprites[1], args, 12, args->iconPackIndex + 1);
     }
 
     anim.binIden   = &Shop_BinIdentifiers[3];
@@ -159,12 +160,12 @@ void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* args) {
     anim.posY = 0x40;
     _Sprite_Load(&sprites[2], &anim);
 
-    item->affineScaleX = 0x2000;
-    item->affineScaleY = 0x19A;
-    item->itemState    = args->category;
-    item->animState    = 0;
-    item->animTimer    = 9;
-    item->arg_0E       = args->arg_0E;
+    item->affineScaleX    = 0x2000;
+    item->affineScaleY    = 0x19A;
+    item->itemState       = args->category;
+    item->animState       = 0;
+    item->animTimer       = 9;
+    item->isAbilityReveal = args->isAbilityReveal;
 }
 
 static s32 Shop_item2_Init(TaskPool* pool, Task* task, void* args) {
@@ -185,7 +186,7 @@ static s32 Shop_item2_Update(TaskPool* pool, Task* task, void* args) {
                 item->affineScaleY += 0x333;
                 if (item->affineScaleY >= 0x2000) {
                     item->affineScaleY = 0x2000;
-                    if (item->arg_0E != 1) {
+                    if (item->isAbilityReveal != 1) {
                         item->animState = 1;
                     } else {
                         item->visible[0] = TRUE;
@@ -215,18 +216,17 @@ static s32 Shop_item2_Update(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching
 static s32 Shop_item2_Render(TaskPool* pool, Task* task, void* args) {
     Shop_item2* item   = task->data;
-    u32         affine = (u16)OamMgr_AllocAffineGroup(g_OamMgr, 0, item->affineScaleX, item->affineScaleY, 0) << 0x1B;
+    u32         affine = OamMgr_AllocAffineGroup(g_OamMgr, 0, item->affineScaleX, item->affineScaleY, 0);
 
     for (s32 i = 0; i < 3; i++) {
         Sprite* sprite = &item->sprites[i];
 
-        sprite->unk_0A.raw = (sprite->unk_0A.raw & ~1) | 1;
-        sprite->unk_0A.raw = (sprite->unk_0A.raw & ~0x3E0) | (affine >> 0x16);
+        sprite->unk_0A.unk_00 = 1;
+        sprite->unk_0A.unk_05 = affine;
 
-        if (item->visible[i] != 0) {
+        if (item->visible[i]) {
             Sprite_RenderFrame(sprite);
         }
     }
@@ -252,14 +252,14 @@ static s32 Shop_item2_RunTask(TaskPool* pool, Task* task, void* args, s32 stage)
     return stages.iter[stage](pool, task, args);
 }
 
-s32 Shop_item2_CreateTask(TaskPool* pool, s32 dataType, u16 itemID, s16 arg3, ShopObject* shop) {
+s32 Shop_item2_CreateTask(TaskPool* pool, s32 dataType, u16 itemID, s16 isAbilityReveal, ShopObject* shop) {
     Shop_item2_Args args;
 
     args.dataType         = dataType;
     args.shop             = shop;
     args.categorizedIndex = Inventory_GetCategorizedIndex(itemID);
     args.category         = Inventory_GetCategory(itemID);
-    args.arg_0E           = arg3;
+    args.isAbilityReveal  = isAbilityReveal;
 
     switch (args.category) {
         case ITEM_CATEGORY_PIN: {

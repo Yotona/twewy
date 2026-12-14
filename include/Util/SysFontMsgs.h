@@ -78,6 +78,7 @@
     #define SYSMSG_RESULT_SLEEP_TOTAL_HMS 12215 // "A total of  <u32>h <u32>m <u32>s  have p"...
     // menu_shop.xls
     #define SYSMSG_SHOP_NAMES_START        12216 // "104 Building"..
+    #define SYSMSG_SHOP_GENRES_START       12263 // "104 Building", "Go-go gear"..
     #define SYSMSG_SHOP_CLERK_NAMES_START  12310 // "Ayu Hamaguchi"..
     #define SYSMSG_SHOP_FRIENDSHIP_UP      12345 // "Friendship level up!"
     #define SYSMSG_SHOP_FRIENDSHIP_UP_TIPS 12346 // "<c8>You've grown on the seller!<cE>\nThe"...
@@ -182,7 +183,11 @@
     #define SYSMSG_PIN_STOCKPILE_FULL_SINGULAR 13316 // "Your stockpile is full!\nYou can only ho"...
     #define SYSMSG_PIN_CLASS_LIMIT_START       13317 // "You're over your <cC>class limit<cE>!\nYo"...
     // USA-only: JP has no money cap warning.
-    #define SYSMSG_PIN_WALLET_FULL 13322 // "Warning:\nYour <cC>wallet<cE> is full, so"...
+    #define SYSMSG_PIN_WALLET_FULL          13322 // "Warning:\nYour <cC>wallet<cE> is full, so"...
+    #define SYSMSG_SHOP_TRADE_ITEM_FMT      13323 // "<c6><str><cE>"
+    #define SYSMSG_SHOP_TRADE_REQUIRED_FMT  13324 // "x <u32>"
+    #define SYSMSG_SHOP_TRADE_OWNED_FMT     13325 // ". . . You own: <u32>"
+    #define SYSMSG_SHOP_TRADE_OWNED_LOW_FMT 13326 // ". . . <cC>You own: <u32>"
     // USA-only: JP formats the plain number with a local template.
     #define SYSMSG_PIN_PRICE_FMT            13328 // "$ <u32>"
     #define SYSMSG_PIN_PRICE_THOUSANDS_FMT  13329 // "$ <u32>,<u32><u32><u32>"
@@ -259,6 +264,7 @@
     #define SYSMSG_RESULT_SLEEP_DHM             12133 // "<u32>{0898}<u32>{070C}{070A}<u32>{082F}"
     #define SYSMSG_RESULT_SLEEP_HMS             12134 // "<u32>{070C}{070A}<u32>{082F}<u32>{03A9}"
     #define SYSMSG_SHOP_NAMES_START             12135 // "１０４ビル"..
+    #define SYSMSG_SHOP_GENRES_START            12182
     #define SYSMSG_SHOP_CLERK_NAMES_START       12229 // "{067A}{031A}　アユカ"..
     #define SYSMSG_SHOP_FRIENDSHIP_UP           12264 // "ショップ{026E}{02FB}との{027B}"...
     #define SYSMSG_SHOP_FRIENDSHIP_UP_TIPS      12265 // "<c8>ショップ{026E}{02FB}と{02"...
@@ -349,6 +355,10 @@
     #define SYSMSG_PIN_CANNOT_SELL              13210 // "<cC>このバッジは{056B}{0330}でき"...
     #define SYSMSG_PIN_STOCKPILE_FULL           13211 // "<cC>ストックバッジ<cE>がいっぱいです！"...
     #define SYSMSG_PIN_CLASS_LIMIT_START        13212 // "<cC>クラス<cE>{02AB}{028A}オ"...
+    #define SYSMSG_SHOP_TRADE_ITEM_FMT          13217 // "「<str>」"
+    #define SYSMSG_SHOP_TRADE_REQUIRED_FMT      13218 // "×<u32>"
+    #define SYSMSG_SHOP_TRADE_OWNED_FMT         13219 // "…　{026B}{0733}{0290}　×<u32>"
+    #define SYSMSG_SHOP_TRADE_OWNED_LOW_FMT     13220 // "…　<cC>{026B}{0733}{0290}　×<u32>"
     #define SYSMSG_SHOP_PRICE_FMT               13221 // "<cC>{0225}<u32>"
     #define SYSMSG_SHOP_BUY_CONFIRM             13222 // "この{041D}{02C6}を{065E}{02"...
     #define SYSMSG_PIN_SELL_CONFIRM             13223 // "このバッジを{056B}{0330}しますか？"

@@ -50,11 +50,11 @@ static SpriteFrameInfo* Shop_itemCur_GetFrameInfo(Sprite* sprite, s32 arg, s32 m
     Sprite_FrameInfoCallbackSorted(sprite, mode, 0x3C0000);
 }
 
-static void Shop_itemCur_Load(Shop_itemCur* taskData, Sprite* sprites, Shop_itemCur_Args* args) {
+static void Shop_itemCur_Load(Shop_itemCur* itemCur, Sprite* sprites, Shop_itemCur_Args* args) {
     SpriteAnimation anim = Shop_itemCur_Anim;
 
-    taskData->visible = TRUE;
-    taskData->unk_48  = 0;
+    itemCur->visible = TRUE;
+    itemCur->unk_48  = 0;
 
     anim.dataType  = args->dataType;
     anim.animIndex = 0x12;
