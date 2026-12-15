@@ -375,9 +375,74 @@ src/Interface/Phone/MenuBadge/MenuBadge_mstStarU.c:
     .data       start:0x020cbeac end:0x020cbec4
 
 src/Interface/Phone/MenuScena.c:
-    .text       start:0x0209aca4 end:0x0209f320
-    .rodata     start:0x020c90d4 end:0x020c96e4
-    .data       start:0x020cbec4 end:0x020cc134
+    complete
+    .text       start:0x0209aca4 end:0x0209c280
+    .rodata     start:0x020c90d4 end:0x020c93c8
+    .data       start:0x020cbec4 end:0x020cc04c
+
+src/Interface/Phone/MenuScenaData.c:
+    .text       start:0x0209c280 end:0x0209d110
+    .rodata     start:0x020c93c8 end:0x020c93f8
+
+src/Interface/Phone/MenuScena/MenuScena_icon.c:
+    complete
+    .text       start:0x0209d110 end:0x0209d3f4
+    .rodata     start:0x020c93f8 end:0x020c9440
+    .data       start:0x020cc04c end:0x020cc060
+
+src/Interface/Phone/MenuScena/MenuScena_sceChr.c:
+    complete
+    .text       start:0x0209d3f4 end:0x0209d658
+    .rodata     start:0x020c9440 end:0x020c9488
+    .data       start:0x020cc060 end:0x020cc078
+
+src/Interface/Phone/MenuScena/MenuScena_sceStar.c:
+    complete
+    .text       start:0x0209d658 end:0x0209da18
+    .rodata     start:0x020c9488 end:0x020c94d0
+    .data       start:0x020cc078 end:0x020cc090
+
+src/Interface/Phone/MenuScena/MenuScena_sceRep.c:
+    complete
+    .text       start:0x0209da18 end:0x0209dc94
+    .rodata     start:0x020c94d0 end:0x020c9518
+    .data       start:0x020cc090 end:0x020cc0a8
+
+src/Interface/Phone/MenuScena/MenuScena_cur.c:
+    complete
+    .text       start:0x0209dc94 end:0x0209df08
+    .rodata     start:0x020c9518 end:0x020c9560
+    .data       start:0x020cc0a8 end:0x020cc0bc
+
+src/Interface/Phone/MenuScena/MenuScena_helpCur.c:
+    complete
+    .text       start:0x0209df08 end:0x0209e2ac
+    .rodata     start:0x020c9560 end:0x020c95a8
+    .data       start:0x020cc0bc end:0x020cc0d4
+
+src/Interface/Phone/MenuScena/MenuScena_pointer.c:
+    complete
+    .text       start:0x0209e2ac end:0x0209e4e4
+    .rodata     start:0x020c95a8 end:0x020c95f0
+    .data       start:0x020cc0d4 end:0x020cc0ec
+
+src/Interface/Phone/MenuScena/MenuScena_helpCurU.c:
+    complete
+    .text       start:0x0209e4e4 end:0x0209e7b0
+    .rodata     start:0x020c95f0 end:0x020c9638
+    .data       start:0x020cc0ec end:0x020cc104
+
+src/Interface/Phone/MenuScena/MenuScena_textScrU.c:
+    complete
+    .text       start:0x0209e7b0 end:0x0209efb0
+    .rodata     start:0x020c9638 end:0x020c9694
+    .data       start:0x020cc104 end:0x020cc11c
+
+src/Interface/Phone/MenuScena/MenuScena_sceStarU.c:
+    complete
+    .text       start:0x0209efb0 end:0x0209f320
+    .rodata     start:0x020c9694 end:0x020c96e4
+    .data       start:0x020cc11c end:0x020cc134
 
 src/Interface/Phone/MenuEquip.c:
     complete

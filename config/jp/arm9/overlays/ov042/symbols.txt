@@ -651,120 +651,120 @@ MenuBadge_helpCurU_Render kind:function(arm,size=0x40) addr:0x0209a050
 MenuBadge_helpCurU_Release kind:function(arm,size=0x30) addr:0x0209a090
 MenuBadge_helpCurU_RunTask kind:function(arm,size=0x48) addr:0x0209a0c0
 MenuBadge_helpCurU_CreateTask kind:function(arm,size=0x34) addr:0x0209a108
-func_ov042_0209a13c kind:function(arm,size=0x8c) addr:0x0209a13c
-func_ov042_0209a1c8 kind:function(arm,size=0x16c) addr:0x0209a1c8
-func_ov042_0209a334 kind:function(arm,size=0x58) addr:0x0209a334
-func_ov042_0209a38c kind:function(arm,size=0x70) addr:0x0209a38c
-func_ov042_0209a3fc kind:function(arm,size=0xd0) addr:0x0209a3fc
-func_ov042_0209a4cc kind:function(arm,size=0x344) addr:0x0209a4cc
-func_ov042_0209a810 kind:function(arm,size=0x14c) addr:0x0209a810
-func_ov042_0209a95c kind:function(arm,size=0x98) addr:0x0209a95c
-func_ov042_0209a9f4 kind:function(arm,size=0x144) addr:0x0209a9f4
-func_ov042_0209ab38 kind:function(arm,size=0x28) addr:0x0209ab38
-func_ov042_0209ab60 kind:function(arm,size=0x12c) addr:0x0209ab60
-func_ov042_0209ac8c kind:function(arm,size=0x144) addr:0x0209ac8c
-func_ov042_0209add0 kind:function(arm,size=0x80) addr:0x0209add0
-func_ov042_0209ae50 kind:function(arm,size=0x40) addr:0x0209ae50
-func_ov042_0209ae90 kind:function(arm,size=0x444) addr:0x0209ae90
-func_ov042_0209b2d4 kind:function(arm,size=0xe8) addr:0x0209b2d4
-func_ov042_0209b3bc kind:function(arm,size=0x1c) addr:0x0209b3bc
-func_ov042_0209b3d8 kind:function(arm,size=0x14) addr:0x0209b3d8
-func_ov042_0209b3ec kind:function(arm,size=0x3c) addr:0x0209b3ec
-func_ov042_0209b428 kind:function(arm,size=0x4c) addr:0x0209b428
-func_ov042_0209b474 kind:function(arm,size=0x20) addr:0x0209b474
-func_ov042_0209b494 kind:function(arm,size=0x68) addr:0x0209b494
-func_ov042_0209b4fc kind:function(arm,size=0x5c) addr:0x0209b4fc
-func_ov042_0209b558 kind:function(arm,size=0x1c0) addr:0x0209b558
-func_ov042_0209b718 kind:function(arm,size=0x78) addr:0x0209b718
-func_ov042_0209b790 kind:function(arm,size=0xa8) addr:0x0209b790
-func_ov042_0209b838 kind:function(arm,size=0x8c) addr:0x0209b838
-func_ov042_0209b8c4 kind:function(arm,size=0xcc) addr:0x0209b8c4
-func_ov042_0209b990 kind:function(arm,size=0xe4) addr:0x0209b990
-func_ov042_0209ba74 kind:function(arm,size=0x200) addr:0x0209ba74
-func_ov042_0209bc74 kind:function(arm,size=0x214) addr:0x0209bc74
-func_ov042_0209be88 kind:function(arm,size=0xac) addr:0x0209be88
-func_ov042_0209bf34 kind:function(arm,size=0x88) addr:0x0209bf34
-func_ov042_0209bfbc kind:function(arm,size=0x38) addr:0x0209bfbc
-func_ov042_0209bff4 kind:function(arm,size=0x48) addr:0x0209bff4
-func_ov042_0209c03c kind:function(arm,size=0x3c) addr:0x0209c03c
-func_ov042_0209c078 kind:function(arm,size=0x24) addr:0x0209c078
-func_ov042_0209c09c kind:function(arm,size=0x154) addr:0x0209c09c
-func_ov042_0209c1f0 kind:function(arm,size=0x4) addr:0x0209c1f0
-func_ov042_0209c1f4 kind:function(arm,size=0x60) addr:0x0209c1f4
-func_ov042_0209c254 kind:function(arm,size=0x9c) addr:0x0209c254
-func_ov042_0209c2f0 kind:function(arm,size=0xa8) addr:0x0209c2f0
-func_ov042_0209c398 kind:function(arm,size=0x28) addr:0x0209c398
-func_ov042_0209c3c0 kind:function(arm,size=0xa4) addr:0x0209c3c0
-func_ov042_0209c464 kind:function(arm,size=0x44) addr:0x0209c464
-func_ov042_0209c4a8 kind:function(arm,size=0x2c) addr:0x0209c4a8
-func_ov042_0209c4d4 kind:function(arm,size=0x48) addr:0x0209c4d4
-func_ov042_0209c51c kind:function(arm,size=0x34) addr:0x0209c51c
-func_ov042_0209c550 kind:function(arm,size=0xa8) addr:0x0209c550
-func_ov042_0209c5f8 kind:function(arm,size=0xcc) addr:0x0209c5f8
-func_ov042_0209c6c4 kind:function(arm,size=0x18) addr:0x0209c6c4
-func_ov042_0209c6dc kind:function(arm,size=0x14) addr:0x0209c6dc
-func_ov042_0209c6f0 kind:function(arm,size=0x20) addr:0x0209c6f0
-func_ov042_0209c710 kind:function(arm,size=0x14) addr:0x0209c710
-func_ov042_0209c724 kind:function(arm,size=0x48) addr:0x0209c724
-func_ov042_0209c76c kind:function(arm,size=0x48) addr:0x0209c76c
-func_ov042_0209c7b4 kind:function(arm,size=0xac) addr:0x0209c7b4
-func_ov042_0209c860 kind:function(arm,size=0x1a4) addr:0x0209c860
-func_ov042_0209ca04 kind:function(arm,size=0x28) addr:0x0209ca04
-func_ov042_0209ca2c kind:function(arm,size=0x34) addr:0x0209ca2c
-func_ov042_0209ca60 kind:function(arm,size=0x48) addr:0x0209ca60
-func_ov042_0209caa8 kind:function(arm,size=0x34) addr:0x0209caa8
-func_ov042_0209cadc kind:function(arm,size=0x48) addr:0x0209cadc
-func_ov042_0209cb24 kind:function(arm,size=0x50) addr:0x0209cb24
-func_ov042_0209cb74 kind:function(arm,size=0xa8) addr:0x0209cb74
-func_ov042_0209cc1c kind:function(arm,size=0xd4) addr:0x0209cc1c
-func_ov042_0209ccf0 kind:function(arm,size=0x28) addr:0x0209ccf0
-func_ov042_0209cd18 kind:function(arm,size=0x14) addr:0x0209cd18
-func_ov042_0209cd2c kind:function(arm,size=0x20) addr:0x0209cd2c
-func_ov042_0209cd4c kind:function(arm,size=0x14) addr:0x0209cd4c
-func_ov042_0209cd60 kind:function(arm,size=0x48) addr:0x0209cd60
-func_ov042_0209cda8 kind:function(arm,size=0x48) addr:0x0209cda8
-func_ov042_0209cdf0 kind:function(arm,size=0x9c) addr:0x0209cdf0
-func_ov042_0209ce8c kind:function(arm,size=0x94) addr:0x0209ce8c
-func_ov042_0209cf20 kind:function(arm,size=0x28) addr:0x0209cf20
-func_ov042_0209cf48 kind:function(arm,size=0x6c) addr:0x0209cf48
-func_ov042_0209cfb4 kind:function(arm,size=0x20) addr:0x0209cfb4
-func_ov042_0209cfd4 kind:function(arm,size=0x14) addr:0x0209cfd4
-func_ov042_0209cfe8 kind:function(arm,size=0x48) addr:0x0209cfe8
-func_ov042_0209d030 kind:function(arm,size=0x34) addr:0x0209d030
-func_ov042_0209d064 kind:function(arm,size=0x9c) addr:0x0209d064
-func_ov042_0209d100 kind:function(arm,size=0x100) addr:0x0209d100
-func_ov042_0209d200 kind:function(arm,size=0x20) addr:0x0209d200
-func_ov042_0209d220 kind:function(arm,size=0x100) addr:0x0209d220
-func_ov042_0209d320 kind:function(arm,size=0x40) addr:0x0209d320
-func_ov042_0209d360 kind:function(arm,size=0x2c) addr:0x0209d360
-func_ov042_0209d38c kind:function(arm,size=0x48) addr:0x0209d38c
-func_ov042_0209d3d4 kind:function(arm,size=0x34) addr:0x0209d3d4
-func_ov042_0209d408 kind:function(arm,size=0x9c) addr:0x0209d408
-func_ov042_0209d4a4 kind:function(arm,size=0xa8) addr:0x0209d4a4
-func_ov042_0209d54c kind:function(arm,size=0x20) addr:0x0209d54c
-func_ov042_0209d56c kind:function(arm,size=0x7c) addr:0x0209d56c
-func_ov042_0209d5e8 kind:function(arm,size=0x40) addr:0x0209d5e8
-func_ov042_0209d628 kind:function(arm,size=0x30) addr:0x0209d628
-func_ov042_0209d658 kind:function(arm,size=0x48) addr:0x0209d658
-func_ov042_0209d6a0 kind:function(arm,size=0x34) addr:0x0209d6a0
-func_ov042_0209d6d4 kind:function(arm,size=0x38) addr:0x0209d6d4
-func_ov042_0209d70c kind:function(arm,size=0x308) addr:0x0209d70c
-func_ov042_0209da14 kind:function(arm,size=0x1a0) addr:0x0209da14
-func_ov042_0209dbb4 kind:function(arm,size=0x1b4) addr:0x0209dbb4
-func_ov042_0209dd68 kind:function(arm,size=0x28) addr:0x0209dd68
-func_ov042_0209dd90 kind:function(arm,size=0x90) addr:0x0209dd90
-func_ov042_0209de20 kind:function(arm,size=0x8) addr:0x0209de20
-func_ov042_0209de28 kind:function(arm,size=0x30) addr:0x0209de28
-func_ov042_0209de58 kind:function(arm,size=0x48) addr:0x0209de58
-func_ov042_0209dea0 kind:function(arm,size=0x34) addr:0x0209dea0
-func_ov042_0209ded4 kind:function(arm,size=0x9c) addr:0x0209ded4
-func_ov042_0209df70 kind:function(arm,size=0x12c) addr:0x0209df70
-func_ov042_0209e09c kind:function(arm,size=0x20) addr:0x0209e09c
-func_ov042_0209e0bc kind:function(arm,size=0x90) addr:0x0209e0bc
-func_ov042_0209e14c kind:function(arm,size=0x48) addr:0x0209e14c
-func_ov042_0209e194 kind:function(arm,size=0x34) addr:0x0209e194
-func_ov042_0209e1c8 kind:function(arm,size=0x48) addr:0x0209e1c8
-func_ov042_0209e210 kind:function(arm,size=0x34) addr:0x0209e210
+MenuScena_InitState kind:function(arm,size=0x8c) addr:0x0209a13c
+MenuScena_CreateTasks kind:function(arm,size=0x16c) addr:0x0209a1c8
+MenuScena_RefreshChapterBg kind:function(arm,size=0x58) addr:0x0209a334
+MenuScena_StageFadeIn kind:function(arm,size=0x70) addr:0x0209a38c
+MenuScena_StageOpenHelp kind:function(arm,size=0xd0) addr:0x0209a3fc
+MenuScena_StageMain kind:function(arm,size=0x344) addr:0x0209a4cc
+MenuScena_StageHelp kind:function(arm,size=0x14c) addr:0x0209a810
+MenuScena_StageCloseHelp kind:function(arm,size=0x98) addr:0x0209a95c
+MenuScena_StageReport kind:function(arm,size=0x144) addr:0x0209a9f4
+MenuScena_StageFadeOut kind:function(arm,size=0x28) addr:0x0209ab38
+MenuScena_Init kind:function(arm,size=0x12c) addr:0x0209ab60
+MenuScena_Update kind:function(arm,size=0x144) addr:0x0209ac8c
+MenuScena_Destroy kind:function(arm,size=0x80) addr:0x0209add0
+ProcessOverlay_MenuScena kind:function(arm,size=0x40) addr:0x0209ae50
+MenuScena_InitDisplay kind:function(arm,size=0x444) addr:0x0209ae90
+MenuScena_VBlank kind:function(arm,size=0xe8) addr:0x0209b2d4
+MenuScena_RegisterVBlank kind:function(arm,size=0x1c) addr:0x0209b3bc
+MenuScena_DeregisterVBlank kind:function(arm,size=0x14) addr:0x0209b3d8
+MenuScena_IsPointInRect kind:function(arm,size=0x3c) addr:0x0209b3ec
+MenuScena_SetSpriteFrame kind:function(arm,size=0x4c) addr:0x0209b428
+func_ov043_0209c308 kind:function(arm,size=0x20) addr:0x0209b474
+MenuScena_HasAllStars kind:function(arm,size=0x68) addr:0x0209b494
+MenuScena_IsChapterComplete kind:function(arm,size=0x5c) addr:0x0209b4fc
+MenuScena_UpdateStars kind:function(arm,size=0x1c0) addr:0x0209b558
+MenuScena_InitChapters kind:function(arm,size=0x78) addr:0x0209b718
+MenuScena_GetButtonAtPoint kind:function(arm,size=0xa8) addr:0x0209b790
+MenuScena_GetChapterAtPoint kind:function(arm,size=0x8c) addr:0x0209b838
+MenuScena_GetReportAtPoint kind:function(arm,size=0xcc) addr:0x0209b8c4
+MenuScena_GetHelpButtonAtPoint kind:function(arm,size=0xe4) addr:0x0209b990
+MenuScena_LoadBgResource kind:function(arm,size=0x200) addr:0x0209ba74
+MenuScena_LoadBgResourceIndexed kind:function(arm,size=0x214) addr:0x0209bc74
+MenuScena_LoadBgScreen kind:function(arm,size=0xac) addr:0x0209be88
+MenuScena_ReleaseBgResource kind:function(arm,size=0x88) addr:0x0209bf34
+MenuScena_ReleaseBgScreen kind:function(arm,size=0x38) addr:0x0209bfbc
+MenuScena_ReloadBgResource kind:function(arm,size=0x48) addr:0x0209bff4
+MenuScena_ReloadBgScreen kind:function(arm,size=0x3c) addr:0x0209c03c
+MenuScena_ClearBgResource kind:function(arm,size=0x24) addr:0x0209c078
+MenuScena_LoadBackgrounds kind:function(arm,size=0x154) addr:0x0209c09c
+MenuScena_UpdateBackgrounds kind:function(arm,size=0x4) addr:0x0209c1f0
+MenuScena_ReleaseBackgrounds kind:function(arm,size=0x60) addr:0x0209c1f4
+MenuScena_icon_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209c254 local
+MenuScena_icon_Load kind:function(arm,size=0xa8) addr:0x0209c2f0 local
+MenuScena_icon_Init kind:function(arm,size=0x28) addr:0x0209c398 local
+MenuScena_icon_Update kind:function(arm,size=0xa4) addr:0x0209c3c0 local
+MenuScena_icon_Render kind:function(arm,size=0x44) addr:0x0209c464 local
+MenuScena_icon_Release kind:function(arm,size=0x2c) addr:0x0209c4a8 local
+MenuScena_icon_RunTask kind:function(arm,size=0x48) addr:0x0209c4d4 local
+MenuScena_icon_CreateTask kind:function(arm,size=0x34) addr:0x0209c51c
+MenuScena_sceChr_GetFrameInfo kind:function(arm,size=0xa8) addr:0x0209c550 local
+MenuScena_sceChr_Load kind:function(arm,size=0xcc) addr:0x0209c5f8 local
+MenuScena_sceChr_Init kind:function(arm,size=0x18) addr:0x0209c6c4 local
+MenuScena_sceChr_Update kind:function(arm,size=0x14) addr:0x0209c6dc local
+MenuScena_sceChr_Render kind:function(arm,size=0x20) addr:0x0209c6f0 local
+MenuScena_sceChr_Release kind:function(arm,size=0x14) addr:0x0209c710 local
+MenuScena_sceChr_RunTask kind:function(arm,size=0x48) addr:0x0209c724 local
+MenuScena_sceChr_CreateTask kind:function(arm,size=0x48) addr:0x0209c76c
+MenuScena_sceStar_GetFrameInfo kind:function(arm,size=0xac) addr:0x0209c7b4 local
+MenuScena_sceStar_Load kind:function(arm,size=0x1a4) addr:0x0209c860 local
+MenuScena_sceStar_Init kind:function(arm,size=0x28) addr:0x0209ca04 local
+MenuScena_sceStar_Update kind:function(arm,size=0x34) addr:0x0209ca2c local
+MenuScena_sceStar_Render kind:function(arm,size=0x48) addr:0x0209ca60 local
+MenuScena_sceStar_Release kind:function(arm,size=0x34) addr:0x0209caa8 local
+MenuScena_sceStar_RunTask kind:function(arm,size=0x48) addr:0x0209cadc local
+MenuScena_sceStar_CreateTask kind:function(arm,size=0x50) addr:0x0209cb24
+MenuScena_sceRep_GetFrameInfo kind:function(arm,size=0xa8) addr:0x0209cb74 local
+MenuScena_sceRep_Load kind:function(arm,size=0xd4) addr:0x0209cc1c local
+MenuScena_sceRep_Init kind:function(arm,size=0x28) addr:0x0209ccf0 local
+MenuScena_sceRep_Update kind:function(arm,size=0x14) addr:0x0209cd18 local
+MenuScena_sceRep_Render kind:function(arm,size=0x20) addr:0x0209cd2c local
+MenuScena_sceRep_Release kind:function(arm,size=0x14) addr:0x0209cd4c local
+MenuScena_sceRep_RunTask kind:function(arm,size=0x48) addr:0x0209cd60 local
+MenuScena_sceRep_CreateTask kind:function(arm,size=0x48) addr:0x0209cda8
+MenuScena_cur_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209cdf0 local
+MenuScena_cur_Load kind:function(arm,size=0x94) addr:0x0209ce8c local
+MenuScena_cur_Init kind:function(arm,size=0x28) addr:0x0209cf20 local
+MenuScena_cur_Update kind:function(arm,size=0x6c) addr:0x0209cf48 local
+MenuScena_cur_Render kind:function(arm,size=0x20) addr:0x0209cfb4 local
+MenuScena_cur_Release kind:function(arm,size=0x14) addr:0x0209cfd4 local
+MenuScena_cur_RunTask kind:function(arm,size=0x48) addr:0x0209cfe8 local
+MenuScena_cur_CreateTask kind:function(arm,size=0x34) addr:0x0209d030
+MenuScena_helpCur_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209d064 local
+MenuScena_helpCur_Load kind:function(arm,size=0x100) addr:0x0209d100 local
+MenuScena_helpCur_Init kind:function(arm,size=0x20) addr:0x0209d200 local
+MenuScena_helpCur_Update kind:function(arm,size=0x100) addr:0x0209d220 local
+MenuScena_helpCur_Render kind:function(arm,size=0x40) addr:0x0209d320 local
+MenuScena_helpCur_Release kind:function(arm,size=0x2c) addr:0x0209d360 local
+MenuScena_helpCur_RunTask kind:function(arm,size=0x48) addr:0x0209d38c local
+MenuScena_helpCur_CreateTask kind:function(arm,size=0x34) addr:0x0209d3d4
+MenuScena_helpCurU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209d408 local
+MenuScena_helpCurU_Load kind:function(arm,size=0xa8) addr:0x0209d4a4 local
+MenuScena_helpCurU_Init kind:function(arm,size=0x20) addr:0x0209d54c local
+MenuScena_helpCurU_Update kind:function(arm,size=0x7c) addr:0x0209d56c local
+MenuScena_helpCurU_Render kind:function(arm,size=0x40) addr:0x0209d5e8 local
+MenuScena_helpCurU_Release kind:function(arm,size=0x30) addr:0x0209d628 local
+MenuScena_helpCurU_RunTask kind:function(arm,size=0x48) addr:0x0209d658 local
+MenuScena_helpCurU_CreateTask kind:function(arm,size=0x34) addr:0x0209d6a0
+MenuScena_textScrU_InitFonts kind:function(arm,size=0x38) addr:0x0209d6d4 local
+MenuScena_textScrU_DrawChapterPage kind:function(arm,size=0x308) addr:0x0209d70c local
+MenuScena_textScrU_DrawMenuHelpPage kind:function(arm,size=0x1a0) addr:0x0209da14 local
+MenuScena_textScrU_DrawReportHelpPage kind:function(arm,size=0x1b4) addr:0x0209dbb4 local
+MenuScena_textScrU_Init kind:function(arm,size=0x28) addr:0x0209dd68 local
+MenuScena_textScrU_Update kind:function(arm,size=0x90) addr:0x0209dd90 local
+MenuScena_textScrU_Render kind:function(arm,size=0x8) addr:0x0209de20 local
+MenuScena_textScrU_Release kind:function(arm,size=0x30) addr:0x0209de28 local
+MenuScena_textScrU_RunTask kind:function(arm,size=0x48) addr:0x0209de58 local
+MenuScena_textScrU_CreateTask kind:function(arm,size=0x34) addr:0x0209dea0
+MenuScena_sceStarU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209ded4 local
+MenuScena_sceStarU_Load kind:function(arm,size=0x12c) addr:0x0209df70 local
+MenuScena_sceStarU_Init kind:function(arm,size=0x20) addr:0x0209e09c local
+MenuScena_sceStarU_Update kind:function(arm,size=0x90) addr:0x0209e0bc local
+MenuScena_sceStarU_Render kind:function(arm,size=0x48) addr:0x0209e14c local
+MenuScena_sceStarU_Release kind:function(arm,size=0x34) addr:0x0209e194 local
+MenuScena_sceStarU_RunTask kind:function(arm,size=0x48) addr:0x0209e1c8 local
+MenuScena_sceStarU_CreateTask kind:function(arm,size=0x34) addr:0x0209e210
 MenuEquip_InitState kind:function(arm,size=0xe8) addr:0x0209e244
 MenuEquip_CreateTasks kind:function(arm,size=0x3ac) addr:0x0209e32c
 MenuEquip_DestroySlotTasks kind:function(arm,size=0x84) addr:0x0209e6d8
@@ -2002,46 +2002,42 @@ data_ov042_020c5770 kind:data(any) addr:0x020c5770
 Tsk_MenuBadge_helpCurU kind:data(any) addr:0x020c579c
 data_ov042_020c57a8 kind:data(any) addr:0x020c57a8
 MenuBadge_helpCurU_Anim kind:data(any) addr:0x020c57b8
-data_ov042_020c57e4 kind:data(any) addr:0x020c57e4
-data_ov042_020c57f0 kind:data(any) addr:0x020c57f0
-data_ov042_020c5808 kind:data(any) addr:0x020c5808
-data_ov042_020c580a kind:data(any) addr:0x020c580a
-data_ov042_020c5860 kind:data(any) addr:0x020c5860
-data_ov042_020c5878 kind:data(any) addr:0x020c5878
-data_ov042_020c5880 kind:data(any) addr:0x020c5880
-data_ov042_020c5888 kind:data(any) addr:0x020c5888
-data_ov042_020c58a8 kind:data(any) addr:0x020c58a8
-data_ov042_020c58b0 kind:data(any) addr:0x020c58b0
-data_ov042_020c58c8 kind:data(any) addr:0x020c58c8
+OvlProc_MenuScena kind:data(any) addr:0x020c57e4 local
+MenuScena_ReportPageCounts kind:data(any) addr:0x020c57f0 local
+MenuScena_ChapterPositions kind:data(any) addr:0x020c5808
+MenuScena_BinIdentifiers kind:data(any) addr:0x020c5860
+MenuScena_StarConditions kind:data(any) addr:0x020c58c8
 data_ov042_020c5ad8 kind:data(any) addr:0x020c5ad8
-data_ov042_020c5b08 kind:data(any) addr:0x020c5b08
-data_ov042_020c5b14 kind:data(any) addr:0x020c5b14
-data_ov042_020c5b24 kind:data(any) addr:0x020c5b24
-data_ov042_020c5b50 kind:data(any) addr:0x020c5b50
-data_ov042_020c5b5c kind:data(any) addr:0x020c5b5c
-data_ov042_020c5b6c kind:data(any) addr:0x020c5b6c
-data_ov042_020c5b98 kind:data(any) addr:0x020c5b98
-data_ov042_020c5ba4 kind:data(any) addr:0x020c5ba4
-data_ov042_020c5bb4 kind:data(any) addr:0x020c5bb4
-data_ov042_020c5be0 kind:data(any) addr:0x020c5be0
-data_ov042_020c5bec kind:data(any) addr:0x020c5bec
-data_ov042_020c5bfc kind:data(any) addr:0x020c5bfc
-data_ov042_020c5c28 kind:data(any) addr:0x020c5c28
-data_ov042_020c5c34 kind:data(any) addr:0x020c5c34
-data_ov042_020c5c44 kind:data(any) addr:0x020c5c44
-data_ov042_020c5c70 kind:data(any) addr:0x020c5c70
-data_ov042_020c5c7c kind:data(any) addr:0x020c5c7c
-data_ov042_020c5c8c kind:data(any) addr:0x020c5c8c
-data_ov042_020c5cb8 kind:data(any) addr:0x020c5cb8
-data_ov042_020c5cc4 kind:data(any) addr:0x020c5cc4
-data_ov042_020c5cd4 kind:data(any) addr:0x020c5cd4
-data_ov042_020c5d00 kind:data(any) addr:0x020c5d00
-data_ov042_020c5d24 kind:data(any) addr:0x020c5d24
-data_ov042_020c5d34 kind:data(any) addr:0x020c5d34
-data_ov042_020c5d5c kind:data(any) addr:0x020c5d5c
-data_ov042_020c5d64 kind:data(any) addr:0x020c5d64
-data_ov042_020c5d70 kind:data(any) addr:0x020c5d70
-data_ov042_020c5d80 kind:data(any) addr:0x020c5d80
+Tsk_MenuScena_icon kind:data(any) addr:0x020c5b08 local
+@1521 kind:data(any) addr:0x020c5b14 local
+MenuScena_icon_Anim kind:data(any) addr:0x020c5b24 local
+Tsk_MenuScena_sceChr kind:data(any) addr:0x020c5b50 local
+@1486 kind:data(any) addr:0x020c5b5c local
+MenuScena_sceChr_Anim kind:data(any) addr:0x020c5b6c local
+Tsk_MenuScena_sceStar kind:data(any) addr:0x020c5b98 local
+@1527 kind:data(any) addr:0x020c5ba4 local
+MenuScena_sceStar_Anim kind:data(any) addr:0x020c5bb4 local
+Tsk_MenuScena_sceRep kind:data(any) addr:0x020c5be0 local
+@1490 kind:data(any) addr:0x020c5bec local
+MenuScena_sceRep_Anim kind:data(any) addr:0x020c5bfc local
+Tsk_MenuScena_cur kind:data(any) addr:0x020c5c28 local
+@1491 kind:data(any) addr:0x020c5c34 local
+MenuScena_cur_Anim kind:data(any) addr:0x020c5c44 local
+Tsk_MenuScena_helpCur kind:data(any) addr:0x020c5c70 local
+@1577 kind:data(any) addr:0x020c5c7c local
+MenuScena_helpCur_Anim kind:data(any) addr:0x020c5c8c local
+Tsk_MenuScena_helpCurU kind:data(any) addr:0x020c5cb8 local
+@1511 kind:data(any) addr:0x020c5cc4 local
+MenuScena_helpCurU_Anim kind:data(any) addr:0x020c5cd4 local
+Tsk_MenuScena_textScrU kind:data(any) addr:0x020c5d00 local
+@1612 kind:data(any) addr:0x020c5d0c local
+@1632 kind:data(any) addr:0x020c5d18 local
+@1696 kind:data(any) addr:0x020c5d24 local
+@1574 kind:data(any) addr:0x020c5d34 local
+@1451 kind:data(any) addr:0x020c5d5c local
+Tsk_MenuScena_sceStarU kind:data(any) addr:0x020c5d64 local
+@1538 kind:data(any) addr:0x020c5d70 local
+MenuScena_sceStarU_Anim kind:data(any) addr:0x020c5d80 local
 data_ov042_020c5dac kind:data(any) addr:0x020c5dac
 data_ov043_020c96f0 kind:data(any) addr:0x020c5db8
 data_ov043_020c9758 kind:data(any) addr:0x020c5e20
@@ -2434,29 +2430,29 @@ data_ov042_020c8324 kind:data(any) addr:0x020c8324
 data_ov042_020c833c kind:data(any) addr:0x020c833c
 data_ov042_020c834c kind:data(any) addr:0x020c834c
 data_ov042_020c8354 kind:data(any) addr:0x020c8354
-data_ov042_020c836c kind:data(any) addr:0x020c836c
-data_ov042_020c8370 kind:data(any) addr:0x020c8370
-data_ov042_020c8380 kind:data(any) addr:0x020c8380
-data_ov042_020c839c kind:data(any) addr:0x020c839c
-data_ov042_020c83b8 kind:data(any) addr:0x020c83b8
-data_ov042_020c83d4 kind:data(any) addr:0x020c83d4
-data_ov042_020c83f4 kind:data(any) addr:0x020c83f4
-data_ov042_020c8414 kind:data(any) addr:0x020c8414
-data_ov042_020c8434 kind:data(any) addr:0x020c8434
-data_ov042_020c8454 kind:data(any) addr:0x020c8454
-data_ov042_020c8474 kind:data(any) addr:0x020c8474
-data_ov042_020c8494 kind:data(any) addr:0x020c8494
-data_ov042_020c84b4 kind:data(any) addr:0x020c84b4
-data_ov042_020c84d4 kind:data(any) addr:0x020c84d4
-data_ov042_020c84f4 kind:data(any) addr:0x020c84f4
-data_ov042_020c8508 kind:data(any) addr:0x020c8508
-data_ov042_020c8520 kind:data(any) addr:0x020c8520
-data_ov042_020c8538 kind:data(any) addr:0x020c8538
-data_ov042_020c8550 kind:data(any) addr:0x020c8550
-data_ov042_020c8564 kind:data(any) addr:0x020c8564
-data_ov042_020c857c kind:data(any) addr:0x020c857c
-data_ov042_020c8594 kind:data(any) addr:0x020c8594
-data_ov042_020c85ac kind:data(any) addr:0x020c85ac
+data_ov043_020cbec4 kind:data(any) addr:0x020c836c local
+@1882 kind:data(any) addr:0x020c8370 local
+@1885 kind:data(any) addr:0x020c8380 local
+@1891 kind:data(any) addr:0x020c839c local
+@1893 kind:data(any) addr:0x020c83b8 local
+@1894 kind:data(any) addr:0x020c83d4 local
+@1883 kind:data(any) addr:0x020c83f4 local
+@1884 kind:data(any) addr:0x020c8414 local
+@1886 kind:data(any) addr:0x020c8434 local
+@1887 kind:data(any) addr:0x020c8454 local
+@1892 kind:data(any) addr:0x020c8474 local
+@1890 kind:data(any) addr:0x020c8494 local
+@1888 kind:data(any) addr:0x020c84b4 local
+@1889 kind:data(any) addr:0x020c84d4 local
+@1430 kind:data(any) addr:0x020c84f4 local
+@1430 kind:data(any) addr:0x020c8508 local
+@1430 kind:data(any) addr:0x020c8520 local
+@1430 kind:data(any) addr:0x020c8538 local
+@1430 kind:data(any) addr:0x020c8550 local
+@1470 kind:data(any) addr:0x020c8564 local
+@1430 kind:data(any) addr:0x020c857c local
+@1556 kind:data(any) addr:0x020c8594 local
+@1430 kind:data(any) addr:0x020c85ac local
 data_ov042_020c85c4 kind:data(any) addr:0x020c85c4
 data_ov042_020c85c8 kind:data(any) addr:0x020c85c8
 data_ov042_020c85d8 kind:data(any) addr:0x020c85d8
@@ -2640,7 +2636,7 @@ data_ov042_020c95cc kind:data(any) addr:0x020c95cc
 data_ov042_020c95dc kind:data(any) addr:0x020c95dc
 data_ov042_020c95f0 kind:data(any) addr:0x020c95f0
 data_ov042_020c9600 kind:bss addr:0x020c9600
-data_ov042_020c9604 kind:bss addr:0x020c9604
+MenuScena_HideIcons kind:bss addr:0x020c9604
 data_ov042_020c9608 kind:bss addr:0x020c9608
 Shop_State kind:bss addr:0x020c960c local
 data_ov042_020c9610 kind:bss addr:0x020c9610

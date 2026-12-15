@@ -94,7 +94,7 @@ extern void func_ov042_020824a0(void* state);
 extern void ProcessOverlay_TakTest(void* state);
 extern void ProcessOverlay_MenuTop(void* state);
 extern void ProcessOverlay_MenuBadge(void* state);
-extern void func_ov043_0209bce4(void* state);
+extern void ProcessOverlay_MenuScena(void* state);
 extern void ProcessOverlay_MenuEquip(void* state);
 extern void ProcessOverlay_Shop(void* state);
 extern void func_ov043_020bd414(void* state);
@@ -127,7 +127,7 @@ const DebugLauncherOption Options_Takami[14] = {
     // "Feature: Badge Select", "Description: Screen for organizing badges"
     {3,   "機能\:バッジセレクト",       "説明:バッジを編成する画面",                  43, ProcessOverlay_MenuBadge},
     // "Feature: Scenario Select", "Description: Scenario selection screen"
-    {4, "機能\:シナリオセレクト",     "説明:シナリオを選択する画面",                  43,      func_ov043_0209bce4},
+    {4, "機能\:シナリオセレクト",     "説明:シナリオを選択する画面",                  43, ProcessOverlay_MenuScena},
     // "Feature: Equipment", "Description: Equipment selection screen"
     {5,           "機能\:そうび",       "説明:そうびを選択する画面",                  43, ProcessOverlay_MenuEquip},
     // "Feature: Result", "Description: Result screen after battle"
