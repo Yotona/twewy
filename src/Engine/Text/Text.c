@@ -220,38 +220,39 @@ void func_0200fc70(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5,
     s32 temp_r12;
     s32 temp_lr;
     s32 temp_r10;
-    s32 temp_r4;
-    s32 temp_r5 = 0;
-    s32 temp_r6;
-    s32 temp_r9;
+    s32 remainingBits;
+    s32 arg0Index = 0;
+    s32 bitsOffset;
+    s32 currentBit;
     arg3 *= 4;
     if (arg4 <= 0) {
         return;
     }
-    s32 temp_r7 = temp_r5;
+    s32 temp_r7 = arg0Index;
     do {
-        // u8* temp_r4_ptr = &arg1[temp_r7]; // 0x38
-        temp_r4  = (arg1[temp_r7 + 1] << 0x8) | arg1[temp_r7]; // 0x48
-        temp_r12 = 0;
-        temp_lr  = temp_r12;
-        temp_r6  = temp_r12;
+        // u8* remainingBits_ptr = &arg1[temp_r7]; // 0x38
+        remainingBits = (arg1[temp_r7 + 1] << 0x8) | arg1[temp_r7]; // 0x48
+        temp_r12      = 0;
+        temp_lr       = temp_r12;
+        bitsOffset    = temp_r12;
         if (arg3 > 0) {
             do {
 
-                temp_r12 |= arg2[temp_r4 & 0x3] << temp_r6;
-                temp_lr |= data_0205ae64[temp_r4 & 0x3] << temp_r6;
-                temp_r4 = temp_r4 >> 0x2; // 0x70
-                temp_r6 += 0x4;
-            } while (temp_r6 < arg3);
+                currentBit = remainingBits & 0x3;
+                temp_r12 |= arg2[currentBit] << bitsOffset;
+                temp_lr |= data_0205ae64[currentBit] << bitsOffset;
+                remainingBits = remainingBits >> 0x2; // 0x70
+                bitsOffset += 0x4;
+            } while (bitsOffset < arg3);
         }
-        arg0[temp_r5] &= (*arg6 | (temp_lr << *arg7)); // 0xa0
-        temp_r7 += arg5;                               // 0xa4
-        arg0[temp_r5] |= temp_r12 << *arg7;            // 0xb0
-        arg0[temp_r5 + 8] &= (arg6[1] | (u32)temp_lr >> arg7[1]);
-        arg0[temp_r5 + 8] |= (u32)temp_r12 >> arg7[1];
-        temp_r5++;
+        arg0[arg0Index] &= (*arg6 | (temp_lr << *arg7)); // 0xa0
+        temp_r7 += arg5;                                 // 0xa4
+        arg0[arg0Index] |= temp_r12 << *arg7;            // 0xb0
+        arg0[arg0Index + 8] &= (arg6[1] | (u32)temp_lr >> arg7[1]);
+        arg0[arg0Index + 8] |= (u32)temp_r12 >> arg7[1];
+        arg0Index++;
 
-    } while (temp_r5 < arg4);
+    } while (arg0Index < arg4);
 }
 
 s32 func_0200fd64(UnkMedText* arg0) {
