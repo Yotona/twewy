@@ -215,8 +215,56 @@ void func_0200fb88(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5,
     } while (arg0Index < arg4);
 }
 
-void func_0200fc70(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {
+void func_0200fc70(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5, u32* arg6, u32* arg7) {
     // Not yet implemented
+    arg3 *= 4;
+    s32 temp_r4;
+    s32 temp_r5 = 0;
+    if (arg4 <= 0) {
+        return;
+    }
+    s32 temp_r7 = temp_r5;
+    s32 temp_r6;
+    s32 temp_r12;
+    s32 temp_lr;
+    s32 temp_r9;
+    s32 temp_r10;
+    do {
+        // u8* temp_r4_ptr = &arg1[temp_r7]; // 0x38
+        temp_r6  = arg1[1 + temp_r7]; // 0x38
+        temp_r4  = arg1[temp_r7];     // 0x3c
+        temp_r12 = 0;
+        temp_lr  = temp_r12;
+        temp_r4 |= temp_r6 << 0x8; // 0x48
+        temp_r6 = temp_r12;
+        if (arg3 <= 0) {
+            do {
+
+                temp_r9  = temp_r4 & 0x3;
+                temp_r10 = arg2[temp_r9];
+                temp_r9  = data_0205ae64[temp_r9];
+                temp_r12 |= temp_r10 << temp_r6;
+                temp_lr |= temp_r9 << temp_r6;
+                temp_r4 = temp_r4 >> 0x2; // 0x70
+                temp_r6 += 0x4;
+            } while (temp_r6 < arg3);
+        }
+        temp_r10 = arg0[temp_r5];
+        temp_r9  = *arg6; // 0x88
+        temp_r9 |= temp_lr >> *arg7;
+        temp_r9       = temp_r10 & temp_r9;
+        arg0[temp_r5] = temp_r9;                           // 0xa0
+        temp_r7 += arg5;                                   // 0xa4
+        temp_r4           = *arg7;
+        temp_r4           = temp_r9 | temp_r12 << temp_r4; // 0xac
+        arg0[temp_r5]     = temp_r4;                       // 0xb0
+        temp_r9           = arg7[1];
+        temp_r9           = temp_r4 & temp_r9;             // 0xcc
+        arg0[temp_r5 + 8] = temp_r9;
+        arg0[temp_r5 + 8] = temp_r9 | temp_r12 << arg7[1];
+
+        temp_r5++;
+    } while (temp_r5 < arg4);
 }
 
 s32 func_0200fd64(UnkMedText* arg0) {
