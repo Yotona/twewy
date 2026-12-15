@@ -65,7 +65,7 @@ void func_0202b878(void);
 extern void ProcessOverlay_MenuEquip(void* state);
 extern void func_ov028_020e82d0(void* state);
 extern void ProcessOverlay_MenuBadge(void* state);
-extern void func_ov043_0209bce4(void* state);
+extern void ProcessOverlay_MenuScena(void* state);
 extern void ProcessOverlay_Save(void* state);
 extern void ProcessOverlay_FriendList(void* state);
 extern void ProcessOverlay_OtosuMenu_MultiplayerEnter(void* menuObj);
@@ -473,7 +473,7 @@ void MenuTop_Update(MenuTopState* state) {
         } break;
         case 4: {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_43_ID, func_ov043_0209bce4, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_43_ID, ProcessOverlay_MenuScena, NULL, PROCESS_STAGE_INIT);
         } break;
         case 5: {
             OverlayTag tag;
@@ -572,6 +572,9 @@ void MenuTop_InitDisplay(void) {
     Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 3, 1, 1, 0x304);
 
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].priority = 0;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].priority = 0; // intentionally duplicated line for match
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].priority = 0; // intentionally duplicated line for match
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].priority = 0; // intentionally duplicated line for match
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[1].priority = 1;
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[2].priority = 2;
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[3].priority = 3;

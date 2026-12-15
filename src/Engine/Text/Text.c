@@ -18,7 +18,9 @@ const FuncPtr data_0205aea4[20] = {
     func_0200fa28, func_0200fa28, func_0200fa28, func_0200fa28, func_0200fa28, func_0200fa28,
 };
 
-s32 data_0205ae64;
+const s32 data_0205ae64[16] = {
+    0xf, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+};
 s32 data_0205ae24;
 s32 data_0205b0f4;
 
@@ -173,8 +175,44 @@ void func_0200fad4(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5,
     } while (arg0Index < arg4);
 }
 
-void func_0200fb88(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {
-    // Not yet implemented
+void func_0200fb88(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5, u32* arg6, u32* arg7) {
+    s32 temp_r12;
+    s32 temp_lr;
+    s32 remainingBits;
+    s32 arg0Index;
+    s32 bitsOffset;
+    s32 arg1Index;
+    s32 currentBit;
+    arg0Index = 0;
+    arg3 *= 4;
+    if (arg4 <= 0) {
+        return;
+    }
+    arg1Index = arg0Index;
+    do {
+
+        temp_r12   = 0;
+        temp_lr    = 0;
+        bitsOffset = 0;
+
+        remainingBits = arg1[arg1Index];
+        if (arg3 > 0) {
+            do {
+                currentBit = remainingBits & 0x1;
+                temp_r12 |= arg2[currentBit] << bitsOffset;
+                temp_lr |= data_0205ae64[currentBit] << bitsOffset;
+                remainingBits >>= 0x1;
+                bitsOffset += 4;
+            } while (bitsOffset < arg3);
+        }
+        arg0[arg0Index] &= *arg6 | (temp_lr << *arg7);
+        arg1Index += arg5;
+        arg0[arg0Index] |= temp_r12 << *arg7;
+        arg0[arg0Index + 8] &= arg6[1] | ((u32)temp_lr >> arg7[1]);
+        arg0[arg0Index + 8] |= (u32)temp_r12 >> arg7[1];
+        arg0Index++;
+
+    } while (arg0Index < arg4);
 }
 
 void func_0200fc70(u32*, u8*, u32*, s32, s32, u32, u32*, u32*) {

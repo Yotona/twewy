@@ -651,120 +651,120 @@ MenuBadge_helpCurU_Render kind:function(arm,size=0x40) addr:0x0209a050
 MenuBadge_helpCurU_Release kind:function(arm,size=0x30) addr:0x0209a090
 MenuBadge_helpCurU_RunTask kind:function(arm,size=0x48) addr:0x0209a0c0
 MenuBadge_helpCurU_CreateTask kind:function(arm,size=0x34) addr:0x0209a108
-func_ov042_0209a13c kind:function(arm,size=0x8c) addr:0x0209a13c
-func_ov042_0209a1c8 kind:function(arm,size=0x16c) addr:0x0209a1c8
-func_ov042_0209a334 kind:function(arm,size=0x58) addr:0x0209a334
-func_ov042_0209a38c kind:function(arm,size=0x70) addr:0x0209a38c
-func_ov042_0209a3fc kind:function(arm,size=0xd0) addr:0x0209a3fc
-func_ov042_0209a4cc kind:function(arm,size=0x344) addr:0x0209a4cc
-func_ov042_0209a810 kind:function(arm,size=0x14c) addr:0x0209a810
-func_ov042_0209a95c kind:function(arm,size=0x98) addr:0x0209a95c
-func_ov042_0209a9f4 kind:function(arm,size=0x144) addr:0x0209a9f4
-func_ov042_0209ab38 kind:function(arm,size=0x28) addr:0x0209ab38
-func_ov042_0209ab60 kind:function(arm,size=0x12c) addr:0x0209ab60
-func_ov042_0209ac8c kind:function(arm,size=0x144) addr:0x0209ac8c
-func_ov042_0209add0 kind:function(arm,size=0x80) addr:0x0209add0
-func_ov042_0209ae50 kind:function(arm,size=0x40) addr:0x0209ae50
-func_ov042_0209ae90 kind:function(arm,size=0x444) addr:0x0209ae90
-func_ov042_0209b2d4 kind:function(arm,size=0xe8) addr:0x0209b2d4
-func_ov042_0209b3bc kind:function(arm,size=0x1c) addr:0x0209b3bc
-func_ov042_0209b3d8 kind:function(arm,size=0x14) addr:0x0209b3d8
-func_ov042_0209b3ec kind:function(arm,size=0x3c) addr:0x0209b3ec
-func_ov042_0209b428 kind:function(arm,size=0x4c) addr:0x0209b428
-func_ov042_0209b474 kind:function(arm,size=0x20) addr:0x0209b474
-func_ov042_0209b494 kind:function(arm,size=0x68) addr:0x0209b494
-func_ov042_0209b4fc kind:function(arm,size=0x5c) addr:0x0209b4fc
-func_ov042_0209b558 kind:function(arm,size=0x1c0) addr:0x0209b558
-func_ov042_0209b718 kind:function(arm,size=0x78) addr:0x0209b718
-func_ov042_0209b790 kind:function(arm,size=0xa8) addr:0x0209b790
-func_ov042_0209b838 kind:function(arm,size=0x8c) addr:0x0209b838
-func_ov042_0209b8c4 kind:function(arm,size=0xcc) addr:0x0209b8c4
-func_ov042_0209b990 kind:function(arm,size=0xe4) addr:0x0209b990
-func_ov042_0209ba74 kind:function(arm,size=0x200) addr:0x0209ba74
-func_ov042_0209bc74 kind:function(arm,size=0x214) addr:0x0209bc74
-func_ov042_0209be88 kind:function(arm,size=0xac) addr:0x0209be88
-func_ov042_0209bf34 kind:function(arm,size=0x88) addr:0x0209bf34
-func_ov042_0209bfbc kind:function(arm,size=0x38) addr:0x0209bfbc
-func_ov042_0209bff4 kind:function(arm,size=0x48) addr:0x0209bff4
-func_ov042_0209c03c kind:function(arm,size=0x3c) addr:0x0209c03c
-func_ov042_0209c078 kind:function(arm,size=0x24) addr:0x0209c078
-func_ov042_0209c09c kind:function(arm,size=0x154) addr:0x0209c09c
-func_ov042_0209c1f0 kind:function(arm,size=0x4) addr:0x0209c1f0
-func_ov042_0209c1f4 kind:function(arm,size=0x60) addr:0x0209c1f4
-func_ov042_0209c254 kind:function(arm,size=0x9c) addr:0x0209c254
-func_ov042_0209c2f0 kind:function(arm,size=0xa8) addr:0x0209c2f0
-func_ov042_0209c398 kind:function(arm,size=0x28) addr:0x0209c398
-func_ov042_0209c3c0 kind:function(arm,size=0xa4) addr:0x0209c3c0
-func_ov042_0209c464 kind:function(arm,size=0x44) addr:0x0209c464
-func_ov042_0209c4a8 kind:function(arm,size=0x2c) addr:0x0209c4a8
-func_ov042_0209c4d4 kind:function(arm,size=0x48) addr:0x0209c4d4
-func_ov042_0209c51c kind:function(arm,size=0x34) addr:0x0209c51c
-func_ov042_0209c550 kind:function(arm,size=0xa8) addr:0x0209c550
-func_ov042_0209c5f8 kind:function(arm,size=0xcc) addr:0x0209c5f8
-func_ov042_0209c6c4 kind:function(arm,size=0x18) addr:0x0209c6c4
-func_ov042_0209c6dc kind:function(arm,size=0x14) addr:0x0209c6dc
-func_ov042_0209c6f0 kind:function(arm,size=0x20) addr:0x0209c6f0
-func_ov042_0209c710 kind:function(arm,size=0x14) addr:0x0209c710
-func_ov042_0209c724 kind:function(arm,size=0x48) addr:0x0209c724
-func_ov042_0209c76c kind:function(arm,size=0x48) addr:0x0209c76c
-func_ov042_0209c7b4 kind:function(arm,size=0xac) addr:0x0209c7b4
-func_ov042_0209c860 kind:function(arm,size=0x1a4) addr:0x0209c860
-func_ov042_0209ca04 kind:function(arm,size=0x28) addr:0x0209ca04
-func_ov042_0209ca2c kind:function(arm,size=0x34) addr:0x0209ca2c
-func_ov042_0209ca60 kind:function(arm,size=0x48) addr:0x0209ca60
-func_ov042_0209caa8 kind:function(arm,size=0x34) addr:0x0209caa8
-func_ov042_0209cadc kind:function(arm,size=0x48) addr:0x0209cadc
-func_ov042_0209cb24 kind:function(arm,size=0x50) addr:0x0209cb24
-func_ov042_0209cb74 kind:function(arm,size=0xa8) addr:0x0209cb74
-func_ov042_0209cc1c kind:function(arm,size=0xd4) addr:0x0209cc1c
-func_ov042_0209ccf0 kind:function(arm,size=0x28) addr:0x0209ccf0
-func_ov042_0209cd18 kind:function(arm,size=0x14) addr:0x0209cd18
-func_ov042_0209cd2c kind:function(arm,size=0x20) addr:0x0209cd2c
-func_ov042_0209cd4c kind:function(arm,size=0x14) addr:0x0209cd4c
-func_ov042_0209cd60 kind:function(arm,size=0x48) addr:0x0209cd60
-func_ov042_0209cda8 kind:function(arm,size=0x48) addr:0x0209cda8
-func_ov042_0209cdf0 kind:function(arm,size=0x9c) addr:0x0209cdf0
-func_ov042_0209ce8c kind:function(arm,size=0x94) addr:0x0209ce8c
-func_ov042_0209cf20 kind:function(arm,size=0x28) addr:0x0209cf20
-func_ov042_0209cf48 kind:function(arm,size=0x6c) addr:0x0209cf48
-func_ov042_0209cfb4 kind:function(arm,size=0x20) addr:0x0209cfb4
-func_ov042_0209cfd4 kind:function(arm,size=0x14) addr:0x0209cfd4
-func_ov042_0209cfe8 kind:function(arm,size=0x48) addr:0x0209cfe8
-func_ov042_0209d030 kind:function(arm,size=0x34) addr:0x0209d030
-func_ov042_0209d064 kind:function(arm,size=0x9c) addr:0x0209d064
-func_ov042_0209d100 kind:function(arm,size=0x100) addr:0x0209d100
-func_ov042_0209d200 kind:function(arm,size=0x20) addr:0x0209d200
-func_ov042_0209d220 kind:function(arm,size=0x100) addr:0x0209d220
-func_ov042_0209d320 kind:function(arm,size=0x40) addr:0x0209d320
-func_ov042_0209d360 kind:function(arm,size=0x2c) addr:0x0209d360
-func_ov042_0209d38c kind:function(arm,size=0x48) addr:0x0209d38c
-func_ov042_0209d3d4 kind:function(arm,size=0x34) addr:0x0209d3d4
-func_ov042_0209d408 kind:function(arm,size=0x9c) addr:0x0209d408
-func_ov042_0209d4a4 kind:function(arm,size=0xa8) addr:0x0209d4a4
-func_ov042_0209d54c kind:function(arm,size=0x20) addr:0x0209d54c
-func_ov042_0209d56c kind:function(arm,size=0x7c) addr:0x0209d56c
-func_ov042_0209d5e8 kind:function(arm,size=0x40) addr:0x0209d5e8
-func_ov042_0209d628 kind:function(arm,size=0x30) addr:0x0209d628
-func_ov042_0209d658 kind:function(arm,size=0x48) addr:0x0209d658
-func_ov042_0209d6a0 kind:function(arm,size=0x34) addr:0x0209d6a0
-func_ov042_0209d6d4 kind:function(arm,size=0x38) addr:0x0209d6d4
-func_ov042_0209d70c kind:function(arm,size=0x308) addr:0x0209d70c
-func_ov042_0209da14 kind:function(arm,size=0x1a0) addr:0x0209da14
-func_ov042_0209dbb4 kind:function(arm,size=0x1b4) addr:0x0209dbb4
-func_ov042_0209dd68 kind:function(arm,size=0x28) addr:0x0209dd68
-func_ov042_0209dd90 kind:function(arm,size=0x90) addr:0x0209dd90
-func_ov042_0209de20 kind:function(arm,size=0x8) addr:0x0209de20
-func_ov042_0209de28 kind:function(arm,size=0x30) addr:0x0209de28
-func_ov042_0209de58 kind:function(arm,size=0x48) addr:0x0209de58
-func_ov042_0209dea0 kind:function(arm,size=0x34) addr:0x0209dea0
-func_ov042_0209ded4 kind:function(arm,size=0x9c) addr:0x0209ded4
-func_ov042_0209df70 kind:function(arm,size=0x12c) addr:0x0209df70
-func_ov042_0209e09c kind:function(arm,size=0x20) addr:0x0209e09c
-func_ov042_0209e0bc kind:function(arm,size=0x90) addr:0x0209e0bc
-func_ov042_0209e14c kind:function(arm,size=0x48) addr:0x0209e14c
-func_ov042_0209e194 kind:function(arm,size=0x34) addr:0x0209e194
-func_ov042_0209e1c8 kind:function(arm,size=0x48) addr:0x0209e1c8
-func_ov042_0209e210 kind:function(arm,size=0x34) addr:0x0209e210
+MenuScena_InitState kind:function(arm,size=0x8c) addr:0x0209a13c
+MenuScena_CreateTasks kind:function(arm,size=0x16c) addr:0x0209a1c8
+MenuScena_RefreshChapterBg kind:function(arm,size=0x58) addr:0x0209a334
+MenuScena_StageFadeIn kind:function(arm,size=0x70) addr:0x0209a38c
+MenuScena_StageOpenHelp kind:function(arm,size=0xd0) addr:0x0209a3fc
+MenuScena_StageMain kind:function(arm,size=0x344) addr:0x0209a4cc
+MenuScena_StageHelp kind:function(arm,size=0x14c) addr:0x0209a810
+MenuScena_StageCloseHelp kind:function(arm,size=0x98) addr:0x0209a95c
+MenuScena_StageReport kind:function(arm,size=0x144) addr:0x0209a9f4
+MenuScena_StageFadeOut kind:function(arm,size=0x28) addr:0x0209ab38
+MenuScena_Init kind:function(arm,size=0x12c) addr:0x0209ab60
+MenuScena_Update kind:function(arm,size=0x144) addr:0x0209ac8c
+MenuScena_Destroy kind:function(arm,size=0x80) addr:0x0209add0
+ProcessOverlay_MenuScena kind:function(arm,size=0x40) addr:0x0209ae50
+MenuScena_InitDisplay kind:function(arm,size=0x444) addr:0x0209ae90
+MenuScena_VBlank kind:function(arm,size=0xe8) addr:0x0209b2d4
+MenuScena_RegisterVBlank kind:function(arm,size=0x1c) addr:0x0209b3bc
+MenuScena_DeregisterVBlank kind:function(arm,size=0x14) addr:0x0209b3d8
+MenuScena_IsPointInRect kind:function(arm,size=0x3c) addr:0x0209b3ec
+MenuScena_SetSpriteFrame kind:function(arm,size=0x4c) addr:0x0209b428
+func_ov043_0209c308 kind:function(arm,size=0x20) addr:0x0209b474
+MenuScena_HasAllStars kind:function(arm,size=0x68) addr:0x0209b494
+MenuScena_IsChapterComplete kind:function(arm,size=0x5c) addr:0x0209b4fc
+MenuScena_UpdateStars kind:function(arm,size=0x1c0) addr:0x0209b558
+MenuScena_InitChapters kind:function(arm,size=0x78) addr:0x0209b718
+MenuScena_GetButtonAtPoint kind:function(arm,size=0xa8) addr:0x0209b790
+MenuScena_GetChapterAtPoint kind:function(arm,size=0x8c) addr:0x0209b838
+MenuScena_GetReportAtPoint kind:function(arm,size=0xcc) addr:0x0209b8c4
+MenuScena_GetHelpButtonAtPoint kind:function(arm,size=0xe4) addr:0x0209b990
+MenuScena_LoadBgResource kind:function(arm,size=0x200) addr:0x0209ba74
+MenuScena_LoadBgResourceIndexed kind:function(arm,size=0x214) addr:0x0209bc74
+MenuScena_LoadBgScreen kind:function(arm,size=0xac) addr:0x0209be88
+MenuScena_ReleaseBgResource kind:function(arm,size=0x88) addr:0x0209bf34
+MenuScena_ReleaseBgScreen kind:function(arm,size=0x38) addr:0x0209bfbc
+MenuScena_ReloadBgResource kind:function(arm,size=0x48) addr:0x0209bff4
+MenuScena_ReloadBgScreen kind:function(arm,size=0x3c) addr:0x0209c03c
+MenuScena_ClearBgResource kind:function(arm,size=0x24) addr:0x0209c078
+MenuScena_LoadBackgrounds kind:function(arm,size=0x154) addr:0x0209c09c
+MenuScena_UpdateBackgrounds kind:function(arm,size=0x4) addr:0x0209c1f0
+MenuScena_ReleaseBackgrounds kind:function(arm,size=0x60) addr:0x0209c1f4
+MenuScena_icon_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209c254 local
+MenuScena_icon_Load kind:function(arm,size=0xa8) addr:0x0209c2f0 local
+MenuScena_icon_Init kind:function(arm,size=0x28) addr:0x0209c398 local
+MenuScena_icon_Update kind:function(arm,size=0xa4) addr:0x0209c3c0 local
+MenuScena_icon_Render kind:function(arm,size=0x44) addr:0x0209c464 local
+MenuScena_icon_Release kind:function(arm,size=0x2c) addr:0x0209c4a8 local
+MenuScena_icon_RunTask kind:function(arm,size=0x48) addr:0x0209c4d4 local
+MenuScena_icon_CreateTask kind:function(arm,size=0x34) addr:0x0209c51c
+MenuScena_sceChr_GetFrameInfo kind:function(arm,size=0xa8) addr:0x0209c550 local
+MenuScena_sceChr_Load kind:function(arm,size=0xcc) addr:0x0209c5f8 local
+MenuScena_sceChr_Init kind:function(arm,size=0x18) addr:0x0209c6c4 local
+MenuScena_sceChr_Update kind:function(arm,size=0x14) addr:0x0209c6dc local
+MenuScena_sceChr_Render kind:function(arm,size=0x20) addr:0x0209c6f0 local
+MenuScena_sceChr_Release kind:function(arm,size=0x14) addr:0x0209c710 local
+MenuScena_sceChr_RunTask kind:function(arm,size=0x48) addr:0x0209c724 local
+MenuScena_sceChr_CreateTask kind:function(arm,size=0x48) addr:0x0209c76c
+MenuScena_sceStar_GetFrameInfo kind:function(arm,size=0xac) addr:0x0209c7b4 local
+MenuScena_sceStar_Load kind:function(arm,size=0x1a4) addr:0x0209c860 local
+MenuScena_sceStar_Init kind:function(arm,size=0x28) addr:0x0209ca04 local
+MenuScena_sceStar_Update kind:function(arm,size=0x34) addr:0x0209ca2c local
+MenuScena_sceStar_Render kind:function(arm,size=0x48) addr:0x0209ca60 local
+MenuScena_sceStar_Release kind:function(arm,size=0x34) addr:0x0209caa8 local
+MenuScena_sceStar_RunTask kind:function(arm,size=0x48) addr:0x0209cadc local
+MenuScena_sceStar_CreateTask kind:function(arm,size=0x50) addr:0x0209cb24
+MenuScena_sceRep_GetFrameInfo kind:function(arm,size=0xa8) addr:0x0209cb74 local
+MenuScena_sceRep_Load kind:function(arm,size=0xd4) addr:0x0209cc1c local
+MenuScena_sceRep_Init kind:function(arm,size=0x28) addr:0x0209ccf0 local
+MenuScena_sceRep_Update kind:function(arm,size=0x14) addr:0x0209cd18 local
+MenuScena_sceRep_Render kind:function(arm,size=0x20) addr:0x0209cd2c local
+MenuScena_sceRep_Release kind:function(arm,size=0x14) addr:0x0209cd4c local
+MenuScena_sceRep_RunTask kind:function(arm,size=0x48) addr:0x0209cd60 local
+MenuScena_sceRep_CreateTask kind:function(arm,size=0x48) addr:0x0209cda8
+MenuScena_cur_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209cdf0 local
+MenuScena_cur_Load kind:function(arm,size=0x94) addr:0x0209ce8c local
+MenuScena_cur_Init kind:function(arm,size=0x28) addr:0x0209cf20 local
+MenuScena_cur_Update kind:function(arm,size=0x6c) addr:0x0209cf48 local
+MenuScena_cur_Render kind:function(arm,size=0x20) addr:0x0209cfb4 local
+MenuScena_cur_Release kind:function(arm,size=0x14) addr:0x0209cfd4 local
+MenuScena_cur_RunTask kind:function(arm,size=0x48) addr:0x0209cfe8 local
+MenuScena_cur_CreateTask kind:function(arm,size=0x34) addr:0x0209d030
+MenuScena_helpCur_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209d064 local
+MenuScena_helpCur_Load kind:function(arm,size=0x100) addr:0x0209d100 local
+MenuScena_helpCur_Init kind:function(arm,size=0x20) addr:0x0209d200 local
+MenuScena_helpCur_Update kind:function(arm,size=0x100) addr:0x0209d220 local
+MenuScena_helpCur_Render kind:function(arm,size=0x40) addr:0x0209d320 local
+MenuScena_helpCur_Release kind:function(arm,size=0x2c) addr:0x0209d360 local
+MenuScena_helpCur_RunTask kind:function(arm,size=0x48) addr:0x0209d38c local
+MenuScena_helpCur_CreateTask kind:function(arm,size=0x34) addr:0x0209d3d4
+MenuScena_helpCurU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209d408 local
+MenuScena_helpCurU_Load kind:function(arm,size=0xa8) addr:0x0209d4a4 local
+MenuScena_helpCurU_Init kind:function(arm,size=0x20) addr:0x0209d54c local
+MenuScena_helpCurU_Update kind:function(arm,size=0x7c) addr:0x0209d56c local
+MenuScena_helpCurU_Render kind:function(arm,size=0x40) addr:0x0209d5e8 local
+MenuScena_helpCurU_Release kind:function(arm,size=0x30) addr:0x0209d628 local
+MenuScena_helpCurU_RunTask kind:function(arm,size=0x48) addr:0x0209d658 local
+MenuScena_helpCurU_CreateTask kind:function(arm,size=0x34) addr:0x0209d6a0
+MenuScena_textScrU_InitFonts kind:function(arm,size=0x38) addr:0x0209d6d4 local
+MenuScena_textScrU_DrawChapterPage kind:function(arm,size=0x308) addr:0x0209d70c local
+MenuScena_textScrU_DrawMenuHelpPage kind:function(arm,size=0x1a0) addr:0x0209da14 local
+MenuScena_textScrU_DrawReportHelpPage kind:function(arm,size=0x1b4) addr:0x0209dbb4 local
+MenuScena_textScrU_Init kind:function(arm,size=0x28) addr:0x0209dd68 local
+MenuScena_textScrU_Update kind:function(arm,size=0x90) addr:0x0209dd90 local
+MenuScena_textScrU_Render kind:function(arm,size=0x8) addr:0x0209de20 local
+MenuScena_textScrU_Release kind:function(arm,size=0x30) addr:0x0209de28 local
+MenuScena_textScrU_RunTask kind:function(arm,size=0x48) addr:0x0209de58 local
+MenuScena_textScrU_CreateTask kind:function(arm,size=0x34) addr:0x0209dea0
+MenuScena_sceStarU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209ded4 local
+MenuScena_sceStarU_Load kind:function(arm,size=0x12c) addr:0x0209df70 local
+MenuScena_sceStarU_Init kind:function(arm,size=0x20) addr:0x0209e09c local
+MenuScena_sceStarU_Update kind:function(arm,size=0x90) addr:0x0209e0bc local
+MenuScena_sceStarU_Render kind:function(arm,size=0x48) addr:0x0209e14c local
+MenuScena_sceStarU_Release kind:function(arm,size=0x34) addr:0x0209e194 local
+MenuScena_sceStarU_RunTask kind:function(arm,size=0x48) addr:0x0209e1c8 local
+MenuScena_sceStarU_CreateTask kind:function(arm,size=0x34) addr:0x0209e210
 MenuEquip_InitState kind:function(arm,size=0xe8) addr:0x0209e244
 MenuEquip_CreateTasks kind:function(arm,size=0x3ac) addr:0x0209e32c
 MenuEquip_DestroySlotTasks kind:function(arm,size=0x84) addr:0x0209e6d8
@@ -1089,300 +1089,300 @@ MenuEquip_helpCurU_Render kind:function(arm,size=0x40) addr:0x020aa640 local
 MenuEquip_helpCurU_Destroy kind:function(arm,size=0x30) addr:0x020aa680 local
 MenuEquip_helpCurU_RunTask kind:function(arm,size=0x48) addr:0x020aa6b0 local
 MenuEquip_helpCurU_CreateTask kind:function(arm,size=0x34) addr:0x020aa6f8
-func_ov042_020aa72c kind:function(arm,size=0xc4) addr:0x020aa72c
-func_ov042_020aa7f0 kind:function(arm,size=0x54) addr:0x020aa7f0
-func_ov042_020aa844 kind:function(arm,size=0x3d0) addr:0x020aa844
-func_ov042_020aac14 kind:function(arm,size=0xd0) addr:0x020aac14
-func_ov042_020aace4 kind:function(arm,size=0x1c0) addr:0x020aace4
-func_ov042_020aaea4 kind:function(arm,size=0x1dc) addr:0x020aaea4
-func_ov042_020ab080 kind:function(arm,size=0x3d0) addr:0x020ab080
-func_ov042_020ab450 kind:function(arm,size=0x78) addr:0x020ab450
-func_ov042_020ab4c8 kind:function(arm,size=0x378) addr:0x020ab4c8
-func_ov042_020ab840 kind:function(arm,size=0x34) addr:0x020ab840
-func_ov042_020ab874 kind:function(arm,size=0x34) addr:0x020ab874
-func_ov042_020ab8a8 kind:function(arm,size=0x144) addr:0x020ab8a8
-func_ov042_020ab9ec kind:function(arm,size=0x4c) addr:0x020ab9ec
-func_ov042_020aba38 kind:function(arm,size=0x74) addr:0x020aba38
-func_ov042_020abaac kind:function(arm,size=0x9c) addr:0x020abaac
-func_ov042_020abb48 kind:function(arm,size=0x50) addr:0x020abb48
-func_ov042_020abb98 kind:function(arm,size=0xac) addr:0x020abb98
-func_ov042_020abc44 kind:function(arm,size=0xd8) addr:0x020abc44
-func_ov042_020abd1c kind:function(arm,size=0x98) addr:0x020abd1c
-func_ov042_020abdb4 kind:function(arm,size=0x8c) addr:0x020abdb4
-func_ov042_020abe40 kind:function(arm,size=0x60) addr:0x020abe40
-func_ov042_020abea0 kind:function(arm,size=0xc8) addr:0x020abea0
-func_ov042_020abf68 kind:function(arm,size=0xe4) addr:0x020abf68
-func_ov042_020ac04c kind:function(arm,size=0x88) addr:0x020ac04c
-func_ov042_020ac0d4 kind:function(arm,size=0x80) addr:0x020ac0d4
-func_ov042_020ac154 kind:function(arm,size=0x98) addr:0x020ac154
-func_ov042_020ac1ec kind:function(arm,size=0x38) addr:0x020ac1ec
-func_ov042_020ac224 kind:function(arm,size=0x304) addr:0x020ac224
-func_ov042_020ac528 kind:function(arm,size=0x8c) addr:0x020ac528
-func_ov042_020ac5b4 kind:function(arm,size=0x60) addr:0x020ac5b4
-func_ov042_020ac614 kind:function(arm,size=0x128) addr:0x020ac614
-func_ov042_020ac73c kind:function(arm,size=0xc8) addr:0x020ac73c
-func_ov042_020ac804 kind:function(arm,size=0xe4) addr:0x020ac804
-func_ov042_020ac8e8 kind:function(arm,size=0x88) addr:0x020ac8e8
-func_ov042_020ac970 kind:function(arm,size=0x80) addr:0x020ac970
-func_ov042_020ac9f0 kind:function(arm,size=0x98) addr:0x020ac9f0
-func_ov042_020aca88 kind:function(arm,size=0x28) addr:0x020aca88
-func_ov042_020acab0 kind:function(arm,size=0x184) addr:0x020acab0
-func_ov042_020acc34 kind:function(arm,size=0x194) addr:0x020acc34
-func_ov042_020acdc8 kind:function(arm,size=0xb4) addr:0x020acdc8
-func_ov042_020ace7c kind:function(arm,size=0x40) addr:0x020ace7c
-func_ov042_020acebc kind:function(arm,size=0x3b8) addr:0x020acebc
-func_ov042_020ad274 kind:function(arm,size=0xe8) addr:0x020ad274
-func_ov042_020ad35c kind:function(arm,size=0x1c) addr:0x020ad35c
-func_ov042_020ad378 kind:function(arm,size=0x14) addr:0x020ad378
-func_ov042_020ad38c kind:function(arm,size=0x3c) addr:0x020ad38c
-func_ov042_020ad3c8 kind:function(arm,size=0x4c) addr:0x020ad3c8
-func_ov042_020ad414 kind:function(arm,size=0x4c) addr:0x020ad414
-func_ov042_020ad460 kind:function(arm,size=0x2c) addr:0x020ad460
-func_ov042_020ad48c kind:function(arm,size=0x2c) addr:0x020ad48c
-func_ov042_020ad4b8 kind:function(arm,size=0x2c) addr:0x020ad4b8
-func_ov042_020ad4e4 kind:function(arm,size=0x2c) addr:0x020ad4e4
-func_ov042_020ad510 kind:function(arm,size=0x2c) addr:0x020ad510
-func_ov042_020ad53c kind:function(arm,size=0x2c) addr:0x020ad53c
-func_ov042_020ad568 kind:function(arm,size=0x2c) addr:0x020ad568
-func_ov042_020ad594 kind:function(arm,size=0x24) addr:0x020ad594
-func_ov042_020ad5b8 kind:function(arm,size=0x24) addr:0x020ad5b8
-func_ov042_020ad5dc kind:function(arm,size=0x24) addr:0x020ad5dc
-func_ov042_020ad600 kind:function(arm,size=0x24) addr:0x020ad600
-func_ov042_020ad624 kind:function(arm,size=0x28) addr:0x020ad624
-func_ov042_020ad64c kind:function(arm,size=0x24) addr:0x020ad64c
-func_ov042_020ad670 kind:function(arm,size=0x4c) addr:0x020ad670
-func_ov042_020ad6bc kind:function(arm,size=0x138) addr:0x020ad6bc
-func_ov042_020ad7f4 kind:function(arm,size=0x3c) addr:0x020ad7f4
-func_ov042_020ad830 kind:function(arm,size=0x6c) addr:0x020ad830
-func_ov042_020ad89c kind:function(arm,size=0x44) addr:0x020ad89c
-func_ov042_020ad8e0 kind:function(arm,size=0x54) addr:0x020ad8e0
-func_ov042_020ad934 kind:function(arm,size=0x38) addr:0x020ad934
-func_ov042_020ad96c kind:function(arm,size=0x48) addr:0x020ad96c
-func_ov042_020ad9b4 kind:function(arm,size=0x54) addr:0x020ad9b4
-func_ov042_020ada08 kind:function(arm,size=0x58) addr:0x020ada08
-func_ov042_020ada60 kind:function(arm,size=0x4c) addr:0x020ada60
-func_ov042_020adaac kind:function(arm,size=0x74) addr:0x020adaac
-func_ov042_020adb20 kind:function(arm,size=0xdc) addr:0x020adb20
-func_ov042_020adbfc kind:function(arm,size=0xbc) addr:0x020adbfc
-func_ov042_020adcb8 kind:function(arm,size=0x220) addr:0x020adcb8
-func_ov042_020aded8 kind:function(arm,size=0xcc) addr:0x020aded8
-func_ov042_020adfa4 kind:function(arm,size=0x58) addr:0x020adfa4
-func_ov042_020adffc kind:function(arm,size=0x2c) addr:0x020adffc
-func_ov042_020ae028 kind:function(arm,size=0xd4) addr:0x020ae028
-func_ov042_020ae0fc kind:function(arm,size=0x814) addr:0x020ae0fc
-func_ov042_020ae910 kind:function(arm,size=0x4) addr:0x020ae910
-func_ov042_020ae914 kind:function(arm,size=0x204) addr:0x020ae914
-func_ov042_020aeb18 kind:function(arm,size=0x3d8) addr:0x020aeb18
-func_ov042_020aeef0 kind:function(arm,size=0x1d0) addr:0x020aeef0
-func_ov042_020af0c0 kind:function(arm,size=0x44) addr:0x020af0c0
-func_ov042_020af104 kind:function(arm,size=0xac) addr:0x020af104
-func_ov042_020af1b0 kind:function(arm,size=0xbc) addr:0x020af1b0
-func_ov042_020af26c kind:function(arm,size=0x50) addr:0x020af26c
-func_ov042_020af2bc kind:function(arm,size=0x60) addr:0x020af2bc
-func_ov042_020af31c kind:function(arm,size=0xb4) addr:0x020af31c
-func_ov042_020af3d0 kind:function(arm,size=0x60) addr:0x020af3d0
-func_ov042_020af430 kind:function(arm,size=0xbc) addr:0x020af430
-func_ov042_020af4ec kind:function(arm,size=0x54) addr:0x020af4ec
-func_ov042_020af540 kind:function(arm,size=0xa4) addr:0x020af540
-func_ov042_020af5e4 kind:function(arm,size=0x60) addr:0x020af5e4
-func_ov042_020af644 kind:function(arm,size=0x60) addr:0x020af644
-func_ov042_020af6a4 kind:function(arm,size=0xa8) addr:0x020af6a4
-func_ov042_020af74c kind:function(arm,size=0xa8) addr:0x020af74c
-func_ov042_020af7f4 kind:function(arm,size=0x108) addr:0x020af7f4
-func_ov042_020af8fc kind:function(arm,size=0xa0) addr:0x020af8fc
-func_ov042_020af99c kind:function(arm,size=0xf8) addr:0x020af99c
-func_ov042_020afa94 kind:function(arm,size=0x13c) addr:0x020afa94
-func_ov042_020afbd0 kind:function(arm,size=0x200) addr:0x020afbd0
-func_ov042_020afdd0 kind:function(arm,size=0x214) addr:0x020afdd0
-func_ov042_020affe4 kind:function(arm,size=0xac) addr:0x020affe4
-func_ov042_020b0090 kind:function(arm,size=0x20c) addr:0x020b0090
-func_ov042_020b029c kind:function(arm,size=0x88) addr:0x020b029c
-func_ov042_020b0324 kind:function(arm,size=0x38) addr:0x020b0324
-func_ov042_020b035c kind:function(arm,size=0x48) addr:0x020b035c
-func_ov042_020b03a4 kind:function(arm,size=0x3c) addr:0x020b03a4
-func_ov042_020b03e0 kind:function(arm,size=0x24) addr:0x020b03e0
-func_ov042_020b0404 kind:function(arm,size=0x184) addr:0x020b0404
-func_ov042_020b0588 kind:function(arm,size=0x4) addr:0x020b0588
-func_ov042_020b058c kind:function(arm,size=0x54) addr:0x020b058c
-func_ov042_020b05e0 kind:function(arm,size=0x328) addr:0x020b05e0
-func_ov042_020b0908 kind:function(arm,size=0x9c) addr:0x020b0908
-func_ov042_020b09a4 kind:function(arm,size=0x20c) addr:0x020b09a4
-func_ov042_020b0bb0 kind:function(arm,size=0x20) addr:0x020b0bb0
-func_ov042_020b0bd0 kind:function(arm,size=0x3c) addr:0x020b0bd0
-func_ov042_020b0c0c kind:function(arm,size=0x48) addr:0x020b0c0c
-func_ov042_020b0c54 kind:function(arm,size=0x34) addr:0x020b0c54
-func_ov042_020b0c88 kind:function(arm,size=0x48) addr:0x020b0c88
+Shop_InitState kind:function(arm,size=0xc4) addr:0x020aa72c
+Shop_ShowClerkLine kind:function(arm,size=0x54) addr:0x020aa7f0
+Shop_CreateTasks kind:function(arm,size=0x3d0) addr:0x020aa844
+Shop_RefreshSelectionTasks kind:function(arm,size=0xd0) addr:0x020aac14
+Shop_ReloadItemTasks kind:function(arm,size=0x1c0) addr:0x020aace4
+Shop_CompletePurchase kind:function(arm,size=0x1dc) addr:0x020aaea4
+Shop_HandleButtons kind:function(arm,size=0x3d0) addr:0x020ab080
+Shop_StageFadeIn kind:function(arm,size=0x78) addr:0x020ab450
+Shop_StageMain kind:function(arm,size=0x378) addr:0x020ab4c8
+Shop_StageGreet kind:function(arm,size=0x34) addr:0x020ab840
+Shop_StageGreetWait kind:function(arm,size=0x34) addr:0x020ab874
+Shop_StageRevealOwned kind:function(arm,size=0x144) addr:0x020ab8a8
+Shop_StageOwnedRevealed kind:function(arm,size=0x4c) addr:0x020ab9ec
+Shop_StageOwnedRevealWait kind:function(arm,size=0x74) addr:0x020aba38
+Shop_StageRevealSelected kind:function(arm,size=0x9c) addr:0x020abaac
+Shop_StageSelectedRevealed kind:function(arm,size=0x50) addr:0x020abb48
+Shop_StageSelectedRevealWait kind:function(arm,size=0xac) addr:0x020abb98
+Shop_StageLevelUp kind:function(arm,size=0xd8) addr:0x020abc44
+Shop_StageLevelUpWait kind:function(arm,size=0x98) addr:0x020abd1c
+Shop_StageFarewell kind:function(arm,size=0x8c) addr:0x020abdb4
+Shop_StageFarewellWait kind:function(arm,size=0x60) addr:0x020abe40
+Shop_StageBuy kind:function(arm,size=0xc8) addr:0x020abea0
+Shop_StageConfirm kind:function(arm,size=0xe4) addr:0x020abf68
+Shop_StageConfirmClose kind:function(arm,size=0x88) addr:0x020ac04c
+Shop_StageCannotBuy kind:function(arm,size=0x80) addr:0x020ac0d4
+Shop_StageCannotBuyWait kind:function(arm,size=0x98) addr:0x020ac154
+Shop_StageFriendGreet kind:function(arm,size=0x38) addr:0x020ac1ec
+Shop_StageFriendMain kind:function(arm,size=0x304) addr:0x020ac224
+Shop_StageFriendFarewell kind:function(arm,size=0x8c) addr:0x020ac528
+Shop_StageFriendFarewellWait kind:function(arm,size=0x60) addr:0x020ac5b4
+Shop_CompleteFriendPurchase kind:function(arm,size=0x128) addr:0x020ac614
+Shop_StageFriendBuy kind:function(arm,size=0xc8) addr:0x020ac73c
+Shop_StageFriendConfirm kind:function(arm,size=0xe4) addr:0x020ac804
+Shop_StageFriendConfirmClose kind:function(arm,size=0x88) addr:0x020ac8e8
+Shop_StageFriendCannotBuy kind:function(arm,size=0x80) addr:0x020ac970
+Shop_StageFriendCannotBuyWait kind:function(arm,size=0x98) addr:0x020ac9f0
+Shop_StageFadeOut kind:function(arm,size=0x28) addr:0x020aca88
+Shop_Init kind:function(arm,size=0x184) addr:0x020acab0
+Shop_Update kind:function(arm,size=0x194) addr:0x020acc34
+Shop_Destroy kind:function(arm,size=0xb4) addr:0x020acdc8
+ProcessOverlay_Shop kind:function(arm,size=0x40) addr:0x020ace7c
+Shop_InitDisplay kind:function(arm,size=0x3b8) addr:0x020acebc
+Shop_VBlank kind:function(arm,size=0xe8) addr:0x020ad274
+Shop_RegisterVBlank kind:function(arm,size=0x1c) addr:0x020ad35c
+Shop_DeregisterVBlank kind:function(arm,size=0x14) addr:0x020ad378
+Shop_IsPointInRect kind:function(arm,size=0x3c) addr:0x020ad38c
+Shop_SetSpriteFrame kind:function(arm,size=0x4c) addr:0x020ad3c8
+Shop_SetCastSpriteFrame kind:function(arm,size=0x4c) addr:0x020ad414
+Shop_LoadPinEntry kind:function(arm,size=0x2c) addr:0x020ad460
+Shop_LoadItemEntry kind:function(arm,size=0x2c) addr:0x020ad48c
+Shop_LoadFoodEntry kind:function(arm,size=0x2c) addr:0x020ad4b8
+Shop_LoadTreasureEntry kind:function(arm,size=0x2c) addr:0x020ad4e4
+Shop_LoadShopEntry kind:function(arm,size=0x2c) addr:0x020ad510
+Shop_LoadCastEntry kind:function(arm,size=0x2c) addr:0x020ad53c
+Shop_LoadQuestEntry kind:function(arm,size=0x2c) addr:0x020ad568
+Shop_LoadPinData kind:function(arm,size=0x24) addr:0x020ad594
+Shop_LoadItemData kind:function(arm,size=0x24) addr:0x020ad5b8
+Shop_LoadFoodData kind:function(arm,size=0x24) addr:0x020ad5dc
+Shop_LoadTreasureData kind:function(arm,size=0x24) addr:0x020ad600
+Shop_LoadShopItemData kind:function(arm,size=0x28) addr:0x020ad624
+Shop_LoadQuestData kind:function(arm,size=0x24) addr:0x020ad64c
+Shop_InitSeed kind:function(arm,size=0x4c) addr:0x020ad670
+Shop_PickItemVariant kind:function(arm,size=0x138) addr:0x020ad6bc
+Shop_ToPermille kind:function(arm,size=0x3c) addr:0x020ad7f4
+Shop_CalcLevel kind:function(arm,size=0x6c) addr:0x020ad830
+Shop_CalcMaxLevel kind:function(arm,size=0x44) addr:0x020ad89c
+Shop_CalcNextLevelFriendship kind:function(arm,size=0x54) addr:0x020ad8e0
+Shop_CalcMood kind:function(arm,size=0x38) addr:0x020ad934
+Shop_UpdateFriendship kind:function(arm,size=0x48) addr:0x020ad96c
+Shop_CountRevealLevels kind:function(arm,size=0x54) addr:0x020ad9b4
+Shop_CountRevealedAbilities kind:function(arm,size=0x58) addr:0x020ada08
+Shop_CountRevealableAbilities kind:function(arm,size=0x4c) addr:0x020ada60
+Shop_RefreshAbilityFlags kind:function(arm,size=0x74) addr:0x020adaac
+Shop_RevealOwnedAbility kind:function(arm,size=0xdc) addr:0x020adb20
+Shop_RevealSelectedAbility kind:function(arm,size=0xbc) addr:0x020adbfc
+Shop_AddLevelReward kind:function(arm,size=0x220) addr:0x020adcb8
+Shop_GetOwnedCount kind:function(arm,size=0xcc) addr:0x020aded8
+Shop_TakePins kind:function(arm,size=0x58) addr:0x020adfa4
+Shop_TakeItems kind:function(arm,size=0x2c) addr:0x020adffc
+Shop_TakeTradeInItems kind:function(arm,size=0xd4) addr:0x020ae028
+Shop_BuildStock kind:function(arm,size=0x814) addr:0x020ae0fc
+func_ov043_020b0d18 kind:function(arm,size=0x4) addr:0x020ae910
+Shop_LoadFromSave kind:function(arm,size=0x204) addr:0x020ae914
+Shop_BuildFriendStock kind:function(arm,size=0x3d8) addr:0x020aeb18
+Shop_LoadFriendShop kind:function(arm,size=0x1d0) addr:0x020aeef0
+Shop_WriteToSave kind:function(arm,size=0x44) addr:0x020af0c0
+Shop_WriteToSaveForFriendShop kind:function(arm,size=0xac) addr:0x020af104
+Shop_GiveItem kind:function(arm,size=0xbc) addr:0x020af1b0
+Shop_CanGiveItem kind:function(arm,size=0x50) addr:0x020af26c
+Shop_IsPointOnExit kind:function(arm,size=0x60) addr:0x020af2bc
+Shop_GetTabAtPoint kind:function(arm,size=0xb4) addr:0x020af31c
+Shop_IsPointOnDropZone kind:function(arm,size=0x60) addr:0x020af3d0
+Shop_GetSlotAtPoint kind:function(arm,size=0xbc) addr:0x020af430
+Shop_HasTradeInItems kind:function(arm,size=0x54) addr:0x020af4ec
+Shop_CanBuy kind:function(arm,size=0xa4) addr:0x020af540
+Shop_IsPointOnSbar kind:function(arm,size=0x60) addr:0x020af5e4
+Shop_IsPointOnSbarKnob kind:function(arm,size=0x60) addr:0x020af644
+Shop_GetSbarArrowAtPoint kind:function(arm,size=0xa8) addr:0x020af6a4
+Shop_GetConfirmBtnAtPoint kind:function(arm,size=0xa8) addr:0x020af74c
+Shop_GetDepartmentStoreId kind:function(arm,size=0x108) addr:0x020af7f4
+Shop_HasMaxFriendship kind:function(arm,size=0xa0) addr:0x020af8fc
+Shop_GetVoiceSet kind:function(arm,size=0xf8) addr:0x020af99c
+Shop_PlayVoice kind:function(arm,size=0x13c) addr:0x020afa94
+Shop_LoadBgResource kind:function(arm,size=0x200) addr:0x020afbd0
+Shop_LoadBgResourceWithScreen kind:function(arm,size=0x214) addr:0x020afdd0
+Shop_LoadBgScreen kind:function(arm,size=0xac) addr:0x020affe4
+Shop_LoadBgResourcePacked kind:function(arm,size=0x20c) addr:0x020b0090
+Shop_ReleaseBgResource kind:function(arm,size=0x88) addr:0x020b029c
+Shop_ReleaseBgScreen kind:function(arm,size=0x38) addr:0x020b0324
+Shop_ReloadBgResource kind:function(arm,size=0x48) addr:0x020b035c
+Shop_ReloadBgScreen kind:function(arm,size=0x3c) addr:0x020b03a4
+Shop_ClearBgResource kind:function(arm,size=0x24) addr:0x020b03e0
+Shop_LoadBackgrounds kind:function(arm,size=0x184) addr:0x020b0404
+Shop_UpdateBackgrounds kind:function(arm,size=0x4) addr:0x020b0588
+Shop_ReleaseBackgrounds kind:function(arm,size=0x54) addr:0x020b058c
+Shop_nameD_UpdateLabels kind:function(arm,size=0x328) addr:0x020b05e0
+Shop_nameD_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b0908
+Shop_nameD_Load kind:function(arm,size=0x20c) addr:0x020b09a4
+Shop_nameD_Init kind:function(arm,size=0x20) addr:0x020b0bb0
+Shop_nameD_Update kind:function(arm,size=0x3c) addr:0x020b0bd0
+Shop_nameD_Render kind:function(arm,size=0x48) addr:0x020b0c0c
+Shop_nameD_Destroy kind:function(arm,size=0x34) addr:0x020b0c54
+Shop_nameD_RunTask kind:function(arm,size=0x48) addr:0x020b0c88
 Shop_nameD_CreateTask kind:function(arm,size=0x34) addr:0x020b0cd0
-Shop_exit_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b0d04
-Shop_exit_Load kind:function(arm,size=0x74) addr:0x020b0da0
-Shop_exit_Init kind:function(arm,size=0x28) addr:0x020b0e14
-func_ov042_020b0e3c kind:function(arm,size=0x58) addr:0x020b0e3c
-Shop_exit_Render kind:function(arm,size=0x14) addr:0x020b0e94
-Shop_exit_Destroy kind:function(arm,size=0x14) addr:0x020b0ea8
-Shop_exit_RunTask kind:function(arm,size=0x48) addr:0x020b0ebc
+Shop_exit_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b0d04 local
+Shop_exit_Load kind:function(arm,size=0x74) addr:0x020b0da0 local
+Shop_exit_Init kind:function(arm,size=0x28) addr:0x020b0e14 local
+Shop_exit_Update kind:function(arm,size=0x58) addr:0x020b0e3c local
+Shop_exit_Render kind:function(arm,size=0x14) addr:0x020b0e94 local
+Shop_exit_Destroy kind:function(arm,size=0x14) addr:0x020b0ea8 local
+Shop_exit_RunTask kind:function(arm,size=0x48) addr:0x020b0ebc local
 Shop_exit_CreateTask kind:function(arm,size=0x34) addr:0x020b0f04
-func_ov042_020b0f38 kind:function(arm,size=0x170) addr:0x020b0f38
-func_ov042_020b10a8 kind:function(arm,size=0x5c) addr:0x020b10a8
-func_ov042_020b1104 kind:function(arm,size=0x9c) addr:0x020b1104
-func_ov042_020b11a0 kind:function(arm,size=0xe4) addr:0x020b11a0
-func_ov042_020b1284 kind:function(arm,size=0x20) addr:0x020b1284
-func_ov042_020b12a4 kind:function(arm,size=0x34) addr:0x020b12a4
-func_ov042_020b12d8 kind:function(arm,size=0x40) addr:0x020b12d8
-func_ov042_020b1318 kind:function(arm,size=0x2c) addr:0x020b1318
-func_ov042_020b1344 kind:function(arm,size=0x48) addr:0x020b1344
+Shop_numMoneyNek_CalcDigits kind:function(arm,size=0x170) addr:0x020b0f38
+Shop_numMoneyNek_UpdateDigits kind:function(arm,size=0x5c) addr:0x020b10a8
+Shop_numMoneyNek_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b1104
+Shop_numMoneyNek_Load kind:function(arm,size=0xe4) addr:0x020b11a0
+Shop_numMoneyNek_Init kind:function(arm,size=0x20) addr:0x020b1284
+Shop_numMoneyNek_Update kind:function(arm,size=0x34) addr:0x020b12a4
+Shop_numMoneyNek_Render kind:function(arm,size=0x40) addr:0x020b12d8
+Shop_numMoneyNek_Destroy kind:function(arm,size=0x2c) addr:0x020b1318
+Shop_numMoneyNek_RunTask kind:function(arm,size=0x48) addr:0x020b1344
 Shop_numMoneyNek_CreateTask kind:function(arm,size=0x3c) addr:0x020b138c
-Shop_numMoneyBdg_CalcDigits kind:function(arm,size=0x1c8) addr:0x020b13c8
-Shop_numMoneyBdg_UpdateDigits kind:function(arm,size=0x68) addr:0x020b1590
-Shop_numMoneyBdg_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b15f8
-Shop_numMoneyBdg_Load kind:function(arm,size=0xec) addr:0x020b1694
-func_ov042_020b1780 kind:function(arm,size=0x20) addr:0x020b1780
-Shop_numMoneyBdg_Update kind:function(arm,size=0x34) addr:0x020b17a0
-func_ov042_020b17d4 kind:function(arm,size=0x40) addr:0x020b17d4
-Shop_numMoneyBdg_Destroy kind:function(arm,size=0x2c) addr:0x020b1814
-Shop_numMoneyBdg_RunTask kind:function(arm,size=0x48) addr:0x020b1840
+Shop_numMoneyBdg_CalcDigits kind:function(arm,size=0x1c8) addr:0x020b13c8 local
+Shop_numMoneyBdg_UpdateDigits kind:function(arm,size=0x68) addr:0x020b1590 local
+Shop_numMoneyBdg_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b15f8 local
+Shop_numMoneyBdg_Load kind:function(arm,size=0xec) addr:0x020b1694 local
+Shop_numMoneyBdg_Init kind:function(arm,size=0x20) addr:0x020b1780 local
+Shop_numMoneyBdg_Update kind:function(arm,size=0x34) addr:0x020b17a0 local
+Shop_numMoneyBdg_Render kind:function(arm,size=0x40) addr:0x020b17d4 local
+Shop_numMoneyBdg_Destroy kind:function(arm,size=0x2c) addr:0x020b1814 local
+Shop_numMoneyBdg_RunTask kind:function(arm,size=0x48) addr:0x020b1840 local
 Shop_numMoneyBdg_CreateTask kind:function(arm,size=0x34) addr:0x020b1888
-func_ov042_020b18bc kind:function(arm,size=0x54) addr:0x020b18bc
-func_ov042_020b1910 kind:function(arm,size=0x4c) addr:0x020b1910
-Shop_sbar_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b195c
-Shop_sbar_Load kind:function(arm,size=0xcc) addr:0x020b19f8
-func_ov042_020b1ac4 kind:function(arm,size=0x2c) addr:0x020b1ac4
-func_ov042_020b1af0 kind:function(arm,size=0x308) addr:0x020b1af0
-Shop_sbar_Render kind:function(arm,size=0x2c) addr:0x020b1df8
-Shop_sbar_Destroy kind:function(arm,size=0x2c) addr:0x020b1e24
-Shop_sbar_RunTask kind:function(arm,size=0x48) addr:0x020b1e50
+Shop_sbar_KnobYToScrollTop kind:function(arm,size=0x54) addr:0x020b18bc
+Shop_sbar_ScrollTopToKnobY kind:function(arm,size=0x4c) addr:0x020b1910
+Shop_sbar_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b195c local
+Shop_sbar_Load kind:function(arm,size=0xcc) addr:0x020b19f8 local
+Shop_sbar_Init kind:function(arm,size=0x2c) addr:0x020b1ac4 local
+Shop_sbar_Update kind:function(arm,size=0x308) addr:0x020b1af0 local
+Shop_sbar_Render kind:function(arm,size=0x2c) addr:0x020b1df8 local
+Shop_sbar_Destroy kind:function(arm,size=0x2c) addr:0x020b1e24 local
+Shop_sbar_RunTask kind:function(arm,size=0x48) addr:0x020b1e50 local
 Shop_sbar_CreateTask kind:function(arm,size=0x34) addr:0x020b1e98
-func_ov043_020b4838 kind:function(arm,size=0x9c) addr:0x020b1ecc
-func_ov042_020b1f68 kind:function(arm,size=0x90) addr:0x020b1f68
-func_ov042_020b1ff8 kind:function(arm,size=0x20) addr:0x020b1ff8
-func_ov042_020b2018 kind:function(arm,size=0xc4) addr:0x020b2018
-func_ov042_020b20dc kind:function(arm,size=0x20) addr:0x020b20dc
-func_ov042_020b20fc kind:function(arm,size=0x14) addr:0x020b20fc
-func_ov042_020b2110 kind:function(arm,size=0x48) addr:0x020b2110
+Shop_check_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b1ecc local
+Shop_check_Load kind:function(arm,size=0x90) addr:0x020b1f68
+Shop_check_Init kind:function(arm,size=0x20) addr:0x020b1ff8
+Shop_check_Update kind:function(arm,size=0xc4) addr:0x020b2018
+Shop_check_Render kind:function(arm,size=0x20) addr:0x020b20dc
+Shop_check_Destroy kind:function(arm,size=0x14) addr:0x020b20fc
+Shop_check_RunTask kind:function(arm,size=0x48) addr:0x020b2110
 Shop_check_CreateTask kind:function(arm,size=0x34) addr:0x020b2158
-func_ov042_020b218c kind:function(arm,size=0x7c) addr:0x020b218c
-func_ov042_020b2208 kind:function(arm,size=0x48) addr:0x020b2208
-func_ov042_020b2250 kind:function(arm,size=0x9c) addr:0x020b2250
-func_ov042_020b22ec kind:function(arm,size=0x1ec) addr:0x020b22ec
-func_ov042_020b24d8 kind:function(arm,size=0x20) addr:0x020b24d8
-func_ov042_020b24f8 kind:function(arm,size=0x248) addr:0x020b24f8
-func_ov042_020b2740 kind:function(arm,size=0x40) addr:0x020b2740
-func_ov042_020b2780 kind:function(arm,size=0x2c) addr:0x020b2780
-func_ov042_020b27ac kind:function(arm,size=0x48) addr:0x020b27ac
+Shop_tab_ShowPage kind:function(arm,size=0x7c) addr:0x020b218c
+Shop_tab_IsAvailable kind:function(arm,size=0x48) addr:0x020b2208
+Shop_tab_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b2250
+Shop_tab_Load kind:function(arm,size=0x1ec) addr:0x020b22ec
+Shop_tab_Init kind:function(arm,size=0x20) addr:0x020b24d8
+Shop_tab_Update kind:function(arm,size=0x248) addr:0x020b24f8
+Shop_tab_Render kind:function(arm,size=0x40) addr:0x020b2740
+Shop_tab_Destroy kind:function(arm,size=0x2c) addr:0x020b2780
+Shop_tab_RunTask kind:function(arm,size=0x48) addr:0x020b27ac
 Shop_tab_CreateTask kind:function(arm,size=0x34) addr:0x020b27f4
-func_ov042_020b2828 kind:function(arm,size=0x14) addr:0x020b2828
-func_ov042_020b283c kind:function(arm,size=0x14) addr:0x020b283c
-func_ov042_020b2850 kind:function(arm,size=0x9c) addr:0x020b2850
-func_ov042_020b28ec kind:function(arm,size=0x50) addr:0x020b28ec
-func_ov042_020b293c kind:function(arm,size=0x2d8) addr:0x020b293c
-func_ov042_020b2c14 kind:function(arm,size=0x6b8) addr:0x020b2c14
-func_ov042_020b32cc kind:function(arm,size=0x6e4) addr:0x020b32cc
-func_ov042_020b39b0 kind:function(arm,size=0x24c) addr:0x020b39b0
-func_ov042_020b3bfc kind:function(arm,size=0x124) addr:0x020b3bfc
-func_ov042_020b3d20 kind:function(arm,size=0xd8) addr:0x020b3d20
-func_ov042_020b3df8 kind:function(arm,size=0x28) addr:0x020b3df8
-func_ov042_020b3e20 kind:function(arm,size=0x60) addr:0x020b3e20
-func_ov042_020b3e80 kind:function(arm,size=0x8) addr:0x020b3e80
-func_ov042_020b3e88 kind:function(arm,size=0x30) addr:0x020b3e88
-func_ov042_020b3eb8 kind:function(arm,size=0x48) addr:0x020b3eb8
+Shop_textScr_GetAttackAtLevel kind:function(arm,size=0x14) addr:0x020b2828
+Shop_textScr_GetDurationAtLevel kind:function(arm,size=0x14) addr:0x020b283c
+Shop_textScr_SplitSeconds kind:function(arm,size=0x9c) addr:0x020b2850
+Shop_textScr_InitFonts kind:function(arm,size=0x50) addr:0x020b28ec
+Shop_textScr_DrawTradeIn kind:function(arm,size=0x2d8) addr:0x020b293c
+Shop_textScr_DrawPin kind:function(arm,size=0x6b8) addr:0x020b2c14
+Shop_textScr_DrawThread kind:function(arm,size=0x6e4) addr:0x020b32cc
+Shop_textScr_DrawFood kind:function(arm,size=0x24c) addr:0x020b39b0
+Shop_textScr_DrawSwag kind:function(arm,size=0x124) addr:0x020b3bfc
+Shop_textScr_DrawItem kind:function(arm,size=0xd8) addr:0x020b3d20
+Shop_textScr_Init kind:function(arm,size=0x28) addr:0x020b3df8 local
+Shop_textScr_Update kind:function(arm,size=0x60) addr:0x020b3e20 local
+Shop_textScr_Render kind:function(arm,size=0x8) addr:0x020b3e80 local
+Shop_textScr_Destroy kind:function(arm,size=0x30) addr:0x020b3e88 local
+Shop_textScr_RunTask kind:function(arm,size=0x48) addr:0x020b3eb8 local
 Shop_textScr_CreateTask kind:function(arm,size=0x34) addr:0x020b3f00
-Shop_item_GetFrameInfo kind:function(arm,size=0xac) addr:0x020b3f34
-Shop_item_Load kind:function(arm,size=0x220) addr:0x020b3fe0
-Shop_item_Init kind:function(arm,size=0x20) addr:0x020b4200
-Shop_item_Update kind:function(arm,size=0x2c) addr:0x020b4220
-Shop_item_Render kind:function(arm,size=0x40) addr:0x020b424c
-Shop_item_Destroy kind:function(arm,size=0x2c) addr:0x020b428c
-Shop_item_RunTask kind:function(arm,size=0x48) addr:0x020b42b8
+Shop_item_GetFrameInfo kind:function(arm,size=0xac) addr:0x020b3f34 local
+Shop_item_Load kind:function(arm,size=0x220) addr:0x020b3fe0 local
+Shop_item_Init kind:function(arm,size=0x20) addr:0x020b4200 local
+Shop_item_Update kind:function(arm,size=0x2c) addr:0x020b4220 local
+Shop_item_Render kind:function(arm,size=0x40) addr:0x020b424c local
+Shop_item_Destroy kind:function(arm,size=0x2c) addr:0x020b428c local
+Shop_item_RunTask kind:function(arm,size=0x48) addr:0x020b42b8 local
 Shop_item_CreateTask kind:function(arm,size=0x60) addr:0x020b4300
-func_ov042_020b4360 kind:function(arm,size=0x1c) addr:0x020b4360
-Shop_itemPlate_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b437c
-Shop_itemPlate_Load kind:function(arm,size=0x104) addr:0x020b4424
-Shop_itemPlate_Init kind:function(arm,size=0x20) addr:0x020b4528
-Shop_itemPlate_Update kind:function(arm,size=0x14) addr:0x020b4548
-Shop_itemPlate_Render kind:function(arm,size=0x20) addr:0x020b455c
-Shop_itemPlate_Destroy kind:function(arm,size=0x14) addr:0x020b457c
-Shop_itemPlate_RunTask kind:function(arm,size=0x48) addr:0x020b4590
+Shop_item_ReleaseSprites kind:function(arm,size=0x1c) addr:0x020b4360
+Shop_itemPlate_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b437c local
+Shop_itemPlate_Load kind:function(arm,size=0x104) addr:0x020b4424 local
+Shop_itemPlate_Init kind:function(arm,size=0x20) addr:0x020b4528 local
+Shop_itemPlate_Update kind:function(arm,size=0x14) addr:0x020b4548 local
+Shop_itemPlate_Render kind:function(arm,size=0x20) addr:0x020b455c local
+Shop_itemPlate_Destroy kind:function(arm,size=0x14) addr:0x020b457c local
+Shop_itemPlate_RunTask kind:function(arm,size=0x48) addr:0x020b4590 local
 Shop_itemPlate_CreateTask kind:function(arm,size=0x60) addr:0x020b45d8
-Shop_itemCur_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b4638
-Shop_itemCur_Load kind:function(arm,size=0x98) addr:0x020b46e0
-Shop_itemCur_Init kind:function(arm,size=0x20) addr:0x020b4778
-Shop_itemCur_Update kind:function(arm,size=0x98) addr:0x020b4798
-Shop_itemCur_Render kind:function(arm,size=0x20) addr:0x020b4830
-Shop_itemCur_Destroy kind:function(arm,size=0x14) addr:0x020b4850
-Shop_itemCur_RunTask kind:function(arm,size=0x48) addr:0x020b4864
+Shop_itemCur_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b4638 local
+Shop_itemCur_Load kind:function(arm,size=0x98) addr:0x020b46e0 local
+Shop_itemCur_Init kind:function(arm,size=0x20) addr:0x020b4778 local
+Shop_itemCur_Update kind:function(arm,size=0x98) addr:0x020b4798 local
+Shop_itemCur_Render kind:function(arm,size=0x20) addr:0x020b4830 local
+Shop_itemCur_Destroy kind:function(arm,size=0x14) addr:0x020b4850 local
+Shop_itemCur_RunTask kind:function(arm,size=0x48) addr:0x020b4864 local
 Shop_itemCur_CreateTask kind:function(arm,size=0x34) addr:0x020b48ac
-Shop_itemPrice_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b48e0
-Shop_itemPrice_Load kind:function(arm,size=0x314) addr:0x020b4988
-Shop_itemPrice_Init kind:function(arm,size=0x28) addr:0x020b4c9c
-Shop_itemPrice_Update kind:function(arm,size=0x2c) addr:0x020b4cc4
-Shop_itemPrice_Render kind:function(arm,size=0x40) addr:0x020b4cf0
-Shop_itemPrice_Destroy kind:function(arm,size=0x2c) addr:0x020b4d30
-Shop_itemPrice_RunTask kind:function(arm,size=0x48) addr:0x020b4d5c
+Shop_itemPrice_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b48e0 local
+Shop_itemPrice_Load kind:function(arm,size=0x314) addr:0x020b4988 local
+Shop_itemPrice_Init kind:function(arm,size=0x28) addr:0x020b4c9c local
+Shop_itemPrice_Update kind:function(arm,size=0x2c) addr:0x020b4cc4 local
+Shop_itemPrice_Render kind:function(arm,size=0x40) addr:0x020b4cf0 local
+Shop_itemPrice_Destroy kind:function(arm,size=0x2c) addr:0x020b4d30 local
+Shop_itemPrice_RunTask kind:function(arm,size=0x48) addr:0x020b4d5c local
 Shop_itemPrice_CreateTask kind:function(arm,size=0x6c) addr:0x020b4da4
-Shop_itemAbl_GetFrameInfo kind:function(arm,size=0xac) addr:0x020b4e10
-Shop_itemAbl_Load kind:function(arm,size=0x110) addr:0x020b4ebc
-Shop_itemAbl_Init kind:function(arm,size=0x20) addr:0x020b4fcc
-Shop_itemAbl_Update kind:function(arm,size=0x50) addr:0x020b4fec
-Shop_itemAbl_Render kind:function(arm,size=0x40) addr:0x020b503c
-Shop_itemAbl_Destroy kind:function(arm,size=0x2c) addr:0x020b507c
-Shop_itemAbl_RunTask kind:function(arm,size=0x48) addr:0x020b50a8
+Shop_itemAbl_GetFrameInfo kind:function(arm,size=0xac) addr:0x020b4e10 local
+Shop_itemAbl_Load kind:function(arm,size=0x110) addr:0x020b4ebc local
+Shop_itemAbl_Init kind:function(arm,size=0x20) addr:0x020b4fcc local
+Shop_itemAbl_Update kind:function(arm,size=0x50) addr:0x020b4fec local
+Shop_itemAbl_Render kind:function(arm,size=0x40) addr:0x020b503c local
+Shop_itemAbl_Destroy kind:function(arm,size=0x2c) addr:0x020b507c local
+Shop_itemAbl_RunTask kind:function(arm,size=0x48) addr:0x020b50a8 local
 Shop_itemAbl_CreateTask kind:function(arm,size=0x38) addr:0x020b50f0
-Shop_itemMask_GetFrameInfo kind:function(arm,size=0xac) addr:0x020b5128
-Shop_itemMask_Load kind:function(arm,size=0x124) addr:0x020b51d4
-Shop_itemMask_Init kind:function(arm,size=0x20) addr:0x020b52f8
-Shop_itemMask_Update kind:function(arm,size=0x34) addr:0x020b5318
-Shop_itemMask_Render kind:function(arm,size=0x20) addr:0x020b534c
-Shop_itemMask_Destroy kind:function(arm,size=0x14) addr:0x020b536c
-Shop_itemMask_RunTask kind:function(arm,size=0x48) addr:0x020b5380
+Shop_itemMask_GetFrameInfo kind:function(arm,size=0xac) addr:0x020b5128 local
+Shop_itemMask_Load kind:function(arm,size=0x124) addr:0x020b51d4 local
+Shop_itemMask_Init kind:function(arm,size=0x20) addr:0x020b52f8 local
+Shop_itemMask_Update kind:function(arm,size=0x34) addr:0x020b5318 local
+Shop_itemMask_Render kind:function(arm,size=0x20) addr:0x020b534c local
+Shop_itemMask_Destroy kind:function(arm,size=0x14) addr:0x020b536c local
+Shop_itemMask_RunTask kind:function(arm,size=0x48) addr:0x020b5380 local
 Shop_itemMask_CreateTask kind:function(arm,size=0x48) addr:0x020b53c8
-Shop_itemTotal_GetFrameInfo kind:function(arm,size=0xac) addr:0x020b5410
-Shop_itemTotal_Load kind:function(arm,size=0x1a8) addr:0x020b54bc
-Shop_itemTotal_Init kind:function(arm,size=0x20) addr:0x020b5664
-Shop_itemTotal_Update kind:function(arm,size=0x2c) addr:0x020b5684
-Shop_itemTotal_Render kind:function(arm,size=0x40) addr:0x020b56b0
-Shop_itemTotal_Destroy kind:function(arm,size=0x2c) addr:0x020b56f0
-Shop_itemTotal_RunTask kind:function(arm,size=0x48) addr:0x020b571c
+Shop_itemTotal_GetFrameInfo kind:function(arm,size=0xac) addr:0x020b5410 local
+Shop_itemTotal_Load kind:function(arm,size=0x1a8) addr:0x020b54bc local
+Shop_itemTotal_Init kind:function(arm,size=0x20) addr:0x020b5664 local
+Shop_itemTotal_Update kind:function(arm,size=0x2c) addr:0x020b5684 local
+Shop_itemTotal_Render kind:function(arm,size=0x40) addr:0x020b56b0 local
+Shop_itemTotal_Destroy kind:function(arm,size=0x2c) addr:0x020b56f0 local
+Shop_itemTotal_RunTask kind:function(arm,size=0x48) addr:0x020b571c local
 Shop_itemTotal_CreateTask kind:function(arm,size=0x6c) addr:0x020b5764
-Shop_itemTotalNum_CalcDigits kind:function(arm,size=0xc8) addr:0x020b57d0
-Shop_itemTotalNum_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b5898
-Shop_itemTotalNum_Load kind:function(arm,size=0x108) addr:0x020b5940
-Shop_itemTotalNum_Init kind:function(arm,size=0x20) addr:0x020b5a48
-Shop_itemTotalNum_Update kind:function(arm,size=0x2c) addr:0x020b5a68
-Shop_itemTotalNum_Render kind:function(arm,size=0x40) addr:0x020b5a94
-Shop_itemTotalNum_Destroy kind:function(arm,size=0x2c) addr:0x020b5ad4
-Shop_itemTotalNum_RunTask kind:function(arm,size=0x48) addr:0x020b5b00
+Shop_itemTotalNum_CalcDigits kind:function(arm,size=0xc8) addr:0x020b57d0 local
+Shop_itemTotalNum_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b5898 local
+Shop_itemTotalNum_Load kind:function(arm,size=0x108) addr:0x020b5940 local
+Shop_itemTotalNum_Init kind:function(arm,size=0x20) addr:0x020b5a48 local
+Shop_itemTotalNum_Update kind:function(arm,size=0x2c) addr:0x020b5a68 local
+Shop_itemTotalNum_Render kind:function(arm,size=0x40) addr:0x020b5a94 local
+Shop_itemTotalNum_Destroy kind:function(arm,size=0x2c) addr:0x020b5ad4 local
+Shop_itemTotalNum_RunTask kind:function(arm,size=0x48) addr:0x020b5b00 local
 Shop_itemTotalNum_CreateTask kind:function(arm,size=0x34) addr:0x020b5b48
-Shop_itemStar_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b5b7c
-Shop_itemStar_Load kind:function(arm,size=0x108) addr:0x020b5c24
-Shop_itemStar_Init kind:function(arm,size=0x20) addr:0x020b5d2c
-Shop_itemStar_Update kind:function(arm,size=0x54) addr:0x020b5d4c
-Shop_itemStar_Render kind:function(arm,size=0x20) addr:0x020b5da0
-Shop_itemStar_Destroy kind:function(arm,size=0x14) addr:0x020b5dc0
-Shop_itemStar_RunTask kind:function(arm,size=0x48) addr:0x020b5dd4
+Shop_itemStar_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b5b7c local
+Shop_itemStar_Load kind:function(arm,size=0x108) addr:0x020b5c24 local
+Shop_itemStar_Init kind:function(arm,size=0x20) addr:0x020b5d2c local
+Shop_itemStar_Update kind:function(arm,size=0x54) addr:0x020b5d4c local
+Shop_itemStar_Render kind:function(arm,size=0x20) addr:0x020b5da0 local
+Shop_itemStar_Destroy kind:function(arm,size=0x14) addr:0x020b5dc0 local
+Shop_itemStar_RunTask kind:function(arm,size=0x48) addr:0x020b5dd4 local
 Shop_itemStar_CreateTask kind:function(arm,size=0x38) addr:0x020b5e1c
-Shop_mov_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b5e54
-Shop_mov_Load kind:function(arm,size=0x188) addr:0x020b5efc
-Shop_mov_Init kind:function(arm,size=0x20) addr:0x020b6084
-func_ov042_020b60a4 kind:function(arm,size=0x4c) addr:0x020b60a4
-Shop_mov_Render kind:function(arm,size=0x40) addr:0x020b60f0
-Shop_mov_Destroy kind:function(arm,size=0x2c) addr:0x020b6130
-Shop_mov_RunTask kind:function(arm,size=0x48) addr:0x020b615c
+Shop_mov_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b5e54 local
+Shop_mov_Load kind:function(arm,size=0x188) addr:0x020b5efc local
+Shop_mov_Init kind:function(arm,size=0x20) addr:0x020b6084 local
+Shop_mov_Update kind:function(arm,size=0x4c) addr:0x020b60a4 local
+Shop_mov_Render kind:function(arm,size=0x40) addr:0x020b60f0 local
+Shop_mov_Destroy kind:function(arm,size=0x2c) addr:0x020b6130 local
+Shop_mov_RunTask kind:function(arm,size=0x48) addr:0x020b615c local
 Shop_mov_CreateTask kind:function(arm,size=0x5c) addr:0x020b61a4
-Shop_movShadow_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b6200
-Shop_movShadow_Load kind:function(arm,size=0xc0) addr:0x020b62a8
-Shop_movShadow_Init kind:function(arm,size=0x20) addr:0x020b6368
-func_ov042_020b6388 kind:function(arm,size=0x34) addr:0x020b6388
-Shop_movShadow_Render kind:function(arm,size=0x20) addr:0x020b63bc
-Shop_movShadow_Destroy kind:function(arm,size=0x14) addr:0x020b63dc
-Shop_movShadow_RunTask kind:function(arm,size=0x48) addr:0x020b63f0
+Shop_movShadow_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b6200 local
+Shop_movShadow_Load kind:function(arm,size=0xc0) addr:0x020b62a8 local
+Shop_movShadow_Init kind:function(arm,size=0x20) addr:0x020b6368 local
+Shop_movShadow_Update kind:function(arm,size=0x34) addr:0x020b6388 local
+Shop_movShadow_Render kind:function(arm,size=0x20) addr:0x020b63bc local
+Shop_movShadow_Destroy kind:function(arm,size=0x14) addr:0x020b63dc local
+Shop_movShadow_RunTask kind:function(arm,size=0x48) addr:0x020b63f0 local
 Shop_movShadow_CreateTask kind:function(arm,size=0x34) addr:0x020b6438
-Shop_brdLogo_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b646c
-Shop_brdLogo_ShouldRender kind:function(arm,size=0x3c) addr:0x020b6508
-Shop_brdLogo_Load kind:function(arm,size=0xc4) addr:0x020b6544
-Shop_brdLogo_Init kind:function(arm,size=0x20) addr:0x020b6608
-Shop_brdLogo_Update kind:function(arm,size=0x30) addr:0x020b6628
-Shop_brdLogo_Render kind:function(arm,size=0x2c) addr:0x020b6658
-Shop_brdLogo_Destroy kind:function(arm,size=0x14) addr:0x020b6684
-Shop_brdLogo_RunTask kind:function(arm,size=0x48) addr:0x020b6698
+Shop_brdLogo_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b646c local
+Shop_brdLogo_ShouldRender kind:function(arm,size=0x3c) addr:0x020b6508 local
+Shop_brdLogo_Load kind:function(arm,size=0xc4) addr:0x020b6544 local
+Shop_brdLogo_Init kind:function(arm,size=0x20) addr:0x020b6608 local
+Shop_brdLogo_Update kind:function(arm,size=0x30) addr:0x020b6628 local
+Shop_brdLogo_Render kind:function(arm,size=0x2c) addr:0x020b6658 local
+Shop_brdLogo_Destroy kind:function(arm,size=0x14) addr:0x020b6684 local
+Shop_brdLogo_RunTask kind:function(arm,size=0x48) addr:0x020b6698 local
 Shop_brdLogo_CreateTask kind:function(arm,size=0x34) addr:0x020b66e0
 Shop_window0_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b6714
 Shop_window0_Load kind:function(arm,size=0x9c) addr:0x020b67bc
@@ -1400,34 +1400,34 @@ Shop_window0_RunTask kind:function(arm,size=0x48) addr:0x020b6f48
 Shop_window0_CreateTask kind:function(arm,size=0x34) addr:0x020b6f90
 Shop_window1_GetFrameInfo kind:function(arm,size=0xa8) addr:0x020b6fc4
 Shop_window1_Load kind:function(arm,size=0xe4) addr:0x020b706c
-func_ov042_020b7150 kind:function(arm,size=0x30) addr:0x020b7150
-func_ov042_020b7180 kind:function(arm,size=0x1c4) addr:0x020b7180
-func_ov042_020b7344 kind:function(arm,size=0x60) addr:0x020b7344
+Shop_window1_InitFonts kind:function(arm,size=0x30) addr:0x020b7150
+Shop_window1_SetupText kind:function(arm,size=0x1c4) addr:0x020b7180
+Shop_window1_DrawTextDelayed kind:function(arm,size=0x60) addr:0x020b7344
 Shop_window1_Init kind:function(arm,size=0x34) addr:0x020b73a4
-func_ov042_020b73d8 kind:function(arm,size=0xb8) addr:0x020b73d8
+Shop_window1_Update kind:function(arm,size=0xb8) addr:0x020b73d8
 Shop_window1_Render kind:function(arm,size=0x44) addr:0x020b7490
 Shop_window1_Destroy kind:function(arm,size=0x48) addr:0x020b74d4
 Shop_window1_RunTask kind:function(arm,size=0x48) addr:0x020b751c
 Shop_window1_CreateTask kind:function(arm,size=0x34) addr:0x020b7564
-Shop_nameU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b7598
-Shop_nameU_Load kind:function(arm,size=0x11c) addr:0x020b7634
-Shop_nameU_Init kind:function(arm,size=0x28) addr:0x020b7750
-Shop_nameU_Update kind:function(arm,size=0x34) addr:0x020b7778
-Shop_nameU_Render kind:function(arm,size=0x34) addr:0x020b77ac
-Shop_nameU_Destroy kind:function(arm,size=0x34) addr:0x020b77e0
-Shop_nameU_RunTask kind:function(arm,size=0x48) addr:0x020b7814
+Shop_nameU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b7598 local
+Shop_nameU_Load kind:function(arm,size=0x11c) addr:0x020b7634 local
+Shop_nameU_Init kind:function(arm,size=0x28) addr:0x020b7750 local
+Shop_nameU_Update kind:function(arm,size=0x34) addr:0x020b7778 local
+Shop_nameU_Render kind:function(arm,size=0x34) addr:0x020b77ac local
+Shop_nameU_Destroy kind:function(arm,size=0x34) addr:0x020b77e0 local
+Shop_nameU_RunTask kind:function(arm,size=0x48) addr:0x020b7814 local
 Shop_nameU_CreateTask kind:function(arm,size=0x34) addr:0x020b785c
-func_ov042_020b7890 kind:function(arm,size=0xe4) addr:0x020b7890
-Shop_numLvU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b7974
-Shop_numLvU_Load kind:function(arm,size=0x12c) addr:0x020b7a10
-Shop_numLvU_Init kind:function(arm,size=0x20) addr:0x020b7b3c
-Shop_numLvU_Update kind:function(arm,size=0x34) addr:0x020b7b5c
-Shop_numLvU_Render kind:function(arm,size=0x40) addr:0x020b7b90
-Shop_numLvU_Destroy kind:function(arm,size=0x2c) addr:0x020b7bd0
-Shop_numLvU_RunTask kind:function(arm,size=0x48) addr:0x020b7bfc
-func_ov042_020b7c44 kind:function(arm,size=0x40) addr:0x020b7c44
+Shop_numLvU_UpdateDigits kind:function(arm,size=0xe4) addr:0x020b7890 local
+Shop_numLvU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b7974 local
+Shop_numLvU_Load kind:function(arm,size=0x12c) addr:0x020b7a10 local
+Shop_numLvU_Init kind:function(arm,size=0x20) addr:0x020b7b3c local
+Shop_numLvU_Update kind:function(arm,size=0x34) addr:0x020b7b5c local
+Shop_numLvU_Render kind:function(arm,size=0x40) addr:0x020b7b90 local
+Shop_numLvU_Destroy kind:function(arm,size=0x2c) addr:0x020b7bd0 local
+Shop_numLvU_RunTask kind:function(arm,size=0x48) addr:0x020b7bfc local
+Shop_numLvU_CreateTask kind:function(arm,size=0x40) addr:0x020b7c44
 Shop_numAblU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b7c84
-func_ov042_020b7d20 kind:function(arm,size=0x1a0) addr:0x020b7d20
+Shop_numAblU_UpdateDigits kind:function(arm,size=0x1a0) addr:0x020b7d20
 Shop_numAblU_Load kind:function(arm,size=0x1f8) addr:0x020b7ec0
 Shop_numAblU_Init kind:function(arm,size=0x20) addr:0x020b80b8
 Shop_numAblU_Update kind:function(arm,size=0x34) addr:0x020b80d8
@@ -1435,59 +1435,59 @@ Shop_numAblU_Render kind:function(arm,size=0x40) addr:0x020b810c
 Shop_numAblU_Destroy kind:function(arm,size=0x2c) addr:0x020b814c
 Shop_numAblU_RunTask kind:function(arm,size=0x48) addr:0x020b8178
 Shop_numAblU_CreateTask kind:function(arm,size=0x34) addr:0x020b81c0
-func_ov042_020b81f4 kind:function(arm,size=0x9c) addr:0x020b81f4
-func_ov042_020b8290 kind:function(arm,size=0x140) addr:0x020b8290
-func_ov042_020b83d0 kind:function(arm,size=0x1d0) addr:0x020b83d0
+Shop_numFsgU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b81f4
+Shop_numFsgU_UpdateDigits kind:function(arm,size=0x140) addr:0x020b8290
+Shop_numFsgU_Load kind:function(arm,size=0x1d0) addr:0x020b83d0
 Shop_numFsgU_Init kind:function(arm,size=0x20) addr:0x020b85a0
 Shop_numFsgU_Update kind:function(arm,size=0x34) addr:0x020b85c0
 Shop_numFsgU_Render kind:function(arm,size=0x40) addr:0x020b85f4
 Shop_numFsgU_Destroy kind:function(arm,size=0x2c) addr:0x020b8634
 Shop_numFsgU_RunTask kind:function(arm,size=0x48) addr:0x020b8660
-Shop_numLvU_CreateTask kind:function(arm,size=0x40) addr:0x020b86a8
-func_ov042_020b86e8 kind:function(arm,size=0x4c) addr:0x020b86e8
+Shop_numFsgU_CreateTask kind:function(arm,size=0x40) addr:0x020b86a8
+Shop_fsgGaugeU_SetBarScale kind:function(arm,size=0x4c) addr:0x020b86e8 local
 Shop_fsgGaugeU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b8734
-Shop_fsgGaugeU_Load kind:function(arm,size=0x100) addr:0x020b87d0
-func_ov042_020b88d0 kind:function(arm,size=0x20) addr:0x020b88d0
-func_ov042_020b88f0 kind:function(arm,size=0x58) addr:0x020b88f0
-func_ov042_020b8948 kind:function(arm,size=0xa0) addr:0x020b8948
-Shop_fsgGaugeU_Destroy kind:function(arm,size=0x2c) addr:0x020b89e8
-Shop_fsgGaugeU_RunTask kind:function(arm,size=0x48) addr:0x020b8a14
+Shop_fsgGaugeU_Load kind:function(arm,size=0x100) addr:0x020b87d0 local
+Shop_fsgGaugeU_Init kind:function(arm,size=0x20) addr:0x020b88d0 local
+Shop_fsgGaugeU_Update kind:function(arm,size=0x58) addr:0x020b88f0 local
+Shop_fsgGaugeU_Render kind:function(arm,size=0xa0) addr:0x020b8948 local
+Shop_fsgGaugeU_Destroy kind:function(arm,size=0x2c) addr:0x020b89e8 local
+Shop_fsgGaugeU_RunTask kind:function(arm,size=0x48) addr:0x020b8a14 local
 Shop_fsgGaugeU_CreateTask kind:function(arm,size=0x34) addr:0x020b8a5c
-func_ov042_020b8a90 kind:function(arm,size=0x40) addr:0x020b8a90
-func_ov042_020b8ad0 kind:function(arm,size=0x154) addr:0x020b8ad0
-Shop_textScrU_Init kind:function(arm,size=0x28) addr:0x020b8c24
-Shop_textScrU_Update kind:function(arm,size=0x8) addr:0x020b8c4c
-Shop_textScrU_Render kind:function(arm,size=0x8) addr:0x020b8c54
-Shop_textScrU_Destroy kind:function(arm,size=0x30) addr:0x020b8c5c
-Shop_textScrU_RunTask kind:function(arm,size=0x48) addr:0x020b8c8c
-Shop_numFsgU_CreateTask kind:function(arm,size=0x34) addr:0x020b8cd4
-Shop_windowU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b8d08
-Shop_windowU_InitFont kind:function(arm,size=0x10) addr:0x020b8da4
-Shop_windowU_CenterMsg kind:function(arm,size=0x94) addr:0x020b8db4
-Shop_windowU_Load kind:function(arm,size=0x12c) addr:0x020b8e48
-Shop_windowU_Init kind:function(arm,size=0x4c) addr:0x020b8f74
-Shop_windowU_Update kind:function(arm,size=0x2c) addr:0x020b8fc0
-Shop_windowU_Render kind:function(arm,size=0x50) addr:0x020b8fec
-Shop_windowU_Destroy kind:function(arm,size=0x5c) addr:0x020b903c
-Shop_windowU_RunTask kind:function(arm,size=0x48) addr:0x020b9098
+Shop_textScrU_InitFonts kind:function(arm,size=0x40) addr:0x020b8a90 local
+Shop_textScrU_DrawHeader kind:function(arm,size=0x154) addr:0x020b8ad0 local
+Shop_textScrU_Init kind:function(arm,size=0x28) addr:0x020b8c24 local
+Shop_textScrU_Update kind:function(arm,size=0x8) addr:0x020b8c4c local
+Shop_textScrU_Render kind:function(arm,size=0x8) addr:0x020b8c54 local
+Shop_textScrU_Destroy kind:function(arm,size=0x30) addr:0x020b8c5c local
+Shop_textScrU_RunTask kind:function(arm,size=0x48) addr:0x020b8c8c local
+Shop_textScrU_CreateTask kind:function(arm,size=0x34) addr:0x020b8cd4
+Shop_windowU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b8d08 local
+Shop_windowU_InitFont kind:function(arm,size=0x10) addr:0x020b8da4 local
+Shop_windowU_CenterMsg kind:function(arm,size=0x94) addr:0x020b8db4 local
+Shop_windowU_Load kind:function(arm,size=0x12c) addr:0x020b8e48 local
+Shop_windowU_Init kind:function(arm,size=0x4c) addr:0x020b8f74 local
+Shop_windowU_Update kind:function(arm,size=0x2c) addr:0x020b8fc0 local
+Shop_windowU_Render kind:function(arm,size=0x50) addr:0x020b8fec local
+Shop_windowU_Destroy kind:function(arm,size=0x5c) addr:0x020b903c local
+Shop_windowU_RunTask kind:function(arm,size=0x48) addr:0x020b9098 local
 Shop_windowU_CreateTask kind:function(arm,size=0x38) addr:0x020b90e0
-Shop_castU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b9118
-Shop_castU_Load kind:function(arm,size=0xbc) addr:0x020b91b4
-Shop_castU_Init kind:function(arm,size=0x20) addr:0x020b9270
-func_ov042_020b9290 kind:function(arm,size=0x48) addr:0x020b9290
-Shop_castU_Render kind:function(arm,size=0x20) addr:0x020b92d8
-Shop_castU_Destroy kind:function(arm,size=0x14) addr:0x020b92f8
-Shop_castU_RunTask kind:function(arm,size=0x48) addr:0x020b930c
+Shop_castU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b9118 local
+Shop_castU_Load kind:function(arm,size=0xbc) addr:0x020b91b4 local
+Shop_castU_Init kind:function(arm,size=0x20) addr:0x020b9270 local
+Shop_castU_Update kind:function(arm,size=0x48) addr:0x020b9290 local
+Shop_castU_Render kind:function(arm,size=0x20) addr:0x020b92d8 local
+Shop_castU_Destroy kind:function(arm,size=0x14) addr:0x020b92f8 local
+Shop_castU_RunTask kind:function(arm,size=0x48) addr:0x020b930c local
 Shop_castU_CreateTask kind:function(arm,size=0x3c) addr:0x020b9354
-Shop_boardU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b9390
-func_ov042_020b942c kind:function(arm,size=0x14c) addr:0x020b942c
-Shop_boardU_Load kind:function(arm,size=0x124) addr:0x020b9578
-Shop_boardU_Init kind:function(arm,size=0x20) addr:0x020b969c
-Shop_boardU_Update kind:function(arm,size=0x14) addr:0x020b96bc
-Shop_boardU_Render kind:function(arm,size=0x20) addr:0x020b96d0
-Shop_boardU_Destroy kind:function(arm,size=0x14) addr:0x020b96f0
-Shop_boardU_RunTask kind:function(arm,size=0x48) addr:0x020b9704
-func_ov042_020b974c kind:function(arm,size=0x40) addr:0x020b974c
+Shop_boardU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020b9390 local
+Shop_boardU_LoadIconGraphics kind:function(arm,size=0x14c) addr:0x020b942c local
+Shop_boardU_Load kind:function(arm,size=0x124) addr:0x020b9578 local
+Shop_boardU_Init kind:function(arm,size=0x20) addr:0x020b969c local
+Shop_boardU_Update kind:function(arm,size=0x14) addr:0x020b96bc local
+Shop_boardU_Render kind:function(arm,size=0x20) addr:0x020b96d0 local
+Shop_boardU_Destroy kind:function(arm,size=0x14) addr:0x020b96f0 local
+Shop_boardU_RunTask kind:function(arm,size=0x48) addr:0x020b9704 local
+Shop_boardU_CreateTask kind:function(arm,size=0x40) addr:0x020b974c
 func_ov042_020b978c kind:function(arm,size=0x50) addr:0x020b978c
 func_ov042_020b97dc kind:function(arm,size=0x140) addr:0x020b97dc
 func_ov042_020b991c kind:function(arm,size=0x28) addr:0x020b991c
@@ -1496,7 +1496,7 @@ func_ov042_020b9a54 kind:function(arm,size=0x28) addr:0x020b9a54
 Depart_Init kind:function(arm,size=0x178) addr:0x020b9a7c
 Depart_Update kind:function(arm,size=0x164) addr:0x020b9bf4
 Depart_Destroy kind:function(arm,size=0x8c) addr:0x020b9d58
-func_ov042_020b9de4 kind:function(arm,size=0x40) addr:0x020b9de4
+func_ov043_020bd414 kind:function(arm,size=0x40) addr:0x020b9de4
 func_ov042_020b9e24 kind:function(arm,size=0x390) addr:0x020b9e24
 func_ov042_020ba1b4 kind:function(arm,size=0xe8) addr:0x020ba1b4
 func_ov042_020ba29c kind:function(arm,size=0x1c) addr:0x020ba29c
@@ -1798,11 +1798,11 @@ data_ov043_020c78dc kind:data(any) addr:0x020c4124
 OvlProc_MenuTop kind:data(any) addr:0x020c4150
 MenuTop_AreaMapPos kind:data(any) addr:0x020c415c
 MenuTop_BinIdentifiers kind:data(any) addr:0x020c41b8
-data_ov042_020c4228 kind:data(any) addr:0x020c4228
-data_ov042_020c4290 kind:data(any) addr:0x020c4290
-data_ov042_020c42a0 kind:data(any) addr:0x020c42a0
-data_ov042_020c42b0 kind:data(any) addr:0x020c42b0
-data_ov042_020c42d0 kind:data(any) addr:0x020c42d0
+@1767 kind:data(any) addr:0x020c4228 local
+@1815 kind:data(any) addr:0x020c4290 local
+@1786 kind:data(any) addr:0x020c42a0 local
+@1748 kind:data(any) addr:0x020c42b0 local
+@1778 kind:data(any) addr:0x020c42d0 local
 Tsk_MenuTop_select kind:data(any) addr:0x020c42f0
 data_ov042_020c42fc kind:data(any) addr:0x020c42fc
 MenuTop_select_Frames kind:data(any) addr:0x020c430c
@@ -2002,46 +2002,42 @@ data_ov042_020c5770 kind:data(any) addr:0x020c5770
 Tsk_MenuBadge_helpCurU kind:data(any) addr:0x020c579c
 data_ov042_020c57a8 kind:data(any) addr:0x020c57a8
 MenuBadge_helpCurU_Anim kind:data(any) addr:0x020c57b8
-data_ov042_020c57e4 kind:data(any) addr:0x020c57e4
-data_ov042_020c57f0 kind:data(any) addr:0x020c57f0
-data_ov042_020c5808 kind:data(any) addr:0x020c5808
-data_ov042_020c580a kind:data(any) addr:0x020c580a
-data_ov042_020c5860 kind:data(any) addr:0x020c5860
-data_ov042_020c5878 kind:data(any) addr:0x020c5878
-data_ov042_020c5880 kind:data(any) addr:0x020c5880
-data_ov042_020c5888 kind:data(any) addr:0x020c5888
-data_ov042_020c58a8 kind:data(any) addr:0x020c58a8
-data_ov042_020c58b0 kind:data(any) addr:0x020c58b0
-data_ov042_020c58c8 kind:data(any) addr:0x020c58c8
+OvlProc_MenuScena kind:data(any) addr:0x020c57e4 local
+MenuScena_ReportPageCounts kind:data(any) addr:0x020c57f0 local
+MenuScena_ChapterPositions kind:data(any) addr:0x020c5808
+MenuScena_BinIdentifiers kind:data(any) addr:0x020c5860
+MenuScena_StarConditions kind:data(any) addr:0x020c58c8
 data_ov042_020c5ad8 kind:data(any) addr:0x020c5ad8
-data_ov042_020c5b08 kind:data(any) addr:0x020c5b08
-data_ov042_020c5b14 kind:data(any) addr:0x020c5b14
-data_ov042_020c5b24 kind:data(any) addr:0x020c5b24
-data_ov042_020c5b50 kind:data(any) addr:0x020c5b50
-data_ov042_020c5b5c kind:data(any) addr:0x020c5b5c
-data_ov042_020c5b6c kind:data(any) addr:0x020c5b6c
-data_ov042_020c5b98 kind:data(any) addr:0x020c5b98
-data_ov042_020c5ba4 kind:data(any) addr:0x020c5ba4
-data_ov042_020c5bb4 kind:data(any) addr:0x020c5bb4
-data_ov042_020c5be0 kind:data(any) addr:0x020c5be0
-data_ov042_020c5bec kind:data(any) addr:0x020c5bec
-data_ov042_020c5bfc kind:data(any) addr:0x020c5bfc
-data_ov042_020c5c28 kind:data(any) addr:0x020c5c28
-data_ov042_020c5c34 kind:data(any) addr:0x020c5c34
-data_ov042_020c5c44 kind:data(any) addr:0x020c5c44
-data_ov042_020c5c70 kind:data(any) addr:0x020c5c70
-data_ov042_020c5c7c kind:data(any) addr:0x020c5c7c
-data_ov042_020c5c8c kind:data(any) addr:0x020c5c8c
-data_ov042_020c5cb8 kind:data(any) addr:0x020c5cb8
-data_ov042_020c5cc4 kind:data(any) addr:0x020c5cc4
-data_ov042_020c5cd4 kind:data(any) addr:0x020c5cd4
-data_ov042_020c5d00 kind:data(any) addr:0x020c5d00
-data_ov042_020c5d24 kind:data(any) addr:0x020c5d24
-data_ov042_020c5d34 kind:data(any) addr:0x020c5d34
-data_ov042_020c5d5c kind:data(any) addr:0x020c5d5c
-data_ov042_020c5d64 kind:data(any) addr:0x020c5d64
-data_ov042_020c5d70 kind:data(any) addr:0x020c5d70
-data_ov042_020c5d80 kind:data(any) addr:0x020c5d80
+Tsk_MenuScena_icon kind:data(any) addr:0x020c5b08 local
+@1521 kind:data(any) addr:0x020c5b14 local
+MenuScena_icon_Anim kind:data(any) addr:0x020c5b24 local
+Tsk_MenuScena_sceChr kind:data(any) addr:0x020c5b50 local
+@1486 kind:data(any) addr:0x020c5b5c local
+MenuScena_sceChr_Anim kind:data(any) addr:0x020c5b6c local
+Tsk_MenuScena_sceStar kind:data(any) addr:0x020c5b98 local
+@1527 kind:data(any) addr:0x020c5ba4 local
+MenuScena_sceStar_Anim kind:data(any) addr:0x020c5bb4 local
+Tsk_MenuScena_sceRep kind:data(any) addr:0x020c5be0 local
+@1490 kind:data(any) addr:0x020c5bec local
+MenuScena_sceRep_Anim kind:data(any) addr:0x020c5bfc local
+Tsk_MenuScena_cur kind:data(any) addr:0x020c5c28 local
+@1491 kind:data(any) addr:0x020c5c34 local
+MenuScena_cur_Anim kind:data(any) addr:0x020c5c44 local
+Tsk_MenuScena_helpCur kind:data(any) addr:0x020c5c70 local
+@1577 kind:data(any) addr:0x020c5c7c local
+MenuScena_helpCur_Anim kind:data(any) addr:0x020c5c8c local
+Tsk_MenuScena_helpCurU kind:data(any) addr:0x020c5cb8 local
+@1511 kind:data(any) addr:0x020c5cc4 local
+MenuScena_helpCurU_Anim kind:data(any) addr:0x020c5cd4 local
+Tsk_MenuScena_textScrU kind:data(any) addr:0x020c5d00 local
+@1612 kind:data(any) addr:0x020c5d0c local
+@1632 kind:data(any) addr:0x020c5d18 local
+@1696 kind:data(any) addr:0x020c5d24 local
+@1574 kind:data(any) addr:0x020c5d34 local
+@1451 kind:data(any) addr:0x020c5d5c local
+Tsk_MenuScena_sceStarU kind:data(any) addr:0x020c5d64 local
+@1538 kind:data(any) addr:0x020c5d70 local
+MenuScena_sceStarU_Anim kind:data(any) addr:0x020c5d80 local
 data_ov042_020c5dac kind:data(any) addr:0x020c5dac
 data_ov043_020c96f0 kind:data(any) addr:0x020c5db8
 data_ov043_020c9758 kind:data(any) addr:0x020c5e20
@@ -2138,128 +2134,109 @@ MenuEquip_numItemIdU_Anim kind:data(any) addr:0x020c6750 local
 Tsk_MenuEquip_helpCurU kind:data(any) addr:0x020c677c local
 @1477 kind:data(any) addr:0x020c6788 local
 MenuEquip_helpCurU_Anim kind:data(any) addr:0x020c6798 local
-data_ov042_020c67c4 kind:data(any) addr:0x020c67c4
-data_ov042_020c67d0 kind:data(any) addr:0x020c67d0
-data_ov042_020c67e8 kind:data(any) addr:0x020c67e8
-data_ov042_020c67f0 kind:data(any) addr:0x020c67f0
-data_ov042_020c67f8 kind:data(any) addr:0x020c67f8
-data_ov042_020c6810 kind:data(any) addr:0x020c6810
-data_ov042_020c6818 kind:data(any) addr:0x020c6818
-data_ov042_020c6820 kind:data(any) addr:0x020c6820
-data_ov042_020c6828 kind:data(any) addr:0x020c6828
-data_ov042_020c6830 kind:data(any) addr:0x020c6830
-data_ov042_020c6838 kind:data(any) addr:0x020c6838
-data_ov042_020c6840 kind:data(any) addr:0x020c6840
-data_ov042_020c6848 kind:data(any) addr:0x020c6848
-data_ov042_020c6850 kind:data(any) addr:0x020c6850
-data_ov042_020c6858 kind:data(any) addr:0x020c6858
-data_ov042_020c6860 kind:data(any) addr:0x020c6860
-data_ov042_020c6868 kind:data(any) addr:0x020c6868
-data_ov042_020c6870 kind:data(any) addr:0x020c6870
-data_ov042_020c6878 kind:data(any) addr:0x020c6878
-data_ov042_020c6880 kind:data(any) addr:0x020c6880
-data_ov042_020c6888 kind:data(any) addr:0x020c6888
-data_ov042_020c68d0 kind:data(any) addr:0x020c68d0
-data_ov042_020c68e8 kind:data(any) addr:0x020c68e8
-Tsk_Shop_nameD kind:data(any) addr:0x020c6988
-data_ov042_020c6994 kind:data(any) addr:0x020c6994
-data_ov042_020c69a4 kind:data(any) addr:0x020c69a4
-data_ov042_020c69c4 kind:data(any) addr:0x020c69c4
-Tsk_Shop_exit kind:data(any) addr:0x020c69f0
-data_ov042_020c69fc kind:data(any) addr:0x020c69fc
-data_ov042_020c6a0c kind:data(any) addr:0x020c6a0c
-Tsk_Shop_numMoneyNek kind:data(any) addr:0x020c6a38
-data_ov042_020c6a44 kind:data(any) addr:0x020c6a44
-data_ov042_020c6a54 kind:data(any) addr:0x020c6a54
-Tsk_Shop_numMoneyBdg kind:data(any) addr:0x020c6a80
-data_ov042_020c6a8c kind:data(any) addr:0x020c6a8c
-data_ov042_020c6a9c kind:data(any) addr:0x020c6a9c
-Tsk_Shop_sbar kind:data(any) addr:0x020c6ac8
-data_ov042_020c6ad4 kind:data(any) addr:0x020c6ad4
-data_ov042_020c6ae4 kind:data(any) addr:0x020c6ae4
-Tsk_Shop_check kind:data(any) addr:0x020c6b10
-data_ov042_020c6b1c kind:data(any) addr:0x020c6b1c
-data_ov042_020c6b2c kind:data(any) addr:0x020c6b2c
-data_ov042_020c6b58 kind:data(any) addr:0x020c6b58
-Tsk_Shop_tab kind:data(any) addr:0x020c6b64
-data_ov042_020c6b70 kind:data(any) addr:0x020c6b70
-data_ov042_020c6b80 kind:data(any) addr:0x020c6b80
-data_ov042_020c6bac kind:data(any) addr:0x020c6bac
-Tsk_Shop_textScr kind:data(any) addr:0x020c6bc4
-data_ov042_020c6bd0 kind:data(any) addr:0x020c6bd0
-data_ov042_020c6be0 kind:data(any) addr:0x020c6be0
-data_ov042_020c6bec kind:data(any) addr:0x020c6bec
-data_ov042_020c6bfc kind:data(any) addr:0x020c6bfc
-data_ov042_020c6c1c kind:data(any) addr:0x020c6c1c
-Tsk_Shop_itemPlate kind:data(any) addr:0x020c6c28
-data_ov042_020c6c34 kind:data(any) addr:0x020c6c34
-Shop_itemPlate_Anim kind:data(any) addr:0x020c6c44
-Tsk_Shop_itemCur kind:data(any) addr:0x020c6c70
-data_ov042_020c6c7c kind:data(any) addr:0x020c6c7c
-Shop_itemCur_Anim kind:data(any) addr:0x020c6c8c
-Tsk_Shop_itemPrice kind:data(any) addr:0x020c6cb8
-data_ov042_020c6cc4 kind:data(any) addr:0x020c6cc4
-data_ov042_020c6cd4 kind:data(any) addr:0x020c6cd4
-Tsk_Shop_itemAbl kind:data(any) addr:0x020c6d00
-data_ov042_020c6d0c kind:data(any) addr:0x020c6d0c
-data_ov042_020c6d1c kind:data(any) addr:0x020c6d1c
-Tsk_Shop_itemMask kind:data(any) addr:0x020c6d48
-data_ov042_020c6d54 kind:data(any) addr:0x020c6d54
-Shop_itemMask_Anim kind:data(any) addr:0x020c6d64
-Tsk_Shop_itemTotal kind:data(any) addr:0x020c6d90
-data_ov042_020c6d9c kind:data(any) addr:0x020c6d9c
-data_ov042_020c6dac kind:data(any) addr:0x020c6dac
-Tsk_Shop_itemTotalNum kind:data(any) addr:0x020c6dd8
-data_ov042_020c6de4 kind:data(any) addr:0x020c6de4
-Shop_itemTotalNum_Anim kind:data(any) addr:0x020c6df4
-Tsk_Shop_itemStar kind:data(any) addr:0x020c6e20
-data_ov042_020c6e2c kind:data(any) addr:0x020c6e2c
-Shop_itemStar_Anim kind:data(any) addr:0x020c6e3c
-Tsk_Shop_mov kind:data(any) addr:0x020c6e68
-data_ov042_020c6e74 kind:data(any) addr:0x020c6e74
-data_ov042_020c6e84 kind:data(any) addr:0x020c6e84
-Tsk_Shop_movShadow kind:data(any) addr:0x020c6eb0
-data_ov042_020c6ebc kind:data(any) addr:0x020c6ebc
-data_ov042_020c6ecc kind:data(any) addr:0x020c6ecc
-Tsk_Shop_brdLogo kind:data(any) addr:0x020c6ef8
-data_ov042_020c6f04 kind:data(any) addr:0x020c6f04
-data_ov042_020c6f14 kind:data(any) addr:0x020c6f14
-data_ov042_020c6f40 kind:data(any) addr:0x020c6f40
-Tsk_Shop_window0 kind:data(any) addr:0x020c6f60
-data_ov042_020c6f6c kind:data(any) addr:0x020c6f6c
-Shop_window0_Anim kind:data(any) addr:0x020c6f7c
-Tsk_Shop_window1 kind:data(any) addr:0x020c6fa8
-data_ov042_020c6fc0 kind:data(any) addr:0x020c6fc0
-data_ov042_020c6fd0 kind:data(any) addr:0x020c6fd0
-data_ov042_020c6ff0 kind:data(any) addr:0x020c6ff0
-data_ov042_020c6ffc kind:data(any) addr:0x020c6ffc
-Tsk_Shop_nameU kind:data(any) addr:0x020c7008
-data_ov042_020c7014 kind:data(any) addr:0x020c7014
-data_ov042_020c7024 kind:data(any) addr:0x020c7024
-data_ov042_020c703c kind:data(any) addr:0x020c703c
-Tsk_Shop_numLvU kind:data(any) addr:0x020c7068
-data_ov042_020c7074 kind:data(any) addr:0x020c7074
-data_ov042_020c7084 kind:data(any) addr:0x020c7084
-Tsk_Shop_numAblU kind:data(any) addr:0x020c70b0
-data_ov042_020c70bc kind:data(any) addr:0x020c70bc
-data_ov042_020c70cc kind:data(any) addr:0x020c70cc
-Tsk_Shop_numFsgU kind:data(any) addr:0x020c70f8
-data_ov042_020c7104 kind:data(any) addr:0x020c7104
-data_ov042_020c7114 kind:data(any) addr:0x020c7114
-Tsk_Shop_fsgGaugeU kind:data(any) addr:0x020c7140
-data_ov042_020c714c kind:data(any) addr:0x020c714c
-data_ov042_020c715c kind:data(any) addr:0x020c715c
-Tsk_Shop_textScrU kind:data(any) addr:0x020c7188
-data_ov042_020c71a0 kind:data(any) addr:0x020c71a0
-Tsk_Shop_windowU kind:data(any) addr:0x020c71b0
-data_ov042_020c71bc kind:data(any) addr:0x020c71bc
-Shop_windowU_Anim kind:data(any) addr:0x020c71cc
-Tsk_Shop_castU kind:data(any) addr:0x020c71f8
-data_ov042_020c7204 kind:data(any) addr:0x020c7204
-Shop_castU_Anim kind:data(any) addr:0x020c7214
-Tsk_Shop_boardU kind:data(any) addr:0x020c7240
-data_ov042_020c724c kind:data(any) addr:0x020c724c
-data_ov042_020c725c kind:data(any) addr:0x020c725c
+OvlProc_Shop kind:data(any) addr:0x020c67c4 local
+Shop_BinIdentifiers kind:data(any) addr:0x020c67d0
+@2494 kind:data(any) addr:0x020c6888 local
+@2632 kind:data(any) addr:0x020c68d0 local
+@2630 kind:data(any) addr:0x020c68e8 local
+Tsk_Shop_nameD kind:data(any) addr:0x020c6988 local
+@1790 kind:data(any) addr:0x020c6994 local
+@1695 kind:data(any) addr:0x020c69a4 local
+Shop_nameD_Anim kind:data(any) addr:0x020c69c4 local
+Tsk_Shop_exit kind:data(any) addr:0x020c69f0 local
+@1689 kind:data(any) addr:0x020c69fc local
+Shop_exit_Anim kind:data(any) addr:0x020c6a0c local
+Tsk_Shop_numMoneyNek kind:data(any) addr:0x020c6a38 local
+@1737 kind:data(any) addr:0x020c6a44 local
+Shop_numMoneyNek_Anim kind:data(any) addr:0x020c6a54 local
+Tsk_Shop_numMoneyBdg kind:data(any) addr:0x020c6a80 local
+@1753 kind:data(any) addr:0x020c6a8c local
+Shop_numMoneyBdg_Anim kind:data(any) addr:0x020c6a9c local
+Tsk_Shop_sbar kind:data(any) addr:0x020c6ac8 local
+@1802 kind:data(any) addr:0x020c6ad4 local
+Shop_sbar_Anim kind:data(any) addr:0x020c6ae4 local
+Tsk_Shop_check kind:data(any) addr:0x020c6b10 local
+@1725 kind:data(any) addr:0x020c6b1c local
+Shop_check_Anim kind:data(any) addr:0x020c6b2c local
+@1716 kind:data(any) addr:0x020c6b58 local
+Tsk_Shop_tab kind:data(any) addr:0x020c6b64 local
+@1844 kind:data(any) addr:0x020c6b70 local
+Shop_tab_Anim kind:data(any) addr:0x020c6b80 local
+@1999 kind:data(any) addr:0x020c6bac local
+Tsk_Shop_textScr kind:data(any) addr:0x020c6bc4 local
+@2133 kind:data(any) addr:0x020c6bd0 local
+Tsk_Shop_item kind:data(any) addr:0x020c6be0 local
+@1706 kind:data(any) addr:0x020c6bec local
+Shop_item_Anim kind:data(any) addr:0x020c6bfc local
+Tsk_Shop_itemPlate kind:data(any) addr:0x020c6c28 local
+@1692 kind:data(any) addr:0x020c6c34 local
+Shop_itemPlate_Anim kind:data(any) addr:0x020c6c44 local
+Tsk_Shop_itemCur kind:data(any) addr:0x020c6c70 local
+@1690 kind:data(any) addr:0x020c6c7c local
+Shop_itemCur_Anim kind:data(any) addr:0x020c6c8c local
+Tsk_Shop_itemPrice kind:data(any) addr:0x020c6cb8 local
+@1745 kind:data(any) addr:0x020c6cc4 local
+Shop_itemPrice_Anim kind:data(any) addr:0x020c6cd4 local
+Tsk_Shop_itemAbl kind:data(any) addr:0x020c6d00 local
+@1708 kind:data(any) addr:0x020c6d0c local
+Shop_itemAbl_Anim kind:data(any) addr:0x020c6d1c local
+Tsk_Shop_itemMask kind:data(any) addr:0x020c6d48 local
+@1693 kind:data(any) addr:0x020c6d54 local
+Shop_itemMask_Anim kind:data(any) addr:0x020c6d64 local
+Tsk_Shop_itemTotal kind:data(any) addr:0x020c6d90 local
+@1707 kind:data(any) addr:0x020c6d9c local
+Shop_itemTotal_Anim kind:data(any) addr:0x020c6dac local
+Tsk_Shop_itemTotalNum kind:data(any) addr:0x020c6dd8 local
+@1769 kind:data(any) addr:0x020c6de4 local
+Shop_itemTotalNum_Anim kind:data(any) addr:0x020c6df4 local
+Tsk_Shop_itemStar kind:data(any) addr:0x020c6e20 local
+@1734 kind:data(any) addr:0x020c6e2c local
+Shop_itemStar_Anim kind:data(any) addr:0x020c6e3c local
+Tsk_Shop_mov kind:data(any) addr:0x020c6e68 local
+@1708 kind:data(any) addr:0x020c6e74 local
+Shop_mov_Anim kind:data(any) addr:0x020c6e84 local
+Tsk_Shop_movShadow kind:data(any) addr:0x020c6eb0 local
+@1685 kind:data(any) addr:0x020c6ebc local
+Shop_movShadow_Anim kind:data(any) addr:0x020c6ecc local
+Tsk_Shop_brdLogo kind:data(any) addr:0x020c6ef8 local
+@1720 kind:data(any) addr:0x020c6f04 local
+Shop_brdLogo_Anim kind:data(any) addr:0x020c6f14 local
+@1854 kind:data(any) addr:0x020c6f40 local
+Tsk_Shop_window0 kind:data(any) addr:0x020c6f60 local
+@1961 kind:data(any) addr:0x020c6f6c local
+Shop_window0_Anim kind:data(any) addr:0x020c6f7c local
+Tsk_Shop_window1 kind:data(any) addr:0x020c6fa8 local
+Shop_window1_FontPos kind:data(any) addr:0x020c6fb4 local
+@1946 kind:data(any) addr:0x020c6fc0 local
+Shop_window1_Anim kind:data(any) addr:0x020c6fd0 local
+@1646 kind:data(any) addr:0x020c6ffc local
+Tsk_Shop_nameU kind:data(any) addr:0x020c7008 local
+@1708 kind:data(any) addr:0x020c7014 local
+@1644 kind:data(any) addr:0x020c7024 local
+Shop_nameU_Anim kind:data(any) addr:0x020c703c local
+Tsk_Shop_numLvU kind:data(any) addr:0x020c7068 local
+@1741 kind:data(any) addr:0x020c7074 local
+Shop_numLvU_Anim kind:data(any) addr:0x020c7084 local
+Tsk_Shop_numAblU kind:data(any) addr:0x020c70b0 local
+@1764 kind:data(any) addr:0x020c70bc local
+Shop_numAblU_Anim kind:data(any) addr:0x020c70cc local
+Tsk_Shop_numFsgU kind:data(any) addr:0x020c70f8 local
+@1745 kind:data(any) addr:0x020c7104 local
+Shop_numFsgU_Anim kind:data(any) addr:0x020c7114 local
+Tsk_Shop_fsgGaugeU kind:data(any) addr:0x020c7140 local
+@1831 kind:data(any) addr:0x020c714c local
+Shop_fsgGaugeU_Anim kind:data(any) addr:0x020c715c local
+Tsk_Shop_textScrU kind:data(any) addr:0x020c7188 local
+@1821 kind:data(any) addr:0x020c71a0 local
+Tsk_Shop_windowU kind:data(any) addr:0x020c71b0 local
+@1839 kind:data(any) addr:0x020c71bc local
+Shop_windowU_Anim kind:data(any) addr:0x020c71cc local
+Tsk_Shop_castU kind:data(any) addr:0x020c71f8 local
+@1688 kind:data(any) addr:0x020c7204 local
+Shop_castU_Anim kind:data(any) addr:0x020c7214 local
+Tsk_Shop_boardU kind:data(any) addr:0x020c7240 local
+@1773 kind:data(any) addr:0x020c724c local
+Shop_boardU_Anim kind:data(any) addr:0x020c725c local
 OvlProc_Depart kind:data(any) addr:0x020c7288
 data_ov042_020c7294 kind:data(any) addr:0x020c7294
 data_ov042_020c72ac kind:data(any) addr:0x020c72ac
@@ -2453,29 +2430,29 @@ data_ov042_020c8324 kind:data(any) addr:0x020c8324
 data_ov042_020c833c kind:data(any) addr:0x020c833c
 data_ov042_020c834c kind:data(any) addr:0x020c834c
 data_ov042_020c8354 kind:data(any) addr:0x020c8354
-data_ov042_020c836c kind:data(any) addr:0x020c836c
-data_ov042_020c8370 kind:data(any) addr:0x020c8370
-data_ov042_020c8380 kind:data(any) addr:0x020c8380
-data_ov042_020c839c kind:data(any) addr:0x020c839c
-data_ov042_020c83b8 kind:data(any) addr:0x020c83b8
-data_ov042_020c83d4 kind:data(any) addr:0x020c83d4
-data_ov042_020c83f4 kind:data(any) addr:0x020c83f4
-data_ov042_020c8414 kind:data(any) addr:0x020c8414
-data_ov042_020c8434 kind:data(any) addr:0x020c8434
-data_ov042_020c8454 kind:data(any) addr:0x020c8454
-data_ov042_020c8474 kind:data(any) addr:0x020c8474
-data_ov042_020c8494 kind:data(any) addr:0x020c8494
-data_ov042_020c84b4 kind:data(any) addr:0x020c84b4
-data_ov042_020c84d4 kind:data(any) addr:0x020c84d4
-data_ov042_020c84f4 kind:data(any) addr:0x020c84f4
-data_ov042_020c8508 kind:data(any) addr:0x020c8508
-data_ov042_020c8520 kind:data(any) addr:0x020c8520
-data_ov042_020c8538 kind:data(any) addr:0x020c8538
-data_ov042_020c8550 kind:data(any) addr:0x020c8550
-data_ov042_020c8564 kind:data(any) addr:0x020c8564
-data_ov042_020c857c kind:data(any) addr:0x020c857c
-data_ov042_020c8594 kind:data(any) addr:0x020c8594
-data_ov042_020c85ac kind:data(any) addr:0x020c85ac
+data_ov043_020cbec4 kind:data(any) addr:0x020c836c local
+@1882 kind:data(any) addr:0x020c8370 local
+@1885 kind:data(any) addr:0x020c8380 local
+@1891 kind:data(any) addr:0x020c839c local
+@1893 kind:data(any) addr:0x020c83b8 local
+@1894 kind:data(any) addr:0x020c83d4 local
+@1883 kind:data(any) addr:0x020c83f4 local
+@1884 kind:data(any) addr:0x020c8414 local
+@1886 kind:data(any) addr:0x020c8434 local
+@1887 kind:data(any) addr:0x020c8454 local
+@1892 kind:data(any) addr:0x020c8474 local
+@1890 kind:data(any) addr:0x020c8494 local
+@1888 kind:data(any) addr:0x020c84b4 local
+@1889 kind:data(any) addr:0x020c84d4 local
+@1430 kind:data(any) addr:0x020c84f4 local
+@1430 kind:data(any) addr:0x020c8508 local
+@1430 kind:data(any) addr:0x020c8520 local
+@1430 kind:data(any) addr:0x020c8538 local
+@1430 kind:data(any) addr:0x020c8550 local
+@1470 kind:data(any) addr:0x020c8564 local
+@1430 kind:data(any) addr:0x020c857c local
+@1556 kind:data(any) addr:0x020c8594 local
+@1430 kind:data(any) addr:0x020c85ac local
 data_ov042_020c85c4 kind:data(any) addr:0x020c85c4
 data_ov042_020c85c8 kind:data(any) addr:0x020c85c8
 data_ov042_020c85d8 kind:data(any) addr:0x020c85d8
@@ -2523,76 +2500,69 @@ data_ov042_020c89a8 kind:data(any) addr:0x020c89a8
 data_ov042_020c89d8 kind:data(any) addr:0x020c89d8
 data_ov042_020c89ec kind:data(any) addr:0x020c89ec
 @1428 kind:data(any) addr:0x020c8a08 local
-data_ov042_020c8a20 kind:data(any) addr:0x020c8a20
-data_ov042_020c8a24 kind:data(any) addr:0x020c8a24
-data_ov042_020c8a30 kind:data(any) addr:0x020c8a30
-data_ov042_020c8a44 kind:data(any) addr:0x020c8a44
-data_ov042_020c8a5c kind:data(any) addr:0x020c8a5c
-data_ov042_020c8a74 kind:data(any) addr:0x020c8a74
-data_ov042_020c8a8c kind:data(any) addr:0x020c8a8c
-data_ov042_020c8aa4 kind:data(any) addr:0x020c8aa4
-data_ov042_020c8abc kind:data(any) addr:0x020c8abc
-data_ov042_020c8ad4 kind:data(any) addr:0x020c8ad4
-data_ov042_020c8aec kind:data(any) addr:0x020c8aec
-data_ov042_020c8b04 kind:data(any) addr:0x020c8b04
-data_ov042_020c8b20 kind:data(any) addr:0x020c8b20
-data_ov042_020c8b3c kind:data(any) addr:0x020c8b3c
-data_ov042_020c8b58 kind:data(any) addr:0x020c8b58
-data_ov042_020c8b74 kind:data(any) addr:0x020c8b74
-data_ov042_020c8b90 kind:data(any) addr:0x020c8b90
-data_ov042_020c8bac kind:data(any) addr:0x020c8bac
-data_ov042_020c8bc8 kind:data(any) addr:0x020c8bc8
-data_ov042_020c8be4 kind:data(any) addr:0x020c8be4
-data_ov042_020c8c00 kind:data(any) addr:0x020c8c00
-data_ov042_020c8c1c kind:data(any) addr:0x020c8c1c
-data_ov042_020c8c38 kind:data(any) addr:0x020c8c38
-data_ov042_020c8c54 kind:data(any) addr:0x020c8c54
-data_ov042_020c8c74 kind:data(any) addr:0x020c8c74
-data_ov042_020c8c80 kind:data(any) addr:0x020c8c80
-data_ov042_020c8c8c kind:data(any) addr:0x020c8c8c
-data_ov042_020c8c98 kind:data(any) addr:0x020c8c98
-data_ov042_020c8ca8 kind:data(any) addr:0x020c8ca8
-data_ov042_020c8cb8 kind:data(any) addr:0x020c8cb8
-data_ov042_020c8cc8 kind:data(any) addr:0x020c8cc8
-data_ov042_020c8cd8 kind:data(any) addr:0x020c8cd8
-data_ov042_020c8ce8 kind:data(any) addr:0x020c8ce8
-data_ov042_020c8d00 kind:data(any) addr:0x020c8d00
-data_ov042_020c8d10 kind:data(any) addr:0x020c8d10
-data_ov042_020c8d18 kind:data(any) addr:0x020c8d18
-data_ov042_020c8d28 kind:data(any) addr:0x020c8d28
-data_ov042_020c8d38 kind:data(any) addr:0x020c8d38
-data_ov042_020c8d48 kind:data(any) addr:0x020c8d48
-data_ov042_020c8d70 kind:data(any) addr:0x020c8d70
-data_ov042_020c8d84 kind:data(any) addr:0x020c8d84
-data_ov042_020c8e24 kind:data(any) addr:0x020c8e24
-data_ov042_020c8e34 kind:data(any) addr:0x020c8e34
-data_ov042_020c8e44 kind:data(any) addr:0x020c8e44
-data_ov042_020c8e48 kind:data(any) addr:0x020c8e48
-data_ov042_020c8e58 kind:data(any) addr:0x020c8e58
-data_ov042_020c8e5c kind:data(any) addr:0x020c8e5c
-data_ov042_020c8e6c kind:data(any) addr:0x020c8e6c
-data_ov042_020c8e70 kind:data(any) addr:0x020c8e70
-data_ov042_020c8e80 kind:data(any) addr:0x020c8e80
-data_ov042_020c8e84 kind:data(any) addr:0x020c8e84
-data_ov042_020c8e94 kind:data(any) addr:0x020c8e94
-data_ov042_020c8e98 kind:data(any) addr:0x020c8e98
-data_ov042_020c8eac kind:data(any) addr:0x020c8eac
-data_ov042_020c8ec4 kind:data(any) addr:0x020c8ec4
-data_ov042_020c8ed8 kind:data(any) addr:0x020c8ed8
-data_ov042_020c8ee8 kind:data(any) addr:0x020c8ee8
-data_ov042_020c8efc kind:data(any) addr:0x020c8efc
-data_ov042_020c8f10 kind:data(any) addr:0x020c8f10
-data_ov042_020c8f24 kind:data(any) addr:0x020c8f24
-data_ov042_020c8f34 kind:data(any) addr:0x020c8f34
-data_ov042_020c8f38 kind:data(any) addr:0x020c8f38
-data_ov042_020c8f48 kind:data(any) addr:0x020c8f48
-data_ov042_020c8f58 kind:data(any) addr:0x020c8f58
-data_ov042_020c8f6c kind:data(any) addr:0x020c8f6c
-data_ov042_020c8f80 kind:data(any) addr:0x020c8f80
-data_ov042_020c8f94 kind:data(any) addr:0x020c8f94
-data_ov042_020c8fa8 kind:data(any) addr:0x020c8fa8
-data_ov042_020c8fbc kind:data(any) addr:0x020c8fbc
-data_ov042_020c8fcc kind:data(any) addr:0x020c8fcc
+Shop_SequenceName kind:data(any) addr:0x020c8a20 local
+@2181 kind:data(any) addr:0x020c8a24 local
+@2196 kind:data(any) addr:0x020c8a30 local
+@2199 kind:data(any) addr:0x020c8a44 local
+@2193 kind:data(any) addr:0x020c8a5c local
+@2201 kind:data(any) addr:0x020c8a74 local
+@2198 kind:data(any) addr:0x020c8a8c local
+@2197 kind:data(any) addr:0x020c8aa4 local
+@2192 kind:data(any) addr:0x020c8abc local
+@2188 kind:data(any) addr:0x020c8ad4 local
+@2202 kind:data(any) addr:0x020c8aec local
+@2200 kind:data(any) addr:0x020c8b04 local
+@2203 kind:data(any) addr:0x020c8b20 local
+@2184 kind:data(any) addr:0x020c8b3c local
+@2191 kind:data(any) addr:0x020c8b58 local
+@2194 kind:data(any) addr:0x020c8b74 local
+@2195 kind:data(any) addr:0x020c8b90 local
+@2183 kind:data(any) addr:0x020c8bac local
+@2185 kind:data(any) addr:0x020c8bc8 local
+@2186 kind:data(any) addr:0x020c8be4 local
+@2187 kind:data(any) addr:0x020c8c00 local
+@2189 kind:data(any) addr:0x020c8c1c local
+@2190 kind:data(any) addr:0x020c8c38 local
+@2182 kind:data(any) addr:0x020c8c54 local
+@3703 kind:data(any) addr:0x020c8c74 local
+@3704 kind:data(any) addr:0x020c8c80 local
+@3705 kind:data(any) addr:0x020c8c8c local
+@3706 kind:data(any) addr:0x020c8c98 local
+@3707 kind:data(any) addr:0x020c8ca8 local
+@3708 kind:data(any) addr:0x020c8cb8 local
+@1629 kind:data(any) addr:0x020c8cc8 local
+@1626 kind:data(any) addr:0x020c8cd8 local
+@1626 kind:data(any) addr:0x020c8ce8 local
+@1626 kind:data(any) addr:0x020c8d00 local
+@1652 kind:data(any) addr:0x020c8d18 local
+@1652 kind:data(any) addr:0x020c8d28 local
+@1664 kind:data(any) addr:0x020c8d38 local
+Shop_tab_Frames kind:data(any) addr:0x020c8d48 local
+@1801 kind:data(any) addr:0x020c8d70 local
+Shop_textScr_FontPos kind:data(any) addr:0x020c8d84 local
+@1626 kind:data(any) addr:0x020c8e24 local
+@1626 kind:data(any) addr:0x020c8e34 local
+@1626 kind:data(any) addr:0x020c8e48 local
+@1626 kind:data(any) addr:0x020c8e5c local
+@1626 kind:data(any) addr:0x020c8e70 local
+@1626 kind:data(any) addr:0x020c8e84 local
+@1626 kind:data(any) addr:0x020c8e98 local
+@1663 kind:data(any) addr:0x020c8eac local
+@1663 kind:data(any) addr:0x020c8ec4 local
+@1626 kind:data(any) addr:0x020c8ed8 local
+@1626 kind:data(any) addr:0x020c8ee8 local
+@1642 kind:data(any) addr:0x020c8efc local
+@1962 kind:data(any) addr:0x020c8f10 local
+@1810 kind:data(any) addr:0x020c8f24 local
+@1709 kind:data(any) addr:0x020c8f38 local
+@1626 kind:data(any) addr:0x020c8f48 local
+@1626 kind:data(any) addr:0x020c8f58 local
+@1626 kind:data(any) addr:0x020c8f6c local
+@1736 kind:data(any) addr:0x020c8f80 local
+@1822 kind:data(any) addr:0x020c8f94 local
+@1755 kind:data(any) addr:0x020c8fa8 local
+@1626 kind:data(any) addr:0x020c8fbc local
+@1662 kind:data(any) addr:0x020c8fcc local
 data_ov042_020c8fdc kind:data(any) addr:0x020c8fdc
 data_ov042_020c8fe0 kind:data(any) addr:0x020c8fe0
 data_ov042_020c8ff0 kind:data(any) addr:0x020c8ff0
@@ -2666,9 +2636,9 @@ data_ov042_020c95cc kind:data(any) addr:0x020c95cc
 data_ov042_020c95dc kind:data(any) addr:0x020c95dc
 data_ov042_020c95f0 kind:data(any) addr:0x020c95f0
 data_ov042_020c9600 kind:bss addr:0x020c9600
-data_ov042_020c9604 kind:bss addr:0x020c9604
+MenuScena_HideIcons kind:bss addr:0x020c9604
 data_ov042_020c9608 kind:bss addr:0x020c9608
-data_ov042_020c960c kind:bss addr:0x020c960c
+Shop_State kind:bss addr:0x020c960c local
 data_ov042_020c9610 kind:bss addr:0x020c9610
 Save_State kind:bss addr:0x020c9614
 data_ov042_020c9618 kind:bss addr:0x020c9618

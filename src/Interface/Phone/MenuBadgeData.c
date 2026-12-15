@@ -12,20 +12,6 @@
 
 void func_02047ec8(void* head, u32 num, u32 width, s32 (*compare)(void*, void*), void* buffer);
 
-// A pin's Tin Pin Slammer stats
-typedef struct {
-    /* 0x00 */ u8   whammyStinger;
-    /* 0x01 */ u8   whammyBomber;
-    /* 0x02 */ u8   whammyHammer;
-    /* 0x03 */ u8   whammyHand;
-    /* 0x04 */ u8   weight;   // 0-based
-    /* 0x05 */ char unk_05[0x06 - 0x05];
-    /* 0x06 */ s16  spin;     // shown divided by 409
-    /* 0x08 */ char unk_08[0x18 - 0x08];
-    /* 0x18 */ u16  koLength; // frames
-    /* 0x1A */ char unk_1A[0x1C - 0x1A];
-} MenuBadgeParm;              // Size: 0x1C
-
 s32 MenuBadge_IsPointInRect(s32 x, s32 y, s32 left, s32 top, s16 width, s16 height) {
     if ((x >= left) && (x <= (left + width)) && (y >= top) && (y <= (top + height))) {
         return 1;
@@ -75,7 +61,7 @@ void MenuBadge_LoadPinData(RawPinData* buffer) {
     DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x3DC0, &MenuBadge_BinIdentifiers[13]));
 }
 
-void MenuBadge_LoadPinParmData(MenuBadgeParm* buffer) {
+void MenuBadge_LoadPinParmData(RawPinParmData* buffer) {
     DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x2140, &MenuBadge_BinIdentifiers[14]));
 }
 
@@ -384,10 +370,10 @@ void MenuBadge_SubtractMasteredCount(MenuBadgeObject* menuBadge, u16 pinId, u16 
 }
 
 void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
-    RawPinData*    pinData;
-    MenuBadgeParm* parmData;
-    s32            i;
-    s32            deck;
+    RawPinData*     pinData;
+    RawPinParmData* parmData;
+    s32             i;
+    s32             deck;
 
     menuBadge->money       = gSaveData.playerStats.money;
     menuBadge->currentDeck = gSaveData.playerStats.pinDeck;
@@ -424,8 +410,8 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
             if (pinId == 0xFFFF) {
                 menuBadge->decks[deck][slot] = MenuBadge_EmptyEntry;
             } else {
-                RawPinData*    raw;
-                MenuBadgeParm* parm;
+                RawPinData*     raw;
+                RawPinParmData* parm;
 
                 menuBadge->decks[deck][slot].pinId      = pinId;
                 menuBadge->decks[deck][slot].battlePP   = gSaveData.pinLayouts[deck][slot].battlePP;
@@ -489,8 +475,8 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
         if (pinId == 0xFFFF) {
             menuBadge->stockpile[i] = MenuBadge_EmptyEntry;
         } else {
-            RawPinData*    raw = &pinData[pinId];
-            MenuBadgeParm* parm;
+            RawPinData*     raw = &pinData[pinId];
+            RawPinParmData* parm;
 
             menuBadge->stockpile[i].pinId      = pinId;
             menuBadge->stockpile[i].battlePP   = gSaveData.stockpilePins[i].battlePP;
@@ -550,8 +536,8 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
         if (pinId == 0xFFFF) {
             menuBadge->mastered[i] = MenuBadge_EmptyEntry;
         } else {
-            RawPinData*    raw = &pinData[pinId];
-            MenuBadgeParm* parm;
+            RawPinData*     raw = &pinData[pinId];
+            RawPinParmData* parm;
 
             menuBadge->mastered[i].pinId            = pinId;
             menuBadge->mastered[i].battlePP         = 80;
@@ -1028,62 +1014,26 @@ void MenuBadge_LoadBgResource(MenuBgResource* res, s32 engine, s32 layer, s32 bi
     res->screenMap   = Data_GetPackEntryData(res->data, 2);
     res->paletteData = Data_GetPackEntryData(res->data, 3);
     if (engine == DISPLAY_MAIN) {
-        u32 charSize = (*(u32*)res->charData & ~0xFF) >> 8;
-        if ((*(u8*)res->charData & 0xF0) == 0) {
-            charSize -= 4;
-        }
-        res->charResource =
-            BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], res->charData,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].charBase, 0, charSize);
-        res->screenResource =
-            BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], res->screenMap,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].screenBase,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].screenSizeText);
-        res->paletteResource =
-            PaletteMgr_AllocPaletteNoProto(g_PaletteManagers[DISPLAY_MAIN], res->paletteData, 0, palStart, palCount);
-        PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], res->paletteResource);
+        MenuBg_AllocResources(res, DISPLAY_MAIN, layer, palStart, palCount);
     } else {
-        u32 charSize = (*(u32*)res->charData & ~0xFF) >> 8;
-        if ((*(u8*)res->charData & 0xF0) == 0) {
-            charSize -= 4;
-        }
-        res->charResource =
-            BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], res->charData,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].charBase, 0, charSize);
-        res->screenResource =
-            BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], res->screenMap,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].screenBase,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].screenSizeText);
-        res->paletteResource =
-            PaletteMgr_AllocPaletteNoProto(g_PaletteManagers[DISPLAY_SUB], res->paletteData, 0, palStart, palCount);
-        PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], res->paletteResource);
+        MenuBg_AllocResources(res, DISPLAY_SUB, layer, palStart, palCount);
     }
 }
 
 void MenuBadge_LoadBgScreen(MenuBgResource* res, Data* data, s32 engine, s32 layer, s32 screenIndex) {
     res->screenMap = Data_GetPackEntryData(data, screenIndex);
     if (engine == DISPLAY_MAIN) {
-        res->screenResource =
-            BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], res->screenMap,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].screenBase,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].screenSizeText);
+        MenuBg_AllocScreen(res, DISPLAY_MAIN, layer);
     } else {
-        res->screenResource =
-            BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], res->screenMap,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].screenBase,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].screenSizeText);
+        MenuBg_AllocScreen(res, DISPLAY_SUB, layer);
     }
 }
 
 void MenuBadge_ReleaseBgResource(MenuBgResource* res, s32 engine) {
     if (engine == DISPLAY_MAIN) {
-        BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_MAIN], res->charResource);
-        BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_MAIN], res->screenResource);
-        PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_MAIN], res->paletteResource);
+        MenuBg_ReleaseResources(res, DISPLAY_MAIN);
     } else {
-        BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], res->charResource);
-        BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_SUB], res->screenResource);
-        PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_SUB], res->paletteResource);
+        MenuBg_ReleaseResources(res, DISPLAY_SUB);
     }
     DatMgr_ReleaseData(res->data);
 }

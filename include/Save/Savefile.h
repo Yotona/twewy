@@ -63,5 +63,6 @@ u16  Savefile_GetWriteErrorFlags(void);
 void Savefile_ResetAllGameplay(MainData* arg0);
 
 s32 func_0202599c(s32 flagIndex);
+s32 func_02025a2c(s32 chapter);
 
 #endif // SAVE_SAVEFILE_H

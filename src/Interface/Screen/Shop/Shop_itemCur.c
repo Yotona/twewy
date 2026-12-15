@@ -33,7 +33,7 @@ static const SpriteAnimation Shop_itemCur_Anim = {
     .frameInfoCallback = Shop_itemCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -50,11 +50,11 @@ static SpriteFrameInfo* Shop_itemCur_GetFrameInfo(Sprite* sprite, s32 arg, s32 m
     Sprite_FrameInfoCallbackSorted(sprite, mode, 0x3C0000);
 }
 
-static void Shop_itemCur_Load(Shop_itemCur* taskData, Sprite* sprites, Shop_itemCur_Args* args) {
+static void Shop_itemCur_Load(Shop_itemCur* itemCur, Sprite* sprites, Shop_itemCur_Args* args) {
     SpriteAnimation anim = Shop_itemCur_Anim;
 
-    taskData->visible = TRUE;
-    taskData->unk_48  = 0;
+    itemCur->visible = TRUE;
+    itemCur->unk_48  = 0;
 
     anim.dataType  = args->dataType;
     anim.animIndex = 0x12;
@@ -75,8 +75,8 @@ static s32 Shop_itemCur_Init(TaskPool* pool, Task* task, void* args) {
 
 static s32 Shop_itemCur_Update(TaskPool* pool, Task* task, void* args) {
     Shop_itemCur* itemCur = task->data;
-    u16           start   = itemCur->shop->unk_850;
-    u16           cursor  = itemCur->shop->unk_848;
+    u16           start   = itemCur->shop->scrollTop;
+    u16           cursor  = itemCur->shop->selectedSlot;
 
     if (cursor >= start && cursor < start + 0xC) {
         u16 index = cursor - start;

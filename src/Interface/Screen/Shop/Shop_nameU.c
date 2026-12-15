@@ -2,8 +2,8 @@
 
 typedef struct {
     /* 0x000 */ Sprite      sprites[6];
-    /* 0x180 */ BOOL        unk_180;
-    /* 0x184 */ ShopObject* unk_184;
+    /* 0x180 */ BOOL        visible;
+    /* 0x184 */ ShopObject* shop;
 } Shop_nameU; // Size: 0x188
 
 typedef struct {
@@ -14,22 +14,7 @@ typedef struct {
 static SpriteFrameInfo* Shop_nameU_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              Shop_nameU_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const s16 data_ov043_020caad8[6] = {
-    6, 7, 8, 9, 1, 3,
-};
-
-static const TaskHandle Tsk_Shop_nameU = {"Tsk_Shop_nameU", Shop_nameU_RunTask, sizeof(Shop_nameU)};
-
-static const Point data_ov043_020cab00[6] = {
-    { 8, 159},
-    { 8, 171},
-    { 8, 183},
-    {51, 183},
-    {80,  19},
-    {75, 171},
-};
-
-static const SpriteAnimation data_ov043_020cab18 = {
+static const SpriteAnimation Shop_nameU_Anim = {
     .bits_0_1          = 1,
     .dataType          = 0,
     .bit_6             = 0,
@@ -43,7 +28,7 @@ static const SpriteAnimation data_ov043_020cab18 = {
     .frameInfoCallback = Shop_nameU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1d8,
+    .binIden           = &Shop_BinIdentifiers[8],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -60,15 +45,23 @@ static SpriteFrameInfo* Shop_nameU_GetFrameInfo(Sprite* sprite, s32 arg, s32 mod
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching
 static void Shop_nameU_Load(Sprite* sprites, Shop_nameU_Args* args) {
-    SpriteAnimation anim = data_ov043_020cab18;
+    SpriteAnimation anim   = Shop_nameU_Anim;
+    Point           pos[6] = {
+        { 8, 159},
+        { 8, 171},
+        { 8, 183},
+        {51, 183},
+        {80,  19},
+        {75, 171},
+    };
+    s16 animIndex[6] = {6, 7, 8, 9, 1, 3};
 
     anim.dataType = args->dataType;
     for (s16 i = 0; i < 6; i++) {
-        anim.animIndex = data_ov043_020caad8[i];
-        anim.posX      = data_ov043_020cab00[i].x;
-        anim.posY      = data_ov043_020cab00[i].y;
+        anim.animIndex = animIndex[i];
+        anim.posX      = pos[i].x;
+        anim.posY      = pos[i].y;
         _Sprite_Load(&sprites[i], &anim);
     }
 }
@@ -77,8 +70,8 @@ static s32 Shop_nameU_Init(TaskPool* pool, Task* task, void* args) {
     Shop_nameU*      name     = task->data;
     Shop_nameU_Args* nameArgs = args;
 
-    name->unk_180 = TRUE;
-    name->unk_184 = nameArgs->shop;
+    name->visible = TRUE;
+    name->shop    = nameArgs->shop;
     Shop_nameU_Load(name->sprites, nameArgs);
     return 1;
 }
@@ -119,6 +112,8 @@ static s32 Shop_nameU_RunTask(TaskPool* pool, Task* task, void* args, s32 stage)
     };
     return stages.iter[stage](pool, task, args);
 }
+
+static const TaskHandle Tsk_Shop_nameU = {"Tsk_Shop_nameU", Shop_nameU_RunTask, sizeof(Shop_nameU)};
 
 s32 Shop_nameU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) {
     Shop_nameU_Args args;

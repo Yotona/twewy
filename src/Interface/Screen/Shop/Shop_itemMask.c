@@ -1,8 +1,6 @@
 #include "Interface/Screen/Shop.h"
 #include "common_data.h"
 
-extern s32 func_ov043_020b1a70(ShopObject* shop, s16 itemIndex);
-
 typedef struct {
     /* 0x00 */ Sprite      sprite;
     /* 0x40 */ BOOL        visible;
@@ -37,7 +35,7 @@ static const SpriteAnimation Shop_itemMask_Anim = {
     .frameInfoCallback = Shop_itemMask_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -67,7 +65,7 @@ static void Shop_itemMask_Load(Shop_itemMask* itemMask, Sprite* sprite, Shop_ite
 
     if (args->itemFrame == 0xFFFF) {
         itemMask->visible = FALSE;
-    } else if (func_ov043_020b1a70(shop, args->itemIndex) == 1) {
+    } else if (Shop_CanBuy(shop, args->itemIndex) == TRUE) {
         itemMask->visible = FALSE;
     } else {
         itemMask->visible = TRUE;
@@ -93,7 +91,7 @@ static s32 Shop_itemMask_Init(TaskPool* pool, Task* task, void* args) {
 static s32 Shop_itemMask_Update(TaskPool* pool, Task* task, void* args) {
     Shop_itemMask* itemMask = task->data;
 
-    if (func_ov043_020b1a70(itemMask->shop, itemMask->itemIndex) == 1) {
+    if (Shop_CanBuy(itemMask->shop, itemMask->itemIndex) == TRUE) {
         itemMask->visible = FALSE;
     } else {
         itemMask->visible = TRUE;
@@ -128,12 +126,12 @@ static s32 Shop_itemMask_RunTask(TaskPool* pool, Task* task, void* args, s32 sta
     return stages.iter[stage](pool, task, args);
 }
 
-s32 Shop_itemMask_CreateTask(TaskPool* pool, s32 dataType, s16 itemIndex, ShopObject* shop) {
+s32 Shop_itemMask_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop) {
     Shop_itemMask_Args args;
 
     args.dataType  = dataType;
     args.shop      = shop;
     args.itemIndex = itemIndex;
-    args.itemFrame = shop->unk_738[itemIndex]->unk_00;
+    args.itemFrame = shop->visibleSlots[itemIndex]->itemID;
     return EasyTask_CreateTask(pool, &Tsk_Shop_itemMask, NULL, 0, NULL, &args);
 }

@@ -195,6 +195,7 @@ void func_ov001_02082b74(void) {
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 16, 0, 0, 0x1000);
 
     g_DisplaySettings.engineState[0].bgSettings[0].priority = 1;
+    g_DisplaySettings.engineState[0].bgSettings[0].priority = 1; // intentionally duplicated line for match
     g_DisplaySettings.engineState[0].bgSettings[1].priority = 1;
     g_DisplaySettings.engineState[0].bgSettings[2].priority = 1;
     g_DisplaySettings.engineState[0].bgSettings[3].priority = 1;

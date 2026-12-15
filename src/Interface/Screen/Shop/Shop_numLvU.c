@@ -1,6 +1,14 @@
 #include "Interface/Screen/Shop.h"
 
-extern void func_ov043_020af42c(Sprite* sprite, s16 frame);
+#ifdef REGION_USA
+    #define SHOP_NUMLVU_DIGIT_SPACING 6
+    #define SHOP_NUMLVU_POS_X         31
+    #define SHOP_NUMLVU_SINGLE_SHIFT  -3
+#else
+    #define SHOP_NUMLVU_DIGIT_SPACING 8
+    #define SHOP_NUMLVU_POS_X         32
+    #define SHOP_NUMLVU_SINGLE_SHIFT  -4
+#endif
 
 typedef struct {
     /* 0x00 */ Sprite      sprites[2];
@@ -11,7 +19,7 @@ typedef struct {
 typedef struct {
     /* 0x0 */ s32         dataType;
     /* 0x4 */ ShopObject* shop;
-    /* 0x8 */ u16         unk_8;
+    /* 0x8 */ u16         level;
 } Shop_numLvU_Args;
 
 static SpriteFrameInfo* Shop_numLvU_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
@@ -19,7 +27,7 @@ static s32              Shop_numLvU_RunTask(TaskPool* pool, Task* task, void* ar
 
 static const TaskHandle Tsk_Shop_numLvU = {"Tsk_Shop_numLvU", Shop_numLvU_RunTask, sizeof(Shop_numLvU)};
 
-static const SpriteAnimation data_ov043_020cab60 = {
+static const SpriteAnimation Shop_numLvU_Anim = {
     .bits_0_1          = 1,
     .dataType          = 0,
     .bit_6             = 0,
@@ -33,7 +41,7 @@ static const SpriteAnimation data_ov043_020cab60 = {
     .frameInfoCallback = Shop_numLvU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1d8,
+    .binIden           = &Shop_BinIdentifiers[8],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -46,8 +54,8 @@ static const SpriteAnimation data_ov043_020cab60 = {
     .animIndex         = 1,
 };
 
-static void func_ov043_020bae58(Shop_numLvU* num) {
-    u32 value = num->shop->unk_778;
+static void Shop_numLvU_UpdateDigits(Shop_numLvU* num) {
+    u32 value = num->shop->level;
     u32 digit[2];
     s16 offsetX;
     u16 i;
@@ -62,7 +70,7 @@ static void func_ov043_020bae58(Shop_numLvU* num) {
     if (digit[0] == 0) {
         num->visible[0] = FALSE;
         num->visible[1] = TRUE;
-        offsetX         = -3;
+        offsetX         = SHOP_NUMLVU_SINGLE_SHIFT;
     } else {
         num->visible[0] = TRUE;
         num->visible[1] = TRUE;
@@ -70,9 +78,9 @@ static void func_ov043_020bae58(Shop_numLvU* num) {
     }
 
     for (i = 0; i < 2; i++) {
-        num->sprites[i].posX = offsetX + (i * 6 + 31);
+        num->sprites[i].posX = offsetX + (i * SHOP_NUMLVU_DIGIT_SPACING + SHOP_NUMLVU_POS_X);
         num->sprites[i].posY = 183;
-        func_ov043_020af42c(&num->sprites[i], digit[i] + 10);
+        Shop_SetSpriteFrame(&num->sprites[i], digit[i] + 10);
     }
 }
 
@@ -81,12 +89,12 @@ static SpriteFrameInfo* Shop_numLvU_GetFrameInfo(Sprite* sprite, s32 arg, s32 mo
 }
 
 static void Shop_numLvU_Load(Shop_numLvU* num, Sprite* sprites, Shop_numLvU_Args* args) {
-    SpriteAnimation anim = data_ov043_020cab60;
+    SpriteAnimation anim = Shop_numLvU_Anim;
     anim.dataType        = args->dataType;
 
     u32 digit[2];
     s32 offsetX;
-    u32 value = args->unk_8;
+    u32 value = args->level;
 
     digit[0] = value / 10;
     digit[1] = value % 10;
@@ -98,7 +106,7 @@ static void Shop_numLvU_Load(Shop_numLvU* num, Sprite* sprites, Shop_numLvU_Args
     if (digit[0] == 0) {
         num->visible[0] = FALSE;
         num->visible[1] = TRUE;
-        offsetX         = -3;
+        offsetX         = SHOP_NUMLVU_SINGLE_SHIFT;
     } else {
         num->visible[0] = TRUE;
         num->visible[1] = TRUE;
@@ -107,7 +115,7 @@ static void Shop_numLvU_Load(Shop_numLvU* num, Sprite* sprites, Shop_numLvU_Args
 
     for (u16 i = 0; i < 2; i++) {
         anim.animIndex = digit[i] + 10;
-        anim.posX      = offsetX + (i * 6 + 0x1F);
+        anim.posX      = offsetX + (i * SHOP_NUMLVU_DIGIT_SPACING + SHOP_NUMLVU_POS_X);
         anim.posY      = 183;
         _Sprite_Load(&sprites[i], &anim);
     }
@@ -125,7 +133,7 @@ static s32 Shop_numLvU_Init(TaskPool* pool, Task* task, void* args) {
 static s32 Shop_numLvU_Update(TaskPool* pool, Task* task, void* args) {
     Shop_numLvU* num = task->data;
 
-    func_ov043_020bae58(num);
+    Shop_numLvU_UpdateDigits(num);
     for (s32 i = 0; i < 2; i++) {
         Sprite_Update(&num->sprites[i]);
     }
@@ -167,7 +175,7 @@ s32 Shop_numLvU_CreateTask(TaskPool* pool, s32 dataType, ShopObject* shop) {
 
     args.dataType = dataType;
     args.shop     = shop;
-    args.unk_8    = shop->unk_778;
+    args.level    = shop->level;
 
     return EasyTask_CreateTask(pool, &Tsk_Shop_numLvU, NULL, 0, NULL, &args);
 }

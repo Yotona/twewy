@@ -18,12 +18,9 @@ typedef struct {
 static SpriteFrameInfo* Shop_item_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              Shop_item_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-extern BinIdentifier data_ov043_020ca1f0;
-extern BinIdentifier data_ov043_020ca1f8;
-
 static const TaskHandle Tsk_Shop_item = {"Tsk_Shop_item", Shop_item_RunTask, sizeof(Shop_item)};
 
-static const SpriteAnimation data_ov043_020ca648 = {
+static const SpriteAnimation Shop_item_Anim = {
     .bits_0_1          = 2,
     .dataType          = 0,
     .bit_6             = 0,
@@ -37,7 +34,7 @@ static const SpriteAnimation data_ov043_020ca648 = {
     .frameInfoCallback = Shop_item_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b8,
+    .binIden           = &Shop_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -55,7 +52,7 @@ static SpriteFrameInfo* Shop_item_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode
 }
 
 static void Shop_item_Load(Shop_item* item, Sprite* sprites, Shop_item_Args* args) {
-    SpriteAnimation anim = data_ov043_020ca648;
+    SpriteAnimation anim = Shop_item_Anim;
 
     anim.dataType = args->dataType;
 
@@ -74,7 +71,7 @@ static void Shop_item_Load(Shop_item* item, Sprite* sprites, Shop_item_Args* arg
         item->visible[0] = TRUE;
         item->visible[1] = TRUE;
 
-        anim.binIden  = &data_ov043_020ca1f0;
+        anim.binIden  = &Shop_BinIdentifiers[11];
         anim.unk_18   = 2;
         anim.bits_7_9 = 6;
 
@@ -83,7 +80,7 @@ static void Shop_item_Load(Shop_item* item, Sprite* sprites, Shop_item_Args* arg
         anim.unk_22    = 1;
         _Sprite_Load(&sprites[0], &anim);
 
-        anim.binIden  = &data_ov043_020ca1b8;
+        anim.binIden  = &Shop_BinIdentifiers[4];
         anim.unk_18   = 0;
         anim.bits_7_9 = 5;
 
@@ -95,7 +92,7 @@ static void Shop_item_Load(Shop_item* item, Sprite* sprites, Shop_item_Args* arg
         item->visible[0] = TRUE;
         item->visible[1] = FALSE;
 
-        anim.binIden   = &data_ov043_020ca1f8;
+        anim.binIden   = &Shop_BinIdentifiers[12];
         anim.unk_18    = 2;
         anim.bits_7_9  = 6;
         anim.packIndex = args->badgeFrame + 1;
@@ -103,7 +100,7 @@ static void Shop_item_Load(Shop_item* item, Sprite* sprites, Shop_item_Args* arg
         anim.unk_22    = 1;
         _Sprite_Load(&sprites[0], &anim);
 
-        anim.binIden   = &data_ov043_020ca1b8;
+        anim.binIden   = &Shop_BinIdentifiers[4];
         anim.unk_18    = 0;
         anim.bits_7_9  = 5;
         anim.packIndex = 1;
@@ -161,20 +158,19 @@ static s32 Shop_item_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) 
     return stages.iter[stage](pool, task, args);
 }
 
-// Nonmatching
 s32 Shop_item_CreateTask(TaskPool* pool, s32 dataType, u16 itemIndex, ShopObject* shop) {
     Shop_item_Args args;
     args.dataType  = dataType;
-    args.itemIndex = itemIndex;
     args.shop      = shop;
+    args.itemIndex = itemIndex;
 
-    args.itemFrame  = shop->unk_738[itemIndex]->unk_00;
-    args.badgeFrame = shop->unk_738[itemIndex]->unk_02;
-    args.isUnlocked = shop->unk_738[itemIndex]->unk_04;
+    args.itemFrame  = shop->visibleSlots[itemIndex]->itemID;
+    args.badgeFrame = shop->visibleSlots[itemIndex]->iconIndex;
+    args.isUnlocked = shop->visibleSlots[itemIndex]->category;
     return EasyTask_CreateTask(pool, &Tsk_Shop_item, NULL, 0, NULL, &args);
 }
 
-void func_ov043_020b6dc8(TaskPool* pool, u32 taskId) {
+void Shop_item_ReleaseSprites(TaskPool* pool, u32 taskId) {
     Shop_item* item = EasyTask_GetTaskData(pool, taskId);
 
     Sprite_Release(&item->sprites[0]);

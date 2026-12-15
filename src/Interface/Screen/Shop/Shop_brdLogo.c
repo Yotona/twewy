@@ -2,7 +2,7 @@
 
 typedef struct {
     /* 0x00 */ Sprite      sprite;
-    /* 0x40 */ s32         unk_40;
+    /* 0x40 */ s32         visible;
     /* 0x44 */ ShopObject* shop;
 } Shop_brdLogo; // Size: 0x48
 
@@ -23,7 +23,7 @@ static s32              Shop_brdLogo_RunTask(TaskPool* pool, Task* task, void* a
 
 static const TaskHandle Tsk_Shop_brdLogo = {"Tsk_Shop_brdLogo", Shop_brdLogo_RunTask, 0x48};
 
-static const SpriteAnimation data_ov043_020ca9a8 = {
+static const SpriteAnimation Shop_brdLogo_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -37,7 +37,7 @@ static const SpriteAnimation data_ov043_020ca9a8 = {
     .frameInfoCallback = Shop_brdLogo_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca208,
+    .binIden           = &Shop_BinIdentifiers[14],
     .unk_18            = 2,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -55,10 +55,10 @@ static SpriteFrameInfo* Shop_brdLogo_GetFrameInfo(Sprite* sprite, s32 arg, s32 m
 }
 
 BOOL Shop_brdLogo_ShouldRender(Shop_brdLogo* brdLogo) {
-    ShopObject* shop   = brdLogo->shop;
-    u16         itemId = *((u16*)((u8*)shop + shop->unk_848 * 0x2C + 6));
+    ShopObject* shop  = brdLogo->shop;
+    u16         brand = shop->slots[shop->selectedSlot].brand;
 
-    if ((u32)(u8)itemId <= 0xC && shop->unk_854 == 0) {
+    if ((u32)(u8)brand <= 12 && shop->selectedTab == 0) {
         return TRUE;
     }
     return FALSE;
@@ -67,21 +67,21 @@ BOOL Shop_brdLogo_ShouldRender(Shop_brdLogo* brdLogo) {
 void Shop_brdLogo_Load(Shop_brdLogo* brdLogo, Sprite* sprite, Shop_brdLogo_Args* args) {
     ShopObject* shop = brdLogo->shop;
 
-    SpriteAnimation anim = data_ov043_020ca9a8;
+    SpriteAnimation anim = Shop_brdLogo_Anim;
     anim.dataType        = args->dataType;
 
-    u8 itemId = *((u16*)((u8*)shop + shop->unk_848 * 0x2C + 6));
-    if (itemId <= 12) {
-        anim.packIndex = itemId + 1;
+    u8 brand = shop->slots[shop->selectedSlot].brand;
+    if (brand <= 12) {
+        anim.packIndex = brand + 1;
 
-        if (shop->unk_854 == 0) {
-            brdLogo->unk_40 = 1;
+        if (shop->selectedTab == 0) {
+            brdLogo->visible = 1;
         } else {
-            brdLogo->unk_40 = 0;
+            brdLogo->visible = 0;
         }
     } else {
-        anim.packIndex  = 1;
-        brdLogo->unk_40 = 0;
+        anim.packIndex   = 1;
+        brdLogo->visible = 0;
     }
 
     _Sprite_Load(sprite, &anim);
@@ -100,9 +100,9 @@ s32 Shop_brdLogo_Update(TaskPool* pool, Task* task, void* args) {
     Shop_brdLogo* brdLogo = task->data;
 
     if (Shop_brdLogo_ShouldRender(brdLogo) == 1) {
-        brdLogo->unk_40 = 1;
+        brdLogo->visible = 1;
     } else {
-        brdLogo->unk_40 = 0;
+        brdLogo->visible = 0;
     }
     Sprite_Update(&brdLogo->sprite);
     return 1;
@@ -111,7 +111,7 @@ s32 Shop_brdLogo_Update(TaskPool* pool, Task* task, void* args) {
 s32 Shop_brdLogo_Render(TaskPool* pool, Task* task, void* args) {
     Shop_brdLogo* brdLogo = task->data;
 
-    if (brdLogo->unk_40 != 0) {
+    if (brdLogo->visible != 0) {
         Sprite_RenderAltPalette(&brdLogo->sprite, NULL, NULL, 1);
     }
     return 1;

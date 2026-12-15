@@ -14,7 +14,7 @@ typedef struct {
 static SpriteFrameInfo* Shop_exit_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              Shop_exit_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const SpriteAnimation data_ov043_020ca3e4 = {
+static const SpriteAnimation Shop_exit_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -28,7 +28,7 @@ static const SpriteAnimation data_ov043_020ca3e4 = {
     .frameInfoCallback = Shop_exit_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020ca1b0,
+    .binIden           = &Shop_BinIdentifiers[3],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -48,7 +48,7 @@ static SpriteFrameInfo* Shop_exit_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode
 }
 
 static void Shop_exit_Load(Shop_exit* exit, Sprite* sprite, Shop_exit_Args* exitArgs) {
-    SpriteAnimation anim = data_ov043_020ca3e4;
+    SpriteAnimation anim = Shop_exit_Anim;
     anim.dataType        = exitArgs->dataType;
     anim.animIndex       = 41;
     _Sprite_Load(sprite, &anim);
@@ -68,15 +68,15 @@ static s32 Shop_exit_Update(TaskPool* pool, Task* task, void* args) {
     Shop_exit*  exit = task->data;
     ShopObject* shop = exit->shop;
 
-    if (shop->unk_838 == 1) {
-        func_ov043_020af42c(exit, 42);
-        if (shop->unk_839 != 0) {
-            shop->unk_839--;
+    if (shop->exitPressed == 1) {
+        Shop_SetSpriteFrame(&exit->sprite, 42);
+        if (shop->buttonTimer != 0) {
+            shop->buttonTimer--;
         } else {
-            shop->unk_838 = 0;
+            shop->exitPressed = 0;
         }
     } else {
-        func_ov043_020af42c(exit, 41);
+        Shop_SetSpriteFrame(&exit->sprite, 41);
     }
     Sprite_Update(&exit->sprite);
     return 1;

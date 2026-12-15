@@ -501,6 +501,7 @@ src/Field/Flash/FOFileList.c:
     .bss        start:0x02109de0 end:0x02109de4
 
 src/Field/Flash/FOPtrList.c:
+    complete
     .text       start:0x020d24d4 end:0x020d2a80
     .bss        start:0x02109de4 end:0x02109de8
 

@@ -14,7 +14,7 @@
 #include "common_data.h"
 
 extern void func_ov030_020ae92c();
-extern void func_ov043_020aeee0();
+extern void ProcessOverlay_Shop();
 
 Point data_ov043_020ccd00[6] = {
     {  0,  0},
@@ -149,7 +149,7 @@ void Depart_Update(DepartState* state) {
             } break;
             case 1: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_43_ID, func_ov043_020aeee0, NULL, PROCESS_STAGE_INIT);
+                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_43_ID, ProcessOverlay_Shop, NULL, PROCESS_STAGE_INIT);
             } break;
             default: {
                 OverlayTag tag;
@@ -502,35 +502,9 @@ void Depart_LoadBgResource(MenuBgResource* res, s32 engine, s32 layer, s32 binIn
     res->screenMap   = Data_GetPackEntryData(res->data, 2);
     res->paletteData = Data_GetPackEntryData(res->data, 3);
     if (engine == DISPLAY_MAIN) {
-        u32 charSize = (*(u32*)res->charData & ~0xFF) >> 8;
-        if ((*(u8*)res->charData & 0xF0) == 0) {
-            charSize -= 4;
-        }
-        res->charResource =
-            BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], res->charData,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].charBase, 0, charSize);
-        res->screenResource =
-            BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], res->screenMap,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].screenBase,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].screenSizeText);
-        res->paletteResource =
-            PaletteMgr_AllocPaletteNoProto(g_PaletteManagers[DISPLAY_MAIN], res->paletteData, 0, palStart, palCount);
-        PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], res->paletteResource);
+        MenuBg_AllocResources(res, DISPLAY_MAIN, layer, palStart, palCount);
     } else {
-        u32 charSize = (*(u32*)res->charData & ~0xFF) >> 8;
-        if ((*(u8*)res->charData & 0xF0) == 0) {
-            charSize -= 4;
-        }
-        res->charResource =
-            BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], res->charData,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].charBase, 0, charSize);
-        res->screenResource =
-            BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], res->screenMap,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].screenBase,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].screenSizeText);
-        res->paletteResource =
-            PaletteMgr_AllocPaletteNoProto(g_PaletteManagers[DISPLAY_SUB], res->paletteData, 0, palStart, palCount);
-        PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], res->paletteResource);
+        MenuBg_AllocResources(res, DISPLAY_SUB, layer, palStart, palCount);
     }
 }
 
@@ -542,47 +516,17 @@ void Depart_LoadBgResourcePacked(MenuBgResource* res, s32 engine, s32 layer, s32
     res->screenMap   = Data_GetPackEntryData(res->data, 2);
     res->paletteData = Data_GetPackEntryData(res->data, 3);
     if (engine == DISPLAY_MAIN) {
-        u32 charSize = (*(u32*)res->charData & ~0xFF) >> 8;
-        if ((*(u8*)res->charData & 0xF0) == 0) {
-            charSize -= 4;
-        }
-        res->charResource =
-            BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], res->charData,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].charBase, 0, charSize);
-        res->screenResource =
-            BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], res->screenMap,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].screenBase,
-                                 g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[layer].screenSizeText);
-        res->paletteResource =
-            PaletteMgr_AllocPaletteNoProto(g_PaletteManagers[DISPLAY_MAIN], res->paletteData, 0, palStart, palCount);
-        PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], res->paletteResource);
+        MenuBg_AllocResources(res, DISPLAY_MAIN, layer, palStart, palCount);
     } else {
-        u32 charSize = (*(u32*)res->charData & ~0xFF) >> 8;
-        if ((*(u8*)res->charData & 0xF0) == 0) {
-            charSize -= 4;
-        }
-        res->charResource =
-            BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], res->charData,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].charBase, 0, charSize);
-        res->screenResource =
-            BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], res->screenMap,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].screenBase,
-                                 g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[layer].screenSizeText);
-        res->paletteResource =
-            PaletteMgr_AllocPaletteNoProto(g_PaletteManagers[DISPLAY_SUB], res->paletteData, 0, palStart, palCount);
-        PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], res->paletteResource);
+        MenuBg_AllocResources(res, DISPLAY_SUB, layer, palStart, palCount);
     }
 }
 
 void Depart_ReleaseBgResource(MenuBgResource* res, s32 engine) {
     if (engine == DISPLAY_MAIN) {
-        BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_MAIN], res->charResource);
-        BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_MAIN], res->screenResource);
-        PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_MAIN], res->paletteResource);
+        MenuBg_ReleaseResources(res, DISPLAY_MAIN);
     } else {
-        BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], res->charResource);
-        BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_SUB], res->screenResource);
-        PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_SUB], res->paletteResource);
+        MenuBg_ReleaseResources(res, DISPLAY_SUB);
     }
     DatMgr_ReleaseData(res->data);
 }
