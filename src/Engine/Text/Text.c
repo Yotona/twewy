@@ -217,24 +217,24 @@ void func_0200fb88(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5,
 
 void func_0200fc70(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5, u32* arg6, u32* arg7) {
     // Not yet implemented
-    arg3 *= 4;
     s32 temp_r12;
+    s32 temp_lr;
+    s32 temp_r10;
+    s32 temp_r4;
     s32 temp_r5 = 0;
+    s32 temp_r6;
+    s32 temp_r9;
+    arg3 *= 4;
     if (arg4 <= 0) {
         return;
     }
-    s32 temp_r4;
-    s32 temp_r10;
-    s32 temp_lr = 0;
-    s32 temp_r9;
-    s32 temp_r6;
     s32 temp_r7 = temp_r5;
     do {
         // u8* temp_r4_ptr = &arg1[temp_r7]; // 0x38
         temp_r4  = (arg1[temp_r7 + 1] << 0x8) | arg1[temp_r7]; // 0x48
         temp_r12 = 0;
-        temp_r6  = temp_r12;
         temp_lr  = temp_r12;
+        temp_r6  = temp_r12;
         if (arg3 > 0) {
             do {
 
@@ -244,19 +244,13 @@ void func_0200fc70(u32* arg0, u8* arg1, u32* arg2, s32 arg3, s32 arg4, u32 arg5,
                 temp_r6 += 0x4;
             } while (temp_r6 < arg3);
         }
-        // temp_r10 = arg0[temp_r5];
-        // temp_r9  = *arg6; // 0x88
-        arg0[temp_r5] = arg0[temp_r5] & (*arg6 | (temp_lr << *arg7)); // 0xa0
-        temp_r7 += arg5;                                              // 0xa4
-        temp_r4       = temp_r9 | temp_r12 << *arg7;                  // 0xac
-        arg0[temp_r5] = temp_r4;                                      // 0xb0
-        // temp_r9       = arg7[1];
-        // temp_r9           = temp_r4 & temp_r9;             // 0xcc
-        // arg0[temp_r5 + 8] = temp_r9;
-        arg0[temp_r5 + 8] = arg0[temp_r5] & (arg6[1] | (u32)temp_lr >> arg7[1]);
+        arg0[temp_r5] &= (*arg6 | (temp_lr << *arg7)); // 0xa0
+        temp_r7 += arg5;                               // 0xa4
+        arg0[temp_r5] |= temp_r12 << *arg7;            // 0xb0
+        arg0[temp_r5 + 8] &= (arg6[1] | (u32)temp_lr >> arg7[1]);
         arg0[temp_r5 + 8] |= (u32)temp_r12 >> arg7[1];
-
         temp_r5++;
+
     } while (temp_r5 < arg4);
 }
 
