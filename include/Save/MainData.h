@@ -13,7 +13,7 @@ typedef struct {
             s8 dropFlags;
         };
     };
-    /* 0x2 */ u16 unk_2;
+    /* 0x2 */ s16 unk_2;
 } UnkSmallStruct;
 
 typedef struct {
@@ -137,8 +137,8 @@ typedef struct MainData {
     /* 0x1DC1 */ char           unk_1DC1[1];
     /* 0x1DC2 */ EquippedPin    pinLayouts[4][6];
     /* 0x1EB2 */ ThreadFlags    threadFlags[280];
-    /* 0x1FCA */ u16            unk_1FCA;
-    /* 0x1FCC */ UnkSmallStruct unk_1FCC[96];
+    /* 0x1FCA */ UnkSmallStruct noiseRecords[96];
+    /* 0x214A */ u16            unk_214A;
     /* 0x214C */ u32            bestDefeatTimes[96];
     /* 0x22CC */ SecretReport   secretReports[22];
     /* 0x2324 */ u16            unk_2324;
@@ -350,7 +350,7 @@ typedef struct MainData {
     /* 0x3238 */ u32               unk_3238;
     /* 0x323C */ char              unk_323C[0x323E - 0x323C];
     /* 0x323E */ BattleBadgeLayout battleTouchSlots;
-    /* 0x326A */ UnkSmallStruct    unk_326A[96];            // battle enemy-record snapshot restored into unk_1FCC
+    /* 0x326A */ UnkSmallStruct    unk_326A[96];            // battle enemy-record snapshot restored into noiseRecords
     /* 0x33EA */ char              unk_33EA[0x33EC - 0x33EA];
     /* 0x33EC */ u8                otosuParentBssid[6];     // Tin Pin Slammer: the wireless game to rejoin
     /* 0x33F2 */ u8                otosuPlayerBssids[4][6]; // Tin Pin Slammer: every player's console, in player order

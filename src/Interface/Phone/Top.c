@@ -63,7 +63,7 @@ typedef struct {
 void func_0202b878(void);
 
 extern void ProcessOverlay_MenuEquip(void* state);
-extern void func_ov028_020e82d0(void* state);
+extern void ProcessOverlay_NoiseReport(void* state);
 extern void ProcessOverlay_MenuBadge(void* state);
 extern void ProcessOverlay_MenuScena(void* state);
 extern void ProcessOverlay_Save(void* state);
@@ -461,7 +461,7 @@ void MenuTop_Update(MenuTopState* state) {
         } break;
         case 1: {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_28_ID, func_ov028_020e82d0, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_28_ID, ProcessOverlay_NoiseReport, NULL, PROCESS_STAGE_INIT);
         } break;
         case 2: {
             OverlayTag tag;

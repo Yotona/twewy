@@ -2,68 +2,123 @@
 #define INTERFACE_PHONE_NOISEREPORT_H
 
 #include "Engine/EasyTask.h"
+#include "Engine/File/DatMgr.h"
+#include "Engine/IO/TouchInput.h"
+#include "Engine/Resources/BgResMgr.h"
+#include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
 #include "SpriteMgr.h"
 #include "common_data.h"
 
+/// Report state the tasks request through `gNoiseReportRequest`; copied into NoiseReport.status every frame.
 typedef struct {
-    /* 0x00 */ s32       unk_00;
-    /* 0x04 */ TaskPool* pool;
-    /* 0x08 */ char      unk_08[0x4];
-    /* 0x0C */ s32       unk_0C;
-    /* 0x10 */ char      unk_10[4];
-    /* 0x14 */ s16       unk_14;
-    /* 0x16 */ s16       unk_16;
-    /* 0x18 */ char      unk_18[0x24];
-} NoiseReport; // Size: 0x3C
+    /* 0x0 */ BOOL exitRequested;
+    /* 0x4 */ BOOL helpOpen;
+    /* 0x8 */ s16  helpPage; // 1-5
+    /* 0xA */ s16  tab;      // 0: drop rates scaled by the player's drop rate, 1: unscaled
+    /* 0xC */ s16  page;     // page of 8 noise entries
+    /* 0xE */ s16  selected; // noise report index, 96 = none
+} NoiseReportStatus;         // Size: 0x10
 
 typedef struct {
-    /* 0x00000 */ ResourceManager  unk_00000;
-    /* 0x11580 */ ResourceManager* unk_11580;
+    /* 0x00 */ s32               dataSlot;
+    /* 0x04 */ TaskPool*         pool;
+    /* 0x08 */ NoiseReportStatus status;
+    /* 0x18 */ NoiseReportStatus request;
+    /* 0x28 */ u16               pressedButtons;
+    /* 0x2A */ u16               currButtons;
+    /* 0x2C */ BOOL              touchPressed;
+    /* 0x30 */ TouchCoord        touch;
+    /* 0x38 */ s16               inputDelay; // frames to ignore input before the first help screen
+} NoiseReport;                               // Size: 0x3C
+
+/// Save data snapshot of one noise report entry.
+typedef struct {
+    /* 0x0 */ s8  level;     // minimum battle level it was beaten on
+    /* 0x1 */ s8  dropFlags; // one bit per drop slot already obtained
+    /* 0x2 */ s16 count;     // times beaten, 0 = not reported yet
+    /* 0x4 */ u32 bestTime;
+} NrepRecord;                // Size: 0x8
+
+/// One BG layer of the report screens, loaded from a NrepBgDesc.
+typedef struct {
+    /* 0x00 */ Data*            data;
+    /* 0x04 */ void*            charResource;
+    /* 0x08 */ BgResource*      screenResource;
+    /* 0x0C */ PaletteResource* paletteResource;
+    /* 0x10 */ s32              engine;
+    /* 0x14 */ s32              layer;
+    /* 0x18 */ s32              hOffset;
+    /* 0x1C */ s32              vOffset;
+    /* 0x20 */ BOOL             visible;
+    /* 0x24 */ s32              priority;
+    /* 0x28 */ s32              blendCoeff0;
+    /* 0x2C */ s32              blendCoeff1;
+    /* 0x30 */ s32              blendLayer1; // 0 = no blending
+} NrepBgLayer;                               // Size: 0x34
+
+/// Where a NrepBgLayer's char data, screen map and palette come from.
+typedef struct {
+    /* 0x00 */ const BinIdentifier* binIden;
+    /* 0x04 */ s32                  packIndex; // <= 0: the bin is not a pack
+    /* 0x08 */ s32                  charIndex;
+    /* 0x0C */ s32                  screenIndex;
+    /* 0x10 */ s32                  paletteIndex;
+    /* 0x14 */ u32                  charSize;
+    /* 0x18 */ s32                  palStart;
+    /* 0x1C */ u32                  palCount;
+    /* 0x20 */ s32                  engine;
+    /* 0x24 */ s32                  layer;
+    /* 0x28 */ s32                  priority;
+} NrepBgDesc; // Size: 0x2C
+
+typedef struct {
+    /* 0x00000 */ ResourceManager  resMgr;
+    /* 0x11580 */ ResourceManager* prevResMgr;
     /* 0x11584 */ Heap             heap;
     /* 0x11590 */ MemBlock         memBlock;
-    /* 0x115B0 */ char             unk_115B0[0xFFE0];
+    /* 0x115B0 */ char             heapBuffer[0xFFE0];
     /* 0x21590 */ TaskPool         taskPool;
-    /* 0x21610 */ NoiseReport      unk_21610;
-    /* 0x2164C */ u16              unk_2164C;
+    /* 0x21610 */ NoiseReport      report;
+    /* 0x2164C */ u16              exitMode; // 0: running, 1: back to the phone menu, 2: to the field
     /* 0x2164E */ char             unk_2164E[2];
-} NoiseReportState; // Size: 0x21650
+} NoiseReportState;                          // Size: 0x21650
 
-typedef struct {
-    /* 0x000 */ s32    unk_000;
-    /* 0x004 */ Sprite unk_004;
-    /* 0x044 */ Sprite unk_044;
-    /* 0x084 */ Sprite unk_084;
-    /* 0x088 */ char   unk_088[0x100];
-    /* 0x1C4 */ Sprite unk_1C4;
-    /* 0x204 */ char   unk_204[0xC0];
-    /* 0x2C4 */ Sprite unk_2C4;
-    /* 0x304 */ char   unk_304[0xC0];
-    /* 0x3C4 */ Sprite unk_3C4;
-    /* 0x404 */ char   unk_404[0xC0];
-    /* 0x4C4 */ Sprite unk_4C4;
-    /* 0x504 */ char   unk_504[0x80];
-    /* 0x584 */ Sprite unk_584;
-    /* 0x5C4 */ char   unk_5C4[0x100];
-    /* 0x6C4 */ Sprite unk_6C4;
-    /* 0x704 */ Sprite unk_704;
-    /* 0x744 */ Sprite unk_744;
-    /* 0x784 */ Sprite unk_784;
-    /* 0x7C4 */ s16    unk_7C4;
-    /* 0x7C6 */ char   unk_7C6[2];
-} NrepPreview; // Size: 0x7C8
+extern NoiseReport*       gNoiseReport;
+extern NoiseReportStatus* gNoiseReportRequest;
 
-typedef struct {
-    /* 0x000 */ s32    unk_000;
-    /* 0x004 */ Sprite unk_004;
-    /* 0x044 */ Sprite unk_044;
-    /* 0x084 */ Sprite unk_084;
-    /* 0x0C4 */ Sprite unk_0C4;
-    /* 0x104 */ Sprite unk_104;
-    /* 0x144 */ Sprite unk_144;
-    /* 0x184 */ Sprite unk_184;
-    /* 0x1C4 */ Sprite unk_1C4;
-    /* 0x204 */ Sprite unk_204;
-} NrepSeal; // Size: 0x244
+// NoiseReport.c
+const struct BattleEnemyParams* NoiseReport_GetEnemyParams(s16 index);
+void                            NoiseReport_LoadBgLayer(NrepBgLayer* layer, const NrepBgDesc* desc);
+void                            NoiseReport_ApplyBgLayer(NrepBgLayer* layer);
+void                            NoiseReport_ReleaseBgLayer(NrepBgLayer* layer);
+void                            NoiseReport_Init(TaskPool* pool, NoiseReport* report);
+BOOL                            NoiseReport_Update(TaskPool* pool, NoiseReport* report);
+void                            NoiseReport_Destroy(TaskPool* pool, NoiseReport* report);
 
-#endif      // INTERFACE_PHONE_NOISEREPORT_H
+// NoiseReportData.c
+SpriteFrameInfo* NoiseReportData_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
+void NoiseReportData_InitAnim(SpriteAnimation* anim, s32 bits_0_1, s32 dataType, const BinIdentifier* binIden, s16 unk_1C,
+                              s16 unk_26, s16 unk_28, s16 unk_20);
+void NoiseReportData_SetDigits(Sprite* digits, s16 frame, u32 value, s16 count, BOOL showZeros);
+BOOL NoiseReportData_IsPointInRect(s16 x, s16 y, s16 left, s16 top, s16 width, s16 height);
+s32  NoiseReportData_ChangeAnimation(Sprite* sprite, s16 frame, s32 animEntry, s32 cellEntry);
+void NoiseReportData_SetAnimation(Sprite* sprite, s16 frame);
+BOOL NoiseReportData_IsHelpSeen(void);
+#ifndef REGION_USA
+void NoiseReportData_SetHelpSeen(BOOL seen);
+#endif
+NrepRecord* NoiseReportData_GetRecord(s32 index);
+BOOL        NoiseReportData_IsUnreported(s16 index);
+void        NoiseReportData_LoadRecords(NoiseReport* report);
+
+// Task creators
+void NrepBG_CreateTask(void);
+void NrepFont_CreateTask(void);
+void NrepIcon_CreateTask(void);
+void NrepInterD_CreateTask(void);
+void NrepInterU_CreateTask(void);
+void NrepPreview_CreateTask(const BinIdentifier* binIden);
+void NrepSeal_CreateTask(const BinIdentifier* binIden);
+
+#endif // INTERFACE_PHONE_NOISEREPORT_H

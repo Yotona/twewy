@@ -1,174 +1,167 @@
-func_ov028_020e7360 kind:function(arm,size=0x44) addr:0x020e7360
-func_ov028_020e73a4 kind:function(arm,size=0x3c8) addr:0x020e73a4
-func_ov028_020e776c kind:function(arm,size=0x2c) addr:0x020e776c
-func_ov028_020e7798 kind:function(arm,size=0xf0) addr:0x020e7798
-func_ov028_020e7888 kind:function(arm,size=0xe8) addr:0x020e7888
-func_ov028_020e7970 kind:function(arm,size=0xe0) addr:0x020e7970
-func_ov028_020e7a50 kind:function(arm,size=0x198) addr:0x020e7a50
-func_ov028_020e7be8 kind:function(arm,size=0x98) addr:0x020e7be8
-func_ov028_020e7c80 kind:function(arm,size=0x44) addr:0x020e7c80
-func_ov028_020e7cc4 kind:function(arm,size=0x44) addr:0x020e7cc4
-func_ov028_020e7d08 kind:function(arm,size=0xb4) addr:0x020e7d08
-func_ov028_020e7dbc kind:function(arm,size=0x144) addr:0x020e7dbc
-func_ov028_020e7f00 kind:function(arm,size=0x2c) addr:0x020e7f00
-func_ov028_020e7f2c kind:function(arm,size=0x9c) addr:0x020e7f2c
-func_ov028_020e7fc8 kind:function(arm,size=0xd8) addr:0x020e7fc8
-func_ov028_020e80a0 kind:function(arm,size=0xb8) addr:0x020e80a0
-func_ov028_020e8158 kind:function(arm,size=0x3c) addr:0x020e8158
-func_ov028_020e8194 kind:function(arm,size=0x68) addr:0x020e8194
-func_ov028_020e81fc kind:function(arm,size=0x24) addr:0x020e81fc
-func_ov028_020e8220 kind:function(arm,size=0x10) addr:0x020e8220
-func_ov028_020e8230 kind:function(arm,size=0x10) addr:0x020e8230
-func_ov028_020e8240 kind:function(arm,size=0x38) addr:0x020e8240
-func_ov028_020e8278 kind:function(arm,size=0x58) addr:0x020e8278
-func_ov028_020e82d0 kind:function(arm,size=0x40) addr:0x020e82d0
-func_ov028_020e8310 kind:function(arm,size=0xe8) addr:0x020e8310
-func_ov028_020e83f8 kind:function(arm,size=0x3fc) addr:0x020e83f8
-func_ov028_020e87f4 kind:function(arm,size=0x14) addr:0x020e87f4
-func_ov028_020e8808 kind:function(arm,size=0x28) addr:0x020e8808
-func_ov028_020e8830 kind:function(arm,size=0x20) addr:0x020e8830
-func_ov028_020e8850 kind:function(arm,size=0x28) addr:0x020e8850
-func_ov028_020e8878 kind:function(arm,size=0x158) addr:0x020e8878
-func_ov028_020e89d0 kind:function(arm,size=0x198) addr:0x020e89d0
-func_ov028_020e8b68 kind:function(arm,size=0x48) addr:0x020e8b68
-func_ov028_020e8bb0 kind:function(arm,size=0x3c) addr:0x020e8bb0
-func_ov028_020e8bec kind:function(arm,size=0xa8) addr:0x020e8bec
-func_ov028_020e8c94 kind:function(arm,size=0x68) addr:0x020e8c94
-func_ov028_020e8cfc kind:function(arm,size=0x28) addr:0x020e8cfc
-func_ov028_020e8d24 kind:function(arm,size=0x2c) addr:0x020e8d24
-func_ov028_020e8d50 kind:function(arm,size=0x50) addr:0x020e8d50
-func_ov028_020e8da0 kind:function(arm,size=0x3c) addr:0x020e8da0
-func_ov028_020e8ddc kind:function(arm,size=0x3c) addr:0x020e8ddc
-func_ov028_020e8e18 kind:function(arm,size=0xf4) addr:0x020e8e18
-func_ov028_020e8f0c kind:function(arm,size=0xd4) addr:0x020e8f0c
-func_ov028_020e8fe0 kind:function(arm,size=0xd0) addr:0x020e8fe0
-func_ov028_020e90b0 kind:function(arm,size=0xb0) addr:0x020e90b0
-func_ov028_020e9160 kind:function(arm,size=0x6c) addr:0x020e9160
-func_ov028_020e91cc kind:function(arm,size=0x298) addr:0x020e91cc
-func_ov028_020e9464 kind:function(arm,size=0x118) addr:0x020e9464
-func_ov028_020e957c kind:function(arm,size=0xd4) addr:0x020e957c
-func_ov028_020e9650 kind:function(arm,size=0xb4) addr:0x020e9650
-func_ov028_020e9704 kind:function(arm,size=0x104) addr:0x020e9704
-func_ov028_020e9808 kind:function(arm,size=0x19c) addr:0x020e9808
-func_ov028_020e99a4 kind:function(arm,size=0x78) addr:0x020e99a4
-func_ov028_020e9a1c kind:function(arm,size=0xa4) addr:0x020e9a1c
-func_ov028_020e9ac0 kind:function(arm,size=0x78) addr:0x020e9ac0
-func_ov028_020e9b38 kind:function(arm,size=0x2c) addr:0x020e9b38
-func_ov028_020e9b64 kind:function(arm,size=0x68) addr:0x020e9b64
-func_ov028_020e9bcc kind:function(arm,size=0x10c) addr:0x020e9bcc
-func_ov028_020e9cd8 kind:function(arm,size=0x26c) addr:0x020e9cd8
-func_ov028_020e9f44 kind:function(arm,size=0x114) addr:0x020e9f44
-func_ov028_020ea058 kind:function(arm,size=0x104) addr:0x020ea058
-func_ov028_020ea15c kind:function(arm,size=0x44) addr:0x020ea15c
-func_ov028_020ea1a0 kind:function(arm,size=0x8) addr:0x020ea1a0
-func_ov028_020ea1a8 kind:function(arm,size=0x74) addr:0x020ea1a8
-func_ov028_020ea21c kind:function(arm,size=0x50) addr:0x020ea21c
-func_ov028_020ea26c kind:function(arm,size=0x3c) addr:0x020ea26c
-func_ov028_020ea2a8 kind:function(arm,size=0xa8) addr:0x020ea2a8
-func_ov028_020ea350 kind:function(arm,size=0x9c) addr:0x020ea350
-func_ov028_020ea3ec kind:function(arm,size=0xb0) addr:0x020ea3ec
-func_ov028_020ea49c kind:function(arm,size=0x50) addr:0x020ea49c
-func_ov028_020ea4ec kind:function(arm,size=0x168) addr:0x020ea4ec
-func_ov028_020ea654 kind:function(arm,size=0x2c) addr:0x020ea654
-func_ov028_020ea680 kind:function(arm,size=0x2c) addr:0x020ea680
-func_ov028_020ea6ac kind:function(arm,size=0x48) addr:0x020ea6ac
-func_ov028_020ea6f4 kind:function(arm,size=0x3c) addr:0x020ea6f4
-func_ov028_020ea730 kind:function(arm,size=0x158) addr:0x020ea730
-func_ov028_020ea888 kind:function(arm,size=0xd8) addr:0x020ea888
-func_ov028_020ea960 kind:function(arm,size=0xa0) addr:0x020ea960
-func_ov028_020eaa00 kind:function(arm,size=0x90) addr:0x020eaa00
-func_ov028_020eaa90 kind:function(arm,size=0x74) addr:0x020eaa90
-func_ov028_020eab04 kind:function(arm,size=0xa0) addr:0x020eab04
-func_ov028_020eaba4 kind:function(arm,size=0x154) addr:0x020eaba4
-func_ov028_020eacf8 kind:function(arm,size=0x35c) addr:0x020eacf8
-func_ov028_020eb054 kind:function(arm,size=0x80) addr:0x020eb054
-func_ov028_020eb0d4 kind:function(arm,size=0xa0) addr:0x020eb0d4
-func_ov028_020eb174 kind:function(arm,size=0x274) addr:0x020eb174
-func_ov028_020eb3e8 kind:function(arm,size=0x26c) addr:0x020eb3e8
-func_ov028_020eb654 kind:function(arm,size=0xc4) addr:0x020eb654
-func_ov028_020eb718 kind:function(arm,size=0x48) addr:0x020eb718
-func_ov028_020eb760 kind:function(arm,size=0x50) addr:0x020eb760
-func_ov028_020eb7b0 kind:function(arm,size=0x3c) addr:0x020eb7b0
-func_ov028_020eb7ec kind:function(arm,size=0x100) addr:0x020eb7ec
-func_ov028_020eb8ec kind:function(arm,size=0x2c) addr:0x020eb8ec
-func_ov028_020eb918 kind:function(arm,size=0x98) addr:0x020eb918
-func_ov028_020eb9b0 kind:function(arm,size=0x2c) addr:0x020eb9b0
-func_ov028_020eb9dc kind:function(arm,size=0x50) addr:0x020eb9dc
-func_ov028_020eba2c kind:function(arm,size=0x58) addr:0x020eba2c
-func_ov028_020eba84 kind:function(arm,size=0x418) addr:0x020eba84
-func_ov028_020ebe9c kind:function(arm,size=0x2d0) addr:0x020ebe9c
-func_ov028_020ec16c kind:function(arm,size=0x28) addr:0x020ec16c
-func_ov028_020ec194 kind:function(arm,size=0x28) addr:0x020ec194
-func_ov028_020ec1bc kind:function(arm,size=0x48) addr:0x020ec1bc
-func_ov028_020ec204 kind:function(arm,size=0x154) addr:0x020ec204
-func_ov028_020ec358 kind:function(arm,size=0x48) addr:0x020ec358
-func_ov028_020ec3a0 kind:function(arm,size=0x84) addr:0x020ec3a0
-func_ov028_020ec424 kind:function(arm,size=0x48) addr:0x020ec424
-func_ov028_020ec46c kind:function(arm,size=0x3c) addr:0x020ec46c
-func_ov028_020ec4a8 kind:function(arm,size=0x50) addr:0x020ec4a8
-func_ov028_020ec4f8 kind:function(arm,size=0x58) addr:0x020ec4f8
-func_ov028_020ec550 kind:function(arm,size=0x40) addr:0x020ec550
-func_ov028_020ec590 kind:function(arm,size=0x1ac) addr:0x020ec590
-func_ov028_020ec73c kind:function(arm,size=0x318) addr:0x020ec73c
-func_ov028_020eca54 kind:function(arm,size=0x19c) addr:0x020eca54
-func_ov028_020ecbf0 kind:function(arm,size=0xac) addr:0x020ecbf0
-func_ov028_020ecc9c kind:function(arm,size=0x6c) addr:0x020ecc9c
-func_ov028_020ecd08 kind:function(arm,size=0x50) addr:0x020ecd08
-data_ov028_020ecd58 kind:data(any) addr:0x020ecd58
-data_ov028_020ecd5c kind:data(any) addr:0x020ecd5c
-data_ov028_020ecdc0 kind:data(any) addr:0x020ecdc0
-data_ov028_020ecdc4 kind:data(any) addr:0x020ecdc4
-data_ov028_020ecef8 kind:data(any) addr:0x020ecef8
+NoiseReport_GetEnemyParams kind:function(arm,size=0x44) addr:0x020e7360
+NoiseReport_GetEnemyTableIndex kind:function(arm,size=0x3c8) addr:0x020e73a4
+NoiseReport_LoadBgLayer kind:function(arm,size=0x2c) addr:0x020e776c
+NoiseReport_LoadBgScreen kind:function(arm,size=0xf0) addr:0x020e7798
+NoiseReport_LoadBgChar kind:function(arm,size=0xe8) addr:0x020e7888
+NoiseReport_LoadBgPalette kind:function(arm,size=0xe0) addr:0x020e7970
+NoiseReport_ApplyBgLayer kind:function(arm,size=0x198) addr:0x020e7a50
+NoiseReport_ReleaseBgLayer kind:function(arm,size=0x98) addr:0x020e7be8
+NoiseReport_GetBlendLayerMask kind:function(arm,size=0x44) addr:0x020e7c80
+NoiseReport_GetDisplayLayerMask kind:function(arm,size=0x44) addr:0x020e7cc4
+NoiseReport_Init kind:function(arm,size=0xb4) addr:0x020e7d08
+NoiseReport_Update kind:function(arm,size=0x144) addr:0x020e7dbc
+NoiseReport_Destroy kind:function(arm,size=0x2c) addr:0x020e7f00
+NoiseReportData_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020e7f2c
+NoiseReportData_InitAnim kind:function(arm,size=0xd8) addr:0x020e7fc8
+NoiseReportData_SetDigits kind:function(arm,size=0xb8) addr:0x020e80a0
+NoiseReportData_IsPointInRect kind:function(arm,size=0x3c) addr:0x020e8158
+NoiseReportData_ChangeAnimation kind:function(arm,size=0x68) addr:0x020e8194
+NoiseReportData_SetAnimation kind:function(arm,size=0x24) addr:0x020e81fc
+NoiseReportData_IsHelpSeen kind:function(arm,size=0x10) addr:0x020e8220
+NoiseReportData_GetRecord kind:function(arm,size=0x10) addr:0x020e8230
+NoiseReportData_IsUnreported kind:function(arm,size=0x38) addr:0x020e8240
+NoiseReportData_LoadRecords kind:function(arm,size=0x58) addr:0x020e8278
+ProcessOverlay_NoiseReport kind:function(arm,size=0x40) addr:0x020e82d0
+NoiseReportSeq_VBlank kind:function(arm,size=0xe8) addr:0x020e8310
+NoiseReportSeq_InitDisplay kind:function(arm,size=0x3fc) addr:0x020e83f8
+NoiseReportSeq_DeregisterVBlank kind:function(arm,size=0x14) addr:0x020e87f4
+NoiseReportSeq_StageFadeIn kind:function(arm,size=0x28) addr:0x020e8808
+NoiseReportSeq_StageMain kind:function(arm,size=0x20) addr:0x020e8830
+NoiseReportSeq_StageFadeOut kind:function(arm,size=0x28) addr:0x020e8850
+NoiseReportSeq_Init kind:function(arm,size=0x158) addr:0x020e8878
+NoiseReportSeq_Update kind:function(arm,size=0x198) addr:0x020e89d0
+NoiseReportSeq_Destroy kind:function(arm,size=0x48) addr:0x020e8b68
+NrepBG_CreateTask kind:function(arm,size=0x3c) addr:0x020e8bb0
+NrepBG_Init kind:function(arm,size=0xa8) addr:0x020e8bec local
+NrepBG_Update kind:function(arm,size=0x68) addr:0x020e8c94 local
+NrepBG_Render kind:function(arm,size=0x28) addr:0x020e8cfc local
+NrepBG_Destroy kind:function(arm,size=0x2c) addr:0x020e8d24 local
+NrepBG_RunTask kind:function(arm,size=0x50) addr:0x020e8d50 local
+NrepFont_CreateTask kind:function(arm,size=0x3c) addr:0x020e8da0
+NrepFont_DrawMessage kind:function(arm,size=0x3c) addr:0x020e8ddc
+NrepFont_DrawNoiseName kind:function(arm,size=0xf4) addr:0x020e8e18
+NrepFont_DrawNoiseNumber kind:function(arm,size=0xd4) addr:0x020e8f0c
+NrepFont_DrawLowestLevel kind:function(arm,size=0xd0) addr:0x020e8fe0
+NrepFont_DrawDefeatCount kind:function(arm,size=0xb0) addr:0x020e90b0
+NrepFont_DrawDescription kind:function(arm,size=0x6c) addr:0x020e9160
+NrepFont_DrawDropName kind:function(arm,size=0x298) addr:0x020e91cc
+NrepFont_FormatPercent kind:function(arm,size=0x118) addr:0x020e9464
+NrepFont_GetDropRate kind:function(arm,size=0xd4) addr:0x020e957c
+NrepFont_DrawDropRatePercent kind:function(arm,size=0xb4) addr:0x020e9650
+NrepFont_DrawDropRateDecimals kind:function(arm,size=0x104) addr:0x020e9704
+NrepFontPage_DrawBestTime kind:function(arm,size=0x19c) addr:0x020e9808 local
+NrepFontPage_DrawHelpTitle kind:function(arm,size=0x78) addr:0x020e99a4 local
+NrepFontPage_DrawHelpPageNumber kind:function(arm,size=0xa4) addr:0x020e9a1c local
+NrepFontPage_DrawHelpText kind:function(arm,size=0x78) addr:0x020e9ac0 local
+NrepFontPage_CheckSelectionChanged kind:function(arm,size=0x2c) addr:0x020e9b38 local
+NrepFontPage_CheckViewChanged kind:function(arm,size=0x68) addr:0x020e9b64 local
+NrepFontPage_ReloadLayer kind:function(arm,size=0x10c) addr:0x020e9bcc local
+NrepFontPage_DrawDetails kind:function(arm,size=0x26c) addr:0x020e9cd8 local
+NrepFontPage_DrawSummary kind:function(arm,size=0x114) addr:0x020e9f44 local
+NrepFontPage_Init kind:function(arm,size=0x104) addr:0x020ea058 local
+NrepFontPage_Update kind:function(arm,size=0x44) addr:0x020ea15c local
+NrepFontPage_Render kind:function(arm,size=0x8) addr:0x020ea1a0 local
+NrepFontPage_Destroy kind:function(arm,size=0x74) addr:0x020ea1a8 local
+NrepFontPage_RunTask kind:function(arm,size=0x50) addr:0x020ea21c
+NrepIcon_CreateTask kind:function(arm,size=0x3c) addr:0x020ea26c
+NrepIcon_GetButtonAtPoint kind:function(arm,size=0xa8) addr:0x020ea2a8 local
+NrepIcon_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020ea350 local
+NrepIcon_Load kind:function(arm,size=0xb0) addr:0x020ea3ec local
+NrepIcon_Init kind:function(arm,size=0x50) addr:0x020ea49c local
+NrepIcon_Update kind:function(arm,size=0x168) addr:0x020ea4ec local
+NrepIcon_Render kind:function(arm,size=0x2c) addr:0x020ea654 local
+NrepIcon_Destroy kind:function(arm,size=0x2c) addr:0x020ea680 local
+NrepIcon_RunTask kind:function(arm,size=0x48) addr:0x020ea6ac local
+NrepInterD_CreateTask kind:function(arm,size=0x3c) addr:0x020ea6f4
+NrepInterD_HandleScrollDrag kind:function(arm,size=0x158) addr:0x020ea730 local
+NrepInterD_SyncPageAndScroll kind:function(arm,size=0xd8) addr:0x020ea888 local
+NrepInterD_DragScrollThumb kind:function(arm,size=0xa0) addr:0x020ea960 local
+NrepInterD_TurnPage kind:function(arm,size=0x90) addr:0x020eaa00 local
+NrepInterD_SelectTab kind:function(arm,size=0x74) addr:0x020eaa90 local
+NrepInterD_TurnHelpPage kind:function(arm,size=0xa0) addr:0x020eab04 local
+NrepInterD_SelectTouchedEntry kind:function(arm,size=0x154) addr:0x020eaba4 local
+NrepInterD_HandleButtons kind:function(arm,size=0x35c) addr:0x020eacf8 local
+NrepInterD_UpdateCursorPos kind:function(arm,size=0x80) addr:0x020eb054 local
+NrepInterD_GetTouchedPart kind:function(arm,size=0xa0) addr:0x020eb0d4 local
+NrepInterD_Init kind:function(arm,size=0x274) addr:0x020eb174 local
+NrepInterD_Update kind:function(arm,size=0x26c) addr:0x020eb3e8 local
+NrepInterD_Render kind:function(arm,size=0xc4) addr:0x020eb654 local
+NrepInterD_Destroy kind:function(arm,size=0x48) addr:0x020eb718 local
+NrepInterD_RunTask kind:function(arm,size=0x50) addr:0x020eb760 local
+NrepInterU_CreateTask kind:function(arm,size=0x3c) addr:0x020eb7b0
+NrepInterU_Init kind:function(arm,size=0x100) addr:0x020eb7ec local
+NrepInterU_Update kind:function(arm,size=0x2c) addr:0x020eb8ec local
+NrepInterU_Render kind:function(arm,size=0x98) addr:0x020eb918 local
+NrepInterU_Destroy kind:function(arm,size=0x2c) addr:0x020eb9b0 local
+NrepInterU_RunTask kind:function(arm,size=0x50) addr:0x020eb9dc local
+NrepPreview_CreateTask kind:function(arm,size=0x58) addr:0x020eba2c
+NrepPreview_LoadStats kind:function(arm,size=0x418) addr:0x020eba84 local
+NrepPreview_UpdateStats kind:function(arm,size=0x2d0) addr:0x020ebe9c local
+NrepPreview_RenderStats kind:function(arm,size=0x28) addr:0x020ec16c local
+NrepPreview_ReleaseStats kind:function(arm,size=0x28) addr:0x020ec194 local
+NrepPreview_HasExtraLayer kind:function(arm,size=0x48) addr:0x020ec1bc local
+NrepPreview_LoadEnemy kind:function(arm,size=0x154) addr:0x020ec204 local
+NrepPreview_Init kind:function(arm,size=0x48) addr:0x020ec358 local
+NrepPreview_Update kind:function(arm,size=0x84) addr:0x020ec3a0 local
+NrepPreview_Render kind:function(arm,size=0x48) addr:0x020ec424 local
+NrepPreview_Destroy kind:function(arm,size=0x3c) addr:0x020ec46c local
+NrepPreview_RunTask kind:function(arm,size=0x50) addr:0x020ec4a8 local
+NrepSeal_CreateTask kind:function(arm,size=0x58) addr:0x020ec4f8
+NrepSeal_GetSlotPos kind:function(arm,size=0x40) addr:0x020ec550 local
+NrepSeal_LoadPage kind:function(arm,size=0x1ac) addr:0x020ec590 local
+NrepSeal_Init kind:function(arm,size=0x318) addr:0x020ec73c local
+NrepSeal_Update kind:function(arm,size=0x19c) addr:0x020eca54 local
+NrepSeal_Render kind:function(arm,size=0xac) addr:0x020ecbf0 local
+NrepSeal_Destroy kind:function(arm,size=0x6c) addr:0x020ecc9c local
+NrepSeal_RunTask kind:function(arm,size=0x50) addr:0x020ecd08 local
+NoiseReport_Group17Overrides kind:data(any) addr:0x020ecd58
+NoiseReport_EnemyGroupStarts kind:data(any) addr:0x020ecdc0
+NoiseReportData_Anim kind:data(any) addr:0x020ecef8 local
 OvlProc_NoiseReport kind:data(any) addr:0x020ecf24
-data_ov028_020ecf30 kind:data(any) addr:0x020ecf30
-data_ov028_020ecf38 kind:data(any) addr:0x020ecf38
-data_ov028_020ecf44 kind:data(any) addr:0x020ecf44
+NrepBG_BinIdentifier kind:data(any) addr:0x020ecf30 local
+Tsk_NrepBG kind:data(any) addr:0x020ecf38 local
+NrepBG_LayerDescs kind:data(any) addr:0x020ecf44 local
 data_ov028_020ecff4 kind:data(any) addr:0x020ecff4
-data_ov028_020ed030 kind:data(any) addr:0x020ed030
-data_ov028_020ed03c kind:data(any) addr:0x020ed03c
-data_ov028_020ed044 kind:data(any) addr:0x020ed044
-data_ov028_020ed04c kind:data(any) addr:0x020ed04c
-data_ov028_020ed060 kind:data(any) addr:0x020ed060
-data_ov028_020ed0a8 kind:data(any) addr:0x020ed0a8
-data_ov028_020ed0b0 kind:data(any) addr:0x020ed0b0
-data_ov028_020ed0b4 kind:data(any) addr:0x020ed0b4
-data_ov028_020ed100 kind:data(any) addr:0x020ed100
-data_ov028_020ed1cc kind:data(any) addr:0x020ed1cc
-data_ov028_020ed1d8 kind:data(any) addr:0x020ed1d8
-data_ov028_020ed1e4 kind:data(any) addr:0x020ed1e4
-data_ov028_020ed1f0 kind:data(any) addr:0x020ed1f0
-data_ov028_020ed1f4 kind:data(any) addr:0x020ed1f4
-data_ov028_020ed204 kind:data(any) addr:0x020ed204
-data_ov028_020ed210 kind:data(any) addr:0x020ed210
-data_ov028_020ed220 kind:data(any) addr:0x020ed220
-data_ov028_020ed24c kind:data(any) addr:0x020ed24c
-data_ov028_020ed254 kind:data(any) addr:0x020ed254
-data_ov028_020ed260 kind:data(any) addr:0x020ed260
-data_ov028_020ed318 kind:data(any) addr:0x020ed318
-Tsk_NrepInterU$880 kind:data(any) addr:0x020ed320
-data_ov028_020ed32c kind:data(any) addr:0x020ed32c
-data_ov028_020ed3a4 kind:data(any) addr:0x020ed3a4
-data_ov028_020ed3ac kind:data(any) addr:0x020ed3ac
-Tsk_NrepPreview$954 kind:data(any) addr:0x020ed3b4
-data_ov028_020ed3c0 kind:data(any) addr:0x020ed3c0
-Tsk_NrepSeal kind:data(any) addr:0x020ed3c8
-data_ov028_020ed3e0 kind:data(any) addr:0x020ed3e0
-data_ov028_020ed3e4 kind:data(any) addr:0x020ed3e4
+Tsk_Font kind:data(any) addr:0x020ed030
+NrepFontPage_BinIdentifierMain kind:data(any) addr:0x020ed03c local
+NrepFontPage_BinIdentifierSub kind:data(any) addr:0x020ed044 local
+@1687 kind:data(any) addr:0x020ed04c local
+NrepFontPage_SummaryItems kind:data(any) addr:0x020ed060 local
+NrepFontPage_LayerDescs kind:data(any) addr:0x020ed0a8 local
+NrepFontPage_DetailItems kind:data(any) addr:0x020ed100 local
+@1469 kind:data(any) addr:0x020ed1f0 local
+NrepIcon_BinIdentifier kind:data(any) addr:0x020ed1f4 local
+@1467 kind:data(any) addr:0x020ed1fc local
+Tsk_NrepIcon kind:data(any) addr:0x020ed204 local
+@1570 kind:data(any) addr:0x020ed210 local
+NrepIcon_Anim kind:data(any) addr:0x020ed220 local
+NrepInterD_BinIdentifier kind:data(any) addr:0x020ed24c local
+Tsk_NrepInterD kind:data(any) addr:0x020ed254 local
+NrepInterD_Parts kind:data(any) addr:0x020ed260 local
+NrepInterU_BinIdentifier kind:data(any) addr:0x020ed318 local
+Tsk_NrepInterU$1437 kind:data(any) addr:0x020ed320 local
+NrepInterU_Parts kind:data(any) addr:0x020ed32c local
+NrepPreview_LayeredNoise kind:data(any) addr:0x020ed3a4 local
+NrepPreview_BinIdentifier kind:data(any) addr:0x020ed3ac local
+Tsk_NrepPreview$1779 kind:data(any) addr:0x020ed3b4 local
+NrepSeal_BinIdentifier kind:data(any) addr:0x020ed3c0 local
+Tsk_NrepSeal kind:data(any) addr:0x020ed3c8 local
+gNoiseReport kind:data(any) addr:0x020ed3e0
+NoiseReportSeq_SequenceName kind:data(any) addr:0x020ed3e4
 data_ov028_020ed3e8 kind:data(any) addr:0x020ed3e8
-data_ov028_020ed3f4 kind:data(any) addr:0x020ed3f4
-data_ov028_020ed400 kind:data(any) addr:0x020ed400
+@1434 kind:data(any) addr:0x020ed3f4 local
+@1433 kind:data(any) addr:0x020ed400 local
 data_ov028_020ed41c kind:data(any) addr:0x020ed41c
-data_ov028_020ed428 kind:data(any) addr:0x020ed428
-data_ov028_020ed448 kind:data(any) addr:0x020ed448
-data_ov028_020ed458 kind:data(any) addr:0x020ed458
-data_ov028_020ed474 kind:data(any) addr:0x020ed474
-data_ov028_020ed484 kind:data(any) addr:0x020ed484
-@881 kind:data(any) addr:0x020ed4a0 local
-data_ov028_020ed4b0 kind:data(any) addr:0x020ed4b0
-data_ov028_020ed4cc kind:data(any) addr:0x020ed4cc
-data_ov028_020ed4dc kind:data(any) addr:0x020ed4dc
-data_ov028_020ed4f4 kind:data(any) addr:0x020ed4f4
-data_ov028_020ed504 kind:data(any) addr:0x020ed504
-data_ov028_020ed520 kind:bss addr:0x020ed520
-data_ov028_020ed524 kind:bss addr:0x020ed524
-data_ov028_020ed526 kind:bss addr:0x020ed526
+@1676 kind:data(any) addr:0x020ed428 local
+@1457 kind:data(any) addr:0x020ed448 local
+@1456 kind:data(any) addr:0x020ed458 local
+@1538 kind:data(any) addr:0x020ed474 local
+@1537 kind:data(any) addr:0x020ed484 local
+@1438 kind:data(any) addr:0x020ed4a0 local
+@1433 kind:data(any) addr:0x020ed4b0 local
+@1780 kind:data(any) addr:0x020ed4cc local
+@1774 kind:data(any) addr:0x020ed4dc local
+@1434 kind:data(any) addr:0x020ed4f4 local
+@1433 kind:data(any) addr:0x020ed504 local
+gNoiseReportRequest kind:bss addr:0x020ed520
+NoiseReportData_Records kind:bss addr:0x020ed524

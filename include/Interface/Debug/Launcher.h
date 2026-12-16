@@ -72,7 +72,7 @@ extern void ProcessOverlay_Tutorial(void* state);
 
 extern void func_ov027_020e9670(void* state);
 
-extern void func_ov028_020e82d0(void* state);
+extern void ProcessOverlay_NoiseReport(void* state);
 
 extern void func_ov029_02082f9c(void* state);
 
@@ -109,8 +109,8 @@ extern void func_ov045_02091034(void* state);
 
 const DebugLauncherOption Options_Horii[2] = {
     // "Feature: Noise Report", "Description: Menu screen noise report"
-    {1, "機能\:ノイズレポート", "説明:メニュー画面のノイズレポート",                  28, func_ov028_020e82d0},
-    {0,                   NULL,                                NULL, OVERLAY_ID_UNLOADED,                NULL},
+    {1, "機能\:ノイズレポート", "説明:メニュー画面のノイズレポート",                  28, ProcessOverlay_NoiseReport},
+    {0,                   NULL,                                NULL, OVERLAY_ID_UNLOADED,                       NULL},
 };
 
 const DebugLauncherOption Options_Suyama[2] = {

@@ -63,7 +63,7 @@ typedef struct {
 typedef struct {
     /* 0x0 */ union {
         struct {
-            u16 unk_0_0  : 7; // Count of unk_1FCC entries that are set
+            u16 unk_0_0  : 7; // Count of noiseRecords entries that are set
             u16 pinCount : 9; // Pins collected
         };
         u16 unk_0;

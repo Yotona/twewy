@@ -2079,7 +2079,7 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
             BtlMgr_CalcBonuses();
             BtlMgr_RecordClearTime(work->encounterId);
             for (i = 0; i < 96; i++) {
-                gSaveData.unk_1FCC[i] = gSaveData.unk_326A[i];
+                gSaveData.noiseRecords[i] = gSaveData.unk_326A[i];
             }
             CriSndMgr_Stop(gSaveData.unk_313C);
 
@@ -2102,7 +2102,7 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
             BtlMgr_CalcBonuses();
             BtlMgr_RecordClearTime(work->encounterId);
             for (i = 0; i < 96; i++) {
-                gSaveData.unk_1FCC[i] = gSaveData.unk_326A[i];
+                gSaveData.noiseRecords[i] = gSaveData.unk_326A[i];
             }
 
             if (isTrueEnd) {
@@ -2303,7 +2303,7 @@ static void BtlMgr_Init(BattleMgrWork* work) {
         s32 i;
 
         for (i = 0; i < 96; i++) {
-            gSaveData.unk_326A[i] = gSaveData.unk_1FCC[i];
+            gSaveData.unk_326A[i] = gSaveData.noiseRecords[i];
         }
 
         gSaveData.battleLevel          = gSaveData.playerStats.currentLevel;

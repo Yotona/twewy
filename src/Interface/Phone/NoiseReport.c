@@ -1,1047 +1,456 @@
 #include "Interface/Phone/NoiseReport.h"
+#include "Battle/Enemy/BtlEnmParam.h"
 #include "Display.h"
-#include "Engine/Core/Memory.h"
-#include "Engine/Core/OamMgr.h"
-#include "Engine/Core/System.h"
-#include "Engine/File/DatMgr.h"
 #include "Engine/IO/EasyFade.h"
-#include "Engine/IO/TouchInput.h"
-#include "Engine/Overlay/OverlayDispatcher.h"
+#include "Engine/IO/Input.h"
 #include "Engine/Overlay/OverlayManager.h"
-#include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Sound/CriSndMgr.h"
-#include "Save/Inventory.h"
-#include "common_data.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Save/Savefile.h"
+#include <nitro/mi/cpumem.h>
 
-s32 func_ov028_020eb9dc(TaskPool* pool, Task* task, void* arg2, s32 arg3);
-s32 func_ov028_020ec4a8(TaskPool* pool, Task* task, void* arg2, s32 arg3);
-s32 func_ov028_020ecd08(TaskPool* pool, Task* task, void* arg2, s32 arg3);
-s32 func_ov028_020eb760(TaskPool* pool, Task* task, void* arg2, s32 arg3);
-s32 func_ov028_020ea6ac(TaskPool* pool, Task* task, void* arg2, s32 arg3);
-s32 func_ov028_020ea21c(TaskPool* pool, Task* task, void* arg2, s32 arg3);
-s32 func_ov028_020e8d50(TaskPool* pool, Task* task, void* arg2, s32 arg3);
+/// Maps noise report indices to BtlEnmParam_Table groups.
+typedef struct {
+    /* 0x0 */ s32 index; // first report index of the group
+    /* 0x4 */ s32 group;
+} NrepGroupRange;        // Size: 0x8
 
-NoiseReport* data_ov028_020ed3e0 = NULL;
+#pragma explicit_zero_data on
+NoiseReport* gNoiseReport = NULL;
+#pragma explicit_zero_data off
 
-s16 data_ov028_020ed3a4[4] = {21, 95, 96, 0};
+NoiseReportStatus* gNoiseReportRequest;
 
-s32 data_ov028_020ed3ac;
-
-extern void ProcessOverlay_MenuTop(void* state);
-extern void func_ov030_020ae92c();
-
-void func_ov028_020e8878(NoiseReportState*);
-void func_ov028_020e89d0(NoiseReportState*);
-void func_ov028_020e8b68(NoiseReportState*);
-
-s16 func_ov028_020e7360(s16) {
-    // Not yet implemented
-}
-
-func_ov028_020e73a4() {
-    // Not yet implemented
-}
-
-void func_ov028_020e776c(int* param_1, s32* param_2) {
-    func_ov028_020e7798(param_1, param_2);
-    func_ov028_020e7888(param_1, param_2);
-    func_ov028_020e7970(param_1, param_2);
-}
-
-func_ov028_020e7798() {
-    // Not yet implemented
-}
-
-func_ov028_020e7888() {
-    // Not yet implemented
-}
-
-func_ov028_020e7970() {
-    // Not yet implemented
-}
-
-func_ov028_020e7a50() {
-    // Not yet implemented
-}
-
-func_ov028_020e7be8(void*) {
-    // Not yet implemented
-}
-
-s32 func_ov028_020e7c80(s32 param_1) {
-    switch (param_1) {
-        case 0:
-            return 1;
-        case 1:
-            return 2;
-        case 2:
-            return 4;
-        case 3:
-            return 8;
-        default:
-            return 0;
-    }
-}
-
-s32 func_ov028_020e7cc4(s32 param_1) {
-    switch (param_1) {
-        case 0:
-            return 1;
-        case 1:
-            return 2;
-        case 2:
-            return 4;
-        case 3:
-            return 8;
-        default:
-            return 0;
-    }
-}
-
-func_ov028_020e7d08(TaskPool* pool, NoiseReport* arg1) {
-    // Not yet implemented
-}
-
-func_ov028_020e7dbc(TaskPool* pool, NoiseReport* arg1) {
-    // Not yet implemented
-}
-
-void func_ov028_020e7f00(TaskPool* pool, NoiseReport* arg1) {
-    CriSndMgr_Stop(ADX_TITLE);
-    DatMgr_ClearSlot(arg1->unk_00);
-    OvlMgr_UnloadOverlay(4);
-    OvlMgr_UnloadOverlay(3);
-}
-
-func_ov028_020e7f2c() {
-    // Not yet implemented
-}
-
-func_ov028_020e7fc8(SpriteAnimation*, s32, s32, s32, s32, s32, s32, s32) {
-    // Not yet implemented
-}
-
-func_ov028_020e80a0(Sprite*, s32, s32, s32, s32) {
-    // Not yet implemented
-}
-
-BOOL func_ov028_020e8158(s32 param_1, s32 param_2, s32 param_3, s32 param_4, s16 param_5, s16 param_6) {
-    if ((((param_1 >= param_3) && (param_1 <= param_3 + param_5)) && (param_2 >= param_4)) && (param_2 <= param_4 + param_6)) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
-func_ov028_020e8194() {
-    // Not yet implemented
-}
-
-func_ov028_020e81fc(Sprite*, s16) {
-    // Not yet implemented
-}
-
-void func_ov028_020e8220(void) {
-    Inventory_IsHelpSeen(2);
-}
-
-func_ov028_020e8230(s16) {
-    // Not yet implemented
-}
-
-func_ov028_020e8240(s16) {
-    // Not yet implemented
-}
-
-func_ov028_020e8278() {
-    // Not yet implemented
-}
-
-const OverlayProcess OvlProc_NoiseReport = {
-    .init = func_ov028_020e8878,
-    .main = func_ov028_020e89d0,
-    .exit = func_ov028_020e8b68,
+static const NrepGroupRange NoiseReport_Group17Overrides[13] = {
+    {66, 17},
+    {67, 18},
+    {66, 19},
+    {66, 20},
+    {68, 21},
+    {69, 23},
+    {69, 22},
+    {70, 24},
+    {71, 25},
+    {72, 26},
+    {73, 27},
+    {74, 28},
+    {75, 29},
 };
 
-void func_ov028_020e82d0(NoiseReportState* state) {
-    s32 stage = MainOvlDisp_GetProcessStage();
-    if (stage == PROCESS_STAGE_EXIT) {
-        func_ov028_020e8b68(state);
-        return;
+static const NrepGroupRange NoiseReport_EnemyGroupStarts[39] = {
+    { 0,  1},
+    { 9,  0},
+    {11,  2},
+    {14,  3},
+    {17,  4},
+    {19,  8},
+    {23, 14},
+    {25, 13},
+    {28, 12},
+    {32,  9},
+    {38, 16},
+    {41, 15},
+    {44,  6},
+    {48, 10},
+    {52, 31},
+    {57,  7},
+    {60,  5},
+    {63, 11},
+    {66, 17},
+    {76, 30},
+    {77, 30},
+    {78, 30},
+    {79, 53},
+    {80, 57},
+    {81, 57},
+    {82, 55},
+    {83, 55},
+    {84, 43},
+    {85, 44},
+    {86, 54},
+    {87, 33},
+    {88, 33},
+    {89, 34},
+    {90, 48},
+    {91, 45},
+    {92, 35},
+    {93, 49},
+    {94, 51},
+    {95, 47},
+};
+
+static void NoiseReport_GetEnemyTableIndex(s16 index, s32* group, s16* variant);
+
+const BattleEnemyParams* NoiseReport_GetEnemyParams(s16 index) {
+    s32 group;
+    s16 variant;
+
+    if (index >= 96) {
+        return NULL;
     }
-    OvlProc_NoiseReport.funcs[stage](state);
+    NoiseReport_GetEnemyTableIndex(index, &group, &variant);
+    return BtlEnmParam_Table[group][variant];
 }
 
-void func_ov028_020e8310(void) {
-    if (SystemStatusFlags.vblank != FALSE) {
-        Display_Commit();
-        DMA_Flush();
-        OamMgr_Commit();
-        DC_PurgeRange(g_PaletteBuffers[DISPLAY_MAIN].bg, 1024);
-        GX_LoadBgPltt(g_PaletteBuffers[DISPLAY_MAIN].bg, 0, 0x200);
-        GX_LoadObjPltt(g_PaletteBuffers[DISPLAY_MAIN].obj, 0, 0x200);
-        DC_PurgeRange(g_PaletteBuffers[DISPLAY_SUB].bg, 1024);
-        GXs_LoadBgPltt(g_PaletteBuffers[DISPLAY_SUB].bg, 0, 0x200);
-        GXs_LoadObjPltt(g_PaletteBuffers[DISPLAY_SUB].obj, 0, 0x200);
-        func_02001b44(2, NULL, &g_PaletteBuffers[DISPLAY_EXTENDED], 0x400);
-    }
-}
-
-// Nonmatching
-void func_ov028_020e83f8(void) {
-    Interrupts_Init();
-    HBlank_Init();
-    GX_Init();
-    func_0202b878();
-    DMA_Init(256);
-    Display_Init();
-    GX_DisableBankForLCDC();
-    GX_SetBankForLCDC(0x1ff);
-    GX_SetBankForTex(1);
-    GX_SetBankForTexPltt(0x40);
-    GX_SetBankForBG(2);
-    GX_SetBankForOBJ(0x10);
-    GX_SetBankForBGExtPltt(0);
-    GX_SetBankForOBJExtPltt(0);
-    GX_SetBankForSubBG(4);
-    GX_SetBankForSubOBJ(8);
-    GX_SetBankForSubBGExtPltt(0);
-    GX_SetBankForSubOBJExtPltt(0);
-    MI_CpuFill(0, 0x06800000, 0xa4000);
-    MI_CpuFill(0, 0x6000000, 0x80000);
-    MI_CpuFill(0, 0x06200000, 0x20000);
-    MI_CpuFill(0, 0x06400000, 0x40000);
-    MI_CpuFill(0, 0x06600000, 0x20000);
-    REG_POWER_CNT &= ~0x8000;
-    Display_CommitSynced();
-
-    g_DisplaySettings.controls[DISPLAY_MAIN].dispMode  = GX_DISPMODE_GRAPHICS;
-    g_DisplaySettings.controls[DISPLAY_MAIN].bgMode    = GX_BGMODE_0;
-    g_DisplaySettings.controls[DISPLAY_MAIN].dimension = GX2D3D_MODE_3D;
-    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX2D3D_MODE_3D);
-
-    Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 1, 1, 0, 0x4);
-    Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 1, 3, 1, 0x10C);
-    Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 5, 1, 0x214);
-
-    g_DisplaySettings.engineState[0].bgSettings[0].priority = 0;
-    g_DisplaySettings.engineState[0].bgSettings[1].priority = 1;
-    g_DisplaySettings.engineState[0].bgSettings[2].priority = 2;
-    g_DisplaySettings.engineState[0].bgSettings[3].priority = 3;
-
-    g_DisplaySettings.engineState[0].bgSettings[0].mosaic = 0;
-    g_DisplaySettings.engineState[0].bgSettings[1].mosaic = 0;
-    g_DisplaySettings.engineState[0].bgSettings[2].mosaic = 0;
-    g_DisplaySettings.engineState[0].bgSettings[3].mosaic = 0;
-
-    g_DisplaySettings.controls[DISPLAY_MAIN].objTileMode = GX_OBJTILEMODE_1D_32K;
-    g_DisplaySettings.controls[DISPLAY_MAIN].objBmpMode  = GX_OBJBMPMODE_1D_128K;
-
-    g_DisplaySettings.controls[DISPLAY_SUB].objTileMode = GX_OBJTILEMODE_1D_128K;
-    g_DisplaySettings.controls[DISPLAY_SUB].objBmpMode  = GX_OBJBMPMODE_1D_128K;
-
-    data_0206aa78 = 0x300010;
-    data_0206aa7c = 0x400040;
-
-    Display_SetMainLayers(LAYER_BG0 | LAYER_BG1 | LAYER_BG2 | LAYER_BG3 | LAYER_OBJ);
-    g_DisplaySettings.controls[DISPLAY_MAIN].brightness = 16;
-    g_DisplaySettings.engineState[0].blendMode          = 1;
-    g_DisplaySettings.engineState[0].blendLayer0        = 1;
-    g_DisplaySettings.engineState[0].blendLayer1        = 62;
-    g_DisplaySettings.engineState[0].blendCoeff0        = 6;
-    g_DisplaySettings.engineState[0].blendCoeff1        = 10;
-    g_DisplaySettings.controls[DISPLAY_SUB].bgMode      = GX_BGMODE_0;
-    GXs_SetGraphicsMode(0);
-
-    Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 1, 1, 0, 0x104);
-    Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 3, 1, 0x20C);
-    Display_InitSubBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 3, 5, 1, 0x314);
-
-    g_DisplaySettings.engineState[1].bgSettings[0].priority = 0;
-    g_DisplaySettings.engineState[1].bgSettings[1].priority = 1;
-    g_DisplaySettings.engineState[1].bgSettings[2].priority = 2;
-    g_DisplaySettings.engineState[1].bgSettings[3].priority = 3;
-    g_DisplaySettings.engineState[1].bgSettings[0].mosaic   = 0;
-    g_DisplaySettings.engineState[1].bgSettings[1].mosaic   = 0;
-    g_DisplaySettings.engineState[1].bgSettings[2].mosaic   = 0;
-    g_DisplaySettings.engineState[1].bgSettings[3].mosaic   = 0;
-
-    g_DisplaySettings.controls[DISPLAY_SUB].objTileMode = GX_OBJTILEMODE_1D_128K;
-    g_DisplaySettings.controls[DISPLAY_SUB].objBmpMode  = GX_OBJBMPMODE_1D_128K;
-    Display_SetSubLayers(LAYER_BG0 | LAYER_BG1 | LAYER_BG2 | LAYER_BG3 | LAYER_OBJ);
-    g_DisplaySettings.controls[DISPLAY_SUB].brightness = 16;
-
-    OamMgr_Init3DSpritePipeline();
-    OamMgr_Swap3DBuffers();
-    OamMgr_Init();
-    OamMgr_InitEngine(0, DISPLAY_EXTENDED);
-    OamMgr_SetAffineCount(&g_OamMgr[DISPLAY_EXTENDED], 0);
-    Interrupts_RegisterVBlankCallback(func_ov028_020e8310, TRUE);
-}
-
-void func_ov028_020e87f4(void) {
-    Interrupts_RegisterVBlankCallback(NULL, TRUE);
-}
-
-void func_ov028_020e8808(void* unused) {
-    EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x1000);
-    if (EasyFade_IsFading() == FALSE) {
-        DebugOvlDisp_Pop();
-    }
-}
-
-void func_ov028_020e8830(void* state) {
-    if (((NoiseReportState*)state)->unk_2164C != 0) {
-        DebugOvlDisp_Pop();
-    }
-}
-
-void func_ov028_020e8850(void* unused) {
-    EasyFade_FadeBothDisplays(FADER_LINEAR, 16, 0x1000);
-    if (EasyFade_IsFading() == FALSE) {
-        DebugOvlDisp_Pop();
-    }
-}
-
-const char* data_ov028_020ed3e4 = "Seq_Nrep()";
-
-void func_ov028_020e8878(NoiseReportState* state) {
-    if (state == NULL) {
-        const char* sequence = data_ov028_020ed3e4;
-        state                = Mem_AllocHeapTail(&gDebugHeap, sizeof(NoiseReportState));
-        Mem_SetSequence(&gDebugHeap, state, sequence);
-        MainOvlDisp_SetCbArg(state);
-    }
-
-    func_ov028_020e83f8();
-
-    state->unk_11580 = ResourceMgr_ReinitManagers(&state->unk_00000);
-    TouchInput_Init();
-    Mem_InitializeHeap(&state->heap, &state->memBlock, 0x10000);
-    EasyTask_InitializePool(&state->taskPool, &state->heap, 512, NULL, NULL);
-    g_PaletteBuffers[DISPLAY_MAIN].bg[0] = 0;
-    g_PaletteBuffers[DISPLAY_SUB].bg[0]  = 0;
-    EasyTask_CreateTask(&state->taskPool, &Task_EasyFade, NULL, 0, NULL, 0);
-    EasyFade_FadeBothDisplays(FADER_SMOOTH, 16, 0x1000);
-    func_ov028_020e7d08(&state->taskPool, &state->unk_21610);
-    DebugOvlDisp_Init();
-    DebugOvlDisp_Push(func_ov028_020e8850, state, 0);
-    DebugOvlDisp_Push(func_ov028_020e8830, state, 0);
-    DebugOvlDisp_Push(func_ov028_020e8808, state, 0);
-    MainOvlDisp_NextProcessStage();
-
-    state->unk_2164C = 0;
-}
-
-void func_ov028_020e89d0(NoiseReportState* state) {
-    TouchInput_Update();
-    OamMgr_Reset3DState();
-    OamMgr_Reset(&g_OamMgr[DISPLAY_MAIN], 0, 0);
-    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0, 0);
-    OamMgr_SetAffineCount(&g_OamMgr[DISPLAY_EXTENDED], 0);
-    OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_MAIN]);
-    OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_SUB]);
-    DebugOvlDisp_Run();
-
-    if (state->unk_2164C == 0) {
-        state->unk_2164C = func_ov028_020e7dbc(&state->taskPool, &state->unk_21610);
-    }
-
-    EasyTask_ProcessPendingTasks(&state->taskPool);
-    EasyTask_UpdateActiveTasks(&state->taskPool);
-
-    BOOL isAtBase = DebugOvlDisp_IsStackAtBase();
-
-    OamMgr_Swap3DBuffers();
-    OamMgr_FlushCommands(&g_OamMgr[DISPLAY_MAIN]);
-    OamMgr_FlushCommands(&g_OamMgr[DISPLAY_SUB]);
-    PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], NULL);
-    PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], NULL);
-    PaletteMgr_Flush(g_PaletteManagers[DISPLAY_EXTENDED], NULL);
-
-    if (isAtBase) {
-        switch (state->unk_2164C) {
-            case 1: {
-                OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_43_ID, ProcessOverlay_MenuTop, NULL, 0);
-            } break;
-
-            case 2: {
-                OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_30_ID, func_ov030_020ae92c, NULL, 0);
-            } break;
-
-            default: {
-                OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_43_ID, ProcessOverlay_MenuTop, NULL, 0);
-            } break;
+static void NoiseReport_GetEnemyTableIndex(s16 index, s32* group, s16* variant) {
+    *group   = 0;
+    *variant = 0;
+    for (s32 i = 38; i >= 0; i--) {
+        if (index >= NoiseReport_EnemyGroupStarts[i].index) {
+            *group   = NoiseReport_EnemyGroupStarts[i].group;
+            *variant = index - NoiseReport_EnemyGroupStarts[i].index;
+            switch (*group) {
+                case 1:
+                    switch (*variant) {
+                        case 5:
+                            *variant = 6;
+                            return;
+                        case 6:
+                            *variant = 7;
+                            return;
+                        case 7:
+                            *variant = 8;
+                            return;
+                        case 8:
+                            *variant = 5;
+                            return;
+                    }
+                    break;
+                case 6:
+                    if (*variant == 2) {
+                        *variant = 3;
+                        return;
+                    }
+                    if (*variant == 3) {
+                        *variant = 2;
+                    }
+                    return;
+                case 8:
+                    if (*variant == 3) {
+                        *variant = 4;
+                    }
+                    return;
+                case 9:
+                    if (*variant == 4) {
+                        *variant = 5;
+                        return;
+                    }
+                    if (*variant == 5) {
+                        *variant = 4;
+                    }
+                    return;
+                case 10:
+                    if (*variant == 2) {
+                        *variant = 3;
+                        return;
+                    }
+                    if (*variant == 3) {
+                        *variant = 2;
+                    }
+                    return;
+                case 11:
+                    if (*variant == 1) {
+                        *variant = 2;
+                        return;
+                    }
+                    if (*variant == 2) {
+                        *variant = 1;
+                    }
+                    return;
+                case 12:
+                    if (*variant == 2) {
+                        *variant = 1;
+                        return;
+                    }
+                    if (*variant == 1) {
+                        *variant = 2;
+                    }
+                    return;
+                case 17:
+                    for (s32 j = 0; j < 13; j++) {
+                        if (index == NoiseReport_Group17Overrides[j].index) {
+                            *group   = NoiseReport_Group17Overrides[j].group;
+                            *variant = 0;
+                            break;
+                        }
+                    }
+                    switch (*group) {
+                        case 17:
+                            *variant = 1;
+                            return;
+                        case 18:
+                            *variant = 1;
+                            return;
+                        case 21:
+#ifdef REGION_USA
+                            *variant = 5;
+#else
+                            *variant = 3;
+#endif
+                            return;
+                        case 23:
+                            *variant = 0;
+                            return;
+                        case 24:
+                            *variant = 1;
+                            return;
+                        case 25:
+                            *variant = 0;
+                            return;
+                        case 26:
+                            *variant = 1;
+                            return;
+                        case 27:
+                            *variant = 1;
+                            return;
+                        case 28:
+                            *variant = 0;
+                            return;
+                        case 29:
+                            *variant = 0;
+                            return;
+                    }
+                    break;
+                case 33:
+                    *variant = index - 87;
+                    break;
+                case 30:
+                    *variant = index - 76;
+                    return;
+                case 53:
+                    *variant = 0;
+                    return;
+                case 57:
+                    *variant = (index == 81) ? 2 : 0;
+                    return;
+                case 55:
+                    *variant = (index == 83) ? 2 : 0;
+                    return;
+                case 44:
+                    *variant = 1;
+                    return;
+                case 43:
+                case 54:
+                    *variant = 0;
+                    return;
+                case 34:
+                case 35:
+                case 48:
+                case 49:
+                case 51:
+                    *variant = 0;
+                    break;
+            }
+            return;
         }
     }
 }
 
-void func_ov028_020e8b68(NoiseReportState* state) {
-    func_ov028_020e7f00(&state->taskPool, &state->unk_21610);
-    EasyTask_DestroyPool(&state->taskPool);
-    ResourceMgr_ReinitManagers(NULL);
-    func_ov028_020e87f4();
-    Mem_Free(&gDebugHeap, state);
-}
-
-void func_ov028_020e8bb0(void) {
-    static const TaskHandle data_ov028_020ecf38 = {"Tsk_NrepBG", func_ov028_020e8d50, 208};
-
-    EasyTask_CreateTask(data_ov028_020ed3e0->pool, &data_ov028_020ecf38, NULL, 0, NULL, 0);
-}
-
-func_ov028_020e8bec(void*, s32) {
-    // Not yet implemented
-}
-
-func_ov028_020e8c94(void*) {
-    // Not yet implemented
-}
-
-func_ov028_020e8cfc(void*) {
-    // Not yet implemented
-}
-
-s32 func_ov028_020e8d24(void* arg0) {
-    for (s32 i = 0; i < 4; i++) {
-        func_ov028_020e7be8(arg0);
-        arg0 += 0x34;
-    }
-    return 1;
-}
-
-s32 func_ov028_020e8d50(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    void* data = task->data;
-    switch (arg3) {
-        case 0:
-            return func_ov028_020e8bec(data, arg2);
-        case 1:
-            return func_ov028_020e8c94(data);
-        case 2:
-            return func_ov028_020e8cfc(data);
-        case 3:
-            return func_ov028_020e8d24(data);
-        default:
-            return 0;
-    }
-}
-
-void func_ov028_020e8da0(void) {
-    static const TaskHandle data_ov028_020ed41c = {"Tsk_Font", func_ov028_020ea21c, 3356};
-
-    EasyTask_CreateTask(data_ov028_020ed3e0->pool, &data_ov028_020ed41c, NULL, 0, NULL, 0);
-}
-
-func_ov028_020e8ddc() {
-    // Not yet implemented
-}
-
-func_ov028_020e8e18() {
-    // Not yet implemented
-}
-
-func_ov028_020e8f0c() {
-    // Not yet implemented
-}
-
-func_ov028_020e8fe0() {
-    // Not yet implemented
-}
-
-func_ov028_020e90b0() {
-    // Not yet implemented
-}
-
-func_ov028_020e9160() {
-    // Not yet implemented
-}
-
-func_ov028_020e91cc() {
-    // Not yet implemented
-}
-
-func_ov028_020e9464() {
-    // Not yet implemented
-}
-
-func_ov028_020e957c() {
-    // Not yet implemented
-}
-
-func_ov028_020e9650() {
-    // Not yet implemented
-}
-
-func_ov028_020e9704() {
-    // Not yet implemented
-}
-
-func_ov028_020e9808() {
-    // Not yet implemented
-}
-
-func_ov028_020e99a4() {
-    // Not yet implemented
-}
-
-func_ov028_020e9a1c() {
-    // Not yet implemented
-}
-
-func_ov028_020e9ac0() {
-    // Not yet implemented
-}
-
-func_ov028_020e9b38(void*) {
-    // Not yet implemented
-}
-
-func_ov028_020e9b64(void*) {
-    // Not yet implemented
-}
-
-func_ov028_020e9bcc() {
-    // Not yet implemented
-}
-
-func_ov028_020e9cd8(void*) {
-    // Not yet implemented
-}
-
-func_ov028_020e9f44(void*) {
-    // Not yet implemented
-}
-
-func_ov028_020ea058(void*, s32) {
-    // Not yet implemented
-}
-
-s32 func_ov028_020ea15c(void* arg0) {
-
-    if (func_ov028_020e9b38(arg0)) {
-        func_ov028_020e9cd8(arg0);
-        func_ov028_020e9f44(arg0);
-    } else {
-        if (func_ov028_020e9b64(arg0) != 0) {
-            func_ov028_020e9cd8(arg0);
-        }
-    }
-    return 1;
-}
-
-s32 func_ov028_020ea1a0(void*) {
-    return 1;
-}
-
-func_ov028_020ea1a8(void*) {
-    // Not yet implemented
-}
-
-s32 func_ov028_020ea21c(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    void* data = task->data;
-    switch (arg3) {
-        case 0:
-            return func_ov028_020ea058(data, arg2);
-        case 1:
-            return func_ov028_020ea15c(data);
-        case 2:
-            return func_ov028_020ea1a0(data);
-        case 3:
-            return func_ov028_020ea1a8(data);
-        default:
-            return 0;
-    }
-}
-
-void func_ov028_020ea26c(void) {
-    static const TaskHandle data_ov028_020ed204 = {"Tsk_NrepIcon", func_ov028_020ea6ac, 132};
-
-    EasyTask_CreateTask(data_ov028_020ed3e0->pool, &data_ov028_020ed204, NULL, 0, NULL, 0);
-}
-
-func_ov028_020ea2a8() {
-    // Not yet implemented
-}
-
-func_ov028_020ea350() {
-    // Not yet implemented
-}
-
-func_ov028_020ea3ec() {
-    // Not yet implemented
-}
-
-func_ov028_020ea49c() {
-    // Not yet implemented
-}
-
-func_ov028_020ea4ec() {
-    // Not yet implemented
-}
-
-func_ov028_020ea654() {
-    // Not yet implemented
-}
-
-func_ov028_020ea680() {
-    // Not yet implemented
-}
-
-s32 func_ov028_020ea6ac(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    // Not yet implemented
-}
-
-void func_ov028_020ea6f4(void) {
-    static const TaskHandle data_ov028_020ed254 = {"Tsk_NrepInterD", func_ov028_020eb760, 856};
-
-    EasyTask_CreateTask(data_ov028_020ed3e0->pool, &data_ov028_020ed254, NULL, 0, NULL, 0);
-}
-
-func_ov028_020ea730() {
-    // Not yet implemented
-}
-
-func_ov028_020ea888() {
-    // Not yet implemented
-}
-
-func_ov028_020ea960() {
-    // Not yet implemented
-}
-
-func_ov028_020eaa00() {
-    // Not yet implemented
-}
-
-func_ov028_020eaa90() {
-    // Not yet implemented
-}
-
-func_ov028_020eab04() {
-    // Not yet implemented
-}
-
-func_ov028_020eaba4() {
-    // Not yet implemented
-}
-
-func_ov028_020eacf8() {
-    // Not yet implemented
-}
-
-func_ov028_020eb054() {
-    // Not yet implemented
-}
-
-func_ov028_020eb0d4() {
-    // Not yet implemented
-}
-
-func_ov028_020eb174(u32* param_1, s32 param_2, s32 param_3, s32 param_4) {
-    // Not yet implemented
-}
-
-func_ov028_020eb3e8(u32* param_1) {
-    // Not yet implemented
-}
-
-func_ov028_020eb654(u32* param_1) {
-    // Not yet implemented
-}
-
-func_ov028_020eb718(u32* param_1) {
-    // Not yet implemented
-}
-
-s32 func_ov028_020eb760(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    u32* puVar1 = task->data;
-    switch (arg3) {
-        case 0:
-            return func_ov028_020eb174(puVar1, arg2, arg2, arg3);
-        case 1:
-            return func_ov028_020eb3e8(puVar1);
-        case 2:
-            return func_ov028_020eb654(puVar1);
-        case 3:
-            return func_ov028_020eb718(puVar1);
-        default:
-            return 0;
-    }
-}
-
-void func_ov028_020eb7b0(void) {
-    static const TaskHandle Tsk_NrepInterU = {"Tsk_NrepInterU", func_ov028_020eb9dc, 964};
-
-    EasyTask_CreateTask(data_ov028_020ed3e0->pool, &Tsk_NrepInterU, NULL, 0, NULL, 0);
-}
-
-func_ov028_020eb7ec(void* param_1, s32 param_2, s32 param_3, s32 param_4) {
-    // Not yet implemented
-}
-
-func_ov028_020eb8ec(Sprite* arg0) {
-    for (s32 i = 0; i < 15; i++) {
-        Sprite_Update(arg0);
-        arg0++;
-    }
-    return 1;
-}
-
-func_ov028_020eb918(void* param_1) {
-    // Not yet implemented
-}
-
-s32 func_ov028_020eb9b0(Sprite* arg0) {
-    for (s32 i = 0; i < 15; i++) {
-        Sprite_Release(arg0);
-        arg0++;
-    }
-    return 1;
-}
-
-s32 func_ov028_020eb9dc(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    void* puVar1 = (void*)task->data;
-    switch (arg3) {
-        case 0:
-            return func_ov028_020eb7ec(puVar1, arg2, arg2, arg3);
-        case 1:
-            return func_ov028_020eb8ec(puVar1);
-        case 2:
-            return func_ov028_020eb918(puVar1);
-        case 3:
-            return func_ov028_020eb9b0(puVar1);
-        default:
-            return 0;
-    }
-}
-
-void func_ov028_020eba2c(s32 arg0) {
-    s32                     stack[1];
-    static const TaskHandle Tsk_NrepPreview = {"Tsk_NrepPreview", func_ov028_020ec4a8, 1992};
-
-    MI_CpuSet(&stack, 0, 4);
-    stack[0] = arg0;
-    EasyTask_CreateTask(data_ov028_020ed3e0->pool, &Tsk_NrepPreview, NULL, 0, NULL, &stack);
-}
-
-func_ov028_020eba84(NrepPreview* arg0, Sprite* arg1, s32* arg2) {
-    // Not yet implemented
-}
-
-void func_ov028_020ebe9c(NrepPreview* arg0) {
-    Sprite* puVar5 = &arg0->unk_084;
-    s16     iVar6  = data_ov028_020ed3e0->unk_16;
-    s32     iVar4  = 29;
-
-    if ((iVar6 >= 0x60) || (arg0->unk_000 == 0)) {
-        func_ov028_020e80a0(&arg0->unk_084, 13, 0, 5, 0);
-        func_ov028_020e80a0(&arg0->unk_1C4, 13, 0, 4, 0);
-        func_ov028_020e80a0(&arg0->unk_2C4, 13, 0, 3, 0);
-        func_ov028_020e80a0(&arg0->unk_3C4, 13, 0, 3, 0);
-        func_ov028_020e80a0(&arg0->unk_4C4, 13, 0, 3, 0);
-        func_ov028_020e80a0(&arg0->unk_584, 13, 0, 5, 0);
-        func_ov028_020e81fc(&arg0->unk_6C4, 0);
-        func_ov028_020e81fc(&arg0->unk_704, 0);
-        func_ov028_020e81fc(&arg0->unk_744, 0);
-        func_ov028_020e81fc(&arg0->unk_784, 0);
-    } else {
-        s32 iVar1 = func_ov028_020e8230(iVar6);
-        iVar6     = func_ov028_020e7360(iVar6);
-
-        s32 iVar2 = 200 - *(s16*)(iVar6 + 0x10);
-        s32 iVar7 = 200 - *(s16*)(iVar6 + 0x12);
-
-        if (iVar2 > 200) {
-            iVar2 = 200;
-        } else if (iVar2 < 0) {
-            iVar2 = 0;
-        }
-
-        if (iVar7 > 200) {
-            iVar7 = 200;
-        } else if (iVar7 < 0) {
-            iVar7 = 0;
-        }
-
-        func_ov028_020e80a0(&arg0->unk_084, 13, (int)*(s16*)(iVar6 + 10), 5, 0);
-        func_ov028_020e80a0(&arg0->unk_1C4, 13, (int)*(s16*)(iVar6 + 0xc), 4, 0);
-        func_ov028_020e80a0(&arg0->unk_2C4, 13, iVar2, 3, 0);
-        func_ov028_020e80a0(&arg0->unk_3C4, 13, (s16)iVar7, 3, 0);
-        func_ov028_020e80a0(&arg0->unk_4C4, 13, (u32) * (u8*)(iVar6 + 7), 3, 0);
-        func_ov028_020e80a0(&arg0->unk_584, 13, (u32) * (u16*)(iVar6 + 8), 5, 0);
-
-        s16 sVar3 = ((*(s8*)(iVar1 + 1) & 8) != 0) ? 0x18 : 0;
-        func_ov028_020e81fc(&arg0->unk_6C4, sVar3);
-
-        sVar3 = ((*(s8*)(iVar1 + 1) & 4) != 0) ? 0x18 : 0;
-        func_ov028_020e81fc(&arg0->unk_704, sVar3);
-
-        sVar3 = ((*(s8*)(iVar1 + 1) & 2) != 0) ? 0x18 : 0;
-        func_ov028_020e81fc(&arg0->unk_744, sVar3);
-
-        sVar3 = ((*(s8*)(iVar1 + 1) & 1) != 0) ? 0x18 : 0;
-        func_ov028_020e81fc(&arg0->unk_784, sVar3);
-    }
-
-    do {
-        Sprite_Update(puVar5);
-        iVar4--;
-        puVar5++;
-    } while (0 < iVar4);
-}
-
-void func_ov028_020ec16c(NrepPreview* arg0) {
-    int     iVar1;
-    Sprite* puVar2;
-
-    puVar2 = &arg0->unk_084;
-    iVar1  = 29;
-    do {
-        Sprite_RenderFrame(puVar2);
-        iVar1--;
-        puVar2++;
-    } while (0 < iVar1);
-}
-
-void func_ov028_020ec194(NrepPreview* arg0) {
-    int     iVar1;
-    Sprite* puVar2;
-
-    puVar2 = &arg0->unk_084;
-    iVar1  = 29;
-    do {
-        Sprite_Release(puVar2);
-        iVar1--;
-        puVar2++;
-    } while (0 < iVar1);
-}
-
-s32 func_ov028_020ec1bc(void) {
-    s32 iVar1 = 0;
-    while (TRUE) {
-        if (data_ov028_020ed3a4[iVar1] == 96) {
-            return 0;
-        }
-        if (data_ov028_020ed3a4[iVar1] == data_ov028_020ed3e0->unk_16) {
-            return 1;
-        }
-
-        iVar1++;
-    }
-    return 1;
-}
-
-void func_ov028_020ec204(NrepPreview* arg0) {
-    SpriteAnimation anim;
-    short           sStack_1e;
-
-    if (arg0->unk_7C4 == data_ov028_020ed3e0->unk_16) {
-        return;
-    }
-
-    arg0->unk_7C4 = data_ov028_020ed3e0->unk_16;
-    if (arg0->unk_004.resourceData != NULL) {
-        Sprite_Release(&arg0->unk_004);
-    }
-    if (arg0->unk_044.resourceData != NULL) {
-        Sprite_Release(&arg0->unk_044);
-    }
-    func_ov028_020e7fc8(&anim, 1, data_ov028_020ed3e0->unk_00, &data_ov028_020ed3ac, 1, 2, 3, 4);
-    sStack_1e = data_ov028_020ed3e0->unk_16 + 1;
-    if (sStack_1e < 0x61) {
-        _Sprite_Load(&arg0->unk_004, &anim);
-        func_ov028_020e81fc(&arg0->unk_004, 1);
-        arg0->unk_004.posX       = 190;
-        arg0->unk_004.posY       = 88;
-        arg0->unk_004.unk_0A.raw = arg0->unk_004.unk_0A.raw & ~0xC00 | 0x800;
-        if (func_ov028_020ec1bc()) {
-            _Sprite_Load(&arg0->unk_044, &anim);
-            func_ov028_020e81fc(&arg0->unk_044, 2);
-            arg0->unk_044.posX       = 190;
-            arg0->unk_044.posY       = 88;
-            arg0->unk_044.unk_0A.raw = arg0->unk_044.unk_0A.raw & ~0xC00 | 0x800;
-        }
-    }
-}
-
-s32 func_ov028_020ec358(NrepPreview* arg0, s32* arg1) {
-    MI_CpuSet(arg0, 0, sizeof(NrepPreview));
-    arg0->unk_7C4 = -1;
-    func_ov028_020eba84(arg0, &arg0->unk_084, arg1);
-    func_ov028_020ec204(arg0);
-    return 1;
-}
-
-s32 func_ov028_020ec3a0(NrepPreview* arg0) {
-    s16 uVar1 = data_ov028_020ed3e0->unk_16;
-    func_ov028_020e8230(uVar1);
-    arg0->unk_000 = func_ov028_020e8240(uVar1) == 0;
-    func_ov028_020ec204(arg0);
-    func_ov028_020ebe9c(arg0);
-    if (arg0->unk_000 != 0) {
-        if (arg0->unk_004.resourceData != NULL) {
-            Sprite_Update(&arg0->unk_004);
-        }
-        if (arg0->unk_044.resourceData != NULL) {
-            Sprite_Update(&arg0->unk_044);
-        }
-    }
-    return 1;
-}
-
-s32 func_ov028_020ec424(NrepPreview* arg0) {
-    func_ov028_020ec16c(arg0);
-    if (arg0->unk_000 != 0) {
-        if (arg0->unk_004.resourceData != NULL) {
-            Sprite_RenderFrame(&arg0->unk_004);
-        }
-        if (arg0->unk_044.resourceData != NULL) {
-            Sprite_RenderFrame(&arg0->unk_044);
-        }
-    }
-    return 1;
-}
-
-s32 func_ov028_020ec46c(NrepPreview* arg0) {
-    func_ov028_020ec194(arg0);
-    if (arg0->unk_004.resourceData != NULL) {
-        Sprite_Release(&arg0->unk_004);
-    }
-    if (arg0->unk_044.resourceData != NULL) {
-        Sprite_Release(&arg0->unk_044);
-    }
-    return 1;
-}
-
-s32 func_ov028_020ec4a8(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    NrepPreview* puVar1 = (NrepPreview*)task->data;
-    switch (arg3) {
-        case 0:
-            return func_ov028_020ec358(puVar1, arg2);
-        case 1:
-            return func_ov028_020ec3a0(puVar1);
-        case 2:
-            return func_ov028_020ec424(puVar1);
-        case 3:
-            return func_ov028_020ec46c(puVar1);
-        default:
-            return 0;
-    }
-}
-
-void func_ov028_020ec4f8(s32 arg0) {
-    s32                     stack[1];
-    static const TaskHandle Tsk_NrepSeal = {"Tsk_NrepSeal", func_ov028_020ecd08, 0x3664};
-
-    MI_CpuSet(&stack, 0, 4);
-    stack[0] = arg0;
-    EasyTask_CreateTask(data_ov028_020ed3e0->pool, &Tsk_NrepSeal, NULL, 0, NULL, &stack);
-}
-
-func_ov028_020ec550() {
-    // Not yet implemented
-}
-
-func_ov028_020ec590(NrepSeal* arg0) {
-    // Not yet implemented
-}
-
-func_ov028_020ec73c(NrepSeal* arg0, s32) {
-    // Not yet implemented
-}
-
-s32 func_ov028_020eca54(NrepSeal* arg0) {
-    func_ov028_020ec590(arg0);
-
-    for (s32 i = 0; i < 24; i++) {
-        s16   iVar3  = (data_ov028_020ed3e0->unk_14 * 8 + (s16)i);
-        char* pcVar2 = (char*)func_ov028_020e8230(iVar3);
-
-        if (func_ov028_020e8240(iVar3) != 0) {
-            arg0->unk_000 = 0;
-        }
-
-        func_ov028_020e81fc(&arg0->unk_044, ((pcVar2[1] & 8) != 0) ? 0xC : 0);
-        func_ov028_020e81fc(&arg0->unk_084, ((pcVar2[1] & 4) != 0) ? 0xC : 0);
-        func_ov028_020e81fc(&arg0->unk_0C4, ((pcVar2[1] & 2) != 0) ? 0xC : 0);
-        func_ov028_020e81fc(&arg0->unk_104, ((pcVar2[1] & 1) != 0) ? 0xC : 0);
-
-        if (*pcVar2 == 0) {
-            func_ov028_020e81fc(&arg0->unk_144, 0);
-            func_ov028_020e81fc(&arg0->unk_184, 0);
-            func_ov028_020e81fc(&arg0->unk_1C4, 0);
-            func_ov028_020e81fc(&arg0->unk_204, 0);
+static void NoiseReport_LoadBgScreen(NrepBgLayer* layer, const NrepBgDesc* desc);
+static void NoiseReport_LoadBgChar(NrepBgLayer* layer, const NrepBgDesc* desc);
+static void NoiseReport_LoadBgPalette(NrepBgLayer* layer, const NrepBgDesc* desc);
+
+void NoiseReport_LoadBgLayer(NrepBgLayer* layer, const NrepBgDesc* desc) {
+    NoiseReport_LoadBgScreen(layer, desc);
+    NoiseReport_LoadBgChar(layer, desc);
+    NoiseReport_LoadBgPalette(layer, desc);
+}
+
+// Nonmatching: register allocation in the screen-base address
+static void NoiseReport_LoadBgScreen(NrepBgLayer* layer, const NrepBgDesc* desc) {
+    if (layer->data == NULL) {
+        if (desc->packIndex <= 0) {
+            layer->data = DatMgr_LoadRawData(1, NULL, 0, desc->binIden);
         } else {
-            func_ov028_020e81fc(&arg0->unk_144, 1);
-            func_ov028_020e80a0(&arg0->unk_184, 2, *pcVar2, 3, 0);
+            layer->data = DatMgr_LoadPackEntry(1, NULL, 0, desc->binIden, desc->packIndex, 0);
         }
-
-        Sprite_Update(&arg0->unk_004);
-        Sprite_Update(&arg0->unk_044);
-        Sprite_Update(&arg0->unk_084);
-        Sprite_Update(&arg0->unk_0C4);
-        Sprite_Update(&arg0->unk_104);
-        Sprite_Update(&arg0->unk_144);
-        Sprite_Update(&arg0->unk_184);
-        Sprite_Update(&arg0->unk_1C4);
-        Sprite_Update(&arg0->unk_204);
-        arg0++;
     }
-
-    return 1;
+    void* screenMap = Data_GetPackEntryData(layer->data, desc->screenIndex);
+    if (layer->screenResource == NULL) {
+        layer->screenResource =
+            BgResMgr_AllocScreen(g_BgResourceManagers[layer->engine], screenMap,
+                                 g_DisplaySettings.engineState[layer->engine].bgSettings[layer->layer].screenBase,
+                                 g_DisplaySettings.engineState[layer->engine].bgSettings[layer->layer].screenSizeText);
+    }
 }
 
-s32 func_ov028_020ecbf0(NrepSeal* arg0) {
-    for (s32 i = 0; i < 24; i++) {
-        if (arg0->unk_000 != 0) {
-            data_0206a890.unk_0C = (data_ov028_020ed3e0->unk_0C != 0) ? 0xF : 0x1F;
-            data_0206a890.unk_0C &= 0x1F;
-            Sprite_RenderFrame(&arg0->unk_004);
-            Sprite_RenderFrame(&arg0->unk_044);
-            Sprite_RenderFrame(&arg0->unk_084);
-            Sprite_RenderFrame(&arg0->unk_0C4);
-            Sprite_RenderFrame(&arg0->unk_104);
-            Sprite_RenderFrame(&arg0->unk_144);
-            Sprite_RenderFrame(&arg0->unk_184);
-            Sprite_RenderFrame(&arg0->unk_1C4);
-            Sprite_RenderFrame(&arg0->unk_204);
+// Nonmatching: scheduling of the char-base and size loads
+static void NoiseReport_LoadBgChar(NrepBgLayer* layer, const NrepBgDesc* desc) {
+    if (layer->data == NULL) {
+        if (desc->packIndex <= 0) {
+            layer->data = DatMgr_LoadRawData(1, NULL, 0, desc->binIden);
+        } else {
+            layer->data = DatMgr_LoadPackEntry(1, NULL, 0, desc->binIden, desc->packIndex, 0);
         }
-        arg0++;
     }
-    return 1;
+    void* charData = Data_GetPackEntryData(layer->data, desc->charIndex);
+    if (layer->charResource == NULL) {
+        s32 charBase        = g_DisplaySettings.engineState[layer->engine].bgSettings[layer->layer].charBase;
+        layer->charResource = BgResMgr_AllocChar32(g_BgResourceManagers[layer->engine], charData, charBase, 0, desc->charSize);
+    }
 }
 
-s32 func_ov028_020ecc9c(NrepSeal* arg0) {
-    for (s32 i = 0; i < 24; i++) {
-        Sprite_Release(&arg0->unk_004);
-        Sprite_Release(&arg0->unk_044);
-        Sprite_Release(&arg0->unk_084);
-        Sprite_Release(&arg0->unk_0C4);
-        Sprite_Release(&arg0->unk_104);
-        Sprite_Release(&arg0->unk_144);
-        Sprite_Release(&arg0->unk_184);
-        Sprite_Release(&arg0->unk_1C4);
-        Sprite_Release(&arg0->unk_204);
-        arg0++;
+// Nonmatching: scheduling of the engine reload before PaletteMgr_Flush
+static void NoiseReport_LoadBgPalette(NrepBgLayer* layer, const NrepBgDesc* desc) {
+    if (layer->data == NULL) {
+        if (desc->packIndex <= 0) {
+            layer->data = DatMgr_LoadRawData(1, NULL, 0, desc->binIden);
+        } else {
+            layer->data = DatMgr_LoadPackEntry(1, NULL, 0, desc->binIden, desc->packIndex, 0);
+        }
     }
-    return 1;
+    void* paletteData = Data_GetPackEntryData(layer->data, desc->paletteIndex);
+    if (layer->paletteResource == NULL) {
+        layer->paletteResource =
+            PaletteMgr_AllocPaletteNoProto(g_PaletteManagers[layer->engine], paletteData, 0, desc->palStart, desc->palCount);
+        PaletteMgr_Flush(g_PaletteManagers[layer->engine], layer->paletteResource);
+    }
 }
 
-s32 func_ov028_020ecd08(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    NrepSeal* seal = (NrepSeal*)task->data;
+static u32 NoiseReport_GetBlendLayerMask(s32 layer);
+static u32 NoiseReport_GetDisplayLayerMask(s32 layer);
 
-    switch (arg3) {
+// Nonmatching: register allocation of the layer-control pointer
+void NoiseReport_ApplyBgLayer(NrepBgLayer* layer) {
+    Display_SetBGOffset(layer->engine, layer->layer, layer->hOffset, layer->vOffset);
+
+    if (layer->visible) {
+        s32                     mask     = NoiseReport_GetDisplayLayerMask(layer->layer);
+        DisplayControlSettings* controls = &g_DisplaySettings.controls[layer->engine];
+        if (mask < 0) {
+            controls->layers = 0x1F;
+        } else {
+            controls->layers |= mask;
+        }
+    } else {
+        s32                     mask     = NoiseReport_GetDisplayLayerMask(layer->layer);
+        DisplayControlSettings* controls = &g_DisplaySettings.controls[layer->engine];
+        if (mask < 0) {
+            controls->layers = 0;
+        } else {
+            controls->layers &= ~mask;
+        }
+    }
+    g_DisplaySettings.engineState[layer->engine].bgSettings[layer->layer].priority = layer->priority;
+
+    if (layer->blendLayer1 != 0) {
+        g_DisplaySettings.engineState[layer->engine].blendMode = 1;
+        Display_SetBlendLayers(layer->engine, NoiseReport_GetBlendLayerMask(layer->layer), layer->blendLayer1);
+        Display_SetBlendCoeffs(layer->engine, layer->blendCoeff0, layer->blendCoeff1);
+    }
+}
+
+void NoiseReport_ReleaseBgLayer(NrepBgLayer* layer) {
+    if (layer->paletteResource != NULL) {
+        PaletteMgr_ReleaseResource(g_PaletteManagers[layer->engine], layer->paletteResource);
+        layer->paletteResource = NULL;
+    }
+    if (layer->screenResource != NULL) {
+        BgResMgr_ReleaseScreen(g_BgResourceManagers[layer->engine], layer->screenResource);
+        layer->screenResource = NULL;
+    }
+    if (layer->charResource != NULL) {
+        BgResMgr_ReleaseChar(g_BgResourceManagers[layer->engine], layer->charResource);
+        layer->charResource = NULL;
+    }
+    if (layer->data != NULL) {
+        DatMgr_ReleaseData(layer->data);
+        layer->data = NULL;
+    }
+}
+
+static u32 NoiseReport_GetBlendLayerMask(s32 layer) {
+    switch (layer) {
         case 0:
-            return func_ov028_020ec73c(seal, arg2);
+            return LAYER_BG0;
         case 1:
-            return func_ov028_020eca54(seal);
+            return LAYER_BG1;
         case 2:
-            return func_ov028_020ecbf0(seal);
+            return LAYER_BG2;
         case 3:
-            return func_ov028_020ecc9c(seal);
+            return LAYER_BG3;
         default:
             return 0;
     }
+}
+
+static u32 NoiseReport_GetDisplayLayerMask(s32 layer) {
+    switch (layer) {
+        case 0:
+            return LAYER_BG0;
+        case 1:
+            return LAYER_BG1;
+        case 2:
+            return LAYER_BG2;
+        case 3:
+            return LAYER_BG3;
+        default:
+            return 0;
+    }
+}
+
+void NoiseReport_Init(TaskPool* pool, NoiseReport* report) {
+    MI_CpuSet(report, 0, sizeof(NoiseReport));
+    gNoiseReport        = report;
+    gNoiseReportRequest = &report->request;
+    OvlMgr_LoadOverlay(3, (u32)&OVERLAY_3_ID);
+    OvlMgr_LoadOverlay(4, (u32)&OVERLAY_31_ID);
+    NoiseReportData_LoadRecords(report);
+    report->pool     = pool;
+    report->dataSlot = DatMgr_AllocateSlot();
+    NrepIcon_CreateTask();
+    NrepBG_CreateTask();
+    NrepInterU_CreateTask();
+    NrepInterD_CreateTask();
+    if (NoiseReportData_IsHelpSeen() == FALSE) {
+        report->inputDelay = 30;
+    }
+    gNoiseReportRequest->helpPage = 1;
+    report->status.helpPage       = 1;
+    CriSndMgr_PlayFile(gSaveData.bgmFile);
+}
+
+BOOL NoiseReport_Update(TaskPool* pool, NoiseReport* report) {
+    TouchCoord touch;
+
+    if (EasyFade_IsFading()) {
+        report->pressedButtons = 0;
+        report->currButtons    = 0;
+        report->touchPressed   = FALSE;
+        report->touch.x        = 0;
+        report->touch.y        = 0;
+    } else if (report->inputDelay > 0) {
+        report->pressedButtons = 0;
+        report->currButtons    = 0;
+        report->touchPressed   = FALSE;
+        report->touch.x        = 0;
+        report->touch.y        = 0;
+        report->inputDelay--;
+        if (report->inputDelay <= 0 && NoiseReportData_IsHelpSeen() == FALSE) {
+            gNoiseReportRequest->helpOpen = 1;
+            gNoiseReportRequest->helpPage = 1;
+            report->status.helpPage       = 1;
+            SndMgr_StartPlayingSE(SEIDX_MENU_MSYSTEM_EXECUTE);
+        }
+    } else {
+        report->pressedButtons = InputStatus.buttonState.pressedButtons;
+        report->currButtons    = InputStatus.buttonState.currButtons;
+        report->touchPressed   = TouchInput_WasTouchPressed();
+        TouchInput_GetCoord(&touch);
+        report->touch = touch;
+    }
+    report->status.exitRequested = gNoiseReportRequest->exitRequested;
+    report->status.helpOpen      = gNoiseReportRequest->helpOpen;
+    report->status.helpPage      = gNoiseReportRequest->helpPage;
+    report->status.tab           = gNoiseReportRequest->tab;
+    report->status.page          = gNoiseReportRequest->page;
+    report->status.selected      = gNoiseReportRequest->selected;
+    return report->status.exitRequested != 0;
+}
+
+void NoiseReport_Destroy(TaskPool* pool, NoiseReport* report) {
+    CriSndMgr_Stop(ADX_TITLE);
+    DatMgr_ClearSlot(report->dataSlot);
+    OvlMgr_UnloadOverlay(4);
+    OvlMgr_UnloadOverlay(3);
 }
