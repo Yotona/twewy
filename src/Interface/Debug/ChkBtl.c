@@ -617,46 +617,46 @@ void func_ov027_020e7a58(ChkBtlBattleState* state) {
     state->common.releasedAction = released;
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
+// Nonmatching: the sub-screen BG0 register address loads after the color-mode store.
 static inline void ChkBtl_ConfigureDisplayAndInput(void) {
-    g_DisplaySettings.controls[0].brightness = 0;
-    g_DisplaySettings.controls[1].brightness = 0;
-    g_DisplaySettings.unk_000                = 0;
+    g_DisplaySettings.controls[DISPLAY_MAIN].brightness = 0;
+    g_DisplaySettings.controls[DISPLAY_SUB].brightness  = 0;
+    g_DisplaySettings.unk_000                           = 0;
     REG_POWER_CNT &= ~0x8000;
-    g_DisplaySettings.controls[0].dispMode  = GX_DISPMODE_GRAPHICS;
-    g_DisplaySettings.controls[0].bgMode    = GX_BGMODE_0;
-    g_DisplaySettings.controls[0].dimension = GX2D3D_MODE_2D;
+    g_DisplaySettings.controls[DISPLAY_MAIN].dispMode  = GX_DISPMODE_GRAPHICS;
+    g_DisplaySettings.controls[DISPLAY_MAIN].bgMode    = GX_BGMODE_0;
+    g_DisplaySettings.controls[DISPLAY_MAIN].dimension = GX2D3D_MODE_2D;
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX2D3D_MODE_2D);
     Display_InitMainBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 1, 0, 4);
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 1, 1, 0, 0x104);
     Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 3, 1, 1, 0x304);
     Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 3, 2, 1, 0x308);
-    g_DisplaySettings.engineState[0].bgSettings[0].priority = 1;
-    g_DisplaySettings.engineState[0].bgSettings[1].priority = 1;
-    g_DisplaySettings.engineState[0].bgSettings[2].priority = 1;
-    g_DisplaySettings.engineState[0].bgSettings[3].priority = 1;
-    g_DisplaySettings.engineState[0].bgSettings[0].mosaic   = 0;
-    g_DisplaySettings.engineState[0].bgSettings[1].mosaic   = 0;
-    g_DisplaySettings.engineState[0].bgSettings[2].mosaic   = 0;
-    g_DisplaySettings.engineState[0].bgSettings[3].mosaic   = 0;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG0].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG1].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG2].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG3].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG0].mosaic   = 0;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG1].mosaic   = 0;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG2].mosaic   = 0;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG3].mosaic   = 0;
     Display_SetMainLayers(LAYER_BG1 | LAYER_BG2);
     // Keep the masked sprite-layer update for the retail instruction match.
     g_DisplaySettings.controls[DISPLAY_MAIN].layers =
         (g_DisplaySettings.controls[DISPLAY_MAIN].layers & ~LAYER_OBJ) | LAYER_OBJ;
-    g_DisplaySettings.controls[1].bgMode = GX_BGMODE_0;
+    g_DisplaySettings.controls[DISPLAY_SUB].bgMode = GX_BGMODE_0;
     GXs_SetGraphicsMode(GX_BGMODE_0);
     Display_InitSubBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 2, 0, 8);
     Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 1, 4, 0, 0x110);
     Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 4, 1, 0x210);
     Display_InitSubBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 3, 4, 1, 0x310);
-    g_DisplaySettings.engineState[1].bgSettings[0].priority = 0;
-    g_DisplaySettings.engineState[1].bgSettings[1].priority = 1;
-    g_DisplaySettings.engineState[1].bgSettings[2].priority = 1;
-    g_DisplaySettings.engineState[1].bgSettings[3].priority = 1;
-    g_DisplaySettings.engineState[1].bgSettings[0].mosaic   = 0;
-    g_DisplaySettings.engineState[1].bgSettings[1].mosaic   = 0;
-    g_DisplaySettings.engineState[1].bgSettings[2].mosaic   = 0;
-    g_DisplaySettings.engineState[1].bgSettings[3].mosaic   = 0;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG0].priority = 0;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG1].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG2].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG0].mosaic   = 0;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG1].mosaic   = 0;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG2].mosaic   = 0;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].mosaic   = 0;
     Display_SetSubLayers(LAYER_BG0);
     // Keep the masked sprite-layer update for the retail instruction match.
     g_DisplaySettings.controls[DISPLAY_SUB].layers = (g_DisplaySettings.controls[DISPLAY_SUB].layers & ~LAYER_OBJ) | LAYER_OBJ;

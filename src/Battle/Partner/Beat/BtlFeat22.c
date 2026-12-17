@@ -405,8 +405,7 @@ s32 func_ov006_020ee3c4(BtlFeat22* feat) {
     return 1;
 }
 
-// Nonmatching: pure register allocation (the retail build keeps one value
-// fewer live, so it fits in r4-r8 instead of needing r9).
+// Nonmatching: the sub-screen BG3 hardware register update materializes the settings differently.
 s32 func_ov006_020ee3cc(BtlFeat22* feat) {
     g_DisplaySettings.controls[0].brightness = 0x10;
     g_DisplaySettings.controls[1].brightness = 0x10;
@@ -447,13 +446,14 @@ s32 func_ov006_020ee3cc(BtlFeat22* feat) {
     Display_InitSubBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_256, 6, 5, 0, 0x4694);
     Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_256, 0, 1, 0, 0x4084);
     Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_256, 2, 3, 1, 0x428C);
-    DisplayBGSettings* bgSub3 = Display_GetBG3Settings(DISPLAY_SUB);
-    bgSub3->screenBase        = 4;
-    bgSub3->screenSizeText    = GX_BG_SIZE_TEXT_256x256;
-    bgSub3->colorMode         = GX_BG_COLORS_256;
-    bgSub3->bgMode            = DISPLAY_BGMODE_TEXT;
-    bgSub3->charBase          = 5;
-    bgSub3->extPlttSlot       = 1;
+    // Preserve the retail order of the sub-screen BG3 settings stores.
+    volatile DisplayBGSettings* bgSub3 = Display_GetBG3Settings(DISPLAY_SUB);
+    bgSub3->bgMode                     = DISPLAY_BGMODE_TEXT;
+    bgSub3->screenSizeText             = GX_BG_SIZE_TEXT_256x256;
+    bgSub3->colorMode                  = GX_BG_COLORS_256;
+    bgSub3->screenBase                 = 4;
+    bgSub3->charBase                   = 5;
+    bgSub3->extPlttSlot                = 1;
     // The preserved priority and mosaic bits are disjoint from the new settings.
     REG_BG3CNT_SUB = (REG_BG3CNT_SUB & 0x43) + 0x494;
 

@@ -38,8 +38,8 @@
 #include "Save/Savefile.h"
 #include "common_data.h"
 #include <nitro/fx.h>
-#include <nitro/g2.h>
 #include <nitro/gx.h>
+#include <nitro/gx/gx_bg.h>
 #include <nitro/mi.h>
 #include <nitro/mi/cpumem.h>
 #include <stddef.h>
@@ -4662,13 +4662,14 @@ static inline void BtlPlayer02_InitSpecialMainBG2(void) {
 }
 
 static inline void BtlPlayer02_InitSpecialSubBG3(void) {
-    DisplayBGSettings* bgSub3 = Display_GetBG3Settings(DISPLAY_SUB);
-    bgSub3->screenBase        = 4;
-    bgSub3->screenSizeText    = GX_BG_SIZE_TEXT_256x256;
-    bgSub3->colorMode         = GX_BG_COLORS_256;
-    bgSub3->bgMode            = DISPLAY_BGMODE_TEXT;
-    bgSub3->charBase          = 5;
-    bgSub3->extPlttSlot       = 1;
+    // Preserve the retail order of the sub-screen BG3 settings stores.
+    volatile DisplayBGSettings* bgSub3 = Display_GetBG3Settings(DISPLAY_SUB);
+    bgSub3->bgMode                     = DISPLAY_BGMODE_TEXT;
+    bgSub3->screenSizeText             = GX_BG_SIZE_TEXT_256x256;
+    bgSub3->colorMode                  = GX_BG_COLORS_256;
+    bgSub3->screenBase                 = 4;
+    bgSub3->charBase                   = 5;
+    bgSub3->extPlttSlot                = 1;
     // The preserved priority and mosaic bits are disjoint from the new settings.
     REG_BG3CNT_SUB = (REG_BG3CNT_SUB & 0x43) + 0x494;
 }

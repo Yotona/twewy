@@ -15,7 +15,7 @@
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
 #include "Engine/Sound/SndMgr.h"
-#include <nitro/g2.h>
+#include <nitro/gx/gx_bg.h>
 #include <nitro/mi/cpumem.h>
 
 extern BinIdentifier Iden_BtlSpecial2_Bito;

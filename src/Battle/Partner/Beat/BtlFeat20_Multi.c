@@ -294,20 +294,20 @@ s32 func_ov006_020ec430(TaskPool* pool, Task* task, void* args) {
     BtlFeat20_Multi*  multi      = task->data;
     BtlFeat20_Screen* mainScreen = &multi->screens[0];
     BtlFeat20_Screen* subScreen  = &multi->screens[1];
-    s32               depth;
+    fx32              lift;
     s32               posX;
     s32               posY;
 
     // The sprite rises as it shrinks. Keep both fixed-point shifts to preserve rounding.
-    depth = (s32)(((FX32_ONE / 2) + (s64)(FX32_ONE - mainScreen->scaleY) * 0x10000) >> FX32_SHIFT);
-    if (mainScreen->sprite.sprite.bits_0_1 == 0) {
-        posX = BtlStage_ToScreenX(0, mainScreen->x);
-        posY = BtlStage_ToScreenY(0, mainScreen->y, mainScreen->z);
+    lift = (fx32)(((FX32_ONE / 2) + (s64)(FX32_ONE - mainScreen->scaleY) * (16 * FX32_ONE)) >> FX32_SHIFT);
+    if (mainScreen->sprite.sprite.bits_0_1 == DISPLAY_MAIN) {
+        posX = BtlStage_ToScreenX(DISPLAY_MAIN, mainScreen->x);
+        posY = BtlStage_ToScreenY(DISPLAY_MAIN, mainScreen->y, mainScreen->z);
     } else {
-        posX = BtlStage_ToScreenX(1, mainScreen->x);
-        posY = BtlStage_ToScreenY(1, mainScreen->y, mainScreen->z);
+        posX = BtlStage_ToScreenX(DISPLAY_SUB, mainScreen->x);
+        posY = BtlStage_ToScreenY(DISPLAY_SUB, mainScreen->y, mainScreen->z);
     }
-    posY = (s16)(posY - (depth >> FX32_SHIFT));
+    posY = (s16)(posY - (lift >> FX32_SHIFT));
 
     BtlSprite_SetPosition(&subScreen->sprite, posX, posY);
     BtlSprite_SetPosition(&mainScreen->sprite, posX, posY);
