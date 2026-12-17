@@ -33,8 +33,7 @@ static const SpriteAnimation TusinSet_itemU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xc00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_itemU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -96,7 +95,7 @@ static SpriteFrameInfo* TusinSet_itemU_GetFrameInfo(Sprite* sprite, s32 arg, s32
 
 static void TusinSet_itemU_Load(TusinSet_itemU* itemU, Sprite* sprites, TusinSet_itemU_Args* args) {
     SpriteAnimation anim         = TusinSet_itemU_Anim;
-    Point           positions[9] = {
+    VtxXY           positions[9] = {
         { 81, 105},
         {110, 105},
         { 81, 134},
@@ -115,8 +114,8 @@ static void TusinSet_itemU_Load(TusinSet_itemU* itemU, Sprite* sprites, TusinSet
     anim.binIden   = &TusinSet_BinIdentifiers[7];
     anim.unk_18    = 0;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x - 11;
-    anim.posY      = positions[args->slot].y + 11;
+    anim.pos.x     = positions[args->slot].x - 11;
+    anim.pos.y     = positions[args->slot].y + 11;
     anim.packIndex = 0;
     anim.animIndex = 58;
     _Sprite_Load(&sprites[0], &anim);
@@ -124,8 +123,8 @@ static void TusinSet_itemU_Load(TusinSet_itemU* itemU, Sprite* sprites, TusinSet
     anim.binIden   = &TusinSet_BinIdentifiers[12];
     anim.unk_18    = 2;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x;
-    anim.posY      = positions[args->slot].y;
+    anim.pos.x     = positions[args->slot].x;
+    anim.pos.y     = positions[args->slot].y;
     anim.packIndex = args->slot + args->bufferIndex * 9 + 1;
     anim.animIndex = 1;
     _Sprite_Load(&sprites[1], &anim);

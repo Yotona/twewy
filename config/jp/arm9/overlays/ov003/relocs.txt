@@ -1199,7 +1199,7 @@ from:0x0208decc kind:load to:0x02072568 add:0x3100 module:main
 from:0x0208ded0 kind:load to:0x02072568 add:0x3000 module:main
 from:0x0208df30 kind:arm_call to:0x02006788 module:main
 from:0x0208df7c kind:load to:0x02072568 add:0x1000 module:main
-from:0x0208df80 kind:load to:0x02075568 module:main
+from:0x0208df80 kind:load to:0x02072568 add:0x3000 module:main
 from:0x0208df84 kind:load to:0x020d7d60 module:overlay(3)
 from:0x0208e074 kind:arm_call to:0x0208deac module:overlay(3)
 from:0x0208e084 kind:arm_call to:0x0208deac module:overlay(3)

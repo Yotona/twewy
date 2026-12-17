@@ -38,8 +38,8 @@ static void Fld_TalkEventDecide_Load(Sprite* sprite, Fld_TalkEventDecide_Args* a
     SpriteAnimation anim = Fld_TalkEventDecide_Anim;
 
     anim.dataType  = args->dataType;
-    anim.posX      = args->posX;
-    anim.posY      = args->posY;
+    anim.pos.x     = args->posX;
+    anim.pos.y     = args->posY;
     anim.animIndex = args->animIndex;
     _Sprite_Load(sprite, &anim);
 }

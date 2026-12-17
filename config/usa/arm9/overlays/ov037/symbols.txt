@@ -35,8 +35,8 @@ OpenEnd_TaskBadge_RunTask kind:function(arm,size=0x48) addr:0x020839ec
 OpenEnd_CreateBadgeTask kind:function(arm,size=0x40) addr:0x02083a34
 
 
-data_ov037_02083a74 kind:data(any) addr:0x02083a74
-data_ov037_02083a7c kind:data(any) addr:0x02083a7c
+OpenEnd_FadeRates kind:data(any) addr:0x02083a74 local
+OpenEnd_FadeBrightness kind:data(any) addr:0x02083a7c local
 OvlProc_OpenEnd kind:data(any) addr:0x02083a84
 screenFunctions kind:data(any) addr:0x02083a90
 OpenEnd_FileList kind:data(any) addr:0x02083aa8
@@ -65,9 +65,9 @@ seq_OpenEnd kind:data(any) addr:0x02083bc0
 @395 kind:data(any) addr:0x02083d7c
 @396 kind:data(any) addr:0x02083d9c
 @397 kind:data(any) addr:0x02083dbc
-@1350 kind:data(any) addr:0x02083ddc local
+@1416 kind:data(any) addr:0x02083ddc local
 
 
 g_OpenEndstate kind:bss addr:0x02083e00
 flag_screenTouched kind:bss addr:0x02083e04
-g_taskPool kind:bss addr:0x02083e08
+g_taskPool kind:bss(size=0x4) addr:0x02083e08

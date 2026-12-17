@@ -32,8 +32,8 @@ static void Result_num_Param_mabs_LoadLabels(Result_num_Param_mabs* numParam, Re
 
     for (s16 i = 0; i < 6; i++) {
         anim->animIndex = frames[i];
-        anim->posX      = positions[i][0];
-        anim->posY      = positions[i][1];
+        anim->pos.x     = positions[i][0];
+        anim->pos.y     = positions[i][1];
         _Sprite_Load(&sprites[i], anim);
     }
 }
@@ -68,8 +68,8 @@ static void Result_num_Param_mabs_LoadTime(Result_num_Param_mabs* numParam, Resu
 
     for (i = 0, posX = 0x8E; i < 5; i++) {
         anim->animIndex = digits[i] + 0x21;
-        anim->posX      = posX;
-        anim->posY      = 0x27;
+        anim->pos.x     = posX;
+        anim->pos.y     = 0x27;
         _Sprite_Load(&sprites[i + 6], anim);
         posX += 7;
     }
@@ -80,26 +80,27 @@ static void Result_num_Param_mabs_LoadRateA(Result_num_Param_mabs* numParam, Res
                                             SpriteAnimation* anim) {
     u16 digits[4];
     u16 posX[4] = {0, 0, 0, 0xA};
+    u16 value;
 
-    u16 value = owner->mabsPinCountMultiplier;
+    value = owner->mabsPinCountMultiplier;
     if (value > 99) {
         value = 99;
     }
 
     digits[0] = 11;
     digits[1] = value / 10;
-    digits[2] = 10;
     digits[3] = value % 10;
+    digits[2] = 10;
 
     anim->animIndex = owner->mabsPinCountRank + 0x1B;
-    anim->posX      = 0x93;
-    anim->posY      = 0x3D;
+    anim->pos.x     = 0x93;
+    anim->pos.y     = 0x3D;
     _Sprite_Load(&sprites[11], anim);
 
     for (s16 i = 0; i < 4; i++) {
         anim->animIndex = digits[i] + 0xF;
-        anim->posX      = posX[i] + 0xBD;
-        anim->posY      = 0x3D;
+        anim->pos.x     = posX[i] + 0xBD;
+        anim->pos.y     = 0x3D;
         _Sprite_Load(&sprites[i + 12], anim);
     }
 }
@@ -109,26 +110,27 @@ static void Result_num_Param_mabs_LoadRateB(Result_num_Param_mabs* numParam, Res
                                             SpriteAnimation* anim) {
     u16 digits[4];
     u16 posX[4] = {0, 0, 0, 0xA};
+    u16 value;
 
-    u16 value = owner->mabsRateBMultiplier;
+    value = owner->mabsRateBMultiplier;
     if (value > 99) {
         value = 99;
     }
 
-    digits[0] = 0xB;
+    digits[0] = 11;
     digits[1] = value / 10;
-    digits[2] = 0xA;
     digits[3] = value % 10;
+    digits[2] = 10;
 
     anim->animIndex = owner->mabsRateBRank + 0x1B;
-    anim->posX      = 0x93;
-    anim->posY      = 0x53;
+    anim->pos.x     = 0x93;
+    anim->pos.y     = 0x53;
     _Sprite_Load(&sprites[16], anim);
 
     for (s16 i = 0; i < 4; i++) {
         anim->animIndex = digits[i] + 0xF;
-        anim->posX      = posX[i] + 0xBD;
-        anim->posY      = 0x53;
+        anim->pos.x     = posX[i] + 0xBD;
+        anim->pos.y     = 0x53;
         _Sprite_Load(&sprites[i + 17], anim);
     }
 }
@@ -163,8 +165,8 @@ static void Result_num_Param_mabs_LoadPoints(Result_num_Param_mabs* numParam, Re
 
     for (i = 0, posX = 0x8E; i < 5; i++) {
         anim->animIndex = digits[i] + 0x21;
-        anim->posX      = posX;
-        anim->posY      = 0x74;
+        anim->pos.x     = posX;
+        anim->pos.y     = 0x74;
         _Sprite_Load(&sprites[i + 21], anim);
         posX += 7;
     }
@@ -214,8 +216,7 @@ static const SpriteAnimation Result_num_Param_mabs_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_num_Param_mabs_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,

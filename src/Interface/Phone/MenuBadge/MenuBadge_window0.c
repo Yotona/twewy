@@ -26,8 +26,7 @@ static const SpriteAnimation MenuBadge_window0_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_window0_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -60,28 +59,28 @@ static void MenuBadge_window0_Load(MenuBadge_window0* window0, Sprite* sprites, 
     }
 
     anim.animIndex = 5;
-    anim.posX      = 0x4B;
-    anim.posY      = 0x75;
+    anim.pos.x     = 0x4B;
+    anim.pos.y     = 0x75;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 7;
-    anim.posX      = 0xB4;
-    anim.posY      = 0x75;
+    anim.pos.x     = 0xB4;
+    anim.pos.y     = 0x75;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 1;
-    anim.posX      = 0xE0;
-    anim.posY      = 0x49;
+    anim.pos.x     = 0xE0;
+    anim.pos.y     = 0x49;
     _Sprite_Load(&sprites[2], &anim);
 
     anim.animIndex = 3;
-    anim.posX      = 0xE0;
-    anim.posY      = 0x5C;
+    anim.pos.x     = 0xE0;
+    anim.pos.y     = 0x5C;
     _Sprite_Load(&sprites[3], &anim);
 
     anim.animIndex = 9;
-    anim.posX      = 0x80;
-    anim.posY      = 0x60;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 0x60;
     _Sprite_Load(&sprites[4], &anim);
 
     if (MenuBadge_IsSlotMastered(owner, owner->dragSrc) == 0) {
@@ -99,38 +98,38 @@ static s32 MenuBadge_window0_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: regswap
 static s32 MenuBadge_window0_Update(TaskPool* pool, Task* task, void* args) {
     MenuBadge_window0* window0 = task->data;
     MenuBadgeObject*   owner   = window0->menuBadge;
+    u16                i;
 
-    for (u16 i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++) {
         if (owner->sellButtonPressed[i] == 1) {
             MenuBadge_SetSpriteFrameFromPack(&window0->sprites[i], i * 2 + 6, 0xC, 0xB);
-            if (owner->pressTimer == 0) {
-                owner->sellButtonPressed[i] = 0;
-            } else {
+            if (owner->pressTimer != 0) {
                 owner->pressTimer--;
+            } else {
+                owner->sellButtonPressed[i] = 0;
             }
         } else {
             MenuBadge_SetSpriteFrameFromPack(&window0->sprites[i], i * 2 + 5, 0xC, 0xB);
         }
     }
 
-    for (u16 i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++) {
         if (owner->sellArrowPressed[i] == 1) {
             MenuBadge_SetSpriteFrameFromPack(&window0->sprites[i + 2], i * 2 + 2, 0xC, 0xB);
-            if (owner->pressTimer == 0) {
-                owner->sellArrowPressed[i] = 0;
-            } else {
+            if (owner->pressTimer != 0) {
                 owner->pressTimer--;
+            } else {
+                owner->sellArrowPressed[i] = 0;
             }
         } else {
             MenuBadge_SetSpriteFrameFromPack(&window0->sprites[i + 2], i * 2 + 1, 0xC, 0xB);
         }
     }
 
-    for (u16 i = 0; i < 5; i++) {
+    for (i = 0; i < 5; i++) {
         Sprite_Update(&window0->sprites[i]);
     }
     return 1;

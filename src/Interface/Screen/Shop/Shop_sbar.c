@@ -33,8 +33,7 @@ static const SpriteAnimation Shop_sbar_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_sbar_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -106,18 +105,18 @@ static void Shop_sbar_Load(Sprite* sprite, Shop_sbar_Args* args) {
     anim.dataType = args->dataType;
 
     anim.animIndex = 45;
-    anim.posX      = 209;
-    anim.posY      = 56;
+    anim.pos.x     = 209;
+    anim.pos.y     = 56;
     _Sprite_Load(&sprite[0], &anim);
 
     anim.animIndex = 43;
-    anim.posX      = 209;
-    anim.posY      = 29;
+    anim.pos.x     = 209;
+    anim.pos.y     = 29;
     _Sprite_Load(&sprite[1], &anim);
 
     anim.animIndex = 44;
-    anim.posX      = 209;
-    anim.posY      = 102;
+    anim.pos.x     = 209;
+    anim.pos.y     = 102;
     _Sprite_Load(&sprite[2], &anim);
 }
 

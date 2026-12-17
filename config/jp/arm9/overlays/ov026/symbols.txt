@@ -3,24 +3,24 @@ Tutorial_InitDisplay kind:function(arm,size=0x184) addr:0x020e793c local
 Tutorial_VBlank kind:function(arm,size=0xd0) addr:0x020e7ac0 local
 Tutorial_RegisterVBlank kind:function(arm,size=0x20) addr:0x020e7b90 local
 Tutorial_UnregisterVBlank kind:function(arm,size=0x18) addr:0x020e7bb0 local
-func_ov026_020e7bc8 kind:function(arm,size=0x94) addr:0x020e7bc8 local
-func_ov026_020e7c5c kind:function(arm,size=0x7c) addr:0x020e7c5c local
+Tutorial_LoadSprite kind:function(arm,size=0x94) addr:0x020e7bc8 local
+Tutorial_GetConfigIndex kind:function(arm,size=0x7c) addr:0x020e7c5c local
 Tutorial_LoadResources kind:function(arm,size=0x368) addr:0x020e7cd8 local
-func_ov026_020e8040 kind:function(arm,size=0x20) addr:0x020e8040 local
-func_ov026_020e8060 kind:function(arm,size=0x14) addr:0x020e8060 local
-func_ov026_020e8074 kind:function(arm,size=0x14) addr:0x020e8074 local
-func_ov026_020e8088 kind:function(arm,size=0x14) addr:0x020e8088 local
-func_ov026_020e809c kind:function(arm,size=0x30) addr:0x020e809c local
-func_ov026_020e80cc kind:function(arm,size=0x70) addr:0x020e80cc local
-func_ov026_020e813c kind:function(arm,size=0x50) addr:0x020e813c local
-func_ov026_020e818c kind:function(arm,size=0x50) addr:0x020e818c local
+Tutorial_Setup kind:function(arm,size=0x20) addr:0x020e8040 local
+Tutorial_UpdateSprite kind:function(arm,size=0x14) addr:0x020e8060 local
+Tutorial_RenderSprite kind:function(arm,size=0x14) addr:0x020e8074 local
+Tutorial_ReleaseSprite kind:function(arm,size=0x14) addr:0x020e8088 local
+Tutorial_StartBattle kind:function(arm,size=0x30) addr:0x020e809c local
+Tutorial_FadeIn kind:function(arm,size=0x70) addr:0x020e80cc local
+Tutorial_FadeOut kind:function(arm,size=0x50) addr:0x020e813c local
+Tutorial_WaitForSelect kind:function(arm,size=0x50) addr:0x020e818c local
 Tutorial_Init kind:function(arm,size=0x140) addr:0x020e81dc local
 Tutorial_Update kind:function(arm,size=0xb4) addr:0x020e831c local
 Tutorial_Destroy kind:function(arm,size=0x68) addr:0x020e83d0 local
 ProcessOverlay_Tutorial kind:function(arm,size=0x40) addr:0x020e8438
-data_ov026_020e8478 kind:data(any) addr:0x020e8478
+Tutorial_BinIden kind:data(any) addr:0x020e8478 local
 OvlProc_Tutorial kind:data(any) addr:0x020e8480
-data_ov026_020e848c kind:data(any) addr:0x020e848c
-data_ov026_020e8500 kind:data(any) addr:0x020e8500
-data_ov026_020e8504 kind:data(any) addr:0x020e8504
-data_ov026_020e8514 kind:data(any) addr:0x020e8514
+Tutorial_Configs kind:data(any) addr:0x020e848c local
+Tutorial_SequenceName kind:data(any) addr:0x020e8500 local
+@2138 kind:data(byte[16]) addr:0x020e8504 local
+@2139 kind:data(byte[25]) addr:0x020e8514 local

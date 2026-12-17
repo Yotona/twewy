@@ -29,8 +29,7 @@ static const SpriteAnimation Shop_itemTotalNum_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_itemTotalNum_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -86,14 +85,14 @@ static void Shop_itemTotalNum_Load(Shop_itemTotalNum* totalNum, Sprite* sprites,
     Shop_itemTotalNum_CalcDigits(totalNum, Inventory_GetOwnedCount(shop->slots[shop->selectedSlot].itemID), digits);
 
     anim.animIndex = 0x0C;
-    anim.posX      = ((3 - totalNum->digitCount) * 4) + 0xEF;
-    anim.posY      = 0x67;
+    anim.pos.x     = ((3 - totalNum->digitCount) * 4) + 0xEF;
+    anim.pos.y     = 0x67;
     _Sprite_Load(&sprites[0], &anim);
 
     for (s32 i = 0, posX = 0xEF; i < 3; i++, posX += 4) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = posX;
-        anim.posY      = 0x67;
+        anim.pos.x     = posX;
+        anim.pos.y     = 0x67;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 }

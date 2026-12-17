@@ -21,7 +21,7 @@ static s32              MenuBadge_bdg_RunTask(TaskPool* pool, Task* task, void* 
 
 static const TaskHandle Tsk_MenuBadge_bdg = {"Tsk_MenuBadge_bdg", MenuBadge_bdg_RunTask, sizeof(MenuBadge_bdg)};
 
-static const SpriteAnimation data_ov043_020c8720 = {
+static const SpriteAnimation MenuBadge_bdg_Anim = {
     .bits_0_1          = 2,
     .dataType          = 0,
     .bit_6             = 0,
@@ -30,8 +30,7 @@ static const SpriteAnimation data_ov043_020c8720 = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_bdg_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -52,16 +51,11 @@ static SpriteFrameInfo* MenuBadge_bdg_GetFrameInfo(Sprite* sprite, s32 arg, s32 
     Sprite_FrameInfoCallbackSorted(sprite, mode, 0x384000);
 }
 
-// Nonmatching: regswaps
 static void MenuBadge_bdg_Load(MenuBadge_bdg* bdg, Sprite* sprite, MenuBadge_bdg_Args* args) {
-    SpriteAnimation anim = data_ov043_020c8720;
+    SpriteAnimation anim = MenuBadge_bdg_Anim;
 
     anim.dataType = args->dataType;
-
-    Point* point = &MenuBadge_SlotPositions[args->slot];
-
-    anim.posX = point->x;
-    anim.posY = point->y;
+    anim.pos      = MenuBadge_SlotPositions[args->slot];
 
     if (args->slot < 16) {
         anim.bits_7_9 = 5;

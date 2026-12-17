@@ -3,6 +3,16 @@
 #include "Save/Inventory.h"
 #include "Util/SysFont.h"
 
+#ifdef REGION_USA
+    #define TEXTSCRU_LINE_LEN   60
+    #define TEXTSCRU_EFFECT_LEN 200
+    #define TEXTSCRU_MARGIN_X   9
+#else
+    #define TEXTSCRU_LINE_LEN   30
+    #define TEXTSCRU_EFFECT_LEN 50
+    #define TEXTSCRU_MARGIN_X   10
+#endif
+
 typedef struct {
     /* 0x000 */ MenuEquipObject* owner;
     /* 0x004 */ SysFont          fonts[10];
@@ -57,7 +67,7 @@ static void MenuEquip_textScrU_DrawItemDesc(MenuEquip_textScrU* textScrU, u16* c
 static void MenuEquip_textScrU_DrawItemEffect(MenuEquip_textScrU* textScrU, u16* charData, u16* map, u16 itemIndex,
                                               u16 category) {
     MenuEquipObject* owner = textScrU->owner;
-    SysCode          buf[200];
+    SysCode          buf[TEXTSCRU_EFFECT_LEN];
 
     if (category == ITEM_CATEGORY_THREAD) {
         u16 msgIndex;
@@ -83,13 +93,12 @@ static void MenuEquip_textScrU_DrawItemEffect(MenuEquip_textScrU* textScrU, u16*
     }
 }
 
-// Nonmatching: register allocation
 static void MenuEquip_textScrU_DrawThreadStats(MenuEquip_textScrU* textScrU, u16* charData, u16* map, u16 itemIndex,
                                                u16 category) {
     MenuEquipObject* owner = textScrU->owner;
-    SysCode          buf[60];
-    SysCode*         label;
+    SysCode          buf[TEXTSCRU_LINE_LEN];
     SysCode*         fmt;
+    SysCode*         label;
     s16              statBonus1 = owner->cursorItem.attackBonus;
     s16              statBonus2 = owner->cursorItem.defenseBonus;
     s16              statBonus3 = owner->cursorItem.healthBonus;
@@ -182,7 +191,7 @@ static void MenuEquip_textScrU_ClearThreadStats(MenuEquip_textScrU* textScrU, u1
 static void MenuEquip_textScrU_DrawThreadValue(MenuEquip_textScrU* textScrU, u16* charData, u16* map, u16 itemIndex,
                                                u16 category) {
     MenuEquipObject* owner = textScrU->owner;
-    SysCode          buf[60];
+    SysCode          buf[TEXTSCRU_LINE_LEN];
     SysCode          fmt[5] = {SYSFONT_CODE_FMT_STR, 0, SYSFONT_CODE_COLOR(12), SYSFONT_CODE_FMT_U32, SYSFONT_CODE_STR_END};
     u16              value  = owner->cursorItem.braveryReq;
     SysCode*         label  = SysFont_GetMsgBuf(&textScrU->fonts[3], SYSMSG_BRAVERY_REQ);
@@ -196,11 +205,11 @@ static void MenuEquip_textScrU_DrawThreadValue(MenuEquip_textScrU* textScrU, u16
 static void MenuEquip_textScrU_DrawThreadAttribute(MenuEquip_textScrU* textScrU, u16* charData, u16* map, u16 itemIndex,
                                                    u16 category) {
     MenuEquipObject* owner = textScrU->owner;
-    SysCode          buf[60];
+    SysCode          buf[TEXTSCRU_LINE_LEN];
     SysCode          fmt[3]         = {SYSFONT_CODE_FMT_STR, SYSFONT_CODE_FMT_STR, SYSFONT_CODE_STR_END};
     u8               attributeIndex = owner->cursorItem.subCategory;
     SysCode*         label          = SysFont_GetMsgBuf(&textScrU->fonts[8], SYSMSG_THREAD_ATTRIBUTE_LABEL);
-    SysCode*         name = SysFont_GetMsgBuf(&textScrU->fonts[8], attributeIndex + SYSMSG_THREAD_ATTRIBUTE_NAMES_START);
+    SysCode* name = SysFont_GetMsgBuf(&textScrU->fonts[8], (s16)(attributeIndex + SYSMSG_THREAD_ATTRIBUTE_NAMES_START));
 
     SysFont_Format(buf, fmt, label, name);
     SysFont_SetHAlign(&textScrU->fonts[8], 0, 149);
@@ -218,7 +227,7 @@ static void MenuEquip_textScrU_DrawFoodLabel(MenuEquip_textScrU* textScrU, u16* 
 
 static void MenuEquip_textScrU_DrawFoodCount(MenuEquip_textScrU* textScrU, u16* charData, u16* map, u16 itemIndex,
                                              u16 category) {
-    SysCode  buf[60];
+    SysCode  buf[TEXTSCRU_LINE_LEN];
     u16      count = textScrU->owner->cursorItem.capacityCost;
     SysCode* fmt;
 
@@ -267,20 +276,21 @@ static void MenuEquip_textScrU_DrawThreadAbility(MenuEquip_textScrU* textScrU, u
     }
 }
 
-// Nonmatching: regswap
+// Nonmatching: register allocation of the font pointer against the char/map pointers
 static void MenuEquip_textScrU_DrawItemPage(MenuEquip_textScrU* textScrU) {
-    MenuEquipObject* owner            = textScrU->owner;
+    MenuEquipObject* owner = textScrU->owner;
+    s32              i;
     s16              positions[10][2] = {
-        {  9,  17},
-        {  9,  41},
-        { 31,  56},
-        {154,  56},
-        { 31,  68},
-        {154,  68},
-        {  9,  97},
-        {  9, 151},
-        { 99,  85},
-        { 99, 139},
+        {TEXTSCRU_MARGIN_X,  17},
+        {TEXTSCRU_MARGIN_X,  41},
+        {               31,  56},
+        {              154,  56},
+        {               31,  68},
+        {              154,  68},
+        {TEXTSCRU_MARGIN_X,  97},
+        {TEXTSCRU_MARGIN_X, 151},
+        {               99,  85},
+        {               99, 139},
     };
 
     u16* charData = owner->resources[0].charData;
@@ -296,7 +306,7 @@ static void MenuEquip_textScrU_DrawItemPage(MenuEquip_textScrU* textScrU) {
         return;
     }
 
-    for (s32 i = 0; i < 10; i++) {
+    for (i = 0; i < 10; i++) {
         SysFont_SetPos(&textScrU->fonts[i], positions[i][0], positions[i][1]);
         SysFont_SetSpacing(&textScrU->fonts[i], TRUE, 0);
     }
@@ -323,6 +333,7 @@ static void MenuEquip_textScrU_DrawItemPage(MenuEquip_textScrU* textScrU) {
 
 static void MenuEquip_textScrU_DrawHelpPage(MenuEquip_textScrU* textScrU) {
     MenuEquipObject* owner = textScrU->owner;
+    SysCode          buf[TEXTSCRU_LINE_LEN];
 
     s16 positions[3][2] = {
         {24, 11},
@@ -346,7 +357,6 @@ static void MenuEquip_textScrU_DrawHelpPage(MenuEquip_textScrU* textScrU) {
     SysFont_DrawCurrentToScreen(&textScrU->fonts[0], map + 2, charData + 2, 0);
 
     SysCode* fmt = SysFont_GetMsgBuf(&textScrU->fonts[1], SYSMSG_DIVIDED_U32S);
-    SysCode  buf[60];
 
     SysFont_Format(buf, fmt, owner->helpPage + 1, 9);
     SysFont_SetHAlign(&textScrU->fonts[1], 2, 220);

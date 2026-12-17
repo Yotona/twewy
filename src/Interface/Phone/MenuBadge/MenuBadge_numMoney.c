@@ -1,8 +1,14 @@
 #include "Interface/Phone/MenuBadge.h"
 
+#ifdef REGION_USA
+    #define NUMMONEY_SPRITE_COUNT 10 // label, 7 digits and two thousands separators
+#else
+    #define NUMMONEY_SPRITE_COUNT 8  // label and 7 digits
+#endif
+
 typedef struct {
-    /* 0x000 */ Sprite           sprites[10];
-    /* 0x280 */ BOOL             visible[10];
+    /* 0x000 */ Sprite           sprites[NUMMONEY_SPRITE_COUNT];
+    /* 0x280 */ BOOL             visible[NUMMONEY_SPRITE_COUNT];
     /* 0x2A8 */ MenuBadgeObject* menuBadge;
     /* 0x2AC */ u8               digitCount;
 } MenuBadge_numMoney; // Size: 0x2B0
@@ -28,8 +34,7 @@ static const SpriteAnimation MenuBadge_numMoney_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_numMoney_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -46,7 +51,7 @@ static const SpriteAnimation MenuBadge_numMoney_Anim = {
     .animIndex         = 1,
 };
 
-static void func_ov043_020957b8(MenuBadge_numMoney* numMoney, u32 money, u32* digits) {
+static void MenuBadge_numMoney_SplitDigits(MenuBadge_numMoney* numMoney, u32 money, u32* digits) {
     digits[0] = money / 1000000;
     u32 value = money % 1000000;
 
@@ -65,7 +70,7 @@ static void func_ov043_020957b8(MenuBadge_numMoney* numMoney, u32 money, u32* di
     digits[5] = value / 10;
     digits[6] = value % 10;
 
-    for (s32 i = 0; i < 10; i++) {
+    for (s32 i = 0; i < NUMMONEY_SPRITE_COUNT; i++) {
         numMoney->visible[i] = TRUE;
     }
 
@@ -78,16 +83,18 @@ static void func_ov043_020957b8(MenuBadge_numMoney* numMoney, u32 money, u32* di
         numMoney->digitCount--;
     }
 
+#ifdef REGION_USA
     if (money < 1000000) {
         numMoney->visible[8] = FALSE;
         if (money < 1000) {
             numMoney->visible[9] = FALSE;
         }
     }
+#endif
 }
 
-// Nonmatching: regswap
-static void func_ov043_02095940(MenuBadge_numMoney* numMoney) {
+static void MenuBadge_numMoney_UpdateFrames(MenuBadge_numMoney* numMoney) {
+    u16              i;
     MenuBadgeObject* owner = numMoney->menuBadge;
 
     s16 labelFrame;
@@ -95,7 +102,7 @@ static void func_ov043_02095940(MenuBadge_numMoney* numMoney) {
     s16 suffixFrame;
 
     u32 digits[7];
-    func_ov043_020957b8(numMoney, owner->money, digits);
+    MenuBadge_numMoney_SplitDigits(numMoney, owner->money, digits);
 
     if (MenuBadge_ClampMoney(owner, owner->moneyCapLevel) == 0) {
         labelFrame  = 0x49;
@@ -109,30 +116,29 @@ static void func_ov043_02095940(MenuBadge_numMoney* numMoney) {
 
     MenuBadge_SetSpriteFrameFromPack(&numMoney->sprites[0], labelFrame, 3, 2);
 
-    for (u16 i = 0; i < 7; i++) {
+    for (i = 0; i < 7; i++) {
         MenuBadge_SetSpriteFrameFromPack(&numMoney->sprites[i + 1], digitBase + digits[i], 3, 2);
     }
 
+#ifdef REGION_USA
     MenuBadge_SetSpriteFrameFromPack(&numMoney->sprites[8], suffixFrame, 3, 2);
     MenuBadge_SetSpriteFrameFromPack(&numMoney->sprites[9], suffixFrame, 3, 2);
+#endif
 }
 
 static SpriteFrameInfo* MenuBadge_numMoney_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching: regswap
 static void MenuBadge_numMoney_Load(MenuBadge_numMoney* numMoney, Sprite* sprites, MenuBadge_numMoney_Args* args) {
+    u16              i;
     MenuBadgeObject* menuBadge = numMoney->menuBadge;
     SpriteAnimation  anim      = MenuBadge_numMoney_Anim;
 
-    Point positions[5] = {
-        {-10,  0},
-        { 10, 16},
-        { 22, 32},
-        { 38, 44},
-        {  5, 27},
-    };
+#ifdef REGION_USA
+    // Label, the 7 digits, then the two thousands separators
+    s16 offsetX[10] = {-10, 0, 10, 16, 22, 32, 38, 44, 5, 27};
+#endif
 
     s16 labelFrame;
     s32 digitBase;
@@ -141,7 +147,7 @@ static void MenuBadge_numMoney_Load(MenuBadge_numMoney* numMoney, Sprite* sprite
     anim.dataType = args->dataType;
 
     u32 digits[7];
-    func_ov043_020957b8(numMoney, args->money, digits);
+    MenuBadge_numMoney_SplitDigits(numMoney, args->money, digits);
 
     if (MenuBadge_ClampMoney(menuBadge, menuBadge->moneyCapLevel) == 0) {
         labelFrame  = 0x49;
@@ -154,26 +160,36 @@ static void MenuBadge_numMoney_Load(MenuBadge_numMoney* numMoney, Sprite* sprite
     }
 
     anim.animIndex = labelFrame;
-    anim.posX      = positions[0].x + 0x25;
-    anim.posY      = 0xB9;
+#ifdef REGION_USA
+    anim.pos.x = offsetX[0] + 37;
+#else
+    anim.pos.x = 22;
+#endif
+    anim.pos.y = 0xB9;
     _Sprite_Load(&sprites[0], &anim);
 
-    for (u16 i = 0; i < 7; i++) {
+    for (i = 0; i < 7; i++) {
         anim.animIndex = digitBase + digits[i];
-        anim.posX      = positions[i].y + 0x25;
-        anim.posY      = 0xB9;
+#ifdef REGION_USA
+        anim.pos.x = offsetX[i + 1] + 37;
+#else
+        anim.pos.x = i * 8 + 30;
+#endif
+        anim.pos.y = 0xB9;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 
+#ifdef REGION_USA
     anim.animIndex = suffixFrame;
-    anim.posX      = positions[4].x + 0x25;
-    anim.posY      = 0xB9;
+    anim.pos.x     = offsetX[8] + 37;
+    anim.pos.y     = 0xB9;
     _Sprite_Load(&sprites[8], &anim);
 
     anim.animIndex = suffixFrame;
-    anim.posX      = positions[4].y + 0x25;
-    anim.posY      = 0xB9;
+    anim.pos.x     = offsetX[9] + 37;
+    anim.pos.y     = 0xB9;
     _Sprite_Load(&sprites[9], &anim);
+#endif
 }
 
 static s32 MenuBadge_numMoney_Init(TaskPool* pool, Task* task, void* args) {
@@ -188,8 +204,8 @@ static s32 MenuBadge_numMoney_Init(TaskPool* pool, Task* task, void* args) {
 static s32 MenuBadge_numMoney_Update(TaskPool* pool, Task* task, void* args) {
     MenuBadge_numMoney* numMoney = task->data;
 
-    func_ov043_02095940(numMoney);
-    for (s32 i = 0; i < 10; i++) {
+    MenuBadge_numMoney_UpdateFrames(numMoney);
+    for (s32 i = 0; i < NUMMONEY_SPRITE_COUNT; i++) {
         Sprite_Update(&numMoney->sprites[i]);
     }
     return 1;
@@ -198,7 +214,7 @@ static s32 MenuBadge_numMoney_Update(TaskPool* pool, Task* task, void* args) {
 static s32 MenuBadge_numMoney_Render(TaskPool* pool, Task* task, void* args) {
     MenuBadge_numMoney* numMoney = task->data;
 
-    for (s32 i = 0; i < 10; i++) {
+    for (s32 i = 0; i < NUMMONEY_SPRITE_COUNT; i++) {
         if (numMoney->visible[i] != 0) {
             Sprite_RenderFrame(&numMoney->sprites[i]);
         }
@@ -209,7 +225,7 @@ static s32 MenuBadge_numMoney_Render(TaskPool* pool, Task* task, void* args) {
 static s32 MenuBadge_numMoney_Release(TaskPool* pool, Task* task, void* args) {
     MenuBadge_numMoney* numMoney = task->data;
 
-    for (s32 i = 0; i < 10; i++) {
+    for (s32 i = 0; i < NUMMONEY_SPRITE_COUNT; i++) {
         Sprite_Release(&numMoney->sprites[i]);
     }
     return 1;

@@ -28,8 +28,7 @@ static const SpriteAnimation Shop_mov_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_mov_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -62,8 +61,8 @@ static void Shop_mov_Load(Shop_mov* mov, Sprite* sprites, Shop_mov_Args* args) {
 
     anim.dataType = args->dataType;
     anim.bits_7_9 = 6;
-    anim.posX     = shop->touchX;
-    anim.posY     = shop->touchY;
+    anim.pos.x    = shop->touchX;
+    anim.pos.y    = shop->touchY;
 
     if (args->category == 0) {
         mov->visible[0] = TRUE;

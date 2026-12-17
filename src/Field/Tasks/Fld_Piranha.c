@@ -42,8 +42,7 @@ static const SpriteAnimation Fld_Piranha_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0,
-    .posX              = 0x0,
-    .posY              = 0x0,
+    .pos               = {0x0, 0x0},
     .frameInfoCallback = Fld_Piranha_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -86,8 +85,8 @@ void Fld_Piranha_Load(Fld_Piranha* obj, Sprite* sprite, Fld_Piranha_Args* args) 
     SpriteAnimation anim = Fld_Piranha_Anim;
 
     anim.dataType  = (u16)args->dataType;
-    anim.posX      = (obj->x - obj->origin->x) >> 12;
-    anim.posY      = (obj->y - obj->origin->y) >> 12;
+    anim.pos.x     = (obj->x - obj->origin->x) >> 12;
+    anim.pos.y     = (obj->y - obj->origin->y) >> 12;
     obj->angle     = Fld_Piranha_GetAngleToPlayer(obj);
     anim.animIndex = Fld_Piranha_AngleToAnim(obj->angle);
     if (obj->index < 21) {

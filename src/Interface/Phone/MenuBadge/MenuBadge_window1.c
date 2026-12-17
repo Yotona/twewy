@@ -26,8 +26,7 @@ static const SpriteAnimation MenuBadge_window1_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_window1_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -58,32 +57,32 @@ static void MenuBadge_window1_Load(MenuBadge_window1* window1, Sprite* sprites, 
     }
 
     anim.animIndex = 1;
-    anim.posX      = 0x3A;
-    anim.posY      = 0x46;
+    anim.pos.x     = 0x3A;
+    anim.pos.y     = 0x46;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 3;
-    anim.posX      = 0x3A;
-    anim.posY      = 0x5D;
+    anim.pos.x     = 0x3A;
+    anim.pos.y     = 0x5D;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 5;
-    anim.posX      = 0x3A;
-    anim.posY      = 0x7A;
+    anim.pos.x     = 0x3A;
+    anim.pos.y     = 0x7A;
     _Sprite_Load(&sprites[2], &anim);
 
     anim.animIndex = 0xD;
-    anim.posX      = 0xD0;
-    anim.posY      = 0x8D;
+    anim.pos.x     = 0xD0;
+    anim.pos.y     = 0x8D;
     _Sprite_Load(&sprites[3], &anim);
 
     anim.animIndex = 0xF;
-    anim.posX      = 0x80;
-    anim.posY      = 0x60;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 0x60;
     _Sprite_Load(&sprites[4], &anim);
 }
 
-static s16 func_ov043_020963ec(MenuBadgeObject* owner, u16 index, s32 sel) {
+static s16 MenuBadge_window1_GetButtonFrame(MenuBadgeObject* owner, u16 index, s32 sel) {
     if (index == 3) {
         return sel + 0xD;
     }
@@ -99,21 +98,20 @@ static s32 MenuBadge_window1_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: regswap
 static s32 MenuBadge_window1_Update(TaskPool* pool, Task* task, void* args) {
     MenuBadge_window1* window1 = task->data;
     MenuBadgeObject*   owner   = window1->menuBadge;
 
     for (u16 i = 0; i < 4; i++) {
         if (owner->arrangeButtonPressed[i] == 1) {
-            MenuBadge_SetSpriteFrameFromPack(&window1->sprites[i], func_ov043_020963ec(owner, i, 1), 9, 8);
-            if (owner->pressTimer == 0) {
-                owner->arrangeButtonPressed[i] = 0;
+            MenuBadge_SetSpriteFrameFromPack(&window1->sprites[i], MenuBadge_window1_GetButtonFrame(owner, i, 1), 9, 8);
+            if (owner->pressTimer != 0) {
+                owner->pressTimer--;
             } else {
-                owner->pressTimer -= 1;
+                owner->arrangeButtonPressed[i] = 0;
             }
         } else {
-            MenuBadge_SetSpriteFrameFromPack(&window1->sprites[i], func_ov043_020963ec(owner, i, 0), 9, 8);
+            MenuBadge_SetSpriteFrameFromPack(&window1->sprites[i], MenuBadge_window1_GetButtonFrame(owner, i, 0), 9, 8);
         }
     }
 

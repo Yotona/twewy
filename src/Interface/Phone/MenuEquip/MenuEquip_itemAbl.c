@@ -29,12 +29,11 @@ static const SpriteAnimation MenuEquip_itemAbl_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_itemAbl_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 4,
@@ -65,8 +64,8 @@ static void MenuEquip_itemAbl_Load(MenuEquip_itemAbl* itemAbl, Sprite* sprite, M
     }
 
     anim.animIndex = 0x39;
-    anim.posX      = data_ov043_020c96f0[args->index].x - 0xB;
-    anim.posY      = data_ov043_020c96f0[args->index].y + 0xB;
+    anim.pos.x     = MenuEquip_SlotPositions[args->index].x - 0xB;
+    anim.pos.y     = MenuEquip_SlotPositions[args->index].y + 0xB;
     _Sprite_Load(sprite, &anim);
 }
 

@@ -29,8 +29,7 @@ static const SpriteAnimation MenuBadge_bdgU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_bdgU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -95,8 +94,8 @@ static void MenuBadge_bdgU_Load(MenuBadge_bdgU* bdgU, Sprite* sprite, MenuBadge_
     SpriteAnimation  anim      = MenuBadge_bdgU_Anim;
 
     anim.dataType  = args->dataType;
-    anim.posX      = 0xEA;
-    anim.posY      = 0x1C;
+    anim.pos.x     = 0xEA;
+    anim.pos.y     = 0x1C;
     anim.packIndex = args->vramPage + 1;
 
     _Sprite_Load(sprite, &anim);

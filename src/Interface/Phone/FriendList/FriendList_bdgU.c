@@ -32,8 +32,7 @@ static const SpriteAnimation FriendList_bdgU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xc00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_bdgU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -95,7 +94,7 @@ static SpriteFrameInfo* FriendList_bdgU_GetFrameInfo(Sprite* sprite, s32 arg, s3
 
 static void FriendList_bdgU_Load(FriendList_bdgU* bdgU, Sprite* sprites, FriendList_bdgU_Args* args) {
     SpriteAnimation anim         = FriendList_bdgU_Anim;
-    Point           positions[6] = {
+    VtxXY           positions[6] = {
         { 61, 165},
         { 95, 165},
         {129, 165},
@@ -109,8 +108,8 @@ static void FriendList_bdgU_Load(FriendList_bdgU* bdgU, Sprite* sprites, FriendL
     anim.binIden   = &FriendList_BinIdentifiers[7];
     anim.unk_18    = 0;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x - 9;
-    anim.posY      = positions[args->slot].y - 7;
+    anim.pos.x     = positions[args->slot].x - 9;
+    anim.pos.y     = positions[args->slot].y - 7;
     anim.packIndex = 0;
     anim.animIndex = args->slot + 36;
     _Sprite_Load(&sprites[0], &anim);
@@ -118,8 +117,8 @@ static void FriendList_bdgU_Load(FriendList_bdgU* bdgU, Sprite* sprites, FriendL
     anim.binIden   = &FriendList_BinIdentifiers[7];
     anim.unk_18    = 0;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x + 9;
-    anim.posY      = positions[args->slot].y - 7;
+    anim.pos.x     = positions[args->slot].x + 9;
+    anim.pos.y     = positions[args->slot].y - 7;
     anim.packIndex = 0;
     anim.animIndex = 43;
     _Sprite_Load(&sprites[1], &anim);
@@ -127,8 +126,8 @@ static void FriendList_bdgU_Load(FriendList_bdgU* bdgU, Sprite* sprites, FriendL
     anim.binIden   = &FriendList_BinIdentifiers[7];
     anim.unk_18    = 0;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x - 10;
-    anim.posY      = positions[args->slot].y + 21;
+    anim.pos.x     = positions[args->slot].x - 10;
+    anim.pos.y     = positions[args->slot].y + 21;
     anim.packIndex = 0;
     anim.animIndex = 32;
     _Sprite_Load(&sprites[2], &anim);
@@ -136,8 +135,8 @@ static void FriendList_bdgU_Load(FriendList_bdgU* bdgU, Sprite* sprites, FriendL
     anim.binIden   = &FriendList_BinIdentifiers[12];
     anim.unk_18    = 2;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x;
-    anim.posY      = positions[args->slot].y;
+    anim.pos.x     = positions[args->slot].x;
+    anim.pos.y     = positions[args->slot].y;
     anim.packIndex = args->bufferIndex * 6 + args->slot + 1;
     anim.animIndex = 1;
     _Sprite_Load(&sprites[3], &anim);

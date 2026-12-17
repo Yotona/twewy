@@ -30,8 +30,7 @@ static const SpriteAnimation MenuBadge_bdgSC_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_bdgSC_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -56,8 +55,8 @@ static void MenuBadge_bdgSC_Load(MenuBadge_bdgSC* bdgSC, Sprite* sprite, MenuBad
     SpriteAnimation anim = MenuBadge_bdgSC_Anim;
 
     anim.dataType = args->dataType;
-    anim.posX     = MenuBadge_SlotPositions[args->slot].x + 9;
-    anim.posY     = MenuBadge_SlotPositions[args->slot].y - 9;
+    anim.pos.x    = MenuBadge_SlotPositions[args->slot].x + 9;
+    anim.pos.y    = MenuBadge_SlotPositions[args->slot].y - 9;
     anim.bits_7_9 = 6;
 
     if (args->slot >= args->slotCount || args->pinId == 0xFFFF) {

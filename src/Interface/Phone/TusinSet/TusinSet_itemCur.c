@@ -25,8 +25,7 @@ static const SpriteAnimation TusinSet_itemCur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_itemCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -52,12 +51,7 @@ static void TusinSet_itemCur_Load(TusinSet_itemCur* itemCur, TusinSet_itemCur_Ar
 
     anim.dataType  = args->dataType;
     anim.animIndex = 21;
-    {
-        const u16* pos = (const u16*)&TusinSet_SlotPositions[0];
-
-        anim.posX = pos[0];
-        anim.posY = pos[1];
-    }
+    anim.pos       = TusinSet_SlotPositions[0];
     _Sprite_Load(&itemCur->sprite, &anim);
 }
 

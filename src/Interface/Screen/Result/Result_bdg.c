@@ -25,8 +25,7 @@ static const SpriteAnimation Result_bdg_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_bdg_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -54,8 +53,8 @@ static void Result_bdg_Load(Result_bdg* bdg, Sprite* sprite, Result_bdg_Args* ar
     s16             posX[6] = {0x2C, 0x4E, 0x70, 0x92, 0xB4, 0xD6};
 
     anim.dataType = args->dataType;
-    anim.posX     = posX[args->index];
-    anim.posY     = 0xA5;
+    anim.pos.x    = posX[args->index];
+    anim.pos.y    = 0xA5;
     anim.bits_7_9 = 5;
 
     if (args->graphicIndex == 0xFFFF) {

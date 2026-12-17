@@ -7,7 +7,7 @@
 /////////////////////////////////////////////////////////////
 // src/Debug/Takami/TakTest.c
 /////////////////////////////////////////////////////////////
-func_ov043_020824a0 kind:function(arm,size=0x4) addr:0x020824a0
+TakTest_InitStub kind:function(arm,size=0x4) addr:0x020824a0
 TakTest_UpdateTaskPool kind:function(arm,size=0x14) addr:0x020824a4
 TakTest_DestroyTaskPool kind:function(arm,size=0x14) addr:0x020824b8
 TakTest_Init kind:function(arm,size=0x120) addr:0x020824cc
@@ -91,13 +91,13 @@ MenuTop_ReleaseBackgrounds kind:function(arm,size=0x6c) addr:0x0208583c
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_select.c
 /////////////////////////////////////////////////////////////
-MenuTop_select_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020858a8
-MenuTop_select_Load kind:function(arm,size=0x150) addr:0x02085944
-MenuTop_select_Init kind:function(arm,size=0x28) addr:0x02085a94
-MenuTop_select_Update kind:function(arm,size=0x14) addr:0x02085abc
-MenuTop_select_Render kind:function(arm,size=0x14) addr:0x02085ad0
-MenuTop_select_Destroy kind:function(arm,size=0x14) addr:0x02085ae4
-MenuTop_select_RunTask kind:function(arm,size=0x48) addr:0x02085af8
+MenuTop_select_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020858a8 local
+MenuTop_select_Load kind:function(arm,size=0x150) addr:0x02085944 local
+MenuTop_select_Init kind:function(arm,size=0x28) addr:0x02085a94 local
+MenuTop_select_Update kind:function(arm,size=0x14) addr:0x02085abc local
+MenuTop_select_Render kind:function(arm,size=0x14) addr:0x02085ad0 local
+MenuTop_select_Destroy kind:function(arm,size=0x14) addr:0x02085ae4 local
+MenuTop_select_RunTask kind:function(arm,size=0x48) addr:0x02085af8 local
 MenuTop_select_CreateTask kind:function(arm,size=0x38) addr:0x02085b40
 
 /////////////////////////////////////////////////////////////
@@ -167,13 +167,13 @@ MenuTop_nameD_CreateTask kind:function(arm,size=0x34) addr:0x02086f38
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_nameU.c
 /////////////////////////////////////////////////////////////
-MenuTop_nameU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x02086f6c
-MenuTop_nameU_Load kind:function(arm,size=0x114) addr:0x02087008
-MenuTop_nameU_Init kind:function(arm,size=0x28) addr:0x0208711c
-MenuTop_nameU_Update kind:function(arm,size=0x34) addr:0x02087144
-MenuTop_nameU_Render kind:function(arm,size=0x34) addr:0x02087178
-MenuTop_nameU_Destroy kind:function(arm,size=0x34) addr:0x020871ac
-MenuTop_nameU_RunTask kind:function(arm,size=0x48) addr:0x020871e0
+MenuTop_nameU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x02086f6c local
+MenuTop_nameU_Load kind:function(arm,size=0x114) addr:0x02087008 local
+MenuTop_nameU_Init kind:function(arm,size=0x28) addr:0x0208711c local
+MenuTop_nameU_Update kind:function(arm,size=0x34) addr:0x02087144 local
+MenuTop_nameU_Render kind:function(arm,size=0x34) addr:0x02087178 local
+MenuTop_nameU_Destroy kind:function(arm,size=0x34) addr:0x020871ac local
+MenuTop_nameU_RunTask kind:function(arm,size=0x48) addr:0x020871e0 local
 MenuTop_nameU_CreateTask kind:function(arm,size=0x34) addr:0x02087228
 
 /////////////////////////////////////////////////////////////
@@ -267,14 +267,14 @@ MenuTop_drawPtrAI_CreateTask kind:function(arm,size=0x3c) addr:0x02088dc8
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_selDiff.c
 /////////////////////////////////////////////////////////////
-MenuTop_selDiff_GetRowY kind:function(arm,size=0x44) addr:0x02088e04
-MenuTop_selDiff_GetFrameInfo kind:function(arm,size=0x9c) addr:0x02088e48
-MenuTop_selDiff_Load kind:function(arm,size=0x148) addr:0x02088ee4
-MenuTop_selDiff_Init kind:function(arm,size=0x3c) addr:0x0208902c
-MenuTop_selDiff_Update kind:function(arm,size=0x21c) addr:0x02089068
-MenuTop_selDiff_Render kind:function(arm,size=0x40) addr:0x02089284
-MenuTop_selDiff_Destroy kind:function(arm,size=0x2c) addr:0x020892c4
-MenuTop_selDiff_RunTask kind:function(arm,size=0x48) addr:0x020892f0
+MenuTop_selDiff_GetRowY kind:function(arm,size=0x44) addr:0x02088e04 local
+MenuTop_selDiff_GetFrameInfo kind:function(arm,size=0x9c) addr:0x02088e48 local
+MenuTop_selDiff_Load kind:function(arm,size=0x148) addr:0x02088ee4 local
+MenuTop_selDiff_Init kind:function(arm,size=0x3c) addr:0x0208902c local
+MenuTop_selDiff_Update kind:function(arm,size=0x21c) addr:0x02089068 local
+MenuTop_selDiff_Render kind:function(arm,size=0x40) addr:0x02089284 local
+MenuTop_selDiff_Destroy kind:function(arm,size=0x2c) addr:0x020892c4 local
+MenuTop_selDiff_RunTask kind:function(arm,size=0x48) addr:0x020892f0 local
 MenuTop_selDiff_CreateTask kind:function(arm,size=0x3c) addr:0x02089338
 
 /////////////////////////////////////////////////////////////
@@ -439,7 +439,7 @@ MenuBadge_RefreshBadgeInfo kind:function(arm,size=0x8c) addr:0x0208ce58
 MenuBadge_SwitchDeck kind:function(arm,size=0x94) addr:0x0208cee4
 MenuBadge_RefreshList kind:function(arm,size=0xd8) addr:0x0208cf78
 MenuBadge_SwitchList kind:function(arm,size=0x144) addr:0x0208d050
-func_ov043_0208d194 kind:function(arm,size=0xb4) addr:0x0208d194
+MenuBadge_ToggleCursorSlotMode kind:function(arm,size=0xb4) addr:0x0208d194
 MenuBadge_DestroyDragTasks kind:function(arm,size=0x64) addr:0x0208d248
 MenuBadge_UpdateCursorBadge kind:function(arm,size=0xc8) addr:0x0208d2ac
 MenuBadge_UpdateButtonInput kind:function(arm,size=0x560) addr:0x0208d374
@@ -484,10 +484,10 @@ MenuBadge_SortList kind:function(arm,size=0xb0) addr:0x0208fd20
 MenuBadge_CalcSellPrice kind:function(arm,size=0x20) addr:0x0208fdd0
 MenuBadge_ClampMoney kind:function(arm,size=0x9c) addr:0x0208fdf0
 MenuBadge_GetMoneyCapLevel kind:function(arm,size=0x4c) addr:0x0208fe8c
-func_ov043_0208fed8 kind:function(arm,size=0x20) addr:0x0208fed8
+MenuBadge_HasHollowLegSticker kind:function(arm,size=0x20) addr:0x0208fed8
 MenuBadge_CanEquipToDeck kind:function(arm,size=0x27c) addr:0x0208fef8
 MenuBadge_GetDeckSlotCount kind:function(arm,size=0x20) addr:0x02090174
-func_ov043_02090194 kind:function(arm,size=0x14) addr:0x02090194
+MenuBadge_HasNoInputType kind:function(arm,size=0x14) addr:0x02090194
 MenuBadge_CountUnmasteredBadges kind:function(arm,size=0xbc) addr:0x020901a8
 MenuBadge_CountMasteredBadges kind:function(arm,size=0xcc) addr:0x02090264
 MenuBadge_InitMasteredCounts kind:function(arm,size=0x3c) addr:0x02090330
@@ -574,13 +574,13 @@ MenuBadge_shadow_CreateTask kind:function(arm,size=0x34) addr:0x02092ea8
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bdgLV.c
 /////////////////////////////////////////////////////////////
-MenuBadge_bdgLV_GetFrameInfo kind:function(arm,size=0xac) addr:0x02092edc
-MenuBadge_bdgLV_Load kind:function(arm,size=0x26c) addr:0x02092f88
-MenuBadge_bdgLV_Init kind:function(arm,size=0x20) addr:0x020931f4
-MenuBadge_bdgLV_Update kind:function(arm,size=0x2c) addr:0x02093214
-MenuBadge_bdgLV_Render kind:function(arm,size=0x5c) addr:0x02093240
-MenuBadge_bdgLV_Release kind:function(arm,size=0x2c) addr:0x0209329c
-MenuBadge_bdgLV_RunTask kind:function(arm,size=0x48) addr:0x020932c8
+MenuBadge_bdgLV_GetFrameInfo kind:function(arm,size=0xac) addr:0x02092edc local
+MenuBadge_bdgLV_Load kind:function(arm,size=0x26c) addr:0x02092f88 local
+MenuBadge_bdgLV_Init kind:function(arm,size=0x20) addr:0x020931f4 local
+MenuBadge_bdgLV_Update kind:function(arm,size=0x2c) addr:0x02093214 local
+MenuBadge_bdgLV_Render kind:function(arm,size=0x5c) addr:0x02093240 local
+MenuBadge_bdgLV_Release kind:function(arm,size=0x2c) addr:0x0209329c local
+MenuBadge_bdgLV_RunTask kind:function(arm,size=0x48) addr:0x020932c8 local
 MenuBadge_bdgLV_CreateTask kind:function(arm,size=0x70) addr:0x02093310
 
 /////////////////////////////////////////////////////////////
@@ -658,15 +658,15 @@ MenuBadge_gbgBox_CreateTask kind:function(arm,size=0x34) addr:0x02094788
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_sbar.c
 /////////////////////////////////////////////////////////////
-func_ov043_020947bc kind:function(arm,size=0x5c) addr:0x020947bc local
-func_ov043_02094818 kind:function(arm,size=0x3c) addr:0x02094818 local
-func_ov043_02094854 kind:function(arm,size=0x9c) addr:0x02094854 local
-func_ov043_020948f0 kind:function(arm,size=0xcc) addr:0x020948f0 local
-func_ov043_020949bc kind:function(arm,size=0x2c) addr:0x020949bc local
-func_ov043_020949e8 kind:function(arm,size=0x338) addr:0x020949e8 local
-func_ov043_02094d20 kind:function(arm,size=0x2c) addr:0x02094d20 local
-func_ov043_02094d4c kind:function(arm,size=0x2c) addr:0x02094d4c local
-func_ov043_02094d78 kind:function(arm,size=0x48) addr:0x02094d78 local
+MenuBadge_sbar_PosToScroll kind:function(arm,size=0x5c) addr:0x020947bc local
+MenuBadge_sbar_ScrollToPos kind:function(arm,size=0x3c) addr:0x02094818 local
+MenuBadge_sbar_GetFrameInfo kind:function(arm,size=0x9c) addr:0x02094854 local
+MenuBadge_sbar_Load kind:function(arm,size=0xcc) addr:0x020948f0 local
+MenuBadge_sbar_Init kind:function(arm,size=0x2c) addr:0x020949bc local
+MenuBadge_sbar_Update kind:function(arm,size=0x338) addr:0x020949e8 local
+MenuBadge_sbar_Render kind:function(arm,size=0x2c) addr:0x02094d20 local
+MenuBadge_sbar_Destroy kind:function(arm,size=0x2c) addr:0x02094d4c local
+MenuBadge_sbar_RunTask kind:function(arm,size=0x48) addr:0x02094d78 local
 MenuBadge_sbar_CreateTask kind:function(arm,size=0x34) addr:0x02094dc0
 
 /////////////////////////////////////////////////////////////
@@ -708,8 +708,8 @@ MenuBadge_tabDeck_CreateTask kind:function(arm,size=0x34) addr:0x02095784
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_numMoney.c
 /////////////////////////////////////////////////////////////
-func_ov043_020957b8 kind:function(arm,size=0x188) addr:0x020957b8 local
-func_ov043_02095940 kind:function(arm,size=0xd8) addr:0x02095940 local
+MenuBadge_numMoney_SplitDigits kind:function(arm,size=0x188) addr:0x020957b8 local
+MenuBadge_numMoney_UpdateFrames kind:function(arm,size=0xd8) addr:0x02095940 local
 MenuBadge_numMoney_GetFrameInfo kind:function(arm,size=0x9c) addr:0x02095a18 local
 MenuBadge_numMoney_Load kind:function(arm,size=0x198) addr:0x02095ab4 local
 MenuBadge_numMoney_Init kind:function(arm,size=0x20) addr:0x02095c4c local
@@ -736,7 +736,7 @@ MenuBadge_window0_CreateTask kind:function(arm,size=0x34) addr:0x020961e8
 /////////////////////////////////////////////////////////////
 MenuBadge_window1_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209621c local
 MenuBadge_window1_Load kind:function(arm,size=0x134) addr:0x020962b8 local
-func_ov043_020963ec kind:function(arm,size=0x3c) addr:0x020963ec local
+MenuBadge_window1_GetButtonFrame kind:function(arm,size=0x3c) addr:0x020963ec local
 MenuBadge_window1_Init kind:function(arm,size=0x20) addr:0x02096428 local
 MenuBadge_window1_Update kind:function(arm,size=0xd8) addr:0x02096448 local
 MenuBadge_window1_Render kind:function(arm,size=0x40) addr:0x02096520 local
@@ -905,8 +905,8 @@ MenuBadge_numBdgIdU_CreateTask kind:function(arm,size=0x34) addr:0x0209a208
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bpGaugeU.c
 /////////////////////////////////////////////////////////////
-func_ov043_0209a23c kind:function(arm,size=0x68) addr:0x0209a23c local
-func_ov043_0209a2a4 kind:function(arm,size=0x124) addr:0x0209a2a4 local
+MenuBadge_bpGaugeU_SetSegment kind:function(arm,size=0x68) addr:0x0209a23c local
+MenuBadge_bpGaugeU_UpdateSegments kind:function(arm,size=0x124) addr:0x0209a2a4 local
 MenuBadge_bpGaugeU_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0209a3c8 local
 MenuBadge_bpGaugeU_Load kind:function(arm,size=0x13c) addr:0x0209a464 local
 MenuBadge_bpGaugeU_Init kind:function(arm,size=0x20) addr:0x0209a5a0 local
@@ -2099,31 +2099,31 @@ Shop_boardU_CreateTask kind:function(arm,size=0x40) addr:0x020bcd70
 /////////////////////////////////////////////////////////////
 // src/Debug/Takami/Depart.c
 /////////////////////////////////////////////////////////////
-func_ov043_020bcdb0 kind:function(arm,size=0x4c) addr:0x020bcdb0
-func_ov043_020bcdfc kind:function(arm,size=0x140) addr:0x020bcdfc
-func_ov043_020bcf3c kind:function(arm,size=0x28) addr:0x020bcf3c
-func_ov043_020bcf64 kind:function(arm,size=0x120) addr:0x020bcf64
-func_ov043_020bd084 kind:function(arm,size=0x28) addr:0x020bd084
+Depart_Reset kind:function(arm,size=0x4c) addr:0x020bcdb0
+Depart_CreateTasks kind:function(arm,size=0x140) addr:0x020bcdfc
+Depart_FadeInStage kind:function(arm,size=0x28) addr:0x020bcf3c
+Depart_HandleTouch kind:function(arm,size=0x120) addr:0x020bcf64
+Depart_FadeOutStage kind:function(arm,size=0x28) addr:0x020bd084
 Depart_Init kind:function(arm,size=0x178) addr:0x020bd0ac
 Depart_Update kind:function(arm,size=0x164) addr:0x020bd224
 Depart_Destroy kind:function(arm,size=0x8c) addr:0x020bd388
-func_ov043_020bd414 kind:function(arm,size=0x40) addr:0x020bd414
-func_ov043_020bd454 kind:function(arm,size=0x390) addr:0x020bd454
-func_ov043_020bd7e4 kind:function(arm,size=0xe8) addr:0x020bd7e4
-func_ov043_020bd8cc kind:function(arm,size=0x1c) addr:0x020bd8cc
-func_ov043_020bd8e8 kind:function(arm,size=0x14) addr:0x020bd8e8
-func_ov043_020bd8fc kind:function(arm,size=0x3c) addr:0x020bd8fc
+ProcessOverlay_Depart kind:function(arm,size=0x40) addr:0x020bd414
+Depart_InitDisplay kind:function(arm,size=0x390) addr:0x020bd454
+Depart_VBlank kind:function(arm,size=0xe8) addr:0x020bd7e4
+Depart_RegisterVBlank kind:function(arm,size=0x1c) addr:0x020bd8cc
+Depart_UnregisterVBlank kind:function(arm,size=0x14) addr:0x020bd8e8
+Depart_IsPointInRect kind:function(arm,size=0x3c) addr:0x020bd8fc
 Depart_SetSpriteFrame kind:function(arm,size=0x4c) addr:0x020bd938
-func_ov043_020bd984 kind:function(arm,size=0x2c) addr:0x020bd984
-func_ov043_020bd9b0 kind:function(arm,size=0x2c) addr:0x020bd9b0
-func_ov043_020bd9dc kind:function(arm,size=0x2c) addr:0x020bd9dc
-func_ov043_020bda08 kind:function(arm,size=0x2c) addr:0x020bda08
-func_ov043_020bda34 kind:function(arm,size=0xe4) addr:0x020bda34
-func_ov043_020bdb18 kind:function(arm,size=0x14) addr:0x020bdb18
-func_ov043_020bdb2c kind:function(arm,size=0x140) addr:0x020bdb2c
-func_ov043_020bdc6c kind:function(arm,size=0x4) addr:0x020bdc6c
-func_ov043_020bdc70 kind:function(arm,size=0x60) addr:0x020bdc70
-func_ov043_020bdcd0 kind:function(arm,size=0xcc) addr:0x020bdcd0
+Depart_GetItemData kind:function(arm,size=0x2c) addr:0x020bd984
+Depart_GetFoodData kind:function(arm,size=0x2c) addr:0x020bd9b0
+Depart_GetTreasureData kind:function(arm,size=0x2c) addr:0x020bd9dc
+Depart_GetShopData kind:function(arm,size=0x2c) addr:0x020bda08
+Depart_CountFloors kind:function(arm,size=0xe4) addr:0x020bda34
+Depart_GetBrandBgIndex kind:function(arm,size=0x14) addr:0x020bdb18
+Depart_SetupFloors kind:function(arm,size=0x140) addr:0x020bdb2c
+Depart_DestroyObject kind:function(arm,size=0x4) addr:0x020bdc6c
+Depart_IsExitTouched kind:function(arm,size=0x60) addr:0x020bdc70
+Depart_GetTouchedFloor kind:function(arm,size=0xcc) addr:0x020bdcd0
 Depart_LoadBgResource kind:function(arm,size=0x200) addr:0x020bdd9c
 Depart_LoadBgResourcePacked kind:function(arm,size=0x20c) addr:0x020bdf9c
 Depart_ReleaseBgResource kind:function(arm,size=0x88) addr:0x020be1a8
@@ -2135,8 +2135,8 @@ Depart_ReleaseBackgrounds kind:function(arm,size=0x3c) addr:0x020be32c
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_exit.c
 /////////////////////////////////////////////////////////////
-func_ov043_020be368 kind:function(arm,size=0x9c) addr:0x020be368 local
-func_ov043_020be404 kind:function(arm,size=0x74) addr:0x020be404 local
+Depart_exit_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020be368 local
+Depart_exit_Load kind:function(arm,size=0x74) addr:0x020be404 local
 DepartExit_Init kind:function(arm,size=0x28) addr:0x020be478 local
 DepartExit_Update kind:function(arm,size=0x58) addr:0x020be4a0 local
 DepartExit_Render kind:function(arm,size=0x14) addr:0x020be4f8 local
@@ -2147,8 +2147,8 @@ DepartExit_CreateTask kind:function(arm,size=0x34) addr:0x020be568
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_panel.c
 /////////////////////////////////////////////////////////////
-func_ov043_020be59c kind:function(arm,size=0x9c) addr:0x020be59c local
-func_ov043_020be638 kind:function(arm,size=0xc0) addr:0x020be638 local
+Depart_panel_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020be59c local
+Depart_panel_Load kind:function(arm,size=0xc0) addr:0x020be638 local
 DepartPanel_Init kind:function(arm,size=0x28) addr:0x020be6f8 local
 DepartPanel_Update kind:function(arm,size=0x14) addr:0x020be720 local
 DepartPanel_Render kind:function(arm,size=0x14) addr:0x020be734 local
@@ -2159,8 +2159,8 @@ DepartPanel_CreateTask kind:function(arm,size=0x38) addr:0x020be7a4
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_board.c
 /////////////////////////////////////////////////////////////
-func_ov043_020be7dc kind:function(arm,size=0xac) addr:0x020be7dc local
-func_ov043_020be888 kind:function(arm,size=0xf8) addr:0x020be888 local
+Depart_board_GetFrameInfo kind:function(arm,size=0xac) addr:0x020be7dc local
+Depart_board_Load kind:function(arm,size=0xf8) addr:0x020be888 local
 DepartBoard_Init kind:function(arm,size=0x20) addr:0x020be980 local
 DepartBoard_Update kind:function(arm,size=0x2c) addr:0x020be9a0 local
 DepartBoard_Render kind:function(arm,size=0x40) addr:0x020be9cc local
@@ -2171,8 +2171,8 @@ DepartBoard_CreateTask kind:function(arm,size=0xc4) addr:0x020bea80
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_textScr.c
 /////////////////////////////////////////////////////////////
-func_ov043_020beb44 kind:function(arm,size=0x7c) addr:0x020beb44
-func_ov043_020bebc0 kind:function(arm,size=0x178) addr:0x020bebc0
+Depart_textScr_InitFonts kind:function(arm,size=0x7c) addr:0x020beb44
+Depart_textScr_DrawFloors kind:function(arm,size=0x178) addr:0x020bebc0
 DepartTextScr_Init kind:function(arm,size=0x28) addr:0x020bed38
 DepartTextScr_Update kind:function(arm,size=0x8) addr:0x020bed60
 DepartTextScr_Render kind:function(arm,size=0x8) addr:0x020bed68
@@ -2183,8 +2183,8 @@ DepartTextScr_CreateTask kind:function(arm,size=0x34) addr:0x020bedf8
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_textScrU.c
 /////////////////////////////////////////////////////////////
-func_ov043_020bee2c kind:function(arm,size=0x20) addr:0x020bee2c local
-func_ov043_020bee4c kind:function(arm,size=0x78) addr:0x020bee4c local
+Depart_textScrU_InitFont kind:function(arm,size=0x20) addr:0x020bee2c local
+Depart_textScrU_DrawShopName kind:function(arm,size=0x78) addr:0x020bee4c local
 Depart_textScrU_Init kind:function(arm,size=0x28) addr:0x020beec4 local
 Depart_textScrU_Update kind:function(arm,size=0x8) addr:0x020beeec local
 Depart_textScrU_Render kind:function(arm,size=0x8) addr:0x020beef4 local
@@ -2418,29 +2418,29 @@ func_ov043_020c6f78 kind:function(arm,size=0x24) addr:0x020c6f78
 func_ov043_020c6f9c kind:function(arm,size=0xe0) addr:0x020c6f9c
 func_ov043_020c707c kind:function(arm,size=0x4) addr:0x020c707c
 func_ov043_020c7080 kind:function(arm,size=0x48) addr:0x020c7080
-func_ov043_020c70c8 kind:function(arm,size=0x9c) addr:0x020c70c8
+func_ov043_020c70c8 kind:function(arm,size=0x9c) addr:0x020c70c8 local
 NrepMenu_Load kind:function(arm,size=0xa8) addr:0x020c7164
-NRepMenu_Init kind:function(arm,size=0x20) addr:0x020c720c
-NRepMenu_Update kind:function(arm,size=0x120) addr:0x020c722c
-NRepMenu_Render kind:function(arm,size=0x2c) addr:0x020c734c
-NRepMenu_Release kind:function(arm,size=0x2c) addr:0x020c7378
-NRepMenu_RunTask kind:function(arm,size=0x48) addr:0x020c73a4
+NRepMenu_Init kind:function(arm,size=0x20) addr:0x020c720c local
+NRepMenu_Update kind:function(arm,size=0x120) addr:0x020c722c local
+NRepMenu_Render kind:function(arm,size=0x2c) addr:0x020c734c local
+NRepMenu_Release kind:function(arm,size=0x2c) addr:0x020c7378 local
+NRepMenu_RunTask kind:function(arm,size=0x48) addr:0x020c73a4 local
 NRepMenu_CreateTask kind:function(arm,size=0x34) addr:0x020c73ec
 func_ov043_020c7420 kind:function(arm,size=0x20) addr:0x020c7420
 func_ov043_020c7440 kind:function(arm,size=0x88) addr:0x020c7440
-NRepText_Init kind:function(arm,size=0x34) addr:0x020c74c8
-NRepText_Update kind:function(arm,size=0x64) addr:0x020c74fc
-NRepText_Render kind:function(arm,size=0x8) addr:0x020c7560
-NRepText_Release kind:function(arm,size=0x18) addr:0x020c7568
-NRepText_RunTask kind:function(arm,size=0x48) addr:0x020c7580
+NRepText_Init kind:function(arm,size=0x34) addr:0x020c74c8 local
+NRepText_Update kind:function(arm,size=0x64) addr:0x020c74fc local
+NRepText_Render kind:function(arm,size=0x8) addr:0x020c7560 local
+NRepText_Release kind:function(arm,size=0x18) addr:0x020c7568 local
+NRepText_RunTask kind:function(arm,size=0x48) addr:0x020c7580 local
 NRepText_CreateTask kind:function(arm,size=0x34) addr:0x020c75c8
-NRepCursor_GetAnimInfo kind:function(arm,size=0xa8) addr:0x020c75fc
-NRepCursor_Load kind:function(arm,size=0xe4) addr:0x020c76a4
-NRepCursor_Init kind:function(arm,size=0x20) addr:0x020c7788
-NRepCursor_Update kind:function(arm,size=0x14) addr:0x020c77a8
-NRepCursor_Render kind:function(arm,size=0x20) addr:0x020c77bc
-NRepCursor_Release kind:function(arm,size=0x14) addr:0x020c77dc
-NrepCursor_RunTask kind:function(arm,size=0x48) addr:0x020c77f0
+NRepCursor_GetAnimInfo kind:function(arm,size=0xa8) addr:0x020c75fc local
+NRepCursor_Load kind:function(arm,size=0xe4) addr:0x020c76a4 local
+NRepCursor_Init kind:function(arm,size=0x20) addr:0x020c7788 local
+NRepCursor_Update kind:function(arm,size=0x14) addr:0x020c77a8 local
+NRepCursor_Render kind:function(arm,size=0x20) addr:0x020c77bc local
+NRepCursor_Release kind:function(arm,size=0x14) addr:0x020c77dc local
+NrepCursor_RunTask kind:function(arm,size=0x48) addr:0x020c77f0 local
 NRepCursor_CreateTask kind:function(arm,size=0x38) addr:0x020c7838
 
 //////////////////////////////////////////////////////////////
@@ -2457,9 +2457,9 @@ OvlProc_TakTest kind:data(any) addr:0x020c7870 local
 /////////////////////////////////////////////////////////////
 // src/Interface/Debug/TakTest/TakTest_BG.c
 /////////////////////////////////////////////////////////////
-data_ov043_020c787c kind:data(any) addr:0x020c787c local
-data_ov043_020c7884 kind:data(any) addr:0x020c7884 local
-data_ov043_020c788c kind:data(any) addr:0x020c788c local
+TakTest_BG_BinIden kind:data(any) addr:0x020c787c local
+TakTest_BG_InitMsg kind:data(any) addr:0x020c7884 local
+TakTest_BG_PressMsg kind:data(any) addr:0x020c788c local
 @1344 kind:data(any) addr:0x020c7894 local
 Tsk_TakTest_BG kind:data(any) addr:0x020c78a4
 
@@ -2468,14 +2468,13 @@ Tsk_TakTest_BG kind:data(any) addr:0x020c78a4
 /////////////////////////////////////////////////////////////
 Tsk_TakTest_OBJ kind:data(any) addr:0x020c78b0
 @1048 kind:data(any) addr:0x020c78bc local
-data_ov043_020c78cc kind:data(any) addr:0x020c78cc
-data_ov043_020c78d4 kind:data(any) addr:0x020c78d4
-data_ov043_020c78dc kind:data(any) addr:0x020c78dc
+TakTest_OBJ_BinIdentifiers kind:data(any) addr:0x020c78cc local
+TakTest_OBJ_Anim kind:data(any) addr:0x020c78dc local
 
 /////////////////////////////////////////////////////////////
 // src/Debug/Takami/MenuTop.c
 /////////////////////////////////////////////////////////////
-OvlProc_MenuTop kind:data(any) addr:0x020c7908
+OvlProc_MenuTop kind:data(any) addr:0x020c7908 local
 MenuTop_AreaMapPos kind:data(any) addr:0x020c7914
 MenuTop_BinIdentifiers kind:data(any) addr:0x020c7970
 @1580 kind:data(any) addr:0x020c79e0 local
@@ -2489,14 +2488,14 @@ MenuTop_BinIdentifiers kind:data(any) addr:0x020c7970
 /////////////////////////////////////////////////////////////
 Tsk_MenuTop_select kind:data(any) addr:0x020c7aa8 local
 @1338 kind:data(any) addr:0x020c7ab4 local
-MenuTop_select_Frames kind:data(any) addr:0x020c7ac4 local
-MenuTop_select_Positions kind:data(any) addr:0x020c7ad4 local
+@1546 kind:data(any) addr:0x020c7ac4 local
+@1544 kind:data(any) addr:0x020c7ad4 local
 MenuTop_select_Anim kind:data(any) addr:0x020c7af4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_icon.c
 /////////////////////////////////////////////////////////////
-MenuTop_icon_Frames kind:data(any) addr:0x020c7b20 local
+@1560 kind:data(any) addr:0x020c7b20 local
 Tsk_MenuTop_icon kind:data(any) addr:0x020c7b24 local
 @1342 kind:data(any) addr:0x020c7b30 local
 MenuTop_icon_Anim kind:data(any) addr:0x020c7b40 local
@@ -2526,18 +2525,18 @@ MenuTop_luckStar_Anim kind:data(any) addr:0x020c7c18 local
 // src/Interface/Phone/Top/MenuTop_nameD.c
 /////////////////////////////////////////////////////////////
 Tsk_MenuTop_nameD kind:data(any) addr:0x020c7c44 local
-data_ov043_020c7c50 kind:data(any) addr:0x020c7c50 local
-data_ov043_020c7c60 kind:data(any) addr:0x020c7c60 local
-data_ov043_020c7c70 kind:data(any) addr:0x020c7c70 local
+@1608 kind:data(any) addr:0x020c7c50 local
+@1546 kind:data(any) addr:0x020c7c60 local
+@1544 kind:data(any) addr:0x020c7c70 local
 MenuTop_nameD_Anim kind:data(any) addr:0x020c7c90 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_nameU.c
 /////////////////////////////////////////////////////////////
-data_ov043_020c7cbc kind:data(any) addr:0x020c7cbc local
+@1546 kind:data(byte[10]) addr:0x020c7cbc local
 Tsk_MenuTop_nameU kind:data(any) addr:0x020c7cc8 local
-@1350 kind:data(any) addr:0x020c7cd4 local
-@1288 kind:data(any) addr:0x020c7ce4 local
+@1608 kind:data(any) addr:0x020c7cd4 local
+@1544 kind:data(any) addr:0x020c7ce4 local
 MenuTop_nameU_Anim kind:data(any) addr:0x020c7cf8 local
 
 /////////////////////////////////////////////////////////////
@@ -2589,17 +2588,17 @@ MenuTop_drawDiff_Anim kind:data(any) addr:0x020c7ee0 local
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_drawPtrAI.c
 /////////////////////////////////////////////////////////////
-@1276 kind:data(any) addr:0x020c7f0c local
+@1561 kind:data(byte[21]) addr:0x020c7f0c local
 Tsk_MenuTop_drawPtrAI kind:data(any) addr:0x020c7f14 local
-@1334 kind:data(any) addr:0x020c7f20 local
+@1642 kind:data(byte[17]) addr:0x020c7f20 local
 MenuTop_drawPtrAI_Anim kind:data(any) addr:0x020c7f30 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_selDiff.c
 /////////////////////////////////////////////////////////////
-@1301 kind:data(any) addr:0x020c7f5c local
+@1652 kind:data(byte[15]) addr:0x020c7f5c local
 Tsk_MenuTop_selDiff kind:data(any) addr:0x020c7f64 local
-@1417 kind:data(any) addr:0x020c7f70 local
+@1559 kind:data(byte[22]) addr:0x020c7f70 local
 MenuTop_selDiff_Anim kind:data(any) addr:0x020c7f80 local
 
 /////////////////////////////////////////////////////////////
@@ -2621,7 +2620,7 @@ Tsk_MenuTop_textScr kind:data(any) addr:0x020c7ffc local
 // src/Interface/Phone/Top/MenuTop_mapTipU.c
 /////////////////////////////////////////////////////////////
 Tsk_MenuTop_mapTipU kind:data(any) addr:0x020c8038 local
-@1442 kind:data(any) addr:0x020c8044 local
+@1525 kind:data(byte[21]) addr:0x020c8044 local
 MenuTop_mapTipU_Anim kind:data(any) addr:0x020c8054 local
 
 /////////////////////////////////////////////////////////////
@@ -2687,11 +2686,11 @@ MenuTop_helpCurU_Anim kind:data(any) addr:0x020c829c local
 OvlProc_MenuBadge kind:data(any) addr:0x020c82c8 local
 MenuBadge_BinIdentifiers kind:data(any) addr:0x020c82d4
 MenuBadge_SlotPositions kind:data(any) addr:0x020c834c
-data_ov043_020c83c4 kind:data(any) addr:0x020c83c4
-data_ov043_020c845c kind:data(any) addr:0x020c845c
-data_ov043_020c846c kind:data(any) addr:0x020c846c
-MenuBadge_PsychSortOrder kind:data(any) addr:0x020c847c
-MenuBadge_AbilitySortOrder kind:data(any) addr:0x020c84fe
+@2657 kind:data(any) addr:0x020c83c4 local
+@2671 kind:data(any) addr:0x020c845c local
+@2669 kind:data(any) addr:0x020c846c local
+MenuBadge_PsychSortOrder kind:data(any) addr:0x020c847c local
+MenuBadge_AbilitySortOrder kind:data(any) addr:0x020c84fe local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_icon.c
@@ -2705,7 +2704,7 @@ MenuBadge_icon_Anim kind:data(any) addr:0x020c86d8 local
 /////////////////////////////////////////////////////////////
 Tsk_MenuBadge_bdg kind:data(any) addr:0x020c8704 local
 @1346 kind:data(any) addr:0x020c8710 local
-data_ov043_020c8720 kind:data(any) addr:0x020c8720 local
+MenuBadge_bdg_Anim kind:data(any) addr:0x020c8720 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_mov.c
@@ -2724,7 +2723,7 @@ MenuBadge_shadow_Anim kind:data(any) addr:0x020c87b0 local
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bdgLV.c
 /////////////////////////////////////////////////////////////
-data_ov043_020c87dc kind:data(any) addr:0x020c87dc local
+MenuBadge_bdgLV_InitialDigits kind:data(any) addr:0x020c87dc local
 Tsk_MenuBadge_bdgLV kind:data(any) addr:0x020c87e0 local
 @1371 kind:data(any) addr:0x020c87ec local
 MenuBadge_bdgLV_Anim kind:data(any) addr:0x020c87fc local
@@ -2770,14 +2769,14 @@ MenuBadge_bdgCur_Anim kind:data(any) addr:0x020c8968 local
 /////////////////////////////////////////////////////////////
 Tsk_MenuBadge_gbgBox kind:data(any) addr:0x020c8994 local
 @1385 kind:data(any) addr:0x020c89a0 local
-data_ov043_020c89b0 kind:data(any) addr:0x020c89b0 local
+MenuBadge_gbgBox_Anim kind:data(any) addr:0x020c89b0 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_sbar.c
 /////////////////////////////////////////////////////////////
-Tsk_MenuBadge_sbar kind:data(any) addr:0x020c89dc
-data_ov043_020c89e8 kind:data(any) addr:0x020c89e8
-data_ov043_020c89f8 kind:data(any) addr:0x020c89f8
+Tsk_MenuBadge_sbar kind:data(any) addr:0x020c89dc local
+@1772 kind:data(any) addr:0x020c89e8 local
+MenuBadge_sbar_Anim kind:data(any) addr:0x020c89f8 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_tab.c
@@ -2878,7 +2877,7 @@ data_ov043_020c8dd8 kind:data(any) addr:0x020c8dd8 local
 Tsk_MenuBadge_nameU kind:data(any) addr:0x020c8e04 local
 @1389 kind:data(any) addr:0x020c8e10 local
 MenuBadge_nameU_Anim kind:data(any) addr:0x020c8e20 local
-data_ov043_020c8e4c kind:data(any) addr:0x020c8e4c local
+MenuBadge_nameU_Positions kind:data(any) addr:0x020c8e4c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bdgU.c
@@ -2905,7 +2904,7 @@ Tsk_MenuBadge_textScrU kind:data(any) addr:0x020c8ee4 local
 /////////////////////////////////////////////////////////////
 Tsk_MenuBadge_brdLogoU kind:data(any) addr:0x020c8f64 local
 @1354 kind:data(any) addr:0x020c8f70 local
-data_ov043_020c8f80 kind:data(any) addr:0x020c8f80 local
+MenuBadge_brdLogoU_Anim kind:data(any) addr:0x020c8f80 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_numBdgIdU.c
@@ -2982,9 +2981,9 @@ MenuScena_sceStarU_Anim kind:data(any) addr:0x020c96b8 local
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip.c
 /////////////////////////////////////////////////////////////
-data_ov043_020c96e4 kind:data(any) addr:0x020c96e4 local
-data_ov043_020c96f0 kind:data(any) addr:0x020c96f0
-data_ov043_020c9758 kind:data(any) addr:0x020c9758
+OvlProc_MenuEquip kind:data(any) addr:0x020c96e4 local
+MenuEquip_SlotPositions kind:data(any) addr:0x020c96f0
+MenuEquip_BinIdentifiers kind:data(any) addr:0x020c9758
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquipData.c
@@ -3009,7 +3008,7 @@ data_ov043_020c9758 kind:data(any) addr:0x020c9758
 @2389 kind:data(any) addr:0x020c981a local
 @2517 kind:data(any) addr:0x020c9822 local
 @2519 kind:data(any) addr:0x020c982e local
-@2333 kind:data(any) addr:0x020c983a local
+@2333 kind:data(byte[16]) addr:0x020c983a local
 @2508 kind:data(any) addr:0x020c984c local
 @1719 kind:data(any) addr:0x020c989c local
 
@@ -3017,7 +3016,7 @@ data_ov043_020c9758 kind:data(any) addr:0x020c9758
 // src/Interface/Phone/MenuEquip/MenuEquip_icon.c
 /////////////////////////////////////////////////////////////
 Tsk_MenuEquip_icon kind:data(any) addr:0x020c9924 local
-data_ov043_020c9930 kind:data(any) addr:0x020c9930
+@1621 kind:data(any) addr:0x020c9930 local
 MenuEquip_icon_Anim kind:data(any) addr:0x020c9940 local
 
 /////////////////////////////////////////////////////////////
@@ -3042,7 +3041,7 @@ MenuEquip_nameU_Anim kind:data(any) addr:0x020c9a48 local
 // src/Interface/Phone/MenuEquip/MenuEquip_tab.c
 /////////////////////////////////////////////////////////////
 Tsk_MenuEquip_tab kind:data(any) addr:0x020c9a74 local
-data_ov043_020c9a80 kind:data(any) addr:0x020c9a80
+@1624 kind:data(any) addr:0x020c9a80 local
 MenuEquip_tab_Anim kind:data(any) addr:0x020c9a90 local
 
 /////////////////////////////////////////////////////////////
@@ -3063,14 +3062,14 @@ MenuEquip_partnerHide_Anim kind:data(any) addr:0x020c9b20 local
 // src/Interface/Phone/MenuEquip/MenuEquip_numNek.c
 /////////////////////////////////////////////////////////////
 Tsk_MenuEquip_numNek kind:data(any) addr:0x020c9b4c local
-data_ov043_020c9b58 kind:data(any) addr:0x020c9b58
+@1755 kind:data(any) addr:0x020c9b58 local
 MenuEquip_numNek_Anim kind:data(any) addr:0x020c9b68 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_numPtr.c
 /////////////////////////////////////////////////////////////
 Tsk_MenuEquip_numPtr kind:data(any) addr:0x020c9b94 local
-data_ov043_020c9ba0 kind:data(any) addr:0x020c9ba0
+@1737 kind:data(any) addr:0x020c9ba0 local
 MenuEquip_numPtr_Anim kind:data(any) addr:0x020c9bb0 local
 
 /////////////////////////////////////////////////////////////
@@ -3085,7 +3084,7 @@ MenuEquip_foodGauge_Anim kind:data(any) addr:0x020c9c00 local
 // src/Interface/Phone/MenuEquip/MenuEquip_item.c
 /////////////////////////////////////////////////////////////
 Tsk_MenuEquip_item kind:data(any) addr:0x020c9c2c local
-data_ov043_020c9c38 kind:data(any) addr:0x020c9c38
+@1594 kind:data(any) addr:0x020c9c38 local
 MenuEquip_item_Anim kind:data(any) addr:0x020c9c48 local
 
 /////////////////////////////////////////////////////////////
@@ -3121,7 +3120,7 @@ MenuEquip_itemMask_Anim kind:data(any) addr:0x020c9d6c local
 // src/Interface/Phone/MenuEquip/MenuEquip_sbar.c
 /////////////////////////////////////////////////////////////
 Tsk_MenuEquip_sbar kind:data(any) addr:0x020c9d98 local
-data_ov043_020c9da4 kind:data(any) addr:0x020c9da4
+@1732 kind:data(any) addr:0x020c9da4 local
 MenuEquip_sbar_Anim kind:data(any) addr:0x020c9db4 local
 
 /////////////////////////////////////////////////////////////
@@ -3148,10 +3147,10 @@ MenuEquip_shadow_Anim kind:data(any) addr:0x020c9e8c local
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_textScr.c
 /////////////////////////////////////////////////////////////
-data_ov043_020c9eb8 kind:data(any) addr:0x020c9eb8
-data_ov043_020c9ec0 kind:data(any) addr:0x020c9ec0
+@1745 kind:data(any) addr:0x020c9eb8 local
+@1716 kind:data(any) addr:0x020c9ec0 local
 Tsk_MenuEquip_textScr kind:data(any) addr:0x020c9ec8 local
-data_ov043_020c9ed4 kind:data(any) addr:0x020c9ed4
+@1802 kind:data(any) addr:0x020c9ed4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_window.c
@@ -3164,7 +3163,7 @@ MenuEquip_window_Anim kind:data(any) addr:0x020c9f00 local
 // src/Interface/Phone/MenuEquip/MenuEquip_helpCur.c
 /////////////////////////////////////////////////////////////
 Tsk_MenuEquip_helpCur kind:data(any) addr:0x020c9f2c local
-data_ov043_020c9f38 kind:data(any) addr:0x020c9f38
+@1680 kind:data(any) addr:0x020c9f38 local
 MenuEquip_helpCur_Anim kind:data(any) addr:0x020c9f48 local
 
 /////////////////////////////////////////////////////////////
@@ -3455,42 +3454,36 @@ Shop_boardU_Anim kind:data(any) addr:0x020cad38 local
 // src/Interface/Screen/Depart.c
 /////////////////////////////////////////////////////////////
 OvlProc_Depart kind:data(any) addr:0x020cad64
-data_ov043_020cad70 kind:data(any) addr:0x020cad70
-data_ov043_020cad88 kind:data(any) addr:0x020cad88
-data_ov043_020cad90 kind:data(any) addr:0x020cad90
-data_ov043_020cadb0 kind:data(any) addr:0x020cadb0
-data_ov043_020cadc0 kind:data(any) addr:0x020cadc0
-data_ov043_020cadc8 kind:data(any) addr:0x020cadc8
-data_ov043_020cadd0 kind:data(any) addr:0x020cadd0
-data_ov043_020cadd8 kind:data(any) addr:0x020cadd8
-data_ov043_020cade0 kind:data(any) addr:0x020cade0
+Depart_BinIdentifiers kind:data(any) addr:0x020cad70
+@1579 kind:data(any) addr:0x020cade0 local
+Depart_ExitRect kind:data(any) addr:0x020cade4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_exit.c
 /////////////////////////////////////////////////////////////
 Tsk_Depart_exit kind:data(any) addr:0x020cadec local
 @1349 kind:data(any) addr:0x020cadf8 local
-data_ov043_020cae08 kind:data(any) addr:0x020cae08 local
+Depart_exit_Anim kind:data(any) addr:0x020cae08 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_panel.c
 /////////////////////////////////////////////////////////////
 Tsk_Depart_panel kind:data(any) addr:0x020cae34 local
-@1317 kind:data(any) addr:0x020cae40 local
-data_ov043_020cae50 kind:data(any) addr:0x020cae50 local
+@1466 kind:data(any) addr:0x020cae40 local
+Depart_panel_Anim kind:data(any) addr:0x020cae50 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_board.c
 /////////////////////////////////////////////////////////////
 Tsk_Depart_board kind:data(any) addr:0x020cae7c local
-@1375 kind:data(any) addr:0x020cae88 local
-data_ov043_020cae98 kind:data(any) addr:0x020cae98 local
+@1525 kind:data(any) addr:0x020cae88 local
+Depart_board_Anim kind:data(any) addr:0x020cae98 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_textScr.c
 /////////////////////////////////////////////////////////////
 Tsk_Depart_textScr kind:data(any) addr:0x020caec4 local
-@1329 kind:data(any) addr:0x020caed0 local
+@1612 kind:data(any) addr:0x020caed0 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_textScrU.c
@@ -3502,7 +3495,7 @@ Tsk_Depart_textScrU kind:data(any) addr:0x020caee0 local
 // src/Interface/Screen/Depart/Depart_cur.c
 /////////////////////////////////////////////////////////////
 Tsk_Depart_cur kind:data(any) addr:0x020caefc local
-@1306 kind:data(any) addr:0x020caf08 local
+@1470 kind:data(any) addr:0x020caf08 local
 Depart_cur_Anim kind:data(any) addr:0x020caf18 local
 
 /////////////////////////////////////////////////////////////
@@ -3517,7 +3510,7 @@ Save_BinIdentifiers kind:data(any) addr:0x020caf50
 @1716 kind:data(any) addr:0x020cafe8 local
 @1688 kind:data(any) addr:0x020cafee local
 @1733 kind:data(any) addr:0x020caff6 local
-@1735 kind:data(any) addr:0x020cb002 local
+@1735 kind:data(byte[12]) addr:0x020cb002 local
 Tsk_Save_icon kind:data(any) addr:0x020cb010 local
 @1548 kind:data(any) addr:0x020cb01c local
 Save_icon_Anim kind:data(any) addr:0x020cb02c local
@@ -3572,18 +3565,17 @@ Save_helpCurU_Anim kind:data(any) addr:0x020cb438 local
 // src/Interface/Debug/NRep.c
 /////////////////////////////////////////////////////////////
 OvlProc_NRep kind:data(any) addr:0x020cb464
-data_ov043_020cb470 kind:data(any) addr:0x020cb470
-data_ov043_020cb4a0 kind:data(any) addr:0x020cb4a0
-data_ov043_020cb4a8 kind:data(any) addr:0x020cb4a8
-data_ov043_020cb4b0 kind:data(any) addr:0x020cb4b0
-data_ov043_020cb4bc kind:data(any) addr:0x020cb4bc
-data_ov043_020cb4c8 kind:data(any) addr:0x020cb4c8
+NRep_BinIdentifiers kind:data(any) addr:0x020cb470
+@1736 kind:data(any) addr:0x020cb4b0 local
+@1734 kind:data(any) addr:0x020cb4b4 local
+Tsk_Nrep_icon kind:data(any) addr:0x020cb4bc local
+@1805 kind:data(any) addr:0x020cb4c8 local
 data_ov043_020cb4d8 kind:data(any) addr:0x020cb4d8
-data_ov043_020cb504 kind:data(any) addr:0x020cb504
-data_ov043_020cb508 kind:data(any) addr:0x020cb508
-data_ov043_020cb514 kind:data(any) addr:0x020cb514
-data_ov043_020cb524 kind:data(any) addr:0x020cb524
-data_ov043_020cb530 kind:data(any) addr:0x020cb530
+@1725 kind:data(any) addr:0x020cb504 local
+Tsk_Nrep_textScr kind:data(any) addr:0x020cb508 local
+@1770 kind:data(any) addr:0x020cb514 local
+Tsk_Nrep_bdg kind:data(any) addr:0x020cb524 local
+@1780 kind:data(any) addr:0x020cb530 local
 data_ov043_020cb540 kind:data(any) addr:0x020cb540
 
 //////////////////////////////////////////////////////////////
@@ -3595,8 +3587,8 @@ data_ov043_020cb540 kind:data(any) addr:0x020cb540
 /////////////////////////////////////////////////////////////
 // src/Interface/Debug/TakTest/TakTest.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cb580 kind:data(any) addr:0x020cb580
-@1428 kind:data(any) addr:0x020cb584 local
+TakTest_SequenceName kind:data(any) addr:0x020cb580 local
+@1553 kind:data(byte[14]) addr:0x020cb584 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Debug/TakTest/TakTest_BG.c
@@ -3608,36 +3600,36 @@ data_ov043_020cb580 kind:data(any) addr:0x020cb580
 // src/Interface/Debug/TakTest/TakTest_OBJ.c
 /////////////////////////////////////////////////////////////
 @989 kind:data(any) addr:0x020cb5c4 local
-data_ov043_020cb5d4 kind:data(any) addr:0x020cb5d4 local
+TakTest_OBJ_GrpPath kind:data(byte[30]) addr:0x020cb5d4 local
 
 /////////////////////////////////////////////////////////////
 // src/Debug/Takami/MenuTop.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cb5f4 kind:data(any) addr:0x020cb5f4
-data_ov043_020cb5f8 kind:data(any) addr:0x020cb5f8
-data_ov043_020cb608 kind:data(any) addr:0x020cb608
-data_ov043_020cb624 kind:data(any) addr:0x020cb624
-data_ov043_020cb640 kind:data(any) addr:0x020cb640
-data_ov043_020cb65c kind:data(any) addr:0x020cb65c
-data_ov043_020cb678 kind:data(any) addr:0x020cb678
-data_ov043_020cb694 kind:data(any) addr:0x020cb694
-data_ov043_020cb6b4 kind:data(any) addr:0x020cb6b4
-data_ov043_020cb6d4 kind:data(any) addr:0x020cb6d4
-data_ov043_020cb6f4 kind:data(any) addr:0x020cb6f4
-data_ov043_020cb714 kind:data(any) addr:0x020cb714
-data_ov043_020cb734 kind:data(any) addr:0x020cb734
-data_ov043_020cb754 kind:data(any) addr:0x020cb754
-data_ov043_020cb774 kind:data(any) addr:0x020cb774
+MenuTop_SequenceName kind:data(any) addr:0x020cb5f4 local
+@1985 kind:data(byte[14]) addr:0x020cb5f8 local
+@1989 kind:data(byte[25]) addr:0x020cb608 local
+@1988 kind:data(byte[25]) addr:0x020cb624 local
+@1986 kind:data(byte[25]) addr:0x020cb640 local
+@1987 kind:data(byte[25]) addr:0x020cb65c local
+@1990 kind:data(byte[26]) addr:0x020cb678 local
+@1991 kind:data(byte[29]) addr:0x020cb694 local
+@1997 kind:data(byte[30]) addr:0x020cb6b4 local
+@1994 kind:data(byte[30]) addr:0x020cb6d4 local
+@1995 kind:data(byte[30]) addr:0x020cb6f4 local
+@1992 kind:data(byte[30]) addr:0x020cb714 local
+@1993 kind:data(byte[30]) addr:0x020cb734 local
+@1996 kind:data(byte[30]) addr:0x020cb754 local
+@1998 kind:data(byte[30]) addr:0x020cb774 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_select.c
 /////////////////////////////////////////////////////////////
-@1252 kind:data(any) addr:0x020cb794 local
+@1252 kind:data(byte[19]) addr:0x020cb794 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_icon.c
 /////////////////////////////////////////////////////////////
-@1253 kind:data(any) addr:0x020cb7a8 local
+@1253 kind:data(byte[17]) addr:0x020cb7a8 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_lvGauge.c
@@ -3657,47 +3649,47 @@ data_ov043_020cb774 kind:data(any) addr:0x020cb774
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_nameD.c
 /////////////////////////////////////////////////////////////
-@1251 kind:data(any) addr:0x020cb7fc local
+@1525 kind:data(byte[18]) addr:0x020cb7fc local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_nameU.c
 /////////////////////////////////////////////////////////////
-@1265 kind:data(any) addr:0x020cb810 local
+@1525 kind:data(byte[18]) addr:0x020cb810 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_rankNumU.c
 /////////////////////////////////////////////////////////////
-@1442 kind:data(any) addr:0x020cb824 local
+@1525 kind:data(byte[21]) addr:0x020cb824 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_numLV.c
 /////////////////////////////////////////////////////////////
-@1464 kind:data(any) addr:0x020cb83c local
+@1548 kind:data(byte[18]) addr:0x020cb83c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_numExpNext.c
 /////////////////////////////////////////////////////////////
-@1251 kind:data(any) addr:0x020cb850 local
+@1525 kind:data(byte[23]) addr:0x020cb850 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_numHP.c
 /////////////////////////////////////////////////////////////
-@1271 kind:data(any) addr:0x020cb868 local
+@1591 kind:data(byte[18]) addr:0x020cb868 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_numMoney.c
 /////////////////////////////////////////////////////////////
-@1271 kind:data(any) addr:0x020cb87c local
+@1525 kind:data(byte[21]) addr:0x020cb87c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_drawDiff.c
 /////////////////////////////////////////////////////////////
-@1262 kind:data(any) addr:0x020cb894 local
+@1525 kind:data(byte[21]) addr:0x020cb894 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_drawPtrAI.c
 /////////////////////////////////////////////////////////////
-@1262 kind:data(any) addr:0x020cb8ac local
+@1525 kind:data(byte[22]) addr:0x020cb8ac local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_selDiff.c
@@ -3707,7 +3699,7 @@ data_ov043_020cb774 kind:data(any) addr:0x020cb774
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_selPtrAI.c
 /////////////////////////////////////////////////////////////
-@1287 kind:data(any) addr:0x020cb8d8 local
+@1551 kind:data(byte[21]) addr:0x020cb8d8 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_textScr.c
@@ -3737,7 +3729,7 @@ data_ov043_020cb774 kind:data(any) addr:0x020cb774
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_textScrU.c
 /////////////////////////////////////////////////////////////
-@1447 kind:data(any) addr:0x020cb958 local
+@1717 kind:data(byte[21]) addr:0x020cb958 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_brdLogoU.c
@@ -3752,7 +3744,7 @@ data_ov043_020cb774 kind:data(any) addr:0x020cb774
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_iconU.c
 /////////////////////////////////////////////////////////////
-@1261 kind:data(byte[18]) addr:0x020cb99c local
+@1822 kind:data(byte[18]) addr:0x020cb99c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/Top/MenuTop_helpCurU.c
@@ -3762,46 +3754,46 @@ data_ov043_020cb774 kind:data(any) addr:0x020cb774
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cb9c8 kind:data(any) addr:0x020cb9c8 local
-@1800 kind:data(any) addr:0x020cb9cc local
-@1801 kind:data(any) addr:0x020cb9dc local
-@1802 kind:data(any) addr:0x020cb9f0 local
-@1804 kind:data(any) addr:0x020cba08 local
-@1805 kind:data(any) addr:0x020cba24 local
-@1806 kind:data(any) addr:0x020cba40 local
-@1807 kind:data(any) addr:0x020cba5c local
-@1803 kind:data(any) addr:0x020cba78 local
-@1808 kind:data(any) addr:0x020cba94 local
-@1809 kind:data(any) addr:0x020cbab0 local
-@1810 kind:data(any) addr:0x020cbacc local
-@1811 kind:data(any) addr:0x020cbaec local
-@1812 kind:data(any) addr:0x020cbb0c local
-@1813 kind:data(any) addr:0x020cbb2c local
-@1814 kind:data(any) addr:0x020cbb4c local
+MenuBadge_SequenceName kind:data(any) addr:0x020cb9c8 local
+@1874 kind:data(any) addr:0x020cb9cc local
+@1875 kind:data(byte[19]) addr:0x020cb9dc local
+@1876 kind:data(byte[22]) addr:0x020cb9f0 local
+@1878 kind:data(byte[25]) addr:0x020cba08 local
+@1879 kind:data(byte[25]) addr:0x020cba24 local
+@1880 kind:data(byte[25]) addr:0x020cba40 local
+@1881 kind:data(byte[25]) addr:0x020cba5c local
+@1877 kind:data(byte[25]) addr:0x020cba78 local
+@1882 kind:data(byte[26]) addr:0x020cba94 local
+@1883 kind:data(byte[27]) addr:0x020cbab0 local
+@1884 kind:data(byte[29]) addr:0x020cbacc local
+@1885 kind:data(any) addr:0x020cbaec local
+@1886 kind:data(any) addr:0x020cbb0c local
+@1887 kind:data(any) addr:0x020cbb2c local
+@1888 kind:data(any) addr:0x020cbb4c local
 MenuBadge_EmptyEntry kind:data(any) addr:0x020cbb6c
-data_ov043_020cbbb8 kind:data(any) addr:0x020cbbb8
-data_ov043_020cbbcc kind:data(any) addr:0x020cbbcc
-data_ov043_020cbbd8 kind:data(any) addr:0x020cbbd8
+@3153 kind:data(byte[18]) addr:0x020cbbb8 local
+@3469 kind:data(byte[11]) addr:0x020cbbcc local
+@3470 kind:data(byte[13]) addr:0x020cbbd8 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_icon.c
 /////////////////////////////////////////////////////////////
-@1279 kind:data(any) addr:0x020cbbe8 local
+@1279 kind:data(byte[19]) addr:0x020cbbe8 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bdg.c
 /////////////////////////////////////////////////////////////
-@1276 kind:data(any) addr:0x020cbbfc local
+@1276 kind:data(byte[18]) addr:0x020cbbfc local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_mov.c
 /////////////////////////////////////////////////////////////
-@1285 kind:data(any) addr:0x020cbc10 local
+@1561 kind:data(byte[18]) addr:0x020cbc10 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_shadow.c
 /////////////////////////////////////////////////////////////
-@1285 kind:data(any) addr:0x020cbc24 local
+@1561 kind:data(byte[21]) addr:0x020cbc24 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bdgLV.c
@@ -3821,67 +3813,67 @@ data_ov043_020cbbd8 kind:data(any) addr:0x020cbbd8
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bdgPRI.c
 /////////////////////////////////////////////////////////////
-@1285 kind:data(any) addr:0x020cbc78 local
+@1561 kind:data(byte[21]) addr:0x020cbc78 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bdgNum.c
 /////////////////////////////////////////////////////////////
-@1276 kind:data(any) addr:0x020cbc90 local
+@1276 kind:data(byte[21]) addr:0x020cbc90 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bdgCur.c
 /////////////////////////////////////////////////////////////
-@1276 kind:data(any) addr:0x020cbca8 local
+@1561 kind:data(byte[21]) addr:0x020cbca8 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_gbgBox.c
 /////////////////////////////////////////////////////////////
-@1310 kind:data(any) addr:0x020cbcc0 local
+@1587 kind:data(byte[21]) addr:0x020cbcc0 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_sbar.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cbcd8 kind:data(any) addr:0x020cbcd8
+@1606 kind:data(byte[19]) addr:0x020cbcd8 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_tab.c
 /////////////////////////////////////////////////////////////
-@1310 kind:data(any) addr:0x020cbcec local
+@1587 kind:data(byte[18]) addr:0x020cbcec local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_tabBdgType.c
 /////////////////////////////////////////////////////////////
-@1285 kind:data(any) addr:0x020cbd00 local
+@1561 kind:data(byte[25]) addr:0x020cbd00 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_tabDeck.c
 /////////////////////////////////////////////////////////////
-@1285 kind:data(any) addr:0x020cbd1c local
+@1561 kind:data(byte[22]) addr:0x020cbd1c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_numMoney.c
 /////////////////////////////////////////////////////////////
-@1276 kind:data(any) addr:0x020cbd34 local
+@1276 kind:data(byte[23]) addr:0x020cbd34 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_window0.c
 /////////////////////////////////////////////////////////////
-@1276 kind:data(any) addr:0x020cbd4c local
+@1276 kind:data(byte[22]) addr:0x020cbd4c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_window1.c
 /////////////////////////////////////////////////////////////
-@1276 kind:data(any) addr:0x020cbd64 local
+@1276 kind:data(byte[22]) addr:0x020cbd64 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_window2.c
 /////////////////////////////////////////////////////////////
-@1285 kind:data(any) addr:0x020cbd7c local
+@1561 kind:data(byte[22]) addr:0x020cbd7c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_textScr.c
 /////////////////////////////////////////////////////////////
-@1797 kind:data(any) addr:0x020cbd94 local
+@1889 kind:data(byte[22]) addr:0x020cbd94 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_slotCover.c
@@ -3891,17 +3883,17 @@ data_ov043_020cbcd8 kind:data(any) addr:0x020cbcd8
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_helpCur.c
 /////////////////////////////////////////////////////////////
-@1277 kind:data(any) addr:0x020cbdc4 local
+@1277 kind:data(byte[22]) addr:0x020cbdc4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_stkmstIn.c
 /////////////////////////////////////////////////////////////
-@1276 kind:data(any) addr:0x020cbddc local
+@1276 kind:data(byte[23]) addr:0x020cbddc local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_pointer.c
 /////////////////////////////////////////////////////////////
-@1288 kind:data(any) addr:0x020cbdf4 local
+@1564 kind:data(byte[22]) addr:0x020cbdf4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_nameU.c
@@ -3911,17 +3903,17 @@ data_ov043_020cbcd8 kind:data(any) addr:0x020cbcd8
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bdgU.c
 /////////////////////////////////////////////////////////////
-@1321 kind:data(any) addr:0x020cbe20 local
+@1601 kind:data(byte[19]) addr:0x020cbe20 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_textScrU.c
 /////////////////////////////////////////////////////////////
-@1930 kind:data(any) addr:0x020cbe34 local
+@2061 kind:data(byte[23]) addr:0x020cbe34 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_brdLogoU.c
 /////////////////////////////////////////////////////////////
-@1285 kind:data(any) addr:0x020cbe4c local
+@1561 kind:data(byte[23]) addr:0x020cbe4c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_numBdgIdU.c
@@ -3931,17 +3923,17 @@ data_ov043_020cbcd8 kind:data(any) addr:0x020cbcd8
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_bpGaugeU.c
 /////////////////////////////////////////////////////////////
-@1379 kind:data(any) addr:0x020cbe7c local
+@1379 kind:data(byte[23]) addr:0x020cbe7c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_helpCurU.c
 /////////////////////////////////////////////////////////////
-@1285 kind:data(any) addr:0x020cbe94 local
+@1561 kind:data(byte[23]) addr:0x020cbe94 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge/MenuBadge_mstStarU.c
 /////////////////////////////////////////////////////////////
-@1285 kind:data(any) addr:0x020cbeac local
+@1561 kind:data(byte[23]) addr:0x020cbeac local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuScena.c
@@ -3974,36 +3966,36 @@ data_ov043_020cbec4 kind:data(any) addr:0x020cbec4 local
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc134 kind:data(any) addr:0x020cc134 local
-@1725 kind:data(any) addr:0x020cc138 local
-@1737 kind:data(any) addr:0x020cc148 local
-@1732 kind:data(any) addr:0x020cc160 local
-@1738 kind:data(any) addr:0x020cc178 local
-@1727 kind:data(any) addr:0x020cc190 local
-@1730 kind:data(any) addr:0x020cc1ac local
-@1739 kind:data(any) addr:0x020cc1c8 local
-@1734 kind:data(any) addr:0x020cc1e4 local
-@1735 kind:data(any) addr:0x020cc200 local
-@1733 kind:data(any) addr:0x020cc21c local
-@1736 kind:data(any) addr:0x020cc238 local
-@1728 kind:data(any) addr:0x020cc258 local
-@1729 kind:data(any) addr:0x020cc278 local
-@1731 kind:data(any) addr:0x020cc298 local
-@1726 kind:data(any) addr:0x020cc2b8 local
+MenuEquip_SequenceName kind:data(any) addr:0x020cc134 local
+@1837 kind:data(byte[16]) addr:0x020cc138 local
+@1849 kind:data(byte[21]) addr:0x020cc148 local
+@1844 kind:data(byte[21]) addr:0x020cc160 local
+@1850 kind:data(byte[21]) addr:0x020cc178 local
+@1839 kind:data(byte[25]) addr:0x020cc190 local
+@1842 kind:data(byte[25]) addr:0x020cc1ac local
+@1851 kind:data(byte[25]) addr:0x020cc1c8 local
+@1846 kind:data(byte[25]) addr:0x020cc1e4 local
+@1847 kind:data(byte[26]) addr:0x020cc200 local
+@1845 kind:data(byte[26]) addr:0x020cc21c local
+@1848 kind:data(byte[29]) addr:0x020cc238 local
+@1840 kind:data(any) addr:0x020cc258 local
+@1841 kind:data(any) addr:0x020cc278 local
+@1843 kind:data(any) addr:0x020cc298 local
+@1838 kind:data(any) addr:0x020cc2b8 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquipData.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc2d8 kind:data(any) addr:0x020cc2d8
-@3292 kind:data(any) addr:0x020cc300 local
-@3293 kind:data(any) addr:0x020cc30c local
-@3294 kind:data(any) addr:0x020cc318 local
-@3345 kind:data(any) addr:0x020cc328 local
+MenuEquip_EmptyEntry kind:data(any) addr:0x020cc2d8
+@3747 kind:data(byte[10]) addr:0x020cc300 local
+@3748 kind:data(byte[10]) addr:0x020cc30c local
+@3749 kind:data(byte[14]) addr:0x020cc318 local
+@3800 kind:data(byte[15]) addr:0x020cc328 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_icon.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc338 kind:data(any) addr:0x020cc338
+@1533 kind:data(byte[19]) addr:0x020cc338 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_nameD.c
@@ -4018,27 +4010,27 @@ data_ov043_020cc338 kind:data(any) addr:0x020cc338
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_tab.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc374 kind:data(any) addr:0x020cc374
+@1533 kind:data(byte[18]) addr:0x020cc374 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_partner.c
 /////////////////////////////////////////////////////////////
-@1417 kind:data(any) addr:0x020cc388 local
+@1559 kind:data(byte[22]) addr:0x020cc388 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_partnerHide.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc3a0 local
+@1533 kind:data(byte[26]) addr:0x020cc3a0 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_numNek.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc3bc kind:data(any) addr:0x020cc3bc
+@1533 kind:data(byte[21]) addr:0x020cc3bc local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_numPtr.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc3d4 kind:data(any) addr:0x020cc3d4
+@1533 kind:data(byte[21]) addr:0x020cc3d4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_foodGauge.c
@@ -4048,32 +4040,32 @@ data_ov043_020cc3d4 kind:data(any) addr:0x020cc3d4
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_item.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc404 kind:data(any) addr:0x020cc404
+@1533 kind:data(byte[19]) addr:0x020cc404 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_itemNum.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc418 local
+@1533 kind:data(byte[22]) addr:0x020cc418 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_itemAbl.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc430 local
+@1533 kind:data(byte[22]) addr:0x020cc430 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_itemCur.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc448 local
+@1533 kind:data(byte[22]) addr:0x020cc448 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_itemMask.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc460 local
+@1533 kind:data(byte[23]) addr:0x020cc460 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_sbar.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc478 kind:data(any) addr:0x020cc478
+@1578 kind:data(byte[19]) addr:0x020cc478 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_sbar2.c
@@ -4083,47 +4075,47 @@ data_ov043_020cc478 kind:data(any) addr:0x020cc478
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_mov.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc4a0 local
+@1533 kind:data(byte[18]) addr:0x020cc4a0 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_shadow.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc4b4 local
+@1533 kind:data(byte[21]) addr:0x020cc4b4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_textScr.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc4cc kind:data(any) addr:0x020cc4cc
+@1699 kind:data(byte[22]) addr:0x020cc4cc local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_window.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc4e4 local
+@1533 kind:data(byte[21]) addr:0x020cc4e4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_helpCur.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cc4fc kind:data(any) addr:0x020cc4fc
+@1573 kind:data(byte[22]) addr:0x020cc4fc local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_textItem.c
 /////////////////////////////////////////////////////////////
-@1545 kind:data(any) addr:0x020cc514 local
+@1702 kind:data(byte[23]) addr:0x020cc514 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_pointer.c
 /////////////////////////////////////////////////////////////
-@1395 kind:data(any) addr:0x020cc52c local
+@1536 kind:data(byte[22]) addr:0x020cc52c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_textScrU.c
 /////////////////////////////////////////////////////////////
-@1823 kind:data(any) addr:0x020cc544 local
+@1823 kind:data(byte[23]) addr:0x020cc544 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_brdLogoU.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc55c local
+@1533 kind:data(byte[23]) addr:0x020cc55c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_itemU.c
@@ -4133,41 +4125,41 @@ data_ov043_020cc4fc kind:data(any) addr:0x020cc4fc
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_numItemIdU.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc588 local
+@1392 kind:data(byte[25]) addr:0x020cc588 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip/MenuEquip_helpCurU.c
 /////////////////////////////////////////////////////////////
-@1392 kind:data(any) addr:0x020cc5a4 local
+@1533 kind:data(byte[23]) addr:0x020cc5a4 local
 
 /////////////////////////////////////////////////////////////
 // src/Debug/Takami/Shop.c
 /////////////////////////////////////////////////////////////
 Shop_SequenceName kind:data(any) addr:0x020cc5bc local
-@2181 kind:data(any) addr:0x020cc5c0 local
-@2196 kind:data(any) addr:0x020cc5cc local
-@2200 kind:data(any) addr:0x020cc5e0 local
-@2197 kind:data(any) addr:0x020cc5f8 local
-@2202 kind:data(any) addr:0x020cc610 local
-@2193 kind:data(any) addr:0x020cc628 local
-@2198 kind:data(any) addr:0x020cc640 local
-@2192 kind:data(any) addr:0x020cc658 local
-@2188 kind:data(any) addr:0x020cc670 local
-@2203 kind:data(any) addr:0x020cc688 local
-@2201 kind:data(any) addr:0x020cc6a0 local
-@2184 kind:data(any) addr:0x020cc6bc local
-@2204 kind:data(any) addr:0x020cc6d8 local
-@2199 kind:data(any) addr:0x020cc6f4 local
-@2194 kind:data(any) addr:0x020cc710 local
-@2195 kind:data(any) addr:0x020cc72c local
-@2191 kind:data(any) addr:0x020cc748 local
-@2183 kind:data(any) addr:0x020cc764 local
-@2185 kind:data(any) addr:0x020cc780 local
-@2186 kind:data(any) addr:0x020cc79c local
-@2187 kind:data(any) addr:0x020cc7b8 local
-@2189 kind:data(any) addr:0x020cc7d4 local
-@2190 kind:data(any) addr:0x020cc7f0 local
-@2182 kind:data(any) addr:0x020cc80c local
+@2182 kind:data(byte[11]) addr:0x020cc5c0 local
+@2197 kind:data(byte[19]) addr:0x020cc5cc local
+@2201 kind:data(byte[21]) addr:0x020cc5e0 local
+@2198 kind:data(byte[21]) addr:0x020cc5f8 local
+@2203 kind:data(byte[21]) addr:0x020cc610 local
+@2194 kind:data(byte[21]) addr:0x020cc628 local
+@2199 kind:data(byte[21]) addr:0x020cc640 local
+@2193 kind:data(byte[22]) addr:0x020cc658 local
+@2189 kind:data(byte[22]) addr:0x020cc670 local
+@2204 kind:data(byte[22]) addr:0x020cc688 local
+@2202 kind:data(byte[25]) addr:0x020cc6a0 local
+@2185 kind:data(byte[25]) addr:0x020cc6bc local
+@2205 kind:data(byte[25]) addr:0x020cc6d8 local
+@2200 kind:data(byte[25]) addr:0x020cc6f4 local
+@2195 kind:data(byte[26]) addr:0x020cc710 local
+@2196 kind:data(byte[26]) addr:0x020cc72c local
+@2192 kind:data(byte[26]) addr:0x020cc748 local
+@2184 kind:data(byte[27]) addr:0x020cc764 local
+@2186 kind:data(byte[27]) addr:0x020cc780 local
+@2187 kind:data(byte[27]) addr:0x020cc79c local
+@2188 kind:data(byte[27]) addr:0x020cc7b8 local
+@2190 kind:data(byte[27]) addr:0x020cc7d4 local
+@2191 kind:data(byte[27]) addr:0x020cc7f0 local
+@2183 kind:data(byte[29]) addr:0x020cc80c local
 @3839 kind:data(any) addr:0x020cc82c local
 @3840 kind:data(any) addr:0x020cc838 local
 @3841 kind:data(any) addr:0x020cc844 local
@@ -4180,26 +4172,26 @@ Shop_SequenceName kind:data(any) addr:0x020cc5bc local
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_exit.c
 /////////////////////////////////////////////////////////////
-@1318 kind:data(any) addr:0x020cc8a0 local
+@1626 kind:data(byte[14]) addr:0x020cc8a0 local
 
 @1626 kind:data(any) addr:0x020cc8b0 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_numMoneyBdg.c
 /////////////////////////////////////////////////////////////
-@1320 kind:data(any) addr:0x020cc8c8 local
+@1626 kind:data(byte[21]) addr:0x020cc8c8 local
 
 @1652 kind:data(any) addr:0x020cc8e0 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_sbar2.c
 /////////////////////////////////////////////////////////////
-@1318 kind:data(any) addr:0x020cc8f0 local
+@1626 kind:data(byte[15]) addr:0x020cc8f0 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_check.c
 /////////////////////////////////////////////////////////////
-@1301 kind:data(any) addr:0x020cc900 local
+@1652 kind:data(byte[15]) addr:0x020cc900 local
 
 @1664 kind:data(any) addr:0x020cc910 local
 Shop_tab_Frames kind:data(any) addr:0x020cc920 local
@@ -4212,72 +4204,72 @@ Shop_textScr_FontPos kind:data(any) addr:0x020cc95c local
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_item2.c
 /////////////////////////////////////////////////////////////
-@1463 kind:data(any) addr:0x020cca7c local
+@1794 kind:data(byte[15]) addr:0x020cca7c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_itemPlate.c
 /////////////////////////////////////////////////////////////
-@1309 kind:data(any) addr:0x020cca8c local
+@1626 kind:data(byte[19]) addr:0x020cca8c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_itemCur.c
 /////////////////////////////////////////////////////////////
-@1318 kind:data(any) addr:0x020ccaa0 local
+@1626 kind:data(byte[17]) addr:0x020ccaa0 local
 
 @1626 kind:data(any) addr:0x020ccab4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_itemAbl.c
 /////////////////////////////////////////////////////////////
-@1318 kind:data(any) addr:0x020ccac8 local
+@1626 kind:data(byte[17]) addr:0x020ccac8 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_itemMask.c
 /////////////////////////////////////////////////////////////
-@1320 kind:data(any) addr:0x020ccadc local
+@1626 kind:data(byte[18]) addr:0x020ccadc local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_itemTotal.c
 /////////////////////////////////////////////////////////////
-@1318 kind:data(any) addr:0x020ccaf0 local
+@1626 kind:data(byte[19]) addr:0x020ccaf0 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_itemTotalNum.c
 /////////////////////////////////////////////////////////////
-@1318 kind:data(any) addr:0x020ccb04 local
+@1663 kind:data(byte[22]) addr:0x020ccb04 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_itemStar.c
 /////////////////////////////////////////////////////////////
-@1318 kind:data(any) addr:0x020ccb1c local
+@1663 kind:data(byte[18]) addr:0x020ccb1c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_mov.c
 /////////////////////////////////////////////////////////////
-@1318 kind:data(any) addr:0x020ccb30 local
+@1626 kind:data(byte[13]) addr:0x020ccb30 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_movShadow.c
 /////////////////////////////////////////////////////////////
-@1307 kind:data(any) addr:0x020ccb40 local
+@1626 kind:data(byte[19]) addr:0x020ccb40 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_brdLogo.c
 /////////////////////////////////////////////////////////////
-@1334 kind:data(any) addr:0x020ccb54 local
+@1642 kind:data(byte[17]) addr:0x020ccb54 local
 
-@1646 kind:data(any) addr:0x020ccb68 local
+@1957 kind:data(byte[17]) addr:0x020ccb68 local
 @1810 kind:data(any) addr:0x020ccb7c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_pointer.c
 /////////////////////////////////////////////////////////////
-@1321 kind:data(any) addr:0x020ccb90 local
+@1629 kind:data(byte[17]) addr:0x020ccb90 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_nameU.c
 /////////////////////////////////////////////////////////////
-@1286 kind:data(any) addr:0x020ccba4 local
+@1709 kind:data(byte[15]) addr:0x020ccba4 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_numLvU.c
@@ -4302,17 +4294,17 @@ Shop_textScr_FontPos kind:data(any) addr:0x020cc95c local
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_textScrU.c
 /////////////////////////////////////////////////////////////
-@1261 kind:data(any) addr:0x020ccc00 local
+@1822 kind:data(byte[18]) addr:0x020ccc00 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_windowU.c
 /////////////////////////////////////////////////////////////
-@1257 kind:data(any) addr:0x020ccc14 local
+@1755 kind:data(byte[17]) addr:0x020ccc14 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_castU.c
 /////////////////////////////////////////////////////////////
-@1318 kind:data(any) addr:0x020ccc28 local
+@1626 kind:data(byte[15]) addr:0x020ccc28 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Shop/Shop_boardU.c
@@ -4323,22 +4315,22 @@ Shop_textScr_FontPos kind:data(any) addr:0x020cc95c local
 // src/Debug/Takami/Depart.c
 /////////////////////////////////////////////////////////////
 data_ov043_020ccc48 kind:data(any) addr:0x020ccc48
-data_ov043_020ccc4c kind:data(any) addr:0x020ccc4c
-data_ov043_020ccc5c kind:data(any) addr:0x020ccc5c
-data_ov043_020ccc70 kind:data(any) addr:0x020ccc70
-data_ov043_020ccc88 kind:data(any) addr:0x020ccc88
-data_ov043_020ccca0 kind:data(any) addr:0x020ccca0
-data_ov043_020cccb8 kind:data(any) addr:0x020cccb8
-data_ov043_020cccd0 kind:data(any) addr:0x020cccd0
-data_ov043_020ccce8 kind:data(any) addr:0x020ccce8
-data_ov043_020ccd00 kind:data(any) addr:0x020ccd00
-data_ov043_020ccd18 kind:data(any) addr:0x020ccd18
-data_ov043_020ccd34 kind:data(any) addr:0x020ccd34
-data_ov043_020ccd50 kind:data(any) addr:0x020ccd50
-data_ov043_020ccd70 kind:data(any) addr:0x020ccd70
-data_ov043_020ccd90 kind:data(any) addr:0x020ccd90
-data_ov043_020ccdb0 kind:data(any) addr:0x020ccdb0
-data_ov043_020ccdd0 kind:data(any) addr:0x020ccdd0
+@1834 kind:data(byte[13]) addr:0x020ccc4c local
+@1864 kind:data(byte[19]) addr:0x020ccc5c local
+@1865 kind:data(byte[21]) addr:0x020ccc70 local
+@1866 kind:data(byte[21]) addr:0x020ccc88 local
+@1867 kind:data(byte[21]) addr:0x020ccca0 local
+@1868 kind:data(byte[21]) addr:0x020cccb8 local
+@1869 kind:data(byte[22]) addr:0x020cccd0 local
+@1870 kind:data(byte[22]) addr:0x020ccce8 local
+Depart_FloorPositions kind:data(any) addr:0x020ccd00
+@1871 kind:data(byte[25]) addr:0x020ccd18 local
+@1872 kind:data(byte[25]) addr:0x020ccd34 local
+@1875 kind:data(byte[29]) addr:0x020ccd50 local
+@1873 kind:data(byte[29]) addr:0x020ccd70 local
+@1874 kind:data(byte[29]) addr:0x020ccd90 local
+@1876 kind:data(byte[29]) addr:0x020ccdb0 local
+Depart_BrandBgOrder kind:data(any) addr:0x020ccdd0
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_exit.c
@@ -4348,17 +4340,17 @@ data_ov043_020ccdd0 kind:data(any) addr:0x020ccdd0
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_panel.c
 /////////////////////////////////////////////////////////////
-@1271 kind:data(any) addr:0x020cce14 local
+@1409 kind:data(byte[17]) addr:0x020cce14 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_board.c
 /////////////////////////////////////////////////////////////
-@1295 kind:data(any) addr:0x020cce28 local
+@1449 kind:data(byte[17]) addr:0x020cce28 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_textScr.c
 /////////////////////////////////////////////////////////////
-@1268 kind:data(any) addr:0x020cce3c local
+@1535 kind:data(byte[19]) addr:0x020cce3c local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_textScrU.c
@@ -4368,7 +4360,7 @@ data_ov043_020ccdd0 kind:data(any) addr:0x020ccdd0
 /////////////////////////////////////////////////////////////
 // src/Interface/Screen/Depart/Depart_cur.c
 /////////////////////////////////////////////////////////////
-@1248 kind:data(any) addr:0x020cce64 local
+@1409 kind:data(byte[15]) addr:0x020cce64 local
 
 /////////////////////////////////////////////////////////////
 // src/Debug/Takami/Save.c
@@ -4418,17 +4410,17 @@ Save_FriendDataName kind:data(byte[17]) addr:0x020cce84 local
 // src/Interface/Debug/NRep.c
 /////////////////////////////////////////////////////////////
 data_ov043_020cd164 kind:data(any) addr:0x020cd164
-data_ov043_020cd168 kind:data(any) addr:0x020cd168
-data_ov043_020cd174 kind:data(any) addr:0x020cd174
-data_ov043_020cd18c kind:data(any) addr:0x020cd18c
-data_ov043_020cd1a8 kind:data(any) addr:0x020cd1a8
-data_ov043_020cd1c4 kind:data(any) addr:0x020cd1c4
-data_ov043_020cd1e0 kind:data(any) addr:0x020cd1e0
-data_ov043_020cd1fc kind:data(any) addr:0x020cd1fc
-data_ov043_020cd218 kind:data(any) addr:0x020cd218
-data_ov043_020cd238 kind:data(any) addr:0x020cd238
-data_ov043_020cd248 kind:data(any) addr:0x020cd248
-data_ov043_020cd25c kind:data(any) addr:0x020cd25c
+@1738 kind:data(byte[11]) addr:0x020cd168 local
+@1702 kind:data(byte[22]) addr:0x020cd174 local
+@1703 kind:data(byte[25]) addr:0x020cd18c local
+@1704 kind:data(byte[25]) addr:0x020cd1a8 local
+@1706 kind:data(byte[27]) addr:0x020cd1c4 local
+@1707 kind:data(byte[27]) addr:0x020cd1e0 local
+@1705 kind:data(byte[27]) addr:0x020cd1fc local
+@1708 kind:data(byte[29]) addr:0x020cd218 local
+@1806 kind:data(byte[14]) addr:0x020cd238 local
+@1771 kind:data(byte[17]) addr:0x020cd248 local
+@1781 kind:data(byte[13]) addr:0x020cd25c local
 
 //////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////
@@ -4439,12 +4431,12 @@ data_ov043_020cd25c kind:data(any) addr:0x020cd25c
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuBadge.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cd280 kind:bss addr:0x020cd280 local
+MenuBadge_State kind:bss addr:0x020cd280 local
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Phone/MenuEquip.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cd284 kind:bss addr:0x020cd284 local
+MenuEquip_State kind:bss addr:0x020cd284 local
 
 /////////////////////////////////////////////////////////////
 // src/Debug/Takami/Shop.c
@@ -4459,9 +4451,9 @@ data_ov043_020cd28c kind:bss addr:0x020cd28c
 /////////////////////////////////////////////////////////////
 // src/Debug/Takami/Save.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cd290 kind:bss addr:0x020cd290
+Save_State kind:bss addr:0x020cd290
 
 /////////////////////////////////////////////////////////////
 // src/Interface/Debug/NRep.c
 /////////////////////////////////////////////////////////////
-data_ov043_020cd294 kind:bss addr:0x020cd294
+data_ov043_020cd294 kind:bss(size=0x4) addr:0x020cd294

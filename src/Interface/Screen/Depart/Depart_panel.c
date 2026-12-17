@@ -1,7 +1,5 @@
 #include "Interface/Screen/Depart.h"
 
-extern BinIdentifier data_ov043_020cad90;
-
 typedef struct {
     /* 0x00 */ Sprite        sprite;
     /* 0x40 */ s32           unk_40;
@@ -14,12 +12,12 @@ typedef struct {
     /* 0x8 */ u16           unk_8;
 } DepartPanelArgs;
 
-static SpriteFrameInfo* func_ov043_020be59c(Sprite* sprite, s32 arg, s32 mode);
+static SpriteFrameInfo* Depart_panel_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              DepartPanel_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_Depart_panel = {"Tsk_Depart_panel", DepartPanel_RunTask, sizeof(DepartPanel)};
 
-static const SpriteAnimation data_ov043_020cae50 = {
+static const SpriteAnimation Depart_panel_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -28,12 +26,11 @@ static const SpriteAnimation data_ov043_020cae50 = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
-    .frameInfoCallback = func_ov043_020be59c,
+    .pos               = {0x50, 0x50},
+    .frameInfoCallback = Depart_panel_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020cad90,
+    .binIden           = &Depart_BinIdentifiers[4],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -46,19 +43,19 @@ static const SpriteAnimation data_ov043_020cae50 = {
     .animIndex         = 1,
 };
 
-static SpriteFrameInfo* func_ov043_020be59c(Sprite* sprite, s32 arg, s32 mode) {
+static SpriteFrameInfo* Depart_panel_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-static void func_ov043_020be638(DepartPanel* panel, Sprite* sprite, DepartPanelArgs* args) {
+static void Depart_panel_Load(DepartPanel* panel, Sprite* sprite, DepartPanelArgs* args) {
     DepartObject* depart = panel->depart;
 
-    SpriteAnimation anim = data_ov043_020cae50;
+    SpriteAnimation anim = Depart_panel_Anim;
 
     anim.dataType  = args->dataType;
     anim.animIndex = 1;
-    anim.posX      = args->unk_8 * 10 + data_ov043_020ccd00[depart->unk_0C].x;
-    anim.posY      = args->unk_8 * 37 + data_ov043_020ccd00[depart->unk_0C].y;
+    anim.pos.x     = Depart_FloorPositions[depart->unk_0C].x + args->unk_8 * 10;
+    anim.pos.y     = Depart_FloorPositions[depart->unk_0C].y + args->unk_8 * 37;
 
     _Sprite_Load(sprite, &anim);
 }
@@ -69,7 +66,7 @@ static s32 DepartPanel_Init(TaskPool* pool, Task* task, void* args) {
 
     panel->unk_40 = 1;
     panel->depart = panelArgs->depart;
-    func_ov043_020be638(panel, &panel->sprite, panelArgs);
+    Depart_panel_Load(panel, &panel->sprite, panelArgs);
     return 1;
 }
 

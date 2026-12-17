@@ -35,8 +35,8 @@ static void Result_num_Param_LoadLabels(Result_num_Param* numParam, ResultObject
 
     for (s16 i = 0; i < 9; i++) {
         anim->animIndex = frames[i];
-        anim->posX      = positions[i][0];
-        anim->posY      = positions[i][1];
+        anim->pos.x     = positions[i][0];
+        anim->pos.y     = positions[i][1];
         _Sprite_Load(&sprites[i], anim);
     }
 }
@@ -71,8 +71,8 @@ static void Result_num_Param_LoadTime(Result_num_Param* numParam, ResultObject* 
 
     for (i = 0, posX = 0x7F; i < 5; i++) {
         anim->animIndex = digits[i] + 0x21;
-        anim->posX      = posX;
-        anim->posY      = 0x26;
+        anim->pos.x     = posX;
+        anim->pos.y     = 0x26;
         _Sprite_Load(&sprites[i + 9], anim);
         posX += 7;
     }
@@ -114,16 +114,16 @@ static void Result_num_Param_LoadLevels(Result_num_Param* numParam, ResultObject
 
     for (i = 0, x = 0x7F; i < 2; i++) {
         anim->animIndex = digitsA[i] + 0xF;
-        anim->posX      = offset + x;
-        anim->posY      = 0x35;
+        anim->pos.x     = offset + x;
+        anim->pos.y     = 0x35;
         _Sprite_Load(&sprites[i + 14], anim);
         x += 7;
     }
 
     for (i = 0; i < 4; i++) {
         anim->animIndex = digitsB[i] + 0xF;
-        anim->posX      = posX[i] + 0xAD;
-        anim->posY      = 0x35;
+        anim->pos.x     = posX[i] + 0xAD;
+        anim->pos.y     = 0x35;
         _Sprite_Load(&sprites[i + 16], anim);
     }
 }
@@ -146,14 +146,14 @@ static void Result_num_Param_LoadRateA(Result_num_Param* numParam, ResultObject*
     digits[2] = 0xA;
 
     anim->animIndex = owner->timeRank + 0x1B;
-    anim->posX      = 0x83;
-    anim->posY      = 0x44;
+    anim->pos.x     = 0x83;
+    anim->pos.y     = 0x44;
     _Sprite_Load(&sprites[20], anim);
 
     for (s16 i = 0; i < 4; i++) {
         anim->animIndex = digits[i] + 0xF;
-        anim->posX      = posX[i] + 0xAD;
-        anim->posY      = 0x44;
+        anim->pos.x     = posX[i] + 0xAD;
+        anim->pos.y     = 0x44;
         _Sprite_Load(&sprites[i + 21], anim);
     }
 }
@@ -175,14 +175,14 @@ static void Result_num_Param_LoadRateB(Result_num_Param* numParam, ResultObject*
     digits[2] = 0xA;
 
     anim->animIndex = owner->rateBRank + 0x1B;
-    anim->posX      = 0x83;
-    anim->posY      = 0x53;
+    anim->pos.x     = 0x83;
+    anim->pos.y     = 0x53;
     _Sprite_Load(&sprites[25], anim);
 
     for (s16 i = 0; i < 4; i++) {
         anim->animIndex = digits[i] + 0xF;
-        anim->posX      = posX[i] + 0xAD;
-        anim->posY      = 0x53;
+        anim->pos.x     = posX[i] + 0xAD;
+        anim->pos.y     = 0x53;
         _Sprite_Load(&sprites[i + 26], anim);
     }
 }
@@ -209,14 +209,14 @@ static void Result_num_Param_LoadRateC(Result_num_Param* numParam, ResultObject*
     digits[2] = 0xA;
 
     anim->animIndex = level + 0xF;
-    anim->posX      = 0x83;
-    anim->posY      = 0x62;
+    anim->pos.x     = 0x83;
+    anim->pos.y     = 0x62;
     _Sprite_Load(&sprites[30], anim);
 
     for (s16 i = 0; i < 4; i++) {
         anim->animIndex = digits[i] + 0xF;
-        anim->posX      = posX[i] + 0xAD;
-        anim->posY      = 0x62;
+        anim->pos.x     = posX[i] + 0xAD;
+        anim->pos.y     = 0x62;
         _Sprite_Load(&sprites[i + 31], anim);
     }
 }
@@ -224,8 +224,8 @@ static void Result_num_Param_LoadRateC(Result_num_Param* numParam, ResultObject*
 static void Result_num_Param_LoadGrade(Result_num_Param* numParam, ResultObject* owner, Sprite* sprites,
                                        SpriteAnimation* anim) {
     anim->animIndex = owner->overallRank + 0x2B;
-    anim->posX      = 0x56;
-    anim->posY      = 0x7B;
+    anim->pos.x     = 0x56;
+    anim->pos.y     = 0x7B;
     _Sprite_Load(&sprites[35], anim);
 }
 
@@ -243,8 +243,8 @@ static void Result_num_Param_LoadPoints(Result_num_Param* numParam, ResultObject
 
     for (i = 0, posX = 0xB0; i < 5; i++) {
         anim->animIndex = digits[i] + 0x21;
-        anim->posX      = posX;
-        anim->posY      = 0x7B;
+        anim->pos.x     = posX;
+        anim->pos.y     = 0x7B;
         _Sprite_Load(&sprites[i + 36], anim);
         posX += 7;
     }
@@ -294,8 +294,7 @@ static const SpriteAnimation Result_num_Param_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_num_Param_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,

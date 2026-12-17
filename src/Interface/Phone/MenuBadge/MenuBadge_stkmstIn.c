@@ -15,8 +15,7 @@ typedef struct {
 typedef struct {
     /* 0x0 */ s32              dataType;
     /* 0x4 */ MenuBadgeObject* menuBadge;
-    /* 0x8 */ s16              x;
-    /* 0xA */ s16              y;
+    /* 0x8 */ VtxXY            pos;
     /* 0xC */ u16              frame;
 } MenuBadge_stkmstIn_Args;
 
@@ -27,16 +26,19 @@ static const TaskHandle Tsk_MenuBadge_stkmstIn = {"Tsk_MenuBadge_stkmstIn", Menu
                                                   sizeof(MenuBadge_stkmstIn)};
 
 static const SpriteAnimation MenuBadge_stkmstIn_Anim = {
-    .bits_0_1          = 0,
-    .dataType          = 0,
-    .bit_6             = 0,
-    .bits_7_9          = 5,
-    .bits_10_11        = 0,
-    .bits_12_13        = 1,
-    .bits_14_15        = 0,
-    .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .bits_0_1   = 0,
+    .dataType   = 0,
+    .bit_6      = 0,
+    .bits_7_9   = 5,
+    .bits_10_11 = 0,
+    .bits_12_13 = 1,
+    .bits_14_15 = 0,
+#ifdef REGION_USA
+    .unk_02.raw = 0x800,
+#else
+    .unk_02.raw = 0,
+#endif
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_stkmstIn_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -57,31 +59,32 @@ static SpriteFrameInfo* MenuBadge_stkmstIn_GetFrameInfo(Sprite* sprite, s32 arg,
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching: incorrect instruction arguments
 static void MenuBadge_stkmstIn_Load(MenuBadge_stkmstIn* stkmstIn, Sprite* sprite, MenuBadge_stkmstIn_Args* args) {
     SpriteAnimation anim = MenuBadge_stkmstIn_Anim;
 
     anim.dataType = args->dataType;
-    anim.posX     = args->x;
-    anim.posY     = args->y;
+    anim.pos.x    = args->pos.x;
+    anim.pos.y    = args->pos.y;
 
-    if (anim.posX < 30) {
-        anim.posX = 30;
+#ifdef REGION_USA
+    if (anim.pos.x < 30) {
+        anim.pos.x = 30;
     }
-    if (anim.posX > 226) {
-        anim.posX = 226;
+    if (anim.pos.x > 226) {
+        anim.pos.x = 226;
     }
-    if (anim.posY < 48) {
-        anim.posY = 48;
+    if (anim.pos.y < 48) {
+        anim.pos.y = 48;
     }
 
-    anim.posY          = args->x;
+    anim.pos.y = ((SpriteAnimation*)&anim)->pos.y;
+#endif
     anim.animIndex     = (args->frame) + 0x5B;
     stkmstIn->visible  = TRUE;
-    stkmstIn->posY     = I2F(anim.posY);
+    stkmstIn->posY     = I2F(anim.pos.y);
     stkmstIn->velocity = 0x6000;
     stkmstIn->accel    = -0x666;
-    stkmstIn->targetY  = I2F(anim.posY - 30);
+    stkmstIn->targetY  = I2F(anim.pos.y - 30);
     _Sprite_Load(sprite, &anim);
 }
 
@@ -165,13 +168,12 @@ static s32 MenuBadge_stkmstIn_RunTask(TaskPool* pool, Task* task, void* args, s3
     return stages.iter[stage](pool, task, args);
 }
 
-s32 MenuBadge_stkmstIn_CreateTask(TaskPool* pool, s32 dataType, Point pos, s16 frame, MenuBadgeObject* badge) {
+s32 MenuBadge_stkmstIn_CreateTask(TaskPool* pool, s32 dataType, VtxXY pos, s16 frame, MenuBadgeObject* badge) {
     MenuBadge_stkmstIn_Args args;
 
     args.dataType  = dataType;
     args.menuBadge = badge;
-    args.x         = pos.x;
-    args.y         = pos.y;
+    args.pos       = pos;
     args.frame     = frame;
 
     return EasyTask_CreateTask(pool, &Tsk_MenuBadge_stkmstIn, NULL, 0, NULL, &args);

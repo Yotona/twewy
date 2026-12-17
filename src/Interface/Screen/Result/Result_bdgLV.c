@@ -28,8 +28,7 @@ static const SpriteAnimation Result_bdgLV_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_bdgLV_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -103,18 +102,18 @@ static void Result_bdgLV_Load(Result_bdgLV* bdgLV, Sprite* sprites, Result_bdgLV
     Result_bdgLV_UpdateDigits(bdgLV, args->index);
 
     anim.animIndex = 0x29;
-    anim.posX      = posX[args->index] - 7;
-    anim.posY      = 0xB2;
+    anim.pos.x     = posX[args->index] - 7;
+    anim.pos.y     = 0xB2;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = bdgLV->tensDigit + 0x2A;
-    anim.posX      = bdgLV->onesOffsetX + posX[args->index];
-    anim.posY      = 0xB2;
+    anim.pos.x     = bdgLV->onesOffsetX + posX[args->index];
+    anim.pos.y     = 0xB2;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = bdgLV->onesDigit + 0x2A;
-    anim.posX      = posX[args->index] - 2;
-    anim.posY      = 0xB2;
+    anim.pos.x     = posX[args->index] - 2;
+    anim.pos.y     = 0xB2;
     _Sprite_Load(&sprites[2], &anim);
 }
 

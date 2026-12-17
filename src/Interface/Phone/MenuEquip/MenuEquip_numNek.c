@@ -25,12 +25,11 @@ static const SpriteAnimation MenuEquip_numNek_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_numNek_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 4,
@@ -112,7 +111,7 @@ static void MenuEquip_numNek_UpdateDigits(MenuEquip_numNek* numNek) {
     MenuEquipObject* owner = numNek->owner;
     s16              digits[4];
     s16              signFrame;
-    s32              frameBase;
+    s16              frameBase;
     s16              i;
 
     MenuEquip_numNek_CalcDigits4(owner->stats[0].health, digits, &numNek->visible[0]);
@@ -184,12 +183,11 @@ static void MenuEquip_numNek_UpdateDigits(MenuEquip_numNek* numNek) {
     }
 }
 
-// Nonmatching: regswap between frameBase and the x counter
 static void MenuEquip_numNek_Load(MenuEquip_numNek* numNek, Sprite* sprites, MenuEquip_numNek_Args* args) {
     MenuEquipObject* owner = numNek->owner;
     SpriteAnimation  anim  = MenuEquip_numNek_Anim;
     s16              digits[4];
-    s32              frameBase;
+    s16              frameBase;
     s16              i;
 
     anim.dataType = args->dataType;
@@ -197,8 +195,8 @@ static void MenuEquip_numNek_Load(MenuEquip_numNek* numNek, Sprite* sprites, Men
     MenuEquip_numNek_CalcDigits4(owner->stats[0].health, digits, &numNek->visible[0]);
     for (i = 0; i < 4; i++) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = i * 5 + 0x16;
-        anim.posY      = 0x4C;
+        anim.pos.x     = i * 5 + 0x16;
+        anim.pos.y     = 0x4C;
         _Sprite_Load(&sprites[i], &anim);
     }
 
@@ -209,46 +207,46 @@ static void MenuEquip_numNek_Load(MenuEquip_numNek* numNek, Sprite* sprites, Men
         anim.animIndex = 0x22;
         frameBase      = 0x18;
     }
-    anim.posX          = 0x2E;
-    anim.posY          = 0x4C;
+    anim.pos.x         = 0x2E;
+    anim.pos.y         = 0x4C;
     numNek->visible[4] = TRUE;
     _Sprite_Load(&sprites[4], &anim);
     MenuEquip_numNek_CalcDigits4(owner->stats[0].healthBonus, digits, &numNek->visible[5]);
     for (i = 0; i < 4; i++) {
         anim.animIndex = frameBase + digits[i];
-        anim.posX      = i * 5 + 0x2E;
-        anim.posY      = 0x4C;
+        anim.pos.x     = i * 5 + 0x2E;
+        anim.pos.y     = 0x4C;
         _Sprite_Load(&sprites[i + 5], &anim);
     }
 
     MenuEquip_numNek_CalcDigits3(owner->stats[0].braveryBonus, digits, &numNek->visible[9]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = i * 5 + 0x5D;
-        anim.posY      = 0x5A;
+        anim.pos.x     = i * 5 + 0x5D;
+        anim.pos.y     = 0x5A;
         _Sprite_Load(&sprites[i + 9], &anim);
         numNek->visible[i + 9] = FALSE;
     }
 
     anim.animIndex      = 0x2D;
-    anim.posX           = 0x70;
-    anim.posY           = 0x5A;
+    anim.pos.x          = 0x70;
+    anim.pos.y          = 0x5A;
     numNek->visible[12] = FALSE;
     _Sprite_Load(&sprites[12], &anim);
 
     MenuEquip_numNek_CalcDigits3(owner->stats[0].bravery, digits, &numNek->visible[13]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 0x23;
-        anim.posX      = i * 5 + 0x70;
-        anim.posY      = 0x5A;
+        anim.pos.x     = i * 5 + 0x70;
+        anim.pos.y     = 0x5A;
         _Sprite_Load(&sprites[i + 13], &anim);
     }
 
     MenuEquip_numNek_CalcDigits3(owner->stats[0].attack, digits, &numNek->visible[16]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = i * 5 + 0x5D;
-        anim.posY      = 0x62;
+        anim.pos.x     = i * 5 + 0x5D;
+        anim.pos.y     = 0x62;
         _Sprite_Load(&sprites[i + 16], &anim);
     }
 
@@ -259,23 +257,23 @@ static void MenuEquip_numNek_Load(MenuEquip_numNek* numNek, Sprite* sprites, Men
         anim.animIndex = 0x22;
         frameBase      = 0x18;
     }
-    anim.posX           = 0x70;
-    anim.posY           = 0x62;
+    anim.pos.x          = 0x70;
+    anim.pos.y          = 0x62;
     numNek->visible[19] = TRUE;
     _Sprite_Load(&sprites[19], &anim);
     MenuEquip_numNek_CalcDigits3(owner->stats[0].attackBonus, digits, &numNek->visible[20]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = frameBase + digits[i];
-        anim.posX      = i * 5 + 0x70;
-        anim.posY      = 0x62;
+        anim.pos.x     = i * 5 + 0x70;
+        anim.pos.y     = 0x62;
         _Sprite_Load(&sprites[i + 20], &anim);
     }
 
     MenuEquip_numNek_CalcDigits3(owner->stats[0].defense, digits, &numNek->visible[23]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = i * 5 + 0x5D;
-        anim.posY      = 0x6A;
+        anim.pos.x     = i * 5 + 0x5D;
+        anim.pos.y     = 0x6A;
         _Sprite_Load(&sprites[i + 23], &anim);
     }
 
@@ -286,15 +284,15 @@ static void MenuEquip_numNek_Load(MenuEquip_numNek* numNek, Sprite* sprites, Men
         anim.animIndex = 0x22;
         frameBase      = 0x18;
     }
-    anim.posX           = 0x70;
-    anim.posY           = 0x6A;
+    anim.pos.x          = 0x70;
+    anim.pos.y          = 0x6A;
     numNek->visible[26] = TRUE;
     _Sprite_Load(&sprites[26], &anim);
     MenuEquip_numNek_CalcDigits3(owner->stats[0].defenseBonus, digits, &numNek->visible[27]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = frameBase + digits[i];
-        anim.posX      = i * 5 + 0x70;
-        anim.posY      = 0x6A;
+        anim.pos.x     = i * 5 + 0x70;
+        anim.pos.y     = 0x6A;
         _Sprite_Load(&sprites[i + 27], &anim);
     }
 }

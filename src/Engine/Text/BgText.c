@@ -7,18 +7,6 @@
 #include <nitro/gx/gx_bg.h>
 #include <nitro/mi/cpumem.h>
 
-/**
- * A text layer drawn on a background: owns the BG character block and palette it allocates and
- * a TextObject set up from a template. Character tiles 0 and 1 are a blank tile and a tile filled
- * with the template's first color index.
- */
-typedef struct {
-    /* 0x00 */ s32              engine;
-    /* 0x04 */ BgResource*      chr;
-    /* 0x08 */ PaletteResource* pal;
-    /* 0x0C */ TextObject       text;
-} BgText;
-
 typedef struct {
     /* 0x00 */ u32   type;
     /* 0x04 */ void* addr;

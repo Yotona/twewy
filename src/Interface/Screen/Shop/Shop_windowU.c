@@ -35,8 +35,7 @@ static const SpriteAnimation Shop_windowU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 80,
-    .posY              = 92,
+    .pos               = {80, 92},
     .frameInfoCallback = Shop_windowU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -93,8 +92,8 @@ static void Shop_windowU_Load(Shop_windowU* window, Sprite* sprite, Shop_windowU
     anim.unk_28    = 4;
     _Sprite_Load(&sprite[0], &anim);
 
-    anim.posX += 3;
-    anim.posY += 3;
+    anim.pos.x += 3;
+    anim.pos.y += 3;
     _Sprite_Load(&sprite[1], &anim);
 
     Sprite_UpdateAndCheck(sprite);

@@ -29,8 +29,7 @@ static const SpriteAnimation TusinSet_sbar2_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xc00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_sbar2_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -57,18 +56,18 @@ static void TusinSet_sbar2_Load(Sprite* sprites, TusinSet_sbar2_Args* args) {
     anim.dataType = args->dataType;
 
     anim.animIndex = 32;
-    anim.posX      = 248;
-    anim.posY      = 143;
+    anim.pos.x     = 248;
+    anim.pos.y     = 143;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 17;
-    anim.posX      = 248;
-    anim.posY      = 88;
+    anim.pos.x     = 248;
+    anim.pos.y     = 88;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 18;
-    anim.posX      = 248;
-    anim.posY      = 150;
+    anim.pos.x     = 248;
+    anim.pos.y     = 150;
     _Sprite_Load(&sprites[2], &anim);
 }
 

@@ -37,8 +37,7 @@ static const SpriteAnimation MenuTop_numLV_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_numLV_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -148,8 +147,8 @@ void MenuTop_numLV_Load(MenuTop_numLV* taskData, Sprite* sprites, MenuTop_numLV_
 
     for (i = 0; i < 5; i++) {
         anim.animIndex = digitFrames[i];
-        anim.posX      = digitX[i] + xOffsets[i];
-        anim.posY      = 139;
+        anim.pos.x     = digitX[i] + xOffsets[i];
+        anim.pos.y     = 139;
         _Sprite_Load(&sprites[i], &anim);
     }
 

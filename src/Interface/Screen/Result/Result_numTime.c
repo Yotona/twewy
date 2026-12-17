@@ -26,8 +26,7 @@ static const SpriteAnimation Result_numTime_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_numTime_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -109,14 +108,14 @@ static void Result_numTime_Load(Result_numTime* numTime, Sprite* sprites, Result
         } else {
             anim.animIndex = digits[i] + 0xF;
         }
-        anim.posX = posX[i];
-        anim.posY = 8;
+        anim.pos.x = posX[i];
+        anim.pos.y = 8;
         _Sprite_Load(&sprites[i], &anim);
     }
 
     anim.animIndex = 1;
-    anim.posX      = 0xD8;
-    anim.posY      = 8;
+    anim.pos.x     = 0xD8;
+    anim.pos.y     = 8;
     _Sprite_Load(&sprites[8], &anim);
 }
 

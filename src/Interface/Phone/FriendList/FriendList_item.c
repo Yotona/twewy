@@ -27,8 +27,7 @@ static const SpriteAnimation FriendList_item_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_item_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,8 +52,8 @@ static void FriendList_item_Load(FriendList_item* item, Sprite* sprite, FriendLi
     SpriteAnimation anim = FriendList_item_Anim;
 
     anim.dataType = args->dataType;
-    anim.posX     = 21;
-    anim.posY     = args->slot * 48 + 57;
+    anim.pos.x    = 21;
+    anim.pos.y    = args->slot * 48 + 57;
     anim.bits_7_9 = 5;
     if (args->graphicIndex == 0xFFFF) {
         anim.packIndex = 1;

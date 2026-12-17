@@ -35,8 +35,7 @@ static const SpriteAnimation Shop_numMoneyNek_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_numMoneyNek_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -112,7 +111,7 @@ void Shop_numMoneyNek_Load(Shop_numMoneyNek* numMoney, Sprite* sprites, Shop_num
     SpriteAnimation anim = Shop_numMoneyNek_Anim;
 
 #ifdef REGION_USA
-    Point positions[5] = {
+    VtxXY positions[5] = {
         {-10,  0},
         { 10, 16},
         { 22, 32},
@@ -128,36 +127,36 @@ void Shop_numMoneyNek_Load(Shop_numMoneyNek* numMoney, Sprite* sprites, Shop_num
 
 #ifdef REGION_USA
     anim.animIndex = 39;
-    anim.posX      = positions[0].x + 147;
-    anim.posY      = 9;
+    anim.pos.x     = positions[0].x + 147;
+    anim.pos.y     = 9;
     _Sprite_Load(&sprites[0], &anim);
 
     for (u16 i = 0; i < 7; i++) {
         anim.animIndex = digits[i] + 29;
-        anim.posX      = ((s16*)positions)[i + 1] + 147;
-        anim.posY      = 9;
+        anim.pos.x     = ((s16*)positions)[i + 1] + 147;
+        anim.pos.y     = 9;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 
     anim.animIndex = 69;
-    anim.posX      = positions[4].x + 147;
-    anim.posY      = 9;
+    anim.pos.x     = positions[4].x + 147;
+    anim.pos.y     = 9;
     _Sprite_Load(&sprites[8], &anim);
 
     anim.animIndex = 69;
-    anim.posX      = positions[4].y + 147;
-    anim.posY      = 9;
+    anim.pos.x     = positions[4].y + 147;
+    anim.pos.y     = 9;
     _Sprite_Load(&sprites[9], &anim);
 #else
     anim.animIndex = 39;
-    anim.posX      = 132;
-    anim.posY      = 9;
+    anim.pos.x     = 132;
+    anim.pos.y     = 9;
     _Sprite_Load(&sprites[0], &anim);
 
     for (u16 i = 0; i < 7; i++) {
         anim.animIndex = digits[i] + 29;
-        anim.posX      = i * 8 + 140;
-        anim.posY      = 9;
+        anim.pos.x     = i * 8 + 140;
+        anim.pos.y     = 9;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 #endif

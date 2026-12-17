@@ -27,8 +27,7 @@ static const SpriteAnimation MenuBadge_helpCur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_helpCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -59,18 +58,18 @@ static void MenuBadge_helpCur_Load(MenuBadge_helpCur* helpCur, Sprite* sprites, 
     }
 
     anim.animIndex = 0x55;
-    anim.posX      = 0x30;
-    anim.posY      = 0x58;
+    anim.pos.x     = 0x30;
+    anim.pos.y     = 0x58;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 0x57;
-    anim.posX      = 0xD0;
-    anim.posY      = 0x58;
+    anim.pos.x     = 0xD0;
+    anim.pos.y     = 0x58;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 0x59;
-    anim.posX      = 0x80;
-    anim.posY      = 0x7D;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 0x7D;
     _Sprite_Load(&sprites[2], &anim);
 
     if (Inventory_IsHelpSeen(4) == 0) {
@@ -87,38 +86,32 @@ static s32 MenuBadge_helpCur_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching
 static s32 MenuBadge_helpCur_Update(TaskPool* pool, Task* task, void* args) {
     MenuBadge_helpCur* helpCur = task->data;
     MenuBadgeObject*   owner   = helpCur->menuBadge;
 
-    s32 idleFrame   = 0x55;
-    s32 activeFrame = 0x56;
-
     for (s32 i = 0; i < 3; i++) {
         if (owner->helpButtonPressed[i] == 1) {
-            MenuBadge_SetSpriteFrameFromPack(&helpCur->sprites[i], activeFrame, 3, 2);
+            MenuBadge_SetSpriteFrameFromPack(&helpCur->sprites[i], 86 + i * 2, 3, 2);
             if (owner->pressTimer != 0) {
                 owner->pressTimer--;
             } else {
                 owner->helpButtonPressed[i] = 0;
             }
         } else {
-            MenuBadge_SetSpriteFrameFromPack(&helpCur->sprites[i], idleFrame, 3, 2);
+            MenuBadge_SetSpriteFrameFromPack(&helpCur->sprites[i], 85 + i * 2, 3, 2);
         }
-        activeFrame += 2;
-        idleFrame += 2;
     }
 
     if (owner->helpPage == 0) {
         helpCur->visible[0] = FALSE;
         helpCur->visible[1] = TRUE;
-    } else if (owner->helpPage != 10) {
-        helpCur->visible[0] = TRUE;
-        helpCur->visible[1] = TRUE;
-    } else {
+    } else if (owner->helpPage == 10) {
         helpCur->visible[0] = TRUE;
         helpCur->visible[1] = FALSE;
+    } else {
+        helpCur->visible[0] = TRUE;
+        helpCur->visible[1] = TRUE;
     }
 
     if (Inventory_IsHelpSeen(4) == 1) {

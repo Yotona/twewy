@@ -15,12 +15,12 @@ typedef struct {
     /* 0x4 */ MenuBadgeObject* menuBadge;
 } MenuBadge_sbar_Args;
 
-static SpriteFrameInfo* func_ov043_02094854(Sprite* sprite, s32 arg, s32 mode);
-static s32              func_ov043_02094d78(TaskPool* pool, Task* task, void* args, s32 stage);
+static SpriteFrameInfo* MenuBadge_sbar_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
+static s32              MenuBadge_sbar_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const TaskHandle Tsk_MenuBadge_sbar = {"Tsk_MenuBadge_sbar", func_ov043_02094d78, sizeof(MenuBadge_sbar)};
+static const TaskHandle Tsk_MenuBadge_sbar = {"Tsk_MenuBadge_sbar", MenuBadge_sbar_RunTask, sizeof(MenuBadge_sbar)};
 
-static const SpriteAnimation data_ov043_020c89f8 = {
+static const SpriteAnimation MenuBadge_sbar_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -29,9 +29,8 @@ static const SpriteAnimation data_ov043_020c89f8 = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
-    .frameInfoCallback = func_ov043_02094854,
+    .pos               = {0x50, 0x50},
+    .frameInfoCallback = MenuBadge_sbar_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
     .binIden           = &MenuBadge_BinIdentifiers[2],
@@ -47,21 +46,24 @@ static const SpriteAnimation data_ov043_020c89f8 = {
     .animIndex         = 1,
 };
 
-// Nonmatching
-static u16 func_ov043_020947bc(u16 posY, u8 mode) {
+static u16 MenuBadge_sbar_PosToScroll(u16 posY, u8 mode) {
     u32 y = posY;
+    s32 maxSteps;
+
     if (y < 101) {
         y = 101;
     }
-
-    u16 maxSteps;
     if (mode == 0) {
         maxSteps = 29;
     } else {
         maxSteps = 35;
     }
 
-    u32 step = (u32)(FX_Divide((y - 101) << 0xC, 0x3E000 / (maxSteps + 1)) * 0x10) >> 0x10;
+#ifdef REGION_USA
+    u32 step = (u16)F2I(FX_Divide(I2F(y - 101), 0x3E000 / ((u16)maxSteps + 1)));
+#else
+    u32 step = (u16)((u16)maxSteps * (u16)(y - 101) / 62);
+#endif
 
     if (maxSteps < step) {
         step = maxSteps;
@@ -69,7 +71,7 @@ static u16 func_ov043_020947bc(u16 posY, u8 mode) {
     return step * 8;
 }
 
-static u16 func_ov043_02094818(u16 scroll, u8 mode) {
+static u16 MenuBadge_sbar_ScrollToPos(u16 scroll, u8 mode) {
     s32 maxSteps;
 
     if (mode == 0) {
@@ -85,32 +87,32 @@ static u16 func_ov043_02094818(u16 scroll, u8 mode) {
     return y;
 }
 
-static SpriteFrameInfo* func_ov043_02094854(Sprite* sprite, s32 arg, s32 mode) {
+static SpriteFrameInfo* MenuBadge_sbar_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-static void func_ov043_020948f0(Sprite* sprites, MenuBadge_sbar_Args* args) {
-    SpriteAnimation anim = data_ov043_020c89f8;
+static void MenuBadge_sbar_Load(Sprite* sprites, MenuBadge_sbar_Args* args) {
+    SpriteAnimation anim = MenuBadge_sbar_Anim;
 
     anim.dataType = args->dataType;
 
     anim.animIndex = 0x20;
-    anim.posX      = 0xF8;
-    anim.posY      = 0x65;
+    anim.pos.x     = 0xF8;
+    anim.pos.y     = 0x65;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 0x1E;
-    anim.posX      = 0xF8;
-    anim.posY      = 0x4A;
+    anim.pos.x     = 0xF8;
+    anim.pos.y     = 0x4A;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 0x1F;
-    anim.posX      = 0xF8;
-    anim.posY      = 0xAA;
+    anim.pos.x     = 0xF8;
+    anim.pos.y     = 0xAA;
     _Sprite_Load(&sprites[2], &anim);
 }
 
-static s32 func_ov043_020949bc(TaskPool* pool, Task* task, void* args) {
+static s32 MenuBadge_sbar_Init(TaskPool* pool, Task* task, void* args) {
     MenuBadge_sbar_Args* initArgs = args;
     MenuBadgeObject*     owner    = initArgs->menuBadge;
 
@@ -119,11 +121,11 @@ static s32 func_ov043_020949bc(TaskPool* pool, Task* task, void* args) {
     sbar->menuBadge   = owner;
     sbar->prevListTop = owner->listTop;
 
-    func_ov043_020948f0(sbar->sprites, initArgs);
+    MenuBadge_sbar_Load(sbar->sprites, initArgs);
     return 1;
 }
 
-static s32 func_ov043_020949e8(TaskPool* pool, Task* task, void* args) {
+static s32 MenuBadge_sbar_Update(TaskPool* pool, Task* task, void* args) {
     MenuBadge_sbar*  sbar  = task->data;
     MenuBadgeObject* owner = sbar->menuBadge;
     TouchCoord       coord;
@@ -137,11 +139,11 @@ static s32 func_ov043_020949e8(TaskPool* pool, Task* task, void* args) {
 
     if (owner->flags & MENUBADGE_FLAG_SCROLL_JUMP) {
         TouchInput_GetCoord(&coord);
-        owner->listTop = func_ov043_020947bc((u16)(coord.y + 0xC), owner->listMode);
+        owner->listTop = MenuBadge_sbar_PosToScroll((u16)(coord.y + 0xC), owner->listMode);
         owner->flags &= ~MENUBADGE_FLAG_SCROLL_JUMP;
         owner->flags |= MENUBADGE_FLAG_SCROLL_DRAG;
 
-        sbar->sprites[0].posY = func_ov043_02094818(owner->listTop, owner->listMode);
+        sbar->sprites[0].posY = MenuBadge_sbar_ScrollToPos(owner->listTop, owner->listMode);
     }
 
     if (owner->flags & MENUBADGE_FLAG_SCROLL_DRAG) {
@@ -164,7 +166,7 @@ static s32 func_ov043_020949e8(TaskPool* pool, Task* task, void* args) {
             sbar->sprites[0].posY = 163;
         }
 
-        owner->listTop = func_ov043_020947bc(sbar->sprites[0].posY, owner->listMode);
+        owner->listTop = MenuBadge_sbar_PosToScroll(sbar->sprites[0].posY, owner->listMode);
 
         if (TouchInput_WasTouchReleased() != 0) {
             owner->flags &= ~MENUBADGE_FLAG_SCROLL_DRAG;
@@ -225,7 +227,7 @@ static s32 func_ov043_020949e8(TaskPool* pool, Task* task, void* args) {
             }
         }
 
-        sbar->sprites[0].posY = func_ov043_02094818(owner->listTop, owner->listMode);
+        sbar->sprites[0].posY = MenuBadge_sbar_ScrollToPos(owner->listTop, owner->listMode);
     }
 
     if (sbar->prevListTop != owner->listTop) {
@@ -239,7 +241,7 @@ static s32 func_ov043_020949e8(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-static s32 func_ov043_02094d20(TaskPool* pool, Task* task, void* args) {
+static s32 MenuBadge_sbar_Render(TaskPool* pool, Task* task, void* args) {
     MenuBadge_sbar* sbar = task->data;
 
     for (s32 i = 0; i < 3; i++) {
@@ -248,7 +250,7 @@ static s32 func_ov043_02094d20(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-static s32 func_ov043_02094d4c(TaskPool* pool, Task* task, void* args) {
+static s32 MenuBadge_sbar_Destroy(TaskPool* pool, Task* task, void* args) {
     MenuBadge_sbar* sbar = task->data;
 
     for (s32 i = 0; i < 3; i++) {
@@ -257,12 +259,12 @@ static s32 func_ov043_02094d4c(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-static s32 func_ov043_02094d78(TaskPool* pool, Task* task, void* args, s32 stage) {
+static s32 MenuBadge_sbar_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     TaskStages stages = {
-        .initialize = func_ov043_020949bc,
-        .update     = func_ov043_020949e8,
-        .render     = func_ov043_02094d20,
-        .cleanup    = func_ov043_02094d4c,
+        .initialize = MenuBadge_sbar_Init,
+        .update     = MenuBadge_sbar_Update,
+        .render     = MenuBadge_sbar_Render,
+        .cleanup    = MenuBadge_sbar_Destroy,
     };
     return stages.iter[stage](pool, task, args);
 }

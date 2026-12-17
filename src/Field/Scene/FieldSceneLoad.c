@@ -174,7 +174,7 @@ void func_ov030_020b6ca0(void) {
     obj = Mem_AllocHeapTail(&gDebugHeap, sizeof(EventSelectObject));
     Mem_SetSequence(&gDebugHeap, obj, seq);
     MainOvlDisp_SetCbArg(obj);
-    func_ov030_020b20c0();
+    FieldVBlank_Register();
     g_DisplaySettings.controls[0].layers     = 0;
     obj->prevResources                       = ResourceMgr_ReinitManagers(&obj->resources);
     g_PaletteBuffers[DISPLAY_MAIN].bg[0]     = 0;

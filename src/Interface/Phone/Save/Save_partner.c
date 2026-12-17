@@ -28,8 +28,7 @@ static const SpriteAnimation Save_partner_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Save_partner_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -57,19 +56,19 @@ static void Save_partner_Load(Save_partner* partner, Sprite* sprites, Save_partn
     anim.dataType = args->dataType;
     for (s16 i = 0; i < 3; i++) {
         anim.animIndex = i + 4;
-        anim.posX      = i * 18 + 133;
-        anim.posY      = 12;
+        anim.pos.x     = i * 18 + 133;
+        anim.pos.y     = 12;
         _Sprite_Load(&sprites[i], &anim);
     }
 
     anim.animIndex = 3;
-    anim.posX      = save->partner * 18 + 133;
-    anim.posY      = 12;
+    anim.pos.x     = save->partner * 18 + 133;
+    anim.pos.y     = 12;
     _Sprite_Load(&sprites[3], &anim);
 
     anim.animIndex = 1;
-    anim.posX      = 81;
-    anim.posY      = 12;
+    anim.pos.x     = 81;
+    anim.pos.y     = 12;
     _Sprite_Load(&sprites[4], &anim);
 }
 

@@ -1,5 +1,7 @@
 #include "Interface/Phone/MenuEquip.h"
 
+// This task exists only in the USA release.
+#ifdef REGION_USA
 typedef struct {
     /* 0x00 */ Sprite           sprites[3];
     /* 0xC0 */ char             unk_C0[0xC4 - 0xC0];
@@ -26,12 +28,11 @@ static const SpriteAnimation MenuEquip_sbar2_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_sbar2_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -54,18 +55,18 @@ static void MenuEquip_sbar2_Load(Sprite* sprites, MenuEquip_sbar2_Args* args) {
     anim.dataType = args->dataType;
 
     anim.animIndex = 0x2E;
-    anim.posX      = 0xF8;
-    anim.posY      = 0xB0;
+    anim.pos.x     = 0xF8;
+    anim.pos.y     = 0xB0;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 0x11;
-    anim.posX      = 0xF8;
-    anim.posY      = 0x78;
+    anim.pos.x     = 0xF8;
+    anim.pos.y     = 0x78;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 0x12;
-    anim.posX      = 0xF8;
-    anim.posY      = 0xB7;
+    anim.pos.x     = 0xF8;
+    anim.pos.y     = 0xB7;
     _Sprite_Load(&sprites[2], &anim);
 }
 
@@ -129,3 +130,5 @@ s32 MenuEquip_sbar2_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* ow
 
     return EasyTask_CreateTask(pool, &Tsk_MenuEquip_sbar2, NULL, 0, NULL, &args);
 }
+
+#endif

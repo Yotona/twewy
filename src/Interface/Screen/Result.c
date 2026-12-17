@@ -72,7 +72,7 @@ extern u32 OVERLAY_45_ID;
 extern void ProcessOverlay_MenuTop(void* state);
 extern void ProcessOverlay_TusinSet(void* state);
 extern void func_ov030_020ae92c(void);
-extern void func_ov030_020b0fe8(void);
+extern void ProcessOverlay_FieldStart(void);
 
 void Result_UpdateEvoFlash(ResultState* state);
 void Result_StageFadeIn(ResultState* state);
@@ -1050,7 +1050,7 @@ void Result_Update(ResultState* state) {
                 if (gSaveData.unk_1AB4 & 2) {
                     OverlayTag tag;
                     gSaveData.unk_1AB4 &= ~2;
-                    MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_30_ID, func_ov030_020b0fe8, NULL, PROCESS_STAGE_INIT);
+                    MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_30_ID, ProcessOverlay_FieldStart, NULL, PROCESS_STAGE_INIT);
                 } else {
                     OverlayTag tag;
                     MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_30_ID, func_ov030_020ae92c, NULL, PROCESS_STAGE_INIT);

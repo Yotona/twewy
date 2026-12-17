@@ -14,13 +14,14 @@
 #include "common_data.h"
 
 #include "Save/Savefile.h"
+#include "nitro/gx/g3.h"
 
 extern void func_02010b50(TextObject* textObj);
 extern void BgText_Init(void* textObj, UnkStruct_usedby_02025b68* params);
 extern void BgText_Free(void* textObj);
 
 extern void  func_ov030_020ae96c(s32 arg0);
-extern char* func_ov030_020b0534(s32 arg0);
+extern char* FieldSelect_GetAreaName(s32 arg0);
 extern void  Fld_Wall_SetAllExitStates(s32 arg0);
 
 const EventSelectEntry EventSelect_Shiki_DayOne[20] = {
@@ -1945,7 +1946,7 @@ void func_ov030_020b10b0(EventSelectObject* object) {
         Text_RenderToScreen(&object->text, 8, 0x20, Str_SPrintf("chapter:— %d", gSaveData.chapter - 21));
     }
 
-    Text_RenderToScreen(&object->text, 8, 0x28, func_ov030_020b0534(gSaveData.fieldArea));
+    Text_RenderToScreen(&object->text, 8, 0x28, FieldSelect_GetAreaName(gSaveData.fieldArea));
     Text_RenderToScreen(&object->text, 0, (gSaveData.unk_26E8 * 8) + 0x10, ">");
 }
 
@@ -2050,7 +2051,7 @@ void func_ov030_020b1620(void) {
     Mem_SetSequence(&gDebugHeap, object, sequenceName);
     MainOvlDisp_SetCbArg(object);
     object->unk_11584 = DatMgr_AllocateSlot();
-    func_ov030_020b20c0();
+    FieldVBlank_Register();
     Display_SetMainLayers(LAYER_NONE);
     object->prevResources                               = ResourceMgr_ReinitManagers(&object->resources);
     g_PaletteBuffers[DISPLAY_MAIN].bg[0]                = 0;
@@ -2200,7 +2201,7 @@ void func_ov030_020b17f4(void) {
 
     OamMgr_Init3DSpritePipeline();
 
-    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
+    G3X_AntiAlias(TRUE);
 
     g_DisplaySettings.engineState[0].blendMode   = 1;
     g_DisplaySettings.engineState[0].blendLayer0 = 1;

@@ -33,8 +33,7 @@ static const SpriteAnimation Shop_itemStar_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_itemStar_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -63,8 +62,8 @@ static void Shop_itemStar_Load(Shop_itemStar* itemStar, Sprite* sprite, Shop_ite
     itemStar->itemIndex = args->itemIndex;
 
     anim.dataType  = args->dataType;
-    anim.posX      = ((args->itemIndex % 6) * 33) + 29;
-    anim.posY      = ((args->itemIndex / 6) * 41) + 46;
+    anim.pos.x     = ((args->itemIndex % 6) * 33) + 29;
+    anim.pos.y     = ((args->itemIndex / 6) * 41) + 46;
     anim.animIndex = 0x11;
 
     _Sprite_Load(sprite, &anim);

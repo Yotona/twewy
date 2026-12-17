@@ -97,6 +97,7 @@ src/Interface/Phone/TusinSet/TusinSet_partner.c:
     .data       start:0x02099c94 end:0x02099cac
 
 src/Interface/Phone/TusinSet/TusinSet_item.c:
+    complete
     .text       start:0x0208b89c end:0x0208bb28
     .rodata     start:0x02098c24 end:0x02098c6c
     .data       start:0x02099cac end:0x02099cc0
@@ -114,6 +115,7 @@ src/Interface/Phone/TusinSet/TusinSet_tab.c:
     .data       start:0x02099cd8 end:0x02099cec
 
 src/Interface/Phone/TusinSet/TusinSet_sbar.c:
+    complete
     .text       start:0x0208c084 end:0x0208c668
     .rodata     start:0x02098cfc end:0x02098d44
     .data       start:0x02099cec end:0x02099d00

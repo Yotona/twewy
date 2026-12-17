@@ -26,8 +26,7 @@ static const SpriteAnimation Result_numMaxHit_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_numMaxHit_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -84,8 +83,8 @@ static void Result_numMaxHit_Load(Result_numMaxHit* numMaxHit, Sprite* sprites, 
 
     for (i = 0, posX = 0; i < 5; i++) {
         anim.animIndex = digits[i] + 0xF;
-        anim.posX      = posX;
-        anim.posY      = 8;
+        anim.pos.x     = posX;
+        anim.pos.y     = 8;
         _Sprite_Load(&sprites[i], &anim);
         posX += 7;
     }
@@ -100,8 +99,8 @@ static void Result_numMaxHit_Load(Result_numMaxHit* numMaxHit, Sprite* sprites, 
 #else
     anim.animIndex = 2;
 #endif
-    anim.posX = 0x1C;
-    anim.posY = 8;
+    anim.pos.x = 0x1C;
+    anim.pos.y = 8;
     _Sprite_Load(&sprites[5], &anim);
 }
 

@@ -44,8 +44,7 @@ static const SpriteAnimation TusinSet_bdgU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xc00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_bdgU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -110,7 +109,7 @@ static void TusinSet_bdgU_Load(TusinSet_bdgU* bdgU, Sprite* sprites, TusinSet_bd
     TusinSetObject* tusinSet     = bdgU->tusinSet;
     SpriteAnimation anim         = TusinSet_bdgU_Anim;
     u16             gauge        = 0;
-    Point           positions[6] = {
+    VtxXY           positions[6] = {
         { 61, 165},
         { 95, 165},
         {129, 165},
@@ -144,8 +143,8 @@ static void TusinSet_bdgU_Load(TusinSet_bdgU* bdgU, Sprite* sprites, TusinSet_bd
     anim.binIden   = &TusinSet_BinIdentifiers[7];
     anim.unk_18    = 0;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x - 7;
-    anim.posY      = positions[args->slot].y - 7;
+    anim.pos.x     = positions[args->slot].x - 7;
+    anim.pos.y     = positions[args->slot].y - 7;
     anim.packIndex = 0;
     anim.animIndex = args->slot + 36;
     _Sprite_Load(&sprites[0], &anim);
@@ -153,8 +152,8 @@ static void TusinSet_bdgU_Load(TusinSet_bdgU* bdgU, Sprite* sprites, TusinSet_bd
     anim.binIden   = &TusinSet_BinIdentifiers[7];
     anim.unk_18    = 0;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x + 11;
-    anim.posY      = positions[args->slot].y - 7;
+    anim.pos.x     = positions[args->slot].x + 11;
+    anim.pos.y     = positions[args->slot].y - 7;
     anim.packIndex = 0;
     if (args->unk_E == 0) {
         anim.animIndex   = 1;
@@ -189,18 +188,18 @@ static void TusinSet_bdgU_Load(TusinSet_bdgU* bdgU, Sprite* sprites, TusinSet_bd
     anim.packIndex = 0;
     anim.unk_22    = 1;
     anim.animIndex = 46;
-    anim.posX      = positions[args->slot].x - 5;
-    anim.posY      = positions[args->slot].y + BDGU_DIGIT_OFFSET_Y;
+    anim.pos.x     = positions[args->slot].x - 5;
+    anim.pos.y     = positions[args->slot].y + BDGU_DIGIT_OFFSET_Y;
     _Sprite_Load(&sprites[2], &anim);
 
     anim.animIndex = digits[0] + 47;
-    anim.posX      = offsetX + positions[args->slot].x;
-    anim.posY      = positions[args->slot].y + BDGU_DIGIT_OFFSET_Y;
+    anim.pos.x     = offsetX + positions[args->slot].x;
+    anim.pos.y     = positions[args->slot].y + BDGU_DIGIT_OFFSET_Y;
     _Sprite_Load(&sprites[3], &anim);
 
     anim.animIndex = digits[1] + 47;
-    anim.posX      = positions[args->slot].x;
-    anim.posY      = positions[args->slot].y + BDGU_DIGIT_OFFSET_Y;
+    anim.pos.x     = positions[args->slot].x;
+    anim.pos.y     = positions[args->slot].y + BDGU_DIGIT_OFFSET_Y;
     _Sprite_Load(&sprites[4], &anim);
 
     if (args->pinId != 0xFFFF) {
@@ -216,8 +215,8 @@ static void TusinSet_bdgU_Load(TusinSet_bdgU* bdgU, Sprite* sprites, TusinSet_bd
     anim.binIden   = &TusinSet_BinIdentifiers[7];
     anim.unk_18    = 0;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x - 10;
-    anim.posY      = positions[args->slot].y + 21;
+    anim.pos.x     = positions[args->slot].x - 10;
+    anim.pos.y     = positions[args->slot].y + 21;
     anim.packIndex = 0;
     anim.animIndex = gauge + 7;
     _Sprite_Load(&sprites[5], &anim);
@@ -225,8 +224,8 @@ static void TusinSet_bdgU_Load(TusinSet_bdgU* bdgU, Sprite* sprites, TusinSet_bd
     anim.binIden   = &TusinSet_BinIdentifiers[7];
     anim.unk_18    = 0;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x - 10;
-    anim.posY      = positions[args->slot].y + 21;
+    anim.pos.x     = positions[args->slot].x - 10;
+    anim.pos.y     = positions[args->slot].y + 21;
     anim.packIndex = 0;
     anim.animIndex = 32;
     _Sprite_Load(&sprites[6], &anim);
@@ -234,8 +233,8 @@ static void TusinSet_bdgU_Load(TusinSet_bdgU* bdgU, Sprite* sprites, TusinSet_bd
     anim.binIden   = &TusinSet_BinIdentifiers[11];
     anim.unk_18    = 2;
     anim.unk_22    = 1;
-    anim.posX      = positions[args->slot].x;
-    anim.posY      = positions[args->slot].y;
+    anim.pos.x     = positions[args->slot].x;
+    anim.pos.y     = positions[args->slot].y;
     anim.packIndex = args->slot + 1;
     anim.animIndex = 1;
     _Sprite_Load(&sprites[7], &anim);

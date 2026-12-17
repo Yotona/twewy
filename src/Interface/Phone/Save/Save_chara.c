@@ -27,8 +27,7 @@ static const SpriteAnimation Save_chara_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Save_chara_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -65,8 +64,8 @@ static void Save_chara_Load(Save_chara* chara, Sprite* sprites, Save_chara_Args*
             anim.unk_02.unk_10 = 2;
         }
         anim.animIndex = i + 7;
-        anim.posX      = posX[i];
-        anim.posY      = 148;
+        anim.pos.x     = posX[i];
+        anim.pos.y     = 148;
         _Sprite_Load(&sprites[i], &anim);
     }
 

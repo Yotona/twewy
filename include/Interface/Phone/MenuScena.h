@@ -57,7 +57,7 @@ typedef struct {
     /* 0x118 */ MenuBgResource   resources[8]; // [0]-[3]: sub BG0-BG3, [4]-[7]: main BG0-BG3
 } MenuScenaObject;                             // Size: 0x1F8
 
-extern const Point                  MenuScena_ChapterPositions[22];
+extern const VtxXY                  MenuScena_ChapterPositions[22];
 extern const BinIdentifier          MenuScena_BinIdentifiers[13];
 extern const MenuScenaStarCondition MenuScena_StarConditions[22][4];
 

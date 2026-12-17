@@ -37,8 +37,7 @@ static const SpriteAnimation Fld_GetPlate_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0,
-    .posX              = 0x0,
-    .posY              = 0x10,
+    .pos               = {0x0, 0x10},
     .frameInfoCallback = Fld_GetPlate_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -62,7 +61,7 @@ SpriteFrameInfo* Fld_GetPlate_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
 void Fld_GetPlate_Load(Sprite* sprite, Fld_GetPlate_Args* args, s16 posX) {
     SpriteAnimation animation = Fld_GetPlate_Anim;
     animation.dataType        = args->dataType;
-    animation.posX            = posX;
+    animation.pos.x           = posX;
     _Sprite_Load(sprite, &animation);
 }
 

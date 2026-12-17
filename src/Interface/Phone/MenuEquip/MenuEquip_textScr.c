@@ -64,13 +64,13 @@ static void MenuEquip_textScr_DrawItemName(MenuEquip_textScr* textScr) {
     SysFont_DrawCurrentToScreen(&textScr->fonts[0], map + 2, charData + 2, 0);
 }
 
-// Nonmatching: register allocation
 static void MenuEquip_textScr_DrawTabName(MenuEquip_textScr* textScr) {
     MenuEquipObject* owner           = textScr->owner;
     s16              positions[2][2] = {
         {32, 43},
         {16, 60},
     };
+    s32  i;
     u16* map      = owner->resources[5].screenMap;
     u16* charData = owner->resources[5].charData;
 
@@ -78,7 +78,7 @@ static void MenuEquip_textScr_DrawTabName(MenuEquip_textScr* textScr) {
         OS_WaitForever();
     }
 
-    for (s32 i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++) {
         SysFont_SetPos(&textScr->fonts[i], positions[i][0], positions[i][1]);
         SysFont_SetSpacing(&textScr->fonts[i], TRUE, 0);
     }

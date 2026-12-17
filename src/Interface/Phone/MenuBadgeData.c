@@ -1,3 +1,8 @@
+#ifdef REGION_JP
+    #define func_02023480 func_020233d8
+    #define func_02047ec8 func_02048f68
+#endif
+
 #include "Display.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/File/DatMgr.h"
@@ -61,9 +66,11 @@ void MenuBadge_LoadPinData(RawPinData* buffer) {
     DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x3DC0, &MenuBadge_BinIdentifiers[13]));
 }
 
+#ifdef REGION_USA
 void MenuBadge_LoadPinParmData(RawPinParmData* buffer) {
     DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x2140, &MenuBadge_BinIdentifiers[14]));
 }
+#endif
 
 u16 MenuBadge_GetFreePaletteSlot(void) {
     u16 i;
@@ -87,30 +94,85 @@ s32 MenuBadge_CompareByPinId(MenuBadgeEntry* a, MenuBadgeEntry* b) {
     return a->pinId - b->pinId;
 }
 
+// Unsorted abilities: the filler plus the key offset below gives 0xFFFF.
+#ifdef REGION_USA
+    #define ABILITY_SORT_NONE 0xFD00
+#else
+    #define ABILITY_SORT_NONE 0xFF00
+#endif
+
+static const u16 MenuBadge_PsychSortOrder[65] = {
+    0x1A, 0x18, 0x19, 0xE,  0xD,  0x10, 0xF,  0x11, 2,    3,    0x35, 0x2D, 0x1E, 0x1F, 0x2C, 0x2E, 0x2A,
+    0x29, 0x2B, 0,    1,    0x20, 0x21, 0x22, 0x23, 0x24, 0x1B, 0x30, 0x25, 0x26, 0x3F, 0x31, 0x28, 0x32,
+    0x38, 0x39, 4,    8,    7,    9,    0xA,  0xC,  0xB,  5,    6,    0x14, 0x12, 0x13, 0x1C, 0x1D, 0x15,
+    0x16, 0x17, 0x2F, 0x27, 0x3A, 0x3B, 0x37, 0x33, 0x34, 0x36, 0x3C, 0x3D, 0x3E, 0x40,
+};
+static const u16 MenuBadge_AbilitySortOrder[223] = {
+    [0 ... 222] = ABILITY_SORT_NONE,
+    [0]         = 0xE,
+    0x10,
+    0x11,
+    0x12,
+    0x13,
+    0x14,
+    0x15,
+    0x16,
+    0x17,
+    0x18,
+    0x19,
+    0x1A,
+    0x1B,
+    0xF,
+    [54] = 0x29,
+    0x2A,
+    0x2B,
+    0x2C,
+    0x2D,
+    0x2E,
+    0x24,
+    0x25,
+    0x26,
+    0x27,
+    [65] = 0x1C,
+    0x1D,
+    0x1E,
+    0x1F,
+    0x20,
+    0x21,
+    0x22,
+    0x23,
+    [134] = 0x31,
+    0x32,
+    0x33,
+    0x34,
+    0x35,
+    0x36,
+    0x37,
+    0x38,
+    0x28,
+    0x39,
+    0x3A,
+    [163] = 0x2F,
+    0x30,
+    [207] = 0,
+    0x3C,
+    0x3B,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    0xA,
+    0xB,
+    0xC,
+    0xD,
+};
+
 s32 MenuBadge_CompareByPsych(MenuBadgeEntry* a, MenuBadgeEntry* b) {
-    static const u16 MenuBadge_PsychSortOrder[65] = {
-        0x1A, 0x18, 0x19, 0xE,  0xD,  0x10, 0xF,  0x11, 2,    3,    0x35, 0x2D, 0x1E, 0x1F, 0x2C, 0x2E, 0x2A,
-        0x29, 0x2B, 0,    1,    0x20, 0x21, 0x22, 0x23, 0x24, 0x1B, 0x30, 0x25, 0x26, 0x3F, 0x31, 0x28, 0x32,
-        0x38, 0x39, 4,    8,    7,    9,    0xA,  0xC,  0xB,  5,    6,    0x14, 0x12, 0x13, 0x1C, 0x1D, 0x15,
-        0x16, 0x17, 0x2F, 0x27, 0x3A, 0x3B, 0x37, 0x33, 0x34, 0x36, 0x3C, 0x3D, 0x3E, 0x40,
-    };
-    static const u16 MenuBadge_AbilitySortOrder[223] = {
-        0xE,    0x10,   0x11,   0x12,   0x13,   0x14,   0x15,   0x16,   0x17,   0x18,   0x19,   0x1A,   0x1B,   0xF,    0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0x29,   0x2A,   0x2B,   0x2C,   0x2D,   0x2E,
-        0x24,   0x25,   0x26,   0x27,   0xFD00, 0x1C,   0x1D,   0x1E,   0x1F,   0x20,   0x21,   0x22,   0x23,   0xFD00, 0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0x31,
-        0x32,   0x33,   0x34,   0x35,   0x36,   0x37,   0x38,   0x28,   0x39,   0x3A,   0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0x2F,   0x30,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00,
-        0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0xFD00, 0,      0x3C,   0x3B,
-        1,      2,      3,      4,      5,      6,      7,      8,      9,      0xA,    0xB,    0xC,    0xD,
-    };
     MenuBadgeEntry* entries[2];
     s32             key[2];
     u16             i;
@@ -119,6 +181,7 @@ s32 MenuBadge_CompareByPsych(MenuBadgeEntry* a, MenuBadgeEntry* b) {
     entries[1] = b;
     for (i = 0; i < 2; i++) {
         MenuBadgeEntry* entry = entries[i];
+#ifdef REGION_USA
         if (entry->pinId == 0xFFFF) {
             key[i] = 0xFFFF;
         } else if ((entry->pinId >= 0xF5) && (entry->pinId <= 0x104)) {
@@ -128,14 +191,27 @@ s32 MenuBadge_CompareByPsych(MenuBadgeEntry* a, MenuBadgeEntry* b) {
         } else {
             key[i] = MenuBadge_AbilitySortOrder[entry->abilityId] + 0x2FF;
         }
+#else
+        if (entry->pinId == 0xFFFF) {
+            key[i] = 0xFFFF;
+        } else if ((entry->pinId >= 0xF5) && (entry->pinId <= 0x104)) {
+            key[i] = entry->pinId + 0xFFF;
+        } else if (entry->psychId != 0xFFFF) {
+            key[i] = MenuBadge_PsychSortOrder[entry->psychId];
+        } else {
+            key[i] = MenuBadge_AbilitySortOrder[entry->abilityId] + 0xFF;
+        }
+#endif
     }
     if (key[0] == key[1]) {
+#ifdef REGION_USA
         if (entries[0]->pinId == entries[1]->pinId) {
             if (entries[0]->level != entries[1]->level) {
                 return entries[1]->level - entries[0]->level;
             }
             return entries[1]->totalPP - entries[0]->totalPP;
         }
+#endif
         return entries[0]->pinId - entries[1]->pinId;
     }
     return key[0] - key[1];
@@ -210,7 +286,7 @@ s32 MenuBadge_GetMoneyCapLevel(void) {
     return 0;
 }
 
-s32 func_ov043_0208fed8(void) {
+s32 MenuBadge_HasHollowLegSticker(void) {
     if (Inventory_GetOwnedCount(ITEM_STICKER_HOLLOW_LEG) != 0) {
         return 1;
     }
@@ -303,7 +379,7 @@ u8 MenuBadge_GetDeckSlotCount(void) {
     return slotCount;
 }
 
-s32 func_ov043_02090194(u16 unk_02, u8 unk_24, u8 unk_30) {
+s32 MenuBadge_HasNoInputType(u16 unk_02, u8 unk_24, u8 unk_30) {
     if ((unk_30 == 0) || (unk_30 == 0xFF)) {
         return 1;
     }
@@ -333,6 +409,7 @@ u32 MenuBadge_CountUnmasteredBadges(MenuBadgeObject* menuBadge) {
     return total;
 }
 
+#ifdef REGION_USA
 s16 MenuBadge_CountMasteredBadges(MenuBadgeObject* menuBadge, u16 pinId) {
     u16 i;
     u16 deck;
@@ -368,12 +445,15 @@ void MenuBadge_SubtractMasteredCount(MenuBadgeObject* menuBadge, u16 pinId, u16 
         menuBadge->masteredCounts[pinId] = 0;
     }
 }
+#endif
 
 void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
-    RawPinData*     pinData;
+    RawPinData* pinData;
+    s32         i;
+    s32         deck;
+#ifdef REGION_USA
     RawPinParmData* parmData;
-    s32             i;
-    s32             deck;
+#endif
 
     menuBadge->money       = gSaveData.playerStats.money;
     menuBadge->currentDeck = gSaveData.playerStats.pinDeck;
@@ -388,10 +468,14 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
 
     pinData = Mem_AllocHeapTail(&gDebugHeap, 0x3DC0);
     Mem_SetSequence(&gDebugHeap, pinData, "badge_data");
+#ifdef REGION_USA
     parmData = Mem_AllocHeapTail(&gDebugHeap, 0x2140);
     Mem_SetSequence(&gDebugHeap, parmData, "beBadge_data");
+#endif
     MenuBadge_LoadPinData(pinData);
+#ifdef REGION_USA
     MenuBadge_LoadPinParmData(parmData);
+#endif
 
     for (i = 0; i < 6; i++) {
         gSaveData.pinLayouts[menuBadge->currentDeck][i].pinID             = gSaveData.equippedPins[i].pinID;
@@ -404,66 +488,72 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
     }
 
     for (deck = 0; deck < 4; deck++) {
-        for (s32 slot = 0; slot < 6; slot++) {
-            u16 pinId = gSaveData.pinLayouts[deck][slot].pinID;
+        for (i = 0; i < 6; i++) {
+            u16 pinId = gSaveData.pinLayouts[deck][i].pinID;
 
             if (pinId == 0xFFFF) {
-                menuBadge->decks[deck][slot] = MenuBadge_EmptyEntry;
+                menuBadge->decks[deck][i] = MenuBadge_EmptyEntry;
             } else {
-                RawPinData*     raw;
+                RawPinData* raw;
+#ifdef REGION_USA
                 RawPinParmData* parm;
+#endif
 
-                menuBadge->decks[deck][slot].pinId      = pinId;
-                menuBadge->decks[deck][slot].battlePP   = gSaveData.pinLayouts[deck][slot].battlePP;
-                menuBadge->decks[deck][slot].minglePP   = gSaveData.pinLayouts[deck][slot].minglePP;
-                raw                                     = &pinData[pinId];
-                menuBadge->decks[deck][slot].shutdownPP = gSaveData.pinLayouts[deck][slot].shutdownPP;
-                menuBadge->decks[deck][slot].level      = gSaveData.pinLayouts[deck][slot].flags.bits.level;
-                menuBadge->decks[deck][slot].levelPP = MenuBadge_GetLevelPP(menuBadge->decks[deck][slot].level, raw->ppCurve);
-                menuBadge->decks[deck][slot].totalPP =
-                    MenuBadge_CalcTotalPP(menuBadge->decks[deck][slot].battlePP, menuBadge->decks[deck][slot].minglePP,
-                                          menuBadge->decks[deck][slot].shutdownPP);
-                menuBadge->decks[deck][slot].nextLevelPP =
-                    MenuBadge_GetNextLevelPP(menuBadge->decks[deck][slot].level, raw->maxLevel, raw->ppCurve);
-                parm                                          = &parmData[pinId];
-                menuBadge->decks[deck][slot].deckSlot         = slot;
-                menuBadge->decks[deck][slot].count            = 1;
-                menuBadge->decks[deck][slot].unk_18           = gSaveData.pinLayouts[deck][slot].flags.bits.unk_07;
-                menuBadge->decks[deck][slot].iconIndex        = pinData[pinId].iconIndex;
-                menuBadge->decks[deck][slot].psychId          = raw->psychId;
-                menuBadge->decks[deck][slot].unk_1E           = raw->unk_04;
-                menuBadge->decks[deck][slot].brand            = raw->brand;
-                menuBadge->decks[deck][slot].ppCurve          = raw->ppCurve;
-                menuBadge->decks[deck][slot].pinClass         = raw->pinClass;
-                menuBadge->decks[deck][slot].price            = raw->price;
-                menuBadge->decks[deck][slot].priceGrowth      = raw->priceGrowth;
-                menuBadge->decks[deck][slot].attack           = raw->attack;
-                menuBadge->decks[deck][slot].attackGrowth     = raw->attackGrowth;
-                menuBadge->decks[deck][slot].durationType     = raw->durationType;
-                menuBadge->decks[deck][slot].duration         = raw->duration;
-                menuBadge->decks[deck][slot].durationGrowth   = raw->durationGrowth;
-                menuBadge->decks[deck][slot].bootType         = raw->bootType;
-                menuBadge->decks[deck][slot].bootTime         = raw->bootTime;
-                menuBadge->decks[deck][slot].bootTimeGrowth   = raw->bootTimeGrowth;
-                menuBadge->decks[deck][slot].rebootType       = raw->rebootType;
-                menuBadge->decks[deck][slot].rebootTime       = raw->rebootTime;
-                menuBadge->decks[deck][slot].rebootTimeGrowth = raw->rebootTimeGrowth;
-                menuBadge->decks[deck][slot].abilityId        = raw->abilityId;
-                menuBadge->decks[deck][slot].maxLevel         = raw->maxLevel;
-                menuBadge->decks[deck][slot].inputType        = raw->inputType;
-                menuBadge->decks[deck][slot].tinPinWeight     = parm->weight + 1;
-                menuBadge->decks[deck][slot].tinPinSpin       = parm->spin / 409;
-                menuBadge->decks[deck][slot].tinPinKOLength   = parm->koLength / 60;
-                menuBadge->decks[deck][slot].whammyStinger    = parm->whammyStinger;
-                menuBadge->decks[deck][slot].whammyBomber     = parm->whammyBomber;
-                menuBadge->decks[deck][slot].whammyHammer     = parm->whammyHammer;
-                menuBadge->decks[deck][slot].whammyHand       = parm->whammyHand;
-                menuBadge->decks[deck][slot].maxPP =
-                    func_02023480(menuBadge->decks[deck][slot].maxLevel, menuBadge->decks[deck][slot].ppCurve);
-                if (func_ov043_02090194(raw->psychId, raw->abilityId, raw->inputType) == 1) {
-                    menuBadge->decks[deck][slot].unk_16 = 2;
+                menuBadge->decks[deck][i].pinId      = pinId;
+                menuBadge->decks[deck][i].battlePP   = gSaveData.pinLayouts[deck][i].battlePP;
+                menuBadge->decks[deck][i].minglePP   = gSaveData.pinLayouts[deck][i].minglePP;
+                raw                                  = &pinData[pinId];
+                menuBadge->decks[deck][i].shutdownPP = gSaveData.pinLayouts[deck][i].shutdownPP;
+                menuBadge->decks[deck][i].level      = gSaveData.pinLayouts[deck][i].flags.bits.level;
+                menuBadge->decks[deck][i].levelPP    = MenuBadge_GetLevelPP(menuBadge->decks[deck][i].level, raw->ppCurve);
+                menuBadge->decks[deck][i].totalPP =
+                    MenuBadge_CalcTotalPP(menuBadge->decks[deck][i].battlePP, menuBadge->decks[deck][i].minglePP,
+                                          menuBadge->decks[deck][i].shutdownPP);
+                menuBadge->decks[deck][i].nextLevelPP =
+                    MenuBadge_GetNextLevelPP(menuBadge->decks[deck][i].level, raw->maxLevel, raw->ppCurve);
+#ifdef REGION_USA
+                parm = &parmData[pinId];
+#endif
+                menuBadge->decks[deck][i].deckSlot         = i;
+                menuBadge->decks[deck][i].count            = 1;
+                menuBadge->decks[deck][i].unk_18           = gSaveData.pinLayouts[deck][i].flags.bits.unk_07;
+                menuBadge->decks[deck][i].iconIndex        = pinData[pinId].iconIndex;
+                menuBadge->decks[deck][i].psychId          = raw->psychId;
+                menuBadge->decks[deck][i].unk_1E           = raw->unk_04;
+                menuBadge->decks[deck][i].brand            = raw->brand;
+                menuBadge->decks[deck][i].ppCurve          = raw->ppCurve;
+                menuBadge->decks[deck][i].pinClass         = raw->pinClass;
+                menuBadge->decks[deck][i].price            = raw->price;
+                menuBadge->decks[deck][i].priceGrowth      = raw->priceGrowth;
+                menuBadge->decks[deck][i].attack           = raw->attack;
+                menuBadge->decks[deck][i].attackGrowth     = raw->attackGrowth;
+                menuBadge->decks[deck][i].durationType     = raw->durationType;
+                menuBadge->decks[deck][i].duration         = raw->duration;
+                menuBadge->decks[deck][i].durationGrowth   = raw->durationGrowth;
+                menuBadge->decks[deck][i].bootType         = raw->bootType;
+                menuBadge->decks[deck][i].bootTime         = raw->bootTime;
+                menuBadge->decks[deck][i].bootTimeGrowth   = raw->bootTimeGrowth;
+                menuBadge->decks[deck][i].rebootType       = raw->rebootType;
+                menuBadge->decks[deck][i].rebootTime       = raw->rebootTime;
+                menuBadge->decks[deck][i].rebootTimeGrowth = raw->rebootTimeGrowth;
+                menuBadge->decks[deck][i].abilityId        = raw->abilityId;
+                menuBadge->decks[deck][i].maxLevel         = raw->maxLevel;
+                menuBadge->decks[deck][i].inputType        = raw->inputType;
+#ifdef REGION_USA
+                menuBadge->decks[deck][i].tinPinWeight   = parm->weight + 1;
+                menuBadge->decks[deck][i].tinPinSpin     = parm->spin / 409;
+                menuBadge->decks[deck][i].tinPinKOLength = parm->koLength / 60;
+                menuBadge->decks[deck][i].whammyStinger  = parm->whammyStinger;
+                menuBadge->decks[deck][i].whammyBomber   = parm->whammyBomber;
+                menuBadge->decks[deck][i].whammyHammer   = parm->whammyHammer;
+                menuBadge->decks[deck][i].whammyHand     = parm->whammyHand;
+#endif
+                menuBadge->decks[deck][i].maxPP =
+                    func_02023480(menuBadge->decks[deck][i].maxLevel, menuBadge->decks[deck][i].ppCurve);
+                if (MenuBadge_HasNoInputType(raw->psychId, raw->abilityId, raw->inputType) == 1) {
+                    menuBadge->decks[deck][i].unk_16 = 2;
                 } else {
-                    menuBadge->decks[deck][slot].unk_16 = gSaveData.pinLayouts[deck][slot].unk_08;
+                    menuBadge->decks[deck][i].unk_16 = gSaveData.pinLayouts[deck][i].unk_08;
                 }
             }
         }
@@ -475,13 +565,16 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
         if (pinId == 0xFFFF) {
             menuBadge->stockpile[i] = MenuBadge_EmptyEntry;
         } else {
-            RawPinData*     raw = &pinData[pinId];
+            RawPinData* raw;
+#ifdef REGION_USA
             RawPinParmData* parm;
+#endif
 
             menuBadge->stockpile[i].pinId      = pinId;
             menuBadge->stockpile[i].battlePP   = gSaveData.stockpilePins[i].battlePP;
             menuBadge->stockpile[i].minglePP   = gSaveData.stockpilePins[i].minglePP;
             menuBadge->stockpile[i].shutdownPP = gSaveData.stockpilePins[i].shutdownPP;
+            raw                                = &pinData[pinId];
             menuBadge->stockpile[i].level      = gSaveData.stockpilePins[i].flags.bits.level;
             menuBadge->stockpile[i].levelPP    = MenuBadge_GetLevelPP(menuBadge->stockpile[i].level, raw->ppCurve);
             menuBadge->stockpile[i].totalPP    = MenuBadge_CalcTotalPP(
@@ -490,7 +583,6 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
                 MenuBadge_GetNextLevelPP(menuBadge->stockpile[i].level, raw->maxLevel, raw->ppCurve);
             menuBadge->stockpile[i].deckSlot         = 0;
             menuBadge->stockpile[i].count            = 1;
-            parm                                     = &parmData[pinId];
             menuBadge->stockpile[i].unk_18           = gSaveData.stockpilePins[i].flags.bits.unk_07;
             menuBadge->stockpile[i].iconIndex        = pinData[pinId].iconIndex;
             menuBadge->stockpile[i].psychId          = raw->psychId;
@@ -511,18 +603,23 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
             menuBadge->stockpile[i].rebootType       = raw->rebootType;
             menuBadge->stockpile[i].rebootTime       = raw->rebootTime;
             menuBadge->stockpile[i].rebootTimeGrowth = raw->rebootTimeGrowth;
-            menuBadge->stockpile[i].abilityId        = raw->abilityId;
-            menuBadge->stockpile[i].maxLevel         = raw->maxLevel;
-            menuBadge->stockpile[i].inputType        = raw->inputType;
-            menuBadge->stockpile[i].tinPinWeight     = parm->weight + 1;
-            menuBadge->stockpile[i].tinPinSpin       = parm->spin / 409;
-            menuBadge->stockpile[i].tinPinKOLength   = parm->koLength / 60;
-            menuBadge->stockpile[i].whammyStinger    = parm->whammyStinger;
-            menuBadge->stockpile[i].whammyBomber     = parm->whammyBomber;
-            menuBadge->stockpile[i].whammyHammer     = parm->whammyHammer;
-            menuBadge->stockpile[i].whammyHand       = parm->whammyHand;
+#ifdef REGION_USA
+            parm = &parmData[pinId];
+#endif
+            menuBadge->stockpile[i].abilityId = raw->abilityId;
+            menuBadge->stockpile[i].maxLevel  = raw->maxLevel;
+            menuBadge->stockpile[i].inputType = raw->inputType;
+#ifdef REGION_USA
+            menuBadge->stockpile[i].tinPinWeight   = parm->weight + 1;
+            menuBadge->stockpile[i].tinPinSpin     = parm->spin / 409;
+            menuBadge->stockpile[i].tinPinKOLength = parm->koLength / 60;
+            menuBadge->stockpile[i].whammyStinger  = parm->whammyStinger;
+            menuBadge->stockpile[i].whammyBomber   = parm->whammyBomber;
+            menuBadge->stockpile[i].whammyHammer   = parm->whammyHammer;
+            menuBadge->stockpile[i].whammyHand     = parm->whammyHand;
+#endif
             menuBadge->stockpile[i].maxPP = func_02023480(menuBadge->stockpile[i].maxLevel, menuBadge->stockpile[i].ppCurve);
-            if (func_ov043_02090194(raw->psychId, raw->abilityId, raw->inputType) == 1) {
+            if (MenuBadge_HasNoInputType(raw->psychId, raw->abilityId, raw->inputType) == 1) {
                 menuBadge->stockpile[i].unk_16 = 2;
             } else {
                 menuBadge->stockpile[i].unk_16 = 0;
@@ -536,19 +633,23 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
         if (pinId == 0xFFFF) {
             menuBadge->mastered[i] = MenuBadge_EmptyEntry;
         } else {
-            RawPinData*     raw = &pinData[pinId];
+            RawPinData* raw = &pinData[pinId];
+#ifdef REGION_USA
             RawPinParmData* parm;
+#endif
 
-            menuBadge->mastered[i].pinId            = pinId;
-            menuBadge->mastered[i].battlePP         = 80;
-            menuBadge->mastered[i].minglePP         = 80;
-            menuBadge->mastered[i].shutdownPP       = 80;
-            menuBadge->mastered[i].level            = raw->maxLevel;
-            menuBadge->mastered[i].levelPP          = 0xFFFF;
-            menuBadge->mastered[i].totalPP          = 0xFFFF;
-            menuBadge->mastered[i].nextLevelPP      = 0xFFFF;
-            menuBadge->mastered[i].deckSlot         = 0;
-            parm                                    = &parmData[pinId];
+            menuBadge->mastered[i].pinId       = pinId;
+            menuBadge->mastered[i].battlePP    = 80;
+            menuBadge->mastered[i].minglePP    = 80;
+            menuBadge->mastered[i].shutdownPP  = 80;
+            menuBadge->mastered[i].level       = raw->maxLevel;
+            menuBadge->mastered[i].levelPP     = 0xFFFF;
+            menuBadge->mastered[i].totalPP     = 0xFFFF;
+            menuBadge->mastered[i].nextLevelPP = 0xFFFF;
+            menuBadge->mastered[i].deckSlot    = 0;
+#ifdef REGION_USA
+            parm = &parmData[pinId];
+#endif
             menuBadge->mastered[i].count            = gSaveData.masteredPins[i].count;
             menuBadge->mastered[i].unk_18           = gSaveData.masteredPins[i].flags.bits.unk_07;
             menuBadge->mastered[i].iconIndex        = pinData[pinId].iconIndex;
@@ -573,15 +674,17 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
             menuBadge->mastered[i].abilityId        = raw->abilityId;
             menuBadge->mastered[i].maxLevel         = raw->maxLevel;
             menuBadge->mastered[i].inputType        = raw->inputType;
-            menuBadge->mastered[i].tinPinWeight     = parm->weight + 1;
-            menuBadge->mastered[i].tinPinSpin       = parm->spin / 409;
-            menuBadge->mastered[i].tinPinKOLength   = parm->koLength / 60;
-            menuBadge->mastered[i].whammyStinger    = parm->whammyStinger;
-            menuBadge->mastered[i].whammyBomber     = parm->whammyBomber;
-            menuBadge->mastered[i].whammyHammer     = parm->whammyHammer;
-            menuBadge->mastered[i].whammyHand       = parm->whammyHand;
+#ifdef REGION_USA
+            menuBadge->mastered[i].tinPinWeight   = parm->weight + 1;
+            menuBadge->mastered[i].tinPinSpin     = parm->spin / 409;
+            menuBadge->mastered[i].tinPinKOLength = parm->koLength / 60;
+            menuBadge->mastered[i].whammyStinger  = parm->whammyStinger;
+            menuBadge->mastered[i].whammyBomber   = parm->whammyBomber;
+            menuBadge->mastered[i].whammyHammer   = parm->whammyHammer;
+            menuBadge->mastered[i].whammyHand     = parm->whammyHand;
+#endif
             menuBadge->mastered[i].maxPP = func_02023480(menuBadge->mastered[i].maxLevel, menuBadge->mastered[i].ppCurve);
-            if (func_ov043_02090194(raw->psychId, raw->abilityId, raw->inputType) == 1) {
+            if (MenuBadge_HasNoInputType(raw->psychId, raw->abilityId, raw->inputType) == 1) {
                 menuBadge->mastered[i].unk_16 = 2;
             } else {
                 menuBadge->mastered[i].unk_16 = 0;
@@ -589,7 +692,9 @@ void MenuBadge_LoadFromSave(MenuBadgeObject* menuBadge) {
         }
     }
     Mem_Free(&gDebugHeap, pinData);
+#ifdef REGION_USA
     Mem_Free(&gDebugHeap, parmData);
+#endif
 }
 
 void MenuBadge_InitBadgeData(MenuBadgeObject* menuBadge) {
@@ -636,8 +741,10 @@ void MenuBadge_InitBadgeData(MenuBadgeObject* menuBadge) {
     menuBadge->dragBadge     = MenuBadge_EmptyEntry;
     menuBadge->deckSlotCount = MenuBadge_GetDeckSlotCount();
     menuBadge->moneyCapLevel = MenuBadge_GetMoneyCapLevel();
-    menuBadge->unk_AF08      = func_ov043_0208fed8();
+    menuBadge->unk_AF08      = MenuBadge_HasHollowLegSticker();
+#ifdef REGION_USA
     MenuBadge_InitMasteredCounts(menuBadge);
+#endif
 }
 
 void MenuBadge_WriteBackToSave(MenuBadgeObject* menuBadge) {
@@ -741,6 +848,7 @@ s16 MenuBadge_GetSlotAtPoint(s16 x, s16 y, u8 slotCount) {
         }
     }
     for (i = 6; i < 30; i++) {
+#ifdef REGION_USA
         s32 shrink;
         if (MenuBadge_SlotPositions[i].x == 0xE5) {
             shrink = 3;
@@ -752,6 +860,13 @@ s16 MenuBadge_GetSlotAtPoint(s16 x, s16 y, u8 slotCount) {
         {
             return i;
         }
+#else
+        if (MenuBadge_IsPointInRect(x, y, (s16)(MenuBadge_SlotPositions[i].x - 15), (s16)(MenuBadge_SlotPositions[i].y - 14),
+                                    30, 37) == 1)
+        {
+            return i;
+        }
+#endif
     }
     return -1;
 }
@@ -817,9 +932,22 @@ s16 MenuBadge_GetListTabAtPoint(s16 x, s16 y) {
     return -1;
 }
 
+// JP's scroll bar is 3 pixels narrower, and its knob too.
+#ifdef REGION_USA
+    #define MENUBADGE_SCROLL_X     0xF1
+    #define MENUBADGE_SCROLL_WIDTH 0xF
+    #define MENUBADGE_KNOB_WIDTH   0xD
+    #define MENUBADGE_KNOB_HALF_X  6
+#else
+    #define MENUBADGE_SCROLL_X     0xF4
+    #define MENUBADGE_SCROLL_WIDTH 0xC
+    #define MENUBADGE_KNOB_WIDTH   0xA
+    #define MENUBADGE_KNOB_HALF_X  3
+#endif
+
 s32 MenuBadge_IsPointOnScrollBar(s16 x, s16 y) {
-    s16 pos[2]  = {0xF1, 0x4F};
-    s16 size[2] = {0xF, 0x54};
+    s16 pos[2]  = {MENUBADGE_SCROLL_X, 0x4F};
+    s16 size[2] = {MENUBADGE_SCROLL_WIDTH, 0x54};
 
     if (MenuBadge_IsPointInRect(x, y, pos[0], pos[1], size[0], size[1]) == 1) {
         return 1;
@@ -828,9 +956,9 @@ s32 MenuBadge_IsPointOnScrollBar(s16 x, s16 y) {
 }
 
 s32 MenuBadge_IsPointOnScrollKnob(s16 x, s16 y, s16 targetX, s16 targetY) {
-    s16 size[2] = {0xD, 0x15};
+    s16 size[2] = {MENUBADGE_KNOB_WIDTH, 0x15};
 
-    if (MenuBadge_IsPointInRect(x, y, (s16)(targetX - 6), (s16)(targetY - 21), size[0], size[1]) == 1) {
+    if (MenuBadge_IsPointInRect(x, y, (s16)(targetX - MENUBADGE_KNOB_HALF_X), (s16)(targetY - 21), size[0], size[1]) == 1) {
         return 1;
     }
     return 0;
@@ -838,10 +966,10 @@ s32 MenuBadge_IsPointOnScrollKnob(s16 x, s16 y, s16 targetX, s16 targetY) {
 
 s32 MenuBadge_GetScrollArrowAtPoint(s16 x, s16 y) {
     s16 pos[2][2] = {
-        {0xF1, 0x42},
-        {0xF1, 0xA6},
+        {MENUBADGE_SCROLL_X, 0x42},
+        {MENUBADGE_SCROLL_X, 0xA6},
     };
-    s16 size[2] = {0xF, 9};
+    s16 size[2] = {MENUBADGE_SCROLL_WIDTH, 9};
     s16 i;
 
     for (i = 0; i < 2; i++) {

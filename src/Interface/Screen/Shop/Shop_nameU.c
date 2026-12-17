@@ -23,8 +23,7 @@ static const SpriteAnimation Shop_nameU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_nameU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -47,7 +46,7 @@ static SpriteFrameInfo* Shop_nameU_GetFrameInfo(Sprite* sprite, s32 arg, s32 mod
 
 static void Shop_nameU_Load(Sprite* sprites, Shop_nameU_Args* args) {
     SpriteAnimation anim   = Shop_nameU_Anim;
-    Point           pos[6] = {
+    VtxXY           pos[6] = {
         { 8, 159},
         { 8, 171},
         { 8, 183},
@@ -60,8 +59,8 @@ static void Shop_nameU_Load(Sprite* sprites, Shop_nameU_Args* args) {
     anim.dataType = args->dataType;
     for (s16 i = 0; i < 6; i++) {
         anim.animIndex = animIndex[i];
-        anim.posX      = pos[i].x;
-        anim.posY      = pos[i].y;
+        anim.pos.x     = pos[i].x;
+        anim.pos.y     = pos[i].y;
         _Sprite_Load(&sprites[i], &anim);
     }
 }

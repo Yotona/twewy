@@ -46,9 +46,9 @@ typedef struct {
 s32 GrpCheck_SpriteConfigCount;
 s32 GrpCheck_SpriteMode;
 
-extern const GrpCheckUnkSmall GrpCheck_SpriteCenter;
-extern const SpriteConfig*    GrpCheck_SpriteConfigs;
-static const char*            data_ov038_020ac980;
+extern const VtxXY         GrpCheck_SpriteCenter;
+extern const SpriteConfig* GrpCheck_SpriteConfigs;
+static const char*         data_ov038_020ac980;
 
 // Screen lines covered by the per-line OBJ budget scan.
 const GrpCheckUnkSmall data_ov038_02085b50 = {192, 0};
@@ -7255,10 +7255,10 @@ s32 func_ov038_02083e28(GrpCheckState* state, s32 engine, GrpCheckBigUnk* entry)
     SpriteAnimation anim = GrpCheck_SpriteAnimTemplate;
     s32             loaded;
 
-    *(GrpCheckUnkSmall*)&anim.posX = GrpCheck_SpriteCenter;
-    anim.owner                     = &entry->unk_48;
-    anim.bits_0_1                  = engine;
-    anim.dataType                  = state->unk_00004;
+    anim.pos      = GrpCheck_SpriteCenter;
+    anim.owner    = &entry->unk_48;
+    anim.bits_0_1 = engine;
+    anim.dataType = state->unk_00004;
 
     anim.binIden   = func_ov038_02083de0(GrpCheck_SpriteConfigs[entry->unk_40].unk_10);
     anim.unk_18    = GrpCheck_SpriteConfigs[entry->unk_40].unk_20;
@@ -7819,7 +7819,7 @@ const GrpCheckInputCallback GrpCheck_PressedButtonCallbacks[4] = {
 };
 
 // Sprite display center.
-const GrpCheckUnkSmall GrpCheck_SpriteCenter = {128, 96};
+const VtxXY GrpCheck_SpriteCenter = {128, 96};
 
 const GrpCheckScalarCallback GrpCheck_ScalarCallbacks[6] = {
     {16,   GrpCheck_DecreaseScale,   GrpCheck_IncreaseScale},

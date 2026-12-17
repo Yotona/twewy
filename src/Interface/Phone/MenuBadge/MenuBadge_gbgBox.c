@@ -18,7 +18,7 @@ static s32              MenuBadge_gbgBox_RunTask(TaskPool* pool, Task* task, voi
 
 static const TaskHandle Tsk_MenuBadge_gbgBox = {"Tsk_MenuBadge_gbgBox", MenuBadge_gbgBox_RunTask, sizeof(MenuBadge_gbgBox)};
 
-static const SpriteAnimation data_ov043_020c89b0 = {
+static const SpriteAnimation MenuBadge_gbgBox_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -27,8 +27,7 @@ static const SpriteAnimation data_ov043_020c89b0 = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0xF1,
-    .posY              = 0x1D,
+    .pos               = {0xF1, 0x1D},
     .frameInfoCallback = MenuBadge_gbgBox_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -50,7 +49,7 @@ static SpriteFrameInfo* MenuBadge_gbgBox_GetFrameInfo(Sprite* sprite, s32 arg, s
 }
 
 static void MenuBadge_gbgBox_Load(Sprite* sprite, MenuBadge_gbgBox_Args* args) {
-    SpriteAnimation anim = data_ov043_020c89b0;
+    SpriteAnimation anim = MenuBadge_gbgBox_Anim;
 
     anim.dataType  = args->dataType;
     anim.animIndex = 33;

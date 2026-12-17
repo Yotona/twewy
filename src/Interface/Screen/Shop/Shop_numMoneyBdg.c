@@ -34,8 +34,7 @@ static const SpriteAnimation Shop_numMoneyBdg_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_numMoneyBdg_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -125,7 +124,7 @@ static void Shop_numMoneyBdg_Load(Shop_numMoneyBdg* numMoney, Sprite* sprites, S
 
     u32 digits[7];
 #ifdef REGION_USA
-    Point positions[5] = {
+    VtxXY positions[5] = {
         {-10,  0},
         { 10, 16},
         { 22, 32},
@@ -140,37 +139,37 @@ static void Shop_numMoneyBdg_Load(Shop_numMoneyBdg* numMoney, Sprite* sprites, S
 
 #ifdef REGION_USA
     anim.animIndex = 0x1C;
-    anim.posX      = positions[0].x + 202;
-    anim.posY      = 0x77;
+    anim.pos.x     = positions[0].x + 202;
+    anim.pos.y     = 0x77;
     _Sprite_Load(&sprites[0], &anim);
 
     for (u16 i = 0; i < 7; i++) {
         anim.animIndex = digits[i] + 18;
-        anim.posX      = ((s16*)positions)[i + 1] + 202;
-        anim.posY      = 0x77;
+        anim.pos.x     = ((s16*)positions)[i + 1] + 202;
+        anim.pos.y     = 0x77;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 
     anim.animIndex = 0x44;
-    anim.posX      = positions[4].x + 202;
-    anim.posY      = 0x77;
+    anim.pos.x     = positions[4].x + 202;
+    anim.pos.y     = 0x77;
     _Sprite_Load(&sprites[8], &anim);
 
     anim.animIndex = 0x44;
-    anim.posX      = positions[4].y + 202;
-    anim.posY      = 0x77;
+    anim.pos.x     = positions[4].y + 202;
+    anim.pos.y     = 0x77;
     _Sprite_Load(&sprites[9], &anim);
 #else
     // The yen sign sits just left of the first visible digit.
     anim.animIndex = 28;
-    anim.posX      = (7 - numMoney->digitCount) * 8 + 187;
-    anim.posY      = 119;
+    anim.pos.x     = (7 - numMoney->digitCount) * 8 + 187;
+    anim.pos.y     = 119;
     _Sprite_Load(&sprites[0], &anim);
 
     for (u16 i = 0; i < 7; i++) {
         anim.animIndex = digits[i] + 18;
-        anim.posX      = i * 8 + 195;
-        anim.posY      = 119;
+        anim.pos.x     = i * 8 + 195;
+        anim.pos.y     = 119;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 #endif

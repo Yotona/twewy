@@ -16,8 +16,6 @@ typedef struct {
 static SpriteFrameInfo* MenuTop_icon_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              MenuTop_icon_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const u16 MenuTop_icon_Frames[] = {3, 5};
-
 static const TaskHandle Tsk_MenuTop_icon = {"Tsk_MenuTop_icon", MenuTop_icon_RunTask, sizeof(MenuTop_icon)};
 
 static const SpriteAnimation MenuTop_icon_Anim = {
@@ -29,8 +27,7 @@ static const SpriteAnimation MenuTop_icon_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0xB6,
-    .posY              = 0x10,
+    .pos               = {0xB6, 0x10},
     .frameInfoCallback = MenuTop_icon_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -51,21 +48,21 @@ static SpriteFrameInfo* MenuTop_icon_GetFrameInfo(Sprite* sprite, s32 arg, s32 m
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching
 static void MenuTop_icon_Load(MenuTop_icon* icon, MenuTop_icon_Args* args) {
     SpriteAnimation anim = MenuTop_icon_Anim;
 
-    anim.dataType = args->dataType;
-
+    anim.dataType  = args->dataType;
+    anim.binIden   = &MenuTop_BinIdentifiers[12];
     anim.animIndex = 3;
-    anim.posX      = 0xDA;
-    anim.posY      = 0xC;
+    anim.pos.x     = 218;
+    anim.pos.y     = 12;
     anim.unk_22    = 1;
     _Sprite_Load(&icon->sprites[0], &anim);
 
+    anim.binIden   = &MenuTop_BinIdentifiers[12];
     anim.animIndex = 5;
-    anim.posX      = 0xF3;
-    anim.posY      = 0xC;
+    anim.pos.x     = 243;
+    anim.pos.y     = 12;
     anim.unk_22    = 1;
     _Sprite_Load(&icon->sprites[1], &anim);
 }
@@ -79,28 +76,28 @@ static s32 MenuTop_icon_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching
 static s32 MenuTop_icon_Update(TaskPool* pool, Task* task, void* args) {
-    MenuTop_icon* icon = task->data;
+    MenuTop_icon*  icon      = task->data;
+    MenuTopObject* topMenu   = icon->topMenu;
+    u16            frames[2] = {3, 5};
 
     for (s32 i = 0; i < 2; i++) {
-        if (icon->topMenu->iconPressed[i] == 1) {
-            MenuTop_SetSpriteFrame(&icon->sprites[i], (s16)(MenuTop_icon_Frames[i] + 1));
+        if (topMenu->iconPressed[i] == 1) {
+            MenuTop_SetSpriteFrame(&icon->sprites[i], (s16)(frames[i] + 1));
 
-            if (icon->topMenu->pressTimer != 0) {
-                icon->topMenu->pressTimer--;
+            if (topMenu->pressTimer != 0) {
+                topMenu->pressTimer--;
             } else {
-                icon->topMenu->iconPressed[i] = 0;
+                topMenu->iconPressed[i] = 0;
             }
         } else {
-            MenuTop_SetSpriteFrame(&icon->sprites[i], (s16)MenuTop_icon_Frames[i]);
+            MenuTop_SetSpriteFrame(&icon->sprites[i], (s16)frames[i]);
         }
     }
 
     for (s32 i = 0; i < 2; i++) {
         Sprite_Update(&icon->sprites[i]);
     }
-
     return 1;
 }
 

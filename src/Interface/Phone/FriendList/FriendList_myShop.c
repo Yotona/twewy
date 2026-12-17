@@ -26,8 +26,7 @@ static const SpriteAnimation FriendList_myShop_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_myShop_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -50,7 +49,7 @@ static SpriteFrameInfo* FriendList_myShop_GetFrameInfo(Sprite* sprite, s32 arg, 
 
 static void FriendList_myShop_Load(Sprite* sprites, FriendList_myShop_Args* args) {
     SpriteAnimation anim          = FriendList_myShop_Anim;
-    Point           positions[11] = {
+    VtxXY           positions[11] = {
         { 49,  46},
         { 49,  86},
         { 49, 126},
@@ -68,31 +67,31 @@ static void FriendList_myShop_Load(Sprite* sprites, FriendList_myShop_Args* args
     anim.dataType = args->dataType;
     for (i = 0; i < 3; i++) {
         anim.animIndex = i + 1;
-        anim.posX      = positions[i].x;
-        anim.posY      = positions[i].y;
+        anim.pos.x     = positions[i].x;
+        anim.pos.y     = positions[i].y;
         _Sprite_Load(&sprites[i], &anim);
     }
     for (i = 0; i < 3; i++) {
         anim.animIndex = 4;
-        anim.posX      = positions[i + 3].x;
-        anim.posY      = positions[i + 3].y;
+        anim.pos.x     = positions[i + 3].x;
+        anim.pos.y     = positions[i + 3].y;
         _Sprite_Load(&sprites[i + 3], &anim);
     }
     for (i = 0; i < 3; i++) {
         anim.animIndex = 6;
-        anim.posX      = positions[i + 6].x;
-        anim.posY      = positions[i + 6].y;
+        anim.pos.x     = positions[i + 6].x;
+        anim.pos.y     = positions[i + 6].y;
         _Sprite_Load(&sprites[i + 6], &anim);
     }
 
     anim.animIndex = 8;
-    anim.posX      = positions[9].x;
-    anim.posY      = positions[9].y;
+    anim.pos.x     = positions[9].x;
+    anim.pos.y     = positions[9].y;
     _Sprite_Load(&sprites[9], &anim);
 
     anim.animIndex = 10;
-    anim.posX      = positions[10].x;
-    anim.posY      = positions[10].y;
+    anim.pos.x     = positions[10].x;
+    anim.pos.y     = positions[10].y;
     _Sprite_Load(&sprites[10], &anim);
 }
 

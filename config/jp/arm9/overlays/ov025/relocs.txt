@@ -79,7 +79,7 @@ from:0x020e7dec kind:arm_call to:0x02083104 module:overlay(3)
 from:0x020e7e04 kind:arm_call to:0x02083104 module:overlay(3)
 from:0x020e7e10 kind:arm_call to:0x020836e4 module:overlay(3)
 from:0x020e7e30 kind:arm_call to:0x02006d8c module:main
-from:0x020e7ebc kind:load to:0x02075568 module:main
+from:0x020e7ebc kind:load to:0x02072568 add:0x3000 module:main
 from:0x020e7ec8 kind:arm_call to:0x02006ce8 module:main
 from:0x020e7ed8 kind:arm_call to:0x020e7e1c module:overlay(25)
 from:0x020e7f00 kind:arm_call to:0x02026ac8 module:main
@@ -98,7 +98,7 @@ from:0x020e803c kind:arm_call to:0x02082f98 module:overlay(3)
 from:0x020e8048 kind:arm_call to:0x020e7d68 module:overlay(25)
 from:0x020e8080 kind:arm_call to:0x02083470 module:overlay(3)
 from:0x020e80b4 kind:arm_call to:0x02083470 module:overlay(3)
-from:0x020e80d4 kind:load to:0x02075568 module:main
+from:0x020e80d4 kind:load to:0x02072568 add:0x3000 module:main
 from:0x020e80d8 kind:load to:0x020e87a8 module:overlay(25)
 from:0x020e8104 kind:arm_call to:0x020834ec module:overlay(3)
 from:0x020e8110 kind:arm_call to:0x020834ec module:overlay(3)
@@ -128,12 +128,12 @@ from:0x020e8300 kind:arm_call to:0x02007190 module:main
 from:0x020e8340 kind:arm_call to:0x02007190 module:main
 from:0x020e8370 kind:arm_call to:0x02007190 module:main
 from:0x020e838c kind:arm_call to:0x02007190 module:main
-from:0x020e8398 kind:load to:0x02075668 module:main
+from:0x020e8398 kind:load to:0x02072568 add:0x3100 module:main
 from:0x020e839c kind:load to:0x02072568 module:main
-from:0x020e83a0 kind:load to:0x02075568 module:main
+from:0x020e83a0 kind:load to:0x02072568 add:0x3000 module:main
 from:0x020e83a8 kind:load to:0x0208f4e0 module:overlay(3)
 from:0x020e83ac kind:load to:0x020af028 module:overlay(30)
-from:0x020e83b0 kind:load to:0x02074968 module:main
+from:0x020e83b0 kind:load to:0x02072568 add:0x2400 module:main
 from:0x020e83bc kind:load to:0x020e8aac module:overlay(27)
 from:0x020e83c4 kind:load to:0x02083fb8 module:overlay(36)
 from:0x020e83ec kind:arm_call to:0x02026128 module:main

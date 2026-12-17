@@ -26,8 +26,7 @@ static const SpriteAnimation MenuBadge_tabDeck_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_tabDeck_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,7 +52,7 @@ static void MenuBadge_tabDeck_Load(MenuBadge_tabDeck* tabDeck, Sprite* sprites, 
     SpriteAnimation  anim      = MenuBadge_tabDeck_Anim;
     u16              sel[4]    = {0};
 
-    Point positions[4] = {
+    VtxXY positions[4] = {
         {0x85, 0x14},
         {0x90, 0x14},
         {0x9B, 0x14},
@@ -66,8 +65,8 @@ static void MenuBadge_tabDeck_Load(MenuBadge_tabDeck* tabDeck, Sprite* sprites, 
 
     for (u16 i = 0; i < 4; i++) {
         anim.animIndex = i * 2 + 0x31 + sel[i];
-        anim.posX      = positions[i].x;
-        anim.posY      = positions[i].y;
+        anim.pos.x     = positions[i].x;
+        anim.pos.y     = positions[i].y;
         _Sprite_Load(&sprites[i], &anim);
     }
 }

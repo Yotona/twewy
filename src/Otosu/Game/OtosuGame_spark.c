@@ -30,8 +30,7 @@ static const SpriteAnimation OtosuGame_spark_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_spark_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -59,8 +58,8 @@ static void OtosuGame_spark_Load(OtosuGame_spark* self, Sprite* sprite, OtuTaskA
 
     anim.owner    = self;
     anim.dataType = (u16)args->dataType;
-    anim.posX     = (s32)((self->pos.x - self->origin.x) >> 12);
-    anim.posY     = (s32)((self->height + (self->pos.y - self->origin.y)) >> 12);
+    anim.pos.x    = (s32)((self->pos.x - self->origin.x) >> 12);
+    anim.pos.y    = (s32)((self->height + (self->pos.y - self->origin.y)) >> 12);
     _Sprite_Load(sprite, &anim);
 }
 

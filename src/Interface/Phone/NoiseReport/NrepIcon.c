@@ -50,8 +50,7 @@ static const SpriteAnimation NrepIcon_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 80,
-    .posY              = 80,
+    .pos               = {80, 80},
     .frameInfoCallback = NrepIcon_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -73,12 +72,12 @@ static void NrepIcon_Load(NrepIcon* icon) {
 
     anim.dataType  = gNoiseReport->dataSlot;
     anim.animIndex = 3;
-    anim.posX      = 218;
-    anim.posY      = 12;
+    anim.pos.x     = 218;
+    anim.pos.y     = 12;
     _Sprite_Load(&icon->sprites[0], &anim);
     anim.animIndex = 5;
-    anim.posX      = 243;
-    anim.posY      = 12;
+    anim.pos.x     = 243;
+    anim.pos.y     = 12;
     _Sprite_Load(&icon->sprites[1], &anim);
 }
 

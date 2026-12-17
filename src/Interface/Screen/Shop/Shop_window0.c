@@ -35,8 +35,7 @@ static const SpriteAnimation Shop_window0_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_window0_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -65,11 +64,11 @@ void Shop_window0_Load(Shop_window0* window, Sprite* sprite, Shop_window0_Args* 
     window->textMode  = 2;
 
     anim.dataType = windowArgs->dataType;
-    anim.posX     = 0x80;
+    anim.pos.x    = 0x80;
 #ifdef REGION_USA
-    anim.posY = 0x98;
+    anim.pos.y = 0x98;
 #else
-    anim.posY = 0x60;
+    anim.pos.y = 0x60;
 #endif
     anim.animIndex = 1;
     _Sprite_Load(sprite, &anim);
@@ -86,7 +85,7 @@ void Shop_window0_InitFonts(Shop_window0* window) {
 
 void Shop_window0_SetupLevelUpText(Shop_window0* window) {
     ShopObject* shop       = window->shop;
-    const Point fontPos[2] = {
+    const VtxXY fontPos[2] = {
         {24, 27},
         { 0, 42}
     };
@@ -154,7 +153,7 @@ void Shop_window0_SetupLevelUpText(Shop_window0* window) {
 
 void Shop_window0_SetupStyleAbilityText(Shop_window0* window) {
     ShopObject* shop       = window->shop;
-    const Point fontPos[2] = {
+    const VtxXY fontPos[2] = {
         {24, 27},
         { 0, 42}
     };
@@ -190,7 +189,7 @@ void Shop_window0_SetupStyleAbilityText(Shop_window0* window) {
 
 void Shop_window0_SetupBrowseAbilityText(Shop_window0* window) {
     ShopObject* shop       = window->shop;
-    const Point fontPos[2] = {
+    const VtxXY fontPos[2] = {
         {24, 27},
 #ifdef REGION_USA
         { 0, 42}
@@ -229,7 +228,7 @@ void Shop_window0_SetupBrowseAbilityText(Shop_window0* window) {
 }
 
 void Shop_window0_SetupBagFullText(Shop_window0* window) {
-    const Point fontPos[2] = {
+    const VtxXY fontPos[2] = {
         {24, 27},
 #ifdef REGION_USA
         { 0, 42}

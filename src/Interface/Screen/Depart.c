@@ -9,14 +9,16 @@
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
 #include "Engine/Sound/CriSndMgr.h"
+#include "Engine/Sound/SndMgr.h"
 #include "Save/Inventory.h"
+#include "Save/Savefile.h"
 #include "SpriteMgr.h"
 #include "common_data.h"
 
 extern void func_ov030_020ae92c();
 extern void ProcessOverlay_Shop();
 
-Point data_ov043_020ccd00[6] = {
+VtxXY Depart_FloorPositions[6] = {
     {  0,  0},
     {130, 98},
     {125, 79},
@@ -25,17 +27,20 @@ Point data_ov043_020ccd00[6] = {
     {110, 24}
 };
 
+s32 Depart_BrandBgOrder[13] = {11, 5, 12, 3, 6, 13, 9, 7, 2, 10, 8, 4, 1};
+
 DepartState* data_ov043_020cd28c = NULL;
 
-void func_ov043_020bdb2c(void* arg0);
-void func_ov043_020bd8cc(void);
-void func_ov043_020bd8e8(void);
-void Depart_UpdateBackgrounds(DepartObject*);
-void func_ov043_020bdc6c(DepartObject*);
-void Depart_LoadBackgrounds(DepartObject*);
-void Depart_ReleaseBackgrounds(DepartObject*);
+#ifdef REGION_USA
+    #define DEPART_OVL_SELF 43
+#else
+    #define DEPART_OVL_SELF 42
+#endif
 
-void func_ov043_020bcdb0(DepartState* state) {
+void Depart_RegisterVBlank(void);
+void Depart_UnregisterVBlank(void);
+
+void Depart_Reset(DepartState* state) {
     DepartObject* temp = &state->unk_2165C;
 
     state->unk_21650 = 0;
@@ -43,13 +48,16 @@ void func_ov043_020bcdb0(DepartState* state) {
     state->unk_21656 = 0;
     temp->unk_00     = 0;
     temp->unk_02     = 0;
-    temp->unk_03     = 0;
-    temp->unk_30     = 0;
-    temp->unk_31     = 0;
-    func_ov043_020bdb2c(temp);
+#ifndef REGION_USA
+    temp->unk_04 = 0;
+#endif
+    temp->unk_03 = 0;
+    temp->unk_30 = 0;
+    temp->unk_31 = 0;
+    Depart_SetupFloors(temp);
 }
 
-void func_ov043_020bcdfc(DepartState* state) {
+void Depart_CreateTasks(DepartState* state) {
     DepartObject* temp_r5 = &state->unk_2165C;
 
     EasyTask_CreateTask(&state->base.taskPool, &Task_EasyFade, NULL, 0, NULL, NULL);
@@ -67,18 +75,51 @@ void func_ov043_020bcdfc(DepartState* state) {
     state->taskId_TextScrU = Depart_textScrU_CreateTask(&state->base.taskPool, state->base.dataType, temp_r5);
 }
 
-void func_ov043_020bcf3c(DepartState* state) {
+void Depart_FadeInStage(DepartState* state) {
     EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x1000);
     if (EasyFade_IsFading() == FALSE) {
         DebugOvlDisp_Pop();
     }
 }
 
-void func_ov043_020bcf64(DepartState* state) {
-    // Not yet implemented
+void Depart_HandleTouch(DepartState* state) {
+    DepartObject* depart = &state->unk_2165C;
+    TouchCoord    coord;
+    s16           floor;
+
+    if (TouchInput_WasTouchPressed() == FALSE) {
+        return;
+    }
+
+    TouchInput_GetCoord(&coord);
+    floor = Depart_GetTouchedFloor(coord.x, coord.y, depart->unk_0C);
+    if (floor != -1) {
+        if (depart->unk_04 == floor) {
+            SndMgr_StartPlayingSE(SEIDX_MENU_MSYSTEM_EXECUTE);
+            gSaveData.unk_1AB2 = depart->floors[floor].shopId;
+#ifdef REGION_USA
+            gSaveData.unk_1AB3 = depart->unk_04;
+#endif
+            depart->unk_03 = 1;
+            DebugOvlDisp_Pop();
+        } else {
+            SndMgr_StartPlayingSE(SEIDX_MENU_MSYSTEM_CURSOR);
+            depart->unk_04 = floor;
+        }
+    } else if (Depart_IsExitTouched(coord.x, coord.y) == TRUE) {
+        depart->unk_30 = 1;
+        depart->unk_31 = 12;
+        depart->unk_00 |= 0x1000;
+        SndMgr_StartPlayingSE(SEIDX_MENU_MSYSTEM_RETURN);
+        depart->unk_03 = 0;
+#ifdef REGION_USA
+        gSaveData.unk_1AB3 = 0;
+#endif
+        DebugOvlDisp_Pop();
+    }
 }
 
-void func_ov043_020bd084(DepartState* state) {
+void Depart_FadeOutStage(DepartState* state) {
     EasyFade_FadeBothDisplays(FADER_LINEAR, 16, 0x1000);
     if (EasyFade_IsFading() == FALSE) {
         DebugOvlDisp_Pop();
@@ -100,7 +141,7 @@ void Depart_Init(DepartState* state) {
 
     state->base.spareDataType = DatMgr_AllocateSlot();
     state->base.dataType      = DatMgr_AllocateSlot();
-    func_ov043_020bd8cc();
+    Depart_RegisterVBlank();
     state->base.prevResMgr = ResourceMgr_ReinitManagers(&state->base.resMgr);
     TouchInput_Init();
     Mem_InitializeHeap(&state->base.heap, state->base.heapBuffer, sizeof(state->base.heapBuffer));
@@ -108,13 +149,13 @@ void Depart_Init(DepartState* state) {
     EasyTask_InitializePool(&state->base.taskPool, &state->base.heap, 0x200, NULL, NULL);
     g_PaletteBuffers[DISPLAY_MAIN].bg[0] = 0;
     g_PaletteBuffers[DISPLAY_SUB].bg[0]  = 0;
-    func_ov043_020bcdb0(state);
+    Depart_Reset(state);
     Depart_LoadBackgrounds(temp);
-    func_ov043_020bcdfc(state);
+    Depart_CreateTasks(state);
     DebugOvlDisp_Init();
-    DebugOvlDisp_Push((OverlayCB)func_ov043_020bd084, state, 0);
-    DebugOvlDisp_Push((OverlayCB)func_ov043_020bcf64, state, 0);
-    DebugOvlDisp_Push((OverlayCB)func_ov043_020bcf3c, state, 0);
+    DebugOvlDisp_Push((OverlayCB)Depart_FadeOutStage, state, 0);
+    DebugOvlDisp_Push((OverlayCB)Depart_HandleTouch, state, 0);
+    DebugOvlDisp_Push((OverlayCB)Depart_FadeInStage, state, 0);
     MainOvlDisp_NextProcessStage();
     CriSndMgr_PlayFile((temp->unk_08 % 3) + ADX_S01);
 }
@@ -163,13 +204,13 @@ void Depart_Destroy(DepartState* state) {
     DepartObject* temp = &state->unk_2165C;
 
     CriSndMgr_Stop(ADX_TITLE);
-    func_ov043_020bdc6c(temp);
+    Depart_DestroyObject(temp);
     Depart_ReleaseBackgrounds(temp);
     EasyTask_DestroyPool(&state->base.taskPool);
     ResourceMgr_ReinitManagers(NULL);
     DatMgr_ClearSlot(state->base.spareDataType);
     DatMgr_ClearSlot(state->base.dataType);
-    func_ov043_020bd8e8();
+    Depart_UnregisterVBlank();
     FS_UnloadOverlay(0, &OVERLAY_31_ID);
     Mem_Free(&gDebugHeap, state);
     Mem_ValidateSequences(&gMainHeap);
@@ -182,7 +223,25 @@ const OverlayProcess OvlProc_Depart = {
     .exit = Depart_Destroy,
 };
 
-void func_ov043_020bd414(void* object) {
+// Listed in this order to reproduce the original string layout.
+const BinIdentifier Depart_BinIdentifiers[14] = {
+    [9] = {DEPART_OVL_SELF,           "Data/BadgeData.bin"},
+      [10] = {DEPART_OVL_SELF,         "Apl_Tak/ItemData.bin"},
+    [11] = {DEPART_OVL_SELF,         "Apl_Tak/FoodData.bin"},
+      [8] = {DEPART_OVL_SELF,         "Apl_Tak/Grp_Item.bin"},
+    [13] = {DEPART_OVL_SELF,         "Apl_Tak/ShopData.bin"},
+      [5] = {DEPART_OVL_SELF,        "Apl_Kit/Grp_FldBG.bin"},
+    [7] = {DEPART_OVL_SELF,        "Apl_Tak/Grp_Badge.bin"},
+      [12] = {DEPART_OVL_SELF,     "Apl_Tak/TreasureData.bin"},
+    [0] = {DEPART_OVL_SELF,     "Apl_Tak/Grp_Menu_BGD.bin"},
+      [2] = {DEPART_OVL_SELF, "Apl_Tak/Grp_Menu_fontSCR.bin"},
+    [6] = {DEPART_OVL_SELF, "Apl_Tak/Grp_Menu_fontSCR.bin"},
+      [3] = {DEPART_OVL_SELF, "Apl_Tak/Grp_Depart_OBD00.bin"},
+    [1] = {DEPART_OVL_SELF, "Apl_Tak/Grp_Depart_BGD00.bin"},
+      [4] = {DEPART_OVL_SELF, "Apl_Tak/Grp_Depart_OBD01.bin"},
+};
+
+void ProcessOverlay_Depart(void* object) {
     s32 stage = MainOvlDisp_GetProcessStage();
     if (stage == PROCESS_STAGE_EXIT) {
         Depart_Destroy(object);
@@ -192,7 +251,7 @@ void func_ov043_020bd414(void* object) {
 }
 
 // Nonmatching
-void func_ov043_020bd454(void) {
+void Depart_InitDisplay(void) {
     Interrupts_Init();
     HBlank_Init();
     GX_Init();
@@ -275,7 +334,7 @@ void func_ov043_020bd454(void) {
     OamMgr_InitExtended();
 }
 
-void func_ov043_020bd7e4(void) {
+void Depart_VBlank(void) {
     if (SystemStatusFlags.vblank) {
         Display_Commit();
         DMA_Flush();
@@ -290,282 +349,11 @@ void func_ov043_020bd7e4(void) {
     }
 }
 
-void func_ov043_020bd8cc(void) {
-    func_ov043_020bd454();
-    Interrupts_RegisterVBlankCallback(func_ov043_020bd7e4, 1);
+void Depart_RegisterVBlank(void) {
+    Depart_InitDisplay();
+    Interrupts_RegisterVBlankCallback(Depart_VBlank, 1);
 }
 
-void func_ov043_020bd8e8(void) {
+void Depart_UnregisterVBlank(void) {
     Interrupts_RegisterVBlankCallback(NULL, 1);
-}
-
-s32 func_ov043_020bd8fc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5) {
-    if ((arg0 >= arg2) && (arg0 <= (s32)(arg2 + arg4)) && (arg1 >= arg3) && (arg1 <= (s32)(arg3 + arg5))) {
-        return 1;
-    }
-    return 0;
-}
-
-void Depart_SetSpriteFrame(Sprite* sprite, s16 frame) {
-    void* anim   = Data_GetPackEntryData(sprite->resourceData, 3);
-    void* frames = Data_GetPackEntryData(sprite->resourceData, 2);
-
-    Sprite_ChangeAnimation(sprite, anim, frame, frames);
-}
-
-const BinIdentifier data_ov043_020cadc0 = {43, "Apl_Tak/ItemData.bin"};
-
-void func_ov043_020bd984(RawItemData* itemData, u16 itemID) {
-    Data_LoadToBuffer(1, *itemData, &data_ov043_020cadc0, itemID);
-}
-
-const BinIdentifier data_ov043_020cadc8 = {43, "Apl_Tak/FoodData.bin"};
-
-void func_ov043_020bd9b0(RawFoodData* foodData, u16 itemID) {
-    Data_LoadToBuffer(1, *foodData, &data_ov043_020cadc8, itemID);
-}
-
-const BinIdentifier data_ov043_020cadd0 = {43, "Apl_Tak/TreasureData.bin"};
-
-void func_ov043_020bd9dc(RawTreasureData* treasureData, u16 itemID) {
-    Data_LoadToBuffer(1, *treasureData, &data_ov043_020cadd0, itemID);
-}
-
-const BinIdentifier data_ov043_020cadd8 = {43, "Apl_Tak/ShopData.bin"};
-
-void func_ov043_020bda08(RawShopData* shopData, u16 arg0) {
-    Data_LoadToBuffer(1, *shopData, &data_ov043_020cadd8, arg0);
-}
-
-u16 func_ov043_020bda34(s32 arg0) {
-    u16 var_r5;
-    u16 i;
-    u16 var_r7 = 0;
-    switch (arg0) {
-        case 0:
-            var_r5 = 4;
-            break;
-        case 5:
-            var_r5 = 3;
-            break;
-        case 13:
-            var_r5 = 4;
-            break;
-        case 18:
-            var_r5 = 4;
-            break;
-        case 25:
-            var_r5 = 3;
-            break;
-        case 30:
-            var_r5 = 3;
-            break;
-        case 42:
-            var_r5 = 3;
-            break;
-        default:
-            var_r5 = 4;
-            break;
-    }
-
-    for (i = 1; i <= var_r5; i++) {
-        if (func_0202353c((u8)(arg0 + i)) == 1) {
-            var_r7 += 1;
-        }
-    }
-    return var_r7;
-}
-
-s32 func_ov043_020bdb18(u8 arg0) {
-    // return data_ov043_020ccdd0[arg0] - 1;
-}
-
-void func_ov043_020bdb2c(void* arg0) {
-    // ? spC;
-    // s32 temp_hi;
-    // s32 temp_r3;
-    // s32 temp_r8;
-    // u16 temp_r0;
-    // u16 var_r0;
-    // u16 var_r1;
-    // u16 var_r7;
-    // u16 var_r9;
-
-    // var_r7     = 0;
-    // arg0->unkA = (u16)data_02072d10.unkAB2;
-    // arg0->unk4 = (s16)data_02072d10.unkAB3;
-    // func_ov043_020bda08(&spC, arg0->unkA);
-    // var_r0 = spE;
-    // if (var_r0 == 3) {
-    //     Inventory_GetOwnedCount(ITEM_STICKER_GAME_CLEARED);
-    //     var_r0 = func_ov043_020bdb18(data_02072d10.unk712) + 0x6B;
-    // }
-    // arg0->unk6 = var_r0;
-    // arg0->unk8 = (s16)(sp10 + 0x1F);
-    // var_r1     = 0;
-    // arg0->unkC = func_ov043_020bda34((s32)arg0->unkA);
-    // var_r9     = 0;
-    // do {
-    //     temp_r3        = (var_r1 * 6) + (s32)arg0;
-    //     temp_r3->unkE  = 0xFFFF;
-    //     temp_r3->unk10 = 0;
-    //     var_r1 += 1;
-    //     temp_r3->unk12 = 0;
-    // } while ((u32)var_r1 < 5U);
-    // if ((u32)arg0->unkC <= 0U) {
-    //     return;
-    // }
-    // do {
-    //     if (func_0202353c((u8)(arg0->unkA + var_r9 + 1)) == 1) {
-    //         temp_r8       = (var_r7 * 6) + (s32)arg0;
-    //         temp_r8->unkE = (u16)(arg0->unkA + var_r9 + 1);
-    //         func_ov043_020bda08(&subroutine_arg0, temp_r8->unkE);
-    //         temp_r8->unk10 = sp6;
-    //         temp_r8->unk12 = 0;
-    //         var_r7 += 1;
-    //     }
-    //     temp_r0 = var_r9 + 1;
-    //     temp_hi = (u32)arg0->unkC > (u32)temp_r0;
-    //     var_r9  = temp_r0;
-    // } while (temp_hi);
-}
-
-void func_ov043_020bdc6c(DepartObject*) {
-    return;
-}
-
-s32 func_ov043_020bdc70(s32 arg0, s32 arg1) {
-    // u16 spE;
-    // u16 spC;
-    // u16 spA;
-    // u16 sp8;
-
-    // sp8 = data_ov043_020cade0.unk8;
-    // spC = data_ov043_020cade0.unk4;
-    // spA = data_ov043_020cade0.unkA;
-    // spE = data_ov043_020cade0.unk6;
-    // if (func_ov043_020bd8fc(arg0, arg1, (s32)(s16)spC, (s32)(s16)spE, (s16)(s32)(s16)sp8, (s16)(s32)(s16)spA) == 1) {
-    //     return 1;
-    // }
-    // return 0;
-}
-
-s16 func_ov043_020bdcd0(s32 arg0, s32 arg1, s32 arg2) {
-    // u16 sp12;
-    // u16 sp10;
-    // s32 spC;
-    // s32 sp8;
-    // s16 temp_r0;
-    // s16 var_r6;
-    // s32 temp_gt;
-    // s32 var_r7;
-    // s32 var_r8;
-
-    // sp10   = data_ov043_020cade0.unk0;
-    // sp8    = arg0;
-    // spC    = arg1;
-    // sp12   = data_ov043_020cade0.unk2;
-    // var_r6 = 0;
-    // if (arg2 > 0) {
-    //     var_r7 = 0;
-    //     var_r8 = 0;
-    // loop_2:
-    //     if (func_ov043_020bd8fc(sp8, spC, (s32)(s16)((*(&data_ov043_020ccd00 + (arg2 * 4)) + var_r8) - 0x58),
-    //                             (s32)(s16)(((&data_ov043_020ccd00 + (arg2 * 4))->unk2 + var_r7) - 0x11),
-    //                             (s16)(s32)(s16)sp10, (s16)(s32)(s16)sp12) == 1)
-    //     {
-    //         return var_r6;
-    //     }
-    //     temp_r0 = var_r6 + 1;
-    //     temp_gt = arg2 > (s32)temp_r0;
-    //     var_r7 += 0x25;
-    //     var_r8 += 0xA;
-    //     var_r6 = temp_r0;
-    //     if (!temp_gt) {
-    //         /* Duplicate return node #5. Try simplifying control flow for better match */
-    //         return -1;
-    //     }
-    //     goto loop_2;
-    // }
-    // return -1;
-}
-
-const BinIdentifier data_ov043_020cad70[3] = {
-    {43,     "Apl_Tak/Grp_Menu_BGD.bin"},
-    {43, "Apl_Tak/Grp_Depart_BGD00.bin"},
-    {43, "Apl_Tak/Grp_Menu_fontSCR.bin"},
-};
-
-void Depart_LoadBgResource(MenuBgResource* res, s32 engine, s32 layer, s32 binIndex, s32 palStart, u32 palCount) {
-    res->data        = DatMgr_LoadRawData(1, NULL, 0, &data_ov043_020cad70[binIndex]);
-    res->charData    = Data_GetPackEntryData(res->data, 1);
-    res->screenMap   = Data_GetPackEntryData(res->data, 2);
-    res->paletteData = Data_GetPackEntryData(res->data, 3);
-    if (engine == DISPLAY_MAIN) {
-        MenuBg_AllocResources(res, DISPLAY_MAIN, layer, palStart, palCount);
-    } else {
-        MenuBg_AllocResources(res, DISPLAY_SUB, layer, palStart, palCount);
-    }
-}
-
-// Same as Depart_LoadBgResource, but the BG pack is entry `packIndex` of the archive.
-void Depart_LoadBgResourcePacked(MenuBgResource* res, s32 engine, s32 layer, s32 binIndex, u16 packIndex, s32 palStart,
-                                 u32 palCount) {
-    res->data        = DatMgr_LoadPackEntry(1, NULL, 0, &data_ov043_020cad70[binIndex], packIndex, FALSE);
-    res->charData    = Data_GetPackEntryData(res->data, 1);
-    res->screenMap   = Data_GetPackEntryData(res->data, 2);
-    res->paletteData = Data_GetPackEntryData(res->data, 3);
-    if (engine == DISPLAY_MAIN) {
-        MenuBg_AllocResources(res, DISPLAY_MAIN, layer, palStart, palCount);
-    } else {
-        MenuBg_AllocResources(res, DISPLAY_SUB, layer, palStart, palCount);
-    }
-}
-
-void Depart_ReleaseBgResource(MenuBgResource* res, s32 engine) {
-    if (engine == DISPLAY_MAIN) {
-        MenuBg_ReleaseResources(res, DISPLAY_MAIN);
-    } else {
-        MenuBg_ReleaseResources(res, DISPLAY_SUB);
-    }
-    DatMgr_ReleaseData(res->data);
-}
-
-void Depart_ClearBgResource(MenuBgResource* res) {
-    res->data            = NULL;
-    res->screenResource  = NULL;
-    res->charResource    = NULL;
-    res->paletteResource = NULL;
-    res->screenMap       = NULL;
-    res->charData        = NULL;
-    res->paletteData     = NULL;
-}
-
-void Depart_LoadBackgrounds(DepartObject* depart) {
-    s32             i;
-    MenuBgResource* subRes  = &depart->resources[0];
-    MenuBgResource* mainRes = &depart->resources[4];
-
-    for (i = 0; i < 4; i++) {
-        Depart_ClearBgResource(subRes);
-        Depart_ClearBgResource(mainRes);
-        subRes += 1;
-        mainRes += 1;
-    }
-
-    Depart_LoadBgResource(&depart->resources[6], DISPLAY_MAIN, 2, 2, 15, 1);
-    Depart_LoadBgResource(&depart->resources[7], DISPLAY_MAIN, 3, 0, 0, 1);
-    Depart_LoadBgResource(&depart->resources[2], DISPLAY_SUB, 2, 6, 15, 1);
-    Depart_LoadBgResourcePacked(&depart->resources[3], DISPLAY_SUB, 3, 5, depart->unk_06, 0, 14);
-}
-
-void Depart_UpdateBackgrounds(DepartObject* depart) {
-    return;
-}
-
-void Depart_ReleaseBackgrounds(DepartObject* depart) {
-    Depart_ReleaseBgResource(&depart->resources[6], DISPLAY_MAIN);
-    Depart_ReleaseBgResource(&depart->resources[7], DISPLAY_MAIN);
-    Depart_ReleaseBgResource(&depart->resources[2], DISPLAY_SUB);
-    Depart_ReleaseBgResource(&depart->resources[3], DISPLAY_SUB);
 }

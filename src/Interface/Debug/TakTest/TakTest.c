@@ -1,3 +1,9 @@
+#ifdef REGION_JP
+    #define data_0206aa78 data_0206b2d8
+    #define data_0206aa7c data_0206b2dc
+    #define func_0202b878 func_0202b820
+#endif
+
 #include "Interface/Debug/TakTest.h"
 #include "Display.h"
 #include "Engine/Core/HBlank.h"
@@ -16,9 +22,9 @@ void TakTest_RegisterVBlank(void);
 s32  TakTest_BG_RunTask(TaskPool* pool, Task* task, void* arg2, s32 arg3);
 s32  TakTest_OBJ_CreateTask(TaskPool* pool, s32 arg1);
 
-const char* data_ov043_020cb580 = "Seq_TakTest()";
+static const char* TakTest_SequenceName = "Seq_TakTest()";
 
-void func_ov043_020824a0(TakTestState* state) {
+void TakTest_InitStub(TakTestState* state) {
     return;
 }
 
@@ -32,7 +38,7 @@ void TakTest_DestroyTaskPool(TakTestState* state) {
 
 void TakTest_Init(TakTestState* state) {
     if (state == NULL) {
-        const char* sequence = data_ov043_020cb580;
+        const char* sequence = TakTest_SequenceName;
         state                = Mem_AllocHeapTail(&gDebugHeap, 0x21A38);
         Mem_SetSequence(&gDebugHeap, state, sequence);
         MainOvlDisp_SetCbArg(state);
@@ -45,7 +51,7 @@ void TakTest_Init(TakTestState* state) {
     EasyTask_InitializePool(&state->base.taskPool, &state->base.heap, 0x80, NULL, NULL);
     g_PaletteBuffers[DISPLAY_MAIN].bg[0] = 0;
     g_PaletteBuffers[DISPLAY_SUB].bg[0]  = 0;
-    func_ov043_020824a0(state);
+    TakTest_InitStub(state);
 
     EasyTask_CreateTask(&state->base.taskPool, &Tsk_TakTest_BG, NULL, 0, NULL, NULL);
 

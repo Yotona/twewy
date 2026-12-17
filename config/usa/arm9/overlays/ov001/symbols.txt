@@ -1,24 +1,27 @@
-func_ov001_020824a0 kind:function(arm,size=0xac) addr:0x020824a0
-func_ov001_0208254c kind:function(arm,size=0xa8) addr:0x0208254c
-func_ov001_020825f4 kind:function(arm,size=0x38) addr:0x020825f4
-func_ov001_0208262c kind:function(arm,size=0xb8) addr:0x0208262c
-func_ov001_020826e4 kind:function(arm,size=0x9c) addr:0x020826e4
-func_ov001_02082780 kind:function(arm,size=0x10c) addr:0x02082780
-func_ov001_0208288c kind:function(arm,size=0xf8) addr:0x0208288c
-func_ov001_02082984 kind:function(arm,size=0x3c) addr:0x02082984
+FontTest_DrawScreenText kind:function(arm,size=0xac) addr:0x020824a0
+FontTest_DrawSpriteText kind:function(arm,size=0xa8) addr:0x0208254c
+FontTest_ReleaseFont kind:function(arm,size=0x38) addr:0x020825f4
+FontTest_LoadFont kind:function(arm,size=0xb8) addr:0x0208262c
+FontTest_GetFrameInfo kind:function(arm,size=0x9c) addr:0x020826e4 local
+FontTest_LoadSprites kind:function(arm,size=0x10c) addr:0x02082780
+FontTest_Load kind:function(arm,size=0xf8) addr:0x0208288c
+FontTest_Unload kind:function(arm,size=0x3c) addr:0x02082984
 FontTest_Init kind:function(arm,size=0x9c) addr:0x020829c0
 FontTest_Update kind:function(arm,size=0xa4) addr:0x02082a5c
 FontTest_Destroy kind:function(arm,size=0x34) addr:0x02082b00
 ProcessOverlay_FontTest kind:function(arm,size=0x40) addr:0x02082b34
-func_ov001_02082b74 kind:function(arm,size=0x328) addr:0x02082b74
+FontTest_InitDisplay kind:function(arm,size=0x328) addr:0x02082b74
 FontTest_VBlank kind:function(arm,size=0xd0) addr:0x02082e9c
 FontTest_RegisterVBlank kind:function(arm,size=0x1c) addr:0x02082f6c
-data_ov001_02082f88 kind:data(any) addr:0x02082f88
-data_ov001_02082f90 kind:data(any) addr:0x02082f90
-data_ov001_02082f98 kind:data(any) addr:0x02082f98
-OvlProc_FontTest kind:data(any) addr:0x02082fa0
-data_ov001_02082ff0 kind:data(any) addr:0x02082ff0
-data_ov001_02083020 kind:data(any) addr:0x02083020
-@758 kind:data(any) addr:0x02083024 local
-@760 kind:data(any) addr:0x02083030 local
-@759 kind:data(any) addr:0x02083048 local
+@1600 kind:data(any) addr:0x02082f88 local
+FontTest_FontBin kind:data(any) addr:0x02082f90
+FontTest_WindowBin kind:data(any) addr:0x02082f98
+OvlProc_FontTest kind:data(any) addr:0x02082fa0 local
+@1596 kind:data(any) addr:0x02082fac local
+@1635 kind:data(any) addr:0x02082fb8 local
+@1598 kind:data(any) addr:0x02082fc4 local
+@1629 kind:data(any) addr:0x02082ff0 local
+FontTest_SequenceName kind:data(any) addr:0x02083020 local
+@1641 kind:data(byte[11]) addr:0x02083024 local
+@1586 kind:data(any) addr:0x02083030 local
+@1585 kind:data(byte[27]) addr:0x02083048 local

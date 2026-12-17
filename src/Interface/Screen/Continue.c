@@ -34,14 +34,20 @@
 #include "Engine/Sound/SndMgrSeIdx.h"
 #include <nitro/mi/cpumem.h>
 
-static void func_ov025_020e7f90(ContinueObject* contObj);
-static void func_ov025_020e7fdc(ContinueObject* contObj);
+static void Continue_FadeOutStage(ContinueObject* contObj);
+static void Continue_SelectStage(ContinueObject* contObj);
 
-static const char* data_ov025_020e8320 = "Seq_Continue( )";
+#ifdef REGION_USA
+    #define CONTINUE_OVL_OPENEND OVERLAY_37_ID
+#else
+    #define CONTINUE_OVL_OPENEND OVERLAY_36_ID
+#endif
 
-static const BinIdentifier data_ov025_020e8308 = {25, "Apl_Fur/Grp_Continue.bin"};
+static const char* Continue_SequenceName = "Seq_Continue( )";
 
-static void func_ov025_020e7360(void) {
+static const BinIdentifier Continue_GrpBin = {25, "Apl_Fur/Grp_Continue.bin"};
+
+static void Continue_ResetDisplay(void) {
     Interrupts_Init();
     HBlank_Init();
     GX_Init();
@@ -63,7 +69,7 @@ static void func_ov025_020e7360(void) {
     Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200, 1);
 }
 
-static void func_ov025_020e749c(void) {
+static void Continue_InitDisplay(void) {
     Display_SetMainBrightness(16);
     Display_SetSubBrightness(16);
     Display_CommitSynced();
@@ -109,77 +115,84 @@ static void Continue_VBlank(void) {
 }
 
 static void Continue_RegisterVBlank(void) {
-    func_ov025_020e7360();
-    func_ov025_020e749c();
+    Continue_ResetDisplay();
+    Continue_InitDisplay();
     Interrupts_RegisterVBlankCallback(Continue_VBlank, TRUE);
 }
 
 static void Continue_ReleaseVBlank(void) {
-    func_ov025_020e7360();
+    Continue_ResetDisplay();
     Interrupts_RegisterVBlankCallback(NULL, TRUE);
 }
 
-static void func_ov025_020e76b4(ContinueObject* arg0) {
-    arg0->unk_11E0C = DatMgr_LoadRawData(1, NULL, 0, &data_ov025_020e8308);
+/**
+ * @brief Upload one engine's BG layer 1 char, screen and palette from consecutive pack entries.
+ *
+ * @param data Loaded pack holding the BG data.
+ * @param engine Display engine to upload to (DISPLAY_MAIN or DISPLAY_SUB).
+ * @param firstEntry Pack entry of the char data; the screen and palette follow it.
+ */
+static inline void Continue_LoadBg(Data* data, DisplayEngine engine, s32 firstEntry) {
+    void* charData   = Data_GetPackEntryData(data, firstEntry);
+    void* screenData = Data_GetPackEntryData(data, firstEntry + 1);
+    void* palette    = Data_GetPackEntryData(data, firstEntry + 2);
 
-    void* var_r1 = Data_GetPackEntryData(arg0->unk_11E0C, 1);
-    void* var_r4 = Data_GetPackEntryData(arg0->unk_11E0C, 2);
-    void* var_r5 = Data_GetPackEntryData(arg0->unk_11E0C, 3);
-
-    BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], var_r1, g_DisplaySettings.engineState[1].bgSettings[1].charBase, 0,
-                         0x6000);
-    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], var_r4, g_DisplaySettings.engineState[1].bgSettings[1].screenBase,
-                         g_DisplaySettings.engineState[1].bgSettings[1].screenSizeText);
-    PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], var_r5, 0, 0, 7);
-
-    void* var_r1_2 = Data_GetPackEntryData(arg0->unk_11E0C, 4);
-    void* var_r5_2 = Data_GetPackEntryData(arg0->unk_11E0C, 5);
-    void* var_r4_2 = Data_GetPackEntryData(arg0->unk_11E0C, 6);
-
-    BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], var_r1_2, g_DisplaySettings.engineState[0].bgSettings[1].charBase,
+    BgResMgr_AllocChar32(g_BgResourceManagers[engine], charData, g_DisplaySettings.engineState[engine].bgSettings[1].charBase,
                          0, 0x6000);
-    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], var_r5_2,
-                         g_DisplaySettings.engineState[0].bgSettings[1].screenBase,
-                         g_DisplaySettings.engineState[0].bgSettings[1].screenSizeText);
-    PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], var_r4_2, 0, 0, 7);
+    BgResMgr_AllocScreen(g_BgResourceManagers[engine], screenData,
+                         g_DisplaySettings.engineState[engine].bgSettings[1].screenBase,
+                         g_DisplaySettings.engineState[engine].bgSettings[1].screenSizeText);
+    PaletteMgr_AllocPalette(g_PaletteManagers[engine], palette, 0, 0, 7);
 }
 
-static void func_ov025_020e785c(ContinueUnkStruct* arg0, s16 arg1, s32 arg2, s16 posX, s16 posY) {
+static void Continue_LoadBackgrounds(ContinueObject* contObj) {
+    contObj->unk_11E0C = DatMgr_LoadRawData(1, NULL, 0, &Continue_GrpBin);
+
+    void* subChar    = Data_GetPackEntryData(contObj->unk_11E0C, 1);
+    void* subScreen  = Data_GetPackEntryData(contObj->unk_11E0C, 2);
+    void* subPalette = Data_GetPackEntryData(contObj->unk_11E0C, 3);
+
+    BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], subChar, g_DisplaySettings.engineState[1].bgSettings[1].charBase,
+                         0, 0x6000);
+    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], subScreen,
+                         g_DisplaySettings.engineState[1].bgSettings[1].screenBase,
+                         g_DisplaySettings.engineState[1].bgSettings[1].screenSizeText);
+    PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], subPalette, 0, 0, 7);
+
+    Continue_LoadBg(contObj->unk_11E0C, DISPLAY_MAIN, 4);
+}
+
+static void Continue_LoadOption(ContinueUnkStruct* arg0, s16 arg1, u16 arg2, s16 posX, s16 posY) {
     arg0->unk_60 = arg1;
     arg0->unk_62 = posX;
     arg0->unk_64 = posY;
-    BtlSprite_LoadDirect(0, &arg0->sprite, &data_ov025_020e8308, 7, 9, 8, 10, arg2);
+    BtlSprite_LoadDirect(0, &arg0->sprite, &Continue_GrpBin, 7, 9, 8, 10, arg2);
     BtlSprite_SetPosition(&arg0->sprite, posX, posY);
 }
 
-// Nonmatching: Unreachable branch?
-// Scratch: heKBA
-static void func_ov025_020e78c8(ContinueObject* contObj, u32 arg1) {
+static void Continue_SetCursor(ContinueObject* contObj, u32 arg1) {
     contObj->unk_120D0 = arg1;
 
-    if ((s32)contObj->unk_120D0 <= 3) {
-        if ((s32)contObj->unk_120D0 < 0 || (s32)contObj->unk_120D0 == 0xFFFF) {
-            return;
-        }
-        switch (contObj->unk_120D0) {
-            case 0:
-                BtlSprite_SetPosition(&contObj->unk_11FB0, 0x80, 0x56);
-                break;
-            case 1:
-                BtlSprite_SetPosition(&contObj->unk_11FB0, 0x80, 0x6B);
-                break;
-            case 2:
-                BtlSprite_SetPosition(&contObj->unk_11FB0, 0x80, 0x80);
-                break;
-            case 3:
-                BtlSprite_SetPosition(&contObj->unk_11FB0, 0x80, 0x95);
-                break;
-        }
-        BtlSprite_Restart(&contObj->unk_11FB0);
+    switch (contObj->unk_120D0) {
+        case 0:
+            BtlSprite_SetPosition(&contObj->unk_11FB0, 128, 86);
+            break;
+        case 1:
+            BtlSprite_SetPosition(&contObj->unk_11FB0, 128, 107);
+            break;
+        case 2:
+            BtlSprite_SetPosition(&contObj->unk_11FB0, 128, 128);
+            break;
+        case 3:
+            BtlSprite_SetPosition(&contObj->unk_11FB0, 128, 149);
+            break;
+        case 0xFFFF:
+            break;
     }
+    BtlSprite_Restart(&contObj->unk_11FB0);
 }
 
-static s32 func_ov025_020e797c(ContinueObject* arg0) {
+static s32 Continue_GetTouchedOption(ContinueObject* arg0) {
     u16 result = 0xFFFF;
 
     TouchCoord touchCoord;
@@ -203,46 +216,46 @@ static s32 func_ov025_020e797c(ContinueObject* arg0) {
     return result;
 }
 
-static void func_ov025_020e7a20(ContinueObject* arg0) {
+static void Continue_HandleTouch(ContinueObject* arg0) {
     if (TouchInput_WasTouchPressed() == FALSE) {
         return;
     }
 
-    s32 temp_r0 = func_ov025_020e797c(arg0);
+    s32 temp_r0 = Continue_GetTouchedOption(arg0);
 
     if (temp_r0 != arg0->unk_120D0) {
         if (temp_r0 != 0xFFFF) {
             SndMgr_StartPlayingSE(SEIDX_BTL_SYSTEM_CURSOR);
         }
-        func_ov025_020e78c8(arg0, temp_r0);
+        Continue_SetCursor(arg0, temp_r0);
     } else if (arg0->unk_120D0 != 0xFFFF) {
         SndMgr_StartPlayingSE(SEIDX_BTL_SYSTEM_EXECUTE);
         arg0->unk_120DC = 0;
         arg0->unk_120DE = 0;
-        DebugOvlDisp_ReplaceTop((OverlayCB)func_ov025_020e7f90, arg0, PROCESS_STAGE_INIT);
+        DebugOvlDisp_ReplaceTop((OverlayCB)Continue_FadeOutStage, arg0, PROCESS_STAGE_INIT);
     }
 }
 
-static void func_ov025_020e7aac(ContinueObject* contObj) {
-    func_ov025_020e76b4(contObj);
-    func_ov025_020e785c(&contObj->unk_11E10[0], 0, 1, 0x80, 0x56);
-    func_ov025_020e785c(&contObj->unk_11E10[1], 1, 2, 0x80, 0x6B);
-    func_ov025_020e785c(&contObj->unk_11E10[3], 3, 3, 0x80, 0x95);
+static void Continue_LoadSprites(ContinueObject* contObj) {
+    Continue_LoadBackgrounds(contObj);
+    Continue_LoadOption(&contObj->unk_11E10[0], 0, 1, 0x80, 0x56);
+    Continue_LoadOption(&contObj->unk_11E10[1], 1, 2, 0x80, 0x6B);
+    Continue_LoadOption(&contObj->unk_11E10[3], 3, 3, 0x80, 0x95);
     if (gSaveData.unk_3140 & 1) {
-        func_ov025_020e785c(&contObj->unk_11E10[2], 2, 5, 0x80, 0x80);
+        Continue_LoadOption(&contObj->unk_11E10[2], 2, 5, 0x80, 0x80);
     } else {
-        func_ov025_020e785c(&contObj->unk_11E10[2], 2, 4, 0x80, 0x80);
+        Continue_LoadOption(&contObj->unk_11E10[2], 2, 4, 0x80, 0x80);
     }
-    BtlSprite_LoadDirect(0, &contObj->unk_11FB0, &data_ov025_020e8308, 7, 9, 8, 10, 0);
+    BtlSprite_LoadDirect(0, &contObj->unk_11FB0, &Continue_GrpBin, 7, 9, 8, 10, 0);
     BtlSprite_SetAnim(&contObj->unk_11FB0, 0, 1);
-    func_ov025_020e78c8(contObj, 0xFFFF);
-    BtlSprite_LoadDirect(0, &contObj->unk_12010, &data_ov025_020e8308, 7, 9, 8, 10, 6);
-    BtlSprite_LoadDirect(0, &contObj->unk_12070, &data_ov025_020e8308, 7, 9, 8, 10, 7);
+    Continue_SetCursor(contObj, 0xFFFF);
+    BtlSprite_LoadDirect(0, &contObj->unk_12010, &Continue_GrpBin, 7, 9, 8, 10, 6);
+    BtlSprite_LoadDirect(0, &contObj->unk_12070, &Continue_GrpBin, 7, 9, 8, 10, 7);
     contObj->unk_120D4 = 0x148000;
     contObj->unk_120D8 = -0x48000;
 }
 
-static void func_ov025_020e7c40(ContinueObject* contObj) {
+static void Continue_UpdateSprites(ContinueObject* contObj) {
     if (contObj->unk_120D0 != 0xFFFF) {
         BtlSprite_Update(&contObj->unk_11FB0);
     }
@@ -254,7 +267,7 @@ static void func_ov025_020e7c40(ContinueObject* contObj) {
     BtlSprite_Update(&contObj->unk_12070);
 }
 
-static void func_ov025_020e7cb8(ContinueObject* contObj) {
+static void Continue_RenderSprites(ContinueObject* contObj) {
     if (contObj->unk_120D0 != 0xFFFF) {
         BtlSprite_Render(&contObj->unk_11FB0);
     }
@@ -262,13 +275,13 @@ static void func_ov025_020e7cb8(ContinueObject* contObj) {
     BtlSprite_Render(&contObj->unk_11E10[1].sprite);
     BtlSprite_Render(&contObj->unk_11E10[2].sprite);
     BtlSprite_Render(&contObj->unk_11E10[3].sprite);
-    BtlSprite_SetPosition(&contObj->unk_12010, contObj->unk_120D4, 0x60);
-    BtlSprite_SetPosition(&contObj->unk_12070, contObj->unk_120D8, 0x60);
+    BtlSprite_SetPosition(&contObj->unk_12010, (s16)F2I(contObj->unk_120D4), 96);
+    BtlSprite_SetPosition(&contObj->unk_12070, (s16)F2I(contObj->unk_120D8), 96);
     BtlSprite_Render(&contObj->unk_12010);
     BtlSprite_Render(&contObj->unk_12070);
 }
 
-static void func_ov025_020e7d70(ContinueObject* contObj) {
+static void Continue_ReleaseSprites(ContinueObject* contObj) {
     BtlSprite_Release(&contObj->unk_11FB0);
     BtlSprite_Release(&contObj->unk_11E10[0].sprite);
     BtlSprite_Release(&contObj->unk_11E10[1].sprite);
@@ -278,7 +291,7 @@ static void func_ov025_020e7d70(ContinueObject* contObj) {
     BtlSprite_Release(&contObj->unk_12070);
 }
 
-static void func_ov025_020e7dd0(ContinueObject* contObj) {
+static void Continue_ApplySelection(ContinueObject* contObj) {
     switch (contObj->unk_120D0) {
         case 0: {
             gSaveData.unk_3142         = 0;
@@ -314,13 +327,13 @@ static void func_ov025_020e7dd0(ContinueObject* contObj) {
                 MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, &func_ov027_020e860c, NULL, PROCESS_STAGE_INIT);
             } else {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_37_ID, &ProcessOverlay_OpenEnd, NULL, PROCESS_STAGE_INIT);
+                MainOvlDisp_ReplaceTop(&tag, &CONTINUE_OVL_OPENEND, &ProcessOverlay_OpenEnd, NULL, PROCESS_STAGE_INIT);
             }
         } break;
     }
 }
 
-static void func_ov025_020e7f28(ContinueObject* contObj) {
+static void Continue_FadeInStage(ContinueObject* contObj) {
     if (contObj->unk_120DC == 0) {
         EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x1000);
         contObj->unk_120DC++;
@@ -328,11 +341,11 @@ static void func_ov025_020e7f28(ContinueObject* contObj) {
     if (EasyFade_IsFading() == FALSE) {
         contObj->unk_120DC = 0;
         contObj->unk_120DE = 0;
-        DebugOvlDisp_ReplaceTop((OverlayCB)func_ov025_020e7fdc, contObj, PROCESS_STAGE_INIT);
+        DebugOvlDisp_ReplaceTop((OverlayCB)Continue_SelectStage, contObj, PROCESS_STAGE_INIT);
     }
 }
 
-static void func_ov025_020e7f90(ContinueObject* contObj) {
+static void Continue_FadeOutStage(ContinueObject* contObj) {
     if (contObj->unk_120DC == 0) {
         EasyFade_FadeBothDisplays(FADER_LINEAR, 16, 0x1000);
         contObj->unk_120DC++;
@@ -342,7 +355,7 @@ static void func_ov025_020e7f90(ContinueObject* contObj) {
     }
 }
 
-static void func_ov025_020e7fdc(ContinueObject* contObj) {
+static void Continue_SelectStage(ContinueObject* contObj) {
     if (contObj->unk_120DC == 0) {
         if (contObj->unk_120DE == 0) {
             contObj->unk_120DE = 16;
@@ -357,12 +370,12 @@ static void func_ov025_020e7fdc(ContinueObject* contObj) {
             contObj->unk_120DE = 0;
         }
     }
-    func_ov025_020e7a20(contObj);
+    Continue_HandleTouch(contObj);
 }
 
 static void Continue_Init(ContinueObject* contObj) {
     if (contObj == NULL) {
-        const char* sequence = data_ov025_020e8320;
+        const char* sequence = Continue_SequenceName;
         contObj              = Mem_AllocHeapTail(&gDebugHeap, sizeof(ContinueObject));
         Mem_SetSequence(&gDebugHeap, contObj, sequence);
         MainOvlDisp_SetCbArg(contObj);
@@ -378,9 +391,9 @@ static void Continue_Init(ContinueObject* contObj) {
     Input_Init(&InputStatus, 12, 2, 1);
     TouchInput_Init();
     EasyTask_CreateTask(&contObj->taskPool, &Task_EasyFade, NULL, 0, NULL, NULL);
-    func_ov025_020e7aac(contObj);
+    Continue_LoadSprites(contObj);
     DebugOvlDisp_Init();
-    DebugOvlDisp_Push((OverlayCB)func_ov025_020e7f28, contObj, 0);
+    DebugOvlDisp_Push((OverlayCB)Continue_FadeInStage, contObj, 0);
     MainOvlDisp_NextProcessStage();
     MainOvlDisp_Run();
 }
@@ -391,12 +404,12 @@ static void Continue_Update(ContinueObject* contObj) {
     OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0, 0);
     OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_MAIN]);
     OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_SUB]);
-    func_ov025_020e7c40(contObj);
-    func_ov025_020e7cb8(contObj);
+    Continue_UpdateSprites(contObj);
+    Continue_RenderSprites(contObj);
     DebugOvlDisp_Run();
 
     if (DebugOvlDisp_IsStackAtBase() != 0) {
-        func_ov025_020e7dd0(contObj);
+        Continue_ApplySelection(contObj);
     } else {
         EasyTask_UpdatePool(&contObj->taskPool);
         OamMgr_FlushCommands(&g_OamMgr[DISPLAY_MAIN]);
@@ -408,7 +421,7 @@ static void Continue_Update(ContinueObject* contObj) {
 
 static void Continue_Destroy(ContinueObject* contObj) {
     if (contObj != NULL) {
-        func_ov025_020e7d70(contObj);
+        Continue_ReleaseSprites(contObj);
         ResourceMgr_ReleaseResource(
             (Resource*)&contObj->unk_0088C); // BUG: Attempts to release the ResourceManager, not a Resource
         DatMgr_ReleaseData(contObj->unk_11E0C);

@@ -1,6 +1,8 @@
 #include "Engine/IO/TouchInput.h"
 #include "Interface/Phone/Top.h"
 
+// This task exists only in the USA release.
+#ifdef REGION_USA
 typedef struct {
     /* 0x00 */ Sprite         sprite;
     /* 0x40 */ BOOL           visible;
@@ -26,8 +28,7 @@ static const SpriteAnimation MenuTop_pointer_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_pointer_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -117,3 +118,5 @@ s32 MenuTop_pointer_CreateTask(TaskPool* pool, s32 dataType, MenuTopObject* topM
 
     return EasyTask_CreateTask(pool, &Tsk_MenuTop_pointer, NULL, 0, NULL, &args);
 }
+
+#endif

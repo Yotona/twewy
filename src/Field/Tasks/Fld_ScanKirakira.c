@@ -48,8 +48,7 @@ static const SpriteAnimation Fld_ScanKirakira_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0800,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_ScanKirakira_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -90,8 +89,8 @@ static void Fld_ScanKirakira_Load(Sprite* sprite, ScanKirakiraArgs* args) {
 
     anim.dataType  = (u16)args->unk8;
     posX           = args->unk0;
-    anim.posY      = args->unk2;
-    anim.posX      = posX;
+    anim.pos.y     = args->unk2;
+    anim.pos.x     = posX;
     anim.animIndex = (s16)args->unk4;
     if (args->unk4 == 5) {
         anim.animIndex = 1;

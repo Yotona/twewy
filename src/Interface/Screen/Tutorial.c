@@ -46,11 +46,11 @@ typedef struct {
 } TutorialConfig;
 
 // Static data
-static const char* data_ov026_020e8060 = "Seq_Tutorial( )";
+static const char* Tutorial_SequenceName = "Seq_Tutorial( )";
 
-static const BinIdentifier data_ov026_020e7fd8 = {26, "Apl_Fur/Grp_Tutorial.bin"};
+static const BinIdentifier Tutorial_BinIden = {26, "Apl_Fur/Grp_Tutorial.bin"};
 
-static const TutorialConfig data_ov026_020e7fec[6] = {
+static const TutorialConfig Tutorial_Configs[6] = {
     { 2, 3, 1, 2, 0x6400, 0x6400, 6, 4, 5, 0, 0x6400, 0x6400},
     { 6, 3, 1, 2, 0x6400, 0x6400, 6, 4, 5, 0, 0x6400, 0x6400},
     { 7, 3, 1, 2, 0x6400, 0x6400, 6, 4, 5, 0, 0x6400, 0x6400},
@@ -60,7 +60,7 @@ static const TutorialConfig data_ov026_020e7fec[6] = {
 };
 
 // Forward declarations of local functions
-static void func_ov026_020e7cec(TutorialObject* object);
+static void Tutorial_WaitForSelect(TutorialObject* object);
 
 // Function implementations
 
@@ -143,10 +143,10 @@ static void Tutorial_UnregisterVBlank(void) {
     Interrupts_RegisterVBlankCallback(NULL, 1);
 }
 
-static void func_ov026_020e7728(void* state, s16 arg1) {
+static void Tutorial_LoadSprite(void* state, s16 arg1) {
     BattleSpriteAnimation anim;
 
-    BtlSprite_InitAnim(&anim.anim, 0, &data_ov026_020e7fd8);
+    BtlSprite_InitAnim(&anim.anim, 0, &Tutorial_BinIden);
     anim.anim.unk_18     = 2;
     anim.anim.packIndex  = 1;
     anim.anim.bits_10_11 = 0;
@@ -154,13 +154,13 @@ static void func_ov026_020e7728(void* state, s16 arg1) {
     anim.anim.unk_26     = 4;
     anim.anim.unk_28     = 5;
     anim.anim.unk_20     = 6;
-    anim.anim.animIndex  = 0;
-    anim.animTable       = (const BattleSpriteAnim*)(arg1 + 1);
+    anim.anim.animIndex  = arg1 + 1;
+    anim.animTable       = NULL;
     BtlSprite_Load(state, &anim);
     BtlSprite_SetPosition(state, 0x80, 0x60);
 }
 
-static s32 func_ov026_020e77bc(void) {
+static s32 Tutorial_GetConfigIndex(void) {
     s32 val = 0;
     switch (gSaveData.unk_3134) {
         case 2:
@@ -180,11 +180,11 @@ static s32 func_ov026_020e77bc(void) {
 }
 
 static void Tutorial_LoadResources(TutorialObject* object) {
-    s32                   index  = func_ov026_020e77bc();
-    const TutorialConfig* config = &data_ov026_020e7fec[index];
+    s32                   index  = Tutorial_GetConfigIndex();
+    const TutorialConfig* config = &Tutorial_Configs[index];
 
-    object->unk_11E0C = DatMgr_LoadPackEntry(1, NULL, 0, &data_ov026_020e7fd8, config->unk0, 0);
-    object->unk_11E10 = DatMgr_LoadPackEntry(1, NULL, 0, &data_ov026_020e7fd8, 1, 0);
+    object->unk_11E0C = DatMgr_LoadPackEntry(1, NULL, 0, &Tutorial_BinIden, config->unk0, 0);
+    object->unk_11E10 = DatMgr_LoadPackEntry(1, NULL, 0, &Tutorial_BinIden, 1, 0);
 
     void* char2Data   = Data_GetPackEntryData(object->unk_11E0C, config->unk2);
     void* screen1Data = Data_GetPackEntryData(object->unk_11E10, 1);
@@ -226,29 +226,29 @@ static void Tutorial_LoadResources(TutorialObject* object) {
     PaletteMgr_AllocPalette(g_PaletteManagers[0], char8Data, 0, 0, 0x10);
 }
 
-static void func_ov026_020e7ba0(TutorialObject* object) {
+static void Tutorial_Setup(TutorialObject* object) {
     Tutorial_LoadResources(object);
-    func_ov026_020e7728(&object->sprite, 0);
+    Tutorial_LoadSprite(&object->sprite, 0);
 }
 
-static void func_ov026_020e7bc0(TutorialObject* object) {
+static void Tutorial_UpdateSprite(TutorialObject* object) {
     BtlSprite_Update(&object->sprite);
 }
 
-static void func_ov026_020e7bd4(TutorialObject* object) {
+static void Tutorial_RenderSprite(TutorialObject* object) {
     BtlSprite_Render(&object->sprite);
 }
 
-static void func_ov026_020e7be8(TutorialObject* object) {
+static void Tutorial_ReleaseSprite(TutorialObject* object) {
     BtlSprite_Release(&object->sprite);
 }
 
-static void func_ov026_020e7bfc(TutorialObject* object) {
+static void Tutorial_StartBattle(TutorialObject* object) {
     OverlayTag tag;
     MainOvlDisp_ReplaceTop(&tag, &OVERLAY_3_ID, (OverlayCB)&ProcessOverlay_Battle, NULL, 0);
 }
 
-static void func_ov026_020e7c2c(TutorialObject* object) {
+static void Tutorial_FadeIn(TutorialObject* object) {
     if (object->unk_11E74 == 0) {
         EasyFade_FadeBothDisplays(0, 0, 0x1000);
         object->unk_11E74++;
@@ -256,11 +256,11 @@ static void func_ov026_020e7c2c(TutorialObject* object) {
     if (EasyFade_IsFading() == FALSE) {
         object->unk_11E74 = 0;
         object->unk_11E76 = 0;
-        DebugOvlDisp_ReplaceTop((OverlayCB)func_ov026_020e7cec, object, 0);
+        DebugOvlDisp_ReplaceTop((OverlayCB)Tutorial_WaitForSelect, object, 0);
     }
 }
 
-static void func_ov026_020e7c9c(TutorialObject* object) {
+static void Tutorial_FadeOut(TutorialObject* object) {
     if (object->unk_11E74 == 0) {
         EasyFade_FadeBothDisplays(0, 0x10, 0x1000);
         object->unk_11E74++;
@@ -270,18 +270,18 @@ static void func_ov026_020e7c9c(TutorialObject* object) {
     }
 }
 
-static void func_ov026_020e7cec(TutorialObject* object) {
+static void Tutorial_WaitForSelect(TutorialObject* object) {
     if (InputStatus.buttonState.pressedButtons & INPUT_BUTTON_SELECT) {
         SndMgr_StartPlayingSE(SEIDX_SE_BATTLE_IN);
         object->unk_11E74 = 0;
         object->unk_11E76 = 0;
-        DebugOvlDisp_ReplaceTop((OverlayCB)func_ov026_020e7c9c, object, 0);
+        DebugOvlDisp_ReplaceTop((OverlayCB)Tutorial_FadeOut, object, 0);
     }
 }
 
 static void Tutorial_Init(TutorialObject* object) {
     if (object == NULL) {
-        const char* sequence = data_ov026_020e8060;
+        const char* sequence = Tutorial_SequenceName;
         object               = Mem_AllocHeapTail(&gDebugHeap, 0x11E78);
         Mem_SetSequence(&gDebugHeap, object, sequence);
         MainOvlDisp_SetCbArg(object);
@@ -298,9 +298,9 @@ static void Tutorial_Init(TutorialObject* object) {
     Input_Init(&InputStatus, 12, 2, 1);
     TouchInput_Init();
     EasyTask_CreateTask(&object->taskPool, &Task_EasyFade, NULL, 0, NULL, NULL);
-    func_ov026_020e7ba0(object);
+    Tutorial_Setup(object);
     DebugOvlDisp_Init();
-    DebugOvlDisp_Push((OverlayCB)func_ov026_020e7c2c, object, 0);
+    DebugOvlDisp_Push((OverlayCB)Tutorial_FadeIn, object, 0);
     MainOvlDisp_NextProcessStage();
     MainOvlDisp_Run();
 }
@@ -311,12 +311,12 @@ static void Tutorial_Update(TutorialObject* object) {
     OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0, 0);
     OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_MAIN]);
     OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_SUB]);
-    func_ov026_020e7bc0(object);
-    func_ov026_020e7bd4(object);
+    Tutorial_UpdateSprite(object);
+    Tutorial_RenderSprite(object);
     DebugOvlDisp_Run();
 
     if (DebugOvlDisp_IsStackAtBase()) {
-        func_ov026_020e7bfc(object);
+        Tutorial_StartBattle(object);
         return;
     }
 
@@ -329,7 +329,7 @@ static void Tutorial_Update(TutorialObject* object) {
 
 static void Tutorial_Destroy(TutorialObject* object) {
     if (object != NULL) {
-        func_ov026_020e7be8(object);
+        Tutorial_ReleaseSprite(object);
         ResourceMgr_ReleaseResource((Resource*)&object->resMgr); // BUG: Attempt to release ResourceManager instead of Resource
         DatMgr_ReleaseData(object->unk_11E0C);
         DatMgr_ReleaseData(object->unk_11E10);

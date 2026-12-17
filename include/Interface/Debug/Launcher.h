@@ -6,6 +6,7 @@
 #include "Engine/IO/Input.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Engine/Text/Text.h"
+#include "Interface/Debug/LauncherIcon.h"
 #include "SpriteMgr.h"
 #include <nitro/gx.h>
 
@@ -30,29 +31,25 @@ typedef struct {
     /* 0x00008 */ OverlayCB        overlayCB;
     /* 0x0000C */ InputButtons     buttonState;
     /* 0x00014 */ s32              unk_14;
-    /* 0x00018 */ s32              unk_18;
+    /* 0x00018 */ Data*            unk_18;
     /* 0x0001C */ s32              unk_1C;
     /* 0x00020 */ s32              selectedCategoryIndex;
-    /* 0x00024 */ u32*             unk_24;
-    /* 0x00028 */ char             unk_28[0x38];
+    /* 0x00024 */ u32              unk_24[15];
     /* 0x00060 */ s32              unk_60;
     /* 0x00064 */ s32              unk_64;
     /* 0x00068 */ s32              selectedOptionIndex;
-    /* 0x0006C */ u32*             unk_6C;
-    /* 0x00070 */ char             unk_70[0x5C];
+    /* 0x0006C */ u32              unk_6C[24];
     /* 0x000CC */ ResourceManager  unk_CC;
     /* 0x1164C */ ResourceManager* unk_1164C;
     /* 0x11650 */ TaskPool         taskPool;
-    /* 0x116D0 */ char             unk_116D0[0x4018];
-    /* 0x156E8 */ TextObject       unk_156E8;
-    /* 0x157FC */ char             unk_157FC[0x15B04 - 0x157FC];
-    /* 0x15B04 */ s32              unk_15B04;
-    /* 0x15B08 */ char             unk_15B08[0x40C];
+    /* 0x116D0 */ Heap             taskHeap;
+    /* 0x116DC */ u8               taskHeapBuffer[0x4000];
+    /* 0x156DC */ BgText           bgTexts[2];
     /* 0x15F14 */ EasyList         unk_list_15F14;
-    /* 0x15F54 */ char             unk_15F54[0x200];
+    /* 0x15F54 */ EasyListNode     listNodes[32];
 } DebugLauncherState; // Size: 0x16154
 
-extern void func_ov000_02082854(void* state);
+extern void ProcessOverlay_Mini108(void* state);
 
 extern void ProcessOverlay_FontTest(void* state);
 
@@ -74,10 +71,10 @@ extern void func_ov027_020e9670(void* state);
 
 extern void ProcessOverlay_NoiseReport(void* state);
 
-extern void func_ov029_02082f9c(void* state);
+extern void ProcessOverlay_SoundTest(void* state);
 
-extern void func_ov030_020b0fe8(void* state);
-extern void func_ov030_020b0e0c(void* state);
+extern void ProcessOverlay_FieldStart(void* state);
+extern void ProcessOverlay_FldSel(void* state);
 extern void func_ov030_020b17b4(void* state);
 extern void func_ov030_020b6dec(void* state);
 extern void ProcessOverlay_FldNpcMesSel(void* state);
@@ -87,7 +84,7 @@ extern void ProcessOverlay_FlashSel(void* state);
 
 extern void ProcessOverlay_GrpCheck_HwSprites(void* state);
 extern void ProcessOverlay_GrpCheck_SwSprites(void* state);
-extern void func_ov041_02082bc4(void* state);
+extern void ProcessOverlay_STSample(void* state);
 
 extern void func_ov042_020824a0(void* state);
 
@@ -97,7 +94,7 @@ extern void ProcessOverlay_MenuBadge(void* state);
 extern void ProcessOverlay_MenuScena(void* state);
 extern void ProcessOverlay_MenuEquip(void* state);
 extern void ProcessOverlay_Shop(void* state);
-extern void func_ov043_020bd414(void* state);
+extern void ProcessOverlay_Depart(void* state);
 extern void func_ov043_020c04f0(void* state);
 extern void func_ov043_020c6644(void* state);
 
@@ -135,7 +132,7 @@ const DebugLauncherOption Options_Takami[14] = {
     // "Feature: Shop", "Description: Shop screen"
     {7,         "機能\:ショップ",               "説明:ショップ画面",                  43,      ProcessOverlay_Shop},
     // "Feature: Department Store", "Description: Department store screen"
-    {8,         "機能\:デパート",               "説明:デパート画面",                  43,      func_ov043_020bd414},
+    {8,         "機能\:デパート",               "説明:デパート画面",                  43,    ProcessOverlay_Depart},
     // "Feature: Save", "Description: Save screen"
     {9,           "機能\:セーブ",                 "説明:セーブ画面",                  43,      func_ov043_020c04f0},
     // "Feature: Test2", "Description: Test2"
@@ -184,21 +181,21 @@ const DebugLauncherOption Options_Bul[2] = {
 };
 
 const DebugLauncherOption Options_Abe[2] = {
-    {1, "mini108", "\0",                   0, func_ov000_02082854},
-    {0,      NULL, NULL, OVERLAY_ID_UNLOADED,                NULL},
+    {1, "mini108", "\0",                   0, ProcessOverlay_Mini108},
+    {0,      NULL, NULL, OVERLAY_ID_UNLOADED,                   NULL},
 };
 
 const DebugLauncherOption Options_Sugata[2] = {
     // "Feature: StreetPass Sample", "Description: StreetPass mode"
-    {3, "機能\:すれちがいサンプル", "説明:すれちがい通信モード",                  41, func_ov041_02082bc4},
-    {0,                       NULL,                        NULL, OVERLAY_ID_UNLOADED,                NULL},
+    {3, "機能\:すれちがいサンプル", "説明:すれちがい通信モード",                  41, ProcessOverlay_STSample},
+    {0,                       NULL,                        NULL, OVERLAY_ID_UNLOADED,                    NULL},
 };
 
 const DebugLauncherOption Options_Kitawaki[9] = {
-    {1,  "機能\:フィールド<->戦闘",    "説明:フィールドで戦闘起こる",                  30,         func_ov030_020b0fe8},
-    {2,     "機能\:Fld/フィールド",        "説明:3Dフィールドテスト",                  30,         func_ov030_020b0e0c},
+    {1,  "機能\:フィールド<->戦闘",    "説明:フィールドで戦闘起こる",                  30,   ProcessOverlay_FieldStart},
+    {2,     "機能\:Fld/フィールド",        "説明:3Dフィールドテスト",                  30,       ProcessOverlay_FldSel},
     {3,                "機能\:imd",             "説明:imd disp test",                  30,         func_ov030_020b6dec},
-    {4,         "機能\:sound test",                          "説明:",                  29,         func_ov029_02082f9c},
+    {4,         "機能\:sound test",                          "説明:",                  29,    ProcessOverlay_SoundTest},
     {5,       "機能\:event select", "説明:debug用のイベントセレクト",                  30,         func_ov030_020b17b4},
     {6,              "機能\:flash",              "説明:flash select",                  30,     ProcessOverlay_FlashSel},
     {7, "機能\:NPC message select",        "説明:NPC message select",                  30, ProcessOverlay_FldNpcMesSel},
@@ -238,10 +235,7 @@ const DebugLauncherCategory Categories[11] = {
     { 0,             NULL,                        NULL,             NULL},
 };
 
-// const s32 data_ov046_02083a34[3] = {0, 0x1000, 0};
-// const s32 data_ov046_02083a40[3] = {0, 0, -0x1000};
-
-void func_ov046_02083670(u16* unkptr, BOOL param_2);
-void func_ov046_0208368c(DebugLauncherState* state);
+void Launcher_SetIconHighlight(u16* unkptr, BOOL param_2);
+void Launcher_ActivateIcon(DebugLauncherState* state);
 
 #endif // INTERFACE_DEBUG_LAUNCHER_H

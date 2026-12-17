@@ -16,12 +16,12 @@ static s32 Depart_textScrU_RunTask(TaskPool* pool, Task* task, void* args, s32 s
 
 static const TaskHandle Tsk_Depart_textScrU = {"Tsk_Depart_textScrU", Depart_textScrU_RunTask, sizeof(DepartTextScrU)};
 
-static void func_ov043_020bee2c(DepartTextScrU* textScrU) {
+static void Depart_textScrU_InitFont(DepartTextScrU* textScrU) {
     SysFont_Init(&textScrU->font);
     SysFont_SetColor(&textScrU->font, 8);
 }
 
-static void func_ov043_020bee4c(DepartTextScrU* textScrU) {
+static void Depart_textScrU_DrawShopName(DepartTextScrU* textScrU) {
     DepartObject* depart = textScrU->unk_00;
 
     u16* map      = depart->resources[2].screenMap;
@@ -42,8 +42,8 @@ static s32 Depart_textScrU_Init(TaskPool* pool, Task* task, void* args) {
     DepartTextScrUArgs* textScrUArgs = args;
 
     textScrU->unk_00 = textScrUArgs->depart;
-    func_ov043_020bee2c(textScrU);
-    func_ov043_020bee4c(textScrU);
+    Depart_textScrU_InitFont(textScrU);
+    Depart_textScrU_DrawShopName(textScrU);
     return 1;
 }
 

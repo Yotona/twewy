@@ -27,8 +27,7 @@ static const SpriteAnimation MenuBadge_nameU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_nameU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -45,7 +44,7 @@ static const SpriteAnimation MenuBadge_nameU_Anim = {
     .animIndex         = 1,
 };
 
-static const Point data_ov043_020c8e4c[13] = {
+static const VtxXY MenuBadge_nameU_Positions[13] = {
     {  6,  11},
     {  6,  35},
     {  6, 145},
@@ -67,11 +66,11 @@ static SpriteFrameInfo* MenuBadge_nameU_GetFrameInfo(Sprite* sprite, s32 arg, s3
 
 static void MenuBadge_nameU_Load(Sprite* sprites, MenuBadge_nameU_Args* args) {
     SpriteAnimation anim = MenuBadge_nameU_Anim;
-    Point           points[13];
+    VtxXY           points[13];
 
     u32          i;
-    Point*       dst = points;
-    const Point* src = data_ov043_020c8e4c;
+    VtxXY*       dst = points;
+    const VtxXY* src = MenuBadge_nameU_Positions;
 
     for (i = 13; i != 0; i--) {
         *dst = *src;
@@ -83,16 +82,16 @@ static void MenuBadge_nameU_Load(Sprite* sprites, MenuBadge_nameU_Args* args) {
 
     for (s16 i = 0; i < 3; i++) {
         anim.animIndex = i + 1;
-        anim.posX      = points[i].x;
-        anim.posY      = points[i].y;
+        anim.pos.x     = points[i].x;
+        anim.pos.y     = points[i].y;
         _Sprite_Load(&sprites[i], &anim);
     }
 
     Sprite* sprite = &sprites[3];
     for (s16 i = 3; i < 13; i++) {
         anim.animIndex = i + 3;
-        anim.posX      = points[i].x;
-        anim.posY      = points[i].y;
+        anim.pos.x     = points[i].x;
+        anim.pos.y     = points[i].y;
         _Sprite_Load(sprite, &anim);
         sprite++;
     }

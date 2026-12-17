@@ -41,8 +41,7 @@ static const SpriteAnimation OtosuGame_point_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_point_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -70,8 +69,8 @@ static void OtosuGame_point_Load(OtosuGame_point* self, Sprite* sprite, OtuPinSp
 
     anim.owner     = self;
     anim.dataType  = args->dataType;
-    anim.posX      = (self->pos.x - self->origin.x) >> 12;
-    anim.posY      = (self->pos.y - self->origin.y) >> 12;
+    anim.pos.x     = (self->pos.x - self->origin.x) >> 12;
+    anim.pos.y     = (self->pos.y - self->origin.y) >> 12;
     anim.animIndex = OtosuGame_point_AnimIndices[index];
 
     _Sprite_Load(sprite, &anim);

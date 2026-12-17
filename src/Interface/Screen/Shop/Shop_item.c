@@ -29,8 +29,7 @@ static const SpriteAnimation Shop_item_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_item_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -56,8 +55,8 @@ static void Shop_item_Load(Shop_item* item, Sprite* sprites, Shop_item_Args* arg
 
     anim.dataType = args->dataType;
 
-    anim.posX = (s16)(((args->itemIndex % 6) * 33) + 22);
-    anim.posY = (s16)(((args->itemIndex / 6) * 41) + 39);
+    anim.pos.x = (s16)(((args->itemIndex % 6) * 33) + 22);
+    anim.pos.y = (s16)(((args->itemIndex / 6) * 41) + 39);
 
     if (args->itemFrame == 0xFFFF) {
         item->visible[0] = FALSE;

@@ -28,12 +28,11 @@ static const SpriteAnimation MenuEquip_partner_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = -0xD,
-    .posY              = 0xC,
+    .pos               = {-0xD, 0xC},
     .frameInfoCallback = MenuEquip_partner_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -57,20 +56,20 @@ static void MenuEquip_partner_Load(MenuEquip_partner* partner, Sprite* sprites, 
     anim.dataType = args->dataType;
 
     anim.animIndex = 0x18;
-    anim.posX      = 0x51;
-    anim.posY      = 0xC;
+    anim.pos.x     = 0x51;
+    anim.pos.y     = 0xC;
     _Sprite_Load(&sprites[0], &anim);
 
     for (s16 i = 0; i < 3; i++) {
         anim.animIndex = i + 0x15;
-        anim.posX      = i * 0x12 + 0x85;
-        anim.posY      = 0xC;
+        anim.pos.x     = i * 0x12 + 0x85;
+        anim.pos.y     = 0xC;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 
     anim.animIndex = 0x14;
-    anim.posX      = owner->activePartner * 0x12 + 0x85;
-    anim.posY      = 0xC;
+    anim.pos.x     = owner->activePartner * 0x12 + 0x85;
+    anim.pos.y     = 0xC;
     _Sprite_Load(&sprites[4], &anim);
 }
 

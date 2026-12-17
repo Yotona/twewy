@@ -23,7 +23,7 @@ typedef struct {
     /* 0x00434 */ char             pad_434[0x418];
     /* 0x0084C */ Data*            unk_84C;
     /* 0x00850 */ s32              unk_850;
-    /* 0x00854 */ char             pad_87C[0x4];
+    /* 0x00854 */ char             pad_854[0x7C];
     /* 0x008D0 */ u32              unk_8D0;
     /* 0x008D4 */ char             pad_8D4[0x3FFC];
     /* 0x048D0 */ ResourceManager  unk_48D0;
@@ -43,10 +43,10 @@ typedef struct {
     s16 unk_1E;
 } UnkStruct_ov000_02082b1c;
 
-void func_ov000_020825c0(void);
-void func_ov000_02082b18(Mini108State* unk_r0);
-void func_ov000_02082b1c(Mini108State* unk_r0);
-void func_ov000_020830b8();
-void func_ov000_020830bc();
+void Mini108_InitHardware(void);
+void Mini108_InitStub(Mini108State* unk_r0);
+void Mini108_Setup(Mini108State* unk_r0);
+void Mini108_IdleStage();
+void Mini108_FadeInStage();
 
 #endif // INTERFACE_DEBUG_MINI108_H

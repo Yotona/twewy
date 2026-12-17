@@ -116,7 +116,7 @@ static const OverlayProcess OvlProc_TusinSet = {
     .exit = (OverlayCB)TusinSet_Destroy,
 };
 
-const Point TusinSet_SlotPositions[16] = {
+const VtxXY TusinSet_SlotPositions[16] = {
     { 19, 111},
     { 49, 111},
     { 79, 111},

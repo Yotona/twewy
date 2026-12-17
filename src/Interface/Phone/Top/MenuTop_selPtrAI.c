@@ -35,8 +35,7 @@ static const SpriteAnimation MenuTop_selPtrAI_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_selPtrAI_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -80,29 +79,29 @@ static void MenuTop_selPtrAI_Load(MenuTop_selPtrAI* taskData, Sprite* sprites, M
     taskData->lastVisible = FALSE;
 
     anim.animIndex = 0x3C;
-    anim.posX      = 0xDA;
-    anim.posY      = MenuTop_selPtrAI_GetRowY(args->selectedIndex);
+    anim.pos.x     = 0xDA;
+    anim.pos.y     = MenuTop_selPtrAI_GetRowY(args->selectedIndex);
     _Sprite_Load(&sprites[0], &anim);
-    taskData->lastCursorY = anim.posY;
+    taskData->lastCursorY = anim.pos.y;
 
     anim.animIndex = 0x34;
-    anim.posX      = 0xDA;
-    anim.posY      = MenuTop_selPtrAI_GetRowY(0);
+    anim.pos.x     = 0xDA;
+    anim.pos.y     = MenuTop_selPtrAI_GetRowY(0);
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 0x37;
-    anim.posX      = 0xDA;
-    anim.posY      = MenuTop_selPtrAI_GetRowY(1);
+    anim.pos.x     = 0xDA;
+    anim.pos.y     = MenuTop_selPtrAI_GetRowY(1);
     _Sprite_Load(&sprites[2], &anim);
 
     anim.animIndex = 0x36;
-    anim.posX      = 0xDA;
-    anim.posY      = MenuTop_selPtrAI_GetRowY(2);
+    anim.pos.x     = 0xDA;
+    anim.pos.y     = MenuTop_selPtrAI_GetRowY(2);
     _Sprite_Load(&sprites[3], &anim);
 
     anim.animIndex = 0x35;
-    anim.posX      = 0xDA;
-    anim.posY      = MenuTop_selPtrAI_GetRowY(3);
+    anim.pos.x     = 0xDA;
+    anim.pos.y     = MenuTop_selPtrAI_GetRowY(3);
     _Sprite_Load(&sprites[4], &anim);
 }
 

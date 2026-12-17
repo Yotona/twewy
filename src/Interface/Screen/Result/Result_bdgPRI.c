@@ -27,8 +27,7 @@ static const SpriteAnimation Result_bdgPRI_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_bdgPRI_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -54,8 +53,8 @@ static void Result_bdgPRI_Load(Result_bdgPRI* bdgPRI, Sprite* sprite, Result_bdg
     s16             posX[6] = {0x2C, 0x4E, 0x70, 0x92, 0xB4, 0xD6};
 
     anim.dataType = args->dataType;
-    anim.posX     = posX[args->index] - 9;
-    anim.posY     = 0x9C;
+    anim.pos.x    = posX[args->index] - 9;
+    anim.pos.y    = 0x9C;
     anim.bits_7_9 = 6;
 
     if (args->index < args->badgeCount) {

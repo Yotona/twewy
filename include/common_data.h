@@ -16,16 +16,4 @@ typedef struct {
 } UnkStruct_02074E10;
 extern UnkStruct_02074E10 data_02074e10;
 
-typedef struct {
-    /* 0x000 */ char unk_00[0x40A];
-    /* 0x40A */ u8   unk_40A;
-    /* 0x40B */ u8   unk_40B;
-    /* 0x40C */ u8   unk_40C;
-    /* 0x40D */ char unk_40D[0x410 - 0x40D];
-    /* 0x410 */ s32  unk_410;
-    /* 0x414 */ char unk_414[0x41C - 0x414];
-    /* 0x41C */ s8   unk_41C;
-} UnkStruct_02074D10;
-extern UnkStruct_02074D10 data_02074d10;
-
 #endif // COMMON_DATA_H

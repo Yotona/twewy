@@ -35,8 +35,8 @@ void func_ov016_021256c0(BattleSpriteAnimation* arg0, s32 arg1, s32 arg2) {
     arg0->anim.unk_20                = 4;
     arg0->anim.animIndex             = (temp_r6->unk6 + 1);
     arg0->animTable                  = NULL;
-    arg0->anim.posX                  = 0x80;
-    arg0->anim.posY                  = 0x60;
+    arg0->anim.pos.x                 = 0x80;
+    arg0->anim.pos.y                 = 0x60;
 
     u16 temp_r2 = arg0->anim.unk_02.raw;
 

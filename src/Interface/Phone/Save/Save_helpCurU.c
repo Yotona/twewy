@@ -23,8 +23,7 @@ static const SpriteAnimation Save_helpCurU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Save_helpCurU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -52,13 +51,13 @@ static void Save_helpCurU_Load(Save_helpCurU* helpCurU, Save_helpCurU_Args* args
     anim.dataType        = args->dataType;
 
     anim.animIndex = 33;
-    anim.posX      = 7;
-    anim.posY      = 96;
+    anim.pos.x     = 7;
+    anim.pos.y     = 96;
     _Sprite_Load(&helpCurU->sprites[0], &anim);
 
     anim.animIndex = 34;
-    anim.posX      = 249;
-    anim.posY      = 96;
+    anim.pos.x     = 249;
+    anim.pos.y     = 96;
     _Sprite_Load(&helpCurU->sprites[1], &anim);
 }
 

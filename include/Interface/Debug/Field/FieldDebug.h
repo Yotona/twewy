@@ -46,6 +46,6 @@ typedef struct {
     /* 0x219B0 */ s32              selectedRow; // area select (FieldSceneLoad): row the ">" cursor points at
 } EventSelectObject;                            // Size: 0x219B4
 
-void func_ov030_020b20c0(void);
+void FieldVBlank_Register(void);
 
 #endif // INTERFACE_DEBUG_FIELD_FIELDDEBUG_H

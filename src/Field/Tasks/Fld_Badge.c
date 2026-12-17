@@ -36,8 +36,7 @@ static const SpriteAnimation Fld_Badge_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_Badge_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -76,8 +75,8 @@ static void Fld_Badge_Load(Sprite* sprite, FldBadgeArgs* args) {
     SpriteAnimation anim = Fld_Badge_Anim;
 
     anim.dataType = args->dataType;
-    anim.posX     = args->pos.sx - 0x10;
-    anim.posY     = args->pos.sy - 0x10;
+    anim.pos.x    = args->pos.sx - 0x10;
+    anim.pos.y    = args->pos.sy - 0x10;
     anim.bits_0_1 = args->unk_0C;
     if (args->unk_08 == 1) {
         anim.unk_1C = 4;

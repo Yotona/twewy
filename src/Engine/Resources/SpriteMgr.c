@@ -368,8 +368,8 @@ static s32 Sprite_LoadFromData(Sprite* sprite, SpriteAnimation* arg1) {
     sprite->animationMode = arg1->bits_12_13;
 
     sprite->unk_0A = arg1->unk_02;
-    sprite->posX   = arg1->posX;
-    sprite->posY   = arg1->posY;
+    sprite->posX   = arg1->pos.x;
+    sprite->posY   = arg1->pos.y;
 
     s32 sp8[5];
     sp8[0] = 4;

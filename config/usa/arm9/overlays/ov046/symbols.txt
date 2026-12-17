@@ -8,27 +8,27 @@ Launcher_ResetDisplay kind:function(arm,size=0x280) addr:0x020824a0
 Launcher_VBlank kind:function(arm,size=0xd0) addr:0x02082720
 Launcher_RegisterVBlank kind:function(arm,size=0x1c) addr:0x020827f0
 Launcher_UnregisterVBlank kind:function(arm,size=0x18) addr:0x0208280c
-func_ov046_02082824 kind:function(arm,size=0x28) addr:0x02082824
-func_ov046_0208284c kind:function(arm,size=0x28) addr:0x0208284c
-func_ov046_02082874 kind:function(arm,size=0x398) addr:0x02082874
-func_ov046_02082c0c kind:function(arm,size=0x6c) addr:0x02082c0c
-func_ov046_02082c78 kind:function(arm,size=0x6f0) addr:0x02082c78
-func_ov046_02083368 kind:function(arm,size=0xec) addr:0x02083368
+Launcher_FadeOut kind:function(arm,size=0x28) addr:0x02082824
+Launcher_FadeIn kind:function(arm,size=0x28) addr:0x0208284c
+Launcher_HandleTouch kind:function(arm,size=0x398) addr:0x02082874
+Launcher_ReleaseListNode kind:function(arm,size=0x6c) addr:0x02082c0c
+Launcher_InitState kind:function(arm,size=0x6f0) addr:0x02082c78
+Launcher_CreateIcons kind:function(arm,size=0xec) addr:0x02083368
 Launcher_Destroy kind:function(arm,size=0x6c) addr:0x02083454
 Launcher_Update kind:function(arm,size=0xf4) addr:0x020834c0
 Launcher_Init kind:function(arm,size=0x7c) addr:0x020835b4
 ProcessOverlay_Launcher kind:function(arm,size=0x40) addr:0x02083630
-func_ov046_02083670 kind:function(arm,size=0x1c) addr:0x02083670
-func_ov046_0208368c kind:function(arm,size=0xc) addr:0x0208368c
+Launcher_SetIconHighlight kind:function(arm,size=0x1c) addr:0x02083670
+Launcher_ActivateIcon kind:function(arm,size=0xc) addr:0x0208368c
 
 //////////////////////////////////////////////////////////////
 // src/Interface/Debug/Launcher/LauncherIcon.c:
 //////////////////////////////////////////////////////////////
-func_ov046_02083698 kind:function(arm,size=0x160) addr:0x02083698
-func_ov046_020837f8 kind:function(arm,size=0xf4) addr:0x020837f8
-func_ov046_020838ec kind:function(arm,size=0x94) addr:0x020838ec
-func_ov046_02083980 kind:function(arm,size=0x10) addr:0x02083980
-func_ov046_02083990 kind:function(arm,size=0x10) addr:0x02083990
+LauncherIcon_GetFrameInfo kind:function(arm,size=0x160) addr:0x02083698
+LauncherIcon_Load kind:function(arm,size=0xf4) addr:0x020837f8
+LauncherIcon_Animate kind:function(arm,size=0x94) addr:0x020838ec
+LauncherIcon_RenderSprite kind:function(arm,size=0x10) addr:0x02083980
+LauncherIcon_DestroySprite kind:function(arm,size=0x10) addr:0x02083990
 LauncherIcon_Init kind:function(arm,size=0x14) addr:0x020839a0
 LauncherIcon_Update kind:function(arm,size=0x10) addr:0x020839b4
 LauncherIcon_Render kind:function(arm,size=0x14) addr:0x020839c4
@@ -41,9 +41,9 @@ LauncherIcon_RunTask kind:function(arm,size=0x48) addr:0x020839ec
 //////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////
 
-data_ov046_02083a34 kind:data(any) addr:0x02083a34
-data_ov046_02083a40 kind:data(any) addr:0x02083a40
-data_ov046_02083a4c kind:data(any) addr:0x02083a4c
+Launcher_CameraUp kind:data(any) addr:0x02083a34
+Launcher_CameraTarget kind:data(any) addr:0x02083a40
+Launcher_GrpBin kind:data(any) addr:0x02083a4c
 OvlProc_DebugLauncher kind:data(any) addr:0x02083a54 local
 Options_Horii kind:data(any) addr:0x02083a60
 Options_Suyama kind:data(any) addr:0x02083a88
@@ -69,7 +69,7 @@ Tsk_LauncherIcon kind:data(any) addr:0x02083f70
 //////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////
 
-data_ov046_02083fa0 kind:data(any) addr:0x02083fa0
+@1501 kind:data(byte[2]) addr:0x02083fa0 local
 Sequence kind:data(any) addr:0x02083fa4 local
 @174 kind:data(any) addr:0x02083fa8 local
 @176 kind:data(any) addr:0x02083fb0 local
@@ -175,5 +175,5 @@ data_ov046_020847e8 kind:data(any) addr:0x020847e8
 //////////////////////////////////////////////////////////////
 // src/Interface/Debug/Launcher/LauncherIcon.c:
 //////////////////////////////////////////////////////////////
-@1073 kind:data(any) addr:0x020847f4 local
-data_ov046_02084804 kind:data(byte[44]) addr:0x02084804
+@1073 kind:data(byte[13]) addr:0x020847f4 local
+LauncherIcon_Anim kind:data(byte[44]) addr:0x02084804

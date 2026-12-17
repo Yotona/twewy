@@ -1,5 +1,5 @@
 from:0x020e780c kind:arm_call to:0x02006788 module:main
-from:0x020e783c kind:load to:0x02075568 module:main
+from:0x020e783c kind:load to:0x02072568 add:0x3000 module:main
 from:0x020e7840 kind:load to:0x020f0570 module:overlay(5)
 from:0x020e7850 kind:arm_call to:0x02085318 module:overlay(3)
 from:0x020e787c kind:arm_call to:0x02085340 module:overlay(3)

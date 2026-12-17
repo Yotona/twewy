@@ -24,8 +24,7 @@ static const SpriteAnimation Fld_ShinigamiON_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0400,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_ShinigamiON_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,8 +52,8 @@ static SpriteFrameInfo* Fld_ShinigamiON_GetFrameInfo(Sprite* sprite, s32 arg, s3
 static void Fld_ShinigamiON_Load(Sprite* sprite, s32* arg1) {
     SpriteAnimation anim = Fld_ShinigamiON_Anim;
 
-    anim.posY     = 0x60;
-    anim.posX     = 0x80;
+    anim.pos.y    = 0x60;
+    anim.pos.x    = 0x80;
     anim.dataType = *arg1;
     SndMgr_PlaySEWithPan(0xC7, 0x80);
     _Sprite_Load(sprite, &anim);

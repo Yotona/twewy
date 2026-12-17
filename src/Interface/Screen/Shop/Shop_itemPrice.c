@@ -30,8 +30,7 @@ static const SpriteAnimation Shop_itemPrice_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_itemPrice_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -73,8 +72,8 @@ static void Shop_itemPrice_Load(Shop_itemPrice* itemPrice, Sprite* sprites, Shop
     y = (s16)((args->itemIndex / 6) * 0x29 + 0x27);
 
     if (args->isQuest == 1) {
-        anim.posX = x;
-        anim.posY = y;
+        anim.pos.x = x;
+        anim.pos.y = y;
         if (args->repeatable == 1) {
             anim.animIndex = 13;
         } else {
@@ -122,8 +121,8 @@ static void Shop_itemPrice_Load(Shop_itemPrice* itemPrice, Sprite* sprites, Shop
 
     for (i = 0; i < 7; i++) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = x - 12 + i * 4;
-        anim.posY      = y + 20;
+        anim.pos.x     = x - 12 + i * 4;
+        anim.pos.y     = y + 20;
         _Sprite_Load(&sprites[i], &anim);
     }
 }

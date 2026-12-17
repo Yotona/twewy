@@ -1,5 +1,7 @@
 #include "Interface/Phone/MenuBadge.h"
 
+// The mastered-pin star exists only in the USA release.
+#ifdef REGION_USA
 typedef struct {
     /* 0x00 */ Sprite           sprite;
     /* 0x40 */ BOOL             visible;
@@ -26,8 +28,7 @@ static const SpriteAnimation MenuBadge_mstStarU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_mstStarU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -54,8 +55,8 @@ static void MenuBadge_mstStarU_Load(MenuBadge_mstStarU* mstStar, Sprite* sprite,
 
     anim.dataType  = (u16)args->dataType;
     anim.animIndex = 0x25;
-    anim.posX      = 0xDA;
-    anim.posY      = 0xA;
+    anim.pos.x     = 0xDA;
+    anim.pos.y     = 0xA;
     _Sprite_Load(sprite, &anim);
 
     u16 badgeId = menuBadge->cursorBadge.pinId;
@@ -132,3 +133,5 @@ s32 MenuBadge_mstStarU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject*
 
     return EasyTask_CreateTask(pool, &Tsk_MenuBadge_mstStarU, NULL, 0, NULL, &args);
 }
+
+#endif

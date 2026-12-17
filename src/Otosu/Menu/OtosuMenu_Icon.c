@@ -29,8 +29,7 @@ static const SpriteAnimation OtosuMenu_Icon_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = {.raw = 0x0400},
-    .posX              = -13,
-    .posY              = 0x000C,
+    .pos               = {-13, 0x000C},
     .frameInfoCallback = OtosuMenu_Icon_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -52,8 +51,8 @@ static void OtosuMenu_Icon_Load(void* ctx, void* sprite, s16* y) {
 
     anim.bits_0_1  = 0;
     anim.animIndex = 1;
-    anim.posX      = 0x80;
-    anim.posY      = *y;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = *y;
     anim.unk_1C    = 0x11;
     anim.unk_20    = 0x14;
     anim.unk_22    = 2;

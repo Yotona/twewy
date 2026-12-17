@@ -41,8 +41,7 @@ static const SpriteAnimation Shop_tab_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0C00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_tab_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -131,8 +130,8 @@ void Shop_tab_Load(Shop_tab* tab, Sprite* sprites, Shop_tab_Args* args) {
     if (slot->itemID == 0xFFFF) {
         for (u16 i = 0; i < 5; i++) {
             anim.animIndex = 48;
-            anim.posX      = xPos[i];
-            anim.posY      = 187;
+            anim.pos.x     = xPos[i];
+            anim.pos.y     = 187;
             _Sprite_Load(&sprites[i], &anim);
             tab->visible[i] = FALSE;
         }
@@ -141,14 +140,14 @@ void Shop_tab_Load(Shop_tab* tab, Sprite* sprites, Shop_tab_Args* args) {
 
         for (u16 i = 0; i < 5; i++) {
             if (frames[i] == 0) {
-                anim.posX       = xPos[i];
+                anim.pos.x      = xPos[i];
                 anim.animIndex  = 48;
-                anim.posY       = 187;
+                anim.pos.y      = 187;
                 tab->visible[i] = FALSE;
             } else {
                 anim.animIndex  = frames[i] + (s16)(i != 0);
-                anim.posY       = 187;
-                anim.posX       = xPos[i];
+                anim.pos.y      = 187;
+                anim.pos.x      = xPos[i];
                 tab->visible[i] = TRUE;
                 if (i == 4 && isQuest == FALSE) {
                     tab->visible[4] = FALSE;

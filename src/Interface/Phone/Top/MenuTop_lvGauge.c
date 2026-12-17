@@ -33,8 +33,7 @@ static const SpriteAnimation MenuTop_lvGauge_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_lvGauge_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -66,7 +65,6 @@ static void MenuTop_lvGauge_SetKnobFromLevel(MenuTopObject* topMenu) {
     topMenu->levelKnobY = 0x98;
 }
 
-// Nonmatching
 static void MenuTop_lvGauge_SetLevelFromKnob(MenuTopObject* topMenu) {
     s16 max = topMenu->maxLevel;
     s16 x   = topMenu->levelKnobX;
@@ -84,11 +82,11 @@ static void MenuTop_lvGauge_SetLevelFromKnob(MenuTopObject* topMenu) {
         return;
     }
 
-    u32 step  = FX_Divide(0xC8000, (max - 1) << 12);
-    u32 base  = x - 0x26;
-    u32 index = FX_Divide(base << 12, step) >> 12;
+    s32 step  = FX_Divide(0xC8000, (max - 1) << 12);
+    s32 base  = x - 38;
+    s32 index = FX_Divide(base << 12, step) >> 12;
 
-    if (((base << 12) - (step * index)) > ((s32)(step + (step >> 31)) >> 1)) {
+    if ((base << 12) - step * index > step / 2) {
         topMenu->currentLevel = index + 2;
     } else {
         topMenu->currentLevel = index + 1;
@@ -135,32 +133,32 @@ static void MenuTop_lvGauge_Load(MenuTop_lvGauge* gauge, Sprite* sprites, MenuTo
 
     anim.unk_02.raw &= ~2;
     anim.animIndex = 0x23;
-    anim.posX      = topMenu->levelKnobX;
-    anim.posY      = topMenu->levelKnobY;
+    anim.pos.x     = topMenu->levelKnobX;
+    anim.pos.y     = topMenu->levelKnobY;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.unk_02.raw |= 2;
     anim.animIndex = 0x24;
-    anim.posX      = 0x26;
-    anim.posY      = 0x98;
+    anim.pos.x     = 0x26;
+    anim.pos.y     = 0x98;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.unk_02.raw &= ~2;
     anim.animIndex = 0x25;
-    anim.posX      = 0x26;
-    anim.posY      = 0x98;
+    anim.pos.x     = 0x26;
+    anim.pos.y     = 0x98;
     _Sprite_Load(&sprites[2], &anim);
 
     anim.unk_02.raw &= ~2;
     anim.animIndex = 0x21;
-    anim.posX      = 0x21;
-    anim.posY      = 0x98;
+    anim.pos.x     = 0x21;
+    anim.pos.y     = 0x98;
     _Sprite_Load(&sprites[3], &anim);
 
     anim.unk_02.raw &= ~2;
     anim.animIndex = 0x22;
-    anim.posX      = 0xF3;
-    anim.posY      = 0x98;
+    anim.pos.x     = 0xF3;
+    anim.pos.y     = 0x98;
     _Sprite_Load(&sprites[4], &anim);
 
     for (s32 i = 0; i < 5; i++) {
@@ -247,14 +245,13 @@ static s32 MenuTop_lvGauge_Update(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching
 static s32 MenuTop_lvGauge_Render(TaskPool* pool, Task* task, void* args) {
     MenuTop_lvGauge* gauge = task->data;
 
-    u16 affine = OamMgr_AllocAffineGroup(&g_OamMgr[DISPLAY_SUB], gauge->rotation, gauge->scaleX, gauge->scaleY, 0);
+    u32 affine = OamMgr_AllocAffineGroup(&g_OamMgr[DISPLAY_SUB], gauge->rotation, gauge->scaleX, gauge->scaleY, 0);
 
-    gauge->sprites[0].unk_0A.raw = (gauge->sprites[0].unk_0A.raw & ~1) | 1;
-    gauge->sprites[0].unk_0A.raw = (gauge->sprites[0].unk_0A.raw & ~0x3E0) | ((affine & 0x1F) << 5);
+    gauge->sprites[1].unk_0A.unk_00 = 1;
+    gauge->sprites[1].unk_0A.unk_05 = affine;
 
     for (s32 i = 0; i < 5; i++) {
         if (gauge->visible[i] != 0) {

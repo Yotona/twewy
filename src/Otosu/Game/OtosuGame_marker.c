@@ -22,8 +22,7 @@ static const SpriteAnimation OtosuGame_marker_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_marker_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -50,8 +49,8 @@ static void OtosuGame_marker_Load(OtosuGame_marker* self, Sprite* sprite, OtuPin
 
     anim.owner    = self;
     anim.dataType = args->dataType;
-    anim.posX     = F2I(self->pos.x);
-    anim.posY     = F2I(self->pos.y);
+    anim.pos.x    = F2I(self->pos.x);
+    anim.pos.y    = F2I(self->pos.y);
 
     _Sprite_Load(sprite, &anim);
 }

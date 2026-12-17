@@ -26,12 +26,11 @@ static const SpriteAnimation MenuEquip_helpCurU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_helpCurU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[5],
+    .binIden           = &MenuEquip_BinIdentifiers[5],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -54,13 +53,13 @@ static void MenuEquip_helpCurU_Load(Sprite* sprites, MenuEquip_helpCurU_Args* ar
     anim.dataType = args->dataType;
 
     anim.animIndex = 0x26;
-    anim.posX      = 7;
-    anim.posY      = 0x60;
+    anim.pos.x     = 7;
+    anim.pos.y     = 0x60;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 0x27;
-    anim.posX      = 0xF9;
-    anim.posY      = 0x60;
+    anim.pos.x     = 0xF9;
+    anim.pos.y     = 0x60;
     _Sprite_Load(&sprites[1], &anim);
 }
 

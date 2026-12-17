@@ -38,6 +38,7 @@ src/Interface/Debug/Field/FieldSelect.c:
     .text       start:0x020b0bb4 end:0x020b1730
     .rodata     start:0x020db2cc end:0x020db2e4
     .data       start:0x020ff438 end:0x020ff9b0
+    complete
 
 src/Interface/Debug/Field/EventSelect.c:
     categories: Field, Debug Menu

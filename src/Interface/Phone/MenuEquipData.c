@@ -15,7 +15,7 @@
 s32  func_02041680(RTCDate* date);
 void func_02047ec8(void* head, u32 num, u32 width, s32 (*compare)(u16*, u16*), void* buffer);
 
-MenuEquipItemEntry data_ov043_020cc2d8 = {
+MenuEquipItemEntry MenuEquip_EmptyEntry = {
     .itemId      = 0xFFFF,
     .subCategory = 0xF,
     .brand       = 0xE,
@@ -51,15 +51,15 @@ void MenuEquip_SwapItemEntries(MenuEquipItemEntry* a, MenuEquipItemEntry* b) {
 }
 
 void MenuEquip_LoadItemData(RawItemData* buffer) {
-    DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x1A40, &data_ov043_020c9758[12]));
+    DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x1A40, &MenuEquip_BinIdentifiers[12]));
 }
 
 void MenuEquip_LoadFoodData(RawFoodData* buffer) {
-    DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x348, &data_ov043_020c9758[13]));
+    DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x348, &MenuEquip_BinIdentifiers[13]));
 }
 
 void MenuEquip_LoadTreasureData(RawTreasureData* buffer) {
-    DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x4B0, &data_ov043_020c9758[14]));
+    DatMgr_ReleaseData(DatMgr_LoadRawData(1, buffer, 0x4B0, &MenuEquip_BinIdentifiers[14]));
 }
 
 u16 MenuEquip_GetFreePaletteSlot(void) {
@@ -115,6 +115,7 @@ s32 MenuEquip_CalcMaxBravery(u16 bravery, u16 level) {
     return result;
 }
 
+#ifdef REGION_USA
 void MenuEquip_AddSwagBonus(MenuEquipObject* owner, s32 itemId, u8 count) {
     switch (itemId) {
         case 0x2B2:
@@ -360,6 +361,9 @@ s32 MenuEquip_GetAbilityHealthBonus(u8 kind, u32 character) {
     return bonus;
 }
 
+#endif
+
+#ifdef REGION_USA
 s32 MenuEquip_CalcAttackBonus(MenuEquipObject* owner, u16 character) {
     u16                 i;
     s16                 sum;
@@ -387,7 +391,23 @@ s32 MenuEquip_CalcAttackBonus(MenuEquipObject* owner, u16 character) {
     }
     return sum;
 }
+#else
+s32 MenuEquip_CalcAttackBonus(MenuEquipObject* owner, u16 character) {
+    u16 i;
+    s16 sum;
 
+    sum = 0;
+    for (i = 0; i < 4; i++) {
+        sum += owner->equipped[character][i].attackBonus;
+    }
+    if (sum > 999) {
+        sum = 999;
+    }
+    return sum;
+}
+#endif
+
+#ifdef REGION_USA
 s32 MenuEquip_CalcDefenseBonus(MenuEquipObject* owner, u16 character) {
     u16                 i;
     s16                 sum;
@@ -415,7 +435,23 @@ s32 MenuEquip_CalcDefenseBonus(MenuEquipObject* owner, u16 character) {
     }
     return sum;
 }
+#else
+s32 MenuEquip_CalcDefenseBonus(MenuEquipObject* owner, u16 character) {
+    u16 i;
+    s16 sum;
 
+    sum = 0;
+    for (i = 0; i < 4; i++) {
+        sum += owner->equipped[character][i].defenseBonus;
+    }
+    if (sum > 999) {
+        sum = 999;
+    }
+    return sum;
+}
+#endif
+
+#ifdef REGION_USA
 s32 MenuEquip_CalcHealthBonus(MenuEquipObject* owner, u32 character) {
     u16                 i;
     s16                 sum;
@@ -447,6 +483,26 @@ s32 MenuEquip_CalcHealthBonus(MenuEquipObject* owner, u32 character) {
     }
     return sum;
 }
+#else
+s32 MenuEquip_CalcHealthBonus(MenuEquipObject* owner, u32 character) {
+    u16 i;
+    s16 sum;
+
+    sum = 0;
+    for (i = 0; i < 4; i++) {
+        sum += owner->equipped[0][i].healthBonus;
+    }
+    if (character <= 3) {
+        for (i = 0; i < 4; i++) {
+            sum += owner->equipped[character][i].healthBonus;
+        }
+    }
+    if (sum > 9999) {
+        sum = 9999;
+    }
+    return sum;
+}
+#endif
 
 void MenuEquip_ApplySyncGain(MenuEquipObject* owner, u8 character) {
     s16 partner  = owner->activePartner;
@@ -482,12 +538,18 @@ void MenuEquip_ApplySyncGain(MenuEquipObject* owner, u8 character) {
     }
 }
 
+#ifdef REGION_USA
 s32 MenuEquip_CanEquipSubCategory(MenuEquipObject* owner, u16 character, u8 subCategory, u8 replacedSubCategory) {
+#else
+s32 MenuEquip_CanEquipSubCategory(MenuEquipObject* owner, u16 character, u16 itemId, u8 subCategory) {
+#endif
     u16 i;
 
+#ifdef REGION_USA
     if (subCategory == replacedSubCategory) {
         return 1;
     }
+#endif
     for (i = 0; i < 4; i++) {
         if ((owner->equipped[character][i].itemId != 0xFFFF) && (subCategory == owner->equipped[character][i].subCategory)) {
             return 0;
@@ -562,7 +624,7 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
     for (i = 0; i < 4; i++) {
         itemId = gSaveData.playerStats.equippedThreads[i];
         if (itemId == 0xFFFF) {
-            owner->equipped[0][i] = data_ov043_020cc2d8;
+            owner->equipped[0][i] = MenuEquip_EmptyEntry;
         } else {
             index = Inventory_GetCategorizedIndex(itemId);
             entry = &owner->equipped[0][i];
@@ -599,7 +661,7 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
             itemId = gSaveData.friendStats[character].equippedThreads[i];
             index  = Inventory_GetCategorizedIndex(itemId);
             if (itemId == 0xFFFF) {
-                owner->equipped[character + 1][i] = data_ov043_020cc2d8;
+                owner->equipped[character + 1][i] = MenuEquip_EmptyEntry;
             } else {
                 entry                  = &owner->equipped[character + 1][i];
                 entry->itemId          = itemId;
@@ -633,7 +695,7 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
     itemId = gSaveData.playerStats.foodItem;
     index  = Inventory_GetCategorizedIndex(itemId);
     if (itemId == 0xFFFF) {
-        owner->equipped[0][4] = data_ov043_020cc2d8;
+        owner->equipped[0][4] = MenuEquip_EmptyEntry;
     } else {
         entry                  = &owner->equipped[0][4];
         entry->itemId          = itemId;
@@ -666,7 +728,7 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
         itemId = gSaveData.friendStats[i].foodItem;
         index  = Inventory_GetCategorizedIndex(itemId);
         if (itemId == 0xFFFF) {
-            owner->equipped[i + 1][4] = data_ov043_020cc2d8;
+            owner->equipped[i + 1][4] = MenuEquip_EmptyEntry;
         } else {
             entry                  = &owner->equipped[i + 1][4];
             entry->itemId          = itemId;
@@ -699,7 +761,7 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
     for (i = 0; i < 472; i++) {
         itemId = gSaveData.inventoryItems[i].itemID;
         if (itemId == 0xFFFF) {
-            owner->inventory[i] = data_ov043_020cc2d8;
+            owner->inventory[i] = MenuEquip_EmptyEntry;
         } else {
             index = Inventory_GetCategorizedIndex(itemId);
             switch (Inventory_GetCategory(itemId)) {
@@ -783,7 +845,9 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
                     entry->taste[1]        = 0;
                     entry->taste[2]        = 0;
                     entry->taste[3]        = 0;
+#ifdef REGION_USA
                     MenuEquip_AddSwagBonus(owner, entry->itemId, entry->count);
+#endif
                     break;
             }
         }
@@ -794,7 +858,11 @@ void MenuEquip_BuildItemEntries(MenuEquipObject* owner) {
     Mem_Free(&gDebugHeap, treasureData);
 }
 
+#ifdef REGION_USA
 u16 MenuEquip_BuildTabBySubCategory(MenuEquipObject* owner, s32 tab, s32 category, s32 subCategory) {
+#else
+void MenuEquip_BuildTabBySubCategory(MenuEquipObject* owner, s32 tab, s32 category, s32 subCategory) {
+#endif
     u16 i, count;
 
     count = 0;
@@ -804,10 +872,16 @@ u16 MenuEquip_BuildTabBySubCategory(MenuEquipObject* owner, s32 tab, s32 categor
             count++;
         }
     }
+#ifdef REGION_USA
     return count;
+#endif
 }
 
+#ifdef REGION_USA
 u16 MenuEquip_BuildTabByCategory(MenuEquipObject* owner, s32 tab, s32 category) {
+#else
+void MenuEquip_BuildTabByCategory(MenuEquipObject* owner, s32 tab, s32 category) {
+#endif
     u16 i, count;
 
     count = 0;
@@ -817,9 +891,12 @@ u16 MenuEquip_BuildTabByCategory(MenuEquipObject* owner, s32 tab, s32 category) 
             count++;
         }
     }
+#ifdef REGION_USA
     return count;
+#endif
 }
 
+#ifdef REGION_USA
 // Rounds a list length up to whole pages of 8 rows, with a minimum of two pages.
 u16 MenuEquip_RoundUpToPages(u16 count) {
     if (count < 16) {
@@ -830,6 +907,7 @@ u16 MenuEquip_RoundUpToPages(u16 count) {
     }
     return ((count / 8) + 1) * 8;
 }
+#endif
 
 s32 MenuEquip_CompareItemIds(u16* a, u16* b) {
     return *a - *b;
@@ -843,6 +921,7 @@ void MenuEquip_SortInventory(MenuEquipObject* owner) {
     Mem_Free(&gDebugHeap, buffer);
 }
 
+#ifdef REGION_USA
 void MenuEquip_BuildTabs(MenuEquipObject* owner) {
     u16 counts[9];
     u16 count;    // count before tabIndex: mwcc assigns registers in declaration order, and the
@@ -851,7 +930,7 @@ void MenuEquip_BuildTabs(MenuEquipObject* owner) {
 
     for (u16 tab = 0; tab < 9; tab++) {
         for (u16 i = 0; i < 472; i++) {
-            owner->tabItems[tab][i] = &data_ov043_020cc2d8;
+            owner->tabItems[tab][i] = &MenuEquip_EmptyEntry;
         }
     }
     counts[0] = MenuEquip_BuildTabBySubCategory(owner, 0, ITEM_CATEGORY_THREAD, 0);
@@ -883,6 +962,26 @@ void MenuEquip_BuildTabs(MenuEquipObject* owner) {
         }
     }
 }
+#else
+void MenuEquip_BuildTabs(MenuEquipObject* owner) {
+    for (u16 tab = 0; tab < 9; tab++) {
+        for (u16 i = 0; i < 472; i++) {
+            owner->tabItems[tab][i] = &MenuEquip_EmptyEntry;
+        }
+    }
+    MenuEquip_BuildTabBySubCategory(owner, 0, ITEM_CATEGORY_THREAD, 0);
+    MenuEquip_BuildTabBySubCategory(owner, 1, ITEM_CATEGORY_THREAD, 1);
+    MenuEquip_BuildTabBySubCategory(owner, 2, ITEM_CATEGORY_THREAD, 2);
+    MenuEquip_BuildTabBySubCategory(owner, 3, ITEM_CATEGORY_THREAD, 3);
+    MenuEquip_BuildTabBySubCategory(owner, 4, ITEM_CATEGORY_THREAD, 4);
+    MenuEquip_BuildTabBySubCategory(owner, 5, ITEM_CATEGORY_THREAD, 5);
+    MenuEquip_BuildTabByCategory(owner, 6, ITEM_CATEGORY_FOOD);
+    MenuEquip_BuildTabByCategory(owner, 7, ITEM_CATEGORY_SWAG);
+    for (u16 i = 0; i < 472; i++) {
+        owner->tabItems[8][i] = &owner->inventory[i];
+    }
+}
+#endif
 
 u32 MenuEquip_GetCurrentDate(void) {
     RTCDate date;
@@ -896,14 +995,16 @@ void MenuEquip_LoadFromSave(MenuEquipObject* owner) {
     u32                 date;
     s32                 i;
 
-    owner->activePartner     = gSaveData.playerStats.activePartner;
-    owner->currentTab        = 8;
+    owner->activePartner = gSaveData.playerStats.activePartner;
+    owner->currentTab    = 8;
+#ifdef REGION_USA
     owner->swagAttackShiki   = 0;
     owner->swagDefenseShiki  = 0;
     owner->swagAttackJoshua  = 0;
     owner->swagDefenseJoshua = 0;
     owner->swagAttackBeat    = 0;
     owner->swagDefenseBeat   = 0;
+#endif
     MenuEquip_BuildItemEntries(owner);
     MenuEquip_SortInventory(owner);
     for (i = 0; i < 5; i++) {
@@ -911,7 +1012,7 @@ void MenuEquip_LoadFromSave(MenuEquipObject* owner) {
     }
     if (owner->activePartner == 0xFF) {
         for (i = 0; i < 5; i++) {
-            owner->slots[5 + i] = &data_ov043_020cc2d8;
+            owner->slots[5 + i] = &MenuEquip_EmptyEntry;
         }
     } else {
         for (i = 0; i < 5; i++) {
@@ -924,7 +1025,7 @@ void MenuEquip_LoadFromSave(MenuEquipObject* owner) {
     }
     item = owner->slots[0];
     if (item->itemId == 0xFFFF) {
-        item = &data_ov043_020cc2d8;
+        item = &MenuEquip_EmptyEntry;
     }
     owner->cursorItem = *item;
     date              = MenuEquip_GetCurrentDate();
@@ -934,12 +1035,14 @@ void MenuEquip_LoadFromSave(MenuEquipObject* owner) {
         }
     }
     gSaveData.unk_242C = date;
+#ifdef REGION_USA
     if (Inventory_GetOwnedCount(ITEM_STICKER_HOLLOW_LEG) == 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
         owner->stats[i].foodCapacityLeft = 24;
     }
+#endif
 }
 
 void MenuEquip_WriteBackToSave(MenuEquipObject* owner) {
@@ -975,6 +1078,7 @@ void MenuEquip_WriteBackToSave(MenuEquipObject* owner) {
     gSaveData.playerStats.activePartner = owner->activePartner;
 }
 
+#ifdef REGION_USA
 s16 MenuEquip_GetSlotAtPoint(s16 x, s16 y) {
     s16 offset[2] = {-13, -13};
     s16 size[2]   = {26, 26};
@@ -983,13 +1087,13 @@ s16 MenuEquip_GetSlotAtPoint(s16 x, s16 y) {
     s16 slotX;
 
     for (i = 0; i < 26; i++) {
-        slotX = data_ov043_020c96f0[i].x;
+        slotX = MenuEquip_SlotPositions[i].x;
         if (slotX == 0xE5) {
             shrink = 2;
         } else {
             shrink = 0;
         }
-        if (MenuEquip_IsPointInRect(x, y, (s16)(offset[0] + slotX), (s16)(offset[1] + data_ov043_020c96f0[i].y),
+        if (MenuEquip_IsPointInRect(x, y, (s16)(offset[0] + slotX), (s16)(offset[1] + MenuEquip_SlotPositions[i].y),
                                     size[0] - shrink, size[1]) == 1)
         {
             return i;
@@ -997,6 +1101,22 @@ s16 MenuEquip_GetSlotAtPoint(s16 x, s16 y) {
     }
     return -1;
 }
+#else
+s16 MenuEquip_GetSlotAtPoint(s16 x, s16 y) {
+    s16 offset[2] = {-13, -13};
+    s16 size[2]   = {26, 26};
+    s16 i;
+
+    for (i = 0; i < 26; i++) {
+        if (MenuEquip_IsPointInRect(x, y, (s16)(offset[0] + MenuEquip_SlotPositions[i].x),
+                                    (s16)(offset[1] + MenuEquip_SlotPositions[i].y), size[0], size[1]) == 1)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
 
 s16 MenuEquip_GetDropTargetAtPoint(s16 x, s16 y) {
     s16 slotOffset[2] = {-13, -13};
@@ -1017,8 +1137,8 @@ s16 MenuEquip_GetDropTargetAtPoint(s16 x, s16 y) {
 
     for (i = 0; i < 10; i++) {
         if ((i != 4) && (i != 9)) {
-            if (MenuEquip_IsPointInRect(x, y, (s16)(slotOffset[0] + data_ov043_020c96f0[i].x),
-                                        (s16)(slotOffset[1] + data_ov043_020c96f0[i].y), slotSize[0], slotSize[1]) == 1)
+            if (MenuEquip_IsPointInRect(x, y, (s16)(slotOffset[0] + MenuEquip_SlotPositions[i].x),
+                                        (s16)(slotOffset[1] + MenuEquip_SlotPositions[i].y), slotSize[0], slotSize[1]) == 1)
             {
                 return i;
             }
@@ -1085,7 +1205,11 @@ s32 MenuEquip_IsPointOnScrollBar(s16 x, s16 y) {
 s32 MenuEquip_IsPointOnScrollKnob(s16 x, s16 y, s16 targetX, s16 targetY) {
     s16 size[2] = {0xD, 0xD};
 
+#ifdef REGION_USA
     if (MenuEquip_IsPointInRect(x, y, (s16)(targetX - 6), (s16)(targetY - 13), size[0], size[1]) == 1) {
+#else
+    if (MenuEquip_IsPointInRect(x, y, (s16)(targetX - 3), (s16)(targetY - 13), size[0], size[1]) == 1) {
+#endif
         return 1;
     }
     return 0;
@@ -1151,11 +1275,15 @@ s32 MenuEquip_StackIntoInventory(MenuEquipObject* owner, u16 itemId) {
     return 0;
 }
 
+// Nonmatching: register allocation of minItemId and the scan index
 s32 MenuEquip_InsertIntoInventory(MenuEquipObject* owner, MenuEquipItemEntry* item) {
-    u16 emptyIndex, minIndex;
-    u32 minItemId;
-    u16 insertIndex, itemId, i;
+    u16 insertIndex;
+    u16 i;
     s32 last;
+    u16 emptyIndex;
+    u16 minIndex;
+    u32 minItemId;
+    u16 itemId;
 
     minItemId = 0xFFFF;
     for (i = 0; i < 472; i++) {
@@ -1200,8 +1328,9 @@ s32 MenuEquip_InsertIntoInventory(MenuEquipObject* owner, MenuEquipItemEntry* it
             }
         }
     }
-    last = 471 - insertIndex;
-    for (i = 1; last >= i; i++) {
+    i    = 1;
+    last = 472 - i - insertIndex;
+    for (; last >= i; i++) {
         owner->inventory[472 - i] = owner->inventory[471 - i];
     }
     owner->inventory[insertIndex] = *item;
@@ -1244,7 +1373,7 @@ s16 MenuEquip_GetHelpButtonAtPoint(s16 x, s16 y) {
 }
 
 void MenuEquip_LoadBgResource(MenuBgResource* res, s32 engine, s32 layer, s32 binIndex, s32 palStart, u32 palCount) {
-    res->data        = DatMgr_LoadRawData(1, NULL, 0, &data_ov043_020c9758[binIndex]);
+    res->data        = DatMgr_LoadRawData(1, NULL, 0, &MenuEquip_BinIdentifiers[binIndex]);
     res->charData    = Data_GetPackEntryData(res->data, 1);
     res->screenMap   = Data_GetPackEntryData(res->data, 2);
     res->paletteData = Data_GetPackEntryData(res->data, 3);
@@ -1257,7 +1386,7 @@ void MenuEquip_LoadBgResource(MenuBgResource* res, s32 engine, s32 layer, s32 bi
 
 void MenuEquip_LoadBgResourceIndexed(MenuBgResource* res, s32 engine, s32 layer, s32 binIndex, s32 palStart, u32 palCount,
                                      s32 screenIndex, s32 palIndex) {
-    res->data        = DatMgr_LoadRawData(1, NULL, 0, &data_ov043_020c9758[binIndex]);
+    res->data        = DatMgr_LoadRawData(1, NULL, 0, &MenuEquip_BinIdentifiers[binIndex]);
     res->charData    = Data_GetPackEntryData(res->data, 1);
     res->screenMap   = Data_GetPackEntryData(res->data, screenIndex + 2);
     res->paletteData = Data_GetPackEntryData(res->data, palIndex + 8);

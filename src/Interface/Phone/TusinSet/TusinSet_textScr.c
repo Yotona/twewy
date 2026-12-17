@@ -18,7 +18,7 @@ static s32 TusinSet_textScr_RunTask(TaskPool* pool, Task* task, void* args, s32 
 static const TaskHandle Tsk_TusinSet_textScr = {"Tsk_TusinSet_textScr", TusinSet_textScr_RunTask, sizeof(TusinSet_textScr)};
 
 static void TusinSet_textScr_InitFonts(TusinSet_textScr* textScr) {
-    Point positions[5] = {
+    VtxXY positions[5] = {
         {10,  27},
         {60,  43},
         {60,  58},

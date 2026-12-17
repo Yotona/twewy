@@ -33,8 +33,7 @@ static const SpriteAnimation OtosuGame_hammerhahen_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_hammerhahen_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -62,8 +61,8 @@ static void OtosuGame_hammerhahen_Load(OtosuGame_hammerhahen* self, Sprite* spri
 
     anim.owner    = self;
     anim.dataType = (u16)args->dataType;
-    anim.posX     = self->pos.x >> 12;
-    anim.posY     = self->pos.y >> 12;
+    anim.pos.x    = self->pos.x >> 12;
+    anim.pos.y    = self->pos.y >> 12;
     _Sprite_Load(sprite, &anim);
 }
 

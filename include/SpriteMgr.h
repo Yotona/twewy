@@ -1,6 +1,7 @@
 #ifndef UNK_TASK_THING_H
 #define UNK_TASK_THING_H
 
+#include "Engine/Core/OamMgr.h"
 #include "Engine/File/DatMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
 
@@ -120,9 +121,8 @@ typedef struct {
         u16 bits_12_13 : 2;
         u16 bits_14_15 : 2;
     };
-    /* 0x02 */ Unk_Bitfield            unk_02; // OAM Attributes?
-    /* 0x04 */ s16                     posX;
-    /* 0x06 */ s16                     posY;
+    /* 0x02 */ Unk_Bitfield            unk_02;            // OAM Attributes?
+    /* 0x04 */ VtxXY                   pos;
     /* 0x08 */ SpriteFrameInfoCallback frameInfoCallback; // NULL keeps the engine default
     /* 0x0C */ s32                     callbackArg;       // passed to frameInfoCallback with SPRITE_FRAME_LOAD
     /* 0x10 */ void*                   owner;             // copied to Sprite.owner

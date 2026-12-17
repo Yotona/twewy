@@ -28,8 +28,7 @@ static const SpriteAnimation Shop_itemCur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_itemCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -58,8 +57,8 @@ static void Shop_itemCur_Load(Shop_itemCur* itemCur, Sprite* sprites, Shop_itemC
 
     anim.dataType  = args->dataType;
     anim.animIndex = 0x12;
-    anim.posX      = 0x16;
-    anim.posY      = 0x27;
+    anim.pos.x     = 0x16;
+    anim.pos.y     = 0x27;
 
     _Sprite_Load(sprites, &anim);
 }
