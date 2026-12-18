@@ -26,8 +26,7 @@ static const SpriteAnimation Shop_nameD_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_nameD_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -221,8 +220,8 @@ void Shop_nameD_Load(Shop_nameD* name, Sprite* sprites, Shop_nameD_Args* args) {
 
     for (s16 i = 0; i < 8; i++) {
         anim.animIndex = frameIndex[i];
-        anim.posX      = pos[i][0];
-        anim.posY      = pos[i][1];
+        anim.pos.x     = pos[i][0];
+        anim.pos.y     = pos[i][1];
         _Sprite_Load(&sprites[i], &anim);
     }
 }

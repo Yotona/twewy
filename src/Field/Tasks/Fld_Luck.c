@@ -72,8 +72,7 @@ static const SpriteAnimation Fld_Luck_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_Luck_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -551,8 +550,8 @@ static void Fld_Luck_LoadDigit(Sprite* sprite, s32 dataType, s16 animIndex, s16 
 
     anim.dataType  = dataType;
     anim.animIndex = animIndex;
-    anim.posX      = posX;
-    anim.posY      = posY;
+    anim.pos.x     = posX;
+    anim.pos.y     = posY;
     _Sprite_Load(sprite, &anim);
 }
 

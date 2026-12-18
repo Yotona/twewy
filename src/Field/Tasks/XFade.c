@@ -58,8 +58,8 @@ void func_ov030_020d31f0(s32 engine, s32 layer) {
     g_DisplaySettings.engineState[engine].blendLayer1 = 0x3F;
 }
 
-Point func_ov030_020d3224(OamCellPiece* piece) {
-    Point point;
+VtxXY func_ov030_020d3224(OamCellPiece* piece) {
+    VtxXY point;
 
     point.x = piece->attr1 & 0x1FF;
     point.y = piece->attr0 & 0xFF;
@@ -73,7 +73,7 @@ Point func_ov030_020d3224(OamCellPiece* piece) {
 }
 
 void func_ov030_020d3284(FieldRect* out, OamCellPiece* piece) {
-    Point         position = func_ov030_020d3224(piece);
+    VtxXY         position = func_ov030_020d3224(piece);
     OamCellShape* shape    = OamMgr_GetCellShape(piece);
     FieldRect     rect;
 

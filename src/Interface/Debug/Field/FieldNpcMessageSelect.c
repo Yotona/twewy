@@ -337,7 +337,7 @@ void FldNpcMesSel_Init(void* object) {
     selObj->lineIndex = 0;
     selObj->npcIndex  = 0;
     selObj->isMan     = 1;
-    func_ov030_020b20c0();
+    FieldVBlank_Register();
     g_DisplaySettings.controls[DISPLAY_MAIN].layers = 0;
     selObj->prevResources                           = ResourceMgr_ReinitManagers(&selObj->resources);
     Mem_InitializeHeap(&selObj->heap, selObj->memBuffer, sizeof(selObj->memBuffer));

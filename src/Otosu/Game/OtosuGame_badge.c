@@ -109,8 +109,7 @@ static const SpriteAnimation OtosuGame_badge_AnimSpriteB = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_badge_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -136,8 +135,7 @@ static const SpriteAnimation OtosuGame_badge_AnimSpriteC = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_badge_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -163,8 +161,7 @@ static const SpriteAnimation OtosuGame_badge_AnimSpriteA = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_badge_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -1948,8 +1945,8 @@ static void OtosuGame_badge_LoadSpriteA(OtosuGame_badge* self, Sprite* sprite) {
 
     anim.owner    = self;
     anim.dataType = (u16)self->dataType;
-    anim.posX     = self->pos.x >> 12;
-    anim.posY     = self->pos.y >> 12;
+    anim.pos.x    = self->pos.x >> 12;
+    anim.pos.y    = self->pos.y >> 12;
 
     anim.bits_7_9 = 6;
 
@@ -1977,8 +1974,8 @@ static void OtosuGame_badge_LoadSpriteB(OtosuGame_badge* self, Sprite* sprite) {
 
     anim.owner    = self;
     anim.dataType = (u16)self->dataType;
-    anim.posX     = self->pos.x >> 12;
-    anim.posY     = self->pos.y >> 12;
+    anim.pos.x    = self->pos.x >> 12;
+    anim.pos.y    = self->pos.y >> 12;
 
     _Sprite_Load(sprite, &anim);
 }
@@ -1988,8 +1985,8 @@ static void OtosuGame_badge_LoadSpriteC(OtosuGame_badge* self, Sprite* sprite) {
 
     anim.owner    = self;
     anim.dataType = (u16)self->dataType;
-    anim.posX     = self->pos.x >> 12;
-    anim.posY     = self->pos.y >> 12;
+    anim.pos.x    = self->pos.x >> 12;
+    anim.pos.y    = self->pos.y >> 12;
 
     _Sprite_Load(sprite, &anim);
 }

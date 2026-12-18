@@ -36,8 +36,7 @@ static const SpriteAnimation Shop_numLvU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_numLvU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -115,8 +114,8 @@ static void Shop_numLvU_Load(Shop_numLvU* num, Sprite* sprites, Shop_numLvU_Args
 
     for (u16 i = 0; i < 2; i++) {
         anim.animIndex = digit[i] + 10;
-        anim.posX      = offsetX + (i * SHOP_NUMLVU_DIGIT_SPACING + SHOP_NUMLVU_POS_X);
-        anim.posY      = 183;
+        anim.pos.x     = offsetX + (i * SHOP_NUMLVU_DIGIT_SPACING + SHOP_NUMLVU_POS_X);
+        anim.pos.y     = 183;
         _Sprite_Load(&sprites[i], &anim);
     }
 }

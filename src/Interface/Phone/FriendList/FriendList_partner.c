@@ -29,8 +29,7 @@ static const SpriteAnimation FriendList_partner_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_partner_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -58,19 +57,19 @@ static void FriendList_partner_Load(FriendList_partner* partner, Sprite* sprites
     anim.dataType = args->dataType;
     for (s16 i = 0; i < 3; i++) {
         anim.animIndex = i + 19;
-        anim.posX      = i * 18 + 133;
-        anim.posY      = 12;
+        anim.pos.x     = i * 18 + 133;
+        anim.pos.y     = 12;
         _Sprite_Load(&sprites[i], &anim);
     }
 
     anim.animIndex = 17;
-    anim.posX      = friendList->partner * 18 + 133;
-    anim.posY      = 12;
+    anim.pos.x     = friendList->partner * 18 + 133;
+    anim.pos.y     = 12;
     _Sprite_Load(&sprites[3], &anim);
 
     anim.animIndex = 1;
-    anim.posX      = 81;
-    anim.posY      = 12;
+    anim.pos.x     = 81;
+    anim.pos.y     = 12;
     _Sprite_Load(&sprites[4], &anim);
 }
 

@@ -59,7 +59,7 @@ data_ov041_020851d0 kind:data(any) addr:0x020851d0
 data_ov041_020851d4 kind:data(any) addr:0x020851d4
 data_ov041_020851d8 kind:data(any) addr:0x020851d8
 data_ov041_020851e0 kind:data(any) addr:0x020851e0
-data_ov041_02085200 kind:data(any) addr:0x02085200
+@2924 kind:data(any) addr:0x02085200 local
 data_ov041_0208520c kind:data(any) addr:0x0208520c
 data_ov041_02085230 kind:data(any) addr:0x02085230
 data_ov041_02085254 kind:data(any) addr:0x02085254

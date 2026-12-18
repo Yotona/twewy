@@ -37,8 +37,7 @@ static const SpriteAnimation MenuTop_selDiff_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_selDiff_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -65,32 +64,32 @@ static SpriteFrameInfo* MenuTop_selDiff_GetFrameInfo(Sprite* sprite, s32 arg, s3
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching
 static void MenuTop_selDiff_Load(MenuTop_selDiff* taskData, Sprite* sprites, MenuTop_selDiff_Args* args) {
-    SpriteAnimation anim = MenuTop_selDiff_Anim;
+    MenuTopObject*  topMenu = taskData->topMenu;
+    SpriteAnimation anim    = MenuTop_selDiff_Anim;
 
-    anim.dataType = args->dataType;
-    anim.posX     = MenuTop_selDiff_GetRowY(args->selectedIndex);
-
+    anim.dataType         = args->dataType;
     taskData->visible[0]  = FALSE;
     taskData->lastVisible = FALSE;
+    anim.animIndex        = 60;
+    anim.pos.x            = 98;
+    anim.pos.y            = MenuTop_selDiff_GetRowY(args->selectedIndex);
     _Sprite_Load(&sprites[0], &anim);
-
-    taskData->lastCursorY = MenuTop_selDiff_GetRowY(args->selectedIndex);
+    taskData->lastCursorY = anim.pos.y;
 
     for (u16 i = 0; i < 4; i++) {
-        u16 frameIndex = MenuTop_GetDifficultyForRow(i, taskData->topMenu->unlockedDifficulty);
+        u16 frameIndex = MenuTop_GetDifficultyForRow(i, topMenu->unlockedDifficulty);
 
         if (frameIndex == 0xFF) {
             anim.animIndex = 1;
-            anim.posX      = 98;
-            anim.posY      = MenuTop_selDiff_GetRowY(i);
+            anim.pos.x     = 98;
+            anim.pos.y     = MenuTop_selDiff_GetRowY(i);
             _Sprite_Load(&sprites[i + 1], &anim);
             taskData->visible[i + 1] = FALSE;
         } else {
-            anim.animIndex = 0x2F - frameIndex;
-            anim.posX      = 98;
-            anim.posY      = MenuTop_selDiff_GetRowY(i);
+            anim.animIndex = 47 - frameIndex;
+            anim.pos.x     = 98;
+            anim.pos.y     = MenuTop_selDiff_GetRowY(i);
             _Sprite_Load(&sprites[i + 1], &anim);
             taskData->visible[i + 1] = TRUE;
         }

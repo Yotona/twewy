@@ -29,8 +29,7 @@ static const SpriteAnimation MenuTop_rankNumU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_rankNumU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,7 +52,7 @@ static SpriteFrameInfo* MenuTop_rankNumU_GetFrameInfo(Sprite* sprite, s32 arg, s
 
 static void MenuTop_rankNumU_Load(MenuTop_rankNumU* taskData, Sprite* sprites, MenuTop_rankNumU_Args* args) {
     SpriteAnimation anim         = MenuTop_rankNumU_Anim;
-    Point           positions[4] = {
+    VtxXY           positions[4] = {
         {13, 105},
         {13, 130},
         {13, 155},
@@ -76,13 +75,13 @@ static void MenuTop_rankNumU_Load(MenuTop_rankNumU* taskData, Sprite* sprites, M
     }
 
     anim.animIndex = tens + 3;
-    anim.posX      = xOffset + positions[args->positionIndex].x;
-    anim.posY      = positions[args->positionIndex].y;
+    anim.pos.x     = xOffset + positions[args->positionIndex].x;
+    anim.pos.y     = positions[args->positionIndex].y;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = ones + 3;
-    anim.posX      = xOffset + positions[args->positionIndex].x + 7;
-    anim.posY      = positions[args->positionIndex].y;
+    anim.pos.x     = xOffset + positions[args->positionIndex].x + 7;
+    anim.pos.y     = positions[args->positionIndex].y;
     _Sprite_Load(&sprites[1], &anim);
 }
 

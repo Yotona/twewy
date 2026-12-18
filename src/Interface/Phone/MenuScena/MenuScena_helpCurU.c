@@ -26,8 +26,7 @@ static const SpriteAnimation MenuScena_helpCurU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0,
-    .posX              = 80,
-    .posY              = 80,
+    .pos               = {80, 80},
     .frameInfoCallback = MenuScena_helpCurU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -54,13 +53,13 @@ static void MenuScena_helpCurU_Load(Sprite* sprites, MenuScena_helpCurU_Args* ar
     anim.dataType = args->dataType;
 
     anim.animIndex = 2;
-    anim.posX      = 7;
-    anim.posY      = 0x60;
+    anim.pos.x     = 7;
+    anim.pos.y     = 0x60;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 3;
-    anim.posX      = 0xF9;
-    anim.posY      = 0x60;
+    anim.pos.x     = 0xF9;
+    anim.pos.y     = 0x60;
     _Sprite_Load(&sprites[1], &anim);
 }
 

@@ -26,8 +26,7 @@ static const SpriteAnimation Result_num_Param_sleep_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_num_Param_sleep_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -59,13 +58,12 @@ static void Result_num_Param_sleep_LoadLabels(Result_num_Param_sleep* numParam, 
 
     for (s16 i = 0; i < 3; i++) {
         anim->animIndex = frames[i];
-        anim->posX      = positions[i][0];
-        anim->posY      = positions[i][1];
+        anim->pos.x     = positions[i][0];
+        anim->pos.y     = positions[i][1];
         _Sprite_Load(&sprites[i], anim);
     }
 }
 
-// Nonmatching: register allocation
 static void Result_num_Param_sleep_LoadRows(Result_num_Param_sleep* numParam, ResultObject* owner, Sprite* sprites,
                                             SpriteAnimation* anim) {
     u16 digits[3];
@@ -74,11 +72,11 @@ static void Result_num_Param_sleep_LoadRows(Result_num_Param_sleep* numParam, Re
     s32 flagIndex;
     s32 rowX;
     s32 posX;
-    s16 frameBase;
-    s32 xOffset;
     u16 value;
+    s32 frameBase;
+    s32 xOffset;
 
-    for (flagIndex = 0, row = 0, rowX = 0x25; row < 7; row++) {
+    for (row = 0, flagIndex = 0, rowX = 0x25; row < 7; row++) {
         value     = owner->dailyPP[row];
         digits[0] = value / 100;
         value %= 100;
@@ -111,8 +109,8 @@ static void Result_num_Param_sleep_LoadRows(Result_num_Param_sleep* numParam, Re
 
         for (i = 0, posX = rowX; i < 3; i++) {
             anim->animIndex = frameBase + digits[i];
-            anim->posX      = xOffset + posX;
-            anim->posY      = 0x62;
+            anim->pos.x     = xOffset + posX;
+            anim->pos.y     = 0x62;
             _Sprite_Load(&sprites[(row + 1) * 3 + i], anim);
             posX += 7;
         }
@@ -152,8 +150,8 @@ static void Result_num_Param_sleep_LoadPoints(Result_num_Param_sleep* numParam, 
 
     for (i = 0, posX = 0x8E; i < 5; i++) {
         anim->animIndex = digits[i] + 0x21;
-        anim->posX      = posX;
-        anim->posY      = 0x7B;
+        anim->pos.x     = posX;
+        anim->pos.y     = 0x7B;
         _Sprite_Load(&sprites[i + 24], anim);
         posX += 7;
     }

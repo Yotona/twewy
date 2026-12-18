@@ -58,8 +58,7 @@ static const SpriteAnimation Fld_ShinigamiCoin_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0400,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_ShinigamiCoin_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -93,8 +92,8 @@ static SpriteFrameInfo* Fld_ShinigamiCoin_GetFrameInfo(Sprite* sprite, s32 arg, 
 static void Fld_ShinigamiCoin_Load(Sprite* sprite, s32* arg1) {
     SpriteAnimation anim = Fld_ShinigamiCoin_Anim;
 
-    anim.posY     = 0x64;
-    anim.posX     = 0x78;
+    anim.pos.y    = 0x64;
+    anim.pos.x    = 0x78;
     anim.dataType = (u16)*arg1;
     SndMgr_PlaySEWithPan(0xC7, 0x78);
     _Sprite_Load(sprite, &anim);

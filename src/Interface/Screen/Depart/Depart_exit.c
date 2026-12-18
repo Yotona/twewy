@@ -11,12 +11,12 @@ typedef struct {
     /* 0x4 */ DepartObject* depart;
 } DepartExitArgs;
 
-static SpriteFrameInfo* func_ov043_020be368(Sprite* sprite, s32 arg, s32 mode);
+static SpriteFrameInfo* Depart_exit_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              DepartExit_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_Depart_exit = {"Tsk_Depart_exit", DepartExit_RunTask, sizeof(DepartExit)};
 
-static const SpriteAnimation data_ov043_020cae08 = {
+static const SpriteAnimation Depart_exit_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -25,12 +25,11 @@ static const SpriteAnimation data_ov043_020cae08 = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0xE7,
-    .posY              = 0x9,
-    .frameInfoCallback = func_ov043_020be368,
+    .pos               = {0xE7, 0x9},
+    .frameInfoCallback = Depart_exit_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020cad88,
+    .binIden           = &Depart_BinIdentifiers[3],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -43,12 +42,12 @@ static const SpriteAnimation data_ov043_020cae08 = {
     .animIndex         = 1,
 };
 
-static SpriteFrameInfo* func_ov043_020be368(Sprite* sprite, s32 arg, s32 mode) {
+static SpriteFrameInfo* Depart_exit_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-static void func_ov043_020be404(void* arg1, Sprite* sprite, DepartExitArgs* args) {
-    SpriteAnimation anim = data_ov043_020cae08;
+static void Depart_exit_Load(void* arg1, Sprite* sprite, DepartExitArgs* args) {
+    SpriteAnimation anim = Depart_exit_Anim;
 
     anim.dataType  = args->dataType;
     anim.animIndex = 1;
@@ -62,7 +61,7 @@ static s32 DepartExit_Init(TaskPool* pool, Task* task, void* args) {
 
     departExit->unk_40 = 1;
     departExit->depart = departExitArgs->depart;
-    func_ov043_020be404(departExit, &departExit->sprite, departExitArgs);
+    Depart_exit_Load(departExit, &departExit->sprite, departExitArgs);
     return 1;
 }
 

@@ -300,8 +300,7 @@ ChkBtlSelectorTemplate data_ov027_020ea120 = {
                     .bits_12_13        = 1,
                     .bits_14_15        = 0,
                     .unk_02.raw        = 0x400,
-                    .posX              = 0x80,
-                    .posY              = 0x60,
+                    .pos               = {0x80, 0x60},
                     .frameInfoCallback = func_ov027_020e91b8,
                     .callbackArg       = 0,
                     .owner             = NULL,
@@ -1143,8 +1142,8 @@ SpriteFrameInfo* func_ov027_020e91b8(Sprite* sprite, s32 unused1, s32 arg2) {
 }
 
 void func_ov027_020e9258(ChkBtlEnemyState* state) {
-    data_ov027_020ea120.animation.posX      = 0x80;
-    data_ov027_020ea120.animation.posY      = 0xB0;
+    data_ov027_020ea120.animation.pos.x     = 0x80;
+    data_ov027_020ea120.animation.pos.y     = 0xB0;
     data_ov027_020ea120.animation.owner     = state;
     data_ov027_020ea120.animation.animIndex = 1;
     BtlSprite_LoadDirect(1, &state->selector, &data_ov027_020e96b0, 5, 7U, 6U, 8U, 0U);

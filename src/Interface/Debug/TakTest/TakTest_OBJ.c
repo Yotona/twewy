@@ -12,12 +12,20 @@ typedef struct {
 SpriteFrameInfo* TakTest_OBJ_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 s32              TakTest_OBJ_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-char data_ov043_020cb5d4[] = "Apl_Kit/GRP_FldDownScreen.bin";
+#ifdef REGION_USA
+    #define TAKTEST_OVL_SELF 43
+#else
+    #define TAKTEST_OVL_SELF 42
+#endif
 
-const BinIdentifier        data_ov043_020c78cc = {43, data_ov043_020cb5d4}; // TODO: No known usages, breaking .rodata matching
-static const BinIdentifier data_ov043_020c78d4 = {43, data_ov043_020cb5d4};
+static char TakTest_OBJ_GrpPath[] = "Apl_Kit/GRP_FldDownScreen.bin";
 
-const SpriteAnimation data_ov043_020c78dc = {
+static const BinIdentifier TakTest_OBJ_BinIdentifiers[2] = {
+    {TAKTEST_OVL_SELF, TakTest_OBJ_GrpPath},
+    {TAKTEST_OVL_SELF, TakTest_OBJ_GrpPath},
+};
+
+static const SpriteAnimation TakTest_OBJ_Anim = {
     .bits_0_1          = 0,
     .dataType          = 0,
     .bit_6             = 0,
@@ -26,12 +34,11 @@ const SpriteAnimation data_ov043_020c78dc = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0xC0,
-    .posY              = 0,
+    .pos               = {0xC0, 0},
     .frameInfoCallback = TakTest_OBJ_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c78d4,
+    .binIden           = &TakTest_OBJ_BinIdentifiers[1],
     .unk_18            = 2,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -51,7 +58,7 @@ SpriteFrameInfo* TakTest_OBJ_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
 }
 
 void TakTest_OBJ_Load(TakTest_OBJ* obj, TakTest_OBJ_Args* args) {
-    SpriteAnimation anim = data_ov043_020c78dc;
+    SpriteAnimation anim = TakTest_OBJ_Anim;
     anim.dataType        = args->dataType;
     _Sprite_Load(&obj->sprite, &anim);
 }

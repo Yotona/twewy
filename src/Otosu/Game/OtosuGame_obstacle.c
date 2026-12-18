@@ -50,8 +50,7 @@ static const SpriteAnimation OtosuGame_obstacle_Anim = {
     .bits_12_13        = 2,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_obstacle_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -80,8 +79,8 @@ static void OtosuGame_obstacle_Load(OtosuGame_obstacle* self, Sprite* sprite, Ot
 
     params.owner     = self;
     params.dataType  = (u16)args->dataType;
-    params.posX      = (s16)((self->pos.x - self->origin.x) >> 12);
-    params.posY      = (s16)((self->pos.y - self->origin.y) >> 12);
+    params.pos.x     = (s16)((self->pos.x - self->origin.x) >> 12);
+    params.pos.y     = (s16)((self->pos.y - self->origin.y) >> 12);
     params.packIndex = OtosuGame_obstacle_PackIndices[kind];
     params.unk_1C    = OtosuGame_obstacle_AnimField1C[kind];
     params.unk_20    = OtosuGame_obstacle_AnimField20[kind][args->slot];

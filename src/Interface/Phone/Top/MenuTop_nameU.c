@@ -12,13 +12,6 @@ typedef struct {
     MenuTopObject* topMenu;
 } MenuTop_nameU_Args;
 
-typedef struct {
-    /* 0x0 */ u16 x;
-    /* 0x2 */ u16 y;
-    /* 0x4 */ u16 unk_4; // always equals x
-    /* 0x6 */ u16 unk_6; // always equals y
-} MenuTop_nameU_Pos;
-
 static SpriteFrameInfo* MenuTop_nameU_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              MenuTop_nameU_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
@@ -33,8 +26,7 @@ static const SpriteAnimation MenuTop_nameU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_nameU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -58,22 +50,21 @@ static SpriteFrameInfo* MenuTop_nameU_GetFrameInfo(Sprite* sprite, s32 arg, s32 
 static void MenuTop_nameU_Load(MenuTop_nameU* nameU, MenuTop_nameU_Args* args) {
     SpriteAnimation anim = MenuTop_nameU_Anim;
 
-    MenuTop_nameU_Pos positions[5] = {
-        {0x06, 0x1C, 0x06, 0x1C},
-        {0x06, 0x5E, 0x06, 0x5E},
-        {0x06, 0x77, 0x06, 0x77},
-        {0x06, 0x90, 0x06, 0x90},
-        {0x06, 0xA9, 0x06, 0xA9},
+    VtxXY positions[5] = {
+        {6,  28},
+        {6,  94},
+        {6, 119},
+        {6, 144},
+        {6, 169},
     };
-
-    s16 frames[] = {1, 2, 2, 2, 2, 0};
+    s16 frames[5] = {1, 2, 2, 2, 2};
 
     anim.dataType = args->dataType;
 
     for (s16 i = 0; i < 5; i++) {
         anim.animIndex = frames[i];
-        anim.posX      = positions[i].x;
-        anim.posY      = positions[i].y;
+        anim.pos.x     = positions[i].x;
+        anim.pos.y     = positions[i].y;
         _Sprite_Load(&nameU->sprites[i], &anim);
     }
 }

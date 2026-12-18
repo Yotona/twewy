@@ -25,12 +25,11 @@ static const SpriteAnimation MenuEquip_tab_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = -0xD,
-    .posY              = 0xC,
+    .pos               = {-0xD, 0xC},
     .frameInfoCallback = MenuEquip_tab_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -54,8 +53,8 @@ static void MenuEquip_tab_Load(Sprite* sprites, MenuEquip_tab_Args* args) {
 
     for (s16 i = 0; i < 8; i++) {
         anim.animIndex = i * 2 + 1;
-        anim.posX      = i * 14 + 138;
-        anim.posY      = 121;
+        anim.pos.x     = i * 14 + 138;
+        anim.pos.y     = 121;
         _Sprite_Load(&sprites[i], &anim);
     }
 }
@@ -70,22 +69,16 @@ static s32 MenuEquip_tab_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: loop counter register allocation
 static s32 MenuEquip_tab_Update(TaskPool* pool, Task* task, void* args) {
     MenuEquip_tab*   tab   = task->data;
     MenuEquipObject* owner = tab->owner;
 
-    s32 idleFrame   = 1;
-    s32 activeFrame = 2;
-
     for (s32 i = 0; i < 8; i++) {
         if (owner->tabActive[i] == 1) {
-            MenuEquip_SetSpriteFrame(&tab->sprites[i], activeFrame);
+            MenuEquip_SetSpriteFrame(&tab->sprites[i], 2 + i * 2);
         } else {
-            MenuEquip_SetSpriteFrame(&tab->sprites[i], idleFrame);
+            MenuEquip_SetSpriteFrame(&tab->sprites[i], 1 + i * 2);
         }
-        activeFrame += 2;
-        idleFrame += 2;
     }
 
     for (s32 i = 0; i < 8; i++) {

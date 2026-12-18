@@ -23,7 +23,7 @@
 #include "Engine/Resources/ResourceMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
 #include "Engine/Sound/SndMgr.h"
-#include "Engine/Text/BgTextLayer.h"
+#include "Engine/Text/Text.h"
 #include "Save/Savefile.h"
 #include "common_data.h"
 #include <nitro/fx.h>
@@ -55,7 +55,6 @@ typedef struct ChkBtlBattleState {
     BattleSprite buttons[5];
     u8           unk117E0[0x11BFC - 0x117E0];
     BgText       text;
-    u8           reservedTextSpace[0x41C - sizeof(BgText)];
 } ChkBtlBattleState;
 
 typedef struct ChkBtlEnemyState {
@@ -64,11 +63,13 @@ typedef struct ChkBtlEnemyState {
     BattleSprite selector;
     u8           unk11638[0x11A54 - 0x11638];
     BgText       text;
-    u8           reservedTextSpace[0x41C - sizeof(BgText)];
 } ChkBtlEnemyState;
 
 typedef char ChkBtlBattleStateSizeCheck[sizeof(ChkBtlBattleState) == 0x12018 ? 1 : -1];
 typedef char ChkBtlEnemyStateSizeCheck[sizeof(ChkBtlEnemyState) == 0x11E70 ? 1 : -1];
+
+s32  BgText_Init(BgText* bgText, UnkStruct_usedby_02025b68* args);
+void BgText_Free(BgText* bgText);
 
 typedef struct ChkBtlSetting {
     const char* label;

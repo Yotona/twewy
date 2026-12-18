@@ -357,7 +357,8 @@ typedef struct MainData {
     /* 0x340A */ u8                otosuGameKey;     // Tin Pin Slammer: 0 opens the wireless menu, else the game's beacon key
     /* 0x340B */ u8                otosuPlayerCount; // Tin Pin Slammer
     /* 0x340C */ u8                otosuBoard;       // Tin Pin Slammer
-    /* 0x340D */ char              unk_340D[0x3414 - 0x340D];
+    /* 0x340D */ char              unk_340D[0x3410 - 0x340D];
+    /* 0x3410 */ BOOL              titleSeen;        // set once the intro has played; later boots skip to a quicker title fade
     /* 0x3414 */ u16               otosuScores[4];   // Tin Pin Slammer: each player's last round score
     /* 0x341C */ u8                unk_341C;         // Tin Pin Slammer: the single-player match the story sets up
 } MainData;                                          // Size: 0x3420

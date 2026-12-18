@@ -38,8 +38,7 @@ static const SpriteAnimation Shop_item2_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_item2_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -110,8 +109,8 @@ static void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* 
     anim.packIndex = 1;
     anim.animIndex = 66;
     anim.unk_22    = 3;
-    anim.posX      = 0x80;
-    anim.posY      = 0x40;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 0x40;
     anim.unk_02.raw |= 2;
 
     _Sprite_Load(&sprites[0], &anim);
@@ -127,8 +126,8 @@ static void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* 
         anim.animIndex = 1;
         anim.unk_22    = 1;
         anim.unk_02.raw |= 2;
-        anim.posX = 0x7C;
-        anim.posY = 0x3C;
+        anim.pos.x = 0x7C;
+        anim.pos.y = 0x3C;
         _Sprite_Load(&sprites[1], &anim);
 
         Shop_item2_LoadIconGraphics(item, &sprites[1], args, 11, args->iconPackIndex + 1);
@@ -143,8 +142,8 @@ static void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* 
         anim.animIndex = 1;
         anim.unk_22    = 1;
         anim.unk_02.raw |= 2;
-        anim.posX = 0x80;
-        anim.posY = 0x40;
+        anim.pos.x = 0x80;
+        anim.pos.y = 0x40;
         _Sprite_Load(&sprites[1], &anim);
 
         Shop_item2_LoadIconGraphics(item, &sprites[1], args, 12, args->iconPackIndex + 1);
@@ -156,8 +155,8 @@ static void Shop_item2_Load(Shop_item2* item, Sprite* sprites, Shop_item2_Args* 
     anim.animIndex = 0x46;
     anim.unk_22    = 4;
     anim.unk_02.raw |= 2;
-    anim.posX = 0x80;
-    anim.posY = 0x40;
+    anim.pos.x = 0x80;
+    anim.pos.y = 0x40;
     _Sprite_Load(&sprites[2], &anim);
 
     item->affineScaleX    = 0x2000;

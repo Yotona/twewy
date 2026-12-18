@@ -19,7 +19,7 @@ static s32              MenuBadge_brdLogoU_RunTask(TaskPool* pool, Task* task, v
 static const TaskHandle Tsk_MenuBadge_brdLogoU = {"Tsk_MenuBadge_brdLogoU", MenuBadge_brdLogoU_RunTask,
                                                   sizeof(MenuBadge_brdLogoU)};
 
-static const SpriteAnimation data_ov043_020c8f80 = {
+static const SpriteAnimation MenuBadge_brdLogoU_Anim = {
     .bits_0_1          = 1,
     .dataType          = 0,
     .bit_6             = 0,
@@ -28,8 +28,7 @@ static const SpriteAnimation data_ov043_020c8f80 = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0xA8,
-    .posY              = 0x1C,
+    .pos               = {0xA8, 0x1C},
     .frameInfoCallback = MenuBadge_brdLogoU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -51,7 +50,7 @@ static SpriteFrameInfo* MenuBadge_brdLogoU_GetFrameInfo(Sprite* sprite, s32 arg,
 }
 
 static void MenuBadge_brdLogoU_Load(MenuBadge_brdLogoU* brdLogo, Sprite* sprite, MenuBadge_brdLogoU_Args* args) {
-    SpriteAnimation anim = data_ov043_020c8f80;
+    SpriteAnimation anim = MenuBadge_brdLogoU_Anim;
 
     anim.dataType = (u16)args->dataType;
 

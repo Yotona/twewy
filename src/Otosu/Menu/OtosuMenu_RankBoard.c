@@ -43,8 +43,7 @@ static const SpriteAnimation OtosuMenu_RankBoard_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0x0000,
-    .posX              = -13,
-    .posY              = 0x000C,
+    .pos               = {-13, 0x000C},
     .frameInfoCallback = OtosuMenu_RankBoard_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -130,8 +129,8 @@ static void OtosuMenu_RankBoard_Load(PrcCtx* ctx, OtosuMenu_RankBoardObj* board,
     anim.unk_28   = 0x1F;
 
     RankBoardRowY boardY = OtosuMenu_RankBoard_BoardY;
-    anim.posX            = 0x80;
-    anim.posY            = boardY.y[board->arg.place] + 0x60;
+    anim.pos.x           = 0x80;
+    anim.pos.y           = boardY.y[board->arg.place] + 0x60;
     anim.animIndex       = board->arg.winner ? 2 : 1;
     anim.unk_02.unk_10   = 2;
     if (_Sprite_Load(&board->board, &anim) == 0) {
@@ -139,8 +138,8 @@ static void OtosuMenu_RankBoard_Load(PrcCtx* ctx, OtosuMenu_RankBoardObj* board,
     }
 
     RankBoardRowY labelY     = OtosuMenu_RankBoard_LabelY;
-    anim.posX                = 0x80;
-    anim.posY                = labelY.y[board->arg.place] + 0x60;
+    anim.pos.x               = 0x80;
+    anim.pos.y               = labelY.y[board->arg.place] + 0x60;
     RankBoardAnims rankAnims = OtosuMenu_RankBoard_RankAnims;
     anim.animIndex           = board->arg.winner ? 3 : rankAnims.anim[board->arg.rank];
     anim.unk_02.unk_10       = 1;
@@ -148,10 +147,10 @@ static void OtosuMenu_RankBoard_Load(PrcCtx* ctx, OtosuMenu_RankBoardObj* board,
         OS_WaitForever();
     }
 
-    anim.posX                     = 0x80;
+    anim.pos.x                    = 0x80;
     RankBoardRowY tagY            = OtosuMenu_RankBoard_TagY;
-    anim.posX                     = 0x8C;
-    anim.posY                     = tagY.y[board->arg.place] + 0x60;
+    anim.pos.x                    = 0x8C;
+    anim.pos.y                    = tagY.y[board->arg.place] + 0x60;
     RankBoardAnims winnerTagAnims = OtosuMenu_RankBoard_WinnerTagAnims;
     RankBoardAnims tagAnims       = OtosuMenu_RankBoard_TagAnims;
     anim.animIndex     = board->arg.winner != 0 ? winnerTagAnims.anim[board->arg.player] : tagAnims.anim[board->arg.player];
@@ -160,10 +159,10 @@ static void OtosuMenu_RankBoard_Load(PrcCtx* ctx, OtosuMenu_RankBoardObj* board,
         OS_WaitForever();
     }
 
-    anim.posX                   = 0x80;
+    anim.pos.x                  = 0x80;
     RankBoardRowY unusedY       = OtosuMenu_RankBoard_UnusedY;
-    anim.posX                   = 0x8C;
-    anim.posY                   = unusedY.y[board->arg.place] + 0x60;
+    anim.pos.x                  = 0x8C;
+    anim.pos.y                  = unusedY.y[board->arg.place] + 0x60;
     RankBoardAnims unusedWinner = OtosuMenu_RankBoard_UnusedWinner;
     RankBoardAnims unusedAnims  = OtosuMenu_RankBoard_UnusedAnims;
     anim.animIndex = board->arg.winner != 0 ? unusedWinner.anim[board->arg.rank] : unusedAnims.anim[board->arg.rank];
@@ -190,8 +189,8 @@ static void OtosuMenu_RankBoard_Load(PrcCtx* ctx, OtosuMenu_RankBoardObj* board,
     for (u16 i = 0; i < board->digitCount; i++) {
         u8 digit = board->digits[i];
 
-        anim.posX      = digitX.x[i] + 0x80;
-        anim.posY      = digitY.y[board->arg.place] + 0x60;
+        anim.pos.x     = digitX.x[i] + 0x80;
+        anim.pos.y     = digitY.y[board->arg.place] + 0x60;
         anim.animIndex = board->arg.winner != 0 ? winnerDigits.anim[digit] : digitAnims.anim[digit];
         if (_Sprite_Load(&board->digitSprites[i], &anim) == 0) {
             OS_WaitForever();

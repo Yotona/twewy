@@ -33,8 +33,7 @@ static const SpriteAnimation FriendList_numFrdID_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_numFrdID_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -85,8 +84,8 @@ static void FriendList_numFrdID_Load(Sprite* sprites, FriendList_numFrdID_Args* 
     anim.dataType = args->dataType;
     for (i = 0, y = 38; i < 3; y += 48, i++) {
         anim.animIndex = 3;
-        anim.posX      = 7;
-        anim.posY      = y;
+        anim.pos.x     = 7;
+        anim.pos.y     = y;
         _Sprite_Load(&sprites[i], &anim);
     }
 
@@ -100,8 +99,8 @@ static void FriendList_numFrdID_Load(Sprite* sprites, FriendList_numFrdID_Args* 
         digits[2] = rest % 10;
         for (i = 0, x = FRIENDLIST_NUMFRDID_X; i < 3; x += 4, i++) {
             anim.animIndex = digits[i] + 4;
-            anim.posX      = x;
-            anim.posY      = y;
+            anim.pos.x     = x;
+            anim.pos.y     = y;
             _Sprite_Load(&sprites[(row + 1) * 3 + i], &anim);
         }
     }

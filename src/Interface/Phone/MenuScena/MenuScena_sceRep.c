@@ -27,8 +27,7 @@ static const SpriteAnimation MenuScena_sceRep_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0,
-    .posX              = 80,
-    .posY              = 80,
+    .pos               = {80, 80},
     .frameInfoCallback = MenuScena_sceRep_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,8 +52,8 @@ static void MenuScena_sceRep_Load(MenuScena_sceRep* sceRep, Sprite* sprite, Menu
 
     anim.dataType  = args->dataType;
     anim.animIndex = 1;
-    anim.posX      = MenuScena_ChapterPositions[args->index].x + 74;
-    anim.posY      = MenuScena_ChapterPositions[args->index].y + 14;
+    anim.pos.x     = MenuScena_ChapterPositions[args->index].x + 74;
+    anim.pos.y     = MenuScena_ChapterPositions[args->index].y + 14;
     anim.bits_7_9  = 6;
     _Sprite_Load(sprite, &anim);
     if (args->complete == 0) {

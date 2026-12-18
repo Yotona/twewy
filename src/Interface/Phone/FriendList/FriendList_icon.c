@@ -25,8 +25,7 @@ static const SpriteAnimation FriendList_icon_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_icon_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -52,18 +51,18 @@ static void FriendList_icon_Load(FriendList_icon* icon, FriendList_icon_Args* ar
 
     anim.dataType  = args->dataType;
     anim.animIndex = 1;
-    anim.posX      = 193;
-    anim.posY      = 12;
+    anim.pos.x     = 193;
+    anim.pos.y     = 12;
     _Sprite_Load(&icon->sprites[0], &anim);
 
     anim.animIndex = 3;
-    anim.posX      = 218;
-    anim.posY      = 12;
+    anim.pos.x     = 218;
+    anim.pos.y     = 12;
     _Sprite_Load(&icon->sprites[1], &anim);
 
     anim.animIndex = 5;
-    anim.posX      = 243;
-    anim.posY      = 12;
+    anim.pos.x     = 243;
+    anim.pos.y     = 12;
     _Sprite_Load(&icon->sprites[2], &anim);
 }
 

@@ -37,7 +37,7 @@ static s32 Shop_textScr_Render(TaskPool* pool, Task* task, void* args);
 static s32 Shop_textScr_Destroy(TaskPool* pool, Task* task, void* args);
 static s32 Shop_textScr_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static Point Shop_textScr_FontPos[4 * SHOP_TEXTSCR_FONT_COUNT] = {
+static VtxXY Shop_textScr_FontPos[4 * SHOP_TEXTSCR_FONT_COUNT] = {
 #ifdef REGION_USA
     // SHOP_TEXTSCR_LAYOUT_A
     { 43, 113},

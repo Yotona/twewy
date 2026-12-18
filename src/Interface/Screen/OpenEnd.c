@@ -16,30 +16,48 @@
 #include "common_data.h"
 #include <nitro/reg.h>
 
+#ifdef REGION_USA
+    #define OPENEND_OVL_SELF 37
+#else
+    #define OPENEND_OVL_SELF 36
+#endif
+
 const BinIdentifier OpenEnd_FileList[] = {
-    {37,          "Apl_Mor/Grp_Title.bin"},
-    {37,        "Apl_Mor/COPY_RG_SE.nbfc"}, //"Square Enix"
-    {37,        "Apl_Mor/COPY_RG_SE.nbfp"},
-    {37,        "Apl_Mor/COPY_RG_SE.nbfs"},
-    {37,        "Apl_Mor/COPY_UG_JP.nbfc"}, //"Jupiter"
-    {37,        "Apl_Mor/COPY_UG_JP.nbfp"},
-    {37,        "Apl_Mor/COPY_UG_JP.nbfs"},
-    {37,     "Apl_Mor/N_COPY_RG_NIN.nbfc"}, //"LICENSED BY NINTENDO"
-    {37,     "Apl_Mor/N_COPY_RG_NIN.nbfp"},
-    {37,     "Apl_Mor/N_COPY_RG_NIN.nbfs"},
-    {37,       "Apl_Mor/COPY_UG_CRI.nbfc"}, // "CRIWARE (Technology by ADX, SofDec)"
-    {37,       "Apl_Mor/COPY_UG_CRI.nbfp"},
-    {37,       "Apl_Mor/COPY_UG_CRI.nbfs"},
-    {37,      "Apl_Mor/OpeningBG_RG.nbfc"}, // Title screen (Main display)
-    {37,      "Apl_Mor/OpeningBG_RG.nbfp"},
-    {37,      "Apl_Mor/OpeningBG_RG.nbfs"},
-    {37, "Apl_Mor/OpeningBG_UGstart.nbfc"}, // Title screen (Sub display)
-    {37, "Apl_Mor/OpeningBG_UGstart.nbfp"},
-    {37, "Apl_Mor/OpeningBG_UGstart.nbfs"},
+    {OPENEND_OVL_SELF,          "Apl_Mor/Grp_Title.bin"},
+    {OPENEND_OVL_SELF,        "Apl_Mor/COPY_RG_SE.nbfc"}, //"Square Enix"
+    {OPENEND_OVL_SELF,        "Apl_Mor/COPY_RG_SE.nbfp"},
+    {OPENEND_OVL_SELF,        "Apl_Mor/COPY_RG_SE.nbfs"},
+    {OPENEND_OVL_SELF,        "Apl_Mor/COPY_UG_JP.nbfc"}, //"Jupiter"
+    {OPENEND_OVL_SELF,        "Apl_Mor/COPY_UG_JP.nbfp"},
+    {OPENEND_OVL_SELF,        "Apl_Mor/COPY_UG_JP.nbfs"},
+#ifdef REGION_USA
+    {OPENEND_OVL_SELF,     "Apl_Mor/N_COPY_RG_NIN.nbfc"}, //"LICENSED BY NINTENDO"
+    {OPENEND_OVL_SELF,     "Apl_Mor/N_COPY_RG_NIN.nbfp"},
+    {OPENEND_OVL_SELF,     "Apl_Mor/N_COPY_RG_NIN.nbfs"},
+#endif
+    {OPENEND_OVL_SELF,       "Apl_Mor/COPY_UG_CRI.nbfc"}, // "CRIWARE (Technology by ADX, SofDec)"
+    {OPENEND_OVL_SELF,       "Apl_Mor/COPY_UG_CRI.nbfp"},
+    {OPENEND_OVL_SELF,       "Apl_Mor/COPY_UG_CRI.nbfs"},
+    {OPENEND_OVL_SELF,      "Apl_Mor/OpeningBG_RG.nbfc"}, // Title screen (Main display)
+    {OPENEND_OVL_SELF,      "Apl_Mor/OpeningBG_RG.nbfp"},
+    {OPENEND_OVL_SELF,      "Apl_Mor/OpeningBG_RG.nbfs"},
+    {OPENEND_OVL_SELF, "Apl_Mor/OpeningBG_UGstart.nbfc"}, // Title screen (Sub display)
+    {OPENEND_OVL_SELF, "Apl_Mor/OpeningBG_UGstart.nbfp"},
+    {OPENEND_OVL_SELF, "Apl_Mor/OpeningBG_UGstart.nbfs"},
 };
 
-extern s32 data_ov037_02083a74[];
-extern s32 data_ov037_02083a7c[];
+#ifdef REGION_USA
+TaskPool*     g_taskPool;
+OpenEndState* g_OpenEndstate;
+#else
+OpenEndState* g_OpenEndstate;
+TaskPool*     g_taskPool;
+#endif
+s32 flag_screenTouched;
+
+// Indexed by whether the title screen has been shown before.
+static const s32 OpenEnd_FadeBrightness[2] = {-16, -16};
+static const s32 OpenEnd_FadeRates[2]      = {0x333, 0x800};
 
 /** @brief Function pointer type for OpenEnd screen lifecycle callbacks. */
 typedef void (*OpenEndFunc)(OpenEndState*);
@@ -49,7 +67,7 @@ const OpenEndFunc screenFunctions[2][3] = {
     {OpenEnd_TitleScreen_Init, OpenEnd_TitleScreen_Update, OpenEnd_TitleScreen_Destroy}
 };
 
-enum {
+typedef enum {
     BADGE_NEWGAME,
     BADGE_CONTINUE,
 } BadgeIndex;
@@ -94,7 +112,9 @@ void OpenEnd_InitHardware(void) {
     GXs_SetGraphicsMode(0);
 
     Display_InitSubBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_256, 0, 2, 0, 0x88);
+#ifdef REGION_USA
     Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_256, 2, 4, 0, 0x290);
+#endif
 
     Display_SetSubLayers(LAYER_BG0 | LAYER_OBJ);
     g_DisplaySettings.controls[DISPLAY_MAIN].objTileMode = GX_OBJTILEMODE_1D_128K;
@@ -254,7 +274,9 @@ void OpenEnd_ValidateSaveData(OpenEndState* state) {
     s32 saveStatus     = Savefile_ValidateAllSlots();
     state->unk_11A38   = saveStatus;
     state->isSaveValid = 1;
-    state->unk_11A40   = 0;
+#ifdef REGION_USA
+    state->unk_11A40 = 0;
+#endif
     if (saveStatus == 0) {
         if ((gSaveData.unk_1AB6 & 1) != FALSE) {
             state->isThereExistingSaveData = 1;
@@ -268,19 +290,38 @@ void OpenEnd_ValidateSaveData(OpenEndState* state) {
     state->unk_11A40 = 1;
 }
 
+#ifndef REGION_USA
+// Runs the save pipeline started by OpenEnd_ValidateSaveData until it finishes.
+static void OpenEnd_StepSavePipeline(OpenEndState* state) {
+    if (state->unk_11A40 == 0) {
+        return;
+    }
+    state->unk_11A40 = Savefile_RunSavePipelineStep() == 0;
+}
+#endif
+
 void OpenEnd_IntroScreen_Init(OpenEndState* state) {
     OpenEnd_ValidateSaveData(state);
+#ifdef REGION_USA
     OpenEnd_LoadScreenAssets(state, 1, 0, 0); // RG_SE
     OpenEnd_LoadScreenAssets(state, 0, 0, 1); // UG_JP
     OpenEnd_LoadScreenAssets(state, 1, 1, 2); // RG_NIN
     OpenEnd_LoadScreenAssets(state, 0, 1, 3); // UG_CRI
+#else
+    OpenEnd_LoadScreenAssets(state, 1, 0, 0); // RG_SE
+    OpenEnd_LoadScreenAssets(state, 0, 0, 1); // UG_JP
+    OpenEnd_LoadScreenAssets(state, 0, 1, 2); // UG_CRI
+#endif
     state->introFrameCount = 0;
-    state->fadeBrightness  = data_ov037_02083a7c[data_02074d10.unk_410];
-    state->fadeRate        = data_ov037_02083a74[data_02074d10.unk_410];
+    state->fadeBrightness  = OpenEnd_FadeBrightness[gSaveData.titleSeen];
+    state->fadeRate        = OpenEnd_FadeRates[gSaveData.titleSeen];
     DebugOvlDisp_Pop();
 }
 
 void OpenEnd_IntroScreen_Update(OpenEndState* state) {
+#ifndef REGION_USA
+    OpenEnd_StepSavePipeline(state);
+#endif
     switch (state->sequenceStep) {
         case 0:
             if (state->introFrameCount > 120) {
@@ -292,7 +333,9 @@ void OpenEnd_IntroScreen_Update(OpenEndState* state) {
             break;
         case 1:
             EasyFade_FadeMainDisplay(FADER_LINEAR, -16, 0x333);
+#ifdef REGION_USA
             EasyFade_FadeSubDisplay(FADER_LINEAR, -16, 0x333);
+#endif
             if (EasyFade_IsFading() != 0)
                 break;
             state->introFrameCount = 0;
@@ -301,10 +344,14 @@ void OpenEnd_IntroScreen_Update(OpenEndState* state) {
         case 2:
             if (state->introFrameCount == 0) {
                 g_DisplaySettings.controls[DISPLAY_MAIN].layers = g_DisplaySettings.controls[DISPLAY_MAIN].layers & ~0x1 | 0x2;
-                g_DisplaySettings.controls[DISPLAY_SUB].layers  = g_DisplaySettings.controls[DISPLAY_SUB].layers & ~0x1 | 0x2;
+#ifdef REGION_USA
+                g_DisplaySettings.controls[DISPLAY_SUB].layers = g_DisplaySettings.controls[DISPLAY_SUB].layers & ~0x1 | 0x2;
+#endif
             }
             EasyFade_FadeMainDisplay(FADER_LINEAR, 0, 0x333);
+#ifdef REGION_USA
             EasyFade_FadeSubDisplay(FADER_LINEAR, 0, 0x333);
+#endif
             if (EasyFade_IsFading() == 0) {
                 state->introFrameCount = 0;
                 state->sequenceStep++;
@@ -324,13 +371,18 @@ void OpenEnd_IntroScreen_Update(OpenEndState* state) {
 
 extern void ProcessOverlay_OtosuMenu_DataInitialize(void* r0);
 void        OpenEnd_IntroScreen_Destroy(OpenEndState* state) {
+#ifdef REGION_USA
     OverlayTag tag;
-    data_02074d10.unk_410 = 1;
+    gSaveData.titleSeen = TRUE;
     if (state->unk_11A40 != 0) {
         MainOvlDisp_ReplaceTop(&tag, &OVERLAY_2_ID, ProcessOverlay_OtosuMenu_DataInitialize, NULL, 0);
     } else {
         OpenEnd_PlayScreenSequence(state);
     }
+#else
+    gSaveData.titleSeen = TRUE;
+    OpenEnd_PlayScreenSequence(state);
+#endif
 }
 
 /*Nonmatching: regswap */
@@ -348,28 +400,41 @@ void        OpenEnd_TitleScreen_Init(OpenEndState* state) {
         DebugOvlDisp_Init();
         return;
     }
+#ifdef REGION_USA
     g_DisplaySettings.controls[DISPLAY_MAIN].layers = (g_DisplaySettings.controls[DISPLAY_MAIN].layers | 0x1) & ~0x2;
     g_DisplaySettings.controls[DISPLAY_SUB].layers  = (g_DisplaySettings.controls[DISPLAY_SUB].layers | 0x1) & ~0x2;
     OpenEnd_LoadScreenAssets(state, 0, 0, 5); // OpeningBG_UGstart
     OpenEnd_LoadScreenAssets(state, 1, 0, 4); // OpeningBG_RG
+#else
+    if (state->unk_11A40 != 0) {
+        while (Savefile_RunSavePipelineStep() == 0) {
+        }
+    }
+    g_DisplaySettings.controls[DISPLAY_MAIN].layers = (g_DisplaySettings.controls[DISPLAY_MAIN].layers | 0x1) & ~0x2;
+    OpenEnd_LoadScreenAssets(state, 0, 0, 4); // OpeningBG_UGstart
+    OpenEnd_LoadScreenAssets(state, 1, 0, 3); // OpeningBG_RG
+#endif
     OpenEnd_CreateBadgeTask(BADGE_NEWGAME);
     if (state->isThereExistingSaveData != FALSE) {
         OpenEnd_CreateBadgeTask(BADGE_CONTINUE);
     }
+#ifdef REGION_USA
     state->sequenceStep    = 0;
     state->titleFrameCount = 0;
-    state->fadeBrightness  = data_ov037_02083a7c[data_02074d10.unk_410]; // Regswap here
-    state->fadeRate        = data_ov037_02083a74[data_02074d10.unk_410]; // and here
+#endif
+    state->fadeBrightness  = OpenEnd_FadeBrightness[gSaveData.titleSeen]; // Regswap here
+    state->fadeRate        = OpenEnd_FadeRates[gSaveData.titleSeen];      // and here
     state->alreadySelected = 0;
     CriSndMgr_PlayFile(ADX_TITLE);
     DebugOvlDisp_Pop();
 }
 
-/* Nonmatching: Opcode reordering*/
+// Nonmatching: USA schedules the sequenceStep offset load after the frame counter reset
 void OpenEnd_TitleScreen_Update(OpenEndState* state) {
     TouchCoord coords;
 
     TouchInput_GetCoord(&coords);
+#ifdef REGION_USA
     switch (state->sequenceStep) {
         case 0:
             if (state->titleFrameCount <= 648000) {
@@ -390,6 +455,7 @@ void OpenEnd_TitleScreen_Update(OpenEndState* state) {
             }
             break;
     }
+#endif
     if (state->alreadySelected == FALSE)
         return;
     state->fadeBrightness = -16;
@@ -398,13 +464,13 @@ void OpenEnd_TitleScreen_Update(OpenEndState* state) {
 }
 
 extern void ProcessOverlay_OtosuMenu_DataDeletion(void* r0);
-extern void func_ov030_020b0fe8(void* r0);
+extern void ProcessOverlay_FieldStart(void* r0);
 void        OpenEnd_StartNewGame(OpenEndState* state) {
     OverlayTag tag, tag2;
     if (state->isThereExistingSaveData != FALSE) {
         MainOvlDisp_ReplaceTop(&tag, &OVERLAY_2_ID, ProcessOverlay_OtosuMenu_DataDeletion, NULL, 0);
     } else {
-        MainOvlDisp_ReplaceTop(&tag2, &OVERLAY_30_ID, func_ov030_020b0fe8, NULL, 0); // Load game ?
+        MainOvlDisp_ReplaceTop(&tag2, &OVERLAY_30_ID, ProcessOverlay_FieldStart, NULL, 0); // Load game ?
     }
 }
 
@@ -423,7 +489,7 @@ void OpenEnd_ContinueGame(OpenEndState* state) {
         }
         if ((gSaveData.unk_1AB4 & 0x2) != 0) {
             gSaveData.unk_1AB4 &= ~0x2;
-            MainOvlDisp_ReplaceTop(&tag2, &OVERLAY_30_ID, func_ov030_020b0fe8, 0, 0); // Load game ?
+            MainOvlDisp_ReplaceTop(&tag2, &OVERLAY_30_ID, ProcessOverlay_FieldStart, 0, 0); // Load game ?
             return;
         }
         MainOvlDisp_ReplaceTop(&tag3, &OVERLAY_30_ID, func_ov030_020ae92c, 0, 0); // Load game ?
@@ -459,11 +525,11 @@ void OpenEnd_TitleScreen_Destroy(OpenEndState* state) {
 
 void OpenEnd_PlayScreenSequence(OpenEndState* state) {
     DebugOvlDisp_Init();
-    DebugOvlDisp_Push((OverlayCB)screenFunctions[data_02074d10.unk_410][2], state, 0);
+    DebugOvlDisp_Push((OverlayCB)screenFunctions[gSaveData.titleSeen][2], state, 0);
     DebugOvlDisp_Push((OverlayCB)OpenEnd_FadeFromBlack, state, 0);
-    DebugOvlDisp_Push((OverlayCB)screenFunctions[data_02074d10.unk_410][1], state, 0);
+    DebugOvlDisp_Push((OverlayCB)screenFunctions[gSaveData.titleSeen][1], state, 0);
     DebugOvlDisp_Push((OverlayCB)OpenEnd_FadeToBlack, state, 0);
-    DebugOvlDisp_Push((OverlayCB)screenFunctions[data_02074d10.unk_410][0], state, 0);
+    DebugOvlDisp_Push((OverlayCB)screenFunctions[gSaveData.titleSeen][0], state, 0);
 }
 
 static const char* seq_OpenEnd = "Seq_OpenEnd(void *)";
@@ -478,16 +544,16 @@ void OpenEnd_Init(OpenEndState* state) {
     }
     MI_CpuFill(0, state, Mem_GetBlockSize(&gDebugHeap, state));
     OpenEnd_InitWithVBlank();
-    u32 brightness = data_ov037_02083a7c[data_02074d10.unk_410];
-    if (data_ov037_02083a7c[data_02074d10.unk_410] > 0x10) {
+    u32 brightness = OpenEnd_FadeBrightness[gSaveData.titleSeen];
+    if (OpenEnd_FadeBrightness[gSaveData.titleSeen] > 0x10) {
         brightness = 0x10;
-    } else if (data_ov037_02083a7c[data_02074d10.unk_410] < ~0xf) {
+    } else if (OpenEnd_FadeBrightness[gSaveData.titleSeen] < ~0xf) {
         brightness = ~0xF;
     }
     g_DisplaySettings.controls[DISPLAY_MAIN].brightness = brightness;
-    if (data_ov037_02083a7c[data_02074d10.unk_410] > 0x10) {
+    if (OpenEnd_FadeBrightness[gSaveData.titleSeen] > 0x10) {
         brightness = 0x10;
-    } else if (data_ov037_02083a7c[data_02074d10.unk_410] < ~0xf) {
+    } else if (OpenEnd_FadeBrightness[gSaveData.titleSeen] < ~0xf) {
         brightness = ~0xF;
     }
     g_DisplaySettings.controls[DISPLAY_SUB].brightness = brightness;
@@ -530,7 +596,7 @@ void OpenEnd_Destroy(OpenEndState* state) {
     if (state == NULL) {
         return;
     }
-    data_02074d10.unk_410 = 1;
+    gSaveData.titleSeen = TRUE;
     OpenEnd_ReleaseVBlank();
     DatMgr_ClearSlot(state->dataType);
     EasyTask_DestroyPool(&state->taskPool);
@@ -551,5 +617,13 @@ void ProcessOverlay_OpenEnd(void* state) {
         OpenEnd_Destroy(state);
     } else {
         OvlProc_OpenEnd.funcs[stage](state);
+    }
+}
+
+void OpenEnd_OnButtonSelect(u32 r0) {
+    if (g_OpenEndstate->alreadySelected == 0) {
+        g_OpenEndstate->selectedOption  = r0;
+        g_OpenEndstate->alreadySelected = 1;
+        SndMgr_StartPlayingSE(SEIDX_SE_PAUSE);
     }
 }

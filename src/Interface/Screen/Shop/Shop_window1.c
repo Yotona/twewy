@@ -37,7 +37,7 @@ s32              Shop_window1_RunTask(TaskPool* pool, Task* task, void* args, s3
 
 static const TaskHandle Tsk_Shop_window1 = {"Tsk_Shop_window1", Shop_window1_RunTask, sizeof(Shop_window1)};
 
-static const Point Shop_window1_FontPos[3] = {
+static const VtxXY Shop_window1_FontPos[3] = {
     {0, 0x06},
     {0, 0x15},
     {0, 0x24},
@@ -52,8 +52,7 @@ static const SpriteAnimation Shop_window1_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_window1_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -82,17 +81,17 @@ void Shop_window1_Load(Shop_window1* window, Sprite* sprites, Shop_window1_Args*
 
     anim.dataType  = (u16)args->dataType;
     anim.animIndex = 6;
-    anim.posX      = 0x80;
-    anim.posY      = 0x60;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 0x60;
     _Sprite_Load(sprites, &anim);
 
     anim.animIndex = 2;
-    anim.posX      = 0x4B;
-    anim.posY      = 0x75;
+    anim.pos.x     = 0x4B;
+    anim.pos.y     = 0x75;
     _Sprite_Load(&sprites[1], &anim);
 
-    anim.posX      = 0xB4;
-    anim.posY      = 0x75;
+    anim.pos.x     = 0xB4;
+    anim.pos.y     = 0x75;
     anim.animIndex = 4;
     _Sprite_Load(&sprites[2], &anim);
 }
@@ -108,7 +107,7 @@ void Shop_window1_InitFonts(Shop_window1* window) {
 
 void Shop_window1_SetupText(Shop_window1* window) {
     ShopObject* shop       = window->shop;
-    const Point fontPos[3] = {Shop_window1_FontPos[0], Shop_window1_FontPos[1], Shop_window1_FontPos[2]};
+    const VtxXY fontPos[3] = {Shop_window1_FontPos[0], Shop_window1_FontPos[1], Shop_window1_FontPos[2]};
 
     for (u16 i = 0; i < 3; i++) {
         SysFont_SetPos(&window->fonts[i], fontPos[i].x, fontPos[i].y);

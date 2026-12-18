@@ -62,8 +62,7 @@ static const SpriteAnimation Fld_MapJumpArrow_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0C00,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_MapJumpArrow_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -88,8 +87,8 @@ static void Fld_MapJumpArrow_Load(Sprite* sprite, MapJumpData* data) {
     SpriteAnimation anim = Fld_MapJumpArrow_Anim;
 
     anim.dataType = data->hdr.dataType;
-    anim.posX     = (data->pos.x - data->hdr.origin->x) >> 12;
-    anim.posY     = (data->pos.y - data->hdr.origin->y) >> 12;
+    anim.pos.x    = (data->pos.x - data->hdr.origin->x) >> 12;
+    anim.pos.y    = (data->pos.y - data->hdr.origin->y) >> 12;
     if (data->hdr.tmpl.unk_0A == 2) {
         anim.animIndex = 2;
     } else if (data->hdr.tmpl.unk_0A == 6) {

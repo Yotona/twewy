@@ -35,8 +35,7 @@ static const SpriteAnimation Fld_Watch_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0C00,
-    .posX              = 0xC0,
-    .posY              = 0,
+    .pos               = {0xC0, 0},
     .frameInfoCallback = Fld_Watch_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -60,7 +59,7 @@ static SpriteFrameInfo* Fld_Watch_GetFrameInfo(Sprite* sprite, s32 arg1, s32 arg
 static void Fld_Watch_LoadSprite(Sprite* sprite, s32 arg1, s16 arg2, s16 arg3) {
     SpriteAnimation anim = Fld_Watch_Anim;
 
-    anim.posX      = arg2;
+    anim.pos.x     = arg2;
     anim.animIndex = arg3;
     anim.dataType  = (u16)arg1;
     _Sprite_Load(sprite, &anim);

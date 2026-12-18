@@ -70,12 +70,6 @@ typedef s32 GXTexSizeS;
 typedef s32 GXTexSizeT;
 typedef u32 GXSt;
 
-inline GXSt GX_ST(GXTexSizeS sizeS, GXTexSizeT sizeT) {
-    u16 t = sizeT << 8 >> 16;
-    u16 s = sizeS << 8 >> 16;
-    return s | (t << 16);
-}
-
 typedef u32 GXTexPlttColor0;
 
 void G3X_Init(void);

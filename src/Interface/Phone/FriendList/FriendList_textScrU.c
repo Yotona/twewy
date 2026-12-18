@@ -305,7 +305,7 @@ static void FriendList_textScrU_InitFonts(FriendList_textScrU* textScrU) {
 #ifdef REGION_USA
 static void FriendList_textScrU_DrawCard(FriendList_textScrU* textScrU) {
     FriendListObject* friendList    = textScrU->friendList;
-    Point             positions[22] = {
+    VtxXY             positions[22] = {
         {         133,  3},
         {           8, 15},
         {          96, 15},
@@ -511,7 +511,7 @@ static void FriendList_textScrU_DrawCard(FriendList_textScrU* textScrU) {
 #else
 static void FriendList_textScrU_DrawCard(FriendList_textScrU* textScrU) {
     FriendListObject* friendList    = textScrU->friendList;
-    Point             positions[22] = {
+    VtxXY             positions[22] = {
         {         133,  3},
         {           8, 15},
         {          96, 15},
@@ -681,7 +681,7 @@ static void FriendList_textScrU_DrawHelp(FriendList_textScrU* textScrU) {
 #else
     SysCode text[30];
 #endif
-    Point positions[3] = {
+    VtxXY positions[3] = {
         {24, 11},
         {24, 10},
         {14, 27},

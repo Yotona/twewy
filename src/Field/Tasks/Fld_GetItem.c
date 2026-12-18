@@ -46,8 +46,7 @@ static const SpriteAnimation Fld_GetItem_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 3,
-    .posX              = 0x80,
-    .posY              = 0x51,
+    .pos               = {0x80, 0x51},
     .frameInfoCallback = Fld_GetItem_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -201,8 +200,8 @@ static void Fld_GetItem_Load(Sprite* sprite, Fld_GetItem_Args* args, void* arg2)
 
     s16 temp_r4_3 = Fld_GetItem_GetIconIndex(args->unk_4, &temp);
     if (temp != 0) {
-        anim.posX -= 4;
-        anim.posY -= 4;
+        anim.pos.x -= 4;
+        anim.pos.y -= 4;
     }
     _Sprite_Load(sprite, &anim);
     Fld_GetItem_LoadIcon(sprite, args, (u16)temp_r4_3, temp);

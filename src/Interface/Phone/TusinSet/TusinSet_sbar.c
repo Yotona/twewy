@@ -30,8 +30,7 @@ static const SpriteAnimation TusinSet_sbar_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xc00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_sbar_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -55,19 +54,15 @@ static const SpriteAnimation TusinSet_sbar_Anim = {
 #endif
 
 #ifdef REGION_USA
-// Nonmatching: the tab reload and the shift are scheduled differently
 static u16 TusinSet_sbar_PosYToScroll(TusinSetObject* tusinSet, u16 posY) {
-    u32 tmp;
-    u16 row;
-
     if (posY < 107) {
         posY = 107;
     }
 
-    tmp = FX_Divide((posY - 107) << 12, 0x24000 / (tusinSet->scrollBarRange[tusinSet->tab] + 1)) * 0x10;
-    row = (u32)tmp >> 16;
-    if (tusinSet->maxScrollRow[tusinSet->tab] < row) {
-        row = tusinSet->maxScrollRow[tusinSet->tab];
+    u16 row    = F2I(FX_Divide(I2F(posY - 107), 0x24000 / (tusinSet->scrollBarRange[tusinSet->tab] + 1)));
+    u16 maxRow = tusinSet->maxScrollRow[tusinSet->tab];
+    if (maxRow < row) {
+        row = maxRow;
     }
     return row * 8;
 }
@@ -116,18 +111,18 @@ static void TusinSet_sbar_Load(Sprite* sprites, TusinSet_sbar_Args* args) {
     anim.dataType = args->dataType;
 
     anim.animIndex = 19;
-    anim.posX      = 248;
-    anim.posY      = 107;
+    anim.pos.x     = 248;
+    anim.pos.y     = 107;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 17;
-    anim.posX      = 248;
-    anim.posY      = 88;
+    anim.pos.x     = 248;
+    anim.pos.y     = 88;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 18;
-    anim.posX      = 248;
-    anim.posY      = 150;
+    anim.pos.x     = 248;
+    anim.pos.y     = 150;
     _Sprite_Load(&sprites[2], &anim);
 }
 

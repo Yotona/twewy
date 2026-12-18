@@ -1,7 +1,7 @@
+#include "Engine/Text/BgText.h"
 #include "Display.h"
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/PaletteMgr.h"
-#include "Engine/Text/BgTextLayer.h"
 #include "Engine/Text/Text.h"
 #include <nitro/gx.h>
 #include <nitro/gx/gx_bg.h>
@@ -20,6 +20,9 @@ void* G2_GetBG1ScrPtr(void);
 void* G2S_GetBG0ScrPtr(void);
 void* func_02036710(void);
 void* func_02036808(void);
+
+s32  BgText_Init(BgText* bgText, UnkStruct_usedby_02025b68* args);
+void BgText_Free(BgText* bgText);
 
 static const TextFontFile sFontFunakosi = {0x80000002, "Static/Font_Funakosi.bin"};
 

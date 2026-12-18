@@ -27,8 +27,7 @@ static const SpriteAnimation MenuBadge_tab_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = -0xD,
-    .posY              = 0xC,
+    .pos               = {-0xD, 0xC},
     .frameInfoCallback = MenuBadge_tab_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -55,18 +54,18 @@ static void MenuBadge_tab_Load(Sprite* sprites, MenuBadge_tab_Args* args) {
     anim.dataType = args->dataType;
 
     anim.animIndex = 0x22;
-    anim.posX      = 0x5F;
-    anim.posY      = 6;
+    anim.pos.x     = 0x5F;
+    anim.pos.y     = 6;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 0x25;
-    anim.posX      = 0x80;
-    anim.posY      = 6;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 6;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 0x27;
-    anim.posX      = 0xA1;
-    anim.posY      = 6;
+    anim.pos.x     = 0xA1;
+    anim.pos.y     = 6;
     _Sprite_Load(&sprites[2], &anim);
 }
 

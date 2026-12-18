@@ -29,12 +29,11 @@ static const SpriteAnimation MenuEquip_sbar_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_sbar_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -47,18 +46,17 @@ static const SpriteAnimation MenuEquip_sbar_Anim = {
     .animIndex         = 1,
 };
 
-// Nonmatching: min() select direction and register allocation
+#ifdef REGION_USA
 static u16 MenuEquip_sbar_PosYToScroll(MenuEquipObject* owner, u16 posY) {
-    u32 row;
-    s32 scaledRow;
-
     if (posY < 0x8B) {
         posY = 0x8B;
     }
 
-    scaledRow = FX_Divide((posY - 0x8B) << 12, 0x25000 / (owner->scrollBarRange[owner->currentTab] + 1)) * 16;
-    row       = (owner->maxScrollRow[owner->currentTab] < (u32)scaledRow >> 16) ? owner->maxScrollRow[owner->currentTab]
-                                                                                : (u32)scaledRow >> 16;
+    u16 row    = F2I(FX_Divide(I2F(posY - 0x8B), 0x25000 / (owner->scrollBarRange[owner->currentTab] + 1)));
+    u16 maxRow = owner->maxScrollRow[owner->currentTab];
+    if (maxRow < row) {
+        row = maxRow;
+    }
     return row * 8;
 }
 
@@ -71,6 +69,30 @@ static u16 MenuEquip_sbar_ScrollToPosY(MenuEquipObject* owner, u16 scroll) {
     return posY;
 }
 
+#else
+static u16 MenuEquip_sbar_PosYToScroll(u16 posY) {
+    u16 row;
+
+    if (posY < 0x8B) {
+        posY = 0x8B;
+    }
+    row = (u16)(posY - 0x8B) * 57 / 0x25;
+    if (row > 57) {
+        row = 57;
+    }
+    return row * 8;
+}
+
+static u16 MenuEquip_sbar_ScrollToPosY(u16 scroll) {
+    u16 posY = (u16)(scroll / 8) * 0x25 / 57 + 0x8B;
+
+    if (posY > 0xB0) {
+        posY = 0xB0;
+    }
+    return posY;
+}
+
+#endif
 static SpriteFrameInfo* MenuEquip_sbar_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
     Sprite_FrameInfoCallback(sprite, mode);
 }
@@ -81,18 +103,18 @@ static void MenuEquip_sbar_Load(Sprite* sprites, MenuEquip_sbar_Args* args) {
     anim.dataType = args->dataType;
 
     anim.animIndex = 0x13;
-    anim.posX      = 0xF8;
-    anim.posY      = 0x8B;
+    anim.pos.x     = 0xF8;
+    anim.pos.y     = 0x8B;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 0x11;
-    anim.posX      = 0xF8;
-    anim.posY      = 0x78;
+    anim.pos.x     = 0xF8;
+    anim.pos.y     = 0x78;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 0x12;
-    anim.posX      = 0xF8;
-    anim.posY      = 0xB7;
+    anim.pos.x     = 0xF8;
+    anim.pos.y     = 0xB7;
     _Sprite_Load(&sprites[2], &anim);
 }
 
@@ -119,16 +141,26 @@ static s32 MenuEquip_sbar_Update(TaskPool* pool, Task* task, void* args) {
     if (owner->dirtyFlags & 1) {
         return 1;
     }
+#ifdef REGION_USA
     if (owner->fitsOnePage[owner->currentTab] == 1) {
         return 1;
     }
+#endif
 
     if (owner->dirtyFlags & 4) {
         TouchInput_GetCoord(&coord);
+#ifdef REGION_USA
         owner->listScroll = MenuEquip_sbar_PosYToScroll(owner, coord.y + 7);
+#else
+        owner->listScroll = MenuEquip_sbar_PosYToScroll(coord.y + 7);
+#endif
         owner->dirtyFlags &= ~4;
         owner->dirtyFlags |= 8;
+#ifdef REGION_USA
         sbar->sprites[0].posY = MenuEquip_sbar_ScrollToPosY(owner, owner->listScroll);
+#else
+        sbar->sprites[0].posY = MenuEquip_sbar_ScrollToPosY(owner->listScroll);
+#endif
     }
 
     if (owner->dirtyFlags & 8) {
@@ -150,7 +182,11 @@ static s32 MenuEquip_sbar_Update(TaskPool* pool, Task* task, void* args) {
             sbar->sprites[0].posY = 0xB0;
         }
 
+#ifdef REGION_USA
         owner->listScroll = MenuEquip_sbar_PosYToScroll(owner, sbar->sprites[0].posY);
+#else
+        owner->listScroll = MenuEquip_sbar_PosYToScroll(sbar->sprites[0].posY);
+#endif
         if (TouchInput_WasTouchReleased()) {
             owner->dirtyFlags &= ~8;
         }
@@ -186,7 +222,11 @@ static s32 MenuEquip_sbar_Update(TaskPool* pool, Task* task, void* args) {
                         }
                     }
                 } else if (arrow == 1) {
+#ifdef REGION_USA
                     if (owner->listScroll <= owner->maxScrollRow[owner->currentTab] * 8 - 8) {
+#else
+                    if (owner->listScroll <= 57 * 8 - 8) {
+#endif
                         owner->listScroll += 8;
                         if (owner->cursorSlot >= 18 && owner->cursorSlot < 26) {
                             owner->cursorSlot -= 8;
@@ -195,7 +235,11 @@ static s32 MenuEquip_sbar_Update(TaskPool* pool, Task* task, void* args) {
                 }
             }
         }
+#ifdef REGION_USA
         sbar->sprites[0].posY = MenuEquip_sbar_ScrollToPosY(owner, owner->listScroll);
+#else
+        sbar->sprites[0].posY = MenuEquip_sbar_ScrollToPosY(owner->listScroll);
+#endif
     }
 
     if (sbar->lastScroll != owner->listScroll) {
@@ -209,6 +253,7 @@ static s32 MenuEquip_sbar_Update(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
+#ifdef REGION_USA
 static s32 MenuEquip_sbar_Render(TaskPool* pool, Task* task, void* args) {
     MenuEquip_sbar*  sbar  = task->data;
     MenuEquipObject* owner = sbar->owner;
@@ -220,6 +265,16 @@ static s32 MenuEquip_sbar_Render(TaskPool* pool, Task* task, void* args) {
     }
     return 1;
 }
+#else
+static s32 MenuEquip_sbar_Render(TaskPool* pool, Task* task, void* args) {
+    MenuEquip_sbar* sbar = task->data;
+
+    for (s32 i = 0; i < 3; i++) {
+        Sprite_RenderFrame(&sbar->sprites[i]);
+    }
+    return 1;
+}
+#endif
 
 static s32 MenuEquip_sbar_Destroy(TaskPool* pool, Task* task, void* args) {
     MenuEquip_sbar* sbar = task->data;

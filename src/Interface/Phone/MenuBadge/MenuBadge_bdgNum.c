@@ -18,7 +18,10 @@ typedef struct {
 static SpriteFrameInfo* MenuBadge_bdgNum_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
 static s32              MenuBadge_bdgNum_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-static const Point data_ov043_020c8900 = {1, 1};
+static const struct BadgeCountDigits {
+    u16 tens;
+    u16 ones;
+} data_ov043_020c8900 = {1, 1};
 
 static const TaskHandle Tsk_MenuBadge_bdgNum = {"Tsk_MenuBadge_bdgNum", MenuBadge_bdgNum_RunTask, sizeof(MenuBadge_bdgNum)};
 
@@ -31,8 +34,7 @@ static const SpriteAnimation MenuBadge_bdgNum_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_bdgNum_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,13 +55,12 @@ static SpriteFrameInfo* MenuBadge_bdgNum_GetFrameInfo(Sprite* sprite, s32 arg, s
     Sprite_FrameInfoCallbackSorted(sprite, mode, 0x3A2000);
 }
 
-// Nonmatching
+// Nonmatching: scheduling of the badge frame sprite fields
 static void MenuBadge_bdgNum_Load(MenuBadge_bdgNum* bdgNum, Sprite* sprites, MenuBadge_bdgNum_Args* args) {
     SpriteAnimation anim = MenuBadge_bdgNum_Anim;
 
-    s32 xOffset = 0;
-    u16 ones    = data_ov043_020c8900.x;
-    u16 tens    = data_ov043_020c8900.y;
+    struct BadgeCountDigits digits  = data_ov043_020c8900;
+    s32                     xOffset = 0;
 
     anim.dataType = args->dataType;
 
@@ -68,61 +69,60 @@ static void MenuBadge_bdgNum_Load(MenuBadge_bdgNum* bdgNum, Sprite* sprites, Men
         bdgNum->visible[1] = FALSE;
         bdgNum->visible[2] = FALSE;
     } else {
-        if (args->count < 10) {
-            ones = 0;
-            tens = args->count;
+        u16 count = args->count;
+
+        if (count < 10) {
+            digits.tens = count;
+            digits.ones = 0;
 
             bdgNum->visible[0] = TRUE;
             bdgNum->visible[1] = TRUE;
             bdgNum->visible[2] = FALSE;
         } else {
-            ones = args->count - (tens * 10);
-            tens = args->count / 10;
+            digits.tens = count / 10;
+            digits.ones = count % 10;
+            xOffset     = -2;
 
             bdgNum->visible[0] = TRUE;
             bdgNum->visible[1] = TRUE;
             bdgNum->visible[2] = TRUE;
-            xOffset            = -2;
         }
     }
 
-    anim.bits_0_1 = 2;
-    anim.unk_26   = 5;
-    anim.bits_7_9 = 6;
-    anim.binIden  = &MenuBadge_BinIdentifiers[2];
-    anim.unk_22   = 2;
-    anim.unk_1C   = 4;
-    anim.unk_20   = 0xD;
-    anim.unk_28   = 6;
-
+    anim.bits_0_1  = 2;
+    anim.bits_7_9  = 6;
+    anim.binIden   = &MenuBadge_BinIdentifiers[2];
+    anim.unk_22    = 2;
+    anim.unk_1C    = 4;
+    anim.unk_20    = 13;
+    anim.unk_26    = 5;
+    anim.unk_28    = 6;
     anim.animIndex = 24;
-    anim.posX      = MenuBadge_SlotPositions[args->slot].x + xOffset;
-    anim.posY      = MenuBadge_SlotPositions[args->slot].y + 19;
+    anim.pos.x     = MenuBadge_SlotPositions[args->slot].x + xOffset;
+    anim.pos.y     = MenuBadge_SlotPositions[args->slot].y + 19;
     _Sprite_Load(&sprites[0], &anim);
 
-    anim.animIndex = tens + 25;
-    anim.posX      = MenuBadge_SlotPositions[args->slot].x + xOffset;
-    anim.posY      = MenuBadge_SlotPositions[args->slot].y + 19;
+    anim.animIndex = digits.tens + 25;
+    anim.pos.x     = MenuBadge_SlotPositions[args->slot].x + xOffset;
+    anim.pos.y     = MenuBadge_SlotPositions[args->slot].y + 19;
     _Sprite_Load(&sprites[1], &anim);
 
-    anim.animIndex = ones + 25;
-    anim.posX      = MenuBadge_SlotPositions[args->slot].x + 4 + xOffset;
-    anim.posY      = MenuBadge_SlotPositions[args->slot].y + 19;
+    anim.animIndex = digits.ones + 25;
+    anim.pos.x     = MenuBadge_SlotPositions[args->slot].x + 4 + xOffset;
+    anim.pos.y     = MenuBadge_SlotPositions[args->slot].y + 19;
     _Sprite_Load(&sprites[2], &anim);
 
-    anim.binIden  = &MenuBadge_BinIdentifiers[2];
-    anim.bits_0_1 = 0;
-    anim.bits_7_9 = 5;
-    anim.unk_1C   = 1;
-    anim.unk_26   = 2;
-    anim.unk_20   = 13;
-    anim.unk_22   = 2;
-    anim.unk_28   = 3;
-
+    anim.bits_0_1  = 0;
+    anim.bits_7_9  = 5;
+    anim.binIden   = &MenuBadge_BinIdentifiers[2];
+    anim.unk_22    = 2;
+    anim.unk_1C    = 1;
+    anim.unk_20    = 13;
+    anim.unk_26    = 2;
+    anim.unk_28    = 3;
     anim.animIndex = 3;
-    anim.posX      = MenuBadge_SlotPositions[args->slot].x;
-    anim.posY      = MenuBadge_SlotPositions[args->slot].y + 0x13;
-
+    anim.pos.x     = MenuBadge_SlotPositions[args->slot].x;
+    anim.pos.y     = MenuBadge_SlotPositions[args->slot].y + 19;
     _Sprite_Load(&bdgNum->sprites[3], &anim);
 }
 

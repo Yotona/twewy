@@ -29,8 +29,7 @@ static const SpriteAnimation Shop_itemTotal_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_itemTotal_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -58,15 +57,15 @@ static void Shop_itemTotal_Load(Shop_itemTotal* itemTotal, Sprite* sprites, Shop
     anim.bits_7_9 = 5;
 
     if (args->itemID == 0xFFFF) {
-        anim.posX             = 0;
-        anim.posY             = 0;
+        anim.pos.x            = 0;
+        anim.pos.y            = 0;
         itemTotal->visible[0] = FALSE;
         itemTotal->visible[1] = FALSE;
         _Sprite_Load(&sprites[0], &anim);
         _Sprite_Load(&sprites[1], &anim);
     } else {
-        anim.posX = 0xEB;
-        anim.posY = 0x54;
+        anim.pos.x = 0xEB;
+        anim.pos.y = 0x54;
 
         if (args->category == 0) {
             itemTotal->visible[0] = TRUE;

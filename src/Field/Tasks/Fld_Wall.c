@@ -45,8 +45,7 @@ static const SpriteAnimation Fld_Wall_Anim = {
     .bits_12_13        = 0,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0000,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_Wall_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -192,8 +191,8 @@ static void Fld_Wall_Load(Ov030WallSprite* arg0, Sprite* sprite, Ov030WallConfig
     SpriteAnimation anim = Fld_Wall_Anim;
 
     anim.dataType  = arg2->dataType;
-    anim.posX      = (arg0->x - arg0->origin->x) >> 0xC;
-    anim.posY      = (arg0->y - arg0->origin->y) >> 0xC;
+    anim.pos.x     = (arg0->x - arg0->origin->x) >> 0xC;
+    anim.pos.y     = (arg0->y - arg0->origin->y) >> 0xC;
     anim.animIndex = Fld_Wall_GetFacing(arg0->dir) + 1;
     anim.owner     = arg0;
     _Sprite_Load(sprite, &anim);

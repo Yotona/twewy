@@ -1,3 +1,18 @@
+#ifdef REGION_USA
+    #define MENUTOP_OVL_SELF       43
+    #define MENUTOP_OVL_MENU       OVERLAY_43_ID
+    #define MENUTOP_OVL_FRIENDLIST OVERLAY_45_ID
+#else
+    #define MENUTOP_OVL_SELF       42
+    #define MENUTOP_OVL_MENU       OVERLAY_42_ID
+    #define MENUTOP_OVL_FRIENDLIST OVERLAY_44_ID
+
+    #define data_0206aa78 data_0206b2d8
+    #define data_0206aa7c data_0206b2dc
+    #define func_0202366c func_020235c4
+    #define func_0202b878 func_0202b820
+#endif
+
 #include "Interface/Phone/Top.h"
 #include "Display.h"
 #include "Engine/Core/HBlank.h"
@@ -44,7 +59,9 @@ typedef struct {
     /* 0x21674 */ s32           unk_21674;
     /* 0x21678 */ s32           taskId_TextScr;
     /* 0x2167C */ s32           taskId_HelpCur;
-    /* 0x21680 */ s32           taskId_Pointer;
+#ifdef REGION_USA
+    /* 0x21680 */ s32 taskId_Pointer;
+#endif
     /* 0x21684 */ s32           taskId_NameU;
     /* 0x21688 */ s32           taskId_RankNumU[4];
     /* 0x21698 */ s32           taskId_MapTipU[21]; // 23 are created; the last two land in taskId_MapTipBrdU[0..1]
@@ -86,7 +103,7 @@ void MenuTop_Destroy(MenuTopState* state);
 void MenuTop_RegisterVBlank(void);
 void MenuTop_DeregisterVBlank(void);
 
-static const char* data_ov043_020cb5f4 = "Seq_MenuTop()";
+static const char* MenuTop_SequenceName = "Seq_MenuTop()";
 
 static const OverlayProcess OvlProc_MenuTop = {
     .init = (OverlayCB)MenuTop_Init,
@@ -95,7 +112,7 @@ static const OverlayProcess OvlProc_MenuTop = {
 };
 
 // Map position of each area, indexed by MenuTopObject.currentArea. Areas 22-34 and 35+ share the last two.
-const Point MenuTop_AreaMapPos[23] = {
+const VtxXY MenuTop_AreaMapPos[23] = {
     {0xD7, 0x78},
     {0xC4, 0x76},
     {0xD2, 0x6D},
@@ -122,20 +139,20 @@ const Point MenuTop_AreaMapPos[23] = {
 };
 
 const BinIdentifier MenuTop_BinIdentifiers[14] = {
-    [1] = {0x2B,      "Apl_Tak/Grp_Menu_BGD.bin"},
-      [6] = {0x2B,      "Apl_Tak/Grp_Menu_BGU.bin"},
-    [12] = {0x2B,      "Apl_Tak/Grp_MenuIcon.bin"},
-      [11] = {0x2B,      "Apl_Tak/Grp_MenuLuck.bin"},
-    [13] = {0x2B,     "Apl_Tak/Grp_BrandLogo.bin"},
-      [9] = {0x2B,  "Apl_Tak/Grp_Menu_fontSCR.bin"},
-    [10] = {0x2B,  "Apl_Tak/Grp_Menu_fontSCR.bin"},
-      [4] = {0x2B, "Apl_Tak/Grp_MenuTop_OBD02.bin"},
-    [5] = {0x2B, "Apl_Tak/Grp_MenuTop_BGU00.bin"},
-      [2] = {0x2B, "Apl_Tak/Grp_MenuTop_OBD00.bin"},
-    [3] = {0x2B, "Apl_Tak/Grp_MenuTop_OBD01.bin"},
-      [7] = {0x2B, "Apl_Tak/Grp_MenuTop_OBU00.bin"},
-    [8] = {0x2B, "Apl_Tak/Grp_MenuTop_OBU01.bin"},
-      [0] = {0x2B, "Apl_Tak/Grp_MenuTop_BGD00.bin"},
+    [1] = {MENUTOP_OVL_SELF,      "Apl_Tak/Grp_Menu_BGD.bin"},
+      [6] = {MENUTOP_OVL_SELF,      "Apl_Tak/Grp_Menu_BGU.bin"},
+    [12] = {MENUTOP_OVL_SELF,      "Apl_Tak/Grp_MenuIcon.bin"},
+      [11] = {MENUTOP_OVL_SELF,      "Apl_Tak/Grp_MenuLuck.bin"},
+    [13] = {MENUTOP_OVL_SELF,     "Apl_Tak/Grp_BrandLogo.bin"},
+      [9] = {MENUTOP_OVL_SELF,  "Apl_Tak/Grp_Menu_fontSCR.bin"},
+    [10] = {MENUTOP_OVL_SELF,  "Apl_Tak/Grp_Menu_fontSCR.bin"},
+      [4] = {MENUTOP_OVL_SELF, "Apl_Tak/Grp_MenuTop_OBD02.bin"},
+    [5] = {MENUTOP_OVL_SELF, "Apl_Tak/Grp_MenuTop_BGU00.bin"},
+      [2] = {MENUTOP_OVL_SELF, "Apl_Tak/Grp_MenuTop_OBD00.bin"},
+    [3] = {MENUTOP_OVL_SELF, "Apl_Tak/Grp_MenuTop_OBD01.bin"},
+      [7] = {MENUTOP_OVL_SELF, "Apl_Tak/Grp_MenuTop_OBU00.bin"},
+    [8] = {MENUTOP_OVL_SELF, "Apl_Tak/Grp_MenuTop_OBU01.bin"},
+      [0] = {MENUTOP_OVL_SELF, "Apl_Tak/Grp_MenuTop_BGD00.bin"},
 };
 
 void MenuTop_InitState(MenuTopState* state) {
@@ -164,12 +181,14 @@ void MenuTop_InitState(MenuTopState* state) {
 
 void MenuTop_CreateTasks(MenuTopState* state) {
     MenuTopObject* topMenu = &state->topMenu;
-    u16            area;
     u16            iconCount;
+    u16            area;
 
     EasyTask_CreateTask(&state->base.taskPool, &Task_EasyFade, NULL, 0, NULL, NULL);
     EasyFade_FadeBothDisplays(FADER_SMOOTH, -0x10, 0x1000);
-    state->taskId_Pointer  = MenuTop_pointer_CreateTask(&state->base.taskPool, state->base.dataType, topMenu);
+#ifdef REGION_USA
+    state->taskId_Pointer = MenuTop_pointer_CreateTask(&state->base.taskPool, state->base.dataType, topMenu);
+#endif
     state->taskId_LuckNum  = MenuTop_luckNum_CreateTask(&state->base.taskPool, state->base.dataType, topMenu);
     state->taskId_LuckStar = MenuTop_luckStar_CreateTask(&state->base.taskPool, state->base.dataType, topMenu);
     state->taskId_LvGauge  = MenuTop_lvGauge_CreateTask(&state->base.taskPool, state->base.dataType, topMenu);
@@ -314,13 +333,17 @@ void MenuTop_StageMain(MenuTopState* state) {
                     DebugOvlDisp_Pop();
                 }
             }
-        } else if (InputStatus.buttonState.pressedButtons & 8) {
+        }
+#ifdef REGION_USA
+        else if (InputStatus.buttonState.pressedButtons & 8)
+        {
             SndMgr_StartPlayingSE(SEIDX_MENU_MSYSTEM_RETURN);
             SndMgr_StartPlayingSE(SEIDX_MENU_MEXIT);
             topMenu->flags |= 0x1000;
             topMenu->selectedEntry = 9;
             DebugOvlDisp_Pop();
         }
+#endif
     }
 
     if (topMenu->blinkTimer > 0) {
@@ -369,7 +392,12 @@ void MenuTop_StageHelp(MenuTopState* state) {
             }
         }
     }
+#ifdef REGION_USA
     if (Inventory_IsHelpSeen(0) == 0) {
+#else
+    // JP marks the help as read only once its last page has been reached.
+    if (Inventory_IsHelpSeen(0) == 0 && topMenu->helpPage == 6) {
+#endif
         Inventory_SetHelpSeen(0);
     }
 }
@@ -400,7 +428,7 @@ void MenuTop_StageFadeOut(MenuTopState* state) {
 
 void MenuTop_Init(MenuTopState* state) {
     if (state == NULL) {
-        const char* sequence = data_ov043_020cb5f4;
+        const char* sequence = MenuTop_SequenceName;
         state                = Mem_AllocHeapTail(&gDebugHeap, sizeof(MenuTopState));
         Mem_SetSequence(&gDebugHeap, state, sequence);
         MainOvlDisp_SetCbArg(state);
@@ -457,7 +485,7 @@ void MenuTop_Update(MenuTopState* state) {
     switch (topMenu->selectedEntry) {
         case 0: {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_45_ID, ProcessOverlay_FriendList, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&MENUTOP_OVL_FRIENDLIST, ProcessOverlay_FriendList, NULL, PROCESS_STAGE_INIT);
         } break;
         case 1: {
             OverlayTag tag;
@@ -465,15 +493,15 @@ void MenuTop_Update(MenuTopState* state) {
         } break;
         case 2: {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_43_ID, ProcessOverlay_MenuEquip, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&MENUTOP_OVL_MENU, ProcessOverlay_MenuEquip, NULL, PROCESS_STAGE_INIT);
         } break;
         case 3: {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_43_ID, ProcessOverlay_MenuBadge, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&MENUTOP_OVL_MENU, ProcessOverlay_MenuBadge, NULL, PROCESS_STAGE_INIT);
         } break;
         case 4: {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_43_ID, ProcessOverlay_MenuScena, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&MENUTOP_OVL_MENU, ProcessOverlay_MenuScena, NULL, PROCESS_STAGE_INIT);
         } break;
         case 5: {
             OverlayTag tag;
@@ -482,11 +510,11 @@ void MenuTop_Update(MenuTopState* state) {
         } break;
         case 6: {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_45_ID, ProcessOverlay_TusinSet, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&MENUTOP_OVL_FRIENDLIST, ProcessOverlay_TusinSet, NULL, PROCESS_STAGE_INIT);
         } break;
         case 7: {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_43_ID, ProcessOverlay_Save, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&MENUTOP_OVL_MENU, ProcessOverlay_Save, NULL, PROCESS_STAGE_INIT);
         } break;
         case 9: {
             OverlayTag tag;

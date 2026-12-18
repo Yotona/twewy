@@ -70,8 +70,7 @@ static const SpriteAnimation OtosuGame_hammer_AnimSpriteA = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_hammer_GetFrameInfoSpriteA,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -97,8 +96,7 @@ static const SpriteAnimation OtosuGame_hammer_AnimSpriteB = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_hammer_GetFrameInfoSpriteB,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -253,8 +251,8 @@ static void OtosuGame_hammer_LoadSpriteA(OtosuGame_hammer* self, Sprite* sprite,
 
     anim.owner    = self;
     anim.dataType = (u16)args->dataType;
-    anim.posX     = self->posA.x >> 12;
-    anim.posY     = self->posA.y >> 12;
+    anim.pos.x    = self->posA.x >> 12;
+    anim.pos.y    = self->posA.y >> 12;
     _Sprite_Load(sprite, &anim);
 }
 
@@ -263,8 +261,8 @@ static void OtosuGame_hammer_LoadSpriteB(OtosuGame_hammer* self, Sprite* sprite,
 
     anim.owner    = self;
     anim.dataType = (u16)args->dataType;
-    anim.posX     = self->posB.x >> 12;
-    anim.posY     = self->posB.y >> 12;
+    anim.pos.x    = self->posB.x >> 12;
+    anim.pos.y    = self->posB.y >> 12;
     _Sprite_Load(sprite, &anim);
 }
 

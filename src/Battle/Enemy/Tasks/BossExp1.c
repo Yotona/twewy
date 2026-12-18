@@ -878,8 +878,8 @@ void BossExp1_SetAnimsFromEnemy(BattleEnemyActor* actor) {
     BattleSpriteAnimation copy;
 
     BtlEnmAi_FillSpriteAnim(actor, &anim);
-    anim.anim.posX                 = 128;
-    anim.anim.posY                 = actor->actor.height / 2 + 96;
+    anim.anim.pos.x                = 128;
+    anim.anim.pos.y                = actor->actor.height / 2 + 96;
     copy                           = anim;
     gBossExp1Launch.anims.slots[0] = copy;
     gBossExp1Launch.anims.slots[1] = copy;
@@ -887,8 +887,8 @@ void BossExp1_SetAnimsFromEnemy(BattleEnemyActor* actor) {
     gBossExp1Launch.anims.slots[3] = copy;
     if (partner) {
         BtlEnmAi_FillSpriteAnim(partner, &anim);
-        anim.anim.posX = 128;
-        anim.anim.posY = actor->actor.height / 2 + 96;
+        anim.anim.pos.x = 128;
+        anim.anim.pos.y = actor->actor.height / 2 + 96;
         if (BtlEnmMgr_IsSubScreen(&partner->sprite)) {
             copy                           = anim;
             gBossExp1Launch.anims.slots[2] = copy;

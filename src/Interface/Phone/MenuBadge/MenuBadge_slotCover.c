@@ -27,8 +27,7 @@ static const SpriteAnimation MenuBadge_slotCover_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_slotCover_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -55,8 +54,8 @@ static void MenuBadge_slotCover_Load(MenuBadge_slotCover* slotCover, Sprite* spr
     slotCover->visible = TRUE;
     anim.dataType      = args->dataType;
     anim.animIndex     = 0x39;
-    anim.posX          = MenuBadge_SlotPositions[args->slot].x;
-    anim.posY          = MenuBadge_SlotPositions[args->slot].y;
+    anim.pos.x         = MenuBadge_SlotPositions[args->slot].x;
+    anim.pos.y         = MenuBadge_SlotPositions[args->slot].y;
 
     _Sprite_Load(sprite, &anim);
 }

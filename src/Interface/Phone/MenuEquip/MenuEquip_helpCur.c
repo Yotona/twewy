@@ -27,12 +27,11 @@ static const SpriteAnimation MenuEquip_helpCur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_helpCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 7,
@@ -59,18 +58,18 @@ static void MenuEquip_helpCur_Load(MenuEquip_helpCur* helpCur, Sprite* sprites, 
     }
 
     anim.animIndex = 1;
-    anim.posX      = 0x30;
-    anim.posY      = 0x58;
+    anim.pos.x     = 0x30;
+    anim.pos.y     = 0x58;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 3;
-    anim.posX      = 0xD0;
-    anim.posY      = 0x58;
+    anim.pos.x     = 0xD0;
+    anim.pos.y     = 0x58;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 5;
-    anim.posX      = 0x80;
-    anim.posY      = 0x7D;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 0x7D;
     _Sprite_Load(&sprites[2], &anim);
 
     if (Inventory_IsHelpSeen(3) == 0) {
@@ -87,27 +86,21 @@ static s32 MenuEquip_helpCur_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: loop counter register allocation
 static s32 MenuEquip_helpCur_Update(TaskPool* pool, Task* task, void* args) {
     MenuEquip_helpCur* helpCur = task->data;
     MenuEquipObject*   owner   = helpCur->owner;
 
-    s32 idleFrame   = 1;
-    s32 activeFrame = 2;
-
     for (s32 i = 0; i < 3; i++) {
         if (owner->helpPressed[i] == 1) {
-            MenuEquip_SetSpriteFrameFromPack(&helpCur->sprites[i], activeFrame, 9, 8);
+            MenuEquip_SetSpriteFrameFromPack(&helpCur->sprites[i], 2 + i * 2, 9, 8);
             if (owner->pressTimer != 0) {
                 owner->pressTimer--;
             } else {
                 owner->helpPressed[i] = 0;
             }
         } else {
-            MenuEquip_SetSpriteFrameFromPack(&helpCur->sprites[i], idleFrame, 9, 8);
+            MenuEquip_SetSpriteFrameFromPack(&helpCur->sprites[i], 1 + i * 2, 9, 8);
         }
-        activeFrame += 2;
-        idleFrame += 2;
     }
 
     if (owner->helpPage == 0) {

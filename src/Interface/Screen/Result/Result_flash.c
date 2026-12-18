@@ -24,8 +24,7 @@ static const SpriteAnimation Result_flash_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_flash_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,8 +52,8 @@ static void Result_flash_Load(Result_flash* flash, Sprite* sprite, Result_flash_
 
     anim.dataType      = args->dataType;
     anim.bits_7_9      = 6;
-    anim.posX          = posX[args->index];
-    anim.posY          = 0xA5;
+    anim.pos.x         = posX[args->index];
+    anim.pos.y         = 0xA5;
     anim.animIndex     = 0x36;
     flash->visible     = TRUE;
     owner->flashLevel  = 1;

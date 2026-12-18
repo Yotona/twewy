@@ -26,8 +26,7 @@ static const SpriteAnimation Save_saveBtn_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Save_saveBtn_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,8 +52,8 @@ static void Save_saveBtn_Load(Save_saveBtn* saveBtn, Save_saveBtn_Args* args) {
 
     anim.dataType  = args->dataType;
     anim.animIndex = 15;
-    anim.posX      = 232;
-    anim.posY      = 175;
+    anim.pos.x     = 232;
+    anim.pos.y     = 175;
     _Sprite_Load(&saveBtn->sprite, &anim);
 }
 

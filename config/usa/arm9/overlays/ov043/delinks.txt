@@ -21,8 +21,10 @@ src/Interface/Debug/TakTest/TakTest_OBJ.c:
     .text       start:0x02082dfc end:0x02082fd0
     .rodata     start:0x020c78b0 end:0x020c7908
     .data       start:0x020cb5c4 end:0x020cb5f4
+    complete
 
 src/Interface/Phone/Top.c:
+    complete
     .text       start:0x02082fd0 end:0x020845e4
     .rodata     start:0x020c7908 end:0x020c79e0
     .data       start:0x020cb5f4 end:0x020cb794
@@ -33,6 +35,7 @@ src/Interface/Phone/TopData.c:
     .rodata     start:0x020c79e0 end:0x020c7aa8
 
 src/Interface/Phone/Top/MenuTop_select.c:
+    complete
     .text       start:0x020858a8 end:0x02085b78
     .rodata     start:0x020c7aa8 end:0x020c7b20
     .data       start:0x020cb794 end:0x020cb7a8
@@ -41,8 +44,10 @@ src/Interface/Phone/Top/MenuTop_icon.c:
     .text       start:0x02085b78 end:0x02085e94
     .rodata     start:0x020c7b20 end:0x020c7b6c
     .data       start:0x020cb7a8 end:0x020cb7bc
+    complete
 
 src/Interface/Phone/Top/MenuTop_lvGauge.c:
+    complete
     .text       start:0x02085e94 end:0x02086544
     .rodata     start:0x020c7b6c end:0x020c7bb4
     .data       start:0x020cb7bc end:0x020cb7d0
@@ -63,11 +68,13 @@ src/Interface/Phone/Top/MenuTop_nameD.c:
     .text       start:0x02086c7c end:0x02086f6c
     .rodata     start:0x020c7c44 end:0x020c7cbc
     .data       start:0x020cb7fc end:0x020cb810
+    complete
 
 src/Interface/Phone/Top/MenuTop_nameU.c:
     .text       start:0x02086f6c end:0x0208725c
     .rodata     start:0x020c7cbc end:0x020c7d24
     .data       start:0x020cb810 end:0x020cb824
+    complete
 
 src/Interface/Phone/Top/MenuTop_rankNumU.c:
     complete
@@ -115,6 +122,7 @@ src/Interface/Phone/Top/MenuTop_selDiff.c:
     .text       start:0x02088e04 end:0x02089374
     .rodata     start:0x020c7f5c end:0x020c7fac
     .data       start:0x020cb8c4 end:0x020cb8d8
+    complete
 
 src/Interface/Phone/Top/MenuTop_selPtrAI.c:
     complete
@@ -190,16 +198,19 @@ src/Interface/Phone/MenuBadge.c:
     .bss        start:0x020cd280 end:0x020cd284
 
 src/Interface/Phone/MenuBadgeData.c:
+    complete
     .text       start:0x0208f9d8 end:0x020923f0
     .rodata     start:0x020c83c4 end:0x020c86bc
     .data       start:0x020cbb6c end:0x020cbbe8
 
 src/Interface/Phone/MenuBadge/MenuBadge_icon.c:
+    complete
     .text       start:0x020923f0 end:0x02092728
     .rodata     start:0x020c86bc end:0x020c8704
     .data       start:0x020cbbe8 end:0x020cbbfc
 
 src/Interface/Phone/MenuBadge/MenuBadge_bdg.c:
+    complete
     .text       start:0x02092728 end:0x02092a18
     .rodata     start:0x020c8704 end:0x020c874c
     .data       start:0x020cbbfc end:0x020cbc10
@@ -220,6 +231,7 @@ src/Interface/Phone/MenuBadge/MenuBadge_bdgLV.c:
     .text       start:0x02092edc end:0x02093380
     .rodata     start:0x020c87dc end:0x020c8828
     .data       start:0x020cbc3c end:0x020cbc50
+    complete
 
 src/Interface/Phone/MenuBadge/MenuBadge_bdgBP.c:
     complete
@@ -260,6 +272,7 @@ src/Interface/Phone/MenuBadge/MenuBadge_sbar.c:
     .text       start:0x020947bc end:0x02094df4
     .rodata     start:0x020c89dc end:0x020c8a24
     .data       start:0x020cbcd8 end:0x020cbcec
+    complete
 
 src/Interface/Phone/MenuBadge/MenuBadge_tab.c:
     complete
@@ -280,16 +293,19 @@ src/Interface/Phone/MenuBadge/MenuBadge_tabDeck.c:
     .data       start:0x020cbd1c end:0x020cbd34
 
 src/Interface/Phone/MenuBadge/MenuBadge_numMoney.c:
+    complete
     .text       start:0x020957b8 end:0x02095d94
     .rodata     start:0x020c8b14 end:0x020c8b70
     .data       start:0x020cbd34 end:0x020cbd4c
 
 src/Interface/Phone/MenuBadge/MenuBadge_window0.c:
+    complete
     .text       start:0x02095d94 end:0x0209621c
     .rodata     start:0x020c8b70 end:0x020c8bb8
     .data       start:0x020cbd4c end:0x020cbd64
 
 src/Interface/Phone/MenuBadge/MenuBadge_window1.c:
+    complete
     .text       start:0x0209621c end:0x0209660c
     .rodata     start:0x020c8bb8 end:0x020c8c00
     .data       start:0x020cbd64 end:0x020cbd7c
@@ -313,11 +329,13 @@ src/Interface/Phone/MenuBadge/MenuBadge_slotCover.c:
     .data       start:0x020cbdac end:0x020cbdc4
 
 src/Interface/Phone/MenuBadge/MenuBadge_helpCur.c:
+    complete
     .text       start:0x020976b4 end:0x02097a88
     .rodata     start:0x020c8d2c end:0x020c8d74
     .data       start:0x020cbdc4 end:0x020cbddc
 
 src/Interface/Phone/MenuBadge/MenuBadge_stkmstIn.c:
+    complete
     .text       start:0x02097a88 end:0x02097dd4
     .rodata     start:0x020c8d74 end:0x020c8dbc
     .data       start:0x020cbddc end:0x020cbdf4
@@ -358,6 +376,7 @@ src/Interface/Phone/MenuBadge/MenuBadge_numBdgIdU.c:
     .data       start:0x020cbe64 end:0x020cbe7c
 
 src/Interface/Phone/MenuBadge/MenuBadge_bpGaugeU.c:
+    complete
     .text       start:0x0209a23c end:0x0209a740
     .rodata     start:0x020c8ffc end:0x020c9044
     .data       start:0x020cbe7c end:0x020cbe94
@@ -457,6 +476,7 @@ src/Interface/Phone/MenuEquipData.c:
     .data       start:0x020cc2d8 end:0x020cc338
 
 src/Interface/Phone/MenuEquip/MenuEquip_icon.c:
+    complete
     .text       start:0x020a4b00 end:0x020a4e14
     .rodata     start:0x020c9924 end:0x020c996c
     .data       start:0x020cc338 end:0x020cc34c
@@ -474,6 +494,7 @@ src/Interface/Phone/MenuEquip/MenuEquip_nameU.c:
     .data       start:0x020cc360 end:0x020cc374
 
 src/Interface/Phone/MenuEquip/MenuEquip_tab.c:
+    complete
     .text       start:0x020a54f0 end:0x020a57c0
     .rodata     start:0x020c9a74 end:0x020c9abc
     .data       start:0x020cc374 end:0x020cc388
@@ -491,11 +512,13 @@ src/Interface/Phone/MenuEquip/MenuEquip_partnerHide.c:
     .data       start:0x020cc3a0 end:0x020cc3bc
 
 src/Interface/Phone/MenuEquip/MenuEquip_numNek.c:
+    complete
     .text       start:0x020a5dec end:0x020a6a5c
     .rodata     start:0x020c9b4c end:0x020c9b94
     .data       start:0x020cc3bc end:0x020cc3d4
 
 src/Interface/Phone/MenuEquip/MenuEquip_numPtr.c:
+    complete
     .text       start:0x020a6a5c end:0x020a777c
     .rodata     start:0x020c9b94 end:0x020c9bdc
     .data       start:0x020cc3d4 end:0x020cc3ec
@@ -507,6 +530,7 @@ src/Interface/Phone/MenuEquip/MenuEquip_foodGauge.c:
     .data       start:0x020cc3ec end:0x020cc404
 
 src/Interface/Phone/MenuEquip/MenuEquip_item.c:
+    complete
     .text       start:0x020a7b94 end:0x020a7e3c
     .rodata     start:0x020c9c2c end:0x020c9c74
     .data       start:0x020cc404 end:0x020cc418
@@ -536,6 +560,7 @@ src/Interface/Phone/MenuEquip/MenuEquip_itemMask.c:
     .data       start:0x020cc460 end:0x020cc478
 
 src/Interface/Phone/MenuEquip/MenuEquip_sbar.c:
+    complete
     .text       start:0x020a8aa8 end:0x020a9134
     .rodata     start:0x020c9d98 end:0x020c9de0
     .data       start:0x020cc478 end:0x020cc48c
@@ -559,6 +584,7 @@ src/Interface/Phone/MenuEquip/MenuEquip_shadow.c:
     .data       start:0x020cc4b4 end:0x020cc4cc
 
 src/Interface/Phone/MenuEquip/MenuEquip_textScr.c:
+    complete
     .text       start:0x020a989c end:0x020a9cb0
     .rodata     start:0x020c9eb8 end:0x020c9ee4
     .data       start:0x020cc4cc end:0x020cc4e4
@@ -570,6 +596,7 @@ src/Interface/Phone/MenuEquip/MenuEquip_window.c:
     .data       start:0x020cc4e4 end:0x020cc4fc
 
 src/Interface/Phone/MenuEquip/MenuEquip_helpCur.c:
+    complete
     .text       start:0x020a9ed8 end:0x020aa2a8
     .rodata     start:0x020c9f2c end:0x020c9f74
     .data       start:0x020cc4fc end:0x020cc514
@@ -598,11 +625,13 @@ src/Interface/Phone/MenuEquip/MenuEquip_brdLogoU.c:
     .data       start:0x020cc55c end:0x020cc574
 
 src/Interface/Phone/MenuEquip/MenuEquip_itemU.c:
+    complete
     .text       start:0x020aba38 end:0x020abe24
     .rodata     start:0x020ca0ac end:0x020ca0f4
     .data       start:0x020cc574 end:0x020cc588
 
 src/Interface/Phone/MenuEquip/MenuEquip_numItemIdU.c:
+    complete
     .text       start:0x020abe24 end:0x020ac310
     .rodata     start:0x020ca0f4 end:0x020ca144
     .data       start:0x020cc588 end:0x020cc5a4
@@ -831,10 +860,15 @@ src/Interface/Screen/Shop/Shop_boardU.c:
     .data       start:0x020ccc38 end:0x020ccc48
 
 src/Interface/Screen/Depart.c:
-    .text       start:0x020bcdb0 end:0x020be368
-    .rodata     start:0x020cad64 end:0x020cadec
+    .text       start:0x020bcdb0 end:0x020bd8fc
+    .rodata     start:0x020cad64 end:0x020cade0
     .data       start:0x020ccc48 end:0x020cce04
     .bss        start:0x020cd28c end:0x020cd290
+
+src/Interface/Screen/DepartData.c:
+    complete
+    .text       start:0x020bd8fc end:0x020be368
+    .rodata     start:0x020cade0 end:0x020cadec
 
 src/Interface/Screen/Depart/Depart_exit.c:
     complete
@@ -843,16 +877,19 @@ src/Interface/Screen/Depart/Depart_exit.c:
     .data       start:0x020cce04 end:0x020cce14
 
 src/Interface/Screen/Depart/Depart_panel.c:
+    complete
     .text       start:0x020be59c end:0x020be7dc
     .rodata     start:0x020cae34 end:0x020cae7c
     .data       start:0x020cce14 end:0x020cce28
 
 src/Interface/Screen/Depart/Depart_board.c:
+    complete
     .text       start:0x020be7dc end:0x020beb44
     .rodata     start:0x020cae7c end:0x020caec4
     .data       start:0x020cce28 end:0x020cce3c
 
 src/Interface/Screen/Depart/Depart_textScr.c:
+    complete
     .text       start:0x020beb44 end:0x020bee2c
     .rodata     start:0x020caec4 end:0x020caee0
     .data       start:0x020cce3c end:0x020cce50
@@ -864,6 +901,7 @@ src/Interface/Screen/Depart/Depart_textScrU.c:
     .data       start:0x020cce50 end:0x020cce64
 
 src/Interface/Screen/Depart/Depart_cur.c:
+    complete
     .text       start:0x020bef90 end:0x020bf250
     .rodata     start:0x020caefc end:0x020caf44
     .data       start:0x020cce64 end:0x020cce74
@@ -958,7 +996,30 @@ src/Interface/Phone/Save/Save_helpCurU.c:
     .data       start:0x020cd150 end:0x020cd164
 
 src/Interface/Debug/NRep.c:
-    .text       start:0x020c61e4 end:0x020c7870
-    .rodata     start:0x020cb464 end:0x020cb56c
-    .data       start:0x020cd164 end:0x020cd280
-    .bss        start:0x020cd294 end:0x020cd2a0
+    .text       start:0x020c61e4 end:0x020c6b70
+    .rodata     start:0x020cb464 end:0x020cb4b0
+    .data       start:0x020cd164 end:0x020cd238
+    .bss        start:0x020cd294 end:0x020cd298
+
+src/Interface/Debug/NRepData.c:
+    complete
+    .text       start:0x020c6b70 end:0x020c70c8
+    .rodata     start:0x020cb4b0 end:0x020cb4bc
+
+src/Interface/Debug/NRep/Nrep_icon.c:
+    complete
+    .text       start:0x020c70c8 end:0x020c7420
+    .rodata     start:0x020cb4bc end:0x020cb504
+    .data       start:0x020cd238 end:0x020cd248
+
+src/Interface/Debug/NRep/Nrep_textScr.c:
+    complete
+    .text       start:0x020c7420 end:0x020c75fc
+    .rodata     start:0x020cb504 end:0x020cb524
+    .data       start:0x020cd248 end:0x020cd25c
+
+src/Interface/Debug/NRep/Nrep_bdg.c:
+    complete
+    .text       start:0x020c75fc end:0x020c7870
+    .rodata     start:0x020cb524 end:0x020cb56c
+    .data       start:0x020cd25c end:0x020cd26c

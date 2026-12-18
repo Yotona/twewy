@@ -57,8 +57,7 @@ static const SpriteAnimation Result_bdgU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_bdgU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -121,8 +120,8 @@ static void Result_bdgU_LoadIcon(Result_bdgU* bdgU, Sprite* sprites, Result_bdgU
     anim->unk_18    = 2;
     anim->unk_22    = 1;
     anim->animIndex = 1;
-    anim->posX      = bdgU->posX >> 12;
-    anim->posY      = bdgU->posY >> 12;
+    anim->pos.x     = bdgU->posX >> 12;
+    anim->pos.y     = bdgU->posY >> 12;
     _Sprite_Load(&sprites[3], anim);
 
     bdgU->visible[3] = TRUE;
@@ -154,18 +153,18 @@ static void Result_bdgU_LoadCount(Result_bdgU* bdgU, Sprite* sprites, Result_bdg
     }
 
     anim->animIndex = 0x11;
-    anim->posX      = bdgU->countOffsetX + ((bdgU->posX >> 12) + 9);
-    anim->posY      = (bdgU->posY >> 12) + 0xB;
+    anim->pos.x     = bdgU->countOffsetX + ((bdgU->posX >> 12) + 9);
+    anim->pos.y     = (bdgU->posY >> 12) + 0xB;
     _Sprite_Load(&sprites[0], anim);
 
     anim->animIndex = tens + 7;
-    anim->posX      = bdgU->countOffsetX + ((bdgU->posX >> 12) + 9);
-    anim->posY      = (bdgU->posY >> 12) + 0xB;
+    anim->pos.x     = bdgU->countOffsetX + ((bdgU->posX >> 12) + 9);
+    anim->pos.y     = (bdgU->posY >> 12) + 0xB;
     _Sprite_Load(&sprites[1], anim);
 
     anim->animIndex = ones + 7;
-    anim->posX      = bdgU->countOffsetX + ((bdgU->posX >> 12) + 0xD);
-    anim->posY      = (bdgU->posY >> 12) + 0xB;
+    anim->pos.x     = bdgU->countOffsetX + ((bdgU->posX >> 12) + 0xD);
+    anim->pos.y     = (bdgU->posY >> 12) + 0xB;
     _Sprite_Load(&sprites[2], anim);
 }
 

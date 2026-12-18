@@ -25,12 +25,11 @@ static const SpriteAnimation MenuEquip_window_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_window_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -52,8 +51,8 @@ static void MenuEquip_window_Load(Sprite* sprite, MenuEquip_window_Args* args) {
 
     anim.dataType  = args->dataType;
     anim.animIndex = 0x2A;
-    anim.posX      = 0x80;
-    anim.posY      = 0x40;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 0x40;
     _Sprite_Load(sprite, &anim);
 }
 

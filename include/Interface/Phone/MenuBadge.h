@@ -49,6 +49,8 @@ typedef struct {
     /* 0x40 */ u8   abilityId; // 0xFF = none
     /* 0x41 */ u8   maxLevel;
     /* 0x42 */ u8   inputType; // "Touch the pin", "Slash Neku", ...; 0xFF = none
+#ifdef REGION_USA
+    // Tin Pin Slammer stats, shown on the upper screen's Tin Pin page
     /* 0x43 */ u8   tinPinWeight;
     /* 0x44 */ u8   tinPinSpin;
     /* 0x45 */ u8   tinPinKOLength; // seconds
@@ -57,7 +59,10 @@ typedef struct {
     /* 0x48 */ u8   whammyHammer;
     /* 0x49 */ u8   whammyHand;
     /* 0x4A */ char unk_4A[0x4C - 0x4A];
-} MenuBadgeEntry; // Size: 0x4C
+#else
+    /* 0x43 */ char unk_43[0x44 - 0x43];
+#endif
+} MenuBadgeEntry; // Size: 0x4C (JP 0x44)
 
 // MenuBadgeObject.flags
 #define MENUBADGE_FLAG_DRAGGING         0x0001 // a badge is being dragged
@@ -95,7 +100,7 @@ typedef struct {
     /* 0xAEEC */ s16             dragSrc;         // slot the drag started on, -1 = none
     /* 0xAEEE */ s16             dragDst;         // slot under the dragged badge; 40 = back to the list
     /* 0xAEF0 */ s16             unk_AEF0;
-    /* 0xAEF2 */ Point           touchPos;
+    /* 0xAEF2 */ VtxXY           touchPos;
     /* 0xAEF6 */ u16             cursorSlot;       // 0-29
     /* 0xAEF8 */ u16             cursorListIndex;  // index into the current list, 0xFFFF = on the deck
     /* 0xAEFA */ u16             listTop;          // first list entry on the visible page
@@ -125,14 +130,22 @@ typedef struct {
     /* 0xAF2D */ u8              autoArrange;             // "Always arrange"
     /* 0xAF2E */ char            unk_AF2E[0xAF30 - 0xAF2E];
     /* 0xAF30 */ u16             excessPinCount;          // unmastered pins over the 200 limit
-    /* 0xAF32 */ s16             masteredCounts[304];     // mastered copies owned, by pin ID
-    /* 0xB192 */ char            unk_B192[0xB194 - 0xB192];
-    /* 0xB194 */ MenuBgResource  resources[8];
+#ifdef REGION_USA
+    /* 0xAF32 */ s16  masteredCounts[304];                // mastered copies owned, by pin ID
+    /* 0xB192 */ char unk_B192[0xB194 - 0xB192];
+#else
+    /* 0xAF32 */ char unk_AF32[0xAF34 - 0xAF32];
+#endif
+    /* 0xB194 */ MenuBgResource resources[8];
 } MenuBadgeObject; // Size: 0xB274
 
+#ifdef REGION_USA
 extern const BinIdentifier MenuBadge_BinIdentifiers[15];
-extern const Point         MenuBadge_SlotPositions[30];
-extern MenuBadgeEntry      MenuBadge_EmptyEntry;
+#else
+extern const BinIdentifier MenuBadge_BinIdentifiers[14];
+#endif
+extern const VtxXY    MenuBadge_SlotPositions[30];
+extern MenuBadgeEntry MenuBadge_EmptyEntry;
 
 s32  MenuBadge_IsPointInRect(s32 x, s32 y, s32 left, s32 top, s16 width, s16 height);
 void MenuBadge_SetSpriteFrame(Sprite* sprite, s16 frame);
@@ -144,7 +157,9 @@ u32  MenuBadge_CalcSellPrice(u32 basePrice, s16 levelPrice, u8 level);
 s32  MenuBadge_ClampMoney(MenuBadgeObject* owner, u8 capLevel);
 s32  MenuBadge_CanEquipToDeck(MenuBadgeObject* menuBadge, u16 src, u16 dst);
 u32  MenuBadge_CountUnmasteredBadges(MenuBadgeObject* menuBadge);
+#ifdef REGION_USA
 void MenuBadge_SubtractMasteredCount(MenuBadgeObject* menuBadge, u16 pinId, u16 count);
+#endif
 void MenuBadge_InitBadgeData(MenuBadgeObject* menuBadge);
 void MenuBadge_WriteBackToSave(MenuBadgeObject* menuBadge);
 s16  MenuBadge_GetSlotAtPoint(s16 x, s16 y, u8 slotCount);
@@ -185,22 +200,24 @@ s32   MenuBadge_helpCur_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject
 s32   MenuBadge_helpCurU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
 s32   MenuBadge_icon_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
 s32   MenuBadge_mov_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_mstStarU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_nameU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_numBdgIdU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_numMoney_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_pointer_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_sbar_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_shadow_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_slotCover_CreateTask(TaskPool* pool, s32 dataType, u16 index, MenuBadgeObject* menuBadge);
-s32   MenuBadge_stkmstIn_CreateTask(TaskPool* pool, s32 dataType, Point pos, s16 frame, MenuBadgeObject* menuBadge);
-s32   MenuBadge_tab_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_tabBdgType_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_tabDeck_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_textScr_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_textScrU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_window0_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_window1_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
-s32   MenuBadge_window2_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+#ifdef REGION_USA
+s32 MenuBadge_mstStarU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+#endif
+s32 MenuBadge_nameU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_numBdgIdU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_numMoney_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_pointer_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_sbar_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_shadow_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_slotCover_CreateTask(TaskPool* pool, s32 dataType, u16 index, MenuBadgeObject* menuBadge);
+s32 MenuBadge_stkmstIn_CreateTask(TaskPool* pool, s32 dataType, VtxXY pos, s16 frame, MenuBadgeObject* menuBadge);
+s32 MenuBadge_tab_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_tabBdgType_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_tabDeck_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_textScr_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_textScrU_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_window0_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_window1_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
+s32 MenuBadge_window2_CreateTask(TaskPool* pool, s32 dataType, MenuBadgeObject* menuBadge);
 
 #endif // INTERFACE_PHONE_MENUBADGE_H

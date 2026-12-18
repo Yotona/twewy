@@ -14,8 +14,7 @@ static const SpriteAnimation OtosuGame_smoke_Anim = {
     .bits_12_13        = 2,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_smoke_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -43,8 +42,8 @@ static void OtosuGame_smoke_Load(OtosuGame_smoke* self, Sprite* sprite, OtuPinSp
 
     anim.owner    = self;
     anim.dataType = (u16)args->dataType;
-    anim.posX     = (s16)(self->pos.x >> 0xC);
-    anim.posY     = (s16)(self->pos.y >> 0xC);
+    anim.pos.x    = (s16)(self->pos.x >> 0xC);
+    anim.pos.y    = (s16)(self->pos.y >> 0xC);
     _Sprite_Load(sprite, &anim);
 }
 

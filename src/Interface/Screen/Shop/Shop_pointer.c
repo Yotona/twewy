@@ -27,8 +27,7 @@ static const SpriteAnimation Shop_pointer_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_pointer_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -43,7 +42,6 @@ static const SpriteAnimation Shop_pointer_Anim = {
     .unk_26            = 2,
     .unk_28            = 3,
     .animIndex         = 1,
-
 };
 
 SpriteFrameInfo* Shop_pointer_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {

@@ -21,8 +21,7 @@ static const SpriteAnimation OpenEnd_Badge_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 128,
-    .posY              = 96,
+    .pos               = {128, 96},
     .frameInfoCallback = NULL,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -40,14 +39,6 @@ static const SpriteAnimation OpenEnd_Badge_Anim = {
 };
 
 static const TaskHandle TaskHandle_OpenEnd_Badge = {"Tsk_OpenEnd_Badge", OpenEnd_TaskBadge_RunTask, 0x84};
-
-void OpenEnd_OnButtonSelect(u32 r0) {
-    if (g_OpenEndstate->alreadySelected == 0) {
-        g_OpenEndstate->selectedOption  = r0;
-        g_OpenEndstate->alreadySelected = 1;
-        SndMgr_StartPlayingSE(SEIDX_SE_PAUSE);
-    }
-}
 
 BOOL OpenEnd_IsInCircle(s32* coords, s32 x, s32 y) {
     s32 xx   = (x - coords[0]) * (x - coords[0]);

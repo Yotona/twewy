@@ -26,8 +26,7 @@ static const SpriteAnimation MenuBadge_tabBdgType_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_tabBdgType_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -51,7 +50,7 @@ static SpriteFrameInfo* MenuBadge_tabBdgType_GetFrameInfo(Sprite* sprite, s32 ar
 static void MenuBadge_tabBdgType_Load(Sprite* sprites, MenuBadge_tabBdgType_Args* args) {
     SpriteAnimation anim = MenuBadge_tabBdgType_Anim;
 
-    const Point data_ov043_020c8a6c[2] = {
+    const VtxXY data_ov043_020c8a6c[2] = {
         {0x89, 0xB8},
         {0xD4, 0xB8},
     };
@@ -59,13 +58,13 @@ static void MenuBadge_tabBdgType_Load(Sprite* sprites, MenuBadge_tabBdgType_Args
     anim.dataType = args->dataType;
 
     anim.animIndex = 0x3A;
-    anim.posX      = data_ov043_020c8a6c[0].x;
-    anim.posY      = data_ov043_020c8a6c[0].y;
+    anim.pos.x     = data_ov043_020c8a6c[0].x;
+    anim.pos.y     = data_ov043_020c8a6c[0].y;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 0x3C;
-    anim.posX      = data_ov043_020c8a6c[1].x;
-    anim.posY      = data_ov043_020c8a6c[1].y;
+    anim.pos.x     = data_ov043_020c8a6c[1].x;
+    anim.pos.y     = data_ov043_020c8a6c[1].y;
     _Sprite_Load(&sprites[1], &anim);
 }
 

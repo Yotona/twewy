@@ -24,7 +24,7 @@ static void MenuTop_textScr_InitFonts(MenuTop_textScr* textScr) {
 
 static void MenuTop_textScr_DrawEntryNames(MenuTop_textScr* textScr) {
     MenuTopObject* topMenu    = textScr->topMenu;
-    const Point    fontPos[8] = {
+    const VtxXY    fontPos[8] = {
         { 34,  49},
         { 97,  49},
         {160,  49},

@@ -147,7 +147,7 @@ static void Save_textScr_DrawNoSaveInfo(Save_textScr* textScr, u16* map, u16* ch
 
 static void Save_textScr_Draw(Save_textScr* textScr) {
     SaveMenuObject* save          = textScr->save;
-    Point           positions[10] = {
+    VtxXY           positions[10] = {
         {10,  38},
         {10,  50},
         {10,  62},

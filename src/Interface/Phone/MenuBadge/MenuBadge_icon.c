@@ -25,8 +25,7 @@ static const SpriteAnimation MenuBadge_icon_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0xB6,
-    .posY              = 0x10,
+    .pos               = {0xB6, 0x10},
     .frameInfoCallback = MenuBadge_icon_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,18 +52,18 @@ static void MenuBadge_icon_Load(Sprite* sprites, MenuBadge_icon_Args* args) {
     anim.dataType = args->dataType;
 
     anim.animIndex = 0x28;
-    anim.posX      = 0xC1;
-    anim.posY      = 0xC;
+    anim.pos.x     = 0xC1;
+    anim.pos.y     = 0xC;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 0x2A;
-    anim.posX      = 0xDA;
-    anim.posY      = 0xC;
+    anim.pos.x     = 0xDA;
+    anim.pos.y     = 0xC;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 0x2C;
-    anim.posX      = 0xF3;
-    anim.posY      = 0xC;
+    anim.pos.x     = 0xF3;
+    anim.pos.y     = 0xC;
     _Sprite_Load(&sprites[2], &anim);
 }
 
@@ -77,27 +76,21 @@ static s32 MenuBadge_icon_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching
 static s32 MenuBadge_icon_Update(TaskPool* pool, Task* task, void* args) {
     MenuBadge_icon*  icon  = task->data;
     MenuBadgeObject* badge = icon->badge;
 
-    s32 idleFrame   = 40;
-    s32 activeFrame = 41;
-
     for (s32 i = 0; i < 3; i++) {
         if (badge->buttonPressed[i] == 1) {
-            MenuBadge_SetSpriteFrameFromPack(&icon->sprites[i], activeFrame, 3, 2);
+            MenuBadge_SetSpriteFrameFromPack(&icon->sprites[i], 41 + i * 2, 3, 2);
             if (badge->pressTimer != 0) {
                 badge->pressTimer--;
             } else {
                 badge->buttonPressed[i] = 0;
             }
         } else {
-            MenuBadge_SetSpriteFrameFromPack(&icon->sprites[i], idleFrame, 3, 2);
+            MenuBadge_SetSpriteFrameFromPack(&icon->sprites[i], 40 + i * 2, 3, 2);
         }
-        activeFrame += 2;
-        idleFrame += 2;
     }
 
     for (s32 i = 0; i < 3; i++) {

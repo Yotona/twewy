@@ -53,7 +53,7 @@ from:0x020e8214 kind:arm_call to:0x020e86c0 module:overlay(28)
 from:0x020e8240 kind:arm_call to:0x020272e4 module:main
 from:0x020e8248 kind:load to:0x020ed760 module:overlay(28)
 from:0x020e824c kind:load to:0x020ed8a0 module:overlay(28)
-from:0x020e8258 kind:load to:0x02074968 module:main
+from:0x020e8258 kind:load to:0x02072568 add:0x2400 module:main
 from:0x020e8268 kind:arm_call to:0x020261e4 module:main
 from:0x020e82cc kind:arm_call to:0x020e86c0 module:overlay(28)
 from:0x020e82f8 kind:arm_call to:0x02026ac8 module:main

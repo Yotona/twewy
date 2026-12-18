@@ -33,12 +33,11 @@ static const SpriteAnimation MenuEquip_foodGauge_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_foodGauge_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 4,
@@ -65,8 +64,8 @@ static void MenuEquip_foodGauge_Load(MenuEquip_foodGauge* foodGauge, Sprite* spr
     anim.dataType = args->dataType;
 
     for (s16 i = 0; i < 24; i++) {
-        anim.posX = (s16)((i % 6) * 5) + positions[args->index][0] + 2;
-        anim.posY = positions[args->index][1] - (s16)((i / 6) * 5) + 2;
+        anim.pos.x = (s16)((i % 6) * 5) + positions[args->index][0] + 2;
+        anim.pos.y = positions[args->index][1] - (s16)((i / 6) * 5) + 2;
         if (i < foodGauge->unk_666) {
             if (i < 12) {
                 anim.animIndex = 0x3C;

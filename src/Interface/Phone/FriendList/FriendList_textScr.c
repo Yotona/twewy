@@ -28,7 +28,7 @@ static void FriendList_textScr_InitFonts(FriendList_textScr* textScr) {
 static void FriendList_textScr_DrawList(FriendList_textScr* textScr) {
     FriendListObject* friendList = textScr->friendList;
     SysCode           fmt[4]     = {SYSFONT_CODE_FMT_STR, SYSFONT_CODE_LINEBREAK, SYSFONT_CODE_FMT_STR, SYSFONT_CODE_STR_END};
-    Point             positions[7] = {
+    VtxXY             positions[7] = {
         {70,  34},
         {40,  48},
         {70,  82},
@@ -98,7 +98,7 @@ static void FriendList_textScr_DrawList(FriendList_textScr* textScr) {
 
 static void FriendList_textScr_DrawShop(FriendList_textScr* textScr) {
     FriendListObject* friendList   = textScr->friendList;
-    Point             positions[7] = {
+    VtxXY             positions[7] = {
         { 24,  18},
         { 51,  54},
         {202,  54},

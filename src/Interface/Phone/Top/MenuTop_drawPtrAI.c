@@ -28,8 +28,7 @@ static const SpriteAnimation MenuTop_drawPtrAI_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_drawPtrAI_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -66,8 +65,8 @@ static void MenuTop_drawPtrAI_Load(MenuTop_drawPtrAI* taskData, Sprite* sprite, 
     anim.dataType     = args->dataType;
     taskData->visible = TRUE;
     anim.animIndex    = val;
-    anim.posX         = 218;
-    anim.posY         = 164;
+    anim.pos.x        = 218;
+    anim.pos.y        = 164;
 
     _Sprite_Load(sprite, &anim);
 }

@@ -7,9 +7,15 @@ typedef struct {
     /* 0x040 */ BOOL             visible;
     /* 0x044 */ MenuEquipObject* owner;
     /* 0x048 */ SysFont          font;
-    /* 0x0C4 */ char             unk_0C4[0x114 - 0x0C4];
-    /* 0x114 */ u16              drawDelay;
+#ifdef REGION_USA
+    /* 0x0C4 */ char unk_0C4[0x114 - 0x0C4];
+    /* 0x114 */ u16  drawDelay;
 } MenuEquip_textItem; // Size: 0x118
+#else
+    /* 0x0C4 */ char unk_0C4[0xEC - 0xC4];
+    /* 0x0EC */ u16  drawDelay;
+} MenuEquip_textItem; // Size: 0xF0
+#endif
 
 typedef struct {
     /* 0x0 */ s32              dataType;
@@ -32,12 +38,11 @@ static const SpriteAnimation MenuEquip_textItem_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_textItem_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -62,8 +67,8 @@ static void MenuEquip_textItem_Load(MenuEquip_textItem* textItem, Sprite* sprite
 
     anim.dataType  = args->dataType;
     anim.animIndex = 0x2C;
-    anim.posX      = 0x42;
-    anim.posY      = 0x79;
+    anim.pos.x     = 0x42;
+    anim.pos.y     = 0x79;
     _Sprite_Load(sprite, &anim);
 }
 
@@ -76,7 +81,9 @@ static void MenuEquip_textItem_SetItemName(MenuEquip_textItem* textItem) {
 
     SysFont_SetPos(&textItem->font, 0, 3);
     SysFont_SetHAlign(&textItem->font, 0, 122);
+#ifdef REGION_USA
     SysFont_SetSpacing(&textItem->font, TRUE, 0);
+#endif
 
     u16          itemId    = owner->cursorItem.itemId;
     u16          itemIndex = Inventory_GetCategorizedIndex(itemId);

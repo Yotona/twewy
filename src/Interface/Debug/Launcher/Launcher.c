@@ -12,20 +12,23 @@
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ResourceMgr.h"
 #include "Engine/Text/Text.h"
-#include "common_data.h"
+#include "nitro/gx/g3.h"
 #include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>
 
-extern const TaskHandle Tsk_LauncherIcon;
-
 static const char* Sequence = "Seq_Launcher(void *)";
 
-const BinIdentifier data_ov046_02083a4c = {46, "Apl_Usr/Grp_Launcher.bin"};
+#ifdef REGION_USA
+    #define LAUNCHER_OVL_SELF 46
+#else
+    #define LAUNCHER_OVL_SELF 45
+#endif
 
-const Vec data_ov046_02083a34 = {0, 0x1000, 0};
-const Vec data_ov046_02083a40 = {0, 0, 0xFFFFF000};
+const BinIdentifier Launcher_GrpBin = {LAUNCHER_OVL_SELF, "Apl_Usr/Grp_Launcher.bin"};
 
-// Nonmatching: Major differences in REG_* assignments and G3i_* calls
+const Vec Launcher_CameraUp     = {0, 0x1000, 0};
+const Vec Launcher_CameraTarget = {0, 0, 0xFFFFF000};
+
 void Launcher_ResetDisplay(void) {
     Interrupts_Init();
     HBlank_Init();
@@ -45,17 +48,17 @@ void Launcher_ResetDisplay(void) {
     GX_SetBankForSubOBJ(GX_VRAM_D);
     GX_SetBankForSubBGExtPltt(GX_VRAM_H);
     GX_SetBankForSubOBJExtPltt(GX_VRAM_I);
-    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x2;
-    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x8;
-    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
+    G3X_Unk1(TRUE);
+    G3X_AlphaBlend(TRUE);
+    G3X_AntiAlias(TRUE);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     REG_GFX_FIFO_VIEWPORT     = 0xbfff0000;
     REG_GFX_FIFO_SWAP_BUFFERS = 0;
 
-    G3i_OrthoW(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, 0);
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, 0);
     Vec unk_14 = {0, 0, 0};
-    Vec unk_20 = data_ov046_02083a34;
-    Vec unk_2C = data_ov046_02083a40;
+    Vec unk_20 = Launcher_CameraUp;
+    Vec unk_2C = Launcher_CameraTarget;
     G3i_LookAt(&unk_14, &unk_20, &unk_2C, 1, 0);
     REG_GFX_FIFO_MATRIX_STORE = 0;
 
@@ -96,61 +99,37 @@ void Launcher_UnregisterVBlank(void) {
     Interrupts_RegisterVBlankCallback(NULL, TRUE);
 }
 
-void func_ov046_02082824(void) {
+void Launcher_FadeOut(void* arg) {
     EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x800);
     if (EasyFade_IsFading() == FALSE) {
         DebugOvlDisp_Pop();
     }
 }
 
-void func_ov046_0208284c(void) {
+void Launcher_FadeIn(void* arg) {
     EasyFade_FadeBothDisplays(FADER_LINEAR, -32, 0x800);
     if (EasyFade_IsFading() == FALSE) {
         DebugOvlDisp_Pop();
     }
 }
 
-/*
- Nonmatching: Stack frame not fully figured out, requires decompiling functions called in here first.
-*/
-void func_ov046_02082874(DebugLauncherState* state) {
-    /*
-    Stack frame (size 0x20):
-    0x00: u32 //unknown
-    0x04: u16 //?
-    0x06: u16 //?
-    0x08: u32 //touchX?
-    0x0C: u32 //touchY?
-    0x10: u32 //
-    0x14: u32 //
-    0x18: u32 //gridX?
-    0x1C: u32 //gridY?
-    */
-    s32 stackframe[6];
-
-    TouchCoord touch;
+// Nonmatching: register allocation of the touched cell and option loop counters
+void Launcher_HandleTouch(void* arg) {
+    DebugLauncherState* state = arg;
+    TouchCoord          touch;
+    s32                 cell;
 
     TouchInput_GetCoord(&touch);
 
-    if (TouchInput_WasTouchPressed() == TRUE) {
-        if (touch.y < 64) {
-            u32 selectedCell = (((touch.y - 64) / 32) * 8) + (touch.x / 32);
-            if (selectedCell == 0xF) { // Why 0xF?
-                if (state->selectedCategoryIndex >= 0 && state->selectedOptionIndex >= 0) {
-                    DebugOvlDisp_Pop();
-                    u32                          categoryIndex = state->selectedCategoryIndex;
-                    u32                          optionIndex   = state->selectedOptionIndex;
-                    const DebugLauncherCategory* category      = &Categories[categoryIndex];
-                    const DebugLauncherOption*   option        = &category->options[optionIndex];
-                    // state->overlay = option->overlayId;
-                    // state->overlayCB = option->overlayCB;
-                    OverlayCB overlayCB = option->overlayCB;
-                    u32       overlayId = option->overlayId;
-                    state->overlay      = overlayId;
-                    state->overlayCB    = overlayCB;
-                    return;
-                }
-            }
+    // Touching the start button launches the selected option
+    if (TouchInput_WasTouchPressed() == TRUE && touch.y >= 64) {
+        s32 cell = ((touch.y - 64) >> 5) * 8 + (touch.x >> 5);
+        if (cell == 15 && state->selectedCategoryIndex >= 0 && state->selectedOptionIndex >= 0) {
+            DebugOvlDisp_Pop();
+            const DebugLauncherOption* option = &Categories[state->selectedCategoryIndex].options[state->selectedOptionIndex];
+            state->overlay                    = option->overlayId;
+            state->overlayCB                  = option->overlayCB;
+            return;
         }
     }
 
@@ -158,70 +137,71 @@ void func_ov046_02082874(DebugLauncherState* state) {
         return;
     }
 
+    // Top screen rows hold the categories, the rows below them the selected category's options
     if (touch.y < 64) {
-        u32 selectedCell = (((touch.y - 64) / 32) * 8) + (touch.x / 32);
-        if (selectedCell < state->unk_1C) {
-            if (selectedCell != state->selectedCategoryIndex) {
-                func_ov046_02083670(EasyTask_GetTaskData(&state->taskPool, state->unk_24[state->selectedCategoryIndex]),
-                                    FALSE);
-            }
-            func_ov046_02083670(EasyTask_GetTaskData(&state->taskPool, state->unk_24[selectedCell]), TRUE);
-            for (s32 i = 0; i < 24; i++) {
-                if (state->unk_6C[i] != 0xFFFFFFFF) {
-                    func_ov046_0208368c(EasyTask_GetTaskData(&state->taskPool, state->unk_6C[i]));
-                    state->unk_6C[i] = 0xFFFFFFFF;
-                    if (&Categories[selectedCell].options != NULL) {
-                        if (((&Categories[selectedCell])->options)->unk_00 > 0) {
-                            const DebugLauncherOption* option = (&Categories[selectedCell])->options;
-                            u32                        unkownIndex, catIndex = 0;
-                            do {
-                                stackframe[4] = state->unk_14;
-                                stackframe[6] = ((unkownIndex << 0x1D) >>
-                                                 0x18); // Touch screen X position calculation, what's with the bit shifts?
-                                stackframe[7] =
-                                    ((unkownIndex * 8) / 32) + 64; // Touch screen Y position calculation, might be signed?
-                                stackframe[5] = option;            // huh
-                                stackframe[0] = 0;                 // NULL?
-                                // render option button?
-                                state->unk_6C[i] = EasyTask_CreateTask(&state->taskPool, &Tsk_LauncherIcon, stackframe[0],
-                                                                       stackframe[0], stackframe[0], &stackframe[5]);
-                                unkownIndex++;
-                                catIndex++;
-                            } while (((&Categories[catIndex])->options)->unk_00 > 0);
-                        }
-                        state->unk_64 = 0;
-                    }
-                    func_02010b84(&state->unk_156E8, 0x0, 0x80, 0x100, 0x0);
-                    Text_RenderToScreen(&state->unk_156E8, 0x8, 0x80, Categories[selectedCell].creator);
-                    Text_RenderToScreen(&state->unk_156E8, 0x8, 0x88, Categories[selectedCell].description);
-                    state->selectedCategoryIndex = selectedCell;
-                    state->selectedOptionIndex   = 0xFFFFFFFF;
-                    func_02010b84(&state->unk_15B04, 0x0, 0x60, 0x100, 0x20);
-                    return;
-                }
-            }
+        cell = (touch.y >> 5) * 8 + (touch.x >> 5);
+        if (cell >= state->unk_1C || cell == state->selectedCategoryIndex) {
             return;
         }
+        if (state->selectedCategoryIndex >= 0) {
+            Launcher_SetIconHighlight(EasyTask_GetTaskData(&state->taskPool, state->unk_24[state->selectedCategoryIndex]),
+                                      FALSE);
+        }
+        Launcher_SetIconHighlight(EasyTask_GetTaskData(&state->taskPool, state->unk_24[cell]), TRUE);
+
+        for (u32 i = 0; i < 24; i++) {
+            if (state->unk_6C[i] != 0xFFFFFFFF) {
+                Launcher_ActivateIcon(EasyTask_GetTaskData(&state->taskPool, state->unk_6C[i]));
+                state->unk_6C[i] = 0xFFFFFFFF;
+            }
+        }
+
+        if (Categories[cell].options != NULL) {
+            s32 count = 0;
+
+            if (Categories[cell].options[0].unk_00 > 0) {
+                const DebugLauncherOption*   option;
+                const DebugLauncherCategory* category = &Categories[cell];
+                option                                = category->options;
+
+                do {
+                    LauncherIcon_Args args;
+                    args.dataType = state->unk_14;
+                    args.unk_4    = option->unk_00;
+                    args.unk_8    = (count & 7) * 32;
+                    args.unk_C    = (count >> 3) * 32 + 64;
+                    option++;
+                    state->unk_6C[count] = EasyTask_CreateTask(&state->taskPool, &Tsk_LauncherIcon, NULL, 0, NULL, &args);
+                    count++;
+                } while (category->options[count].unk_00 > 0);
+            }
+            state->unk_64 = count;
+        }
+
+        func_02010b84(&state->bgTexts[0].text, 0, 128, 256, 16);
+        Text_RenderToScreen(&state->bgTexts[0].text, 8, 128, Categories[cell].creator);
+        Text_RenderToScreen(&state->bgTexts[0].text, 8, 136, Categories[cell].description);
+        state->selectedCategoryIndex = cell;
+        state->selectedOptionIndex   = -1;
+        func_02010b84(&state->bgTexts[1].text, 0, 96, 256, 32);
         return;
     }
 
-    // Option selected, render option info
-    u32 selectedCell = (((stackframe[3] - 64) / 32) * 8) + (stackframe[2] / 32);
-    if (selectedCell >= state->unk_64 || selectedCell == state->selectedOptionIndex)
+    cell = ((touch.y - 64) >> 5) * 8 + (touch.x >> 5);
+    if (cell >= state->unk_64 || cell == state->selectedOptionIndex) {
         return;
-    if (state->selectedOptionIndex >= 0) {
-        func_ov046_02083670(EasyTask_GetTaskData(&state->taskPool, state->unk_6C[state->selectedOptionIndex]), FALSE);
     }
-    func_ov046_02083670(EasyTask_GetTaskData(&state->taskPool, state->unk_6C[selectedCell]), TRUE);
-    func_02010b84(&state->unk_156E8, 0x0, 0x98, 0x100, 0x20);
-    Text_RenderToScreen(&state->unk_156E8, 0x8, 0x98,
-                        (&Categories[state->selectedCategoryIndex])->options[selectedCell].function);
-    Text_RenderToScreen(&state->unk_156E8, 0x8, 0xA0,
-                        (&Categories[state->selectedCategoryIndex])->options[selectedCell].description);
-    state->selectedOptionIndex = selectedCell;
+    if (state->selectedOptionIndex >= 0) {
+        Launcher_SetIconHighlight(EasyTask_GetTaskData(&state->taskPool, state->unk_6C[state->selectedOptionIndex]), FALSE);
+    }
+    Launcher_SetIconHighlight(EasyTask_GetTaskData(&state->taskPool, state->unk_6C[cell]), TRUE);
+    func_02010b84(&state->bgTexts[0].text, 0, 152, 256, 32);
+    Text_RenderToScreen(&state->bgTexts[0].text, 8, 152, Categories[state->selectedCategoryIndex].options[cell].function);
+    Text_RenderToScreen(&state->bgTexts[0].text, 8, 160, Categories[state->selectedCategoryIndex].options[cell].description);
+    state->selectedOptionIndex = cell;
 }
 
-void func_ov046_02082c0c(EasyListNode* list, BOOL unk_r1) {
+void Launcher_ReleaseListNode(EasyListNode* list, BOOL unk_r1) {
     if (unk_r1 == TRUE) {
         switch (list->priority) {
             case 0:
@@ -243,10 +223,8 @@ void func_ov046_02082c0c(EasyListNode* list, BOOL unk_r1) {
     }
 }
 
-/*
- Not fully implemented, function was too big to implement, likely an inline.
-*/
-void func_ov046_02082c78(DebugLauncherState* state) {
+// Nonmatching: the two sub layer stores are merged into one, plus minor scheduling
+void Launcher_InitState(DebugLauncherState* state) {
     state->active                = FALSE;
     state->unk_1C                = 0;
     state->selectedCategoryIndex = -1;
@@ -269,7 +247,7 @@ void func_ov046_02082c78(DebugLauncherState* state) {
 
     Display_InitMainBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 1, 1, 0x2004);
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 1, 4, 1, 0x2110);
-    Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 1, 0, 0x4);
+    Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 1, 1, 0x4);
     Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 1, 1, 0x4);
 
     g_DisplaySettings.engineState[0].bgSettings[0].priority = 0;
@@ -302,68 +280,128 @@ void func_ov046_02082c78(DebugLauncherState* state) {
     g_DisplaySettings.engineState[1].bgSettings[2].mosaic = 0;
     g_DisplaySettings.engineState[1].bgSettings[3].mosaic = 0;
 
-    Display_SetSubLayers(LAYER_BG0 | LAYER_BG1 | LAYER_BG2);
+    g_DisplaySettings.controls[DISPLAY_SUB].layers = g_DisplaySettings.controls[DISPLAY_SUB].layers | LAYER_BG2;
 
+    Display_SetSubLayers(LAYER_BG0 | LAYER_BG1);
+    g_DisplaySettings.controls[DISPLAY_SUB].layers |= LAYER_BG2;
     TouchInput_Init();
-    EasyList_Init(&state->unk_list_15F14, NULL, 32, func_ov046_02082c0c);
-    state->unk_1164C = ResourceMgr_ReinitManagers(&state->unk_CC);
-    EasyList_InsertSorted(&state->unk_list_15F14, 0, ResourceMgr_ReinitManagers(&state->unk_CC));
+    EasyList_Init(&state->unk_list_15F14, state->listNodes, 32, Launcher_ReleaseListNode);
+    ResourceManager* resMgr = ResourceMgr_ReinitManagers(&state->unk_CC);
+    state->unk_1164C        = resMgr;
+    EasyList_InsertSorted(&state->unk_list_15F14, 0, resMgr);
     state->unk_14 = DatMgr_AllocateSlot();
-    // stackframe[0] = 0x1;
-    // stackframe[1] = 0x0;
-    state->unk_18 = DatMgr_LoadPackEntry(state->unk_14, 0, 0, &data_ov046_02083a4c, 0, 0);
+    state->unk_18 = DatMgr_LoadPackEntry(state->unk_14, NULL, 0, &Launcher_GrpBin, 1, FALSE);
     EasyList_InsertSorted(&state->unk_list_15F14, 1, state->unk_14);
     EasyList_InsertSorted(&state->unk_list_15F14, 2, state->unk_18);
-    g_PaletteBuffers[DISPLAY_MAIN].bg[0] = 0x1F;
-    // s32 r5 = state->unk_18 == NULL ? 0 : (state->unk_18)->unk_08 + 0x20 + *(s32*)((((state->unk_18)->unk_08) + 0x20) +
-    // 0x08); s32 r6 = state->unk_18 == NULL ? 0 : (state->unk_18)->unk_08 + 0x20 + *(s32*)((((state->unk_18)->unk_08) + 0x20)
-    // + 0x10); s32 r7 = state->unk_18 == NULL ? 0 : (state->unk_18)->unk_08 + 0x20 + *(s32*)((((state->unk_18)->unk_08) +
-    // 0x20) + 0x20);
+    g_PaletteBuffers[DISPLAY_MAIN].bg[0] = 31;
 
-    /*
-    Not fully implemented, function was too big to implement, likely an inline.
-    */
+    void* charData   = Data_GetPackEntryData(state->unk_18, 1);
+    void* screenData = Data_GetPackEntryData(state->unk_18, 2);
+    void* palData    = Data_GetPackEntryData(state->unk_18, 3);
+
+    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], screenData,
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].screenBase,
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].screenSizeText);
+    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], screenData,
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[1].screenBase,
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[1].screenSizeText);
+    u32 charSize = (*(u32*)charData & ~0xFF) >> 8;
+    if ((*(u8*)charData & 0xF0) == 0) {
+        charSize -= 4;
+    }
+    BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], charData,
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[1].charBase, 0, charSize);
+    PaletteResource* palette = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], palData, 0, 0, 1);
+    PaletteMgr_SetProcess(g_PaletteManagers[DISPLAY_MAIN], palette, 0, 5, 32, NULL);
+    PaletteMgr_SetColorBias(g_PaletteManagers[DISPLAY_MAIN], palette, 0, -8);
+
+    g_PaletteBuffers[DISPLAY_SUB].bg[0] = 31;
+
+    charData   = Data_GetPackEntryData(state->unk_18, 1);
+    screenData = Data_GetPackEntryData(state->unk_18, 2);
+    palData    = Data_GetPackEntryData(state->unk_18, 3);
+
+    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], screenData,
+                         g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[0].screenBase,
+                         g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[0].screenSizeText);
+    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_SUB], screenData,
+                         g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[1].screenBase,
+                         g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[1].screenSizeText);
+    charSize = (*(u32*)charData & ~0xFF) >> 8;
+    if ((*(u8*)charData & 0xF0) == 0) {
+        charSize -= 4;
+    }
+    BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], charData,
+                         g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[1].charBase, 0, charSize);
+    PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], palData, 0, 0, 1);
+
+    Mem_InitializeHeap(&state->taskHeap, state->taskHeapBuffer, sizeof(state->taskHeapBuffer));
+    EasyTask_InitializePool(&state->taskPool, &state->taskHeap, 64, NULL, NULL);
+    EasyList_InsertSorted(&state->unk_list_15F14, 3, &state->taskPool);
+
+    UnkStruct_usedby_02025b68 textArgs;
+    textArgs.unk_00 = 0;
+    textArgs.unk_04 = 0;
+    textArgs.unk_08 = state->unk_14;
+    textArgs.unk_0C = (s32)data_0205c9b0;
+    textArgs.unk_10 = 0;
+    textArgs.unk_14 = NULL;
+    textArgs.unk_18 = 0;
+    textArgs.unk_1A = 0;
+    textArgs.unk_1C = 32;
+    textArgs.unk_1E = 24;
+    BgText_Init(&state->bgTexts[0], &textArgs);
+    textArgs.unk_00 = 1;
+    BgText_Init(&state->bgTexts[1], &textArgs);
+    EasyList_InsertSorted(&state->unk_list_15F14, 4, &state->bgTexts[0]);
+    EasyList_InsertSorted(&state->unk_list_15F14, 4, &state->bgTexts[1]);
+    Text_RenderToScreen(&state->bgTexts[0].text, 8, 184, "ee071219a");
+
+    DebugOvlDisp_Init();
+    DebugOvlDisp_Push(Launcher_FadeIn, state, 0);
+    DebugOvlDisp_Push(Launcher_HandleTouch, state, 0);
+    DebugOvlDisp_Push(Launcher_FadeOut, state, 0);
 }
 
 /*Not implemented: Unclear stack frame */
-void func_ov046_02083368(DebugLauncherState* state) {
-    /*
-    Stack frame:
-    0x0 -> used for function calls
-    0x4 -> used for function calls
-    0x8 -> used as parameter for function calls? passed by reference?
-    0xC -> Categories[index]? Categories[index]->unk_00?
-    0x10 -> index modulus something?
-    0x14 -> uhhhh TouchGridX?
-    */
-    EasyTask_CreateTask(&state->taskPool, &Task_EasyFade, 0, 0, 0, 0);
-    // index = 0;
-    // stack->0xC = Categories[index](.unk_00?);
-    // stack->0x10 = (index << 0x1D) >> 0x18; // what? is this just "index % 8"?
-    // stack->0x14 = (index / 8) * 32;
-    // EasyTask_CreateTask(&state->taskPool, &Tsk_LauncherIcon, index, index, index, &stack->0x8);
-    // index++
-    // state->unk_24[index] = result of last func-call
-    //  Loop back if(Categories[index](.unk_00?) > 0)
-    //  Else state->unk_1C = index;
+void Launcher_CreateIcons(DebugLauncherState* state) {
+    LauncherIcon_Args args;
+    s32               i;
 
-    // stack->0x14 = 0x60
-    // stack->0xC = 0x26
-    // stack->0x10 = 0xe0
-    // state->unk_60 = EasyTask_CreateTask(&state->taskPool, &Tsk_LauncherIcon, 0, 0, 0, &stack->0x8);
+    EasyTask_CreateTask(&state->taskPool, &Task_EasyFade, NULL, 0, NULL, NULL);
+
+    // One icon per category, eight to a row
+    i = 0;
+    do {
+        args.unk_4       = Categories[i].unk_00;
+        args.unk_8       = (i & 7) * 32;
+        args.unk_C       = (i >> 3) * 32;
+        state->unk_24[i] = EasyTask_CreateTask(&state->taskPool, &Tsk_LauncherIcon, NULL, 0, NULL, &args);
+        i++;
+    } while (Categories[i].unk_00 > 0);
+    state->unk_1C = i;
+
+    // Start button
+    args.unk_4    = 38;
+    args.unk_8    = 224;
+    args.unk_C    = 96;
+    state->unk_60 = EasyTask_CreateTask(&state->taskPool, &Tsk_LauncherIcon, NULL, 0, NULL, &args);
 }
 
-/*Nonmatching: The start of the loop is different in the assembly than in the code.*/
+static inline BOOL Launcher_IsListEmpty(EasyList* list) {
+    BOOL empty = FALSE;
+
+    if (list->headSentinel.next == NULL) {
+        empty = TRUE;
+    }
+    return empty;
+}
+
 void Launcher_Destroy(DebugLauncherState* state) {
-    BOOL finishedCleaning = FALSE;
     if (state != NULL) {
-        while (finishedCleaning == FALSE) {
+        while (Launcher_IsListEmpty(&state->unk_list_15F14) == FALSE) {
             if (state->unk_list_15F14.tailSentinel.prev != NULL) {
                 EasyList_RemoveNode(&state->unk_list_15F14, state->unk_list_15F14.tailSentinel.prev);
-            }
-            finishedCleaning = FALSE;
-            if (state->unk_list_15F14.headSentinel.next == NULL) {
-                finishedCleaning = TRUE;
             }
         }
         Launcher_UnregisterVBlank();
@@ -407,8 +445,8 @@ void Launcher_Init(DebugLauncherState* state) {
     }
 
     MI_CpuFill(0, state, Mem_GetBlockSize(&gDebugHeap, state));
-    func_ov046_02082c78(state);
-    func_ov046_02083368(state);
+    Launcher_InitState(state);
+    Launcher_CreateIcons(state);
     MainOvlDisp_NextProcessStage();
 }
 
@@ -428,10 +466,10 @@ void ProcessOverlay_Launcher(DebugLauncherState* state) {
     }
 }
 
-void func_ov046_02083670(u16* unkptr, BOOL param_2) {
+void Launcher_SetIconHighlight(u16* unkptr, BOOL param_2) {
     *(unkptr + 0x0D) = (param_2 == TRUE) ? ((*(unkptr + 0x0D) & ~0xf000) | 0x1000) : (*(unkptr + 0x0D) & ~0xf000);
 }
 
-void func_ov046_0208368c(DebugLauncherState* state) {
+void Launcher_ActivateIcon(DebugLauncherState* state) {
     state->active = TRUE;
 }

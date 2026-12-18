@@ -33,8 +33,7 @@ static const SpriteAnimation Result_star_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_star_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -61,8 +60,8 @@ static void Result_star_Load(Result_star* star, Sprite* sprite, Result_star_Args
 
     anim.dataType = args->dataType;
     anim.bits_7_9 = 6;
-    anim.posX     = posX[args->index];
-    anim.posY     = 0xA9;
+    anim.pos.x    = posX[args->index];
+    anim.pos.y    = 0xA9;
 
     if (args->kind == 0) {
         anim.animIndex = 2;
@@ -70,10 +69,10 @@ static void Result_star_Load(Result_star* star, Sprite* sprite, Result_star_Args
         anim.animIndex = 4;
     }
 
-    star->posX      = anim.posX << 12;
+    star->posX      = anim.pos.x << 12;
     star->velocityX = (s16)(RNG_Next(0xFFFF) % 30 - 15) * 0x4CD;
     star->accelX    = 0;
-    star->posY      = anim.posY << 12;
+    star->posY      = anim.pos.y << 12;
     star->velocityY = (s16)(RNG_Next(0xFFFF) % 30 - 15) * 0x4CD;
     star->accelY    = 0;
     star->lifeTimer = RNG_Next(0xFFFF) % 20 + 10;

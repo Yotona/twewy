@@ -56,14 +56,14 @@ extern u32  OVERLAY_42_ID;
 #ifdef REGION_USA
     #define SAVE_OVL_MENU    OVERLAY_43_ID
     #define SAVE_NEXT1_OVL   OVERLAY_30_ID
-    #define SAVE_NEXT1_ENTRY func_ov030_020b0fe8
-extern void func_ov030_020b0fe8(void* state);
+    #define SAVE_NEXT1_ENTRY ProcessOverlay_FieldStart
+extern void ProcessOverlay_FieldStart(void* state);
     #define SAVE_NEXT2_OVL OVERLAY_37_ID
 #else
     #define SAVE_OVL_MENU    OVERLAY_42_ID
     #define SAVE_NEXT1_OVL   OVERLAY_30_ID
-    #define SAVE_NEXT1_ENTRY func_ov030_020b16f0
-extern void func_ov030_020b16f0(void* state);
+    #define SAVE_NEXT1_ENTRY ProcessOverlay_FieldStart
+extern void ProcessOverlay_FieldStart(void* state);
     #define SAVE_NEXT2_OVL   OVERLAY_36_ID
 #endif
 extern void ProcessOverlay_OtosuMenu_DataLoadFailure(void* state);

@@ -19,8 +19,7 @@ static const SpriteAnimation OtosuGame_timer_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x80,
-    .posY              = 0x60,
+    .pos               = {0x80, 0x60},
     .frameInfoCallback = OtosuGame_timer_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -46,8 +45,8 @@ static void OtosuGame_timer_Load(OtosuGame_timer* data, Sprite* sprite, s32 inde
 
     anim.owner    = data;
     anim.dataType = data->dataType;
-    anim.posX     = (0x1F - index * 2) * 8;
-    anim.posY     = 0x12;
+    anim.pos.x    = (0x1F - index * 2) * 8;
+    anim.pos.y    = 0x12;
 
     _Sprite_Load(sprite, &anim);
 }

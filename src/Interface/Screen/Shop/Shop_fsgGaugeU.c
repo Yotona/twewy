@@ -38,11 +38,9 @@ static const SpriteAnimation Shop_fsgGaugeU_Anim = {
     .bits_14_15 = 0,
     .unk_02.raw = 0x400,
 #ifdef REGION_USA
-    .posX = 0,
-    .posY = 0,
+    .pos = {0, 0},
 #else
-    .posX = 41,
-    .posY = 170,
+    .pos = {41, 170},
 #endif
     .frameInfoCallback = Shop_fsgGaugeU_GetFrameInfo,
     .callbackArg       = 0,
@@ -80,14 +78,14 @@ static void Shop_fsgGaugeU_Load(Shop_fsgGaugeU* gauge, Sprite* sprites, Shop_fsg
 
 #ifdef REGION_USA
     anim.dataType  = gaugeArgs->dataType;
-    anim.posX      = 40;
-    anim.posY      = 171;
+    anim.pos.x     = 40;
+    anim.pos.y     = 171;
     anim.animIndex = 25;
     anim.unk_02.raw |= 2;
     _Sprite_Load(&sprites[0], &anim);
 
-    anim.posX      = 41;
-    anim.posY      = 170;
+    anim.pos.x     = 41;
+    anim.pos.y     = 170;
     anim.animIndex = 4;
     _Sprite_Load(&sprites[1], &anim);
 

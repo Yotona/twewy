@@ -29,12 +29,11 @@ static const SpriteAnimation MenuEquip_itemNum_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_itemNum_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 4,
@@ -82,18 +81,18 @@ static void MenuEquip_itemNum_Load(MenuEquip_itemNum* itemNum, Sprite* sprites, 
     }
 
     anim.animIndex = 0x38;
-    anim.posX      = offsetX + (data_ov043_020c96f0[args->index].x + 0xA);
-    anim.posY      = data_ov043_020c96f0[args->index].y + 0xB;
+    anim.pos.x     = offsetX + (MenuEquip_SlotPositions[args->index].x + 0xA);
+    anim.pos.y     = MenuEquip_SlotPositions[args->index].y + 0xB;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = digits[0] + 0x2E;
-    anim.posX      = offsetX + (data_ov043_020c96f0[args->index].x + 0xA);
-    anim.posY      = data_ov043_020c96f0[args->index].y + 0xB;
+    anim.pos.x     = offsetX + (MenuEquip_SlotPositions[args->index].x + 0xA);
+    anim.pos.y     = MenuEquip_SlotPositions[args->index].y + 0xB;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = digits[1] + 0x2E;
-    anim.posX      = offsetX + (data_ov043_020c96f0[args->index].x + 0xE);
-    anim.posY      = data_ov043_020c96f0[args->index].y + 0xB;
+    anim.pos.x     = offsetX + (MenuEquip_SlotPositions[args->index].x + 0xE);
+    anim.pos.y     = MenuEquip_SlotPositions[args->index].y + 0xB;
     _Sprite_Load(&sprites[2], &anim);
 }
 

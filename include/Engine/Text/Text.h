@@ -85,6 +85,19 @@ typedef struct {
     /* 0x100 */ u32   unk_110;
 } TextObject;
 
+/**
+ * A text layer drawn on a background: owns the BG character block and palette it allocates and
+ * a TextObject set up from a template. Character tiles 0 and 1 are a blank tile and a tile filled
+ * with the template's first color index.
+ */
+typedef struct {
+    /* 0x00 */ s32                     engine;
+    /* 0x04 */ struct BgResource*      chr;
+    /* 0x08 */ struct PaletteResource* pal;
+    /* 0x0C */ TextObject              text;
+    /* 0x120 */ char                   unk_120[0x2FC];
+} BgText; // Size: 0x41C
+
 void Text_RenderToScreen(TextObject* textObj, s32 x, s32 y, const char* string);
 
 #endif

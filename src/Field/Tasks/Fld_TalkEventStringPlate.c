@@ -44,8 +44,7 @@ static const SpriteAnimation Fld_TalkEventStringPlate_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_TalkEventStringPlate_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -87,8 +86,8 @@ static void Fld_TalkEventStringPlate_Load(Fld_TalkEventStringPlate* plate, Fld_T
                                           s16 arg3, void* arg4) {
     SpriteAnimation anim = Fld_TalkEventStringPlate_Anim;
     anim.dataType        = args->unk_00;
-    anim.posX            = arg2;
-    anim.posY            = arg3;
+    anim.pos.x           = arg2;
+    anim.pos.y           = arg3;
 
     if (args->unk_08 != 4) {
         anim.animIndex += (s16)args->unk_08;

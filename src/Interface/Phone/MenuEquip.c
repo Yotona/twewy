@@ -1,3 +1,15 @@
+#ifdef REGION_USA
+    #define MENUEQUIP_OVL_SELF 43
+    #define MENUEQUIP_OVL_MENU OVERLAY_43_ID
+#else
+    #define MENUEQUIP_OVL_SELF 42
+    #define MENUEQUIP_OVL_MENU OVERLAY_42_ID
+
+    #define data_0206aa78 data_0206b2d8
+    #define data_0206aa7c data_0206b2dc
+    #define func_0202b878 func_0202b820
+#endif
+
 #include "Interface/Phone/MenuEquip.h"
 #include "Display.h"
 #include "Engine/Core/DMA.h"
@@ -23,30 +35,34 @@
 #include <nitro/reg.h>
 
 typedef struct {
-    /* 0x00000 */ MenuStateBase   base;
-    /* 0x21618 */ s32             taskId_Fade;
-    /* 0x2161C */ s32             taskId_Icon;
-    /* 0x21620 */ s32             taskId_Item[26];
-    /* 0x21688 */ s32             taskId_ItemNum[26];
-    /* 0x216F0 */ s32             taskId_ItemAbl[26];
-    /* 0x21758 */ s32             taskId_ItemCur;
-    /* 0x2175C */ s32             taskId_ItemMask[16];
-    /* 0x2179C */ s32             taskId_Mov;
-    /* 0x217A0 */ s32             taskId_Shadow;
-    /* 0x217A4 */ s32             taskId_HelpCur;
-    /* 0x217A8 */ s32             taskId_NameU;
-    /* 0x217AC */ s32             taskId_Sbar;
-    /* 0x217B0 */ s32             taskId_Sbar2;
-    /* 0x217B4 */ s32             taskId_Tab;
-    /* 0x217B8 */ s32             taskId_Partner;
-    /* 0x217BC */ s32             taskId_PartnerHide;
-    /* 0x217C0 */ s32             taskId_NumNek;
-    /* 0x217C4 */ s32             taskId_NumPtr;
-    /* 0x217C8 */ s32             taskId_NameD;
-    /* 0x217CC */ s32             taskId_TextScr;
-    /* 0x217D0 */ s32             taskId_Window;
-    /* 0x217D4 */ s32             taskId_TextItem;
-    /* 0x217D8 */ s32             taskId_Pointer;
+    /* 0x00000 */ MenuStateBase base;
+    /* 0x21618 */ s32           taskId_Fade;
+    /* 0x2161C */ s32           taskId_Icon;
+    /* 0x21620 */ s32           taskId_Item[26];
+    /* 0x21688 */ s32           taskId_ItemNum[26];
+    /* 0x216F0 */ s32           taskId_ItemAbl[26];
+    /* 0x21758 */ s32           taskId_ItemCur;
+    /* 0x2175C */ s32           taskId_ItemMask[16];
+    /* 0x2179C */ s32           taskId_Mov;
+    /* 0x217A0 */ s32           taskId_Shadow;
+    /* 0x217A4 */ s32           taskId_HelpCur;
+    /* 0x217A8 */ s32           taskId_NameU;
+    /* 0x217AC */ s32           taskId_Sbar;
+#ifdef REGION_USA
+    /* 0x217B0 */ s32 taskId_Sbar2;
+#endif
+    /* 0x217B4 */ s32 taskId_Tab;
+    /* 0x217B8 */ s32 taskId_Partner;
+    /* 0x217BC */ s32 taskId_PartnerHide;
+    /* 0x217C0 */ s32 taskId_NumNek;
+    /* 0x217C4 */ s32 taskId_NumPtr;
+    /* 0x217C8 */ s32 taskId_NameD;
+    /* 0x217CC */ s32 taskId_TextScr;
+    /* 0x217D0 */ s32 taskId_Window;
+    /* 0x217D4 */ s32 taskId_TextItem;
+#ifdef REGION_USA
+    /* 0x217D8 */ s32 taskId_Pointer;
+#endif
     /* 0x217DC */ s32             taskId_ItemU;
     /* 0x217E0 */ s32             taskId_TextScrU;
     /* 0x217E4 */ s32             taskId_BrdLogoU;
@@ -59,7 +75,7 @@ typedef struct {
     /* 0x21800 */ MenuEquipObject menuEquip;
 } MenuEquipState; // Size: 0x2F340
 
-static MenuEquipState* data_ov043_020cd284;
+static MenuEquipState* MenuEquip_State;
 
 void        func_0202b878(void);
 extern void ProcessOverlay_MenuTop(void* state);
@@ -77,16 +93,16 @@ void MenuEquip_Destroy(MenuEquipState* state);
 void MenuEquip_RegisterVBlank(void);
 void MenuEquip_DeregisterVBlank(void);
 
-static const char* data_ov043_020cc134 = "Seq_MenuEquip()";
+static const char* MenuEquip_SequenceName = "Seq_MenuEquip()";
 
-static const OverlayProcess data_ov043_020c96e4 = {
+static const OverlayProcess OvlProc_MenuEquip = {
     .init = MenuEquip_Init,
     .main = MenuEquip_Update,
     .exit = MenuEquip_Destroy,
 };
 
 // Position of each cursor slot: 0-4 Neku's equipment, 5-9 the partner's, 10-25 the item list.
-const Point data_ov043_020c96f0[26] = {
+const VtxXY MenuEquip_SlotPositions[26] = {
     {0x51, 0x29},
     {0x6E, 0x29},
     {0x51, 0x46},
@@ -117,22 +133,22 @@ const Point data_ov043_020c96f0[26] = {
 
 // Listed out of index order on purpose: mwcc derives the .data order of these literals from the
 // initializer listing, and this is the listing that reproduces the ROM layout.
-const BinIdentifier data_ov043_020c9758[15] = {
-    [2] = {0x2B, "Apl_Tak/Grp_MenuEquip_OBD00.bin"},
-      [1] = {0x2B,        "Apl_Tak/Grp_Menu_BGD.bin"},
-    [3] = {0x2B, "Apl_Tak/Grp_MenuEquip_BGU00.bin"},
-      [5] = {0x2B, "Apl_Tak/Grp_MenuEquip_OBU00.bin"},
-    [14] = {0x2B,        "Apl_Tak/TreasureData.bin"},
-      [0] = {0x2B, "Apl_Tak/Grp_MenuEquip_BGD00.bin"},
-    [13] = {0x2B,            "Apl_Tak/FoodData.bin"},
-      [9] = {0x2B,       "Apl_Tak/Grp_BrandLogo.bin"},
-    [8] = {0x2B,        "Apl_Tak/Grp_MenuIcon.bin"},
-      [7] = {0x2B,       "Apl_Tak/Grp_DummyItem.bin"},
-    [10] = {0x2B,    "Apl_Tak/Grp_Menu_fontSCR.bin"},
-      [11] = {0x2B,    "Apl_Tak/Grp_Menu_fontSCR.bin"},
-    [12] = {0x2B,            "Apl_Tak/ItemData.bin"},
-      [6] = {0x2B,            "Apl_Tak/Grp_Item.bin"},
-    [4] = {0x2B,        "Apl_Tak/Grp_Menu_BGU.bin"},
+const BinIdentifier MenuEquip_BinIdentifiers[15] = {
+    [2]  = {MENUEQUIP_OVL_SELF, "Apl_Tak/Grp_MenuEquip_OBD00.bin"},
+    [1]  = {MENUEQUIP_OVL_SELF,        "Apl_Tak/Grp_Menu_BGD.bin"},
+    [3]  = {MENUEQUIP_OVL_SELF, "Apl_Tak/Grp_MenuEquip_BGU00.bin"},
+    [5]  = {MENUEQUIP_OVL_SELF, "Apl_Tak/Grp_MenuEquip_OBU00.bin"},
+    [14] = {MENUEQUIP_OVL_SELF,        "Apl_Tak/TreasureData.bin"},
+    [0]  = {MENUEQUIP_OVL_SELF, "Apl_Tak/Grp_MenuEquip_BGD00.bin"},
+    [13] = {MENUEQUIP_OVL_SELF,            "Apl_Tak/FoodData.bin"},
+    [9]  = {MENUEQUIP_OVL_SELF,       "Apl_Tak/Grp_BrandLogo.bin"},
+    [8]  = {MENUEQUIP_OVL_SELF,        "Apl_Tak/Grp_MenuIcon.bin"},
+    [7]  = {MENUEQUIP_OVL_SELF,       "Apl_Tak/Grp_DummyItem.bin"},
+    [10] = {MENUEQUIP_OVL_SELF,    "Apl_Tak/Grp_Menu_fontSCR.bin"},
+    [11] = {MENUEQUIP_OVL_SELF,    "Apl_Tak/Grp_Menu_fontSCR.bin"},
+    [12] = {MENUEQUIP_OVL_SELF,            "Apl_Tak/ItemData.bin"},
+    [6]  = {MENUEQUIP_OVL_SELF,            "Apl_Tak/Grp_Item.bin"},
+    [4]  = {MENUEQUIP_OVL_SELF,        "Apl_Tak/Grp_Menu_BGU.bin"},
 };
 
 void MenuEquip_InitState(MenuEquipState* state) {
@@ -170,11 +186,13 @@ void MenuEquip_CreateTasks(MenuEquipState* state) {
 
     EasyTask_CreateTask(&state->base.taskPool, &Task_EasyFade, NULL, 0, NULL, NULL);
     EasyFade_FadeBothDisplays(FADER_SMOOTH, -0x10, 0x1000);
+#ifdef REGION_USA
     state->taskId_Pointer = MenuEquip_pointer_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_Icon    = MenuEquip_icon_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_Tab     = MenuEquip_tab_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_NameD   = MenuEquip_nameD_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_NumNek  = MenuEquip_numNek_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+#endif
+    state->taskId_Icon   = MenuEquip_icon_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_Tab    = MenuEquip_tab_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_NameD  = MenuEquip_nameD_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_NumNek = MenuEquip_numNek_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
     if ((Inventory_GetOwnedCount(ITEM_STICKER_GAME_CLEARED) != 0) && (menuEquip->activePartner != PARTNER_NONE)) {
         state->taskId_Partner = MenuEquip_partner_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
     }
@@ -197,19 +215,21 @@ void MenuEquip_CreateTasks(MenuEquipState* state) {
     state->taskId_FoodGauge[0] = MenuEquip_foodGauge_CreateTask(&state->base.taskPool, state->base.dataType, 0, menuEquip);
     state->taskId_FoodGauge[1] = MenuEquip_foodGauge_CreateTask(&state->base.taskPool, state->base.dataType, 1, menuEquip);
     state->taskId_Sbar         = MenuEquip_sbar_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_Sbar2        = MenuEquip_sbar2_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_Window       = MenuEquip_window_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_TextScr      = MenuEquip_textScr_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_TextItem     = MenuEquip_textItem_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_NameU        = MenuEquip_nameU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_TextScrU     = MenuEquip_textScrU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_BrdLogoU     = MenuEquip_brdLogoU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_ItemU        = MenuEquip_itemU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
-    state->taskId_NumItemIdU   = MenuEquip_numItemIdU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+#ifdef REGION_USA
+    state->taskId_Sbar2 = MenuEquip_sbar2_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+#endif
+    state->taskId_Window     = MenuEquip_window_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_TextScr    = MenuEquip_textScr_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_TextItem   = MenuEquip_textItem_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_NameU      = MenuEquip_nameU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_TextScrU   = MenuEquip_textScrU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_BrdLogoU   = MenuEquip_brdLogoU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_ItemU      = MenuEquip_itemU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
+    state->taskId_NumItemIdU = MenuEquip_numItemIdU_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
 }
 
 void MenuEquip_DestroySlotTasks(MenuEquipObject* menuEquip, s16 index) {
-    MenuEquipState* state = data_ov043_020cd284;
+    MenuEquipState* state = MenuEquip_State;
 
     Sprite_Release(MenuEquip_item_GetTaskData(&state->base.taskPool, state->taskId_Item[index]));
     if (index != 30) {
@@ -220,7 +240,7 @@ void MenuEquip_DestroySlotTasks(MenuEquipObject* menuEquip, s16 index) {
 }
 
 void MenuEquip_CreateSlotTasks(MenuEquipObject* menuEquip, s16 index) {
-    MenuEquipState* state = data_ov043_020cd284;
+    MenuEquipState* state = MenuEquip_State;
 
     if (index != 30) {
         state->taskId_Item[index] = MenuEquip_item_CreateTask(&state->base.taskPool, state->base.dataType, index, menuEquip);
@@ -232,7 +252,7 @@ void MenuEquip_CreateSlotTasks(MenuEquipObject* menuEquip, s16 index) {
 }
 
 void MenuEquip_RefreshItemText(MenuEquipObject* menuEquip) {
-    MenuEquipState* state = data_ov043_020cd284;
+    MenuEquipState* state = MenuEquip_State;
 
     EasyTask_DeleteTask(&state->base.taskPool, state->taskId_TextItem);
     state->taskId_TextItem = MenuEquip_textItem_CreateTask(&state->base.taskPool, state->base.dataType, menuEquip);
@@ -258,7 +278,7 @@ void MenuEquip_RefreshItemList(MenuEquipObject* menuEquip, u16 listTop, u8 tab) 
 }
 
 void MenuEquip_SwitchPartnerEquipment(MenuEquipObject* menuEquip, u16 index) {
-    MenuEquipState* state = data_ov043_020cd284;
+    MenuEquipState* state = MenuEquip_State;
 
     for (s16 i = 0; i < 5; i++) {
         MenuEquip_DestroySlotTasks(menuEquip, i + 5);
@@ -274,7 +294,7 @@ void MenuEquip_SwitchPartnerEquipment(MenuEquipObject* menuEquip, u16 index) {
 }
 
 void MenuEquip_RefreshFoodGauge(MenuEquipObject* menuEquip, s16 index) {
-    MenuEquipState* state = data_ov043_020cd284;
+    MenuEquipState* state = MenuEquip_State;
 
     EasyTask_DeleteTask(&state->base.taskPool, state->taskId_FoodGauge[index]);
     state->taskId_FoodGauge[index] =
@@ -300,7 +320,7 @@ s16 MenuEquip_SwapSlots(MenuEquipObject* menuEquip, s32 src, s32 dst) {
 
 s16 MenuEquip_UnequipSlot(MenuEquipObject* menuEquip, s32 slot, s32 dst) {
     MenuEquip_ReturnItemToInventory(menuEquip, menuEquip->slots[slot]);
-    *menuEquip->slots[slot] = data_ov043_020cc2d8;
+    *menuEquip->slots[slot] = MenuEquip_EmptyEntry;
     MenuEquip_RefreshSlot(menuEquip, slot);
     MenuEquip_RefreshItemList(menuEquip, menuEquip->listScroll, menuEquip->currentTab);
     return 0;
@@ -315,8 +335,12 @@ s16 MenuEquip_EquipThread(MenuEquipObject* menuEquip, u32 src, s32 dst, u16 acti
         if (item->category != ITEM_CATEGORY_THREAD) {
             return 6;
         }
+#ifdef REGION_USA
         if (MenuEquip_CanEquipSubCategory(menuEquip, activePartner, item->subCategory, menuEquip->slots[dst]->subCategory) ==
             0)
+#else
+        if (MenuEquip_CanEquipSubCategory(menuEquip, activePartner, item->itemId, item->subCategory) == 0)
+#endif
         {
             return 5;
         }
@@ -340,8 +364,12 @@ s16 MenuEquip_EquipThread(MenuEquipObject* menuEquip, u32 src, s32 dst, u16 acti
         if (item->category != ITEM_CATEGORY_THREAD) {
             return 6;
         }
+#ifdef REGION_USA
         if (MenuEquip_CanEquipSubCategory(menuEquip, activePartner, item->subCategory, menuEquip->slots[dst]->subCategory) ==
             0)
+#else
+        if (MenuEquip_CanEquipSubCategory(menuEquip, activePartner, item->itemId, item->subCategory) == 0)
+#endif
         {
             return 5;
         }
@@ -451,7 +479,7 @@ void MenuEquip_UpdateCursorItem(MenuEquipObject* menuEquip) {
 
 #ifdef REGION_USA
 void MenuEquip_RefreshCursorInfo(void) {
-    MenuEquipState* state = data_ov043_020cd284;
+    MenuEquipState* state = MenuEquip_State;
 
     MenuEquip_UpdateCursorItem(&state->menuEquip);
     MenuEquip_RefreshItemInfo(state);
@@ -517,7 +545,11 @@ void MenuEquip_UpdateButtonInput(MenuEquipState* state) {
             MenuEquip_RefreshItemInfo(state);
             MenuEquip_RefreshItemText(menuEquip);
         }
+#ifdef REGION_USA
         goto block_82;
+#else
+        return;
+#endif
     }
     if (state->unk_217FC != 0) {
         state->unk_217FC--;
@@ -577,7 +609,11 @@ block_27:
             if ((menuEquip->cursorListIndex >= menuEquip->listScroll) &&
                 (menuEquip->cursorListIndex < (menuEquip->listScroll + 16)))
             {
+#ifdef REGION_USA
                 if (menuEquip->cursorListIndex < (menuEquip->pagedCount[menuEquip->currentTab] - 8)) {
+#else
+                if (menuEquip->cursorListIndex < 472 - 8) {
+#endif
                     SndMgr_StartPlayingSE(SEIDX_MENU_MSYSTEM_CURSOR);
                     if ((menuEquip->cursorSlot >= 18) && (menuEquip->cursorSlot < 26)) {
                         menuEquip->listScroll += 8;
@@ -611,9 +647,17 @@ block_27:
                 (menuEquip->cursorListIndex < (menuEquip->listScroll + 16)))
             {
                 if (menuEquip->cursorListIndex == 0) {
-                    menuEquip->listScroll      = menuEquip->maxScrollRow[menuEquip->currentTab] * 8;
-                    menuEquip->cursorSlot      = 25;
+#ifdef REGION_USA
+                    menuEquip->listScroll = menuEquip->maxScrollRow[menuEquip->currentTab] * 8;
+#else
+                    menuEquip->listScroll = 57 * 8;
+#endif
+                    menuEquip->cursorSlot = 25;
+#ifdef REGION_USA
                     menuEquip->cursorListIndex = menuEquip->pagedCount[menuEquip->currentTab] - 1;
+#else
+                    menuEquip->cursorListIndex = 472 - 1;
+#endif
                 } else {
                     if (menuEquip->cursorSlot == 10) {
                         menuEquip->listScroll -= 8;
@@ -646,7 +690,11 @@ block_27:
             if ((menuEquip->cursorListIndex >= menuEquip->listScroll) &&
                 (menuEquip->cursorListIndex < (menuEquip->listScroll + 16)))
             {
+#ifdef REGION_USA
                 if (menuEquip->cursorListIndex == (menuEquip->pagedCount[menuEquip->currentTab] - 1)) {
+#else
+                if (menuEquip->cursorListIndex == 472 - 1) {
+#endif
                     menuEquip->listScroll      = 0;
                     menuEquip->cursorSlot      = 10;
                     menuEquip->cursorListIndex = 0;
@@ -669,12 +717,14 @@ block_27:
         MenuEquip_RefreshItemInfo(state);
         MenuEquip_RefreshItemText(menuEquip);
     }
+#ifdef REGION_USA
 block_82:
     if ((InputStatus.buttonState.currButtons & INPUT_ABXY) || (InputStatus.buttonState.currButtons & INPUT_DPAD)) {
         if (MenuEquip_IsCdItem(menuEquip->cursorItem.itemId) == 1) {
             MenuEquip_PlayCdTrack(menuEquip->cursorItem.itemId);
         }
     }
+#endif
 }
 
 void MenuEquip_StageFadeIn(MenuEquipState* state) {
@@ -876,7 +926,11 @@ void MenuEquip_StageHelp(MenuEquipState* state) {
             }
         }
     }
+#ifdef REGION_USA
     if (Inventory_IsHelpSeen(3) == 0) {
+#else
+    if (Inventory_IsHelpSeen(3) == 0 && menuEquip->helpPage == 8) {
+#endif
         Inventory_SetHelpSeen(3);
     }
 }
@@ -906,10 +960,10 @@ void MenuEquip_StageFadeOut(MenuEquipState* state) {
 
 void MenuEquip_Init(MenuEquipState* state) {
     if (state == NULL) {
-        const char* sequence = data_ov043_020cc134;
+        const char* sequence = MenuEquip_SequenceName;
         state                = Mem_AllocHeapTail(&gDebugHeap, sizeof(MenuEquipState));
         Mem_SetSequence(&gDebugHeap, state, sequence);
-        data_ov043_020cd284 = state;
+        MenuEquip_State = state;
         MainOvlDisp_SetCbArg(state);
     }
     state->base.spareDataType = DatMgr_AllocateSlot();
@@ -954,13 +1008,15 @@ void MenuEquip_Update(MenuEquipState* state) {
 
     if (state->unk_217F8 != 0) {
         OverlayTag tag;
-        MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_43_ID, ProcessOverlay_MenuTop, NULL, PROCESS_STAGE_INIT);
+        MainOvlDisp_ReplaceTop(&tag, (s32)&MENUEQUIP_OVL_MENU, ProcessOverlay_MenuTop, NULL, PROCESS_STAGE_INIT);
     }
 }
 
 void MenuEquip_Destroy(MenuEquipState* state) {
-    MenuEquip_WriteBackToSave(&state->menuEquip);
-    MenuEquip_ReleaseBackgrounds(&state->menuEquip);
+    MenuEquipObject* menuEquip = &state->menuEquip;
+
+    MenuEquip_WriteBackToSave(menuEquip);
+    MenuEquip_ReleaseBackgrounds(menuEquip);
     EasyTask_DestroyPool(&state->base.taskPool);
     ResourceMgr_ReinitManagers(NULL);
     DatMgr_ClearSlot(state->base.spareDataType);
@@ -975,7 +1031,7 @@ void ProcessOverlay_MenuEquip(MenuEquipState* state) {
     if (stage == PROCESS_STAGE_EXIT) {
         MenuEquip_Destroy(state);
     } else {
-        data_ov043_020c96e4.funcs[stage](state);
+        OvlProc_MenuEquip.funcs[stage](state);
     }
 }
 

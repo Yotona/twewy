@@ -9,7 +9,7 @@ src/Interface/Screen/Result.c:
     .text       start:0x020824a0 end:0x02084f74
     .rodata     start:0x0208ea40 end:0x0208ec24
     .data       start:0x0208f400 end:0x0208f884
-    .bss        start:0x0208fbe0 end:0x0208fc00
+    .bss        start:0x0208fbe0 end:0x0208fbe4
 
 src/Interface/Screen/ResultData.c:
     .text       start:0x02084f74 end:0x02087d74
@@ -34,11 +34,13 @@ src/Interface/Screen/Result/Result_num_Param.c:
     .data       start:0x0208fa38 end:0x0208fa50
 
 src/Interface/Screen/Result/Result_num_Param_sure.c:
+    complete
     .text       start:0x020891fc end:0x02089bd4
     .rodata     start:0x0208ee34 end:0x0208ee90
     .data       start:0x0208fa50 end:0x0208fa6c
 
 src/Interface/Screen/Result/Result_num_Param_sleep.c:
+    complete
     .text       start:0x02089bd4 end:0x0208a3ec
     .rodata     start:0x0208ee90 end:0x0208eeec
     .data       start:0x0208fa6c end:0x0208fa88

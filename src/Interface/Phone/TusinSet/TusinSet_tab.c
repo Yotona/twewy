@@ -25,8 +25,7 @@ static const SpriteAnimation TusinSet_tab_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = -13,
-    .posY              = 0xc,
+    .pos               = {-13, 0xc},
     .frameInfoCallback = TusinSet_tab_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,8 +52,8 @@ static void TusinSet_tab_Load(TusinSet_tab* tab, TusinSet_tab_Args* args) {
     anim.dataType = args->dataType;
     for (s16 i = 0; i < 8; i++) {
         anim.animIndex = i * 2 + 1;
-        anim.posX      = i * 14 + 138;
-        anim.posY      = 89;
+        anim.pos.x     = i * 14 + 138;
+        anim.pos.y     = 89;
         _Sprite_Load(&tab->sprites[i], &anim);
     }
 }

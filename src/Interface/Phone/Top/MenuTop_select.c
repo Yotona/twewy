@@ -18,19 +18,6 @@ static s32              MenuTop_select_RunTask(TaskPool* pool, Task* task, void*
 
 static const TaskHandle Tsk_MenuTop_select = {"Tsk_MenuTop_select", MenuTop_select_RunTask, sizeof(MenuTop_select)};
 
-static const s16 MenuTop_select_Frames[] = {1, 2, 3, 4, 5, 6, 7, 8};
-
-static const Point MenuTop_select_Positions[] = {
-    {0x22, 0x31},
-    {0x61, 0x31},
-    {0xA0, 0x31},
-    {0xDF, 0x31},
-    {0x22, 0x67},
-    {0x61, 0x67},
-    {0xA0, 0x67},
-    {0xDF, 0x67},
-};
-
 static const SpriteAnimation MenuTop_select_Anim = {
     .bits_0_1          = 1,
     .dataType          = 0,
@@ -40,8 +27,7 @@ static const SpriteAnimation MenuTop_select_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x20,
-    .posY              = 0x3C,
+    .pos               = {0x20, 0x3C},
     .frameInfoCallback = MenuTop_select_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -62,42 +48,38 @@ static SpriteFrameInfo* MenuTop_select_GetFrameInfo(Sprite* sprite, s32 arg, s32
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching
 static void MenuTop_select_Load(Sprite* sprite, MenuTop_select_Args* args) {
-    s16             frame;
-    Point           points[8];
-    s16             frameIds[8];
-    SpriteAnimation anim = MenuTop_select_Anim;
-
-    for (s32 i = 0; i < 8; i++) {
-        points[i] = MenuTop_select_Positions[i];
-    }
-
-    for (s32 i = 0; i < 8; i++) {
-        frameIds[i] = MenuTop_select_Frames[i];
-    }
+    SpriteAnimation anim      = MenuTop_select_Anim;
+    VtxXY           points[8] = {
+        { 34,  49},
+        { 97,  49},
+        {160,  49},
+        {223,  49},
+        { 34, 103},
+        { 97, 103},
+        {160, 103},
+        {223, 103},
+    };
+    s16 frameIds[8] = {1, 2, 3, 4, 5, 6, 7, 8};
 
     anim.dataType = args->dataType;
-    anim.posX     = points[args->entry].x;
-    anim.posY     = points[args->entry].y;
+    anim.pos      = points[args->entry];
 
     if (MenuTop_IsEntryAvailable(args->entry) == 0) {
         if (args->entry == 7) {
-            frame = 9;
+            anim.animIndex = 9;
         } else if (args->entry == 6) {
             if (MenuTop_IsInRestrictedArea() == 1) {
-                frame = 9;
+                anim.animIndex = 9;
             } else {
-                frame = 10;
+                anim.animIndex = 10;
             }
         } else {
-            frame = 10;
+            anim.animIndex = 10;
         }
     } else {
         anim.animIndex = frameIds[args->entry];
     }
-
-    anim.animIndex = frame;
     _Sprite_Load(sprite, &anim);
 }
 

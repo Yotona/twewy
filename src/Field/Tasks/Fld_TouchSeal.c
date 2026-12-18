@@ -44,8 +44,7 @@ static const SpriteAnimation Fld_TouchSeal_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0400,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_TouchSeal_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -74,10 +73,10 @@ static SpriteFrameInfo* Fld_TouchSeal_GetFrameInfo(Sprite* sprite, s32 arg, s32 
 static void Fld_TouchSeal_Load(Sprite* sprite, Ov030TouchSealConfig* arg1) {
     SpriteAnimation anim = Fld_TouchSeal_Anim;
 
-    anim.posX      = arg1->unk8;
+    anim.pos.x     = arg1->unk8;
     anim.packIndex = Fld_TouchSeal_Seals[arg1->unk4].unk0;
     anim.dataType  = arg1->unk0;
-    anim.posY      = arg1->unkA;
+    anim.pos.y     = arg1->unkA;
     _Sprite_Load(sprite, &anim);
 }
 

@@ -25,8 +25,7 @@ static const SpriteAnimation FriendList_btn_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_btn_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -49,7 +48,7 @@ static SpriteFrameInfo* FriendList_btn_GetFrameInfo(Sprite* sprite, s32 arg, s32
 
 static void FriendList_btn_Load(FriendList_btn* btn, FriendList_btn_Args* args) {
     SpriteAnimation anim         = FriendList_btn_Anim;
-    Point           positions[3] = {
+    VtxXY           positions[3] = {
         {214,  39},
         {214,  87},
         {214, 135},
@@ -58,8 +57,8 @@ static void FriendList_btn_Load(FriendList_btn* btn, FriendList_btn_Args* args) 
     anim.dataType = args->dataType;
     for (u16 i = 0; i < 3; i++) {
         anim.animIndex = 22;
-        anim.posX      = positions[i].x;
-        anim.posY      = positions[i].y;
+        anim.pos.x     = positions[i].x;
+        anim.pos.y     = positions[i].y;
         _Sprite_Load(&btn->sprites[i], &anim);
     }
 }

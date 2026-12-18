@@ -28,8 +28,7 @@ static const SpriteAnimation MenuTop_luckNum_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 230,
-    .posY              = 180,
+    .pos               = {230, 180},
     .frameInfoCallback = MenuTop_luckNum_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -117,8 +116,8 @@ void MenuTop_luckNum_Load(MenuTop_luckNum* luckNum, Sprite* sprites, MenuTop_luc
 
     for (u16 i = 0; i < 5; i++) {
         anim.animIndex = (s16)(digits[i] + 1);
-        anim.posX      = (s16)(i * 8 + 214);
-        anim.posY      = 182;
+        anim.pos.x     = (s16)(i * 8 + 214);
+        anim.pos.y     = 182;
         _Sprite_Load(&sprites[i], &anim);
     }
 }

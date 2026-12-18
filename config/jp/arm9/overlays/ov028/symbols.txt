@@ -149,15 +149,15 @@ NrepSeal_BinIdentifier kind:data(any) addr:0x020ed73c local
 Tsk_NrepSeal kind:data(any) addr:0x020ed744 local
 gNoiseReport kind:data(any) addr:0x020ed760
 NoiseReportSeq_SequenceName kind:data(any) addr:0x020ed764
-data_ov028_020ed3e8 kind:data(any) addr:0x020ed768
+@1533 kind:data(byte[11]) addr:0x020ed768 local
 @1435 kind:data(any) addr:0x020ed774 local
 @1434 kind:data(any) addr:0x020ed780 local
-data_ov028_020ed41c kind:data(any) addr:0x020ed79c
+@1978 kind:data(byte[9]) addr:0x020ed79c local
 @1677 kind:data(any) addr:0x020ed7a8 local
 @1458 kind:data(any) addr:0x020ed7c8 local
 @1457 kind:data(any) addr:0x020ed7d8 local
-data_ov028_020ed474 kind:data(any) addr:0x020ed7f4
-data_ov028_020ed484 kind:data(any) addr:0x020ed804
+@1539 kind:data(byte[15]) addr:0x020ed7f4 local
+@1538 kind:data(any) addr:0x020ed804 local
 @1439 kind:data(any) addr:0x020ed820 local
 @1434 kind:data(any) addr:0x020ed830 local
 @1781 kind:data(any) addr:0x020ed84c local

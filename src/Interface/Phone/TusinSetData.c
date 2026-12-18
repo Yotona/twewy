@@ -1,3 +1,8 @@
+#ifdef REGION_JP
+    #define func_02023480 func_020233d8
+    #define func_02047ec8 func_02048f68
+#endif
+
 #include "Display.h"
 #include "Engine/Core/Memory.h"
 #include "Engine/File/DatMgr.h"
@@ -186,7 +191,6 @@ void TusinSet_SortInventory(TusinSetObject* tusinSet) {
     Mem_Free(&gDebugHeap, buffer);
 }
 
-// Nonmatching: JP register rotation around the hoisted ability-flag table base
 void TusinSet_LoadFromSave(TusinSetObject* tusinSet) {
     RawPinData*      pinData;
     RawItemData*     itemData;
@@ -238,9 +242,8 @@ void TusinSet_LoadFromSave(TusinSetObject* tusinSet) {
     } else {
         for (j = 0; j < 3; j++) {
             for (i = 0; i < 4; i++) {
-                itemId                                  = gSaveData.friendStats[j].equippedThreads[i];
-                tusinSet->threads[4 + j * 4 + i].itemId = itemId;
-                index                                   = Inventory_GetCategorizedIndex(itemId);
+                tusinSet->threads[4 + j * 4 + i].itemId = gSaveData.friendStats[j].equippedThreads[i];
+                index = Inventory_GetCategorizedIndex(tusinSet->threads[4 + j * 4 + i].itemId);
 #ifdef REGION_USA
                 if (index == 0xFFFF) {
                     tusinSet->threads[4 + j * 4 + i].abilityUnlocked = 0;

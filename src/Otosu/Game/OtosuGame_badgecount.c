@@ -22,8 +22,7 @@ static const SpriteAnimation OtosuGame_badgecount_AnimSpriteA = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x80,
-    .posY              = 0x60,
+    .pos               = {0x80, 0x60},
     .frameInfoCallback = OtosuGame_badgecount_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -49,8 +48,7 @@ static const SpriteAnimation OtosuGame_badgecount_AnimDigit = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x80,
-    .posY              = 0x60,
+    .pos               = {0x80, 0x60},
     .frameInfoCallback = OtosuGame_badgecount_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -76,8 +74,7 @@ static const SpriteAnimation OtosuGame_badgecount_AnimSpriteB = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x80,
-    .posY              = 0x60,
+    .pos               = {0x80, 0x60},
     .frameInfoCallback = OtosuGame_badgecount_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -103,7 +100,7 @@ static void OtosuGame_badgecount_LoadSpriteA(OtosuGame_badgecount* data, Sprite*
 
     anim.owner    = data;
     anim.dataType = data->dataType;
-    anim.posY     = anim.posY + data->index * 0x13;
+    anim.pos.y    = anim.pos.y + data->index * 0x13;
 
     _Sprite_Load(sprite, &anim);
 }
@@ -127,10 +124,10 @@ static void OtosuGame_badgecount_LoadDigit(OtosuGame_badgecount* data, Sprite* s
     anim.animIndex = lut[index];
 
     if (index < 3) {
-        anim.posX = anim.posX + (2 - index) * 6;
+        anim.pos.x = anim.pos.x + (2 - index) * 6;
     }
 
-    anim.posY = anim.posY + data->index * 0x13;
+    anim.pos.y = anim.pos.y + data->index * 0x13;
 
     _Sprite_Load(sprite, &anim);
 }

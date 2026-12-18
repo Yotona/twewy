@@ -37,8 +37,7 @@ static const SpriteAnimation Fld_TalkEventPlate_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0000,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_TalkEventPlate_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -63,8 +62,8 @@ static void Fld_TalkEventPlate_Load(Sprite* sprite, Ov030PlateConfig* arg1, s32 
     SpriteAnimation anim = Fld_TalkEventPlate_Anim;
 
     anim.dataType  = arg1->dataType;
-    anim.posX      = arg2;
-    anim.posY      = arg3;
+    anim.pos.x     = arg2;
+    anim.pos.y     = arg3;
     anim.animIndex = arg1->animIndex;
     _Sprite_Load(sprite, &anim);
 }
