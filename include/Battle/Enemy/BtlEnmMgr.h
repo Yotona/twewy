@@ -549,8 +549,8 @@ void BtlEnmMgr_LinkWithGroup(BattleNoiseActor* actor, s32 group);
 typedef struct BattleEnemySave {
     /* 0x00 */ u32 unk_00;
     /* 0x04 */ u32 slots[9];
-    /* 0x28 */ s32 unk_28;
-    /* 0x2C */ s32 unk_2C;
+    /* 0x28 */ s32 topRow;
+    /* 0x2C */ s32 selectedRow;
     /* 0x30 */ u32 magic;
 } BattleEnemySave; // Size: 0x34
 

@@ -4,3 +4,84 @@
     .ctor       start:0x020f0804 end:0x020f0804 kind:rodata align:4
     .data       start:0x020f0820 end:0x020f0c20 kind:data align:32
     .bss        start:0x020f0c20 end:0x020f0c40 kind:bss align:32
+
+src/Battle/Partner/Joshua/BtlPlayer02.c:
+    .text       start:0x020e7360 end:0x020e8f68
+    .rodata     start:0x020f00d0 end:0x020f023c
+    .data       start:0x020f0820 end:0x020f0830
+
+src/Battle/Partner/Joshua/BtlArm_LockOn.c:
+    complete
+    .text       start:0x020e8f68 end:0x020e9c38
+    .rodata     start:0x020f023c end:0x020f026c
+    .data       start:0x020f0830 end:0x020f0844
+
+src/Battle/Partner/Joshua/BtlArm_Obs.c:
+    complete
+    .text       start:0x020e9c38 end:0x020ea3fc
+    .rodata     start:0x020f026c end:0x020f0314
+    .data       start:0x020f0844 end:0x020f0854
+
+src/Battle/Partner/Joshua/BtlArm_Laser.c:
+    .text       start:0x020ea3fc end:0x020ea6d0
+    .rodata     start:0x020f0314 end:0x020f0340
+    .data       start:0x020f0854 end:0x020f0868
+
+src/Battle/Partner/Joshua/BtlArm_Angel.c:
+    complete
+    .text       start:0x020ea6d0 end:0x020eaa00
+    .rodata     start:0x020f0340 end:0x020f035c
+    .data       start:0x020f0868 end:0x020f087c
+
+src/Battle/Partner/Joshua/BtlArm_Element.c:
+    complete
+    .text       start:0x020eaa00 end:0x020ead98
+    .rodata     start:0x020f035c end:0x020f0378
+    .data       start:0x020f087c end:0x020f0890
+
+src/Battle/Partner/Joshua/BtlCmd_Num.c:
+    complete
+    .text       start:0x020ead98 end:0x020eb2ec
+    .rodata     start:0x020f0378 end:0x020f0394
+    .data       start:0x020f0890 end:0x020f08a0
+
+src/Battle/Partner/Joshua/BtlCard_Num.c:
+    .text       start:0x020eb2ec end:0x020eb9e4
+    .rodata     start:0x020f0394 end:0x020f0570
+    .data       start:0x020f08a0 end:0x020f08b0
+
+src/Battle/Partner/Joshua/BtlFeat10.c:
+    complete
+    .text       start:0x020eb9e4 end:0x020ec210
+    .rodata     start:0x020f0570 end:0x020f0624
+    .data       start:0x020f08b0 end:0x020f08f4
+    .bss        start:0x020f0c20 end:0x020f0c24
+
+src/Battle/Partner/Joshua/BtlFeat10_Aura.c:
+    .text       start:0x020ec210 end:0x020ec9b0
+    .rodata     start:0x020f0624 end:0x020f0688
+    .data       start:0x020f08f4 end:0x020f09e0
+    .bss        start:0x020f0c24 end:0x020f0c28
+
+src/Battle/Partner/Joshua/BtlFeat10_Obj.c:
+    complete
+    .text       start:0x020ec9b0 end:0x020ed134
+    .rodata     start:0x020f0688 end:0x020f0708
+    .data       start:0x020f09e0 end:0x020f0a08
+
+src/Battle/Partner/Joshua/BtlFeat11.c:
+    .text       start:0x020ed134 end:0x020ee084
+    .rodata     start:0x020f0708 end:0x020f0748
+    .data       start:0x020f0a08 end:0x020f0a3c
+    .bss        start:0x020f0c28 end:0x020f0c40
+
+src/Battle/Partner/Joshua/BtlFeat11_Meteo.c:
+    complete
+    .text       start:0x020ee084 end:0x020ee484
+    .rodata     start:0x020f0748 end:0x020f0764
+    .data       start:0x020f0a3c end:0x020f0a64
+
+src/Battle/Partner/Joshua/BtlFeat12.c:
+    .text       start:0x020ee484 end:0x020f00d0
+    .rodata     start:0x020f0764 end:0x020f0804
+    .data       start:0x020f0a64 end:0x020f0c20

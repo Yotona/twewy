@@ -7,26 +7,31 @@
 
 
 src/Battle/Partner/Beat/BtlPlayer03.c:
+    complete
     .text       start:0x020e7360 end:0x020e9e7c
     .rodata     start:0x020f07a0 end:0x020f0a2c
     .data       start:0x020f0e40 end:0x020f0e50
 
 src/Battle/Partner/Beat/BtlEff_Board.c:
+    complete
     .text       start:0x020e9e7c end:0x020ea160
     .rodata     start:0x020f0a2c end:0x020f0a78
     .data       start:0x020f0e50 end:0x020f0e64
 
 src/Battle/Partner/Beat/BtlCmd_Suit.c:
+    complete
     .text       start:0x020ea160 end:0x020ea6c0
     .rodata     start:0x020f0a78 end:0x020f0a94
     .data       start:0x020f0e64 end:0x020f0e74
 
 src/Battle/Partner/Beat/BtlCard_Suit.c:
+    complete
     .text       start:0x020ea6c0 end:0x020eb620
     .rodata     start:0x020f0a94 end:0x020f0ac0
     .data       start:0x020f0e74 end:0x020f0e88
 
 src/Battle/Partner/Beat/BtlFeat20.c:
+    complete
     .text       start:0x020eb620 end:0x020ebf00
     .rodata     start:0x020f0ac0 end:0x020f0b04
     .data       start:0x020f0e88 end:0x020f0eb8
@@ -37,6 +42,7 @@ src/Battle/Partner/Beat/BtlFeat20_Multi.c:
     .data       start:0x020f0eb8 end:0x020f0f14
 
 src/Battle/Partner/Beat/BtlFeat21.c:
+    complete
     .text       start:0x020ec644 end:0x020ed3f4
     .rodata     start:0x020f0b60 end:0x020f0bc4
     .data       start:0x020f0f14 end:0x020f0f5c
@@ -53,6 +59,7 @@ src/Battle/Partner/Beat/BtlFeat22.c:
     .bss        start:0x020f1060 end:0x020f1080
 
 src/Battle/Partner/Beat/BtlFeat22_Awa.c:
+    complete
     .text       start:0x020f0464 end:0x020f07a0
     .rodata     start:0x020f0e18 end:0x020f0e34
     .data       start:0x020f1034 end:0x020f1060

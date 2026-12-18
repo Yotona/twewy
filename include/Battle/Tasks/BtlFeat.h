@@ -9,7 +9,16 @@
 typedef struct BtlFeatEnmSnapshot {
     /* 0x00 */ BattleEnemyActor* unit;
     /* 0x04 */ BattleActor       actor;
-    /* 0x80 */ u8                reserved[0x1C];
+    /* 0x80 */ union {
+        u8 reserved[0x1C];
+        // Per-enemy state while Beat's final fusion sweeps across the screen.
+        struct {
+            u16 caughtBySweep;
+            u8  reserved_82[4];
+            s16 sweepOffsetX;
+            s16 reserved_88;
+        } beatSweep;
+    };
 } BtlFeatEnmSnapshot; // Size: 0x9C
 
 typedef void (*BtlFeatEnmSnapshotCallback)(s32, BtlFeatEnmSnapshot*, void*);
