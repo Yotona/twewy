@@ -46,5 +46,6 @@ void MI_CpuClear24(register u32* dest);
 u32 MI_CpuSwap(register u32 value, register u32* addr);
 
 void func_0203aafc(s32 dmaNo, void* dest, u32 data, u32 size);
+void func_0203ab7c(s32 dmaNo, const void* src, void* dest, u32 size);
 
 #endif // MI_CPUMEM_H

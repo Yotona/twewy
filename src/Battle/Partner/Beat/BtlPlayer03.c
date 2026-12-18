@@ -9,6 +9,8 @@
 #include "Battle/Core/BtlStage.h"
 #include "Battle/Partner/Beat.h"
 #include "Battle/Partner/BeatCard.h"
+#include "Battle/Psych/BtlAbility.h"
+#include "Battle/Tasks/BtlEff.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/EasyFade.h"
 #include "Engine/IO/Input.h"
@@ -24,206 +26,191 @@
     #define BEAT_TIMING(usa, jp) (usa)
 #endif
 
-extern void BtlEff_Splash_Spawn(s32 engine, s32 x, s32 y, s32 z, s32 kind, s32 arg5);
-extern s32  BtlAbility_IsActive(s32 item);
-extern s32  BtlAbility_IsActiveForPartner(s32 item);
-extern s32  BtlAbility_GetValue(s32 item);
-extern s32  BtlAbility_GetPartnerValue(s32 item);
-
-extern void func_ov006_020ea0e8(s16 playerIndex);
+typedef enum {
+    BTL_PLAYER03_FLAG_FINISHER = (1 << 1),  // the queued attack is the dash finisher
+    BTL_PLAYER03_FLAG_ALT_ANIM = (1 << 15), // uses the alternate animation set (encounters 10-12)
+} BtlPlayer03Flags;
 
 /// Per-frame player state of the third playable character.
 typedef struct BtlPlayer03 {
     /* 0x000 */ BattleActor       actor;
     /* 0x07C */ BattleSprite      sprite;    // body sprite
     /* 0x0DC */ BattleSprite      hitEffect; // attack-hit effect sprite
-    /* 0x13C */ u16               flags13C;
+    /* 0x13C */ u16               flags;     // BtlPlayer03Flags
     /* 0x13E */ s16               unk_13E;
-    /* 0x140 */ BattleEnemyActor* target; // enemy selected for the next attack
-    /* 0x144 */ s32               unk_144;
-    /* 0x148 */ s32               unk_148;
-    /* 0x14C */ s32               unk_14C;
-    /* 0x150 */ s16               unk_150;
+    /* 0x140 */ BattleEnemyActor* target;    // enemy selected for the next attack
+    /* 0x144 */ s32               approachX;
+    /* 0x148 */ s32               approachY;
+    /* 0x14C */ s32               approachZ;
+    /* 0x150 */ s16               comboCount;
     /* 0x152 */ s16               unk_152;
-    /* 0x154 */ s32               unk_154;
+    /* 0x154 */ s32               airborne;
     /* 0x158 */ u16               gaugeState;
-    /* 0x15A */ s16               unk_15A;
-    /* 0x15C */ s16               unk_15C;
-    /* 0x15E */ s16               unk_15E;
+    /* 0x15A */ s16               attackVoiceCooldown;
+    /* 0x15C */ s16               hurtVoiceCooldown;
+    /* 0x15E */ s16               blockCooldown;
     /* 0x160 */ s16               gaugeTimer;
     /* 0x164 */ void (*action)(struct BtlPlayer03* player);
     /* 0x168 */ s16 actionStep;
     /* 0x16A */ s16 actionTimer;
 } BtlPlayer03; // Size: 0x16C
 
-s32 func_ov006_020e9a90(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020e9bdc(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020e9dbc(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020e9df4(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020e9e14(TaskPool* pool, Task* task, void* args, s32 stage);
+static s32 BtlPlayer03_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-void func_ov006_020e7e60(BtlPlayer03* player);
-void func_ov006_020e7eb4(BtlPlayer03* player);
-void func_ov006_020e8038(BtlPlayer03* player);
-void func_ov006_020e834c(BtlPlayer03* player);
-void func_ov006_020e84b8(BtlPlayer03* player);
-void func_ov006_020e85f0(BtlPlayer03* player);
-void func_ov006_020e8690(BtlPlayer03* player);
-void func_ov006_020e87b4(BtlPlayer03* player);
-void func_ov006_020e88c0(BtlPlayer03* player);
-void func_ov006_020e8a40(BtlPlayer03* player);
-void func_ov006_020e8b98(BtlPlayer03* player);
-void func_ov006_020e8e78(BtlPlayer03* player);
-void func_ov006_020e8fa4(BtlPlayer03* player);
-void func_ov006_020e92a0(BtlPlayer03* player);
-void func_ov006_020e959c(BtlPlayer03* player);
-void func_ov006_020e9758(BtlPlayer03* player);
-void func_ov006_020e97f0(BtlPlayer03* player);
-void func_ov006_020e9920(BtlPlayer03* player);
-void func_ov006_020e99b4(BtlPlayer03* player);
+static void BtlPlayer03_WaitForStart(BtlPlayer03* player);
+static void BtlPlayer03_Hurt(BtlPlayer03* player);
+static void BtlPlayer03_KnockedDown(BtlPlayer03* player);
+static void BtlPlayer03_Recover(BtlPlayer03* player);
+static void BtlPlayer03_Guard(BtlPlayer03* player);
+static void BtlPlayer03_Defeated(BtlPlayer03* player);
+static void BtlPlayer03_LevelUp(BtlPlayer03* player);
+static void BtlPlayer03_Idle(BtlPlayer03* player);
+static void BtlPlayer03_Approach(BtlPlayer03* player);
+static void BtlPlayer03_ReturnToCenter(BtlPlayer03* player);
+static void BtlPlayer03_Combo(BtlPlayer03* player);
+static void BtlPlayer03_Finisher(BtlPlayer03* player);
+static void BtlPlayer03_AirAttack(BtlPlayer03* player);
+static void BtlPlayer03_AirFinisher(BtlPlayer03* player);
+static void BtlPlayer03_AirCancel(BtlPlayer03* player);
+static void BtlPlayer03_Block(BtlPlayer03* player);
+static void BtlPlayer03_Jump(BtlPlayer03* player);
+static void BtlPlayer03_Hover(BtlPlayer03* player);
+static void BtlPlayer03_Land(BtlPlayer03* player);
 
-const TaskStages data_ov006_020f07ac = {
-    .initialize = func_ov006_020e9a90,
-    .update     = func_ov006_020e9bdc,
-    .render     = func_ov006_020e9dbc,
-    .cleanup    = func_ov006_020e9df4,
-};
-
-char data_ov006_020f0e40[0x10] = "Tsk_BtlPlayer03";
-
-const TaskHandle data_ov006_020f07a0 = {data_ov006_020f0e40, func_ov006_020e9e14, sizeof(BtlPlayer03)};
+const TaskHandle Tsk_BtlPlayer03 = {"Tsk_BtlPlayer03", BtlPlayer03_RunTask, sizeof(BtlPlayer03)};
 
 /// Default animation table.
-const BattleSpriteAnim data_ov006_020f07bc[39] = {
-    {   1,    3,    2,   0},
-    {   1,    3,    2,   3},
-    {   1,    3,    2,   4},
-    {   4,    6,    5,   0},
-    {   4,    6,    5,   1},
-    {   4,    6,    5,   2},
-    {   4,    6,    5,   3},
-    {   4,    6,    5,   4},
-    {   4,    6,    5,   5},
-    {   4,    6,    5,   6},
-    {   4,    6,    5,   7},
-    {   4,    6,    5,   8},
-    {   4,    6,    5,   9},
-    {   4,    6,    5, 0xA},
-    {   4,    6,    5, 0xB},
-    {   4,    6,    5, 0xC},
-    {   4,    6,    5,   1},
-    { 0xD,  0xF,  0xE,   0},
-    { 0xD,  0xF,  0xE,   2},
-    { 0xD,  0xF,  0xE,   1},
-    { 0xD,  0xF,  0xE,   3},
-    {0x10, 0x12, 0x11,   1},
-    {0x13, 0x15, 0x14,   0},
-    {0x13, 0x15, 0x14,   1},
-    {0x13, 0x15, 0x14,   2},
-    {0x13, 0x15, 0x14,   3},
-    {0x16, 0x18, 0x17,   0},
-    {0x16, 0x18, 0x17,   1},
-    {0x16, 0x18, 0x17,   2},
-    {   7,    9,    8,   0},
-    { 0xA,  0xC,  0xB,   0},
-    { 0xA,  0xC,  0xB,   1},
-    { 0xA,  0xC,  0xB,   2},
-    { 0xA,  0xC,  0xB,   3},
-    { 0xA,  0xC,  0xB,   4},
-    {0x19, 0x1B, 0x1A,   0},
-    {0x19, 0x1B, 0x1A,   1},
-    {0x19, 0x1B, 0x1A,   3},
-    {0x1C, 0x1E, 0x1D,   0},
+static const BattleSpriteAnim BtlPlayer03_Anim[39] = {
+    { 1,  3,  2,  0},
+    { 1,  3,  2,  3},
+    { 1,  3,  2,  4},
+    { 4,  6,  5,  0},
+    { 4,  6,  5,  1},
+    { 4,  6,  5,  2},
+    { 4,  6,  5,  3},
+    { 4,  6,  5,  4},
+    { 4,  6,  5,  5},
+    { 4,  6,  5,  6},
+    { 4,  6,  5,  7},
+    { 4,  6,  5,  8},
+    { 4,  6,  5,  9},
+    { 4,  6,  5, 10},
+    { 4,  6,  5, 11},
+    { 4,  6,  5, 12},
+    { 4,  6,  5,  1},
+    {13, 15, 14,  0},
+    {13, 15, 14,  2},
+    {13, 15, 14,  1},
+    {13, 15, 14,  3},
+    {16, 18, 17,  1},
+    {19, 21, 20,  0},
+    {19, 21, 20,  1},
+    {19, 21, 20,  2},
+    {19, 21, 20,  3},
+    {22, 24, 23,  0},
+    {22, 24, 23,  1},
+    {22, 24, 23,  2},
+    { 7,  9,  8,  0},
+    {10, 12, 11,  0},
+    {10, 12, 11,  1},
+    {10, 12, 11,  2},
+    {10, 12, 11,  3},
+    {10, 12, 11,  4},
+    {25, 27, 26,  0},
+    {25, 27, 26,  1},
+    {25, 27, 26,  3},
+    {28, 30, 29,  0},
 };
 
-/// Alternate animation table, used when `flags13C` bit 15 is set.
-const BattleSpriteAnim data_ov006_020f08f4[39] = {
-    {   1,    3,    2,    2},
-    {   1,    3,    2,    5},
-    {   1,    3,    2,    2},
-    {   4,    6,    5,  0xE},
-    {   4,    6,    5,  0xF},
-    {   4,    6,    5, 0x10},
-    {   4,    6,    5, 0x11},
-    {   4,    6,    5, 0x12},
-    {   4,    6,    5, 0x13},
-    {   4,    6,    5,    6},
-    {   4,    6,    5,    7},
-    {   4,    6,    5,    8},
-    {   4,    6,    5,    9},
-    {   4,    6,    5,  0xA},
-    {   4,    6,    5,  0xB},
-    {   4,    6,    5,  0xC},
-    {   4,    6,    5,    1},
-    { 0xD,  0xF,  0xE,    0},
-    { 0xD,  0xF,  0xE,    2},
-    { 0xD,  0xF,  0xE,    1},
-    { 0xD,  0xF,  0xE,    3},
-    {0x10, 0x12, 0x11,    1},
-    {0x13, 0x15, 0x14,    0},
-    {0x13, 0x15, 0x14,    1},
-    {0x13, 0x15, 0x14,    2},
-    {0x13, 0x15, 0x14,    3},
-    {0x16, 0x18, 0x17,    0},
-    {0x16, 0x18, 0x17,    1},
-    {0x16, 0x18, 0x17,    2},
-    {   7,    9,    8,    0},
-    { 0xA,  0xC,  0xB,    0},
-    { 0xA,  0xC,  0xB,    1},
-    { 0xA,  0xC,  0xB,    2},
-    { 0xA,  0xC,  0xB,    3},
-    { 0xA,  0xC,  0xB,    4},
-    {0x19, 0x1B, 0x1A,    0},
-    {0x19, 0x1B, 0x1A,    1},
-    {0x19, 0x1B, 0x1A,    3},
-    {0x1C, 0x1E, 0x1D,    0},
+/// Alternate animation table, used with BTL_PLAYER03_FLAG_ALT_ANIM.
+static const BattleSpriteAnim BtlPlayer03_AnimAlt[39] = {
+    { 1,  3,  2,  2},
+    { 1,  3,  2,  5},
+    { 1,  3,  2,  2},
+    { 4,  6,  5, 14},
+    { 4,  6,  5, 15},
+    { 4,  6,  5, 16},
+    { 4,  6,  5, 17},
+    { 4,  6,  5, 18},
+    { 4,  6,  5, 19},
+    { 4,  6,  5,  6},
+    { 4,  6,  5,  7},
+    { 4,  6,  5,  8},
+    { 4,  6,  5,  9},
+    { 4,  6,  5, 10},
+    { 4,  6,  5, 11},
+    { 4,  6,  5, 12},
+    { 4,  6,  5,  1},
+    {13, 15, 14,  0},
+    {13, 15, 14,  2},
+    {13, 15, 14,  1},
+    {13, 15, 14,  3},
+    {16, 18, 17,  1},
+    {19, 21, 20,  0},
+    {19, 21, 20,  1},
+    {19, 21, 20,  2},
+    {19, 21, 20,  3},
+    {22, 24, 23,  0},
+    {22, 24, 23,  1},
+    {22, 24, 23,  2},
+    { 7,  9,  8,  0},
+    {10, 12, 11,  0},
+    {10, 12, 11,  1},
+    {10, 12, 11,  2},
+    {10, 12, 11,  3},
+    {10, 12, 11,  4},
+    {25, 27, 26,  0},
+    {25, 27, 26,  1},
+    {25, 27, 26,  3},
+    {28, 30, 29,  0},
 };
 
-/// Picks the animation index of `anim` for the current battle difficulty.
-/// `variant` collapses duplicate anims for the simpler enemy sets.
-u16 func_ov006_020e7360(u32 anim, s32 variant) {
+/// Sprite animation of card `anim`: each card has a plain and a flipped animation.
+static u16 BtlPlayer03_CardAnim(u32 anim, s32 flipped) {
     u16 index = anim * 2;
 
-    if (variant != 0) {
+    if (flipped) {
         index++;
     }
     return index;
 }
 
-/// Retargets, steps, positions and renders one player sprite.
-void func_ov006_020e737c(BattleSprite* sprite, u16 anim, s32 posX, s32 posY) {
+/// Switches the card sprite to `anim`, then steps, positions and draws it.
+static void BtlPlayer03_DrawCardSprite(BattleSprite* sprite, u16 anim, s32 posX, s32 posY) {
     BtlSprite_SetAnim(sprite, anim, 0);
     BtlSprite_Update(sprite);
     BtlSprite_SetPosition(sprite, posX, posY);
     BtlSprite_Render(sprite);
 }
 
-// Nonmatching: (u16)(anim << 14) is folded to a single `lsl #30` instead of
-// the target's `lsl #14` + `lsr #16`; every other instruction matches.
-void func_ov006_020e73b8(BattleSprite* sprite, s32 anim, s32 variant, s32 posX, s32 posY, s16 spacing) {
-    if (anim == 0x10) {
-        func_ov006_020e737c(sprite, func_ov006_020e7360(4, variant), posX, posY);
+/// Draws a deck card: one sprite while the partner is airborne, otherwise the card's two halves
+/// `spacing` pixels apart. Card 16 is the combo card.
+void BtlPlayer03_DrawCard(BattleSprite* sprite, s32 anim, s32 flipped, s32 posX, s32 posY, s16 spacing) {
+    if (anim == 16) {
+        BtlPlayer03_DrawCardSprite(sprite, BtlPlayer03_CardAnim(4, flipped), posX, posY);
         return;
     }
-    if (BtlCmdQueue_IsPartnerJumping() != 0) {
-        func_ov006_020e737c(sprite, func_ov006_020e7360(anim, variant), posX, posY);
+    if (BtlCmdQueue_IsPartnerJumping()) {
+        BtlPlayer03_DrawCardSprite(sprite, BtlPlayer03_CardAnim(anim, flipped), posX, posY);
         return;
     }
-    func_ov006_020e737c(sprite, func_ov006_020e7360((u16)((u32)anim >> 2), variant), posX, posY);
+    BtlPlayer03_DrawCardSprite(sprite, BtlPlayer03_CardAnim((u16)((u32)anim >> 2), flipped), posX, posY);
     posX = (s16)(posX + spacing);
-    func_ov006_020e737c(sprite, func_ov006_020e7360((u16)(anim % 4), variant), posX, posY);
+    BtlPlayer03_DrawCardSprite(sprite, BtlPlayer03_CardAnim((u16)(anim % 4), flipped), posX, posY);
 }
 
-s32 func_ov006_020e7494(void) {
-    return Inventory_GetOwnedCount(0x2C0) != 0;
+/// TRUE when the Fusion Boost sticker is equipped.
+BOOL BtlPlayer03_HasFusionBoost(void) {
+    return Inventory_GetOwnedCount(ITEM_STICKER_FUSION_BOOST_BEAT) != 0;
 }
 
-void func_ov006_020e74b0(BeatCardManager* cards, s32 redeal) {
+/// Rolls how many more cards are drawn before the combo card.
+void BtlPlayer03_ResetComboDelay(BeatCardManager* cards, s32 redeal) {
     cards->comboDelay = RNG_Next(3);
 }
 
 /// Finds the suit entry with id `suitId` in the player's attack list.
-BeatCard* func_ov006_020e74c8(BattleList* list, s32 suitId) {
+BeatCard* BtlPlayer03_FindCard(BattleList* list, s32 suitId) {
     BeatCard* suit = BtlList_GetHead(list);
 
     while (suit != NULL) {
@@ -235,28 +222,29 @@ BeatCard* func_ov006_020e74c8(BattleList* list, s32 suitId) {
     return suit;
 }
 
-/// TRUE when the player has built up enough combo to fire and just ran out of delay.
-s32 func_ov006_020e74fc(BeatCardManager* cards) {
+/// TRUE when at least five cards are out and the combo delay just ran out.
+static BOOL BtlPlayer03_IsComboReady(BeatCardManager* cards) {
     if (cards->count < 5) {
-        return 0;
+        return FALSE;
     }
     if (cards->comboDelay < 0) {
-        return 0;
+        return FALSE;
     }
     cards->comboDelay--;
     if (cards->comboDelay < 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-/// Pops the next attack animation id of the shared queue.
-u16 func_ov006_020e7538(BeatCardManager* cards) {
+/// Draws the next card of the command deck: the combo card when it is due, otherwise a suit
+/// card, which gets one of four random ranks while the partner is on the ground.
+u16 BtlPlayer03_DrawNextCard(BeatCardManager* cards) {
     BattleCmdDeck* queue = gBattle->cmdDeck;
     u16            anim;
 
-    if (func_ov006_020e74fc(cards) != 0) {
-        return 0x10;
+    if (BtlPlayer03_IsComboReady(cards)) {
+        return 16;
     }
     if (queue->remaining == 0) {
         BtlCmdDeck_Refill();
@@ -271,37 +259,37 @@ u16 func_ov006_020e7538(BeatCardManager* cards) {
 }
 
 /// Installs the per-frame action callback and restarts its step/timer.
-void func_ov006_020e75bc(BtlPlayer03* player, void (*action)(BtlPlayer03*)) {
+static void BtlPlayer03_SetAction(BtlPlayer03* player, void (*action)(BtlPlayer03*)) {
     player->action      = action;
     player->actionStep  = 0;
     player->actionTimer = 0;
 }
 
 /// Sets up the body and hit-effect sprites of the player.
-void func_ov006_020e75d4(BtlPlayer03* player) {
+static void BtlPlayer03_LoadSprites(BtlPlayer03* player) {
     switch (gBattle->encounterId) {
-        case 0xA:
-        case 0xB:
-        case 0xC:
-            player->flags13C |= 0x8000;
+        case 10:
+        case 11:
+        case 12:
+            player->flags |= BTL_PLAYER03_FLAG_ALT_ANIM;
             break;
     }
-    BtlSprite_LoadFromTable(1, &player->sprite, &Iden_BtlPly03,
-                            (player->flags13C & 0x8000) ? data_ov006_020f08f4 : data_ov006_020f07bc, 2, 0x1F, 0x64);
+    BtlSprite_LoadFromTable(DISPLAY_SUB, &player->sprite, &Iden_BtlPly03,
+                            (player->flags & BTL_PLAYER03_FLAG_ALT_ANIM) ? BtlPlayer03_AnimAlt : BtlPlayer03_Anim, 2, 31, 100);
     BtlSprite_SetAnimFromTable(&player->sprite, 2, 0);
-    BtlHit_LoadSparkForActor(1, &player->hitEffect, &player->actor);
+    BtlHit_LoadSparkForActor(DISPLAY_SUB, &player->hitEffect, &player->actor);
 }
 
-void func_ov006_020e7684(BtlPlayer03* player) {
-    if (player->unk_15A > 0) {
-        player->unk_15A--;
+static void BtlPlayer03_TickVoiceCooldowns(BtlPlayer03* player) {
+    if (player->attackVoiceCooldown > 0) {
+        player->attackVoiceCooldown--;
     }
-    if (player->unk_15C > 0) {
-        player->unk_15C--;
+    if (player->hurtVoiceCooldown > 0) {
+        player->hurtVoiceCooldown--;
     }
 }
 
-void func_ov006_020e76b0(BtlPlayer03* player, s32 step) {
+static void BtlPlayer03_SetHurtAnim(BtlPlayer03* player, s32 step) {
     u16 anim;
 
     switch (step) {
@@ -322,107 +310,107 @@ void func_ov006_020e76b0(BtlPlayer03* player, s32 step) {
         anim += 3;
     }
     BtlSprite_SetAnimFromTable(&player->sprite, anim, 1);
-    if (step != 0) {
+    if (step) {
         return;
     }
     BtlSprite_Restart(&player->sprite);
 }
 
 /// Plays one of the short "landing/combo" voice clips.
-void func_ov006_020e772c(BtlPlayer03* player, s32 arg1) {
-    if (arg1 != 0) {
+static void BtlPlayer03_PlayHurtVoice(BtlPlayer03* player, s32 heavy) {
+    if (heavy) {
         switch (RNG_Next(2)) {
             case 0:
-                BtlSe_PlayAtSubX(0x3E5, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_DMG_L01, player->actor.position.x);
                 return;
             case 1:
-                BtlSe_PlayAtSubX(0x3E6, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_DMG_L02, player->actor.position.x);
                 return;
         }
     } else {
-        if (player->unk_15C > 0) {
+        if (player->hurtVoiceCooldown > 0) {
             return;
         }
         switch (RNG_Next(3)) {
             case 0:
-                BtlSe_PlayAtSubX(0x3E2, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_DMG01, player->actor.position.x);
                 break;
             case 1:
-                BtlSe_PlayAtSubX(0x3E3, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_DMG02, player->actor.position.x);
                 break;
             case 2:
-                BtlSe_PlayAtSubX(0x3E4, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_DMG03, player->actor.position.x);
                 break;
         }
-        player->unk_15C = BEAT_TIMING(45, 30);
+        player->hurtVoiceCooldown = BEAT_TIMING(45, 30);
     }
 }
 
 /// Plays one of the longer attack voice clips.
-void func_ov006_020e77f8(BtlPlayer03* player, s32 arg1) {
-    if (arg1 != 0) {
+static void BtlPlayer03_PlayAttackVoice(BtlPlayer03* player, s32 finisher) {
+    if (finisher) {
         switch (RNG_Next(9)) {
             case 0:
-                BtlSe_PlayAtSubX(0x3D3, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_FB01, player->actor.position.x);
                 return;
             case 1:
-                BtlSe_PlayAtSubX(0x3D4, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_FB02, player->actor.position.x);
                 return;
             case 2:
-                BtlSe_PlayAtSubX(0x3D5, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_FB03, player->actor.position.x);
                 return;
             case 3:
-                BtlSe_PlayAtSubX(0x3D6, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_FB04, player->actor.position.x);
                 return;
             case 4:
-                BtlSe_PlayAtSubX(0x3D7, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_FB05, player->actor.position.x);
                 return;
             case 5:
-                BtlSe_PlayAtSubX(0x3D8, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_FB06, player->actor.position.x);
                 return;
             case 6:
-                BtlSe_PlayAtSubX(0x3D9, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_FB07, player->actor.position.x);
                 return;
             case 7:
-                BtlSe_PlayAtSubX(0x3DA, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_FB08, player->actor.position.x);
                 return;
             case 8:
-                BtlSe_PlayAtSubX(0x3DB, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_FB09, player->actor.position.x);
                 return;
         }
-    } else if (player->unk_15A <= 0) {
+    } else if (player->attackVoiceCooldown <= 0) {
         switch (RNG_Next(8)) {
             case 0:
-                BtlSe_PlayAtSubX(0x3CB, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_ATC01, player->actor.position.x);
                 break;
             case 1:
-                BtlSe_PlayAtSubX(0x3CC, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_ATC02, player->actor.position.x);
                 break;
             case 2:
-                BtlSe_PlayAtSubX(0x3CD, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_ATC03, player->actor.position.x);
                 break;
             case 3:
-                BtlSe_PlayAtSubX(0x3CE, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_ATC04, player->actor.position.x);
                 break;
             case 4:
-                BtlSe_PlayAtSubX(0x3CF, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_ATC05, player->actor.position.x);
                 break;
             case 5:
-                BtlSe_PlayAtSubX(0x3D0, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_ATC06, player->actor.position.x);
                 break;
             case 6:
-                BtlSe_PlayAtSubX(0x3D1, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_ATC07, player->actor.position.x);
                 break;
             case 7:
-                BtlSe_PlayAtSubX(0x3D2, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_ATC08, player->actor.position.x);
                 break;
         }
-        player->unk_15A = BEAT_TIMING(45, 30);
+        player->attackVoiceCooldown = BEAT_TIMING(45, 30);
     }
 }
 
 /// Spawns the suit actor the player attacks with.
-s32 func_ov006_020e79d4(BtlPlayer03* player) {
+static s32 BtlPlayer03_PickTarget(BtlPlayer03* player) {
     BattleEnemyActor* target;
     s32               result;
     s32               facing;
@@ -434,7 +422,7 @@ s32 func_ov006_020e79d4(BtlPlayer03* player) {
     }
 
     result = 1;
-    if (player->unk_154 != 0) {
+    if (player->airborne) {
         target = BtlMgr_FindNearestTarget(player->actor.position.x, facing, result);
         if (target == NULL) {
             target = BtlMgr_FindFarthestTarget(player->actor.position.x, facing, 0);
@@ -459,26 +447,26 @@ s32 func_ov006_020e79d4(BtlPlayer03* player) {
 }
 
 /// Places the player at `distance`/`height` in front of the partner it attacks.
-void func_ov006_020e7a9c(BtlPlayer03* player, s32 distance, s32 height) {
+static void BtlPlayer03_SetApproachPoint(BtlPlayer03* player, s32 distance, s32 height) {
     s32 offset;
 
 #ifndef REGION_JP
-    if (player->target->actor.flags & 0x10) {
+    if (player->target->actor.flags & ACTOR_FLAG_INTANGIBLE) {
         return;
     }
 #endif
-    offset = player->target->actor.radius + 0x10 + distance;
+    offset = player->target->actor.radius + 16 + distance;
     if (player->actor.isFlipped == 0) {
-        player->unk_144 = player->target->actor.position.x + (offset << 0xC);
+        player->approachX = player->target->actor.position.x + I2F(offset);
     } else {
-        player->unk_144 = player->target->actor.position.x - (offset << 0xC);
+        player->approachX = player->target->actor.position.x - I2F(offset);
     }
-    player->unk_148 = player->target->actor.position.y;
-    player->unk_14C = player->target->actor.position.z - ((player->target->actor.centerHeight + height) << 0xC);
+    player->approachY = player->target->actor.position.y;
+    player->approachZ = player->target->actor.position.z - I2F(player->target->actor.centerHeight + height);
 }
 
 /// Applies a hit of attack `attackId` from the partner to the current target.
-s32 func_ov006_020e7afc(BtlPlayer03* player, u16 attackId) {
+static s32 BtlPlayer03_HitTarget(BtlPlayer03* player, u16 attackId) {
     s32 result = 0;
     s32 facing;
 
@@ -487,7 +475,7 @@ s32 func_ov006_020e7afc(BtlPlayer03* player, u16 attackId) {
     } else {
         facing = 0;
     }
-    if (BtlMgr_IsTargetOnSide(player->target, facing) != 0) {
+    if (BtlMgr_IsTargetOnSide(player->target, facing)) {
         result = BtlHit_AttackActor(BtlHit_GetAttackInfo(attackId), &player->actor.baseArgs, &player->target->actor,
                                     player->actor.position.x);
     }
@@ -498,7 +486,7 @@ s32 func_ov006_020e7afc(BtlPlayer03* player, u16 attackId) {
 }
 
 /// Same as the un-scaled variant, but scales the hit by the equipped item level.
-s32 func_ov006_020e7b58(BtlPlayer03* player, u16 attackId) {
+static s32 BtlPlayer03_HitTargetWithStatus(BtlPlayer03* player, u16 attackId) {
     s32              result = 0;
     s32              facing;
     BattleAttackInfo hit;
@@ -508,10 +496,10 @@ s32 func_ov006_020e7b58(BtlPlayer03* player, u16 attackId) {
     } else {
         facing = 0;
     }
-    if (BtlMgr_IsTargetOnSide(player->target, facing) != 0) {
+    if (BtlMgr_IsTargetOnSide(player->target, facing)) {
         hit = *BtlHit_GetAttackInfo(attackId);
-        if (BtlAbility_IsActive(0x21) != 0) {
-            hit.flags.bits.statusEffect = BtlAbility_GetValue(0x21);
+        if (BtlAbility_IsActive(33)) {
+            hit.flags.bits.statusEffect = BtlAbility_GetValue(33);
         }
         result = BtlHit_AttackActor(&hit, &player->actor.baseArgs, &player->target->actor, player->actor.position.x);
     }
@@ -522,85 +510,85 @@ s32 func_ov006_020e7b58(BtlPlayer03* player, u16 attackId) {
 }
 
 /// Spawns the player's dash/impact effect `distance` behind and `height` above it.
-void func_ov006_020e7bf8(BtlPlayer03* player, s32 distance, s32 height) {
+static void BtlPlayer03_SpawnSplash(BtlPlayer03* player, s32 distance, s32 height) {
     s32 x;
 
     if (player->actor.isFlipped == 0) {
-        x = player->actor.position.x - (distance << 0xC);
+        x = player->actor.position.x - I2F(distance);
     } else {
-        x = player->actor.position.x + (distance << 0xC);
+        x = player->actor.position.x + I2F(distance);
     }
-    BtlEff_Splash_Spawn(1, x, player->actor.position.y, player->actor.position.z + (height << 0xC), 0x10, 0);
+    BtlEff_Splash_Spawn(DISPLAY_SUB, x, player->actor.position.y, player->actor.position.z + I2F(height), 16, 0);
 }
 
 /// Picks the main-screen action for a pending command.
-void func_ov006_020e7c44(BtlPlayer03* player, u32 command) {
+static void BtlPlayer03_StartMainCommand(BtlPlayer03* player, u32 command) {
     switch (command) {
         case 7:
-            func_ov006_020e75bc(player, func_ov006_020e97f0);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Jump);
             return;
         case 6:
-            if (player->flags13C & 0x8000) {
+            if (player->flags & BTL_PLAYER03_FLAG_ALT_ANIM) {
                 return;
             }
-            if (Inventory_GetOwnedCount(0x2C5) == 0) {
+            if (Inventory_GetOwnedCount(ITEM_STICKER_BLOCK_BEAT) == 0) {
                 return;
             }
-            if (player->unk_15E > 0) {
+            if (player->blockCooldown > 0) {
                 return;
             }
             BtlCmdQueue_SetPartnerReady(0);
-            func_ov006_020e75bc(player, func_ov006_020e9758);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Block);
             return;
         case 3:
-            if (Inventory_GetOwnedCount(0x2C4) != 0) {
-                func_ov006_020e75bc(player, func_ov006_020e959c);
+            if (Inventory_GetOwnedCount(ITEM_STICKER_AIR_CANCEL)) {
+                BtlPlayer03_SetAction(player, BtlPlayer03_AirCancel);
                 return;
             }
-            func_ov006_020e75bc(player, func_ov006_020e8a40);
+            BtlPlayer03_SetAction(player, BtlPlayer03_ReturnToCenter);
             return;
         case 8:
-            func_ov006_020e75bc(player, func_ov006_020e8a40);
+            BtlPlayer03_SetAction(player, BtlPlayer03_ReturnToCenter);
             return;
         case 1:
         case 4:
         case 5:
-            player->flags13C &= ~2;
-            if (player->unk_150 == 0) {
-                func_ov006_020e75bc(player, func_ov006_020e88c0);
+            player->flags &= ~BTL_PLAYER03_FLAG_FINISHER;
+            if (player->comboCount == 0) {
+                BtlPlayer03_SetAction(player, BtlPlayer03_Approach);
                 return;
             }
-            func_ov006_020e75bc(player, func_ov006_020e8b98);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Combo);
             return;
         case 2:
-            player->flags13C |= 2;
-            func_ov006_020e75bc(player, func_ov006_020e88c0);
+            player->flags |= BTL_PLAYER03_FLAG_FINISHER;
+            BtlPlayer03_SetAction(player, BtlPlayer03_Approach);
             return;
     }
 }
 
 /// Picks the sub-screen action for a pending command.
-void func_ov006_020e7d78(BtlPlayer03* player, u32 command) {
+static void BtlPlayer03_StartSubCommand(BtlPlayer03* player, u32 command) {
     switch (command) {
         case 8:
-            func_ov006_020e75bc(player, func_ov006_020e8a40);
+            BtlPlayer03_SetAction(player, BtlPlayer03_ReturnToCenter);
             return;
         case 3:
-            func_ov006_020e75bc(player, func_ov006_020e99b4);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Land);
             return;
         case 1:
         case 4:
         case 5:
-            func_ov006_020e75bc(player, func_ov006_020e8fa4);
+            BtlPlayer03_SetAction(player, BtlPlayer03_AirAttack);
             return;
         case 2:
-            func_ov006_020e75bc(player, func_ov006_020e92a0);
+            BtlPlayer03_SetAction(player, BtlPlayer03_AirFinisher);
             return;
     }
 }
 
 /// Reacts to a new command becoming active.
-void func_ov006_020e7dec(BtlPlayer03* player, s32 changed, s32 arg2) {
+static void BtlPlayer03_HandleCommand(BtlPlayer03* player, s32 airborne, s32 resetCombo) {
     s32 cmd = BtlCmdQueue_Pop();
 
     switch (BtlCmdQueue_TakeDirection()) {
@@ -611,22 +599,22 @@ void func_ov006_020e7dec(BtlPlayer03* player, s32 changed, s32 arg2) {
             player->actor.isFlipped = 0;
             break;
     }
-    if (cmd != 0) {
-        player->unk_154 = changed;
-        if (arg2 != 0) {
-            player->unk_150 = 0;
+    if (cmd) {
+        player->airborne = airborne;
+        if (resetCombo) {
+            player->comboCount = 0;
         }
     }
-    if (changed != 0) {
-        func_ov006_020e7d78(player, cmd);
+    if (airborne) {
+        BtlPlayer03_StartSubCommand(player, cmd);
         return;
     }
-    func_ov006_020e7c44(player, cmd);
+    BtlPlayer03_StartMainCommand(player, cmd);
 }
 
 /// Idle action: keeps the player facing the middle of its screen.
-void func_ov006_020e7e60(BtlPlayer03* player) {
-    if (BtlStage_ToScreenX(1, player->actor.position.x) < 0x80) {
+static void BtlPlayer03_WaitForStart(BtlPlayer03* player) {
+    if (BtlStage_ToScreenX(1, player->actor.position.x) < 128) {
         player->actor.isFlipped = 1;
     } else {
         player->actor.isFlipped = 0;
@@ -634,17 +622,17 @@ void func_ov006_020e7e60(BtlPlayer03* player) {
     if (gBattle->state != 2) {
         return;
     }
-    func_ov006_020e75bc(player, func_ov006_020e87b4);
+    BtlPlayer03_SetAction(player, BtlPlayer03_Idle);
 }
 
-void func_ov006_020e7eb4(BtlPlayer03* player) {
+static void BtlPlayer03_Hurt(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
             if (player->actionTimer == 0) {
                 gBattle->cmdCancelRequest = 1;
-                player->actor.flags |= 2;
-                func_ov006_020e76b0(player, 0);
-                func_ov006_020e772c(player, 0);
+                player->actor.flags |= ACTOR_FLAG_STAGGERED;
+                BtlPlayer03_SetHurtAnim(player, 0);
+                BtlPlayer03_PlayHurtVoice(player, 0);
                 player->actor.zGravity = 0x800;
                 player->actionTimer++;
             }
@@ -656,7 +644,7 @@ void func_ov006_020e7eb4(BtlPlayer03* player) {
             return;
         case 1:
             if (player->actionTimer == 0) {
-                func_ov006_020e76b0(player, 1);
+                BtlPlayer03_SetHurtAnim(player, 1);
                 player->actionTimer = player->actor.hit.stunTimer;
             }
             if (player->actionTimer > 0) {
@@ -673,22 +661,21 @@ void func_ov006_020e7eb4(BtlPlayer03* player) {
             return;
         case 2:
             if (player->actionTimer == 0) {
-                func_ov006_020e76b0(player, 2);
+                BtlPlayer03_SetHurtAnim(player, 2);
                 player->actionTimer++;
             }
             if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) == 0) {
                 return;
             }
-            player->actor.flags &= ~2;
+            player->actor.flags &= ~ACTOR_FLAG_STAGGERED;
             player->actor.position.x = gBattle->stages[1].centerX;
-            func_ov006_020e75bc(player, func_ov006_020e87b4);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Idle);
             return;
     }
 }
 
-// Nonmatching: register allocation of the flags read-modify-write
-// temporary (r3 vs r1) only.
-void func_ov006_020e8038(BtlPlayer03* player) {
+/// Knockdown: launched into the air, with a quick recovery when Safe Landing is equipped.
+static void BtlPlayer03_KnockedDown(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0: {
             s32 midX;
@@ -705,28 +692,28 @@ void func_ov006_020e8038(BtlPlayer03* player) {
                 }
                 BtlSprite_SetAnimFromTable(&player->sprite, 9, 1);
                 BtlSprite_Restart(&player->sprite);
-                func_ov006_020e772c(player, 1);
+                BtlPlayer03_PlayHurtVoice(player, 1);
                 player->actor.zGravity = 0x800;
                 player->actionTimer++;
             }
-            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0xA, 0);
+            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
+                BtlSprite_SetAnimFromTable(&player->sprite, 10, 0);
                 player->actionStep++;
                 player->actionTimer = 0;
             }
             break;
         }
         case 1:
-            if ((InputStatus.buttonState.pressedButtons & 0xCF3) && !(player->actor.flags & ACTOR_FLAG_NO_RECOVERY) &&
-                (Inventory_GetOwnedCount(ITEM_STICKER_SAFE_LANDING_BEAT) != 0))
+            if ((InputStatus.buttonState.pressedButtons & 0xCF3) && (player->actor.flags & ACTOR_FLAG_NO_RECOVERY) == 0 &&
+                Inventory_GetOwnedCount(ITEM_STICKER_SAFE_LANDING_BEAT))
             {
                 player->actor.flags |= ACTOR_FLAG_INTANGIBLE;
                 player->actor.flags &= ~(ACTOR_FLAG_STAGGERED | ACTOR_FLAG_LAUNCHED);
-                func_ov006_020e75bc(player, func_ov006_020e834c);
+                BtlPlayer03_SetAction(player, BtlPlayer03_Recover);
                 return;
             }
             if (player->actionTimer == 0 && player->actor.zVelocity >= 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0xB, 0);
+                BtlSprite_SetAnimFromTable(&player->sprite, 11, 0);
                 player->actionTimer++;
             }
             if (player->actor.position.z >= 0) {
@@ -736,20 +723,20 @@ void func_ov006_020e8038(BtlPlayer03* player) {
             break;
         case 2:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0xC, 1);
+                BtlSprite_SetAnimFromTable(&player->sprite, 12, 1);
                 player->actor.flags |= ACTOR_FLAG_INTANGIBLE;
                 player->actor.flags &= ~(ACTOR_FLAG_STAGGERED | ACTOR_FLAG_LAUNCHED);
                 player->actionTimer++;
             }
-            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
+            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
                 player->actionStep++;
                 player->actionTimer = 0;
             }
             break;
         case 3:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0xD, 0);
-                player->actionTimer = 0x1E;
+                BtlSprite_SetAnimFromTable(&player->sprite, 13, 0);
+                player->actionTimer = 30;
             }
             player->actionTimer--;
             if (player->actionTimer <= 0) {
@@ -759,19 +746,19 @@ void func_ov006_020e8038(BtlPlayer03* player) {
             break;
         case 4:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0xE, 1);
-                BtlSe_PlayAtMainX(0x369, gBattle->player->position.x);
+                BtlSprite_SetAnimFromTable(&player->sprite, 14, 1);
+                BtlSe_PlayAtMainX(SEIDX_NEKU_BTL_KIZUKAI01, gBattle->player->position.x);
                 player->actionTimer++;
             }
-            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
-                func_ov006_020e75bc(player, func_ov006_020e834c);
+            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
+                BtlPlayer03_SetAction(player, BtlPlayer03_Recover);
             }
             break;
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
 }
 
-void func_ov006_020e834c(BtlPlayer03* player) {
+static void BtlPlayer03_Recover(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
             if (player->actionTimer == 0) {
@@ -785,10 +772,10 @@ void func_ov006_020e834c(BtlPlayer03* player) {
                 if (player->actor.position.x < midX) {
                     player->actor.isFlipped = 1;
                 }
-                BtlSprite_SetAnimFromTable(&player->sprite, 0xF, 1);
-                player->actor.flags &= 0xFFFFBFFD;
-                BtlActor_SetJumpDuration(&player->actor, 0x10);
-                player->actionTimer = 0x10;
+                BtlSprite_SetAnimFromTable(&player->sprite, 15, 1);
+                player->actor.flags &= ~(ACTOR_FLAG_LAUNCHED | ACTOR_FLAG_STAGGERED);
+                BtlActor_SetJumpDuration(&player->actor, 16);
+                player->actionTimer = 16;
             }
             if (player->actionTimer > 0) {
                 func_02026590(&player->actor.position.x, gBattle->stages[1].centerX, (u16)player->actionTimer);
@@ -802,19 +789,19 @@ void func_ov006_020e834c(BtlPlayer03* player) {
             break;
         case 1:
             if (player->actor.position.z >= 0) {
-                player->actor.flags &= ~0x10;
-                func_ov006_020e75bc(player, func_ov006_020e87b4);
+                player->actor.flags &= ~ACTOR_FLAG_INTANGIBLE;
+                BtlPlayer03_SetAction(player, BtlPlayer03_Idle);
             }
             break;
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
 }
 
-void func_ov006_020e84b8(BtlPlayer03* player) {
+static void BtlPlayer03_Guard(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
-            BtlSe_PlayAtSubX(0x85, player->actor.position.x);
-            BtlSprite_SetAnimFromTable(&player->sprite, 0x1D, 1);
+            BtlSe_PlayAtSubX(SEIDX_SE_PARTNER_GUARD, player->actor.position.x);
+            BtlSprite_SetAnimFromTable(&player->sprite, 29, 1);
             BtlSprite_Restart(&player->sprite);
             player->actionStep++;
             return;
@@ -842,24 +829,24 @@ void func_ov006_020e84b8(BtlPlayer03* player) {
                 return;
             }
             player->actor.position.x = gBattle->stages[1].centerX;
-            player->actor.flags &= ~8;
-            func_ov006_020e75bc(player, func_ov006_020e87b4);
+            player->actor.flags &= ~ACTOR_FLAG_GUARDING;
+            BtlPlayer03_SetAction(player, BtlPlayer03_Idle);
             return;
     }
 }
 
-void func_ov006_020e85f0(BtlPlayer03* player) {
+static void BtlPlayer03_Defeated(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x10, 1);
+                BtlSprite_SetAnimFromTable(&player->sprite, 16, 1);
                 BtlSprite_Restart(&player->sprite);
             }
             player->actionTimer = 0;
             player->actionStep++;
             return;
         case 1:
-            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
+            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
                 player->actionTimer = 0;
                 player->actionStep++;
             } else {
@@ -871,39 +858,39 @@ void func_ov006_020e85f0(BtlPlayer03* player) {
     }
 }
 
-void func_ov006_020e8690(BtlPlayer03* player) {
+static void BtlPlayer03_LevelUp(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
             gBattle->cmdCancelRequest = 1;
-            player->actor.flags |= 0x10;
+            player->actor.flags |= ACTOR_FLAG_INTANGIBLE;
             BtlSprite_SetPaletteMode(&player->sprite, 2);
-            BtlSprite_SetAnimFromTable(&player->sprite, 0x26, 1);
-            player->actor.zVelocity = -0x2000;
+            BtlSprite_SetAnimFromTable(&player->sprite, 38, 1);
+            player->actor.zVelocity = -I2F(2);
             player->actionStep++;
             break;
         case 1:
             if (player->actor.zVelocity > 0) {
                 player->actor.zVelocity = 0;
             }
-            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
+            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
                 BtlSprite_SetAnimFromTable(&player->sprite, 0, 0);
                 BtlSprite_SetPaletteMode(&player->sprite, 0);
                 player->actionStep++;
             }
             break;
         case 2:
-            if (!(gBattle->flags & BATTLE_FLAG_LEVEL_UP)) {
-                player->actor.flags &= ~0x10;
-                func_ov006_020e75bc(player, func_ov006_020e87b4);
+            if ((gBattle->flags & BATTLE_FLAG_LEVEL_UP) == 0) {
+                player->actor.flags &= ~ACTOR_FLAG_INTANGIBLE;
+                BtlPlayer03_SetAction(player, BtlPlayer03_Idle);
             }
             break;
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
 }
 
-void func_ov006_020e87b4(BtlPlayer03* player) {
+static void BtlPlayer03_Idle(BtlPlayer03* player) {
     if (player->actor.position.x != gBattle->stages[1].centerX) {
-        func_ov006_020e75bc(player, func_ov006_020e834c);
+        BtlPlayer03_SetAction(player, BtlPlayer03_Recover);
         return;
     }
     BtlCmdQueue_SetPartnerJumping(0);
@@ -925,61 +912,61 @@ void func_ov006_020e87b4(BtlPlayer03* player) {
     }
     player->actionTimer++;
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
-    func_ov006_020e7dec(player, 0, 1);
+    BtlPlayer03_HandleCommand(player, 0, 1);
 }
 
-void func_ov006_020e88c0(BtlPlayer03* player) {
+static void BtlPlayer03_Approach(BtlPlayer03* player) {
     if (player->actionTimer == 0) {
-        if (func_ov006_020e79d4(player) == 0) {
+        if (BtlPlayer03_PickTarget(player) == 0) {
             if (player->target == NULL) {
-                func_ov006_020e75bc(player, func_ov006_020e8a40);
+                BtlPlayer03_SetAction(player, BtlPlayer03_ReturnToCenter);
                 return;
             }
-            player->unk_154 = 1;
-            if (player->flags13C & 2) {
-                func_ov006_020e75bc(player, func_ov006_020e92a0);
+            player->airborne = 1;
+            if (player->flags & BTL_PLAYER03_FLAG_FINISHER) {
+                BtlPlayer03_SetAction(player, BtlPlayer03_AirFinisher);
                 return;
             }
-            func_ov006_020e75bc(player, func_ov006_020e8fa4);
+            BtlPlayer03_SetAction(player, BtlPlayer03_AirAttack);
             return;
         }
-        BtlSprite_SetAnimFromTable(&player->sprite, 0x11, 1);
+        BtlSprite_SetAnimFromTable(&player->sprite, 17, 1);
         BtlSprite_Restart(&player->sprite);
-        if (player->flags13C & 2) {
-            func_ov006_020e7a9c(player, 0x5A, 0);
-            player->actionTimer = 0x10;
+        if (player->flags & BTL_PLAYER03_FLAG_FINISHER) {
+            BtlPlayer03_SetApproachPoint(player, 90, 0);
+            player->actionTimer = 16;
         } else {
-            func_ov006_020e7a9c(player, 0x10, 0);
-            player->actionTimer = 0xA;
+            BtlPlayer03_SetApproachPoint(player, 16, 0);
+            player->actionTimer = 10;
         }
     }
     if (player->actionTimer > 0) {
-        func_020265d4(&player->actor.position.x, player->unk_144, (u16)player->actionTimer);
-        func_020265d4(&player->actor.position.y, player->unk_148, (u16)player->actionTimer);
+        func_020265d4(&player->actor.position.x, player->approachX, (u16)player->actionTimer);
+        func_020265d4(&player->actor.position.y, player->approachY, (u16)player->actionTimer);
         player->actionTimer--;
     }
     if (player->actionTimer <= 0) {
-        if (player->flags13C & 2) {
-            func_ov006_020e75bc(player, func_ov006_020e8e78);
+        if (player->flags & BTL_PLAYER03_FLAG_FINISHER) {
+            BtlPlayer03_SetAction(player, BtlPlayer03_Finisher);
         } else {
-            func_ov006_020e75bc(player, func_ov006_020e8b98);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Combo);
         }
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, 0);
 }
 
-void func_ov006_020e8a40(BtlPlayer03* player) {
+static void BtlPlayer03_ReturnToCenter(BtlPlayer03* player) {
     if (player->actionTimer == 0) {
         player->actor.zGravity = 0x800;
         if (player->actor.position.x == gBattle->stages[1].centerX && player->actor.position.y == gBattle->stages[1].centerY) {
             if (player->actor.position.z >= 0) {
-                func_ov006_020e75bc(player, func_ov006_020e87b4);
+                BtlPlayer03_SetAction(player, BtlPlayer03_Idle);
                 return;
             }
-            func_ov006_020e75bc(player, func_ov006_020e99b4);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Land);
             return;
         }
-        BtlSprite_SetAnimFromTable(&player->sprite, 0x12, 1);
+        BtlSprite_SetAnimFromTable(&player->sprite, 18, 1);
         BtlSprite_Restart(&player->sprite);
         enum {
             RETURN_FRAMES = BEAT_TIMING(8, 15)
@@ -994,77 +981,77 @@ void func_ov006_020e8a40(BtlPlayer03* player) {
     }
     if (player->actionTimer <= 0) {
         if (player->actor.position.z >= 0) {
-            func_ov006_020e75bc(player, func_ov006_020e87b4);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Idle);
         } else {
-            func_ov006_020e75bc(player, func_ov006_020e99b4);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Land);
         }
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, 0);
 }
 
-void func_ov006_020e8b98(BtlPlayer03* player) {
+static void BtlPlayer03_Combo(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0: {
-            s16 half = player->unk_150 % 2;
+            s16 half = player->comboCount % 2;
 
             if (player->actionTimer == 0) {
-                if (func_ov006_020e79d4(player) == 0) {
+                if (BtlPlayer03_PickTarget(player) == 0) {
                     if (player->target == NULL) {
-                        func_ov006_020e75bc(player, func_ov006_020e8a40);
+                        BtlPlayer03_SetAction(player, BtlPlayer03_ReturnToCenter);
                         return;
                     }
-                    player->unk_154 = 1;
-                    if (player->flags13C & 2) {
-                        func_ov006_020e75bc(player, func_ov006_020e92a0);
+                    player->airborne = 1;
+                    if (player->flags & BTL_PLAYER03_FLAG_FINISHER) {
+                        BtlPlayer03_SetAction(player, BtlPlayer03_AirFinisher);
                         return;
                     }
-                    func_ov006_020e75bc(player, func_ov006_020e8fa4);
+                    BtlPlayer03_SetAction(player, BtlPlayer03_AirAttack);
                     return;
                 }
-                BtlSprite_SetAnimFromTable(&player->sprite, (u16)(half + 0x13), 1);
+                BtlSprite_SetAnimFromTable(&player->sprite, (u16)(half + 19), 1);
                 BtlSprite_Restart(&player->sprite);
-                func_ov006_020ea0e8(0);
-                func_ov006_020e77f8(player, 0);
-                player->unk_150++;
+                BtlEff_Board_CreateTask(0);
+                BtlPlayer03_PlayAttackVoice(player, 0);
+                player->comboCount++;
                 player->actionTimer = 0;
                 if (half == 0) {
-                    func_ov006_020e7a9c(player, 0, 0);
+                    BtlPlayer03_SetApproachPoint(player, 0, 0);
                 } else {
                     player->actor.zVelocity = -0x2800;
-                    func_ov006_020e7a9c(player, 0x10, 0);
+                    BtlPlayer03_SetApproachPoint(player, 16, 0);
                 }
             }
-            func_02026590(&player->actor.position.x, player->unk_144, (u16)(s16)(0xC - player->actionTimer));
+            func_02026590(&player->actor.position.x, player->approachX, (u16)(s16)(12 - player->actionTimer));
             player->actionTimer++;
             if (half == 0) {
                 if (player->actionTimer == 8) {
-                    func_ov006_020e7afc(player, 0x1B);
+                    BtlPlayer03_HitTarget(player, 27);
                 }
             } else if (player->actionTimer == 3) {
-                func_ov006_020e7afc(player, 0x1B);
+                BtlPlayer03_HitTarget(player, 27);
             }
-            if (player->actionTimer >= 0xC) {
+            if (player->actionTimer >= 12) {
                 player->actionStep++;
                 player->actionTimer = 0;
             }
             break;
         }
         case 1:
-            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
+            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
                 player->actionStep++;
             }
             break;
         case 2:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x12, 1);
-                func_ov006_020e7a9c(player, 0x28, 0);
-                BtlActor_SetJumpDuration(&player->actor, 0xD);
-                player->actionTimer = 0xD;
-                player->unk_150     = 0;
+                BtlSprite_SetAnimFromTable(&player->sprite, 18, 1);
+                BtlPlayer03_SetApproachPoint(player, 40, 0);
+                BtlActor_SetJumpDuration(&player->actor, 13);
+                player->actionTimer = 13;
+                player->comboCount  = 0;
             }
             if (player->actionTimer > 0) {
-                func_020265d4(&player->actor.position.x, player->unk_144, (u16)player->actionTimer);
-                func_020265d4(&player->actor.position.y, player->unk_148, (u16)player->actionTimer);
+                func_020265d4(&player->actor.position.x, player->approachX, (u16)player->actionTimer);
+                func_020265d4(&player->actor.position.y, player->approachY, (u16)player->actionTimer);
                 player->actionTimer--;
             }
             if (player->actionTimer <= 0) {
@@ -1076,58 +1063,58 @@ void func_ov006_020e8b98(BtlPlayer03* player) {
             break;
     }
     if (player->actionStep >= 1) {
-        func_ov006_020e7dec(player, 0, 0);
+        BtlPlayer03_HandleCommand(player, 0, 0);
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, 0);
 }
 
-void func_ov006_020e8e78(BtlPlayer03* player) {
+static void BtlPlayer03_Finisher(BtlPlayer03* player) {
     if (player->actionTimer == 0) {
-        BtlSprite_SetAnimFromTable(&player->sprite, 0x15, 1);
-        func_ov006_020ea0e8(1);
-        func_ov006_020e7a9c(player, 0xA, 0);
+        BtlSprite_SetAnimFromTable(&player->sprite, 21, 1);
+        BtlEff_Board_CreateTask(1);
+        BtlPlayer03_SetApproachPoint(player, 10, 0);
     }
-    if (player->actionTimer == 0x10) {
-        player->actor.zGravity = 0x5000;
+    if (player->actionTimer == 16) {
+        player->actor.zGravity = I2F(5);
         BtlActor_SetJumpDuration(&player->actor, 5);
     }
-    if (player->actionTimer >= 0xF) {
-        s16 weight = 0x16 - player->actionTimer;
+    if (player->actionTimer >= 15) {
+        s16 weight = 22 - player->actionTimer;
 
         if (weight > 0) {
-            func_020265d4(&player->actor.position.x, player->unk_144, (u16)weight);
+            func_020265d4(&player->actor.position.x, player->approachX, (u16)weight);
         }
     }
-    if (player->actionTimer == 0x14) {
-        func_ov006_020e77f8(player, 1);
-        if (func_ov006_020e7b58(player, 0x1C) != 0) {
+    if (player->actionTimer == 20) {
+        BtlPlayer03_PlayAttackVoice(player, 1);
+        if (BtlPlayer03_HitTargetWithStatus(player, 28)) {
             player->actor.zGravity = 0x800;
-            func_ov006_020e7bf8(player, 0x40, -0x1E);
+            BtlPlayer03_SpawnSplash(player, 64, -30);
         }
     }
     player->actionTimer++;
-    if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
-        func_ov006_020e75bc(player, func_ov006_020e8a40);
+    if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
+        BtlPlayer03_SetAction(player, BtlPlayer03_ReturnToCenter);
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, 0);
 }
 
-void func_ov006_020e8fa4(BtlPlayer03* player) {
+static void BtlPlayer03_AirAttack(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
             if (player->actionTimer == 0) {
-                if (func_ov006_020e79d4(player) == 0) {
-                    func_ov006_020e75bc(player, func_ov006_020e8a40);
+                if (BtlPlayer03_PickTarget(player) == 0) {
+                    BtlPlayer03_SetAction(player, BtlPlayer03_ReturnToCenter);
                     return;
                 }
-                func_ov006_020e7a9c(player, 0x20, 0x20);
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x16, 1);
+                BtlPlayer03_SetApproachPoint(player, 32, 32);
+                BtlSprite_SetAnimFromTable(&player->sprite, 22, 1);
                 player->actionTimer = BEAT_TIMING(11, 15);
             }
             if (player->actionTimer > 0) {
-                func_020265d4(&player->actor.position.x, player->unk_144, (u16)player->actionTimer);
-                func_020265d4(&player->actor.position.y, player->unk_148, (u16)player->actionTimer);
-                func_02026590(&player->actor.position.z, player->unk_14C, (u16)player->actionTimer);
+                func_020265d4(&player->actor.position.x, player->approachX, (u16)player->actionTimer);
+                func_020265d4(&player->actor.position.y, player->approachY, (u16)player->actionTimer);
+                func_02026590(&player->actor.position.z, player->approachZ, (u16)player->actionTimer);
                 player->actionTimer--;
             }
             if (player->actionTimer <= 0) {
@@ -1138,19 +1125,19 @@ void func_ov006_020e8fa4(BtlPlayer03* player) {
             break;
         case 1:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x17, 1);
-                func_ov006_020ea0e8(2);
-                func_ov006_020e77f8(player, 0);
-                func_ov006_020e7a9c(player, -8, -8);
+                BtlSprite_SetAnimFromTable(&player->sprite, 23, 1);
+                BtlEff_Board_CreateTask(2);
+                BtlPlayer03_PlayAttackVoice(player, 0);
+                BtlPlayer03_SetApproachPoint(player, -8, -8);
                 player->actionTimer = 3;
             }
             if (player->actionTimer > 0) {
-                func_02026590(&player->actor.position.x, player->unk_144, (u16)player->actionTimer);
-                func_02026590(&player->actor.position.z, player->unk_14C, (u16)player->actionTimer);
+                func_02026590(&player->actor.position.x, player->approachX, (u16)player->actionTimer);
+                func_02026590(&player->actor.position.z, player->approachZ, (u16)player->actionTimer);
                 player->actionTimer--;
             }
             if (player->actionTimer == 1) {
-                func_ov006_020e7afc(player, 0x1D);
+                BtlPlayer03_HitTarget(player, 29);
             }
             if (player->actionTimer <= 0) {
                 player->actionStep++;
@@ -1160,13 +1147,13 @@ void func_ov006_020e8fa4(BtlPlayer03* player) {
             break;
         case 2:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x18, 1);
-                func_ov006_020e7a9c(player, 0x28, 0);
-                BtlActor_SetJumpDuration(&player->actor, 0xF);
-                player->actionTimer = 0xF;
+                BtlSprite_SetAnimFromTable(&player->sprite, 24, 1);
+                BtlPlayer03_SetApproachPoint(player, 40, 0);
+                BtlActor_SetJumpDuration(&player->actor, 15);
+                player->actionTimer = 15;
             }
             if (player->actionTimer > 0) {
-                func_020265d4(&player->actor.position.x, player->unk_144, (u16)player->actionTimer);
+                func_020265d4(&player->actor.position.x, player->approachX, (u16)player->actionTimer);
                 player->actionTimer--;
             }
             if (player->actionTimer <= 0) {
@@ -1176,34 +1163,34 @@ void func_ov006_020e8fa4(BtlPlayer03* player) {
             break;
         case 3:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x19, 0);
+                BtlSprite_SetAnimFromTable(&player->sprite, 25, 0);
                 player->actionTimer++;
             }
             player->actor.zVelocity = 0;
             break;
     }
     if (player->actionStep >= 2) {
-        func_ov006_020e7dec(player, 1, 0);
+        BtlPlayer03_HandleCommand(player, 1, 0);
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
 }
 
-void func_ov006_020e92a0(BtlPlayer03* player) {
+static void BtlPlayer03_AirFinisher(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
             if (player->actionTimer == 0) {
-                if (func_ov006_020e79d4(player) == 0) {
-                    func_ov006_020e75bc(player, func_ov006_020e8a40);
+                if (BtlPlayer03_PickTarget(player) == 0) {
+                    BtlPlayer03_SetAction(player, BtlPlayer03_ReturnToCenter);
                     return;
                 }
-                func_ov006_020e7a9c(player, 0x64, 0x32);
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x1A, 1);
+                BtlPlayer03_SetApproachPoint(player, 100, 50);
+                BtlSprite_SetAnimFromTable(&player->sprite, 26, 1);
                 player->actionTimer = BEAT_TIMING(18, 25);
             }
             if (player->actionTimer > 0) {
-                func_020265d4(&player->actor.position.x, player->unk_144, (u16)player->actionTimer);
-                func_020265d4(&player->actor.position.y, player->unk_148, (u16)player->actionTimer);
-                func_02026590(&player->actor.position.z, player->unk_14C, (u16)player->actionTimer);
+                func_020265d4(&player->actor.position.x, player->approachX, (u16)player->actionTimer);
+                func_020265d4(&player->actor.position.y, player->approachY, (u16)player->actionTimer);
+                func_02026590(&player->actor.position.z, player->approachZ, (u16)player->actionTimer);
                 player->actionTimer--;
             }
             if (player->actionTimer <= 0) {
@@ -1214,22 +1201,22 @@ void func_ov006_020e92a0(BtlPlayer03* player) {
             break;
         case 1:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x1B, 1);
-                func_ov006_020e7a9c(player, -8, -8);
+                BtlSprite_SetAnimFromTable(&player->sprite, 27, 1);
+                BtlPlayer03_SetApproachPoint(player, -8, -8);
                 player->actionTimer = 6;
             }
             if (player->actionTimer == 4) {
-                func_ov006_020ea0e8(2);
+                BtlEff_Board_CreateTask(2);
             }
             if (player->actionTimer > 0) {
-                func_02026590(&player->actor.position.x, player->unk_144, (u16)player->actionTimer);
-                func_02026590(&player->actor.position.z, player->unk_14C, (u16)player->actionTimer);
+                func_02026590(&player->actor.position.x, player->approachX, (u16)player->actionTimer);
+                func_02026590(&player->actor.position.z, player->approachZ, (u16)player->actionTimer);
                 player->actionTimer--;
             }
             if (player->actionTimer == 1) {
-                func_ov006_020e77f8(player, 1);
-                if (func_ov006_020e7b58(player, 0x1E) != 0) {
-                    func_ov006_020e7bf8(player, 0xC, -8);
+                BtlPlayer03_PlayAttackVoice(player, 1);
+                if (BtlPlayer03_HitTargetWithStatus(player, 30)) {
+                    BtlPlayer03_SpawnSplash(player, 12, -8);
                 }
             }
             if (player->actionTimer <= 0) {
@@ -1241,9 +1228,9 @@ void func_ov006_020e92a0(BtlPlayer03* player) {
         case 2:
             if (player->actionTimer == 0) {
                 BtlCmdQueue_SetPartnerJumping(0);
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x1C, 1);
-                func_ov006_020e7a9c(player, 0x40, 0);
-                BtlActor_SetJumpDuration(&player->actor, 0x14);
+                BtlSprite_SetAnimFromTable(&player->sprite, 28, 1);
+                BtlPlayer03_SetApproachPoint(player, 64, 0);
+                BtlActor_SetJumpDuration(&player->actor, 20);
                 player->actionTimer = BEAT_TIMING(15, 20);
             }
             if (player->actionTimer > 0) {
@@ -1252,22 +1239,22 @@ void func_ov006_020e92a0(BtlPlayer03* player) {
                 player->actionTimer--;
             }
             if (player->actionTimer <= 0) {
-                func_ov006_020e75bc(player, func_ov006_020e8a40);
+                BtlPlayer03_SetAction(player, BtlPlayer03_ReturnToCenter);
             }
             break;
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
 }
 
-void func_ov006_020e959c(BtlPlayer03* player) {
+static void BtlPlayer03_AirCancel(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x23, 1);
-                BtlSe_PlayAtSubX(0x3DC, player->actor.position.x);
+                BtlSprite_SetAnimFromTable(&player->sprite, 35, 1);
+                BtlSe_PlayAtSubX(SEIDX_BIITO_BTL_COUNTER01, player->actor.position.x);
                 player->actionTimer++;
             }
-            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
+            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
                 player->actionStep++;
                 player->actionTimer = 0;
             }
@@ -1276,12 +1263,12 @@ void func_ov006_020e959c(BtlPlayer03* player) {
             if (player->actionTimer == 0) {
                 BtlCmdQueue_SetPartnerJumping(1);
                 BtlCmdQueue_SetPartnerReady(1);
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x24, 0);
-                BtlActor_SetJumpDuration(&player->actor, 0x22);
+                BtlSprite_SetAnimFromTable(&player->sprite, 36, 0);
+                BtlActor_SetJumpDuration(&player->actor, 34);
                 player->actionTimer = BEAT_TIMING(20, 28);
             }
-            if (player->actionTimer <= 0x14) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x25, 1);
+            if (player->actionTimer <= 20) {
+                BtlSprite_SetAnimFromTable(&player->sprite, 37, 1);
             }
             if (player->actionTimer > 0) {
                 func_020265d4(&player->actor.position.x, gBattle->stages[1].centerX, (u16)player->actionTimer);
@@ -1296,47 +1283,47 @@ void func_ov006_020e959c(BtlPlayer03* player) {
             break;
         case 2:
             player->actor.zVelocity = 0;
-            func_ov006_020e75bc(player, func_ov006_020e9920);
+            BtlPlayer03_SetAction(player, BtlPlayer03_Hover);
             break;
     }
     BtlStage_SetCameraTarget(1, gBattle->stages[1].centerX, player->actor.position.y, player->actor.position.z);
 }
 
-void func_ov006_020e9758(BtlPlayer03* player) {
+static void BtlPlayer03_Block(BtlPlayer03* player) {
     if (player->actionTimer == 0) {
-        BtlSe_PlayAtSubX(0x180, player->actor.position.x);
-        player->actor.flags |= 8;
-        BtlSprite_SetAnimFromTable(&player->sprite, 0x1D, 1);
+        BtlSe_PlayAtSubX(SEIDX_SE_BEAT_SKATE, player->actor.position.x);
+        player->actor.flags |= ACTOR_FLAG_GUARDING;
+        BtlSprite_SetAnimFromTable(&player->sprite, 29, 1);
         BtlSprite_Restart(&player->sprite);
-        player->actionTimer = 0x1E;
+        player->actionTimer = 30;
     }
     player->actionTimer--;
     if (player->actionTimer > 0) {
         return;
     }
-    player->actor.flags &= ~8;
-    player->unk_15E = 5;
-    func_ov006_020e75bc(player, func_ov006_020e87b4);
+    player->actor.flags &= ~ACTOR_FLAG_GUARDING;
+    player->blockCooldown = 5;
+    BtlPlayer03_SetAction(player, BtlPlayer03_Idle);
 }
 
-void func_ov006_020e97f0(BtlPlayer03* player) {
+static void BtlPlayer03_Jump(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
             if (player->actionTimer == 0) {
-                BtlSe_PlayAtSubX(0x180, player->actor.position.x);
+                BtlSe_PlayAtSubX(SEIDX_SE_BEAT_SKATE, player->actor.position.x);
                 BtlCmdQueue_SetPartnerJumping(1);
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x1E, 1);
+                BtlSprite_SetAnimFromTable(&player->sprite, 30, 1);
                 player->actionTimer++;
             }
-            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
+            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
                 player->actionStep++;
                 player->actionTimer = 0;
             }
             break;
         case 1:
             if (player->actionTimer == 0) {
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x1F, 1);
-                BtlActor_SetJumpDuration(&player->actor, 0x20);
+                BtlSprite_SetAnimFromTable(&player->sprite, 31, 1);
+                BtlActor_SetJumpDuration(&player->actor, 32);
                 player->actionTimer = 8;
             }
             player->actionTimer--;
@@ -1347,33 +1334,33 @@ void func_ov006_020e97f0(BtlPlayer03* player) {
             break;
         case 2:
             if (player->actor.zVelocity >= 0) {
-                func_ov006_020e75bc(player, func_ov006_020e9920);
+                BtlPlayer03_SetAction(player, BtlPlayer03_Hover);
             }
             break;
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
 }
 
-void func_ov006_020e9920(BtlPlayer03* player) {
+static void BtlPlayer03_Hover(BtlPlayer03* player) {
     if (player->actionTimer == 0) {
-        BtlSprite_SetAnimFromTable(&player->sprite, 0x20, 0);
+        BtlSprite_SetAnimFromTable(&player->sprite, 32, 0);
         player->actionTimer = BEAT_TIMING(30, 22);
     }
     player->actionTimer--;
     if (player->actionTimer <= 0) {
-        func_ov006_020e75bc(player, func_ov006_020e99b4);
+        BtlPlayer03_SetAction(player, BtlPlayer03_Land);
         return;
     }
     player->actor.zVelocity = 0;
-    func_ov006_020e7dec(player, 1, 1);
+    BtlPlayer03_HandleCommand(player, 1, 1);
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
 }
 
-void func_ov006_020e99b4(BtlPlayer03* player) {
+static void BtlPlayer03_Land(BtlPlayer03* player) {
     switch (player->actionStep) {
         case 0:
             BtlCmdQueue_SetPartnerJumping(0);
-            BtlSprite_SetAnimFromTable(&player->sprite, 0x21, 1);
+            BtlSprite_SetAnimFromTable(&player->sprite, 33, 1);
             player->actionStep++;
             break;
         case 1:
@@ -1383,56 +1370,56 @@ void func_ov006_020e99b4(BtlPlayer03* player) {
             break;
         case 2:
             if (player->actionTimer == 0) {
-                BtlSe_PlayAtSubX(0x180, player->actor.position.x);
-                BtlSprite_SetAnimFromTable(&player->sprite, 0x22, 1);
+                BtlSe_PlayAtSubX(SEIDX_SE_BEAT_SKATE, player->actor.position.x);
+                BtlSprite_SetAnimFromTable(&player->sprite, 34, 1);
                 player->actionTimer++;
             }
-            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite) != 0) {
-                func_ov006_020e75bc(player, func_ov006_020e87b4);
+            if (SpriteMgr_IsAnimationFinished(&player->sprite.sprite)) {
+                BtlPlayer03_SetAction(player, BtlPlayer03_Idle);
             }
             break;
     }
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
 }
 
-s32 func_ov006_020e9a90(TaskPool* pool, Task* task, void* args) {
+static s32 BtlPlayer03_Init(TaskPool* pool, Task* task, void* args) {
     BtlPlayer03* player = task->data;
 
     MI_CpuSet(player, 0, sizeof(BtlPlayer03));
     BtlActor_Init(&player->actor, 0);
-    gBattle->partner           = &player->actor;
-    player->flags13C           = 0;
-    player->unk_150            = 0;
-    player->unk_154            = 0;
-    player->gaugeState         = 0;
-    player->unk_15E            = 0;
-    player->gaugeTimer         = 0;
-    player->unk_15A            = 0;
-    player->unk_15C            = 0;
-    player->actor.isFlipped    = 0;
-    player->actor.position.x   = gBattle->stages[1].centerX;
-    player->actor.position.y   = gBattle->stages[1].centerY;
-    player->actor.position.z   = 0;
-    player->actor.zGravity     = 0x800;
-    player->actor.radius       = 0xC;
-    player->actor.height       = 0x30;
-    player->actor.centerHeight = 0x18;
-    player->actor.attack       = BtlMgr_GetAttack(1);
-    player->actor.defense      = BtlMgr_GetDefense(1);
-    if (BtlAbility_IsActiveForPartner(1) != 0) {
+    gBattle->partner            = &player->actor;
+    player->flags               = 0;
+    player->comboCount          = 0;
+    player->airborne            = 0;
+    player->gaugeState          = 0;
+    player->blockCooldown       = 0;
+    player->gaugeTimer          = 0;
+    player->attackVoiceCooldown = 0;
+    player->hurtVoiceCooldown   = 0;
+    player->actor.isFlipped     = 0;
+    player->actor.position.x    = gBattle->stages[1].centerX;
+    player->actor.position.y    = gBattle->stages[1].centerY;
+    player->actor.position.z    = 0;
+    player->actor.zGravity      = 0x800;
+    player->actor.radius        = 12;
+    player->actor.height        = 48;
+    player->actor.centerHeight  = 24;
+    player->actor.attack        = BtlMgr_GetAttack(1);
+    player->actor.defense       = BtlMgr_GetDefense(1);
+    if (BtlAbility_IsActiveForPartner(1)) {
         player->actor.attack += (s16)BtlAbility_GetPartnerValue(1);
     }
-    if (BtlAbility_IsActiveForPartner(2) != 0) {
+    if (BtlAbility_IsActiveForPartner(2)) {
         player->actor.defense += (s16)BtlAbility_GetPartnerValue(2);
     }
     player->actor.baseArgs.power = player->actor.attack;
     BtlStage_SetCameraTarget(1, player->actor.position.x, player->actor.position.y, player->actor.position.z);
-    func_ov006_020e75bc(player, func_ov006_020e7e60);
-    func_ov006_020e75d4(player);
+    BtlPlayer03_SetAction(player, BtlPlayer03_WaitForStart);
+    BtlPlayer03_LoadSprites(player);
     return 1;
 }
 
-s32 func_ov006_020e9bdc(TaskPool* pool, Task* task, void* args) {
+static s32 BtlPlayer03_Update(TaskPool* pool, Task* task, void* args) {
     BtlPlayer03* player = task->data;
 
     if (gBattle->flags & BATTLE_FLAG_ACTORS_FROZEN) {
@@ -1441,39 +1428,39 @@ s32 func_ov006_020e9bdc(TaskPool* pool, Task* task, void* args) {
     switch (BtlActor_PopPendingCommand(&player->actor)) {
         default:
             break;
-        case 1:
-            if (!(player->flags13C & 0x8000) && (BtlAbility_IsActiveForPartner(0x37) != 0)) {
+        case ACTOR_CMD_HIT:
+            if ((player->flags & BTL_PLAYER03_FLAG_ALT_ANIM) == 0 && (BtlAbility_IsActiveForPartner(0x37))) {
                 player->actor.zVelocity = -0x3800;
-                func_ov006_020e75bc(player, func_ov006_020e8038);
+                BtlPlayer03_SetAction(player, BtlPlayer03_KnockedDown);
             } else {
-                func_ov006_020e75bc(player, func_ov006_020e7eb4);
+                BtlPlayer03_SetAction(player, BtlPlayer03_Hurt);
             }
             break;
-        case 2:
-            if (player->flags13C & 0x8000) {
+        case ACTOR_CMD_KNOCKDOWN:
+            if (player->flags & BTL_PLAYER03_FLAG_ALT_ANIM) {
                 player->actor.zVelocity = 0;
-                func_ov006_020e75bc(player, func_ov006_020e7eb4);
-            } else if (!(player->actor.flags & 0x20000) && !(player->actor.flags & 0x4000) &&
-                       (BtlAbility_IsActiveForPartner(0x36) != 0))
+                BtlPlayer03_SetAction(player, BtlPlayer03_Hurt);
+            } else if ((player->actor.flags & ACTOR_FLAG_NO_RECOVERY) == 0 &&
+                       (player->actor.flags & ACTOR_FLAG_LAUNCHED) == 0 && (BtlAbility_IsActiveForPartner(54)))
             {
                 player->actor.zVelocity = 0;
-                func_ov006_020e75bc(player, func_ov006_020e7eb4);
+                BtlPlayer03_SetAction(player, BtlPlayer03_Hurt);
             } else {
-                func_ov006_020e75bc(player, func_ov006_020e8038);
+                BtlPlayer03_SetAction(player, BtlPlayer03_KnockedDown);
             }
             break;
-        case 9:
-            func_ov006_020e75bc(player, func_ov006_020e84b8);
+        case ACTOR_CMD_GUARD:
+            BtlPlayer03_SetAction(player, BtlPlayer03_Guard);
             break;
-        case 3:
-            func_ov006_020e75bc(player, func_ov006_020e85f0);
+        case ACTOR_CMD_DEFEAT:
+            BtlPlayer03_SetAction(player, BtlPlayer03_Defeated);
             break;
-        case 8:
-            func_ov006_020e75bc(player, func_ov006_020e8690);
+        case ACTOR_CMD_LEVEL_UP:
+            BtlPlayer03_SetAction(player, BtlPlayer03_LevelUp);
             break;
     }
-    if (player->unk_15E > 0) {
-        player->unk_15E--;
+    if (player->blockCooldown > 0) {
+        player->blockCooldown--;
     }
     player->actor.flags &= ~0x10000;
     if (player->action != NULL) {
@@ -1485,21 +1472,21 @@ s32 func_ov006_020e9bdc(TaskPool* pool, Task* task, void* args) {
     BtlPlayerUtil_UpdateAuraInvincibility(1);
     BtlSprite_Update(&player->sprite);
     BtlSprite_Update(&player->hitEffect);
-    func_ov006_020e7684(player);
+    BtlPlayer03_TickVoiceCooldowns(player);
     return 1;
 }
 
-s32 func_ov006_020e9dbc(TaskPool* pool, Task* task, void* args) {
+static s32 BtlPlayer03_Render(TaskPool* pool, Task* task, void* args) {
     BtlPlayer03* player = task->data;
 
     BtlActor_Render(&player->actor, &player->sprite);
-    if (!(player->flags13C & 0x8000)) {
+    if ((player->flags & BTL_PLAYER03_FLAG_ALT_ANIM) == 0) {
         BtlHit_DrawSparkOnActor(&player->hitEffect, &player->actor);
     }
     return 1;
 }
 
-s32 func_ov006_020e9df4(TaskPool* pool, Task* task, void* args) {
+static s32 BtlPlayer03_Destroy(TaskPool* pool, Task* task, void* args) {
     BtlPlayer03* player = task->data;
 
     BtlSprite_Release(&player->sprite);
@@ -1507,10 +1494,15 @@ s32 func_ov006_020e9df4(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-s32 func_ov006_020e9e14(TaskPool* pool, Task* task, void* args, s32 stage) {
-    const TaskStages stages = data_ov006_020f07ac;
+static s32 BtlPlayer03_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    const TaskStages stages = {
+        .initialize = BtlPlayer03_Init,
+        .update     = BtlPlayer03_Update,
+        .render     = BtlPlayer03_Render,
+        .cleanup    = BtlPlayer03_Destroy,
+    };
 
-    if (BtlMgr_IsStageFrozen(stage) != 0) {
+    if (BtlMgr_IsStageFrozen(stage)) {
         return 1;
     }
     return stages.iter[stage](pool, task, args);

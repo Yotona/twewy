@@ -1,11 +1,9 @@
-#ifdef REGION_JP
-    #define func_0203aafc func_0203b460
-#endif
-
 #include "Battle/BattleRegion.h"
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Partner/Beat.h"
+#include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlFeat.h"
 #include "Display.h"
 #include "Engine/EasyTask.h"
@@ -15,16 +13,12 @@
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
 #include "Engine/Sound/SndMgr.h"
+#include "FixedPoint.h"
 #include <nitro/gx/gx_bg.h>
 #include <nitro/mi/cpumem.h>
 
-extern BinIdentifier Iden_BtlSpecial2_Bito;
-extern BinIdentifier Iden_BtlSpecial2;
-
-extern void func_ov006_020ed8fc(u16, u16, u16, u16);
-
-/// Psych feat 21 ("player combat overlay 6"): background/display state machine that
-/// steps through a callback table while scrolling two BG3 layers toward the viewer.
+/// Second fusion: an animated BG2 frame sequence over a scrolling BG3 backdrop on both
+/// screens, then a volley of partner sprites.
 typedef struct BtlFeat21 {
     /* 0x000 */ s32 (**stateTable)(struct BtlFeat21*);
     /* 0x004 */ u8               unk_004[0xD8 - 0x004];
@@ -61,36 +55,26 @@ typedef struct BtlFeat21 {
     /* 0x1EA */ u8               unk_1EA[0x1EC - 0x1EA];
 } BtlFeat21; // Size: 0x1EC
 
-s32 func_ov006_020ed3ac(TaskPool* pool, Task* task, void* args, s32 stage);
-s32 func_ov006_020ed184(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020ed1e8(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020ed2d4(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020ed2dc(TaskPool* pool, Task* task, void* args);
+static s32 BtlFeat21_End(BtlFeat21* feat);
+static s32 BtlFeat21_SetupDisplay(BtlFeat21* feat);
+static s32 BtlFeat21_BlendBg0(BtlFeat21* feat);
+static s32 BtlFeat21_LoadBg(BtlFeat21* feat);
+static s32 BtlFeat21_StartFrames(BtlFeat21* feat);
+static s32 BtlFeat21_PlayFrames(BtlFeat21* feat);
+static s32 BtlFeat21_StartSpawns(BtlFeat21* feat);
+static s32 BtlFeat21_Spawn(BtlFeat21* feat);
+static s32 BtlFeat21_StartShortWait(BtlFeat21* feat);
+static s32 BtlFeat21_StartLongWait(BtlFeat21* feat);
+static s32 BtlFeat21_Wait(BtlFeat21* feat);
+static s32 BtlFeat21_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-// State-machine helpers: `func_ov006_020ec644` bumps the sequence counter and clears the
-// per-step fields, `func_ov006_020ec66c` installs the step table.
-void func_ov006_020ec644(BtlFeat21* feat);
-void func_ov006_020ec66c(BtlFeat21* feat, s32 (**table)(BtlFeat21*));
-s32  func_ov006_020ece64(BtlFeat21* feat);
-s32  func_ov006_020ec67c(BtlFeat21* feat);
-s32  func_ov006_020ec90c(BtlFeat21* feat);
-s32  func_ov006_020ec95c(BtlFeat21* feat);
-s32  func_ov006_020ecc14(BtlFeat21* feat, u16 step);
-s32  func_ov006_020ece40(BtlFeat21* feat);
-s32  func_ov006_020eceec(BtlFeat21* feat);
-s32  func_ov006_020ecfc8(BtlFeat21* feat);
-s32  func_ov006_020ed124(BtlFeat21* feat);
-s32  func_ov006_020ed140(BtlFeat21* feat);
-s32  func_ov006_020ed15c(BtlFeat21* feat);
-s32  func_ov006_020ec674(BtlFeat21* feat);
-
-/// Frame-pair pack entry indices per step, used by the sub-effect sequence.
-const u16 data_ov006_020f0b7c[12] = {
-    0x11, 0x17, 0x12, 0x18, 0x13, 0x19, 0x14, 0x1A, 0x15, 0x1B, 0x16, 0x1C,
+/// Pack entries of the sub/main BG2 frame of each step.
+static const u16 BtlFeat21_FramePacks[12] = {
+    17, 23, 18, 24, 19, 25, 20, 26, 21, 27, 22, 28,
 };
 
-/// Spawn parameters (screen, x index, y index) cycled by `func_ov006_020ecfc8`.
-const u16 data_ov006_020f0b94[8][3] = {
+/// Spawn parameters (screen, row, column), cycled through per spawn.
+static const u16 BtlFeat21_SpawnPattern[8][3] = {
     {0, 0, 0},
     {1, 1, 0},
     {0, 1, 1},
@@ -101,23 +85,17 @@ const u16 data_ov006_020f0b94[8][3] = {
     {1, 0, 1},
 };
 
-const TaskStages data_ov006_020f0b6c = {
-    .initialize = func_ov006_020ed184,
-    .update     = func_ov006_020ed1e8,
-    .render     = func_ov006_020ed2d4,
-    .cleanup    = func_ov006_020ed2dc,
+const TaskHandle Tsk_BtlFeat21 = {"Tsk_BtlFeat21", BtlFeat21_RunTask, sizeof(BtlFeat21)};
+
+/// State steps: 0 = keep running, 1 = end the task, 2 = run the next state this frame.
+static s32 (*BtlFeat21_States[14])(BtlFeat21*) = {
+    BtlFeat21_SetupDisplay,  BtlFeat21_LoadBg,     BtlFeat21_StartFrames,    BtlFeat21_StartShortWait,
+    BtlFeat21_Wait,          BtlFeat21_PlayFrames, BtlFeat21_StartSpawns,    BtlFeat21_Spawn,
+    BtlFeat21_StartLongWait, BtlFeat21_Wait,       BtlFeat21_StartShortWait, BtlFeat21_Wait,
+    BtlFeat21_BlendBg0,      BtlFeat21_End,
 };
 
-char             data_ov006_020f0f14[0x10] = "Tsk_BtlFeat21";
-const TaskHandle Tsk_BtlFeat21             = {data_ov006_020f0f14, func_ov006_020ed3ac, sizeof(BtlFeat21)};
-
-s32 (*data_ov006_020f0f24[14])(BtlFeat21*) = {
-    func_ov006_020ec67c, func_ov006_020ec95c, func_ov006_020ece40, func_ov006_020ed124, func_ov006_020ed15c,
-    func_ov006_020ece64, func_ov006_020eceec, func_ov006_020ecfc8, func_ov006_020ed140, func_ov006_020ed15c,
-    func_ov006_020ed124, func_ov006_020ed15c, func_ov006_020ec90c, func_ov006_020ec674,
-};
-
-void func_ov006_020ec644(BtlFeat21* feat) {
+static void BtlFeat21_NextState(BtlFeat21* feat) {
     feat->stateIndex++;
     feat->unk_1C2 = 0;
     feat->unk_1E4 = 0;
@@ -125,21 +103,19 @@ void func_ov006_020ec644(BtlFeat21* feat) {
     feat->unk_1E8 = 0;
 }
 
-void func_ov006_020ec66c(BtlFeat21* feat, s32 (**table)(BtlFeat21*)) {
+static void BtlFeat21_SetStates(BtlFeat21* feat, s32 (**table)(BtlFeat21*)) {
     feat->stateTable = table;
 }
 
-s32 func_ov006_020ec674(BtlFeat21* feat) {
+static s32 BtlFeat21_End(BtlFeat21* feat) {
     return 1;
 }
 
-s32 func_ov006_020ec67c(BtlFeat21* feat) {
-    g_DisplaySettings.engineState[DISPLAY_MAIN].blendMode   = 1;
-    g_DisplaySettings.engineState[DISPLAY_MAIN].blendLayer0 = 0;
-    g_DisplaySettings.engineState[DISPLAY_MAIN].blendLayer1 = 0x2F;
-    g_DisplaySettings.engineState[DISPLAY_SUB].blendMode    = 1;
-    g_DisplaySettings.engineState[DISPLAY_SUB].blendLayer0  = 0;
-    g_DisplaySettings.engineState[DISPLAY_SUB].blendLayer1  = 0x2F;
+static s32 BtlFeat21_SetupDisplay(BtlFeat21* feat) {
+    g_DisplaySettings.engineState[DISPLAY_MAIN].blendMode = 1;
+    Display_SetBlendLayers(DISPLAY_MAIN, 0, 0x2F);
+    g_DisplaySettings.engineState[DISPLAY_SUB].blendMode = 1;
+    Display_SetBlendLayers(DISPLAY_SUB, 0, 0x2F);
 
     Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 3, 0, 0xC);
     Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_512x256, GX_BG_COLORS_16, 2, 3, 1, 0x420C);
@@ -156,7 +132,6 @@ s32 func_ov006_020ec67c(BtlFeat21* feat) {
     g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].mosaic = 0;
 
     Display_SetSubLayers(LAYER_BG2 | LAYER_BG3);
-    // Keep the masked sprite-layer update for the retail instruction match.
     g_DisplaySettings.controls[DISPLAY_SUB].layers = (g_DisplaySettings.controls[DISPLAY_SUB].layers & ~LAYER_OBJ) | LAYER_OBJ;
 
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 3, 0, 0xC);
@@ -192,28 +167,22 @@ s32 func_ov006_020ec67c(BtlFeat21* feat) {
     func_0203aafc(3, G2S_GetBG1CharPtr(), 0, 0x10000);
     func_0203aafc(3, G2_GetBG1ScrPtr(), 0, 0x10000);
     func_0203aafc(3, G2S_GetBG1ScrPtr(), 0, 0x10000);
-    func_ov006_020ec644(feat);
+    BtlFeat21_NextState(feat);
     return 0;
 }
 
-/// Leaves the title-style blend on both engines; the caller's state pointer is
-/// forwarded untouched (the original calls `func_ov006_020ec644` without one).
-s32 func_ov006_020ec90c(BtlFeat21* feat) {
-    g_DisplaySettings.engineState[DISPLAY_MAIN].blendMode   = 1;
-    g_DisplaySettings.engineState[DISPLAY_MAIN].blendLayer0 = 1;
-    g_DisplaySettings.engineState[DISPLAY_MAIN].blendLayer1 = 0x3E;
-    g_DisplaySettings.engineState[DISPLAY_MAIN].blendCoeff0 = 6;
-    g_DisplaySettings.engineState[DISPLAY_MAIN].blendCoeff1 = 0xA;
-    g_DisplaySettings.engineState[DISPLAY_SUB].blendMode    = 1;
-    g_DisplaySettings.engineState[DISPLAY_SUB].blendLayer0  = 1;
-    g_DisplaySettings.engineState[DISPLAY_SUB].blendLayer1  = 0x3E;
-    g_DisplaySettings.engineState[DISPLAY_SUB].blendCoeff0  = 6;
-    g_DisplaySettings.engineState[DISPLAY_SUB].blendCoeff1  = 0xA;
-    func_ov006_020ec644(feat);
+static s32 BtlFeat21_BlendBg0(BtlFeat21* feat) {
+    g_DisplaySettings.engineState[DISPLAY_MAIN].blendMode = 1;
+    Display_SetBlendLayers(DISPLAY_MAIN, 1, 0x3E);
+    Display_SetBlendCoeffs(DISPLAY_MAIN, 6, 10);
+    g_DisplaySettings.engineState[DISPLAY_SUB].blendMode = 1;
+    Display_SetBlendLayers(DISPLAY_SUB, 1, 0x3E);
+    Display_SetBlendCoeffs(DISPLAY_SUB, 6, 10);
+    BtlFeat21_NextState(feat);
     return 0;
 }
 
-s32 func_ov006_020ec95c(BtlFeat21* feat) {
+static s32 BtlFeat21_LoadBg(BtlFeat21* feat) {
     feat->palettePack    = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, 2, 0);
     feat->backgroundPack = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 1, 0);
 
@@ -261,15 +230,15 @@ s32 func_ov006_020ec95c(BtlFeat21* feat) {
 
     feat->backdropScrollY = 0;
     EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x800);
-    func_ov006_020ec644(feat);
+    BtlFeat21_NextState(feat);
     return 0;
 }
 
-/// Swaps in the next frame-pair pack for `step` and clears both BG3 layer offsets.
-s32 func_ov006_020ecc14(BtlFeat21* feat, u16 step) {
+/// Swaps in the BG2 frames of `step`. Returns the number of steps.
+static s32 BtlFeat21_LoadFrame(BtlFeat21* feat, u16 step) {
     u16 frames[12];
 
-    frames = data_ov006_020f0b7c;
+    frames = BtlFeat21_FramePacks;
     if (feat->subFrameData != NULL) {
         DatMgr_ReleaseData(feat->subFrameData);
     }
@@ -284,50 +253,50 @@ s32 func_ov006_020ecc14(BtlFeat21* feat, u16 step) {
     func_0200d1d8(&feat->mainFrameMap, 0, 2, NULL, &feat->mainFrameTiles, 1, 1);
     func_0200d858(&feat->subFrameMap, 1, 0, 0);
     func_0200d858(&feat->mainFrameMap, 1, 0, 0);
-    Display_SetBGOffset((DisplayEngine)feat->subFrameMap.engineId, (DisplayBGLayer)feat->subFrameMap.bgLayer, 0, 0);
-    Display_SetBGOffset((DisplayEngine)feat->mainFrameMap.engineId, (DisplayBGLayer)feat->mainFrameMap.bgLayer, 0, 0);
+    Display_SetBGOffset(feat->subFrameMap.engineId, feat->subFrameMap.bgLayer, 0, 0);
+    Display_SetBGOffset(feat->mainFrameMap.engineId, feat->mainFrameMap.bgLayer, 0, 0);
     return 6;
 }
 
-s32 func_ov006_020ece40(BtlFeat21* feat) {
+static s32 BtlFeat21_StartFrames(BtlFeat21* feat) {
     feat->sequenceCounter = 0;
     feat->stepDelay       = 3;
-    func_ov006_020ec644(feat);
+    BtlFeat21_NextState(feat);
     return 2;
 }
 
-s32 func_ov006_020ece64(BtlFeat21* feat) {
+static s32 BtlFeat21_PlayFrames(BtlFeat21* feat) {
     feat->stepDelay--;
     if (feat->stepDelay == 0) {
         if (feat->sequenceCounter == 0) {
-            SndMgr_StartPlayingSE(0x17E);
+            SndMgr_StartPlayingSE(SEIDX_SE_BEAT_SP_LV2_01);
         }
-        s32 count       = func_ov006_020ecc14(feat, feat->sequenceCounter);
+        s32 count       = BtlFeat21_LoadFrame(feat, feat->sequenceCounter);
         feat->stepDelay = 3;
         feat->sequenceCounter++;
         if (feat->sequenceCounter == count) {
-            func_ov006_020ec644(feat);
+            BtlFeat21_NextState(feat);
             return 0;
         }
     }
     return 0;
 }
 
-s32 func_ov006_020eceec(BtlFeat21* feat) {
+static s32 BtlFeat21_StartSpawns(BtlFeat21* feat) {
     feat->stateFrame = 0;
     feat->stepDelay  = 0;
     g_DisplaySettings.controls[DISPLAY_MAIN].layers |= LAYER_BG1;
     g_DisplaySettings.controls[DISPLAY_SUB].layers |= LAYER_BG1;
-    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0x8000);
-    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0x8000);
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, I2F(8));
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, I2F(8));
     Display_Commit();
-    func_ov006_020ec644(feat);
+    BtlFeat21_NextState(feat);
     return 2;
 }
 
-s32 func_ov006_020ecfc8(BtlFeat21* feat) {
-    if (feat->stateFrame == 0x28) {
-        func_ov006_020ec644(feat);
+static s32 BtlFeat21_Spawn(BtlFeat21* feat) {
+    if (feat->stateFrame == 40) {
+        BtlFeat21_NextState(feat);
     }
     if (feat->stepDelay != 0) {
         feat->stepDelay--;
@@ -337,57 +306,57 @@ s32 func_ov006_020ecfc8(BtlFeat21* feat) {
     if (frames > 8) {
         frames = 8;
     }
-    feat->stepDelay = (u16)(0xF - (u16)frames);
+    feat->stepDelay = (u16)(15 - (u16)frames);
     if (feat->stateFrame == 4) {
-        BtlFeat_SplashEnm_Spawn(5, 25, 383);
-        BtlFeat_SplashBg_Spawn(0, 2, 1, 0x9B);
-        BtlFeat_SplashBg_Spawn(1, 2, 1, 0x9B);
+        BtlFeat_SplashEnm_Spawn(5, 25, SEIDX_SE_BEAT_SP_LV2_HIT);
+        BtlFeat_SplashBg_Spawn(DISPLAY_MAIN, 2, 1, 155);
+        BtlFeat_SplashBg_Spawn(DISPLAY_SUB, 2, 1, 155);
     }
-    if (feat->stateFrame == 0x20) {
-        EasyFade_FadeBothDisplays(FADER_LINEAR, 0x10, 0x666);
+    if (feat->stateFrame == 32) {
+        EasyFade_FadeBothDisplays(FADER_LINEAR, 16, 0x666);
     }
     u16 spawn[8][3];
     u16 index;
 
-    spawn = data_ov006_020f0b94;
+    spawn = BtlFeat21_SpawnPattern;
     index = feat->stateFrame % 8;
-    func_ov006_020ed8fc(spawn[index][0], spawn[index][1], spawn[index][2], feat->stateFrame);
+    BtlFeat21_Multi_CreateTask(spawn[index][0], spawn[index][1], spawn[index][2], feat->stateFrame);
     feat->stateFrame++;
     return 0;
 }
 
-s32 func_ov006_020ed124(BtlFeat21* feat) {
+static s32 BtlFeat21_StartShortWait(BtlFeat21* feat) {
     feat->sequenceCounter = 10;
-    func_ov006_020ec644(feat);
+    BtlFeat21_NextState(feat);
     return 2;
 }
 
-s32 func_ov006_020ed140(BtlFeat21* feat) {
+static s32 BtlFeat21_StartLongWait(BtlFeat21* feat) {
     feat->sequenceCounter = 30;
-    func_ov006_020ec644(feat);
+    BtlFeat21_NextState(feat);
     return 2;
 }
 
-s32 func_ov006_020ed15c(BtlFeat21* feat) {
+static s32 BtlFeat21_Wait(BtlFeat21* feat) {
     if (feat->sequenceCounter != 0) {
         feat->sequenceCounter--;
     } else {
-        func_ov006_020ec644(feat);
+        BtlFeat21_NextState(feat);
     }
     return 0;
 }
 
-s32 func_ov006_020ed184(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat21_Init(TaskPool* pool, Task* task, void* args) {
     BtlFeat21* feat = task->data;
 
     MI_CpuSet(feat, 0, sizeof(BtlFeat21));
     feat->unk_1C8 = BtlList_GetHead(&gBattle->enemiesMain);
     feat->unk_1CC = BtlList_GetHead(&gBattle->enemiesSub);
-    func_ov006_020ec66c(feat, data_ov006_020f0f24);
+    BtlFeat21_SetStates(feat, BtlFeat21_States);
     return 1;
 }
 
-s32 func_ov006_020ed1e8(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat21_Update(TaskPool* pool, Task* task, void* args) {
     BtlFeat21* feat = task->data;
     s32        result;
 
@@ -400,17 +369,17 @@ s32 func_ov006_020ed1e8(TaskPool* pool, Task* task, void* args) {
     if (result == 1) {
         return 0;
     }
-    feat->backdropScrollY -= 0x12000;
+    feat->backdropScrollY -= I2F(18);
     Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG3, 0, feat->backdropScrollY);
     Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG3, 0, feat->backdropScrollY);
     return 1;
 }
 
-s32 func_ov006_020ed2d4(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat21_Render(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-s32 func_ov006_020ed2dc(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat21_Destroy(TaskPool* pool, Task* task, void* args) {
     BtlFeat21* feat = task->data;
 
     BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_MAIN], feat->mainBackdropScreen);
@@ -430,7 +399,13 @@ s32 func_ov006_020ed2dc(TaskPool* pool, Task* task, void* args) {
     return 0;
 }
 
-s32 func_ov006_020ed3ac(TaskPool* pool, Task* task, void* args, s32 stage) {
-    const TaskStages stages = data_ov006_020f0b6c;
+static s32 BtlFeat21_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    const TaskStages stages = {
+        .initialize = BtlFeat21_Init,
+        .update     = BtlFeat21_Update,
+        .render     = BtlFeat21_Render,
+        .cleanup    = BtlFeat21_Destroy,
+    };
+
     return stages.iter[stage](pool, task, args);
 }

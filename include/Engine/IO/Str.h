@@ -58,6 +58,12 @@ typedef struct {
     /* 0x60 */ StrListNode* listC;
 } StrListOwner;
 
+/**
+ * @brief Validates the string of every node in the owner's three lists.
+ * @param owner List owner whose node strings are checked.
+ */
+void func_0200f8f8(StrListOwner* owner);
+
 s32 func_0200f93c(StrListOwner* owner);
 
 #endif // STR_H

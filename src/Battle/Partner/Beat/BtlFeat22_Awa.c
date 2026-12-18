@@ -1,18 +1,14 @@
-#include "Battle/Core/BtlList.h"
-// Psych feat 22 "Awa" sub-task: the small projectiles the feat fires across the
-// screen.  Each projectile owns one BattleSprite and its own chase parameters;
-// the task is created by `func_ov006_020f0744` from BtlFeat22's update step.
-
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Partner/Beat.h"
+#include "Battle/Tasks/BtlCutIn.h"
 #include "Engine/EasyTask.h"
-#include "Engine/Resources/ScreenMapper.h"
+#include "FixedPoint.h"
+#include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>
 
-/// MARK: Local types
-
-/// Sprite and motion parameters shared by the task data and its spawn argument
-/// block; `Awa_Init` copies it in one go.
+/// Sprite and motion parameters shared by the task data and its spawn arguments,
+/// copied over in one go by Init.
 typedef struct {
     /* 0x00 */ BattleSprite sprite;
     /* 0x60 */ fx32         posX;
@@ -24,130 +20,104 @@ typedef struct {
     /* 0x7C */ s32          unk_7C;
     /* 0x80 */ s32          unk_80;
     /* 0x84 */ char         unk_84[0x8C - 0x84];
-} AwaCore; // Size: 0x8C
+} BtlFeat22_Awa_Core; // Size: 0x8C
 
-typedef struct Awa {
-    /* 0x00 */ s32 (**stateCallbacks)(struct Awa*);
-    /* 0x04 */ s32     unk_04;
-    /* 0x08 */ AwaCore core;
-    /* 0x94 */ s16     unk_94;
-    /* 0x96 */ s16     stateCounter;
-    /* 0x98 */ u16     unk_98;
-    /* 0x9A */ char    unk_9A[0xA0 - 0x9A];
-    /* 0xA0 */ fx32    gravityScale;
-    /* 0xA4 */ fx32    gravityStep;
-    /* 0xA8 */ char    unk_A8[0xAC - 0xA8];
-    /* 0xAC */ s16     unk_AC;
-    /* 0xAE */ s16     unk_AE;
-    /* 0xB0 */ s16     unk_B0;
-} Awa; // Size: 0xB4
+/// A bubble that floats up the sub screen during the third fusion.
+typedef struct BtlFeat22_Awa {
+    /* 0x00 */ s32 (**stateCallbacks)(struct BtlFeat22_Awa*);
+    /* 0x04 */ s32                unk_04;
+    /* 0x08 */ BtlFeat22_Awa_Core core;
+    /* 0x94 */ s16                unk_94;
+    /* 0x96 */ s16                stateCounter;
+    /* 0x98 */ u16                unk_98;
+    /* 0x9A */ char               unk_9A[0xA0 - 0x9A];
+    /* 0xA0 */ fx32               gravityScale;
+    /* 0xA4 */ fx32               gravityStep;
+    /* 0xA8 */ char               unk_A8[0xAC - 0xA8];
+    /* 0xAC */ s16                unk_AC;
+    /* 0xAE */ s16                unk_AE;
+    /* 0xB0 */ s16                unk_B0;
+} BtlFeat22_Awa; // Size: 0xB4
 
 typedef struct {
-    /* 0x00 */ s32     unk_00;
-    /* 0x04 */ char    unk_04[0x08 - 0x04];
-    /* 0x08 */ AwaCore core;
-} AwaArgs; // Size: 0x94
+    /* 0x00 */ s32                unk_00;
+    /* 0x04 */ char               unk_04[0x08 - 0x04];
+    /* 0x08 */ BtlFeat22_Awa_Core core;
+} BtlFeat22_Awa_Args; // Size: 0x94
 
-/// MARK: Forward declarations
+static s32 BtlFeat22_Awa_End(BtlFeat22_Awa* awa);
+static s32 BtlFeat22_Awa_Start(BtlFeat22_Awa* awa);
+static s32 BtlFeat22_Awa_Rise(BtlFeat22_Awa* awa);
+static s32 BtlFeat22_Awa_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-s32 func_ov006_020f048c(Awa* awa);
-s32 func_ov006_020f0494(Awa* awa);
-s32 func_ov006_020f04d4(Awa* awa);
-s32 func_ov006_020f0558(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020f061c(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020f06a0(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020f06e4(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020f06fc(TaskPool* pool, Task* task, void* args, s32 stage);
-
-/// MARK: External data
-
-extern BinIdentifier Iden_BtlSpecialBito;
-extern s32           BtlActSp00_Released;
-
-/// Set once BtlFeat22 has torn the display down; the projectiles stop updating.
-extern s32 data_ov006_020f1060[8];
-
-/// MARK: Data
-
-s32 (*data_ov006_020f1034[3])(Awa*) = {
-    func_ov006_020f0494,
-    func_ov006_020f04d4,
-    func_ov006_020f048c,
+/// State steps: 0 = keep running, 1 = end the task, 2 = run the next state this frame.
+static s32 (*BtlFeat22_Awa_States[3])(BtlFeat22_Awa*) = {
+    BtlFeat22_Awa_Start,
+    BtlFeat22_Awa_Rise,
+    BtlFeat22_Awa_End,
 };
 
-char data_ov006_020f1040[0x20] = "Tsk_BtlFeat22_Awa";
+static const TaskHandle Tsk_BtlFeat22_Awa = {"Tsk_BtlFeat22_Awa", BtlFeat22_Awa_RunTask, sizeof(BtlFeat22_Awa)};
 
-const TaskHandle data_ov006_020f0e18 = {data_ov006_020f1040, func_ov006_020f06fc, sizeof(Awa)};
-
-const TaskStages data_ov006_020f0e24 = {
-    .initialize = func_ov006_020f0558,
-    .update     = func_ov006_020f061c,
-    .render     = func_ov006_020f06a0,
-    .cleanup    = func_ov006_020f06e4,
-};
-
-/// MARK: Functions
-
-void func_ov006_020f0464(Awa* awa) {
+static void BtlFeat22_Awa_NextState(BtlFeat22_Awa* awa) {
     awa->stateCounter++;
     awa->unk_AC = 0;
     awa->unk_AE = 0;
     awa->unk_B0 = 0;
 }
 
-void func_ov006_020f0484(Awa* awa, s32 (**callbacks)(Awa*)) {
+static void BtlFeat22_Awa_SetStates(BtlFeat22_Awa* awa, s32 (**callbacks)(BtlFeat22_Awa*)) {
     awa->stateCallbacks = callbacks;
 }
 
-s32 func_ov006_020f048c(Awa* awa) {
+static s32 BtlFeat22_Awa_End(BtlFeat22_Awa* awa) {
     return 1;
 }
 
-s32 func_ov006_020f0494(Awa* awa) {
-    awa->unk_94       = 0x32 - (awa->core.unk_80 >> 12);
-    awa->core.unk_7C  = 0x10000;
-    awa->gravityScale = 0x3000;
-    awa->gravityStep  = 0x29;
+static s32 BtlFeat22_Awa_Start(BtlFeat22_Awa* awa) {
+    awa->unk_94       = 50 - F2I(awa->core.unk_80);
+    awa->core.unk_7C  = I2F(16);
+    awa->gravityScale = I2F(3);
+    awa->gravityStep  = 41;
     awa->unk_98       = 0;
-    func_ov006_020f0464(awa);
+    BtlFeat22_Awa_NextState(awa);
     return 2;
 }
 
-s32 func_ov006_020f04d4(Awa* awa) {
-    s32 delta;
+/// Floats up, speeding up, until the bubble leaves the top of the screen.
+static s32 BtlFeat22_Awa_Rise(BtlFeat22_Awa* awa) {
+    s32 delta = FX_Mul(awa->core.verticalStep, awa->gravityScale);
 
-    delta = FX_Mul(awa->core.verticalStep, awa->gravityScale);
     awa->core.posX += awa->core.horizontalStep;
     awa->unk_98++;
     awa->unk_98 &= 1;
     awa->core.posY += delta;
     awa->gravityScale += awa->gravityStep;
-    if (awa->core.posY < -0x28000) {
-        func_ov006_020f0464(awa);
+    if (awa->core.posY < -I2F(40)) {
+        BtlFeat22_Awa_NextState(awa);
     }
     return 0;
 }
 
-/// Sprite setup; the whole spawn parameter block is copied over the task data.
-s32 func_ov006_020f0558(TaskPool* pool, Task* task, void* args) {
-    Awa*     awa     = task->data;
-    AwaArgs* awaArgs = args;
+static s32 BtlFeat22_Awa_Init(TaskPool* pool, Task* task, void* args) {
+    BtlFeat22_Awa*      awa     = task->data;
+    BtlFeat22_Awa_Args* awaArgs = args;
 
-    MI_CpuSet(awa, 0, sizeof(Awa));
+    MI_CpuSet(awa, 0, sizeof(BtlFeat22_Awa));
     awa->unk_04 = awaArgs->unk_00;
     awa->core   = awaArgs->core;
 
-    BtlSprite_LoadDirect(DISPLAY_SUB, &awa->core.sprite, &Iden_BtlSpecialBito, 0x20, 0x22, 0x21, 0x13, 0);
+    BtlSprite_LoadDirect(DISPLAY_SUB, &awa->core.sprite, &Iden_BtlSpecialBito, 32, 34, 33, 19, 0);
     BtlSprite_SetAnim(&awa->core.sprite, 0, 0);
-    BtlSprite_SetFlip(&awa->core.sprite, 0);
+    BtlSprite_SetFlip(&awa->core.sprite, FALSE);
     BtlSprite_SetPriority(&awa->core.sprite, 0);
-    func_ov006_020f0484(awa, data_ov006_020f1034);
+    BtlFeat22_Awa_SetStates(awa, BtlFeat22_Awa_States);
     return 1;
 }
 
-s32 func_ov006_020f061c(TaskPool* pool, Task* task, void* args) {
-    Awa* awa = task->data;
-    s32  result;
+static s32 BtlFeat22_Awa_Update(TaskPool* pool, Task* task, void* args) {
+    BtlFeat22_Awa* awa = task->data;
+    s32            result;
 
     if (awa->stateCallbacks[awa->stateCounter] == NULL) {
         return 0;
@@ -158,7 +128,7 @@ s32 func_ov006_020f061c(TaskPool* pool, Task* task, void* args) {
     if (result == 1) {
         return 0;
     }
-    if (data_ov006_020f1060[0] != 0) {
+    if (BtlFeat22_Ended[0]) {
         return 0;
     }
     BtlSprite_Update(&awa->core.sprite);
@@ -168,37 +138,41 @@ s32 func_ov006_020f061c(TaskPool* pool, Task* task, void* args) {
     return 0;
 }
 
-s32 func_ov006_020f06a0(TaskPool* pool, Task* task, void* args) {
-    Awa* awa = task->data;
+static s32 BtlFeat22_Awa_Render(TaskPool* pool, Task* task, void* args) {
+    BtlFeat22_Awa* awa = task->data;
 
-    BtlSprite_SetPosition(&awa->core.sprite, (awa->core.posX * 0x10) >> 0x10, (awa->core.posY * 0x10) >> 0x10);
+    BtlSprite_SetPosition(&awa->core.sprite, F2Ix(awa->core.posX), F2Ix(awa->core.posY));
     BtlSprite_SetSortKey(&awa->core.sprite, 4);
     BtlSprite_Render(&awa->core.sprite);
     return 1;
 }
 
-s32 func_ov006_020f06e4(TaskPool* pool, Task* task, void* args) {
-    Awa* awa = task->data;
+static s32 BtlFeat22_Awa_Destroy(TaskPool* pool, Task* task, void* args) {
+    BtlFeat22_Awa* awa = task->data;
 
     BtlSprite_Release(&awa->core.sprite);
     return 0;
 }
 
-/// Dispatches to the stage function selected by `stage`.
-s32 func_ov006_020f06fc(TaskPool* pool, Task* task, void* args, s32 stage) {
-    TaskStages stages = data_ov006_020f0e24;
+static s32 BtlFeat22_Awa_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = BtlFeat22_Awa_Init,
+        .update     = BtlFeat22_Awa_Update,
+        .render     = BtlFeat22_Awa_Render,
+        .cleanup    = BtlFeat22_Awa_Destroy,
+    };
 
     return stages.iter[stage](pool, task, args);
 }
 
-void func_ov006_020f0744(s32 x, s32 y, s32 horizontalStep) {
-    AwaArgs args;
+void BtlFeat22_Awa_CreateTask(s32 x, s32 y, s32 horizontalStep) {
+    BtlFeat22_Awa_Args args;
 
     args.core.horizontalStep = horizontalStep;
     args.core.unk_68         = 0;
     args.core.posX           = x;
     args.core.posY           = y;
-    args.core.verticalStep   = -0x1000;
+    args.core.verticalStep   = -FX32_ONE;
 
-    EasyTask_CreateTask(&gBattle->specialPool, &data_ov006_020f0e18, NULL, 0, NULL, &args);
+    EasyTask_CreateTask(&gBattle->specialPool, &Tsk_BtlFeat22_Awa, NULL, 0, NULL, &args);
 }

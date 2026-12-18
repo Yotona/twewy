@@ -7,8 +7,8 @@
     #define func_0200d1d8 func_0200d174
     #define func_0200d858 func_0200d7f4
     #define func_0202599c func_02025948
-    #define func_02036974 func_0203660c
     #define func_020370cc func_020370e8
+    #define func_0203aafc func_0203b460
 #endif
 
 #endif // BATTLE_BATTLEREGION_H

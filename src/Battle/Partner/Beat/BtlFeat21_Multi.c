@@ -1,18 +1,18 @@
 #include "Battle/Core/BtlList.h"
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
+#include "Battle/Partner/Beat.h"
+#include "Battle/Tasks/BtlCutIn.h"
 #include "Battle/Tasks/BtlFeat.h"
 #include "Engine/EasyTask.h"
 #include "Engine/File/DatMgr.h"
+#include "FixedPoint.h"
 #include <nitro/fx.h>
 #include <nitro/mi/cpumem.h>
 
-extern BinIdentifier Iden_BtlSpecialBito;
-extern s32           BtlActSp00_Released;
-
 extern u16 _dfix(f64 x);
 
-/// Rounds a double to a 12-bit fixed point value (repo-wide rounding idiom).
+/// Rounds a double to a 12-bit fixed point value.
 #define ROUND_FX(value) (_dfix((value) > 0 ? (f64)((value) * 0x1000) + 0.5 : (f64)((value) * 0x1000) - 0.5))
 
 /// Straight flight path of one shard: a start point and an end point in whole pixels,
@@ -25,8 +25,7 @@ typedef struct BtlFeat21_Multi_Path {
     /* 0x10 */ s32 flip;
 } BtlFeat21_Multi_Path; // Size: 0x14
 
-/// Values `BtlFeat21_Multi_Init` block-copies from the creation args into the task data
-/// (task data offset 0x08 onwards).
+/// The part of the task data that Init copies over from the creation args.
 typedef struct BtlFeat21_Multi_State {
     /* 0x000 */ BattleSprite sprite; // small shard, loaded directly from a pack entry
     /* 0x060 */ u8           unk_060[0xC0 - 0x060];
@@ -47,8 +46,8 @@ typedef struct BtlFeat21_Multi_Args {
     /* 0x004 */ BtlFeat21_Multi_State state;
 } BtlFeat21_Multi_Args; // Size: 0xEC
 
-/// Sub-task of psych feat 21: one shard of the burst, with two sprites (a small direct-loaded
-/// one and a table-driven trail) flying along a straight path.
+/// One shard of the second fusion's volley: two sprites (a small direct-loaded one and a
+/// table-driven trail) flying along a straight path.
 typedef struct BtlFeat21_Multi {
     /* 0x000 */ s32 (**stateTable)(struct BtlFeat21_Multi*);
     /* 0x004 */ s32                   screen;
@@ -70,102 +69,89 @@ typedef struct BtlFeat21_Multi {
     /* 0x1F6 */ u8                    unk_1F6[0x1F8 - 0x1F6];
 } BtlFeat21_Multi; // Size: 0x1F8
 
-s32 func_ov006_020ed58c(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020ed79c(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020ed814(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020ed894(TaskPool* pool, Task* task, void* args);
-s32 func_ov006_020ed8b4(TaskPool* pool, Task* task, void* args, s32 stage);
+static s32 BtlFeat21_Multi_End(BtlFeat21_Multi* multi);
+static s32 BtlFeat21_Multi_Start(BtlFeat21_Multi* multi);
+static s32 BtlFeat21_Multi_Fly(BtlFeat21_Multi* multi);
+static s32 BtlFeat21_Multi_StartCoast(BtlFeat21_Multi* multi);
+static s32 BtlFeat21_Multi_Coast(BtlFeat21_Multi* multi);
+static s32 BtlFeat21_Multi_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-void func_ov006_020ed3f4(BtlFeat21_Multi* multi);
-void func_ov006_020ed418(BtlFeat21_Multi* multi, s32 (**table)(BtlFeat21_Multi*));
-s32  func_ov006_020ed420(BtlFeat21_Multi* multi);
-s32  func_ov006_020ed428(BtlFeat21_Multi* multi);
-s32  func_ov006_020ed468(BtlFeat21_Multi* multi);
-s32  func_ov006_020ed4f8(BtlFeat21_Multi* multi);
-s32  func_ov006_020ed514(BtlFeat21_Multi* multi);
-
-/// Sprite frames for the small shard; index 0 uses the first pair, everything else the second.
-const BattleSpriteAnim data_ov006_020f0be0[4] = {
-    {0x06, 0x08, 0x07, 0},
-    {0x06, 0x08, 0x07, 1},
-    {0x0E, 0x10, 0x0F, 0},
-    {0x0E, 0x10, 0x0F, 1},
+/// Shard sprites by spawn row (0 or 1) and screen, indexed by spawn column.
+static const BattleSpriteAnim BtlFeat21_Multi_AnimSubRow1[4] = {
+    { 6,  8,  7, 0},
+    { 6,  8,  7, 1},
+    {14, 16, 15, 0},
+    {14, 16, 15, 1},
 };
 
-const BattleSpriteAnim data_ov006_020f0c00[4] = {
-    {0x03, 0x05, 0x04, 0},
-    {0x03, 0x05, 0x04, 1},
-    {0x0B, 0x0D, 0x0C, 0},
-    {0x0B, 0x0D, 0x0C, 2},
+static const BattleSpriteAnim BtlFeat21_Multi_AnimMainRow0[4] = {
+    { 3,  5,  4, 0},
+    { 3,  5,  4, 1},
+    {11, 13, 12, 0},
+    {11, 13, 12, 2},
 };
 
-const BattleSpriteAnim data_ov006_020f0c20[4] = {
-    {0x06, 0x08, 0x07, 0},
-    {0x06, 0x08, 0x07, 1},
-    {0x0E, 0x10, 0x0F, 0},
-    {0x0E, 0x10, 0x0F, 1},
+static const BattleSpriteAnim BtlFeat21_Multi_AnimMainRow1[4] = {
+    { 6,  8,  7, 0},
+    { 6,  8,  7, 1},
+    {14, 16, 15, 0},
+    {14, 16, 15, 1},
 };
 
-const BattleSpriteAnim data_ov006_020f0c40[4] = {
-    {0x03, 0x05, 0x04, 0},
-    {0x03, 0x05, 0x04, 1},
-    {0x0B, 0x0D, 0x0C, 0},
-    {0x0B, 0x0D, 0x0C, 1},
+static const BattleSpriteAnim BtlFeat21_Multi_AnimSubRow0[4] = {
+    { 3,  5,  4, 0},
+    { 3,  5,  4, 1},
+    {11, 13, 12, 0},
+    {11, 13, 12, 1},
 };
 
-/// [row][column] flight paths indexed by the spawn parameters.
-const BtlFeat21_Multi_Path data_ov006_020f0c60[2][2] = {
-    {{160, 0, 64, 192, 0}, {0x100, 48, 0, 112, 0}},
-    {{92, 0, 140, 192, 0}, {0x100, 190, 0, 56, 0}},
+/// [row][column] flight paths, in pixels.
+static const BtlFeat21_Multi_Path BtlFeat21_Multi_PathsSub[2][2] = {
+    {{160, 0, 64, 192, 0}, {256, 48, 0, 112, 0}},
+    {{92, 0, 140, 192, 0}, {256, 190, 0, 56, 0}},
 };
 
-const BtlFeat21_Multi_Path data_ov006_020f0cb0[2][2] = {
-    {{224, 0, 128, 192, 0}, {0, 164, 0x100, 96, 1}},
-    { {51, 0, 100, 192, 0}, {0x100, 143, 0, 19, 0}},
+static const BtlFeat21_Multi_Path BtlFeat21_Multi_PathsMain[2][2] = {
+    {{224, 0, 128, 192, 0}, {0, 164, 256, 96, 1}},
+    { {51, 0, 100, 192, 0}, {256, 143, 0, 19, 0}},
 };
 
-char data_ov006_020f0f84[0x14]                  = "Tsk_BtlFeat21_Multi";
-s32 (*data_ov006_020f0f5c[5])(BtlFeat21_Multi*) = {
-    func_ov006_020ed428, func_ov006_020ed468, func_ov006_020ed4f8, func_ov006_020ed514, func_ov006_020ed420,
-};
-s32 (*data_ov006_020f0f70[5])(BtlFeat21_Multi*) = {
-    func_ov006_020ed428, func_ov006_020ed468, func_ov006_020ed4f8, func_ov006_020ed514, func_ov006_020ed420,
-};
+static const TaskHandle Tsk_BtlFeat21_Multi = {"Tsk_BtlFeat21_Multi", BtlFeat21_Multi_RunTask, sizeof(BtlFeat21_Multi)};
 
-const TaskStages data_ov006_020f0bd0 = {
-    .initialize = func_ov006_020ed58c,
-    .update     = func_ov006_020ed79c,
-    .render     = func_ov006_020ed814,
-    .cleanup    = func_ov006_020ed894,
+/// State steps: 0 = keep running, 1 = end the task, 2 = run the next state this frame.
+static s32 (*BtlFeat21_Multi_StatesSub[5])(BtlFeat21_Multi*) = {
+    BtlFeat21_Multi_Start, BtlFeat21_Multi_Fly, BtlFeat21_Multi_StartCoast, BtlFeat21_Multi_Coast, BtlFeat21_Multi_End,
 };
 
-const TaskHandle data_ov006_020f0bc4 = {data_ov006_020f0f84, func_ov006_020ed8b4, sizeof(BtlFeat21_Multi)};
+static s32 (*BtlFeat21_Multi_StatesMain[5])(BtlFeat21_Multi*) = {
+    BtlFeat21_Multi_Start, BtlFeat21_Multi_Fly, BtlFeat21_Multi_StartCoast, BtlFeat21_Multi_Coast, BtlFeat21_Multi_End,
+};
 
-void func_ov006_020ed3f4(BtlFeat21_Multi* multi) {
+static void BtlFeat21_Multi_NextState(BtlFeat21_Multi* multi) {
     multi->stateIndex++;
     multi->unk_1F0 = 0;
     multi->unk_1F2 = 0;
     multi->unk_1F4 = 0;
 }
 
-void func_ov006_020ed418(BtlFeat21_Multi* multi, s32 (**table)(BtlFeat21_Multi*)) {
+static void BtlFeat21_Multi_SetStates(BtlFeat21_Multi* multi, s32 (**table)(BtlFeat21_Multi*)) {
     multi->stateTable = table;
 }
 
-s32 func_ov006_020ed420(BtlFeat21_Multi* multi) {
+static s32 BtlFeat21_Multi_End(BtlFeat21_Multi* multi) {
     return 1;
 }
 
-s32 func_ov006_020ed428(BtlFeat21_Multi* multi) {
-    multi->timer         = 50 - (multi->state.speed >> 12);
-    multi->state.unk_0D8 = 0x10000;
+static s32 BtlFeat21_Multi_Start(BtlFeat21_Multi* multi) {
+    multi->timer         = 50 - F2I(multi->state.speed);
+    multi->state.unk_0D8 = I2F(16);
     multi->curSpeed      = multi->state.speed;
     multi->speedStep     = 0x19A;
-    func_ov006_020ed3f4(multi);
+    BtlFeat21_Multi_NextState(multi);
     return 2;
 }
 
-s32 func_ov006_020ed468(BtlFeat21_Multi* multi) {
+static s32 BtlFeat21_Multi_Fly(BtlFeat21_Multi* multi) {
     s32 stepX = FX_Mul(multi->state.velX, multi->curSpeed);
     s32 stepY = FX_Mul(multi->state.velY, multi->curSpeed);
 
@@ -173,36 +159,37 @@ s32 func_ov006_020ed468(BtlFeat21_Multi* multi) {
     multi->state.posY += stepY;
     multi->curSpeed += multi->speedStep;
     if (multi->timer == 0) {
-        func_ov006_020ed3f4(multi);
+        BtlFeat21_Multi_NextState(multi);
     }
     multi->timer--;
     return 0;
 }
 
-s32 func_ov006_020ed4f8(BtlFeat21_Multi* multi) {
+static s32 BtlFeat21_Multi_StartCoast(BtlFeat21_Multi* multi) {
     multi->timer = 15;
-    func_ov006_020ed3f4(multi);
+    BtlFeat21_Multi_NextState(multi);
     return 2;
 }
 
-s32 func_ov006_020ed514(BtlFeat21_Multi* multi) {
+static s32 BtlFeat21_Multi_Coast(BtlFeat21_Multi* multi) {
     multi->state.posX += FX_Mul(multi->state.velX, multi->curSpeed);
     multi->state.posY += FX_Mul(multi->state.velY, multi->curSpeed);
     if (multi->timer != 0) {
         multi->timer--;
     } else {
-        func_ov006_020ed3f4(multi);
+        BtlFeat21_Multi_NextState(multi);
     }
     return 0;
 }
 
-// Nonmatching: the two LoadDirect branches are register-allocated differently (the target keeps
-// the entry halfwords in r3, this build in r1) and the constant 1 is materialised a block later.
-s32 func_ov006_020ed58c(TaskPool* pool, Task* task, void* args) {
+// Nonmatching: register allocation
+static s32 BtlFeat21_Multi_Init(TaskPool* pool, Task* task, void* args) {
     BtlFeat21_Multi*        multi     = task->data;
     BtlFeat21_Multi_Args*   multiArgs = args;
-    const BattleSpriteAnim* entries   = multiArgs->screen == DISPLAY_MAIN ? data_ov006_020f0c00 : data_ov006_020f0c40;
-    const BattleSpriteAnim* entries2  = multiArgs->screen == DISPLAY_MAIN ? data_ov006_020f0c20 : data_ov006_020f0be0;
+    const BattleSpriteAnim* entries =
+        multiArgs->screen == DISPLAY_MAIN ? BtlFeat21_Multi_AnimMainRow0 : BtlFeat21_Multi_AnimSubRow0;
+    const BattleSpriteAnim* entries2 =
+        multiArgs->screen == DISPLAY_MAIN ? BtlFeat21_Multi_AnimMainRow1 : BtlFeat21_Multi_AnimSubRow1;
 
     MI_CpuSet(multi, 0, sizeof(BtlFeat21_Multi));
     multi->screen = multiArgs->screen;
@@ -223,23 +210,23 @@ s32 func_ov006_020ed58c(TaskPool* pool, Task* task, void* args) {
 
     if (multiArgs->state.animIndex == 0) {
         BtlSprite_LoadFromTable(multi->screen, &multi->sprite2, &Iden_BtlSpecialBito, entries,
-                                (u16)(multiArgs->state.animIndex2 + 2), 9, 0x9C);
+                                (u16)(multiArgs->state.animIndex2 + 2), 9, 156);
     } else {
         BtlSprite_LoadFromTable(multi->screen, &multi->sprite2, &Iden_BtlSpecialBito, entries2,
-                                (u16)(multiArgs->state.animIndex2 + 2), 10, 0x9C);
+                                (u16)(multiArgs->state.animIndex2 + 2), 10, 156);
     }
     BtlSprite_SetAnimFromTable(&multi->sprite2, (u16)(multiArgs->state.animIndex2 + 2), 0);
-    BtlSprite_SetFlip(&multi->sprite2, 0);
+    BtlSprite_SetFlip(&multi->sprite2, FALSE);
 
     if (multi->screen == DISPLAY_MAIN) {
-        func_ov006_020ed418(multi, data_ov006_020f0f5c);
+        BtlFeat21_Multi_SetStates(multi, BtlFeat21_Multi_StatesMain);
     } else {
-        func_ov006_020ed418(multi, data_ov006_020f0f70);
+        BtlFeat21_Multi_SetStates(multi, BtlFeat21_Multi_StatesSub);
     }
     return 1;
 }
 
-s32 func_ov006_020ed79c(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat21_Multi_Update(TaskPool* pool, Task* task, void* args) {
     BtlFeat21_Multi* multi = task->data;
     s32              result;
 
@@ -257,15 +244,15 @@ s32 func_ov006_020ed79c(TaskPool* pool, Task* task, void* args) {
     return BtlActSp00_Released == 1 ? 0 : 1;
 }
 
-s32 func_ov006_020ed814(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat21_Multi_Render(TaskPool* pool, Task* task, void* args) {
     BtlFeat21_Multi* multi = task->data;
     s32              posX;
     s32              posY;
 
     multi->lastPosX = multi->state.posX;
     multi->lastPosY = multi->state.posY;
-    posX            = (s16)(multi->state.posX >> FX32_SHIFT);
-    posY            = (s16)(multi->state.posY >> FX32_SHIFT);
+    posX            = (s16)F2I(multi->state.posX);
+    posY            = (s16)F2I(multi->state.posY);
 
     BtlSprite_SetPosition(&multi->sprite2, posX, posY);
     BtlSprite_SetSortKey(&multi->sprite2, 2);
@@ -277,7 +264,7 @@ s32 func_ov006_020ed814(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-s32 func_ov006_020ed894(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat21_Multi_Destroy(TaskPool* pool, Task* task, void* args) {
     BtlFeat21_Multi* multi = task->data;
 
     BtlSprite_Release(&multi->state.sprite);
@@ -285,14 +272,20 @@ s32 func_ov006_020ed894(TaskPool* pool, Task* task, void* args) {
     return 0;
 }
 
-s32 func_ov006_020ed8b4(TaskPool* pool, Task* task, void* args, s32 stage) {
-    const TaskStages stages = data_ov006_020f0bd0;
+static s32 BtlFeat21_Multi_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    const TaskStages stages = {
+        .initialize = BtlFeat21_Multi_Init,
+        .update     = BtlFeat21_Multi_Update,
+        .render     = BtlFeat21_Multi_Render,
+        .cleanup    = BtlFeat21_Multi_Destroy,
+    };
+
     return stages.iter[stage](pool, task, args);
 }
 
 /// Spawns one shard: picks the flight path for `row`/`column`, turns it into a position,
 /// a normalised direction and a speed, then hands the pre-filled state to a new task.
-void func_ov006_020ed8fc(u16 screen, u16 row, u16 column, u16 frame) {
+void BtlFeat21_Multi_CreateTask(u16 screen, u16 row, u16 column, u16 frame) {
     BtlFeat21_Multi_Args args;
     BtlFeat21_Multi_Path pathsSub[2][2];
     BtlFeat21_Multi_Path pathsMain[2][2];
@@ -300,19 +293,19 @@ void func_ov006_020ed8fc(u16 screen, u16 row, u16 column, u16 frame) {
     fx32                 dy;
     fx32                 length;
 
-    pathsSub  = data_ov006_020f0c60;
-    pathsMain = data_ov006_020f0cb0;
+    pathsSub  = BtlFeat21_Multi_PathsSub;
+    pathsMain = BtlFeat21_Multi_PathsMain;
 
     args.screen = screen;
-    if (screen == 0) {
-        args.state.posX = pathsMain[row][column].startX << 12;
-        args.state.posY = pathsMain[row][column].startY << 12;
+    if (screen == DISPLAY_MAIN) {
+        args.state.posX = I2F(pathsMain[row][column].startX);
+        args.state.posY = I2F(pathsMain[row][column].startY);
         args.state.flip = pathsMain[row][column].flip;
         dx              = (pathsMain[row][column].endX - pathsMain[row][column].startX) * FX32_ONE;
         dy              = (pathsMain[row][column].endY - pathsMain[row][column].startY) * FX32_ONE;
     } else {
-        args.state.posX = pathsSub[row][column].startX << 12;
-        args.state.posY = pathsSub[row][column].startY << 12;
+        args.state.posX = I2F(pathsSub[row][column].startX);
+        args.state.posY = I2F(pathsSub[row][column].startY);
         args.state.flip = pathsSub[row][column].flip;
         dx              = (pathsSub[row][column].endX - pathsSub[row][column].startX) * FX32_ONE;
         dy              = (pathsSub[row][column].endY - pathsSub[row][column].startY) * FX32_ONE;
@@ -326,7 +319,7 @@ void func_ov006_020ed8fc(u16 screen, u16 row, u16 column, u16 frame) {
     args.state.animIndex2 = column;
     args.state.posX += -args.state.velX * 20;
     args.state.posY += -args.state.velY * 20;
-    args.state.speed = ROUND_FX(frame * 0.9) + 0x5000;
+    args.state.speed = ROUND_FX(frame * 0.9) + I2F(5);
 
-    EasyTask_CreateTask(&gBattle->specialPool, &data_ov006_020f0bc4, NULL, 0, NULL, &args);
+    EasyTask_CreateTask(&gBattle->specialPool, &Tsk_BtlFeat21_Multi, NULL, 0, NULL, &args);
 }

@@ -1,14 +1,6 @@
 #include "Battle/BattleRegion.h"
 #include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlList.h"
-#include "Battle/Enemy/BtlEnmMgr.h"
-// Psych feat 22 (player 03): the full-screen "screen attack" overlay.
-//
-// The task draws two large paired sprites on top of four BG tilemaps (one pair
-// per screen engine and BG layer) and fires the Awa sub-tasks that fly across
-// the screen.  The state machine is driven by `stateCallbacks`, a table of
-// per-state step functions indexed by `stateCounter`.
-
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Partner/Beat.h"
@@ -20,14 +12,15 @@
 #include "Engine/Resources/BgResMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
 #include "Engine/Sound/SndMgr.h"
-
+#include "FixedPoint.h"
 #include <nitro/fx/fx_division.h>
+#include <nitro/gx/gx_bg.h>
 #include <nitro/mi/cpumem.h>
+#include <nitro/os.h>
 #include <nitro/os/cache.h>
-extern void OS_WaitForever(void);
 
-/// MARK: Local types
-
+/// Third fusion: the partner surfs across both screens over four scrolling BG tilemaps,
+/// sweeping up every enemy it passes, in three phases.
 typedef struct BtlFeat22 {
     /* 0x000 */ s32 (**stateCallbacks)(struct BtlFeat22*);
     /* 0x004 */ char        unk_004[4];
@@ -58,8 +51,8 @@ typedef struct BtlFeat22 {
 
     /* 0x1DC */ PaletteResource* mainPalette;
     /* 0x1E0 */ PaletteResource* subPalette;
-    /* 0x1E4 */ Data*            unk_1E4;
-    /* 0x1E8 */ Data*            unk_1E8;
+    /* 0x1E4 */ Data*            mainPalettePack;
+    /* 0x1E8 */ Data*            subPalettePack;
     /* 0x1EC */ char             unk_1EC[0x1FE - 0x1EC];
     /* 0x1FE */ u16              unk_1FE;
 
@@ -97,167 +90,121 @@ typedef struct BtlFeat22 {
     /* 0x254 */ s16 unk_254;
 } BtlFeat22; // Size: 0x258
 
-/// MARK: Forward declarations
+static s32 BtlFeat22_End(BtlFeat22* feat);
+static s32 BtlFeat22_RestoreDisplay(BtlFeat22* feat);
+static s32 BtlFeat22_ReleasePalettes(BtlFeat22* feat);
+static s32 BtlFeat22_SetupDisplay(BtlFeat22* feat);
+static s32 BtlFeat22_LoadPhase1(BtlFeat22* feat);
+static s32 BtlFeat22_Phase1(BtlFeat22* feat);
+static s32 BtlFeat22_LoadPhase2(BtlFeat22* feat);
+static s32 BtlFeat22_Phase2(BtlFeat22* feat);
+static s32 BtlFeat22_LoadPhase3(BtlFeat22* feat);
+static s32 BtlFeat22_Phase3(BtlFeat22* feat);
+static s32 BtlFeat22_StartShortWait(BtlFeat22* feat);
+static s32 BtlFeat22_StartLongWait(BtlFeat22* feat);
+static s32 BtlFeat22_Wait(BtlFeat22* feat);
+static s32 BtlFeat22_FadeIn(BtlFeat22* feat);
+static s32 BtlFeat22_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-void func_ov006_020edc28(BtlFeat22* feat);
-void func_ov006_020edc8c(BtlFeat22* feat);
-void func_ov006_020edcf0(BtlFeat22* feat);
-void func_ov006_020eddc0(BtlFeat22* feat, u32 index, u16 variant);
-void func_ov006_020ee16c(BtlFeat22* feat, s32 index, s32 variant, s32 arg3);
-s32  func_ov006_020ee3c4(BtlFeat22* feat);
-s32  func_ov006_020ee3cc(BtlFeat22* feat);
-s32  func_ov006_020ee6ac(BtlFeat22* feat);
-s32  func_ov006_020ee708(BtlFeat22* feat);
-void func_ov006_020ee8a0(BtlFeat22* feat, s32 index);
-s32  func_ov006_020eebfc(BtlFeat22* feat);
-s32  func_ov006_020ef050(BtlFeat22* feat);
-s32  func_ov006_020ef238(BtlFeat22* feat);
-s32  func_ov006_020ef6fc(BtlFeat22* feat);
-s32  func_ov006_020ef8bc(BtlFeat22* feat);
-s32  func_ov006_020eff08(BtlFeat22* feat);
-s32  func_ov006_020f00b4(BtlFeat22* feat);
-s32  func_ov006_020f00d0(BtlFeat22* feat);
-s32  func_ov006_020f00ec(BtlFeat22* feat);
-s32  func_ov006_020f0114(BtlFeat22* feat);
-s32  func_ov006_020f013c(TaskPool* pool, Task* task, void* args);
-s32  func_ov006_020f01b8(TaskPool* pool, Task* task, void* args);
-s32  func_ov006_020f03c0(TaskPool* pool, Task* task, void* args);
-s32  func_ov006_020f03f8(TaskPool* pool, Task* task, void* args);
-s32  func_ov006_020f041c(TaskPool* pool, Task* task, void* args, s32 stage);
-
-/// MARK: External data / helpers
-
-extern s32  func_02036974(void);
-extern s32  func_02036a0c(void);
-extern s32  G2_GetBG2CharPtr(void);
-extern s32  G2_GetBG3CharPtr(void);
-extern void func_0203ab7c(s32 arg0, void* src, s32 dst, s32 size);
-
-extern void func_ov006_020f0744(s32 x, s32 y, s32 velocity);
-extern void func_ov006_020edd98(s32 engine, BtlFeatEnmSnapshot* target, void* args);
-extern void func_ov006_020eefc0(s32 engine, BtlFeatEnmSnapshot* target, void* args);
-extern void func_ov006_020ef66c(s32 engine, BtlFeatEnmSnapshot* target, void* args);
-
-/// MARK: Data
-
-/// Frame pairs for the two sprites in each screen-attack variant.
+/// BG2 tilemap pack entries by phase, [sub/main frame][animation step].
 typedef struct {
     u16 frames[3][2][4];
 } BtlFeat22Frames;
 
-const BtlFeat22Frames data_ov006_020f0db8 = {
-    .frames =
-        {
-                 {{0x03, 0x04, 0x03, 0x05}, {0x06, 0x07, 0x06, 0x08}},
-                 {{0x14, 0x15, 0x14, 0x16}, {0x17, 0x18, 0x17, 0x19}},
-                 {{0x28, 0x29, 0x28, 0x2A}, {0x25, 0x26, 0x25, 0x27}},
-                 },
-};
-
-const BtlFeat22Frames data_ov006_020f0de8 = {
-    .frames =
-        {
-                 {{0x0B, 0x0C, 0x0B, 0x0D}, {0x0E, 0x0F, 0x0E, 0x10}},
-                 {{0x1C, 0x1D, 0x1C, 0x1E}, {0x1F, 0x20, 0x1F, 0x21}},
-                 {{0x31, 0x32, 0x31, 0x33}, {0x2E, 0x2F, 0x2E, 0x30}},
-                 },
-};
-
-/// Animation table and start position of the two large paired sprites.
-const BattleSpriteAnim data_ov006_020f0d88[6] = {
-    {0x14, 0x16, 0x15, 0},
-    {0x17, 0x19, 0x18, 0},
-    {0x14, 0x16, 0x15, 0},
-    {0x17, 0x19, 0x18, 0},
-    {0x1A, 0x1C, 0x1B, 0},
-    {0x1D, 0x1F, 0x1E, 0},
-};
-
+/// Three-step variant of `BtlFeat22Frames`, used by the sub screen in the third phase.
 typedef struct {
     u16 frames[3][2][3];
 } BtlFeat22SubFrames;
 
-const BtlFeat22SubFrames data_ov006_020f0d34 = {
+static const BtlFeat22Frames BtlFeat22_Bg2MainFrames = {
     {
-     {{0x03, 0x04, 0x05}, {0x06, 0x07, 0x08}},
-     {{0x14, 0x15, 0x16}, {0x17, 0x18, 0x19}},
-     {{0x28, 0x29, 0x2A}, {0x25, 0x26, 0x27}},
+     {{11, 12, 11, 13}, {14, 15, 14, 16}},
+     {{28, 29, 28, 30}, {31, 32, 31, 33}},
+     {{49, 50, 49, 51}, {46, 47, 46, 48}},
      },
 };
 
-const BtlFeat22Frames data_ov006_020f0d58 = {
+static const BtlFeat22Frames BtlFeat22_Bg2MainFramesThird = {
     {
-     {{0x0B, 0x0C, 0x0D, 0x00}, {0x0E, 0x0F, 0x10, 0x00}},
-     {{0x1C, 0x1D, 0x1E, 0x00}, {0x1F, 0x20, 0x21, 0x00}},
-     {{0x31, 0x32, 0x33, 0x00}, {0x2E, 0x2F, 0x30, 0x00}},
+     {{11, 12, 13, 0}, {14, 15, 16, 0}},
+     {{28, 29, 30, 0}, {31, 32, 33, 0}},
+     {{49, 50, 51, 0}, {46, 47, 48, 0}},
      },
 };
 
-/// Paired-sprite spawn positions per attack variant.
-const BeatFeaturePositions data_ov006_020f0d00 = {
+/// Animation table of the two large paired sprites.
+static const BattleSpriteAnim BtlFeat22_Anim[6] = {
+    {20, 22, 21, 0},
+    {23, 25, 24, 0},
+    {20, 22, 21, 0},
+    {23, 25, 24, 0},
+    {26, 28, 27, 0},
+    {29, 31, 30, 0},
+};
+
+static const BtlFeat22Frames BtlFeat22_Bg2SubFrames = {
+    {
+     {{3, 4, 3, 5}, {6, 7, 6, 8}},
+     {{20, 21, 20, 22}, {23, 24, 23, 25}},
+     {{40, 41, 40, 42}, {37, 38, 37, 39}},
+     },
+};
+
+static const BtlFeat22SubFrames BtlFeat22_Bg2SubFramesThird = {
+    {
+     {{3, 4, 5}, {6, 7, 8}},
+     {{20, 21, 22}, {23, 24, 25}},
+     {{40, 41, 42}, {37, 38, 39}},
+     },
+};
+
+/// Start position of the left sprite in each phase, in pixels.
+static const BeatFeaturePositions BtlFeat22_LeftSpawnPositions = {
     {{160, 90}, {-350, 130}, {90, 100}}
 };
 
-/// Task stages of the feat task; the dispatcher copies this block onto its stack.
-const TaskStages data_ov006_020f0d24 = {
-    .initialize = func_ov006_020f013c,
-    .update     = func_ov006_020f01b8,
-    .render     = func_ov006_020f03c0,
-    .cleanup    = func_ov006_020f03f8,
+/// State steps: 0 = keep running, 1 = end the task, 2 = run the next state this frame.
+static s32 (*BtlFeat22_States[30])(BtlFeat22*) = {
+    BtlFeat22_SetupDisplay,   BtlFeat22_LoadPhase1,     BtlFeat22_FadeIn, BtlFeat22_Phase1,         BtlFeat22_ReleasePalettes,
+    BtlFeat22_LoadPhase2,     BtlFeat22_StartLongWait,  BtlFeat22_Wait,   BtlFeat22_StartShortWait, BtlFeat22_Wait,
+    BtlFeat22_StartShortWait, BtlFeat22_Wait,           BtlFeat22_FadeIn, BtlFeat22_Phase2,         BtlFeat22_ReleasePalettes,
+    BtlFeat22_LoadPhase3,     BtlFeat22_StartLongWait,  BtlFeat22_Wait,   BtlFeat22_StartShortWait, BtlFeat22_Wait,
+    BtlFeat22_StartShortWait, BtlFeat22_Wait,           BtlFeat22_FadeIn, BtlFeat22_Phase3,         BtlFeat22_StartShortWait,
+    BtlFeat22_Wait,           BtlFeat22_StartShortWait, BtlFeat22_Wait,   BtlFeat22_RestoreDisplay, BtlFeat22_End,
 };
-
-s32 (*data_ov006_020f0fa8[30])(BtlFeat22*) = {
-    func_ov006_020ee708, func_ov006_020eebfc, func_ov006_020f0114, func_ov006_020ef050, func_ov006_020ee6ac,
-    func_ov006_020ef238, func_ov006_020f00d0, func_ov006_020f00ec, func_ov006_020f00b4, func_ov006_020f00ec,
-    func_ov006_020f00b4, func_ov006_020f00ec, func_ov006_020f0114, func_ov006_020ef6fc, func_ov006_020ee6ac,
-    func_ov006_020ef8bc, func_ov006_020f00d0, func_ov006_020f00ec, func_ov006_020f00b4, func_ov006_020f00ec,
-    func_ov006_020f00b4, func_ov006_020f00ec, func_ov006_020f0114, func_ov006_020eff08, func_ov006_020f00b4,
-    func_ov006_020f00ec, func_ov006_020f00b4, func_ov006_020f00ec, func_ov006_020ee3cc, func_ov006_020ee3c4,
-};
-
-/// Debug name of the feat task (referenced by the task handle below).
-char data_ov006_020f0f98[0x10] = "Tsk_BtlFeat22";
 
 const BeatFeatureTask Tsk_BtlFeat22 = {
-    {data_ov006_020f0f98, func_ov006_020f041c, sizeof(BtlFeat22)},
+    {"Tsk_BtlFeat22", BtlFeat22_RunTask, sizeof(BtlFeat22)},
     {{{250, 80}, {-280, 110}, {166, 100}}},
 };
 
-s32 (*data_ov006_020f0fa8[30])(BtlFeat22*);
+s32 BtlFeat22_Ended[8];
 
-char data_ov006_020f1020[0x14] = "prcset_BtlFeat22";
-
-/// Set when the feat task has fully torn the display down; the Awa sub-tasks
-/// poll it to stop early.
-s32 data_ov006_020f1060[8];
-
-/// MARK: Functions
-
-void func_ov006_020edbbc(BtlFeat22* feat) {
+static void BtlFeat22_NextState(BtlFeat22* feat) {
     feat->stateCounter++;
     feat->unk_250 = 0;
     feat->unk_252 = 0;
     feat->unk_254 = 0;
 }
 
-void func_ov006_020edbe0(BtlFeat22* feat, s32 (**callbacks)(BtlFeat22*), const char* name) {
+static void BtlFeat22_SetStates(BtlFeat22* feat, s32 (**callbacks)(BtlFeat22*), const char* name) {
     feat->stateCallbacks = callbacks;
     feat->name           = name;
 }
 
-void func_ov006_020edbec(BtlFeat22* feat) {
-    if (feat->unk_1E4 != NULL) {
-        DatMgr_ReleaseData(feat->unk_1E4);
-        feat->unk_1E4 = NULL;
+static void BtlFeat22_ReleasePalettePacks(BtlFeat22* feat) {
+    if (feat->mainPalettePack != NULL) {
+        DatMgr_ReleaseData(feat->mainPalettePack);
+        feat->mainPalettePack = NULL;
     }
-    if (feat->unk_1E8 == NULL) {
+    if (feat->subPalettePack == NULL) {
         return;
     }
-    DatMgr_ReleaseData(feat->unk_1E8);
-    feat->unk_1E8 = NULL;
+    DatMgr_ReleaseData(feat->subPalettePack);
+    feat->subPalettePack = NULL;
 }
 
-void func_ov006_020edc28(BtlFeat22* feat) {
+static void BtlFeat22_ReleaseBg2Packs(BtlFeat22* feat) {
     u16 i;
 
     for (i = 0; i < 3; i++) {
@@ -272,7 +219,7 @@ void func_ov006_020edc28(BtlFeat22* feat) {
     }
 }
 
-void func_ov006_020edc8c(BtlFeat22* feat) {
+static void BtlFeat22_ReleaseBg3Packs(BtlFeat22* feat) {
     u16 i;
 
     for (i = 0; i < 3; i++) {
@@ -287,7 +234,7 @@ void func_ov006_020edc8c(BtlFeat22* feat) {
     }
 }
 
-void func_ov006_020edcf0(BtlFeat22* feat) {
+static void BtlFeat22_Release(BtlFeat22* feat) {
     BtlSprite_Release(&feat->spriteMainLeft);
     BtlSprite_Release(&feat->spriteMainRight);
 
@@ -304,24 +251,24 @@ void func_ov006_020edcf0(BtlFeat22* feat) {
         PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_SUB], feat->subPalette);
         feat->subPalette = NULL;
     }
-    func_ov006_020edbec(feat);
-    func_ov006_020edc28(feat);
-    func_ov006_020edc8c(feat);
+    BtlFeat22_ReleasePalettePacks(feat);
+    BtlFeat22_ReleaseBg2Packs(feat);
+    BtlFeat22_ReleaseBg3Packs(feat);
 }
 
-void func_ov006_020edd98(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
+static void BtlFeat22_ResetTarget(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
     target->beatSweep.caughtBySweep = 0;
-    target->beatSweep.sweepOffsetX  = RNG_Next(0x64);
+    target->beatSweep.sweepOffsetX  = RNG_Next(100);
     target->beatSweep.reserved_88   = 0;
 }
 
 /// Loads the four BG tilemap layers for one Awa attack variant (`index` is the
 /// engine pair selector, `variant` picks the frame pair).
-void func_ov006_020eddc0(BtlFeat22* feat, u32 index, u16 variant) {
-    BtlFeat22Frames spriteFrames = data_ov006_020f0db8;
-    BtlFeat22Frames subFrames    = data_ov006_020f0de8;
+static void BtlFeat22_LoadBg2Frames(BtlFeat22* feat, u32 index, u16 variant) {
+    BtlFeat22Frames spriteFrames = BtlFeat22_Bg2SubFrames;
+    BtlFeat22Frames subFrames    = BtlFeat22_Bg2MainFrames;
 
-    func_ov006_020edc28(feat);
+    BtlFeat22_ReleaseBg2Packs(feat);
 
     if (index < 2) {
         feat->packDataSubBG2[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 1, 0);
@@ -367,13 +314,13 @@ void func_ov006_020eddc0(BtlFeat22* feat, u32 index, u16 variant) {
     func_0200d1d8(&feat->screenMapMainBG2, 0, 2, NULL, feat->bgTilesMainBG2, 1, 3);
 }
 
-/// Same as `func_ov006_020eddc0` but for the three-frame BG2 layers of one
+/// Same as `BtlFeat22_LoadBg2Frames` but for the three-frame BG2 layers of one
 /// attack variant.
-void func_ov006_020ee16c(BtlFeat22* feat, s32 index, s32 variant, s32 arg3) {
-    BtlFeat22SubFrames subFrames    = data_ov006_020f0d34;
-    BtlFeat22Frames    spriteFrames = data_ov006_020f0d58;
+static void BtlFeat22_LoadBg2FramesThird(BtlFeat22* feat, s32 index, s32 variant, s32 arg3) {
+    BtlFeat22SubFrames subFrames    = BtlFeat22_Bg2SubFramesThird;
+    BtlFeat22Frames    spriteFrames = BtlFeat22_Bg2MainFramesThird;
 
-    func_ov006_020edc28(feat);
+    BtlFeat22_ReleaseBg2Packs(feat);
 
     feat->packDataSubBG2[2] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 1, 0);
     feat->bgTilesSubBG2[2]  = ((BgResourceData*)feat->packDataSubBG2[2]->buffer)->payload;
@@ -401,14 +348,14 @@ void func_ov006_020ee16c(BtlFeat22* feat, s32 index, s32 variant, s32 arg3) {
     func_0200d858(&feat->screenMapMainBG2, 1, 0, NULL);
 }
 
-s32 func_ov006_020ee3c4(BtlFeat22* feat) {
+static s32 BtlFeat22_End(BtlFeat22* feat) {
     return 1;
 }
 
 // Nonmatching: the sub-screen BG3 hardware register update materializes the settings differently.
-s32 func_ov006_020ee3cc(BtlFeat22* feat) {
-    g_DisplaySettings.controls[0].brightness = 0x10;
-    g_DisplaySettings.controls[1].brightness = 0x10;
+static s32 BtlFeat22_RestoreDisplay(BtlFeat22* feat) {
+    g_DisplaySettings.controls[0].brightness = 16;
+    g_DisplaySettings.controls[1].brightness = 16;
     Display_CommitSynced();
     g_DisplaySettings.unk_000 = 0;
     REG_POWER_CNT &= ~0x8000;
@@ -489,12 +436,12 @@ s32 func_ov006_020ee3cc(BtlFeat22* feat) {
     g_DisplaySettings.engineState[1].windowOutsideEffects = 0;
 
     Display_Commit();
-    func_ov006_020edbbc(feat);
+    BtlFeat22_NextState(feat);
     return 0;
 }
 
 /// Releases the two palettes and hands control to the next state.
-s32 func_ov006_020ee6ac(BtlFeat22* feat) {
+static s32 BtlFeat22_ReleasePalettes(BtlFeat22* feat) {
     if (feat->mainPalette != NULL) {
         PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
         feat->mainPalette = NULL;
@@ -503,11 +450,11 @@ s32 func_ov006_020ee6ac(BtlFeat22* feat) {
         PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_SUB], feat->subPalette);
         feat->subPalette = NULL;
     }
-    func_ov006_020edbbc(feat);
+    BtlFeat22_NextState(feat);
     return 2;
 }
 
-s32 func_ov006_020ee708(BtlFeat22* feat) {
+static s32 BtlFeat22_SetupDisplay(BtlFeat22* feat) {
     g_DisplaySettings.engineState[0].blendMode = 1;
     Display_SetBlendLayers(0, 0, 0x2F);
     g_DisplaySettings.engineState[1].blendMode = 1;
@@ -544,14 +491,14 @@ s32 func_ov006_020ee708(BtlFeat22* feat) {
     Display_SetMainLayers(LAYER_BG0 | LAYER_BG2 | LAYER_BG3 | LAYER_OBJ);
 
     Display_Commit();
-    SndMgr_StartPlayingSE(0x176);
-    func_ov006_020edbbc(feat);
+    SndMgr_StartPlayingSE(SEIDX_SE_BEAT_SP_LV3_01);
+    BtlFeat22_NextState(feat);
     return 2;
 }
 
 /// Loads the animation pair of the two large sprites for attack variant `index`.
 // Nonmatching: the retail object places the right-hand spawn table closer to the left-hand table.
-void func_ov006_020ee8a0(BtlFeat22* feat, s32 index) {
+static void BtlFeat22_LoadSprites(BtlFeat22* feat, s32 index) {
     BeatFeaturePositions posA;
     BeatFeaturePositions posB;
     u16                  animIndex;
@@ -563,23 +510,23 @@ void func_ov006_020ee8a0(BtlFeat22* feat, s32 index) {
     s32 flipped   = index % 2;
     animIndexNext = animIndex + 1;
 
-    posA = data_ov006_020f0d00;
+    posA = BtlFeat22_LeftSpawnPositions;
     posB = Tsk_BtlFeat22.rightSpawnPositions;
 
     switch (index) {
         case 0:
-            BtlSprite_LoadFromTable(1, &feat->spriteMainLeft, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndex, 0x11,
-                                    0xD0);
+            BtlSprite_LoadFromTable(DISPLAY_SUB, &feat->spriteMainLeft, &Iden_BtlSpecialBito, BtlFeat22_Anim, animIndex, 17,
+                                    208);
             break;
         case 1:
             BtlSprite_Release(&feat->spriteMainLeft);
-            BtlSprite_LoadFromTable(0, &feat->spriteMainLeft, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndex, 0x11,
-                                    0xD0);
+            BtlSprite_LoadFromTable(DISPLAY_MAIN, &feat->spriteMainLeft, &Iden_BtlSpecialBito, BtlFeat22_Anim, animIndex, 17,
+                                    208);
             break;
         case 2:
             BtlSprite_Release(&feat->spriteMainLeft);
-            BtlSprite_LoadFromTable(1, &feat->spriteMainLeft, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndex, 0x11,
-                                    0x40);
+            BtlSprite_LoadFromTable(DISPLAY_SUB, &feat->spriteMainLeft, &Iden_BtlSpecialBito, BtlFeat22_Anim, animIndex, 17,
+                                    64);
             break;
         default:
             OS_WaitForever();
@@ -597,18 +544,18 @@ void func_ov006_020ee8a0(BtlFeat22* feat, s32 index) {
 
     switch (index) {
         case 0:
-            BtlSprite_LoadFromTable(1, &feat->spriteMainRight, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndexNext, 0x12,
-                                    0xD0);
+            BtlSprite_LoadFromTable(DISPLAY_SUB, &feat->spriteMainRight, &Iden_BtlSpecialBito, BtlFeat22_Anim, animIndexNext,
+                                    18, 208);
             break;
         case 1:
             BtlSprite_Release(&feat->spriteMainRight);
-            BtlSprite_LoadFromTable(0, &feat->spriteMainRight, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndexNext, 0x12,
-                                    0xD0);
+            BtlSprite_LoadFromTable(DISPLAY_MAIN, &feat->spriteMainRight, &Iden_BtlSpecialBito, BtlFeat22_Anim, animIndexNext,
+                                    18, 208);
             break;
         case 2:
             BtlSprite_Release(&feat->spriteMainRight);
-            BtlSprite_LoadFromTable(1, &feat->spriteMainRight, &Iden_BtlSpecialBito, data_ov006_020f0d88, animIndexNext, 0x12,
-                                    0x40);
+            BtlSprite_LoadFromTable(DISPLAY_SUB, &feat->spriteMainRight, &Iden_BtlSpecialBito, BtlFeat22_Anim, animIndexNext,
+                                    18, 64);
             break;
         default:
             OS_WaitForever();
@@ -626,7 +573,7 @@ void func_ov006_020ee8a0(BtlFeat22* feat, s32 index) {
     BtlSprite_SetFlip(&feat->spriteMainRight, flipped);
 }
 
-static inline void BtlFeat22_LoadBackground(s32 entry, s32 (*getDestination)(void), s32 size) {
+static inline void BtlFeat22_LoadBackground(s32 entry, void* (*getDestination)(void), s32 size) {
     Data* data = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Bito, entry, 0);
     DC_PurgeAll();
     u8* payload = ((BgResourceData*)data->buffer)->payload;
@@ -635,34 +582,34 @@ static inline void BtlFeat22_LoadBackground(s32 entry, s32 (*getDestination)(voi
 }
 
 static inline void BtlFeat22_LoadPalettes(BtlFeat22* feat, s32 subIndex, s32 mainIndex, u16 count) {
-    Data* subPack = feat->unk_1E8 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subIndex, 0);
+    Data* subPack = feat->subPalettePack = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, subIndex, 0);
     u8*   subBuffer;
     Data* mainPack;
     u8*   mainBuffer;
 
     subBuffer = subPack->buffer;
-    mainPack = feat->unk_1E4 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, mainIndex, 0);
-    mainBuffer               = mainPack->buffer;
-    feat->subPalette         = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], subBuffer, 0, 0, count);
-    feat->mainPalette        = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], mainBuffer, 0, 0, count);
+    mainPack = feat->mainPalettePack = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, mainIndex, 0);
+    mainBuffer                       = mainPack->buffer;
+    feat->subPalette                 = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], subBuffer, 0, 0, count);
+    feat->mainPalette                = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], mainBuffer, 0, 0, count);
 }
 
 /// First screen-attack load: background layer B and the palettes.
-s32 func_ov006_020eebfc(BtlFeat22* feat) {
-    BtlFeat22_LoadBackground(3, func_02036974, 0x7EC0);
-    BtlFeat22_LoadBackground(4, func_02036a0c, 0x30C0);
+static s32 BtlFeat22_LoadPhase1(BtlFeat22* feat) {
+    BtlFeat22_LoadBackground(3, G2S_GetBG2CharPtr, 0x7EC0);
+    BtlFeat22_LoadBackground(4, G2S_GetBG3CharPtr, 0x30C0);
     BtlFeat22_LoadBackground(5, G2_GetBG2CharPtr, 0x7960);
     BtlFeat22_LoadBackground(6, G2_GetBG3CharPtr, 0x4060);
 
-    func_ov006_020edbec(feat);
+    BtlFeat22_ReleasePalettePacks(feat);
 
-    BtlFeat22_LoadPalettes(feat, 2, 0xA, 0xC);
+    BtlFeat22_LoadPalettes(feat, 2, 10, 12);
 
-    func_ov006_020edc8c(feat);
+    BtlFeat22_ReleaseBg3Packs(feat);
 
     feat->packDataSubBG3[0]  = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 9, 0);
     feat->bgTilesSubBG3[0]   = ((BgResourceData*)feat->packDataSubBG3[0]->buffer)->payload;
-    feat->packDataMainBG3[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x11, 0);
+    feat->packDataMainBG3[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 17, 0);
     feat->bgTilesMainBG3[0]  = ((BgResourceData*)feat->packDataMainBG3[0]->buffer)->payload;
 
     func_0200d1d8(&feat->screenMapSubBG3, 1, 3, NULL, feat->bgTilesSubBG3, 1, 1);
@@ -675,36 +622,36 @@ s32 func_ov006_020eebfc(BtlFeat22* feat) {
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], feat->subPalette);
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
 
-    func_ov006_020ee8a0(feat, 0);
+    BtlFeat22_LoadSprites(feat, 0);
 
-    feat->unk_1FE        = 0x82;
-    feat->unk_238        = 0x12C;
+    feat->unk_1FE        = 130;
+    feat->unk_238        = 300;
     feat->mainBG2OffsetX = 0;
     feat->mainBG3OffsetX = 0;
     feat->mainBG3OffsetY = 0;
-    feat->subBG3OffsetY  = 0x10000;
-    feat->bgOffsetStep   = 0x5000;
+    feat->subBG3OffsetY  = I2F(16);
+    feat->bgOffsetStep   = I2F(5);
     feat->unk_22C        = 0;
     feat->unk_22E        = 0;
     feat->unk_230        = 0;
     feat->unk_232        = 0;
     feat->animVariant    = 0;
     feat->animTimer      = 4;
-    func_ov006_020eddc0(feat, 1, feat->animVariant);
+    BtlFeat22_LoadBg2Frames(feat, 1, feat->animVariant);
     feat->unk_244 = 0;
     feat->unk_248 = 0;
-    BtlFeat_ForEachEnmSnapshot(0, func_ov006_020edd98, feat);
-    BtlFeat_ForEachEnmSnapshot(1, func_ov006_020edd98, feat);
-    func_ov006_020edbbc(feat);
+    BtlFeat_ForEachEnmSnapshot(0, BtlFeat22_ResetTarget, feat);
+    BtlFeat_ForEachEnmSnapshot(1, BtlFeat22_ResetTarget, feat);
+    BtlFeat22_NextState(feat);
     return 0;
 }
 
 /// Per-target callback: arms a target once it scrolls into range and then hands
 /// it to the "depart" update.
-void func_ov006_020eefc0(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
+static void BtlFeat22_SweepTarget1(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
     BtlFeat22* feat   = args;
     s32        value  = BtlCutIn_GetSnapshotScreenX(engine, target);
-    s16        offset = (-feat->mainBG2OffsetX >> 12) + 0x200;
+    s16        offset = (-feat->mainBG2OffsetX >> 12) + 512;
 
     if (target->beatSweep.caughtBySweep == 0) {
         if (value > (s32)(u16)(target->beatSweep.sweepOffsetX + offset)) {
@@ -720,9 +667,9 @@ void func_ov006_020eefc0(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
 }
 
 /// Advances the screen scroll and switches the attack variant every four frames.
-s32 func_ov006_020ef050(BtlFeat22* feat) {
-    if (feat->unk_244 >= 0x8000) {
-        feat->unk_244 = 0x8000;
+static s32 BtlFeat22_Phase1(BtlFeat22* feat) {
+    if (feat->unk_244 >= I2F(8)) {
+        feat->unk_244 = I2F(8);
     } else {
         feat->unk_248 += 0x171;
     }
@@ -733,11 +680,11 @@ s32 func_ov006_020ef050(BtlFeat22* feat) {
     feat->mainBG3OffsetY += 0x4CD;
     feat->mainBG2OffsetY = feat->mainBG3OffsetY;
 
-    if (feat->mainBG2OffsetX > 0x1C8000) {
+    if (feat->mainBG2OffsetX > I2F(456)) {
         feat->bgOffsetStep -= 0x11F;
         if (feat->unk_22E == 0) {
             feat->unk_22E = 1;
-            EasyFade_FadeBothDisplays(FADER_LINEAR, 0x10, 0x2000);
+            EasyFade_FadeBothDisplays(FADER_LINEAR, 16, I2F(2));
         }
     }
 
@@ -746,50 +693,49 @@ s32 func_ov006_020ef050(BtlFeat22* feat) {
         feat->animTimer = 4;
         feat->animVariant++;
         feat->animVariant &= 3;
-        func_ov006_020eddc0(feat, 0, feat->animVariant);
+        BtlFeat22_LoadBg2Frames(feat, 0, feat->animVariant);
     }
 
-    feat->unk_238 -= 0x14;
+    feat->unk_238 -= 20;
     feat->mainBG2OffsetX += feat->bgOffsetStep;
     feat->mainBG3OffsetX += feat->bgOffsetStep;
     feat->unk_1FE--;
 
-    if (feat->mainBG2OffsetX > 0x200000) {
-        feat->mainBG2OffsetX = 0x200000;
-        func_ov006_020edbbc(feat);
+    if (feat->mainBG2OffsetX > I2F(512)) {
+        feat->mainBG2OffsetX = I2F(512);
+        BtlFeat22_NextState(feat);
     }
 
-    BtlFeat_ForEachEnmSnapshot(0, func_ov006_020eefc0, feat);
-    BtlFeat_ForEachEnmSnapshot(1, func_ov006_020eefc0, feat);
+    BtlFeat_ForEachEnmSnapshot(0, BtlFeat22_SweepTarget1, feat);
+    BtlFeat_ForEachEnmSnapshot(1, BtlFeat22_SweepTarget1, feat);
 
     {
-        s32 shrink = FX_Divide(feat->mainBG2OffsetY, 0x3000);
+        s32 shrink = FX_Divide(feat->mainBG2OffsetY, I2F(3));
 
-        BtlSprite_SetPosition(&feat->spriteMainLeft, (s16)(((feat->spriteMainLeftPosX - feat->mainBG2OffsetX) >> 12) + 0x100),
+        BtlSprite_SetPosition(&feat->spriteMainLeft, (s16)(((feat->spriteMainLeftPosX - feat->mainBG2OffsetX) >> 12) + 256),
                               (s16)((feat->spriteMainLeftPosY - shrink) >> 12));
-        BtlSprite_SetPosition(&feat->spriteMainRight,
-                              (s16)(((feat->spriteMainRightPosX - feat->mainBG2OffsetX) >> 12) + 0x100),
+        BtlSprite_SetPosition(&feat->spriteMainRight, (s16)(((feat->spriteMainRightPosX - feat->mainBG2OffsetX) >> 12) + 256),
                               (s16)((feat->spriteMainRightPosY - shrink) >> 12));
     }
     return 0;
 }
 
 /// Second screen-attack load: layer C of both engines.
-s32 func_ov006_020ef238(BtlFeat22* feat) {
-    BtlFeat22_LoadBackground(7, func_02036974, 0x7EC0);
-    BtlFeat22_LoadBackground(8, func_02036a0c, 0x3C40);
+static s32 BtlFeat22_LoadPhase2(BtlFeat22* feat) {
+    BtlFeat22_LoadBackground(7, G2S_GetBG2CharPtr, 0x7EC0);
+    BtlFeat22_LoadBackground(8, G2S_GetBG3CharPtr, 0x3C40);
     BtlFeat22_LoadBackground(9, G2_GetBG2CharPtr, 0x7960);
-    BtlFeat22_LoadBackground(0xA, G2_GetBG3CharPtr, 0x3DA0);
+    BtlFeat22_LoadBackground(10, G2_GetBG3CharPtr, 0x3DA0);
 
-    func_ov006_020edbec(feat);
+    BtlFeat22_ReleasePalettePacks(feat);
 
-    BtlFeat22_LoadPalettes(feat, 0x13, 0x1B, 0xC);
+    BtlFeat22_LoadPalettes(feat, 19, 27, 12);
 
-    func_ov006_020edc8c(feat);
+    BtlFeat22_ReleaseBg3Packs(feat);
 
-    feat->packDataSubBG3[0]  = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x1A, 0);
+    feat->packDataSubBG3[0]  = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 26, 0);
     feat->bgTilesSubBG3[0]   = ((BgResourceData*)feat->packDataSubBG3[0]->buffer)->payload;
-    feat->packDataMainBG3[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x22, 0);
+    feat->packDataMainBG3[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 34, 0);
     feat->bgTilesMainBG3[0]  = ((BgResourceData*)feat->packDataMainBG3[0]->buffer)->payload;
 
     func_0200d1d8(&feat->screenMapSubBG2, 1, 2, NULL, feat->bgTilesSubBG2, 3, 1);
@@ -804,13 +750,13 @@ s32 func_ov006_020ef238(BtlFeat22* feat) {
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], feat->subPalette);
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
 
-    feat->unk_1FE        = 0x82;
-    feat->unk_238        = 0x12C;
-    feat->mainBG2OffsetX = 0x300000;
-    feat->mainBG3OffsetX = 0x300000;
+    feat->unk_1FE        = 130;
+    feat->unk_238        = 300;
+    feat->mainBG2OffsetX = I2F(768);
+    feat->mainBG3OffsetX = I2F(768);
     feat->mainBG3OffsetY = 0;
-    feat->subBG3OffsetY  = 0x10000;
-    feat->bgOffsetStep   = -0x5000;
+    feat->subBG3OffsetY  = I2F(16);
+    feat->bgOffsetStep   = -I2F(5);
     feat->unk_22C        = 0;
     feat->unk_22E        = 0;
     feat->unk_244        = 0;
@@ -819,21 +765,21 @@ s32 func_ov006_020ef238(BtlFeat22* feat) {
     feat->unk_248        = 0;
     feat->animVariant    = 0;
     feat->animTimer      = 4;
-    func_ov006_020eddc0(feat, 1, feat->animVariant);
+    BtlFeat22_LoadBg2Frames(feat, 1, feat->animVariant);
     feat->unk_230 = 0;
-    func_ov006_020ee8a0(feat, 1);
-    BtlFeat_ForEachEnmSnapshot(0, func_ov006_020edd98, feat);
-    BtlFeat_ForEachEnmSnapshot(1, func_ov006_020edd98, feat);
-    SndMgr_StartPlayingSE(0x177);
-    func_ov006_020edbbc(feat);
+    BtlFeat22_LoadSprites(feat, 1);
+    BtlFeat_ForEachEnmSnapshot(0, BtlFeat22_ResetTarget, feat);
+    BtlFeat_ForEachEnmSnapshot(1, BtlFeat22_ResetTarget, feat);
+    SndMgr_StartPlayingSE(SEIDX_SE_BEAT_SP_LV3_02);
+    BtlFeat22_NextState(feat);
     return 0;
 }
 
-/// Mirror of `func_ov006_020eefc0` for the second half of the attack.
-void func_ov006_020ef66c(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
+/// Mirror of `BtlFeat22_SweepTarget1` for the second half of the attack.
+static void BtlFeat22_SweepTarget2(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
     BtlFeat22* feat   = args;
     s32        value  = BtlCutIn_GetSnapshotScreenX(engine, target);
-    s16        offset = (-feat->mainBG2OffsetX >> 12) + 0x1B0;
+    s16        offset = (-feat->mainBG2OffsetX >> 12) + 432;
 
     if (target->beatSweep.caughtBySweep == 0) {
         if (value < (s32)(u16)(offset - target->beatSweep.sweepOffsetX)) {
@@ -849,7 +795,7 @@ void func_ov006_020ef66c(s32 engine, BtlFeatEnmSnapshot* target, void* args) {
 }
 
 /// Advances the second attack phase's screen scroll.
-s32 func_ov006_020ef6fc(BtlFeat22* feat) {
+static s32 BtlFeat22_Phase2(BtlFeat22* feat) {
     feat->subBG3OffsetY += -0x266;
     feat->subBG2OffsetY = feat->subBG3OffsetY;
 
@@ -861,54 +807,53 @@ s32 func_ov006_020ef6fc(BtlFeat22* feat) {
         feat->animTimer = 4;
         feat->animVariant++;
         feat->animVariant &= 3;
-        func_ov006_020eddc0(feat, 1, feat->animVariant);
+        BtlFeat22_LoadBg2Frames(feat, 1, feat->animVariant);
     }
 
-    if (feat->mainBG2OffsetX < 0x138000) {
+    if (feat->mainBG2OffsetX < I2F(312)) {
         feat->bgOffsetStep += 0x11F;
         if (feat->unk_22E == 0) {
             feat->unk_22E = 1;
-            EasyFade_FadeBothDisplays(FADER_LINEAR, 0x10, 0x2000);
+            EasyFade_FadeBothDisplays(FADER_LINEAR, 16, I2F(2));
         }
     }
 
-    BtlFeat_ForEachEnmSnapshot(0, func_ov006_020ef66c, feat);
-    BtlFeat_ForEachEnmSnapshot(1, func_ov006_020ef66c, feat);
+    BtlFeat_ForEachEnmSnapshot(0, BtlFeat22_SweepTarget2, feat);
+    BtlFeat_ForEachEnmSnapshot(1, BtlFeat22_SweepTarget2, feat);
 
     feat->unk_1FE--;
-    feat->unk_238 -= 0x14;
+    feat->unk_238 -= 20;
     feat->mainBG2OffsetX += feat->bgOffsetStep;
     feat->mainBG3OffsetX += feat->bgOffsetStep;
 
-    if (feat->mainBG2OffsetX < 0x100000) {
-        feat->mainBG2OffsetX = 0x100000;
-        func_ov006_020edbbc(feat);
+    if (feat->mainBG2OffsetX < I2F(256)) {
+        feat->mainBG2OffsetX = I2F(256);
+        BtlFeat22_NextState(feat);
     }
 
     {
-        s32 shrink = FX_Divide(feat->mainBG2OffsetY, 0x3000);
+        s32 shrink = FX_Divide(feat->mainBG2OffsetY, I2F(3));
 
-        BtlSprite_SetPosition(&feat->spriteMainLeft, (s16)(((feat->spriteMainLeftPosX - feat->mainBG2OffsetX) >> 12) + 0x300),
+        BtlSprite_SetPosition(&feat->spriteMainLeft, (s16)(((feat->spriteMainLeftPosX - feat->mainBG2OffsetX) >> 12) + 768),
                               (s16)((feat->spriteMainLeftPosY - shrink) >> 12));
-        BtlSprite_SetPosition(&feat->spriteMainRight,
-                              (s16)(((feat->spriteMainRightPosX - feat->mainBG2OffsetX) >> 12) + 0x300),
+        BtlSprite_SetPosition(&feat->spriteMainRight, (s16)(((feat->spriteMainRightPosX - feat->mainBG2OffsetX) >> 12) + 768),
                               (s16)((feat->spriteMainRightPosY - shrink) >> 12));
     }
     return 0;
 }
 
 /// Third screen-attack load: layer D of both engines plus the full display setup.
-s32 func_ov006_020ef8bc(BtlFeat22* feat) {
-    BtlFeat22_LoadBackground(0xB, func_02036974, 0x6280);
-    BtlFeat22_LoadBackground(0xC, func_02036a0c, 0x8000);
-    BtlFeat22_LoadBackground(0xD, G2_GetBG2CharPtr, 0x6280);
-    BtlFeat22_LoadBackground(0xE, G2_GetBG3CharPtr, 0x8000);
+static s32 BtlFeat22_LoadPhase3(BtlFeat22* feat) {
+    BtlFeat22_LoadBackground(11, G2S_GetBG2CharPtr, 0x6280);
+    BtlFeat22_LoadBackground(12, G2S_GetBG3CharPtr, 0x8000);
+    BtlFeat22_LoadBackground(13, G2_GetBG2CharPtr, 0x6280);
+    BtlFeat22_LoadBackground(14, G2_GetBG3CharPtr, 0x8000);
 
     g_DisplaySettings.controls[0].layers |= 2;
     g_DisplaySettings.controls[1].layers |= 2;
 
-    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0x8000);
-    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0x8000);
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, I2F(8));
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, I2F(8));
 
     Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 5, 0, 0x14);
     Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 3, 1, 0x20C);
@@ -921,19 +866,19 @@ s32 func_ov006_020ef8bc(BtlFeat22* feat) {
     g_DisplaySettings.engineState[0].bgSettings[2].priority = 0;
     g_DisplaySettings.engineState[1].bgSettings[2].priority = 0;
 
-    func_ov006_020edbec(feat);
+    BtlFeat22_ReleasePalettePacks(feat);
 
-    BtlFeat22_LoadPalettes(feat, 0x24, 0x2D, 6);
+    BtlFeat22_LoadPalettes(feat, 36, 45, 6);
 
-    func_ov006_020edc8c(feat);
+    BtlFeat22_ReleaseBg3Packs(feat);
 
-    feat->packDataSubBG3[0]  = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x2B, 0);
+    feat->packDataSubBG3[0]  = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 43, 0);
     feat->bgTilesSubBG3[0]   = ((BgResourceData*)feat->packDataSubBG3[0]->buffer)->payload;
-    feat->packDataSubBG3[1]  = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x2C, 0);
+    feat->packDataSubBG3[1]  = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 44, 0);
     feat->bgTilesSubBG3[1]   = ((BgResourceData*)feat->packDataSubBG3[1]->buffer)->payload;
-    feat->packDataMainBG3[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x34, 0);
+    feat->packDataMainBG3[0] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 52, 0);
     feat->bgTilesMainBG3[0]  = ((BgResourceData*)feat->packDataMainBG3[0]->buffer)->payload;
-    feat->packDataMainBG3[1] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 0x35, 0);
+    feat->packDataMainBG3[1] = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlBgEff22_SCR, 53, 0);
     feat->bgTilesMainBG3[1]  = ((BgResourceData*)feat->packDataMainBG3[1]->buffer)->payload;
 
     func_0200d1d8(&feat->screenMapSubBG3, 1, 3, NULL, feat->bgTilesSubBG3, 1, 2);
@@ -947,54 +892,54 @@ s32 func_ov006_020ef8bc(BtlFeat22* feat) {
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], feat->subPalette);
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], feat->mainPalette);
 
-    feat->unk_1FE        = 0x82;
-    feat->unk_238        = 0x12C;
+    feat->unk_1FE        = 130;
+    feat->unk_238        = 300;
     feat->mainBG2OffsetX = 0;
     feat->subBG2OffsetX  = 0;
     feat->mainBG3OffsetX = 0;
     feat->subBG3OffsetX  = 0;
-    feat->subBG2OffsetY  = -0x228000;
-    feat->subBG3OffsetY  = feat->subBG2OffsetY - 0x100000;
-    feat->mainBG2OffsetY = 0x138000;
-    feat->mainBG3OffsetY = feat->mainBG2OffsetY + 0x100000;
-    feat->bgOffsetStep   = 0x5000;
+    feat->subBG2OffsetY  = -I2F(552);
+    feat->subBG3OffsetY  = feat->subBG2OffsetY - I2F(256);
+    feat->mainBG2OffsetY = I2F(312);
+    feat->mainBG3OffsetY = feat->mainBG2OffsetY + I2F(256);
+    feat->bgOffsetStep   = I2F(5);
     feat->unk_22E        = 0;
 
     Display_Commit();
     feat->subBG3OffsetStep = 0;
     feat->unk_230          = 0;
 
-    BtlFeat_SplashEnm_Spawn(5, 0x14, 0x179);
-    BtlFeat_SplashBg_Spawn(0, 2, 2, 0x8C);
-    BtlFeat_SplashBg_Spawn(1, 2, 2, 0x8C);
-    func_ov006_020ee16c(feat, 2, 0, feat->mainBG2OffsetY > 0);
-    func_ov006_020ee8a0(feat, 2);
+    BtlFeat_SplashEnm_Spawn(5, 20, SEIDX_SE_BEAT_SP_LV3_HIT);
+    BtlFeat_SplashBg_Spawn(DISPLAY_MAIN, 2, 2, 140);
+    BtlFeat_SplashBg_Spawn(DISPLAY_SUB, 2, 2, 140);
+    BtlFeat22_LoadBg2FramesThird(feat, 2, 0, feat->mainBG2OffsetY > 0);
+    BtlFeat22_LoadSprites(feat, 2);
     feat->unk_230 = 0;
-    SndMgr_StartPlayingSE(0x178);
-    func_ov006_020edbbc(feat);
+    SndMgr_StartPlayingSE(SEIDX_SE_BEAT_SP_LV3_03);
+    BtlFeat22_NextState(feat);
     return 0;
 }
 
 /// Third attack phase: the scroll accelerates away from the camera.
-s32 func_ov006_020eff08(BtlFeat22* feat) {
+static s32 BtlFeat22_Phase3(BtlFeat22* feat) {
     feat->subBG2OffsetY += feat->subBG3OffsetStep;
-    feat->subBG3OffsetY = feat->subBG2OffsetY - 0x100000;
+    feat->subBG3OffsetY = feat->subBG2OffsetY - I2F(256);
     feat->subBG3OffsetStep += 0x333;
     feat->mainBG2OffsetY += feat->bgOffsetStep;
-    feat->mainBG3OffsetY = feat->mainBG2OffsetY + 0x100000;
+    feat->mainBG3OffsetY = feat->mainBG2OffsetY + I2F(256);
     feat->bgOffsetStep += -0x266;
 
-    if (feat->unk_230 == 0 && feat->mainBG2OffsetY < 0x11E000) {
+    if (feat->unk_230 == 0 && feat->mainBG2OffsetY < I2F(286)) {
         feat->unk_230 = 1;
-        func_ov006_020f0744(0x1E000, 0xF2000, -0x1800);
-        func_ov006_020f0744(0x64000, 0x106000, -0x2000);
-        func_ov006_020f0744(0xE2000, 0xF2000, 0x1800);
-        func_ov006_020f0744(0x9C000, 0x106000, 0x2000);
+        BtlFeat22_Awa_CreateTask(I2F(30), I2F(242), -0x1800);
+        BtlFeat22_Awa_CreateTask(I2F(100), I2F(262), -0x2000);
+        BtlFeat22_Awa_CreateTask(I2F(226), I2F(242), 0x1800);
+        BtlFeat22_Awa_CreateTask(I2F(156), I2F(262), 0x2000);
     }
 
-    if (feat->mainBG2OffsetY < 0x64000 && feat->unk_22E == 0) {
+    if (feat->mainBG2OffsetY < I2F(100) && feat->unk_22E == 0) {
         feat->unk_22E = 1;
-        EasyFade_FadeBothDisplays(FADER_LINEAR, 0x10, 0x1000);
+        EasyFade_FadeBothDisplays(FADER_LINEAR, 16, FX32_ONE);
     }
 
     feat->animTimer = 4;
@@ -1002,55 +947,55 @@ s32 func_ov006_020eff08(BtlFeat22* feat) {
     feat->animVariant &= 1;
 
     if (feat->mainBG2OffsetY < 0) {
-        func_ov006_020edbbc(feat);
+        BtlFeat22_NextState(feat);
     }
 
     BtlSprite_SetPosition(&feat->spriteMainLeft, (s16)((feat->spriteMainLeftPosX - feat->mainBG2OffsetX) >> 12),
-                          (s16)(((feat->spriteMainLeftPosY - feat->mainBG2OffsetY) >> 12) + 0x100));
+                          (s16)(((feat->spriteMainLeftPosY - feat->mainBG2OffsetY) >> 12) + 256));
     BtlSprite_SetPosition(&feat->spriteMainRight, (s16)((feat->spriteMainRightPosX - feat->mainBG2OffsetX) >> 12),
-                          (s16)(((feat->spriteMainRightPosY - feat->mainBG2OffsetY) >> 12) + 0x100));
+                          (s16)(((feat->spriteMainRightPosY - feat->mainBG2OffsetY) >> 12) + 256));
     return 0;
 }
 
-s32 func_ov006_020f00b4(BtlFeat22* feat) {
-    feat->unk_22C = 0xA;
-    func_ov006_020edbbc(feat);
+static s32 BtlFeat22_StartShortWait(BtlFeat22* feat) {
+    feat->unk_22C = 10;
+    BtlFeat22_NextState(feat);
     return 2;
 }
 
-s32 func_ov006_020f00d0(BtlFeat22* feat) {
-    feat->unk_22C = 0x1E;
-    func_ov006_020edbbc(feat);
+static s32 BtlFeat22_StartLongWait(BtlFeat22* feat) {
+    feat->unk_22C = 30;
+    BtlFeat22_NextState(feat);
     return 2;
 }
 
-s32 func_ov006_020f00ec(BtlFeat22* feat) {
-    if (feat->unk_22C != 0) {
+static s32 BtlFeat22_Wait(BtlFeat22* feat) {
+    if (feat->unk_22C) {
         feat->unk_22C--;
     } else {
-        func_ov006_020edbbc(feat);
+        BtlFeat22_NextState(feat);
     }
     return 0;
 }
 
-s32 func_ov006_020f0114(BtlFeat22* feat) {
+static s32 BtlFeat22_FadeIn(BtlFeat22* feat) {
     EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x800);
-    func_ov006_020edbbc(feat);
+    BtlFeat22_NextState(feat);
     return 0;
 }
 
-s32 func_ov006_020f013c(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat22_Init(TaskPool* pool, Task* task, void* args) {
     BtlFeat22* feat = task->data;
 
     MI_CpuSet(feat, 0, sizeof(BtlFeat22));
-    data_ov006_020f1060[0] = 0;
-    feat->unk_224          = BtlList_GetHead(&gBattle->enemiesMain);
-    feat->unk_228          = BtlList_GetHead(&gBattle->enemiesSub);
-    func_ov006_020edbe0(feat, data_ov006_020f0fa8, data_ov006_020f1020);
+    BtlFeat22_Ended[0] = 0;
+    feat->unk_224      = BtlList_GetHead(&gBattle->enemiesMain);
+    feat->unk_228      = BtlList_GetHead(&gBattle->enemiesSub);
+    BtlFeat22_SetStates(feat, BtlFeat22_States, "prcset_BtlFeat22");
     return 1;
 }
 
-s32 func_ov006_020f01b8(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat22_Update(TaskPool* pool, Task* task, void* args) {
     BtlFeat22* feat = task->data;
     s32        result;
 
@@ -1078,7 +1023,7 @@ s32 func_ov006_020f01b8(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-s32 func_ov006_020f03c0(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat22_Render(TaskPool* pool, Task* task, void* args) {
     BtlFeat22* feat = task->data;
 
     BtlSprite_SetSortKey(&feat->spriteMainLeft, 3);
@@ -1088,16 +1033,21 @@ s32 func_ov006_020f03c0(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-s32 func_ov006_020f03f8(TaskPool* pool, Task* task, void* args) {
+static s32 BtlFeat22_Destroy(TaskPool* pool, Task* task, void* args) {
     BtlFeat22* feat = task->data;
 
-    data_ov006_020f1060[0] = 1;
-    func_ov006_020edcf0(feat);
+    BtlFeat22_Ended[0] = 1;
+    BtlFeat22_Release(feat);
     return 0;
 }
 
-s32 func_ov006_020f041c(TaskPool* pool, Task* task, void* args, s32 stage) {
-    TaskStages stages = data_ov006_020f0d24;
+static s32 BtlFeat22_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = BtlFeat22_Init,
+        .update     = BtlFeat22_Update,
+        .render     = BtlFeat22_Render,
+        .cleanup    = BtlFeat22_Destroy,
+    };
 
     return stages.iter[stage](pool, task, args);
 }
