@@ -2040,7 +2040,7 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
             CriSndMgr_Stop(gSaveData.unk_313C);
 
             if (isTrueEnd) {
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, func_ov027_020e860c, NULL, 0);
+                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, 0);
                 return;
             }
 
@@ -2105,7 +2105,7 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
 
             if (isTrueEnd) {
                 CriSndMgr_Stop(gSaveData.unk_313C);
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, func_ov027_020e860c, NULL, 0);
+                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, 0);
             } else {
                 MainOvlDisp_ReplaceTop(&tag2, &OVERLAY_44_ID, (void*)0x02084A88, NULL, 0);
             }
@@ -2127,7 +2127,7 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
             OverlayTag tag;
 
             CriSndMgr_Stop(gSaveData.unk_313C);
-            MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, func_ov027_020e860c, NULL, 0);
+            MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, 0);
             return;
         }
 
@@ -2171,7 +2171,7 @@ static void BtlMgr_LeaveRetry(BattleMgrWork* work) {
             OverlayTag tag;
 
             CriSndMgr_Stop(gSaveData.unk_313C);
-            MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, func_ov027_020e860c, NULL, 0);
+            MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, 0);
             return;
         }
 

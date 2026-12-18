@@ -204,7 +204,7 @@ const DebugLauncherOption Options_Kitawaki[9] = {
 };
 
 const DebugLauncherOption Options_Furukawa[4] = {
-    {1,       "機能\:ChkBtl/バトルチェック",         "説明:バトルチェック",                  27,     func_ov027_020e860c},
+    {1,       "機能\:ChkBtl/バトルチェック",         "説明:バトルチェック",                  27,   ProcessOverlay_ChkBtl},
     {2, "機能\:Continue/コンティニュー画面", "説明:コンティニューメニュー",                  25, ProcessOverlay_Continue},
     {3, "機能\:Tutorial/チュートリアル画面",         "説明:チュートリアル",                  26, ProcessOverlay_Tutorial},
     {0,                                NULL,                          NULL, OVERLAY_ID_UNLOADED,                    NULL},

@@ -1033,7 +1033,7 @@ void Result_Update(ResultState* state) {
 
             case 2: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_27_ID, func_ov027_020e860c, NULL, PROCESS_STAGE_INIT);
+                MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, PROCESS_STAGE_INIT);
             } break;
 
             case 3: {

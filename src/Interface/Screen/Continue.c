@@ -324,7 +324,7 @@ static void Continue_ApplySelection(ContinueObject* contObj) {
 
             if (gSaveData.unk_3130 == 3) {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, &func_ov027_020e860c, NULL, PROCESS_STAGE_INIT);
+                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, &ProcessOverlay_ChkBtl, NULL, PROCESS_STAGE_INIT);
             } else {
                 OverlayTag tag;
                 MainOvlDisp_ReplaceTop(&tag, &CONTINUE_OVL_OPENEND, &ProcessOverlay_OpenEnd, NULL, PROCESS_STAGE_INIT);

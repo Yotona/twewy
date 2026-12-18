@@ -1493,7 +1493,7 @@ void MenuBadge_Update(MenuBadgeState* state) {
     if (state->exitReady != 0) {
         if (menuBadge->exitDest == 1) {
             OverlayTag tag;
-            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_27_ID, func_ov027_020e860c, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, PROCESS_STAGE_INIT);
         } else {
             OverlayTag tag;
             MainOvlDisp_ReplaceTop(&tag, (s32)&MENUBADGE_OVL_MENU, ProcessOverlay_MenuTop, NULL, PROCESS_STAGE_INIT);

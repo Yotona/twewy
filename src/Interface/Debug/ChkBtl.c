@@ -1,622 +1,292 @@
 #ifdef REGION_JP
+    #define CHKBTL_OVL_MENU OVERLAY_42_ID
+
     #define func_02010b84 func_02010b20
     #define func_02024558 func_020244cc
+#else
+    #define CHKBTL_OVL_MENU OVERLAY_43_ID
 #endif
 
 #include "Interface/Debug/ChkBtl.h"
-#include "Battle/Core/BtlDebug.h"
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
+#include "Engine/Color.h"
 #include "Engine/ColorTables.h"
+#include "Engine/Core/DMA.h"
+#include "Engine/Core/HBlank.h"
+#include "Engine/Core/Interrupts.h"
+#include "Engine/Core/Memory.h"
+#include "Engine/Core/OamMgr.h"
+#include "Engine/Core/System.h"
+#include "Engine/IO/Input.h"
+#include "Engine/IO/TouchInput.h"
+#include "Engine/Overlay/OverlayManager.h"
+#include "Engine/Resources/BgResMgr.h"
+#include "Engine/Resources/PaletteMgr.h"
+#include "Interface/Debug/ChkBtlEnm.h"
 #include "Save/Inventory.h"
-
-#ifdef REGION_JP
-    #define MENU_BADGE_OVERLAY_ID OVERLAY_42_ID
-#else
-    #define MENU_BADGE_OVERLAY_ID OVERLAY_43_ID
-#endif
+#include "Save/Savefile.h"
+#include <nitro/gx.h>
+#include <nitro/hw.h>
+#include <nitro/mi/cpumem.h>
+#include <printf.h>
 
 void ProcessOverlay_MenuBadge(void* state);
-#include <nitro/hw.h>
-#include <nitro/pad.h>
 
-const BinIdentifier data_ov027_020e96b0 = {0x1B, data_ov027_020e9cd0};
+const BinIdentifier ChkBtl_SelectorBin = {27, "Apl_Fur/Grp_Selector.bin"};
 
-ChkBtlBattleStage const data_ov027_020e96b8[3] = {
-    func_ov027_020e8424,
-    func_ov027_020e84fc,
-    func_ov027_020e85b8,
+ChkBtlSetting ChkBtl_Settings[BTL_DEBUG_SETTING_COUNT] = {
+    {"MODE            ", FALSE},
+    {"DISP AREA       ", FALSE},
+    {"DISP PRM        ", FALSE},
+    {"RG CHARCTER     ", FALSE},
+    {"BADGE SET       ", FALSE},
+    {"ENEMY PARTY     ", FALSE},
+    {"FIELD BG NUM    ", FALSE},
+    {"INVINCIBLE      ",  TRUE},
+    {"BADGE FREE      ",  TRUE},
+    {"AUTOTOUCH       ",  TRUE},
+    {"LEVEL MAX       ", FALSE},
+    {"LEVEL NOW       ", FALSE},
+    {"SYNC            ", FALSE},
+    {"RG AUTO ATTACK  ", FALSE},
+    {"DIFFICULTY      ", FALSE},
+    {"CHAIN BATTLE    ", FALSE},
+    {"UG: SIZE X      ", FALSE},
+    {"UG: SIZE Y      ", FALSE},
+    {"UG: UNDER Y     ", FALSE},
+    {"UG: SCROLL Y    ", FALSE},
+    {"UG: CAMERA Y    ", FALSE},
+    {"RG: UNDER Y     ", FALSE},
+    {"RG: SCROLL Y    ", FALSE},
+    {"RG: CAMERA Y    ", FALSE},
+    {"RG: SIZE Y      ", FALSE},
 };
 
-const ChkBtlEnemyCatalog data_ov027_020e96c4[1] = {
-    {
-     {
-            {0, 0, 2, data_ov027_020e9e44},   {0, 1, 12, data_ov027_020e9d94}, {0, 2, 3, data_ov027_020e9ec4},
-            {0, 3, 3, data_ov027_020e9d4c},   {0, 4, 2, data_ov027_020e9e84},  {0, 6, 3, data_ov027_020e9d88},
-            {0, 10, 4, data_ov027_020e9d34},  {0, 11, 4, data_ov027_020e9db4}, {0, 12, 5, data_ov027_020e9ed4},
-            {0, 13, 6, data_ov027_020e9d64},  {0, 14, 4, data_ov027_020e9d00}, {0, 15, 3, data_ov027_020e9d10},
-            {0, 19, 4, data_ov027_020e9dd4},  {0, 21, 3, data_ov027_020e9e94}, {0, 22, 2, data_ov027_020e9df4},
-            {0, 23, 3, data_ov027_020e9de4},  {0, 24, 3, data_ov027_020e9d40}, {0, 26, 7, data_ov027_020e9d08},
-            {0, 26, 5, data_ov027_020e9ea4},  {0, 26, 6, data_ov027_020ea020}, {0, 26, 1, data_ov027_020e9e04},
-            {0, 26, 11, data_ov027_020e9f9c}, {0, 26, 3, data_ov027_020e9dc4}, {0, 26, 3, data_ov027_020e9e24},
-            {0, 26, 4, data_ov027_020e9e34},  {0, 26, 4, data_ov027_020e9eb4}, {0, 26, 2, data_ov027_020e9fb0},
-            {0, 26, 2, data_ov027_020e9fc4},  {0, 26, 1, data_ov027_020e9e54}, {0, 26, 1, data_ov027_020e9ee8},
-            {0, 28, 6, data_ov027_020e9d28},  {0, 44, 5, data_ov027_020e9d58}, {1, 0, 2, data_ov027_020e9e74},
-            {1, 0, 2, data_ov027_020e9da4},   {1, 1, 1, data_ov027_020e9d7c},  {1, 2, 1, data_ov027_020e9efc},
-            {1, 2, 1, data_ov027_020e9f10},   {1, 2, 1, data_ov027_020e9f24},  {1, 2, 1, data_ov027_020e9f38},
-            {1, 2, 1, data_ov027_020e9f4c},   {1, 2, 1, data_ov027_020e9ff0},  {1, 2, 2, data_ov027_020ea0cc},
-            {1, 2, 1, data_ov027_020ea0e8},   {1, 3, 1, data_ov027_020ea068},  {1, 3, 3, data_ov027_020ea080},
-            {1, 3, 1, data_ov027_020ea098},   {1, 3, 1, data_ov027_020ea038},  {1, 3, 1, data_ov027_020ea0b0},
-            {1, 4, 1, data_ov027_020e9d70},   {1, 5, 5, data_ov027_020e9e64},  {1, 5, 1, data_ov027_020ea050},
-            {1, 6, 5, data_ov027_020e9e14},   {1, 6, 1, data_ov027_020ea104},  {1, 10, 6, data_ov027_020e9f60},
-            {1, 11, 1, data_ov027_020e9d20},  {1, 15, 3, data_ov027_020e9f74}, {1, 15, 3, data_ov027_020e9f88},
-            {1, 16, 3, data_ov027_020ea008},  {1, 16, 3, data_ov027_020e9fd8}, {2, 1, 1, data_ov027_020e9d18},
-        }, 50,
-     {data_ov027_020ea198, data_ov027_020ea19c},
-     }
+const OverlayProcess OvlProc_ChkBtl = {
+    .init = ChkBtl_Init,
+    .main = ChkBtl_Update,
+    .exit = ChkBtl_Exit,
 };
 
-ChkBtlEnemyStage const data_ov027_020e99a0[3] = {
-    func_ov027_020e9494,
-    func_ov027_020e955c,
-    func_ov027_020e9618,
-};
+const char* ChkBtl_SequenceName = "Seq_ChkBtl()";
 
-const u32 data_ov027_020e99ac[18] = {
-    0x00000005, 0x00000006, 0x0000000A, 0x0000000B, 0x0000000F, 0x00000011, 0x00000012, 0x00000013, 0x00000014,
-    0x00000015, 0x00000016, 0x00000017, 0x00000018, 0x00000019, 0x0000001A, 0x0000001B, 0x0000001C, 0x0000001D,
-};
-
-// Keep the original load of the fixed debug-heap name.
-char* const volatile data_ov027_020e9a00[1] = {
-    data_ov027_020e9acc,
-};
-
-ChkBtlSetting data_ov027_020e9a04[25] = {
-    {data_ov027_020e9ca8, 0},
-    {data_ov027_020e9b7c, 0},
-    {data_ov027_020e9c80, 0},
-    {data_ov027_020e9c6c, 0},
-    {data_ov027_020e9c58, 0},
-    {data_ov027_020e9c44, 0},
-    {data_ov027_020e9c30, 0},
-    {data_ov027_020e9c1c, 1},
-    {data_ov027_020e9c08, 1},
-    {data_ov027_020e9bf4, 1},
-    {data_ov027_020e9be0, 0},
-    {data_ov027_020e9ba4, 0},
-    {data_ov027_020e9bcc, 0},
-    {data_ov027_020e9c94, 0},
-    {data_ov027_020e9b04, 0},
-    {data_ov027_020e9af0, 0},
-    {data_ov027_020e9b68, 0},
-    {data_ov027_020e9b54, 0},
-    {data_ov027_020e9b40, 0},
-    {data_ov027_020e9b18, 0},
-    {data_ov027_020e9bb8, 0},
-    {data_ov027_020e9cbc, 0},
-    {data_ov027_020e9b90, 0},
-    {data_ov027_020e9adc, 0},
-    {data_ov027_020e9b2c, 0},
-};
-
-char data_ov027_020e9acc[16] = "Seq_ChkBtl()";
-
-char data_ov027_020e9adc[20] = "RG: CAMERA Y    ";
-
-char data_ov027_020e9af0[20] = "CHAIN BATTLE    ";
-
-char data_ov027_020e9b04[20] = "DIFFICULTY      ";
-
-char data_ov027_020e9b18[20] = "UG: SCROLL Y    ";
-
-char data_ov027_020e9b2c[20] = "RG: SIZE Y      ";
-
-char data_ov027_020e9b40[20] = "UG: UNDER Y     ";
-
-char data_ov027_020e9b54[20] = "UG: SIZE Y      ";
-
-char data_ov027_020e9b68[20] = "UG: SIZE X      ";
-
-char data_ov027_020e9b7c[20] = "DISP AREA       ";
-
-char data_ov027_020e9b90[20] = "RG: SCROLL Y    ";
-
-char data_ov027_020e9ba4[20] = "LEVEL NOW       ";
-
-char data_ov027_020e9bb8[20] = "UG: CAMERA Y    ";
-
-char data_ov027_020e9bcc[20] = "SYNC            ";
-
-char data_ov027_020e9be0[20] = "LEVEL MAX       ";
-
-char data_ov027_020e9bf4[20] = "AUTOTOUCH       ";
-
-char data_ov027_020e9c08[20] = "BADGE FREE      ";
-
-char data_ov027_020e9c1c[20] = "INVINCIBLE      ";
-
-char data_ov027_020e9c30[20] = "FIELD BG NUM    ";
-
-char data_ov027_020e9c44[20] = "ENEMY PARTY     ";
-
-char data_ov027_020e9c58[20] = "BADGE SET       ";
-
-char data_ov027_020e9c6c[20] = "RG CHARCTER     ";
-
-char data_ov027_020e9c80[20] = "DISP PRM        ";
-
-char data_ov027_020e9c94[20] = "RG AUTO ATTACK  ";
-
-char data_ov027_020e9ca8[20] = "MODE            ";
-
-char data_ov027_020e9cbc[20] = "RG: UNDER Y     ";
-
-char data_ov027_020e9cd0[28] = "Apl_Fur/Grp_Selector.bin";
-
-char data_ov027_020e9cec[4] = "%s";
-
-char data_ov027_020e9cf0[4] = "ON ";
-
-char data_ov027_020e9cf4[4] = "OFF";
-
-char data_ov027_020e9cf8[4] = "%d";
-
-char data_ov027_020e9cfc[4] = ">";
-
-char data_ov027_020e9d00[8] = "\x83\x54\x83\x43";
-
-char data_ov027_020e9d08[8] = "\x83\x75\x83\x5E";
-
-char data_ov027_020e9d10[8] = "\x83\x5D\x83\x45";
-
-char data_ov027_020e9d18[8] = "\x93\x47\x83\x56\x83\x4C";
-
-char data_ov027_020e9d20[8] = "\x8F\xE3\x8B\x89\x82\x50";
-
-char data_ov027_020e9d28[12] = "\x90\x6C\x8C\x5E\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9d34[12] = "\x83\x8F\x83\x43\x83\x6F\x81\x5B\x83\x93";
-
-char data_ov027_020e9d40[12] = "\x83\x4A\x83\x93\x83\x4B\x83\x8B\x81\x5B";
-
-char data_ov027_020e9d4c[12] = "\x83\x4E\x83\x7D\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9d58[12] = "\x83\x4A\x83\x6A\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9d64[12] = "\x83\x84\x83\x7D\x83\x41\x83\x89\x83\x56";
-
-char data_ov027_020e9d70[12] = "\x83\x71\x83\x63\x83\x57\x83\x7B\x83\x58";
-
-char data_ov027_020e9d7c[12] = "\x83\x7B\x83\x58\x83\x4A\x83\x89\x83\x58";
-
-char data_ov027_020e9d88[12] = "\x83\x54\x83\x81\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9d94[16] = "\x83\x4A\x83\x47\x83\x8B\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9da4[16] = "\x83\x7B\x83\x58\x83\x52\x83\x45\x83\x82\x83\x8A";
-
-char data_ov027_020e9db4[16] = "\x83\x4A\x83\x89\x83\x58\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9dc4[16] = "\x83\x75\x83\x5E\x81\x69\x82\x6D\x82\x8F\x81\x6A";
-
-char data_ov027_020e9dd4[16] = "\x83\x4E\x83\x89\x83\x51\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9de4[16] = "\x83\x4C\x83\x63\x83\x6C\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9df4[16] = "\x83\x82\x83\x4F\x83\x89\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9e04[16] = "\x83\x75\x83\x5E\x81\x69\x96\xB0\x82\xE9\x81\x6A";
-
-char data_ov027_020e9e14[16] = "\x83\x68\x83\x89\x83\x53\x83\x93\x83\x7B\x83\x58";
-
-char data_ov027_020e9e24[16] = "\x83\x75\x83\x5E\x81\x69\x8E\x9E\x8C\xC0\x81\x6A";
-
-char data_ov027_020e9e34[16] = "\x83\x75\x83\x5E\x81\x69\x95\xAA\x90\x67\x81\x6A";
-
-char data_ov027_020e9e44[16] = "\x83\x49\x83\x5E\x83\x7D\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9e54[16] = "\x83\x75\x83\x5E\x81\x69\x88\xAB\x96\x82\x81\x6A";
-
-char data_ov027_020e9e64[16] = "\x83\x52\x83\x75\x83\x89\x83\x7B\x83\x58\x93\xAA";
-
-char data_ov027_020e9e74[16] = "\x83\x7B\x83\x58\x8F\xAC\x83\x52\x83\x45\x83\x82\x83\x8A";
-
-char data_ov027_020e9e84[16] = "\x8E\x47\x8B\x9B\x8F\xAC\x83\x52\x83\x45\x83\x82\x83\x8A";
-
-char data_ov027_020e9e94[16] = "\x83\x79\x83\x93\x83\x4D\x83\x93\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9ea4[16] = "\x83\x75\x83\x5E\x81\x69\x83\x81\x83\x5E\x83\x8B\x81\x6A";
-
-char data_ov027_020e9eb4[16] = "\x83\x75\x83\x5E\x81\x69\x8F\xC1\x82\xA6\x82\xE9\x81\x6A";
-
-char data_ov027_020e9ec4[16] = "\x83\x49\x83\x49\x83\x4A\x83\x7E\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9ed4[20] = "\x83\x4A\x83\x7D\x83\x43\x83\x5E\x83\x60\x83\x6D\x83\x43\x83\x59";
-
-char data_ov027_020e9ee8[20] = "\x83\x75\x83\x5E\x81\x69\x82\xDC\x82\xAC\x82\xEA\x82\xE9\x81\x6A";
-
-char data_ov027_020e9efc[20] = "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x74\x83\x46\x83\x43\x83\x59\x31";
-
-char data_ov027_020e9f10[20] = "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x74\x83\x46\x83\x43\x83\x59\x32";
-
-char data_ov027_020e9f24[20] = "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x74\x83\x46\x83\x43\x83\x59\x33";
-
-char data_ov027_020e9f38[20] = "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x74\x83\x46\x83\x43\x83\x59\x34";
-
-char data_ov027_020e9f4c[20] = "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x74\x83\x46\x83\x43\x83\x59\x35";
-
-char data_ov027_020e9f60[20] = "\x8E\x80\x90\x5F\x83\x72\x83\x43\x83\x67\x81\x40\x31\x89\xF1\x96\xDA\x00\x00\x00";
-
-char data_ov027_020e9f74[20] = "\x92\x86\x8B\x89\x8E\x80\x90\x5F\x83\x8A\x81\x5B\x83\x5F\x81\x5B\x55\x47";
-
-char data_ov027_020e9f88[20] = "\x92\x86\x8B\x89\x8E\x80\x90\x5F\x83\x8A\x81\x5B\x83\x5F\x81\x5B\x52\x47";
-
-char data_ov027_020e9f9c[20] = "\x83\x75\x83\x5E\x81\x69\x83\x6F\x83\x62\x83\x57\x8C\xC0\x92\xE8\x81\x6A";
-
-char data_ov027_020e9fb0[20] = "\x83\x75\x83\x5E\x81\x69\x83\x52\x83\x93\x83\x7B\x90\xA7\x8C\xC0\x81\x6A";
-
-char data_ov027_020e9fc4[20] = "\x83\x75\x83\x5E\x81\x69\x83\x5E\x83\x43\x83\x7E\x83\x93\x83\x4F\x81\x6A";
-
-char data_ov027_020e9fd8[24] = "\x92\x86\x8B\x89\x8E\x80\x90\x5F\x95\x9B\x83\x8A\x81\x5B\x83\x5F\x81\x5B\x52\x47";
-
-char data_ov027_020e9ff0[24] = "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x56\x81\x5B\x83\x4E\x83\x8C\x83\x62\x83\x67";
-
-char data_ov027_020ea008[24] = "\x92\x86\x8B\x89\x8E\x80\x90\x5F\x95\x9B\x83\x8A\x81\x5B\x83\x5F\x81\x5B\x55\x47";
-
-char data_ov027_020ea020[24] = "\x83\x75\x83\x5E\x81\x69\x81\x9B\x95\x43\x82\xCC\x93\xA6\x82\xB0\x98\x66\x82\xA4\x81\x6A";
-
-char data_ov027_020ea038[24] = "\x83\x89\x83\x43\x83\x49\x83\x93\x83\x7B\x83\x58\x83\x56\x81\x5B\x83\x50\x83\x93\x83\x58\x34";
-
-char data_ov027_020ea050[24] = "\x83\x52\x83\x75\x83\x89\x83\x7B\x83\x58\x20\x8D\x53\x91\xA9\x83\x56\x83\x87\x83\x62\x83\x67";
-
-char data_ov027_020ea068[24] = "\x83\x89\x83\x43\x83\x49\x83\x93\x83\x7B\x83\x58\x83\x56\x81\x5B\x83\x50\x83\x93\x83\x58\x31";
-
-char data_ov027_020ea080[24] = "\x83\x89\x83\x43\x83\x49\x83\x93\x83\x7B\x83\x58\x83\x56\x81\x5B\x83\x50\x83\x93\x83\x58\x32";
-
-char data_ov027_020ea098[24] = "\x83\x89\x83\x43\x83\x49\x83\x93\x83\x7B\x83\x58\x83\x56\x81\x5B\x83\x50\x83\x93\x83\x58\x33";
-
-char data_ov027_020ea0b0[28] =
-    "\x83\x89\x83\x43\x83\x49\x83\x93\x83\x7B\x83\x58\x83\x56\x81\x5B\x83\x4E\x83\x8C\x83\x62\x83\x67";
-
-char data_ov027_020ea0cc[28] =
-    "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x74\x83\x46\x83\x43\x83\x59\x33\x89\x65\x95\xAA\x90\x67\x42";
-
-char data_ov027_020ea0e8[28] =
-    "\x83\x67\x83\x89\x83\x7B\x83\x58\x83\x74\x83\x46\x83\x43\x83\x59\x34\x89\x65\x95\xAA\x90\x67\x42";
-
-char data_ov027_020ea104[28] =
-    "\x83\x68\x83\x89\x83\x53\x83\x93\x83\x7B\x83\x58\x20\x8D\x53\x91\xA9\x83\x56\x83\x87\x83\x62\x83\x67";
-
-ChkBtlSelectorTemplate data_ov027_020ea120 = {
-    .name = data_ov027_020ea210,
-    .animation =
-        {
-                    .bits_0_1          = 1,
-                    .dataType          = 0,
-                    .bit_6             = 0,
-                    .bits_7_9          = 5,
-                    .bits_10_11        = 0,
-                    .bits_12_13        = 1,
-                    .bits_14_15        = 0,
-                    .unk_02.raw        = 0x400,
-                    .pos               = {0x80, 0x60},
-                    .frameInfoCallback = func_ov027_020e91b8,
-                    .callbackArg       = 0,
-                    .owner             = NULL,
-                    .binIden           = &data_ov027_020e96b0,
-                    .unk_18            = 0,
-                    .packIndex         = 0,
-                    .unk_1C            = 5,
-                    .unk_1E            = 0,
-                    .unk_20            = 8,
-                    .unk_22            = 1,
-                    .unk_24            = 0,
-                    .unk_26            = 6,
-                    .unk_28            = 7,
-                    .animIndex         = 0,
-                    },
-};
-
-ChkBtlSetting data_ov027_020ea150[9] = {
-    {data_ov027_020ea1b0, 0},
-    {data_ov027_020ea1f8, 0},
-    {data_ov027_020ea204, 0},
-    {data_ov027_020ea1bc, 0},
-    {data_ov027_020ea1c8, 0},
-    {data_ov027_020ea1d4, 0},
-    {data_ov027_020ea1a4, 0},
-    {data_ov027_020ea1e0, 0},
-    {data_ov027_020ea1ec, 0},
-};
-
-char data_ov027_020ea198[4] = "ENM";
-
-char data_ov027_020ea19c[8] = "BOSS";
-
-char data_ov027_020ea1a4[12] = "2:ENEMY ID";
-
-char data_ov027_020ea1b0[12] = "0:ENEMY ID";
-
-char data_ov027_020ea1bc[12] = "1:ENEMY ID";
-
-char data_ov027_020ea1c8[12] = "1:ENEMY VER";
-
-char data_ov027_020ea1d4[12] = "1:ENEMY NUM";
-
-char data_ov027_020ea1e0[12] = "2:ENEMY VER";
-
-char data_ov027_020ea1ec[12] = "2:ENEMY NUM";
-
-char data_ov027_020ea1f8[12] = "0:ENEMY VER";
-
-char data_ov027_020ea204[12] = "0:ENEMY NUM";
-
-char data_ov027_020ea210[16] = "Seq_ChkBtlEnm()";
-
-char data_ov027_020ea220[8] = "%d %s";
-
-char data_ov027_020ea228[4] = "%d";
-
-char data_ov027_020ea22c[4] = "%s";
-
-char data_ov027_020ea230[36] = "\x81\x45\x8E\x9F\x82\xCC\x83\x6D\x83\x43\x83\x59\x82\xCD\x93\xAF\x8E\x9E\x82\xC9\x91\x49\x91"
-                               "\xF0\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1";
-
-char data_ov027_020ea254[12] = ">";
-
-void func_ov027_020e7360(void) {
+void ChkBtl_InitDisplay(void) {
     Interrupts_Init();
     HBlank_Init();
     GX_Init();
-    DMA_Init(0x100);
+    DMA_Init(256);
     Display_Init();
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(GX_VRAM_ALL);
-    GX_SetBankForBg(GX_VRAM_A);
-    GX_SetBankForObj(GX_VRAM_B);
-    GX_SetBankForSubBg(GX_VRAM_C);
-    GX_SetBankForSubObj(GX_VRAM_D);
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(GX_VRAM_ALL);
+    GX_SetBankForBG(GX_VRAM_A);
+    GX_SetBankForOBJ(GX_VRAM_B);
+    GX_SetBankForSubBG(GX_VRAM_C);
+    GX_SetBankForSubOBJ(GX_VRAM_D);
     OamMgr_InitEngine(0, DISPLAY_MAIN);
     OamMgr_InitEngine(0, DISPLAY_SUB);
-    MI_CpuFill(0U, HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
-    OamMgr_Reset(g_OamMgr, 0U, 0U);
-    DC_PurgeRange(g_OamMgr->oam, 0x400U);
-    GX_LoadOam(g_OamMgr->oam, 0U, 0x400U);
-    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0U, 0U);
-    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, 0x400U);
-    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0U, 0x400U);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200U, 1);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200U, 1);
+    MI_CpuFill(0, HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_MAIN], 0, 0);
+    DC_PurgeRange(g_OamMgr[DISPLAY_MAIN].oam, HW_OAM_SIZE);
+    GX_LoadOam(g_OamMgr[DISPLAY_MAIN].oam, 0, HW_OAM_SIZE);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0, 0);
+    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, HW_OAM_SIZE);
+    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0, HW_OAM_SIZE);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 512, TRUE);
+    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 512, TRUE);
 }
 
-void func_ov027_020e7484(void) {
-
-    if (SystemStatusFlags.vblank == 0) {
-        return;
+void ChkBtl_VBlank(void) {
+    if (SystemStatusFlags.vblank) {
+        Display_Commit();
+        DMA_Flush();
+        DC_PurgeRange(g_OamMgr[DISPLAY_MAIN].oam, HW_OAM_SIZE);
+        GX_LoadOam(g_OamMgr[DISPLAY_MAIN].oam, 0, HW_OAM_SIZE);
+        DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, HW_OAM_SIZE);
+        GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0, HW_OAM_SIZE);
+        DC_PurgeRange(g_PaletteBuffers[DISPLAY_MAIN].bg, HW_PLTT_SIZE);
+        GX_LoadBgPltt(g_PaletteBuffers[DISPLAY_MAIN].bg, 0, 512);
+        GX_LoadObjPltt(g_PaletteBuffers[DISPLAY_MAIN].obj, 0, 512);
+        DC_PurgeRange(g_PaletteBuffers[DISPLAY_SUB].bg, HW_PLTT_SIZE);
+        GXs_LoadBgPltt(g_PaletteBuffers[DISPLAY_SUB].bg, 0, 512);
+        GXs_LoadObjPltt(g_PaletteBuffers[DISPLAY_SUB].obj, 0, 512);
     }
-    Display_Commit();
-    DMA_Flush();
-    DC_PurgeRange(g_OamMgr->oam, 0x400U);
-    GX_LoadOam(g_OamMgr->oam, 0U, 0x400U);
-    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, 0x400U);
-    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0U, 0x400U);
-    DC_PurgeRange(g_PaletteBuffers[DISPLAY_MAIN].bg, 0x400U);
-    GX_LoadBgPltt(g_PaletteBuffers[DISPLAY_MAIN].bg, 0, 0x200);
-    GX_LoadObjPltt(g_PaletteBuffers[DISPLAY_MAIN].obj, 0, 0x200);
-    DC_PurgeRange(g_PaletteBuffers[DISPLAY_SUB].bg, 0x400U);
-    GXs_LoadBgPltt(g_PaletteBuffers[DISPLAY_SUB].bg, 0, 0x200);
-    GXs_LoadObjPltt(g_PaletteBuffers[DISPLAY_SUB].obj, 0, 0x200);
 }
 
-void func_ov027_020e7554(void) {
-    func_ov027_020e7360();
-    Interrupts_RegisterVBlankCallback(func_ov027_020e7484, 1);
+void ChkBtl_RegisterVBlank(void) {
+    ChkBtl_InitDisplay();
+    Interrupts_RegisterVBlankCallback(ChkBtl_VBlank, TRUE);
 }
 
-void func_ov027_020e7570(void) {
-    func_ov027_020e7360();
-    Interrupts_RegisterVBlankCallback(NULL, 1);
+void ChkBtl_UnregisterVBlank(void) {
+    ChkBtl_InitDisplay();
+    Interrupts_RegisterVBlankCallback(NULL, TRUE);
 }
 
-void func_ov027_020e7588(ChkBtlBattleState* state) {
+void ChkBtl_DrawSettings(ChkBtlState* state) {
     char text[64];
 
-    TextObject* textObject;
-    s32         visibleRow;
-    s32         settingIndex;
-
-    func_02010b84((void*)&state->text.text, 0x10, 8, 0xF0, 0xBA);
-    textObject = &state->text.text;
-    for (visibleRow = 0; visibleRow <= 0x11; visibleRow++) {
-        settingIndex = visibleRow + state->common.topRow;
-        if (settingIndex >= BTL_DEBUG_SETTING_COUNT) {
-            return;
+    func_02010b84(&state->text.text, 16, 8, 240, 186);
+    for (s32 row = 0; row <= CHKBTL_VISIBLE_ROWS - 1; row++) {
+        s32 setting = row + state->topRow;
+        if (setting >= BTL_DEBUG_SETTING_COUNT) {
+            break;
         }
-        sprintf(text, data_ov027_020e9cec, data_ov027_020e9a04[settingIndex].label);
-        Text_RenderToScreen(textObject, 0x10, (visibleRow + 1) * 8, text);
-        if (data_ov027_020e9a04[settingIndex].isBoolean != 0) {
-            if (gBattleDebugSettings.values[settingIndex] != 0) {
-                sprintf(text, data_ov027_020e9cf0);
+        sprintf(text, "%s", ChkBtl_Settings[setting].label);
+        Text_RenderToScreen(&state->text.text, 16, (row + 1) * 8, text);
+        if (ChkBtl_Settings[setting].isBoolean) {
+            if (gBattleDebugSettings.values[setting]) {
+                sprintf(text, "ON ");
             } else {
-                sprintf(text, data_ov027_020e9cf4);
+                sprintf(text, "OFF");
             }
         } else {
-            sprintf(text, data_ov027_020e9cf8, gBattleDebugSettings.values[settingIndex]);
+            sprintf(text, "%d", gBattleDebugSettings.values[setting]);
         }
-        Text_RenderToScreen(textObject, 0x90, (visibleRow + 1) * 8, text);
+        Text_RenderToScreen(&state->text.text, 144, (row + 1) * 8, text);
     }
 }
 
-void func_ov027_020e7698(ChkBtlBattleState* state) {
+void ChkBtl_InitText(ChkBtlState* state) {
     UnkStruct_usedby_02025b68 params;
 
     params.unk_00 = 1;
     params.unk_04 = 0;
-    params.unk_08 = state->common.dataSlot;
+    params.unk_08 = state->dataSlot;
     params.unk_0C = (s32)&data_0205c9b0;
     params.unk_10 = 0;
     params.unk_14 = 0;
     params.unk_18 = 0;
     params.unk_1A = 0;
-    params.unk_1C = 0x20;
-    params.unk_1E = 0x18;
+    params.unk_1C = 32;
+    params.unk_1E = 24;
     BgText_Init(&state->text, &params);
-    func_ov027_020e7588(state);
-    Text_RenderToScreen(&state->text.text, 0, ((state->common.selectedRow - state->common.topRow) + 1) * 8,
-                        data_ov027_020e9cfc);
+    ChkBtl_DrawSettings(state);
+    Text_RenderToScreen(&state->text.text, 0, (state->selectedRow - state->topRow + 1) * 8, ">");
 }
 
-void func_ov027_020e773c(ChkBtlBattleState* state) {
+void ChkBtl_FreeText(ChkBtlState* state) {
     BgText_Free(&state->text);
 }
 
-void func_ov027_020e7750(ChkBtlBattleState* state) {
-    s32 topRow;
-    s32 nextRow;
-    s32 temp_r2;
-    s32 oldCursorRow;
-
-    oldCursorRow = state->common.selectedRow;
-    temp_r2      = state->common.topRow;
-    oldCursorRow -= temp_r2;
-    if (InputStatus.buttonState.holdButtons & 0x100) {
-        state->common.topRow      = (s32)(temp_r2 + 0x11);
-        state->common.selectedRow = (s32)(state->common.selectedRow + 0x11);
-        if ((s32)state->common.topRow >= 8) {
-            state->common.topRow      = 7;
-            state->common.selectedRow = 0x18;
+void ChkBtl_MoveCursor(ChkBtlState* state) {
+    s32 oldCursorRow = state->selectedRow - state->topRow;
+    if (InputStatus.buttonState.holdButtons & INPUT_BUTTON_R) {
+        state->topRow += CHKBTL_VISIBLE_ROWS - 1;
+        state->selectedRow += CHKBTL_VISIBLE_ROWS - 1;
+        if (state->topRow >= BTL_DEBUG_SETTING_COUNT - CHKBTL_VISIBLE_ROWS + 1) {
+            state->topRow      = BTL_DEBUG_SETTING_COUNT - CHKBTL_VISIBLE_ROWS;
+            state->selectedRow = BTL_DEBUG_SETTING_COUNT - 1;
         }
-        func_ov027_020e7588(state);
+        ChkBtl_DrawSettings(state);
     }
-    if (InputStatus.buttonState.holdButtons & 0x200) {
-        state->common.topRow      = (s32)(state->common.topRow - 0x11);
-        state->common.selectedRow = (s32)(state->common.selectedRow - 0x11);
-        if ((s32)state->common.topRow < 0) {
-            state->common.topRow      = 0;
-            state->common.selectedRow = 0;
+    if (InputStatus.buttonState.holdButtons & INPUT_BUTTON_L) {
+        state->topRow -= CHKBTL_VISIBLE_ROWS - 1;
+        state->selectedRow -= CHKBTL_VISIBLE_ROWS - 1;
+        if (state->topRow < 0) {
+            state->topRow      = 0;
+            state->selectedRow = 0;
         }
-        func_ov027_020e7588(state);
+        ChkBtl_DrawSettings(state);
     }
-    if (InputStatus.buttonState.holdButtons & PAD_KEY_UP) {
-        nextRow                   = state->common.selectedRow - 1;
-        state->common.selectedRow = nextRow;
-        if (nextRow < 0) {
-            state->common.selectedRow = 0;
+    if (InputStatus.buttonState.holdButtons & INPUT_BUTTON_UP) {
+        if (--state->selectedRow < 0) {
+            state->selectedRow = 0;
         }
     }
-    if (InputStatus.buttonState.holdButtons & PAD_KEY_DOWN) {
-        nextRow                   = state->common.selectedRow + 1;
-        state->common.selectedRow = nextRow;
-        if (nextRow >= 0x19) {
-            state->common.selectedRow = 0x18;
+    if (InputStatus.buttonState.holdButtons & INPUT_BUTTON_DOWN) {
+        if (++state->selectedRow >= BTL_DEBUG_SETTING_COUNT) {
+            state->selectedRow = BTL_DEBUG_SETTING_COUNT - 1;
         }
     }
-    topRow = state->common.topRow;
-    if (state->common.selectedRow > topRow + 0x11) {
-        state->common.topRow++;
-        func_ov027_020e7588(state);
+    if (state->selectedRow > state->topRow + CHKBTL_VISIBLE_ROWS - 1) {
+        state->topRow++;
+        ChkBtl_DrawSettings(state);
     }
-    topRow = state->common.topRow;
-    if (state->common.selectedRow < topRow) {
-        state->common.topRow--;
-        func_ov027_020e7588(state);
+    if (state->selectedRow < state->topRow) {
+        state->topRow--;
+        ChkBtl_DrawSettings(state);
     }
-    if (oldCursorRow == (state->common.selectedRow - state->common.topRow)) {
-        return;
+    if (oldCursorRow != state->selectedRow - state->topRow) {
+        func_02010b84(&state->text.text, 0, (oldCursorRow + 1) * 8, 8, 8);
+        Text_RenderToScreen(&state->text.text, 0, (state->selectedRow - state->topRow + 1) * 8, ">");
     }
-    func_02010b84((void*)&state->text.text, 0, (oldCursorRow + 1) * 8, 8, 8);
-    Text_RenderToScreen(&state->text.text, 0, ((state->common.selectedRow - state->common.topRow) + 1) * 8,
-                        data_ov027_020e9cfc);
 }
 
-void func_ov027_020e7908(ChkBtlBattleState* state) {
+void ChkBtl_AdjustSetting(ChkBtlState* state) {
     char text[64];
+    s16  step;
 
-    s32 selectedRow;
-    s32 updatedRow;
-    s32 drawRow;
-    s32 oldValue;
-    s32 rowY;
-    s16 step;
-
-    selectedRow = state->common.selectedRow;
-    oldValue    = gBattleDebugSettings.values[selectedRow];
-    if (InputStatus.buttonState.currButtons & PAD_BUTTON_A) {
+    s32 row      = state->selectedRow;
+    s32 oldValue = gBattleDebugSettings.values[row];
+    if (InputStatus.buttonState.currButtons & INPUT_BUTTON_A) {
         step = 8;
     } else {
         step = 1;
     }
-    if (InputStatus.buttonState.holdButtons & PAD_KEY_LEFT) {
-        gBattleDebugSettings.values[selectedRow] -= step;
+    if (InputStatus.buttonState.holdButtons & INPUT_BUTTON_LEFT) {
+        gBattleDebugSettings.values[row] -= step;
     }
-    if (InputStatus.buttonState.holdButtons & PAD_KEY_RIGHT) {
-        gBattleDebugSettings.values[state->common.selectedRow] += step;
+    if (InputStatus.buttonState.holdButtons & INPUT_BUTTON_RIGHT) {
+        gBattleDebugSettings.values[state->selectedRow] += step;
     }
     BtlDebug_ValidateSettings();
-    updatedRow = state->common.selectedRow;
-    if (oldValue == gBattleDebugSettings.values[updatedRow]) {
-        return;
-    }
-    rowY = ((updatedRow - state->common.topRow) + 1) * 8;
-    func_02010b84((void*)&state->text.text, 0x90, rowY, 0x30, 8);
-    drawRow = state->common.selectedRow;
-    if (data_ov027_020e9a04[drawRow].isBoolean != 0) {
-        if (gBattleDebugSettings.values[drawRow] != 0) {
-            sprintf(text, data_ov027_020e9cf0, drawRow);
+    row = state->selectedRow;
+    if (oldValue != gBattleDebugSettings.values[row]) {
+        s32 y = (row - state->topRow + 1) * 8;
+        func_02010b84(&state->text.text, 144, y, 48, 8);
+        s32 setting = state->selectedRow;
+        if (ChkBtl_Settings[setting].isBoolean) {
+            if (gBattleDebugSettings.values[setting]) {
+                sprintf(text, "ON ", setting);
+            } else {
+                sprintf(text, "OFF", setting);
+            }
         } else {
-            sprintf(text, data_ov027_020e9cf4, drawRow);
+            sprintf(text, "%d", gBattleDebugSettings.values[setting]);
         }
-    } else {
-        sprintf(text, data_ov027_020e9cf8, gBattleDebugSettings.values[drawRow]);
+        Text_RenderToScreen(&state->text.text, 144, y, text);
     }
-    Text_RenderToScreen(&state->text.text, 0x90, rowY, text);
 }
 
-void func_ov027_020e7a58(ChkBtlBattleState* state) {
+void ChkBtl_UpdateButtons(ChkBtlState* state) {
     TouchCoord touch;
     TouchCoord sampledTouch;
-
-    s32 pressed;
-    s32 lastPressed;
-    s32 button;
-    s32 released;
-    s32 previous;
+    s32        released;
+    s32        previous;
 
     TouchInput_GetCoord(&sampledTouch);
     touch    = sampledTouch;
-    previous = state->common.pressedAction;
-    released = -1;
-    if (TouchInput_IsTouchActive() != 0) {
-        state->common.pressedAction = -1;
-        if (touch.x > 0x80) {
-            for (button = 0; button < 5; button++) {
-                if (touch.y < (button + 1) * 0x18) {
-                    state->common.pressedAction = button;
+    previous = state->pressedButton;
+    released = CHKBTL_BUTTON_NONE;
+    if (TouchInput_IsTouchActive()) {
+        state->pressedButton = CHKBTL_BUTTON_NONE;
+        if (touch.x > 128) {
+            for (s32 button = 0; button < CHKBTL_BUTTON_COUNT; button++) {
+                if (touch.y < (button + 1) * 24) {
+                    state->pressedButton = button;
                     break;
                 }
             }
         }
     } else {
-        lastPressed = state->common.pressedAction;
-        if (lastPressed != -1) {
-            released                    = lastPressed;
-            state->common.pressedAction = -1;
+        if (state->pressedButton != CHKBTL_BUTTON_NONE) {
+            released             = state->pressedButton;
+            state->pressedButton = CHKBTL_BUTTON_NONE;
         }
     }
-    pressed = state->common.pressedAction;
-    if (pressed != -1) {
-        BtlSprite_SetAnim(&state->buttons[pressed], (u16)(s16)((pressed * 2) + 1), 0);
-        if ((previous != -1) && (previous != state->common.pressedAction)) {
-            BtlSprite_SetAnim(&state->buttons[previous], (u16)(s16)(previous * 2), 0);
+    s32 pressed = state->pressedButton;
+    if (pressed != CHKBTL_BUTTON_NONE) {
+        BtlSprite_SetAnim(&state->buttons[pressed], (s16)(pressed * 2 + 1), 0);
+        if (previous != CHKBTL_BUTTON_NONE && previous != state->pressedButton) {
+            BtlSprite_SetAnim(&state->buttons[previous], (s16)(previous * 2), 0);
         }
-    } else if (previous != -1) {
-        BtlSprite_SetAnim(&state->buttons[previous], (u16)(s16)(previous * 2), 0);
+    } else if (previous != CHKBTL_BUTTON_NONE) {
+        BtlSprite_SetAnim(&state->buttons[previous], (s16)(previous * 2), 0);
     }
-    state->common.releasedAction = released;
+    state->releasedButton = released;
 }
 
-// Nonmatching: the sub-screen BG0 register address loads after the color-mode store.
 static inline void ChkBtl_ConfigureDisplayAndInput(void) {
     g_DisplaySettings.controls[DISPLAY_MAIN].brightness = 0;
     g_DisplaySettings.controls[DISPLAY_SUB].brightness  = 0;
@@ -626,7 +296,7 @@ static inline void ChkBtl_ConfigureDisplayAndInput(void) {
     g_DisplaySettings.controls[DISPLAY_MAIN].bgMode    = GX_BGMODE_0;
     g_DisplaySettings.controls[DISPLAY_MAIN].dimension = GX2D3D_MODE_2D;
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX2D3D_MODE_2D);
-    Display_InitMainBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 1, 0, 4);
+    Display_InitMainBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 1, 0, 0x4);
     Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 1, 1, 0, 0x104);
     Display_InitMainBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 3, 1, 1, 0x304);
     Display_InitMainBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 3, 2, 1, 0x308);
@@ -639,12 +309,11 @@ static inline void ChkBtl_ConfigureDisplayAndInput(void) {
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG2].mosaic   = 0;
     g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG3].mosaic   = 0;
     Display_SetMainLayers(LAYER_BG1 | LAYER_BG2);
-    // Keep the masked sprite-layer update for the retail instruction match.
     g_DisplaySettings.controls[DISPLAY_MAIN].layers =
         (g_DisplaySettings.controls[DISPLAY_MAIN].layers & ~LAYER_OBJ) | LAYER_OBJ;
     g_DisplaySettings.controls[DISPLAY_SUB].bgMode = GX_BGMODE_0;
     GXs_SetGraphicsMode(GX_BGMODE_0);
-    Display_InitSubBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 2, 0, 8);
+    Display_InitSubBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 2, 0, 0x8);
     Display_InitSubBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 1, 4, 0, 0x110);
     Display_InitSubBG2(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 2, 4, 1, 0x210);
     Display_InitSubBG3(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 3, 4, 1, 0x310);
@@ -657,652 +326,185 @@ static inline void ChkBtl_ConfigureDisplayAndInput(void) {
     g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG2].mosaic   = 0;
     g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG3].mosaic   = 0;
     Display_SetSubLayers(LAYER_BG0);
-    // Keep the masked sprite-layer update for the retail instruction match.
     g_DisplaySettings.controls[DISPLAY_SUB].layers = (g_DisplaySettings.controls[DISPLAY_SUB].layers & ~LAYER_OBJ) | LAYER_OBJ;
-    Input_Init((void*)&InputStatus, 0xC, 2, 1);
+    Input_Init(&InputStatus, 12, 2, 1);
     TouchInput_Init();
 }
 
-void func_ov027_020e7bbc(ChkBtlBattleState* state) {
-    BattleDebugSettings* settings;
-    void*                temp_r1_3;
-    void*                temp_r1_4;
-    void*                temp_r1_5;
-    void*                temp_r1_7;
-    void*                var_r1;
-    void*                var_r1_5;
+// Nonmatching: the sub-screen BG0 register address loads after the color-mode store.
+void ChkBtl_Setup(ChkBtlState* state) {
+    void* charData;
 
-    settings                     = &gBattleDebugSettings;
-    state->common.selectedRow    = settings->selectedRow;
-    state->common.topRow         = settings->topRow;
-    state->common.pressedAction  = -1;
-    state->common.releasedAction = 0;
-    state->common.unk11598       = 0;
-    state->common.touchReleased  = 0;
-    func_ov027_020e7554();
+    state->selectedRow    = gBattleDebugSettings.selectedRow;
+    state->topRow         = gBattleDebugSettings.topRow;
+    state->pressedButton  = CHKBTL_BUTTON_NONE;
+    state->releasedButton = 0;
+    state->exitRequested  = FALSE;
+    state->touchReleased  = FALSE;
+    ChkBtl_RegisterVBlank();
     ChkBtl_ConfigureDisplayAndInput();
-    ResourceMgr_ReinitManagers((void*)state);
-    state->common.dataSlot               = DatMgr_AllocateSlot();
-    state->common.selectorData           = DatMgr_LoadRawData(2, NULL, 0, &data_ov027_020e96b0);
-    var_r1                               = NULL;
+    ResourceMgr_ReinitManagers(&state->resources);
+    state->dataSlot                      = DatMgr_AllocateSlot();
+    state->selectorData                  = DatMgr_LoadRawData(2, NULL, 0, &ChkBtl_SelectorBin);
     g_PaletteBuffers[DISPLAY_MAIN].bg[0] = 0;
-    var_r1                               = Data_GetPackEntryData(state->common.selectorData, 9);
-    BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], (void*)var_r1,
-                         g_DisplaySettings.engineState[0].bgSettings[1].charBase, 0, 0x8000);
-    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], (void*)(Data_GetPackEntryData(state->common.selectorData, 10)),
-                         g_DisplaySettings.engineState[0].bgSettings[1].screenBase,
-                         g_DisplaySettings.engineState[0].bgSettings[1].screenSizeText);
-    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], (void*)(Data_GetPackEntryData(state->common.selectorData, 11)),
-                         g_DisplaySettings.engineState[0].bgSettings[2].screenBase,
-                         g_DisplaySettings.engineState[0].bgSettings[2].screenSizeText);
-    PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], (void*)(Data_GetPackEntryData(state->common.selectorData, 12)),
-                            0U, 0, 0x10U);
-    var_r1_5                            = NULL;
+    charData                             = Data_GetPackEntryData(state->selectorData, 9);
+    BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], charData,
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG1].charBase, 0, 0x8000);
+    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], Data_GetPackEntryData(state->selectorData, 10),
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG1].screenBase,
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG1].screenSizeText);
+    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], Data_GetPackEntryData(state->selectorData, 11),
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG2].screenBase,
+                         g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[DISPLAY_BG2].screenSizeText);
+    PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], Data_GetPackEntryData(state->selectorData, 12), 0, 0, 16);
     g_PaletteBuffers[DISPLAY_SUB].bg[0] = 0;
-    var_r1_5                            = Data_GetPackEntryData(state->common.selectorData, 1);
-    BgResMgr_AllocChar32((void*)g_BgResourceManagers[1], (void*)var_r1_5,
-                         g_DisplaySettings.engineState[1].bgSettings[1].charBase, 0, 0x8000);
-    PaletteMgr_AllocPalette((void*)g_PaletteManagers[1], (void*)(Data_GetPackEntryData(state->common.selectorData, 4)), 0U, 0,
-                            0xFU);
+    charData                            = Data_GetPackEntryData(state->selectorData, 1);
+    BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_SUB], charData,
+                         g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[DISPLAY_BG1].charBase, 0, 0x8000);
+    PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], Data_GetPackEntryData(state->selectorData, 4), 0, 0, 15);
 }
 
-void func_ov027_020e8054(ChkBtlBattleState* state) {
-    s32 buttonIndex;
-
-    BtlSprite_LoadDirect(1, &state->cursor, &data_ov027_020e96b0, 5, 7U, 6U, 8U, 0U);
-    BtlSprite_SetPosition(&state->cursor, 0x80, 0xB0);
-    for (buttonIndex = 0; buttonIndex < 5; buttonIndex++) {
-        BtlSprite_LoadDirect(0, &state->buttons[buttonIndex], &data_ov027_020e96b0, 0xD, 0xFU, 0xEU, 0x10U,
-                             (u16)(s16)(buttonIndex * 2));
-        BtlSprite_SetPosition(&state->buttons[buttonIndex], 0x80, (s16)(buttonIndex * 0x18));
-        BtlSprite_SetPriority(&state->buttons[buttonIndex], 0);
+void ChkBtl_LoadSprites(ChkBtlState* state) {
+    BtlSprite_LoadDirect(DISPLAY_SUB, &state->topSprite, &ChkBtl_SelectorBin, 5, 7, 6, 8, 0);
+    BtlSprite_SetPosition(&state->topSprite, 128, 176);
+    for (s32 i = 0; i < CHKBTL_BUTTON_COUNT; i++) {
+        BtlSprite_LoadDirect(DISPLAY_MAIN, &state->buttons[i], &ChkBtl_SelectorBin, 13, 15, 14, 16, (s16)(i * 2));
+        BtlSprite_SetPosition(&state->buttons[i], 128, (s16)(i * 24));
+        BtlSprite_SetPriority(&state->buttons[i], 0);
     }
 }
 
-void func_ov027_020e8148(ChkBtlBattleState* state) {
-    s32 var_r4;
-
-    BtlSprite_Release(&state->cursor);
-    var_r4 = 0;
-    do {
-        BtlSprite_Release(&state->buttons[var_r4]);
-        var_r4 += 1;
-    } while (var_r4 < 5);
+void ChkBtl_ReleaseSprites(ChkBtlState* state) {
+    BtlSprite_Release(&state->topSprite);
+    for (s32 i = 0; i < CHKBTL_BUTTON_COUNT; i++) {
+        BtlSprite_Release(&state->buttons[i]);
+    }
 }
 
-void func_ov027_020e8184(ChkBtlBattleState* state) {
-    s32                  var_r5;
-    s32                  var_r7;
-    BattleDebugSettings* settings;
-
-    func_ov027_020e7750(state);
-    func_ov027_020e7908((void*)state);
-    func_ov027_020e7a58((void*)state);
-    BtlSprite_Update(&state->cursor);
-    BtlSprite_Render(&state->cursor);
-    var_r5 = 0;
-    do {
-        BtlSprite_Update(&state->buttons[var_r5]);
-        BtlSprite_Render(&state->buttons[var_r5]);
-        var_r5 += 1;
-    } while (var_r5 < 5);
-    if (TouchInput_IsTouchActive() == 0) {
-        state->common.touchReleased = 1;
+void ChkBtl_UpdateMenu(ChkBtlState* state) {
+    ChkBtl_MoveCursor(state);
+    ChkBtl_AdjustSetting(state);
+    ChkBtl_UpdateButtons(state);
+    BtlSprite_Update(&state->topSprite);
+    BtlSprite_Render(&state->topSprite);
+    for (s32 i = 0; i < CHKBTL_BUTTON_COUNT; i++) {
+        BtlSprite_Update(&state->buttons[i]);
+        BtlSprite_Render(&state->buttons[i]);
     }
-    if ((state->common.touchReleased != 0) && (state->common.releasedAction != -1)) {
-        settings                            = &gBattleDebugSettings;
-        settings->selectedRow               = state->common.selectedRow;
-        settings->topRow                    = state->common.topRow;
-        gSaveData.playerStats.activePartner = (u8)BtlDebug_GetSetting(3);
-        gSaveData.playerStats.partnerAI     = (u8)BtlDebug_GetSetting(0xD);
-        gSaveData.playerStats.difficulty    = (u8)BtlDebug_GetSetting(0xE);
-        gSaveData.battleCount               = (s16)BtlDebug_GetSetting(0xF);
+    if (TouchInput_IsTouchActive() == FALSE) {
+        state->touchReleased = TRUE;
+    }
+    if (state->touchReleased && state->releasedButton != CHKBTL_BUTTON_NONE) {
+        gBattleDebugSettings.selectedRow = state->selectedRow;
+        gBattleDebugSettings.topRow      = state->topRow;
+
+        gSaveData.playerStats.activePartner = BtlDebug_GetSetting(BTL_DEBUG_SETTING_RG_CHARACTER);
+        gSaveData.playerStats.partnerAI     = BtlDebug_GetSetting(BTL_DEBUG_SETTING_RG_AUTO_ATTACK);
+        gSaveData.playerStats.difficulty    = BtlDebug_GetSetting(BTL_DEBUG_SETTING_DIFFICULTY);
+        gSaveData.battleCount               = BtlDebug_GetSetting(BTL_DEBUG_SETTING_CHAIN_BATTLE);
         gSaveData.unk_3140                  = 0;
         gSaveData.unk_3142                  = 0;
         gSaveData.battleDifficulty          = gSaveData.playerStats.difficulty;
-        gSaveData.playerStats.maxLevel      = (u16)BtlDebug_GetSetting(0xA);
-        gSaveData.playerStats.currentLevel  = (u16)BtlDebug_GetSetting(0xB);
-        if ((u32)gSaveData.playerStats.activePartner >= 3U) {
-            gSaveData.playerStats.activePartner = 0xFF;
+        gSaveData.playerStats.maxLevel      = BtlDebug_GetSetting(BTL_DEBUG_SETTING_LEVEL_MAX);
+        gSaveData.playerStats.currentLevel  = BtlDebug_GetSetting(BTL_DEBUG_SETTING_LEVEL_NOW);
+        if (gSaveData.playerStats.activePartner >= 3) {
+            gSaveData.playerStats.activePartner = PARTNER_NONE;
         } else {
-            gSaveData.friendStats[gSaveData.playerStats.activePartner].sync = (s16)BtlDebug_GetSetting(0xC);
+            gSaveData.friendStats[gSaveData.playerStats.activePartner].sync = BtlDebug_GetSetting(BTL_DEBUG_SETTING_SYNC);
         }
-        var_r7 = 0;
-        do {
-            gSaveData.battleEncounters[var_r7] = (u16)BtlDebug_GetSetting(5);
-            var_r7 += 1;
-        } while (var_r7 < 0x10);
-        gSaveData.unk_3138 = BtlDebug_GetSetting(6);
-        switch (state->common.releasedAction) {
-            case 0: {
+        for (s32 i = 0; i < ARRAY_LEN(gSaveData.battleEncounters); i++) {
+            gSaveData.battleEncounters[i] = BtlDebug_GetSetting(BTL_DEBUG_SETTING_ENEMY_PARTY);
+        }
+        gSaveData.unk_3138 = BtlDebug_GetSetting(BTL_DEBUG_SETTING_FIELD_BG_NUM);
+
+        switch (state->releasedButton) {
+            case CHKBTL_BUTTON_BADGES: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, (s32)&MENU_BADGE_OVERLAY_ID, (void*)ProcessOverlay_MenuBadge, NULL,
-                                       PROCESS_STAGE_INIT);
-                return;
-            }
-            case 1: {
+                MainOvlDisp_ReplaceTop(&tag, &CHKBTL_OVL_MENU, ProcessOverlay_MenuBadge, NULL, PROCESS_STAGE_INIT);
+            } break;
+
+            case CHKBTL_BUTTON_ENEMY: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_27_ID, (void*)func_ov027_020e9670, NULL, PROCESS_STAGE_INIT);
-                return;
-            }
+                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, ProcessOverlay_ChkBtlEnm, NULL, PROCESS_STAGE_INIT);
+            } break;
+
             case 5:
             default: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_3_ID, (void*)ProcessOverlay_Battle, NULL, PROCESS_STAGE_INIT);
-                return;
-            }
+                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_3_ID, ProcessOverlay_Battle, NULL, PROCESS_STAGE_INIT);
+            } break;
         }
-    } else {
-        if (!(InputStatus.buttonState.pressedButtons & 4)) {
-            return;
-        }
+    } else if (InputStatus.buttonState.pressedButtons & INPUT_BUTTON_SELECT) {
         gSaveData.unk_3130 = 0;
         DebugOvlDisp_Pop();
     }
 }
 
-void func_ov027_020e8424(ChkBtlBattleState* state) {
-    ChkBtlBattleState* var_r5;
-    s8*                temp_r4;
-
-    var_r5 = state;
-    if (var_r5 == NULL) {
-        temp_r4 = data_ov027_020e9a00[0];
-        var_r5  = Mem_AllocHeapTail((void*)&gDebugHeap, 0x12018);
-        Mem_SetSequence((void*)&gDebugHeap, (void*)var_r5, (void*)temp_r4);
-        MainOvlDisp_SetCbArg((void*)var_r5);
+void ChkBtl_Init(ChkBtlState* state) {
+    if (state == NULL) {
+        const char* sequence = ChkBtl_SequenceName;
+        state                = Mem_AllocHeapTail(&gDebugHeap, sizeof(ChkBtlState));
+        Mem_SetSequence(&gDebugHeap, state, sequence);
+        MainOvlDisp_SetCbArg(state);
     }
-    MI_CpuFill(0U, (void*)var_r5, (u32)Mem_GetBlockSize((void*)&gDebugHeap, (void*)var_r5));
+    MI_CpuFill(0, state, Mem_GetBlockSize(&gDebugHeap, state));
     OvlMgr_LoadOverlay(3, (u32)&OVERLAY_3_ID);
     gSaveData.unk_3130 = 3;
     BtlDebug_InitSettings();
     func_02024558();
-    if (Inventory_AreAllEquippedPinSlotsEmpty() != 0) {
+    if (Inventory_AreAllEquippedPinSlotsEmpty()) {
         Inventory_SetStarterPins();
     }
-    func_ov027_020e7bbc((void*)var_r5);
-    func_ov027_020e7698((void*)var_r5);
-    func_ov027_020e8054((void*)var_r5);
+    ChkBtl_Setup(state);
+    ChkBtl_InitText(state);
+    ChkBtl_LoadSprites(state);
     DebugOvlDisp_Init();
-    DebugOvlDisp_Push((OverlayCB)func_ov027_020e8184, (void*)var_r5, PROCESS_STAGE_INIT);
+    DebugOvlDisp_Push((OverlayCB)ChkBtl_UpdateMenu, state, PROCESS_STAGE_INIT);
     MainOvlDisp_NextProcessStage();
     MainOvlDisp_Run();
 }
 
-void func_ov027_020e84fc(ChkBtlBattleState* state) {
-    OverlayTag value;
-
+void ChkBtl_Update(ChkBtlState* state) {
     TouchInput_Update();
-    OamMgr_Reset(g_OamMgr, 0U, 0U);
-    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0U, 0U);
-    OamMgr_ResetCommandQueues((void*)g_OamMgr);
-    OamMgr_ResetCommandQueues((void*)&g_OamMgr[1]);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_MAIN], 0, 0);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0, 0);
+    OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_MAIN]);
+    OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_SUB]);
     DebugOvlDisp_Run();
-    if (DebugOvlDisp_IsStackAtBase() != 0) {
-        state->common.unk11598 = 1;
+    if (DebugOvlDisp_IsStackAtBase()) {
+        state->exitRequested = TRUE;
     }
-    if (state->common.unk11598 != 0) {
-        MainOvlDisp_Pop((void*)&value);
-        return;
-    }
-    OamMgr_FlushCommands((void*)g_OamMgr);
-    OamMgr_FlushCommands((void*)&g_OamMgr[1]);
-    PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], NULL);
-    PaletteMgr_Flush((void*)g_PaletteManagers[1], NULL);
-}
 
-void func_ov027_020e85b8(ChkBtlBattleState* state) {
-    if (state == NULL) {
-        return;
-    }
-    func_ov027_020e773c((void*)state);
-    func_ov027_020e8148((void*)state);
-    ResourceMgr_ReleaseResource((void*)state);
-    DatMgr_ClearSlot(state->common.dataSlot);
-    func_ov027_020e7570();
-    Mem_Free((void*)&gDebugHeap, (void*)state);
-    MainOvlDisp_SetCbArg(NULL);
-    OvlMgr_UnloadOverlay(3);
-}
-
-void func_ov027_020e860c(void* context) {
-    ChkBtlBattleState* state = context;
-    s32                temp_r0;
-
-    temp_r0 = MainOvlDisp_GetProcessStage();
-    if (temp_r0 == PROCESS_STAGE_EXIT) {
-        func_ov027_020e85b8((void*)state);
-        return;
-    }
-    data_ov027_020e96b8[temp_r0](state);
-}
-
-void func_ov027_020e864c(void) {
-    Interrupts_Init();
-    HBlank_Init();
-    GX_Init();
-    DMA_Init(0x100);
-    Display_Init();
-    GX_DisableBankForLcdc();
-    GX_SetBankForLcdc(GX_VRAM_ALL);
-    GX_SetBankForBg(GX_VRAM_A);
-    GX_SetBankForObj(GX_VRAM_B);
-    GX_SetBankForSubBg(GX_VRAM_C);
-    GX_SetBankForSubObj(GX_VRAM_D);
-    OamMgr_InitEngine(0, DISPLAY_MAIN);
-    OamMgr_InitEngine(0, DISPLAY_SUB);
-    MI_CpuFill(0U, HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
-    OamMgr_Reset(g_OamMgr, 0U, 0U);
-    DC_PurgeRange(g_OamMgr->oam, 0x400U);
-    GX_LoadOam(g_OamMgr->oam, 0U, 0x400U);
-    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0U, 0U);
-    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, 0x400U);
-    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0U, 0x400U);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_MAIN].bg, data_0205a124.data, 0, 0x200U, 1);
-    Color_CopyRange(g_PaletteBuffers[DISPLAY_SUB].bg, data_0205a124.data, 0, 0x200U, 1);
-}
-
-void func_ov027_020e8770(void) {
-
-    if (SystemStatusFlags.vblank == 0) {
-        return;
-    }
-    Display_Commit();
-    DMA_Flush();
-    DC_PurgeRange(g_OamMgr->oam, 0x400U);
-    GX_LoadOam(g_OamMgr->oam, 0U, 0x400U);
-    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, 0x400U);
-    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0U, 0x400U);
-    DC_PurgeRange(g_PaletteBuffers[DISPLAY_MAIN].bg, 0x400U);
-    GX_LoadBgPltt(g_PaletteBuffers[DISPLAY_MAIN].bg, 0, 0x200);
-    GX_LoadObjPltt(g_PaletteBuffers[DISPLAY_MAIN].obj, 0, 0x200);
-    DC_PurgeRange(g_PaletteBuffers[DISPLAY_SUB].bg, 0x400U);
-    GXs_LoadBgPltt(g_PaletteBuffers[DISPLAY_SUB].bg, 0, 0x200);
-    GXs_LoadObjPltt(g_PaletteBuffers[DISPLAY_SUB].obj, 0, 0x200);
-}
-
-void func_ov027_020e8840(void) {
-    func_ov027_020e864c();
-    Interrupts_RegisterVBlankCallback(func_ov027_020e8770, 1);
-}
-
-void func_ov027_020e885c(void) {
-    func_ov027_020e864c();
-    Interrupts_RegisterVBlankCallback(NULL, 1);
-}
-
-void func_ov027_020e8874(char* output, s32 index) {
-    if (index % 3 == 0) {
-        sprintf(output, data_ov027_020ea220, data_ov027_020e96c4[0].types[gBattleEnemySave.slots[index]].id,
-                data_ov027_020e96c4[0].types[gBattleEnemySave.slots[index]].name);
+    if (state->exitRequested) {
+        OverlayTag tag;
+        MainOvlDisp_Pop(&tag);
     } else {
-        sprintf(output, data_ov027_020ea228, gBattleEnemySave.slots[index]);
+        OamMgr_FlushCommands(&g_OamMgr[DISPLAY_MAIN]);
+        OamMgr_FlushCommands(&g_OamMgr[DISPLAY_SUB]);
+        PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], NULL);
+        PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], NULL);
     }
 }
 
-void func_ov027_020e88f0(ChkBtlEnemyState* state) {
-    char text[64];
-
-    s32 enemyIndex;
-    s32 visibleRow;
-
-    func_02010b84((void*)((s32*)&state->text.text), 0x10, 8, 0xF0, 0xBA);
-    for (visibleRow = 0; visibleRow <= 0x11; visibleRow++) {
-        s32 settingIndex = visibleRow + state->common.topRow;
-        if (settingIndex >= 9) {
-            break;
-        }
-        sprintf(text, data_ov027_020ea22c, data_ov027_020ea150[settingIndex].label);
-        s32 rowY = (visibleRow + 1) * 8;
-        Text_RenderToScreen(&state->text.text, 0x10, rowY, text);
-        func_ov027_020e8874(text, settingIndex);
-        Text_RenderToScreen(&state->text.text, 0x70, rowY, text);
-    }
-    Text_RenderToScreen(&state->text.text, 0x10, 0x58, data_ov027_020ea230);
-    enemyIndex = 0;
-    do {
-        Text_RenderToScreen(&state->text.text, 0x10, (enemyIndex + 0xC) * 8,
-                            data_ov027_020e96c4[0].types[data_ov027_020e99ac[enemyIndex]].name);
-        enemyIndex += 1;
-    } while (enemyIndex < 6);
-}
-
-void func_ov027_020e8a10(ChkBtlEnemyState* state) {
-    UnkStruct_usedby_02025b68 params;
-
-    params.unk_00 = 1;
-    params.unk_04 = 0;
-    params.unk_08 = state->common.dataSlot;
-    params.unk_0C = (s32)&data_0205c9b0;
-    params.unk_10 = 0;
-    params.unk_14 = 0;
-    params.unk_18 = 0;
-    params.unk_1A = 0;
-    params.unk_1C = 0x20;
-    params.unk_1E = 0x18;
-    BgText_Init(&state->text, &params);
-    func_ov027_020e88f0(state);
-    Text_RenderToScreen(&state->text.text, 0, ((state->common.selectedRow - state->common.topRow) + 1) * 8,
-                        data_ov027_020ea254);
-}
-
-void func_ov027_020e8ab4(ChkBtlEnemyState* state) {
-    BgText_Free(&state->text);
-}
-
-void func_ov027_020e8ac8(ChkBtlEnemyState* state) {
-    s32 topRow;
-    s32 nextRow;
-    s32 temp_r3;
-    s32 oldCursorRow;
-
-    temp_r3      = state->common.selectedRow;
-    oldCursorRow = temp_r3 - state->common.topRow;
-    if (InputStatus.buttonState.holdButtons & PAD_KEY_UP) {
-        nextRow                   = temp_r3 - 1;
-        state->common.selectedRow = nextRow;
-        if (nextRow < 0) {
-            state->common.selectedRow = 0;
-        }
-    }
-    if (InputStatus.buttonState.holdButtons & PAD_KEY_DOWN) {
-        nextRow                   = state->common.selectedRow + 1;
-        state->common.selectedRow = nextRow;
-        if (nextRow >= 9) {
-            state->common.selectedRow = 8;
-        }
-    }
-    topRow = state->common.topRow;
-    if (state->common.selectedRow > topRow + 0x11) {
-        state->common.topRow++;
-        func_ov027_020e88f0(state);
-    }
-    topRow = state->common.topRow;
-    if (state->common.selectedRow < topRow) {
-        state->common.topRow--;
-        func_ov027_020e88f0(state);
-    }
-    if (oldCursorRow == (state->common.selectedRow - state->common.topRow)) {
-        return;
-    }
-    func_02010b84((void*)((s32*)&state->text.text), 0, (oldCursorRow + 1) * 8, 8, 8);
-    Text_RenderToScreen(&state->text.text, 0, ((state->common.selectedRow - state->common.topRow) + 1) * 8,
-                        data_ov027_020ea254);
-}
-
-void func_ov027_020e8be8(s32 index, s32 min, s32 max) {
-    u32* enemies = gBattleEnemySave.slots;
-    s32  value   = enemies[index];
-
-    if (value < min) {
-        enemies[index] = min;
-        return;
-    }
-    if (value > max) {
-        enemies[index] = max;
+void ChkBtl_Exit(ChkBtlState* state) {
+    if (state != NULL) {
+        ChkBtl_FreeText(state);
+        ChkBtl_ReleaseSprites(state);
+        ResourceMgr_ReleaseResource((Resource*)&state->resources);
+        DatMgr_ClearSlot(state->dataSlot);
+        ChkBtl_UnregisterVBlank();
+        Mem_Free(&gDebugHeap, state);
+        MainOvlDisp_SetCbArg(NULL);
+        OvlMgr_UnloadOverlay(3);
     }
 }
 
-void func_ov027_020e8c0c(void) {
-    s32 group       = 0;
-    s32 typeSlot    = 0;
-    s32 variantSlot = 1;
-    s32 levelSlot   = 2;
-    u32 enemyType;
+void ProcessOverlay_ChkBtl(void* state) {
+    OverlayProcessStage stage = MainOvlDisp_GetProcessStage();
 
-    for (; group < 3; group++) {
-        enemyType = BtlEnmMgr_GetCustomSlot(typeSlot);
-        func_ov027_020e8be8(typeSlot, 0, 0x1F);
-        func_ov027_020e8be8(variantSlot, 0, data_ov027_020e96c4[0].types[enemyType].variantCount - 1);
-        func_ov027_020e8be8(levelSlot, 0, 0x32);
-        typeSlot += 3;
-        variantSlot += 3;
-        levelSlot += 3;
-    }
-}
-
-void func_ov027_020e8c90(ChkBtlEnemyState* state) {
-    s32 row = state->common.selectedRow;
-    s32 old = gBattleEnemySave.slots[row];
-    s16 step;
-
-    if (InputStatus.buttonState.currButtons & PAD_BUTTON_A) {
-        step = 8;
+    if (stage == PROCESS_STAGE_EXIT) {
+        ChkBtl_Exit(state);
     } else {
-        step = 1;
+        OvlProc_ChkBtl.funcs[stage](state);
     }
-    if (InputStatus.buttonState.holdButtons & PAD_KEY_LEFT) {
-        gBattleEnemySave.slots[row] -= step;
-    }
-    if (InputStatus.buttonState.holdButtons & PAD_KEY_RIGHT) {
-        gBattleEnemySave.slots[state->common.selectedRow] += step;
-    }
-    func_ov027_020e8c0c();
-    if (old == gBattleEnemySave.slots[state->common.selectedRow]) {
-        return;
-    }
-    func_ov027_020e88f0(state);
-}
-
-// Nonmatching: Recovered C; instruction matching remains.
-void func_ov027_020e8d2c(ChkBtlEnemyState* state) {
-    BattleEnemySave* settings;
-    void*            temp_r1_3;
-    void*            temp_r1_4;
-    void*            temp_r1_5;
-    void*            temp_r1_7;
-    void*            var_r1;
-    void*            var_r1_5;
-
-    settings                     = &gBattleEnemySave;
-    state->common.selectedRow    = settings->selectedRow;
-    state->common.topRow         = settings->topRow;
-    state->common.pressedAction  = 0;
-    state->common.releasedAction = 0;
-    func_ov027_020e8840();
-    ChkBtl_ConfigureDisplayAndInput();
-    ResourceMgr_ReinitManagers((void*)state);
-    state->common.dataSlot               = DatMgr_AllocateSlot();
-    state->common.selectorData           = DatMgr_LoadRawData(2, NULL, 0, &data_ov027_020e96b0);
-    var_r1                               = NULL;
-    g_PaletteBuffers[DISPLAY_MAIN].bg[0] = 0;
-    var_r1                               = Data_GetPackEntryData(state->common.selectorData, 9);
-    BgResMgr_AllocChar32(g_BgResourceManagers[DISPLAY_MAIN], (void*)var_r1,
-                         g_DisplaySettings.engineState[0].bgSettings[1].charBase, 0, 0x8000);
-    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], (void*)(Data_GetPackEntryData(state->common.selectorData, 10)),
-                         g_DisplaySettings.engineState[0].bgSettings[1].screenBase,
-                         g_DisplaySettings.engineState[0].bgSettings[1].screenSizeText);
-    BgResMgr_AllocScreen(g_BgResourceManagers[DISPLAY_MAIN], (void*)(Data_GetPackEntryData(state->common.selectorData, 11)),
-                         g_DisplaySettings.engineState[0].bgSettings[2].screenBase,
-                         g_DisplaySettings.engineState[0].bgSettings[2].screenSizeText);
-    PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_MAIN], (void*)(Data_GetPackEntryData(state->common.selectorData, 12)),
-                            0U, 0, 0x10U);
-    var_r1_5                            = NULL;
-    g_PaletteBuffers[DISPLAY_SUB].bg[0] = 0;
-    var_r1_5                            = Data_GetPackEntryData(state->common.selectorData, 1);
-    BgResMgr_AllocChar32((void*)g_BgResourceManagers[1], (void*)var_r1_5,
-                         g_DisplaySettings.engineState[1].bgSettings[1].charBase, 0, 0x8000);
-    PaletteMgr_AllocPalette((void*)g_PaletteManagers[1], (void*)(Data_GetPackEntryData(state->common.selectorData, 4)), 0U, 0,
-                            0xFU);
-}
-
-SpriteFrameInfo* func_ov027_020e91b8(Sprite* sprite, s32 unused1, s32 arg2) {
-    switch (arg2) {
-        case SPRITE_FRAME_UPDATE:
-            g_SpriteFrameInfo.updateSteps = 1;
-            return &g_SpriteFrameInfo;
-        case SPRITE_FRAME_RENDER: {
-            SpriteFrameInfo* info = &g_SpriteFrameInfo;
-            Sprite_FillFrameInfo(info, sprite);
-            return info;
-        }
-        default:
-            return NULL;
-    }
-}
-
-void func_ov027_020e9258(ChkBtlEnemyState* state) {
-    data_ov027_020ea120.animation.pos.x     = 0x80;
-    data_ov027_020ea120.animation.pos.y     = 0xB0;
-    data_ov027_020ea120.animation.owner     = state;
-    data_ov027_020ea120.animation.animIndex = 1;
-    BtlSprite_LoadDirect(1, &state->selector, &data_ov027_020e96b0, 5, 7U, 6U, 8U, 0U);
-    BtlSprite_SetPosition(&state->selector, 0x80, 0xB0);
-}
-
-s8 func_ov027_020e92dc(s32 unused0, s32 enemyType) {
-    s32 index;
-
-    for (index = 0; (u32)index < sizeof(data_ov027_020e99ac) / sizeof(data_ov027_020e99ac[0]); index++) {
-        if (enemyType == data_ov027_020e99ac[index]) {
-            if (enemyType < 0x11) {
-                return (s8)index;
-            }
-            return 5;
-        }
-    }
-    return -1;
-}
-
-s32 func_ov027_020e931c(s32 arg0) {
-    s32 var_r5;
-    s32 var_r6;
-    s32 var_r7;
-    s32 var_r8;
-    s32 var_r9;
-    s8  temp_r0;
-    u32 temp_r4;
-
-    var_r6 = -1;
-    BtlDebug_SetCurrent(-1);
-    var_r5 = 0;
-    var_r7 = 0;
-    var_r8 = 1;
-    var_r9 = 2;
-loop_1:
-    temp_r4 = BtlEnmMgr_GetCustomSlot(var_r7);
-    BtlEnmMgr_GetCustomSlot(var_r8);
-    if (BtlEnmMgr_GetCustomSlot(var_r9) != 0) {
-        temp_r0 = func_ov027_020e92dc(arg0, (s32)temp_r4);
-        if ((var_r6 >= 0) && ((s32)temp_r0 >= 0)) {
-            if (var_r6 != temp_r0) {
-                return 0;
-            }
-        }
-        if ((s32)temp_r0 >= 0) {
-            var_r6 = (s32)temp_r0;
-        }
-        goto block_10;
-    }
-block_10:
-    var_r5 += 1;
-    var_r7 += 3;
-    var_r8 += 3;
-    var_r9 += 3;
-    if (var_r5 >= 3) {
-        BtlDebug_SetCurrent(var_r6);
-        return 1;
-    }
-    goto loop_1;
-}
-
-void func_ov027_020e93b8(ChkBtlEnemyState* state) {
-    OverlayTag tag;
-
-    BattleEnemySave* settings;
-
-    func_ov027_020e8ac8((void*)state);
-    func_ov027_020e8c90((void*)state);
-    BtlSprite_Update(&state->selector);
-    BtlSprite_Render(&state->selector);
-    if (TouchInput_IsTouchActive() == 0) {
-        state->common.releasedAction = 1;
-    }
-    if ((state->common.releasedAction != 0) && (TouchInput_WasTouchPressed() != 0)) {
-        settings              = &gBattleEnemySave;
-        settings->selectedRow = state->common.selectedRow;
-        settings->topRow      = state->common.topRow;
-        if (func_ov027_020e931c((s32)state) == 0) {
-            return;
-        }
-        MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_27_ID, (void*)func_ov027_020e860c, NULL, PROCESS_STAGE_INIT);
-        return;
-    }
-    if (!(InputStatus.buttonState.pressedButtons & 4)) {
-        return;
-    }
-    DebugOvlDisp_Pop();
-}
-
-void func_ov027_020e9494(ChkBtlEnemyState* state) {
-    ChkBtlEnemyState* var_r5;
-    const char*       temp_r4;
-
-    var_r5 = state;
-    if (var_r5 == NULL) {
-        temp_r4 = data_ov027_020ea120.name;
-        var_r5  = Mem_AllocHeapTail((void*)&gDebugHeap, 0x11E70);
-        Mem_SetSequence(&gDebugHeap, var_r5, temp_r4);
-        MainOvlDisp_SetCbArg((void*)var_r5);
-    }
-    MI_CpuFill(0U, (void*)var_r5, (u32)Mem_GetBlockSize((void*)&gDebugHeap, (void*)var_r5));
-    OvlMgr_LoadOverlay(3, (u32)&OVERLAY_3_ID);
-    gSaveData.unk_3130 = 3;
-    BtlDebug_InitSettings();
-    BtlEnmMgr_InitSave();
-    func_ov027_020e8d2c((void*)var_r5);
-    func_ov027_020e8a10((void*)var_r5);
-    func_ov027_020e9258((void*)((s8*)var_r5));
-    DebugOvlDisp_Init();
-    DebugOvlDisp_Push((void (*)(void*))func_ov027_020e93b8, (void*)var_r5, PROCESS_STAGE_INIT);
-    MainOvlDisp_NextProcessStage();
-    MainOvlDisp_Run();
-}
-
-void func_ov027_020e955c(ChkBtlEnemyState* state) {
-    OverlayTag value;
-
-    TouchInput_Update();
-    OamMgr_Reset(g_OamMgr, 0U, 0U);
-    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0U, 0U);
-    OamMgr_ResetCommandQueues((void*)g_OamMgr);
-    OamMgr_ResetCommandQueues((void*)&g_OamMgr[1]);
-    DebugOvlDisp_Run();
-    if (DebugOvlDisp_IsStackAtBase() != 0) {
-        state->common.pressedAction = 1;
-    }
-    if (state->common.pressedAction != 0) {
-        MainOvlDisp_Pop((void*)&value);
-        return;
-    }
-    OamMgr_FlushCommands((void*)g_OamMgr);
-    OamMgr_FlushCommands((void*)&g_OamMgr[1]);
-    PaletteMgr_Flush(g_PaletteManagers[DISPLAY_MAIN], NULL);
-    PaletteMgr_Flush((void*)g_PaletteManagers[1], NULL);
-}
-
-void func_ov027_020e9618(ChkBtlEnemyState* state) {
-    if (state == NULL) {
-        return;
-    }
-    func_ov027_020e8ab4((void*)state);
-    BtlSprite_Release(&state->selector);
-    ResourceMgr_ReleaseResource((void*)state);
-    DatMgr_ClearSlot(state->common.dataSlot);
-    func_ov027_020e885c();
-    Mem_Free((void*)&gDebugHeap, (void*)state);
-    MainOvlDisp_SetCbArg(NULL);
-    OvlMgr_UnloadOverlay(3);
-}
-
-void func_ov027_020e9670(void* context) {
-    ChkBtlEnemyState* state = context;
-    s32               temp_r0;
-
-    temp_r0 = MainOvlDisp_GetProcessStage();
-    if (temp_r0 == PROCESS_STAGE_EXIT) {
-        func_ov027_020e9618((void*)state);
-        return;
-    }
-    data_ov027_020e99a0[temp_r0](state);
 }
