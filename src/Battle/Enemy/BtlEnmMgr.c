@@ -762,8 +762,8 @@ s32 BtlEnmMgr_GetSpriteStageIndex(BattleSprite* sprite) {
     return BtlEnmMgr_GetStageIndex(sprite->sprite.bits_0_1);
 }
 
-s32 BtlEnmMgr_GetSpriteStage(BattleSprite* sprite) {
-    BtlEnmMgr_GetStage(sprite->sprite.bits_0_1);
+BattleStage* BtlEnmMgr_GetSpriteStage(BattleSprite* sprite) {
+    return BtlEnmMgr_GetStage(sprite->sprite.bits_0_1);
 }
 
 static BattleActor* BtlEnmMgr_GetSpriteTarget(BattleSprite* sprite) {
@@ -930,8 +930,8 @@ static s32 BtlEnmMgr_GetActorStageIndex(BattleNoiseActor* actor) {
     return BtlEnmMgr_GetSpriteStageIndex(&actor->base.sprite);
 }
 
-void BtlEnmMgr_GetActorStage(BattleNoiseActor* actor) {
-    BtlEnmMgr_GetSpriteStage(&actor->base.sprite);
+BattleStage* BtlEnmMgr_GetActorStage(BattleNoiseActor* actor) {
+    return BtlEnmMgr_GetSpriteStage(&actor->base.sprite);
 }
 
 BattleActor* BtlEnmMgr_GetActorTarget(BattleNoiseActor* actor) {

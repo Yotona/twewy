@@ -22,7 +22,7 @@ typedef struct BtlBossFieldRG {
     /* 0x20 */ BgResource*            unk_20;
     /* 0x24 */ ScreenMapEntry         screenMapEntrys[2];
     /* 0x74 */ void*                  tiles[2][2];
-    /* 0x84 */ BattleBgAnimSlot       animations[2];
+    /* 0x84 */ BattleAnimLayer        animations[2];
     /* 0xCC */ s32                    unk_CC;
     /* 0xD0 */ s16                    unk_D0;
     /* 0xD2 */ s16                    unk_D2;

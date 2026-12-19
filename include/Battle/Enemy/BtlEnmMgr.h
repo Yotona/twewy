@@ -423,7 +423,8 @@ s32 BtlEnmMgr_GetSpriteStageIndex(BattleSprite* sprite);
  * @param sprite The sprite
  * @return Nothing meaningful
  */
-s32 BtlEnmMgr_GetSpriteStage(BattleSprite* sprite);
+struct BattleStage;
+struct BattleStage* BtlEnmMgr_GetSpriteStage(BattleSprite* sprite);
 
 /**
  * @brief Refreshes the per-screen task pool table and looks up a screen's pool
@@ -446,7 +447,7 @@ TaskPool* BtlEnmMgr_GetActorPool(BattleNoiseActor* actor);
  *
  * @param actor The noise
  */
-void BtlEnmMgr_GetActorStage(BattleNoiseActor* actor);
+struct BattleStage* BtlEnmMgr_GetActorStage(BattleNoiseActor* actor);
 
 /**
  * @brief Refreshes the per-screen target table; the looked up target is discarded

@@ -3,3 +3,9 @@
     .ctor       start:0x020f7e38 end:0x020f7e38 kind:rodata align:4
     .data       start:0x020f7e40 end:0x020f8100 kind:data align:32
     .bss        start:0x020f8100 end:0x020f8180 kind:bss align:32
+
+src/Battle/Enemy/Boss/Overlay023.c:
+    .text       start:0x020f1520 end:0x020f7940
+    .rodata     start:0x020f7940 end:0x020f7e38
+    .data       start:0x020f7e40 end:0x020f8100
+    .bss        start:0x020f8100 end:0x020f8180
