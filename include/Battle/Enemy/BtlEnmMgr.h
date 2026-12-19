@@ -453,7 +453,7 @@ void BtlEnmMgr_GetActorStage(BattleNoiseActor* actor);
  *
  * @param actor The noise
  */
-void BtlEnmMgr_GetActorTarget(BattleNoiseActor* actor);
+BattleActor* BtlEnmMgr_GetActorTarget(BattleNoiseActor* actor);
 
 /**
  * @brief Looks up which screen an attack hits
