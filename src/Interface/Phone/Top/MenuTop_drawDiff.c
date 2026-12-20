@@ -27,8 +27,7 @@ static const SpriteAnimation MenuTop_drawDiff_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_drawDiff_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -63,8 +62,8 @@ static void MenuTop_drawDiff_Load(MenuTop_drawDiff* taskData, Sprite* sprite, Me
     anim.dataType     = args->dataType;
     taskData->visible = TRUE;
     anim.animIndex    = val;
-    anim.posX         = 0x62;
-    anim.posY         = 0xA4;
+    anim.pos.x        = 0x62;
+    anim.pos.y        = 0xA4;
 
     _Sprite_Load(sprite, &anim);
 }

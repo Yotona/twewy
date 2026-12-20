@@ -25,8 +25,7 @@ static const SpriteAnimation MenuBadge_bdgCur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_bdgCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -54,8 +53,8 @@ static void MenuBadge_bdgCur_Load(MenuBadge_bdgCur* bdgCur, Sprite* sprite, Menu
 
     anim.dataType  = args->dataType;
     anim.animIndex = 46;
-    anim.posX      = MenuBadge_SlotPositions[0].x;
-    anim.posY      = MenuBadge_SlotPositions[0].y;
+    anim.pos.x     = MenuBadge_SlotPositions[0].x;
+    anim.pos.y     = MenuBadge_SlotPositions[0].y;
 
     _Sprite_Load(sprite, &anim);
 }
@@ -69,7 +68,6 @@ static s32 MenuBadge_bdgCur_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching
 static s32 MenuBadge_bdgCur_Update(TaskPool* pool, Task* task, void* args) {
     MenuBadge_bdgCur* bdgCur    = task->data;
     MenuBadgeObject*  menuBadge = bdgCur->menuBadge;

@@ -19,10 +19,16 @@ typedef struct {
 
 s32 TakTest_BG_RunTask(TaskPool* pool, Task* task, void* arg2, s32 arg3);
 
-static const u16           data_ov043_020c7884[4] = {4, 5, 6, -1};
-static const u16           data_ov043_020c788c[4] = {7, 8, 9, -1};
+#ifdef REGION_USA
+    #define TAKTEST_OVL_SELF 43
+#else
+    #define TAKTEST_OVL_SELF 42
+#endif
+
+static const u16           TakTest_BG_InitMsg[4]  = {4, 5, 6, -1};
+static const u16           TakTest_BG_PressMsg[4] = {7, 8, 9, -1};
 const TaskHandle           Tsk_TakTest_BG         = {"Tsk_TakTest_BG", TakTest_BG_RunTask, 0x90};
-static const BinIdentifier data_ov043_020c787c    = {43, "Apl_Tak/Grp_MenuBadge_BGD00.bin"};
+static const BinIdentifier TakTest_BG_BinIden     = {TAKTEST_OVL_SELF, "Apl_Tak/Grp_MenuBadge_BGD00.bin"};
 
 s32 TakTest_BG_Init(TaskPool* pool, Task* task, void* args) {
     Data*       pDVar1;
@@ -33,7 +39,7 @@ s32 TakTest_BG_Init(TaskPool* pool, Task* task, void* args) {
     MI_CpuSet(bg, 0, 0x90);
     FS_LoadOverlay(0, &OVERLAY_31_ID);
 
-    pDVar1 = DatMgr_LoadRawData(1, 0, 0, &data_ov043_020c787c);
+    pDVar1 = DatMgr_LoadRawData(1, 0, 0, &TakTest_BG_BinIden);
 
     u8*   puVar5 = Data_GetPackEntryData(pDVar1, 1);
     u32*  puVar6 = Data_GetPackEntryData(pDVar1, 2);
@@ -53,7 +59,7 @@ s32 TakTest_BG_Init(TaskPool* pool, Task* task, void* args) {
     bg->resPal = PaletteMgr_AllocPalette(g_PaletteManagers[DISPLAY_SUB], iVar7, 0, 1, 7);
 
     u16 local_1c[4];
-    local_1c   = data_ov043_020c7884;
+    local_1c   = TakTest_BG_InitMsg;
     bg->unk_10 = puVar5;
     bg->unk_0C = puVar6;
 
@@ -71,7 +77,7 @@ s32 TakTest_BG_Update(TaskPool* pool, Task* task, void* args) {
 
     bg = task->data;
     if ((InputStatus.buttonState.pressedButtons & INPUT_BUTTON_A)) {
-        local_10 = data_ov043_020c788c;
+        local_10 = TakTest_BG_PressMsg;
         SysFont_Init(&bg->font);
         SysFont_SetMsgPtr(&bg->font, local_10);
         SysFont_SetPos(&bg->font, 50, 100);

@@ -325,9 +325,9 @@ void BtlEnmMgr_InitSave(void) {
     }
     MI_CpuSet(&gBattleEnemySave, 0, 52);
     BtlEnmMgr_ClearCustomSlots();
-    gBattleEnemySave.unk_28 = 0;
-    gBattleEnemySave.unk_2C = 0;
-    gBattleEnemySave.magic  = 0x06128248;
+    gBattleEnemySave.topRow      = 0;
+    gBattleEnemySave.selectedRow = 0;
+    gBattleEnemySave.magic       = 0x06128248;
 }
 
 u32 BtlEnmMgr_GetCustomSlot(s32 index) {

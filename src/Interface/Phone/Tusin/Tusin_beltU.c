@@ -58,8 +58,7 @@ static const SpriteAnimation Tusin_beltU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Tusin_beltU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -201,8 +200,8 @@ static void Tusin_beltU_Load(Tusin_beltU* beltU, Sprite* sprites, Tusin_beltU_Ar
     anim.packIndex  = args->index + 1;
     anim.animIndex  = 1;
     anim.unk_22     = 1;
-    anim.posX -= 108;
-    anim.posY -= 10;
+    anim.pos.x -= 108;
+    anim.pos.y -= 10;
     _Sprite_Load(&sprites[0], &anim);
 
     if (index != 0xFFFF) {
@@ -216,8 +215,8 @@ static void Tusin_beltU_Load(Tusin_beltU* beltU, Sprite* sprites, Tusin_beltU_Ar
     anim.packIndex  = 0;
     anim.animIndex  = 1;
     anim.unk_22     = 1;
-    anim.posX       = beltU->posX >> 12;
-    anim.posY       = beltU->posY >> 12;
+    anim.pos.x      = beltU->posX >> 12;
+    anim.pos.y      = beltU->posY >> 12;
     _Sprite_Load(&sprites[1], &anim);
 #else
     anim.dataType   = args->dataType;
@@ -228,8 +227,8 @@ static void Tusin_beltU_Load(Tusin_beltU* beltU, Sprite* sprites, Tusin_beltU_Ar
     anim.packIndex  = 0;
     anim.animIndex  = 1;
     anim.unk_22     = 1;
-    anim.posX       = beltU->posX >> 12;
-    anim.posY       = beltU->posY >> 12;
+    anim.pos.x      = beltU->posX >> 12;
+    anim.pos.y      = beltU->posY >> 12;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.bits_0_1   = 2;
@@ -239,8 +238,8 @@ static void Tusin_beltU_Load(Tusin_beltU* beltU, Sprite* sprites, Tusin_beltU_Ar
     anim.packIndex  = graphicIndex + 1;
     anim.animIndex  = 1;
     anim.unk_22     = 1;
-    anim.posX -= 108;
-    anim.posY -= 10;
+    anim.pos.x -= 108;
+    anim.pos.y -= 10;
     _Sprite_Load(&sprites[1], &anim);
 #endif
 }

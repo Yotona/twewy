@@ -10,6 +10,14 @@
     #define MENUBADGE_TEXTSCRU_FONT_COUNT 15
 #endif
 
+#ifdef REGION_USA
+    #define MENUBADGE_TEXTSCRU_LEVEL_WIDTH 14
+    #define MENUBADGE_TEXTSCRU_INPUT_WIDTH 135
+#else
+    #define MENUBADGE_TEXTSCRU_LEVEL_WIDTH 36
+    #define MENUBADGE_TEXTSCRU_INPUT_WIDTH 149
+#endif
+
 typedef struct {
     /* 0x000 */ MenuBadgeObject* menuBadge;
     /* 0x004 */ SysFont          fonts[MENUBADGE_TEXTSCRU_FONT_COUNT];
@@ -81,14 +89,14 @@ static void MenuBadge_textScrU_DrawLevel(MenuBadge_textScrU* textScrU, MenuBadge
     SysCode fmt[2]   = {SYSFONT_CODE_FMT_U32, SYSFONT_CODE_STR_END};
 
     SysFont_Format(buf, fmt, level);
-    SysFont_SetHAlign(&textScrU->fonts[2], 0, 14);
+    SysFont_SetHAlign(&textScrU->fonts[2], 0, MENUBADGE_TEXTSCRU_LEVEL_WIDTH);
     SysFont_DrawToScreen(&textScrU->fonts[2], buf, map + 2, charData + 2, 0);
 
     SysFont_SetMsg(&textScrU->fonts[3], SYSMSG_SLASH);
     SysFont_DrawCurrentToScreen(&textScrU->fonts[3], map + 2, charData + 2, 0);
 
     SysFont_Format(buf, fmt, maxLevel);
-    SysFont_SetHAlign(&textScrU->fonts[4], 0, 14);
+    SysFont_SetHAlign(&textScrU->fonts[4], 0, MENUBADGE_TEXTSCRU_LEVEL_WIDTH);
     SysFont_DrawToScreen(&textScrU->fonts[4], buf, map + 2, charData + 2, 0);
 }
 
@@ -351,11 +359,11 @@ static void MenuBadge_textScrU_DrawInputType(MenuBadge_textScrU* textScrU, MenuB
 
     if (inputType != 0xFF) {
         SysFont_SetMsg(&textScrU->fonts[13], inputType + SYSMSG_PIN_INPUT_TYPES_START);
-        SysFont_SetHAlign(&textScrU->fonts[13], 0, 135);
+        SysFont_SetHAlign(&textScrU->fonts[13], 0, MENUBADGE_TEXTSCRU_INPUT_WIDTH);
         SysFont_DrawCurrentToScreen(&textScrU->fonts[13], map + 2, charData + 2, 0);
     } else {
         SysFont_SetMsg(&textScrU->fonts[13], SYSMSG_STAT_NONE);
-        SysFont_SetHAlign(&textScrU->fonts[13], 0, 135);
+        SysFont_SetHAlign(&textScrU->fonts[13], 0, MENUBADGE_TEXTSCRU_INPUT_WIDTH);
         SysFont_DrawCurrentToScreen(&textScrU->fonts[13], map + 2, charData + 2, 0);
     }
 }
@@ -394,7 +402,7 @@ static void MenuBadge_textScrU_DrawInfoTab(MenuBadge_textScrU* textScrU, MenuBad
 
 static void MenuBadge_textScrU_DrawInfoPage(MenuBadge_textScrU* textScrU) {
     MenuBadgeObject* menuBadge                                = textScrU->menuBadge;
-    Point            positions[MENUBADGE_TEXTSCRU_FONT_COUNT] = {
+    VtxXY            positions[MENUBADGE_TEXTSCRU_FONT_COUNT] = {
 #ifdef REGION_USA
         {  9,  17},
          {  9,  41},
@@ -455,8 +463,13 @@ static void MenuBadge_textScrU_DrawInfoPage(MenuBadge_textScrU* textScrU) {
 }
 
 static void MenuBadge_textScrU_DrawHelpPage(MenuBadge_textScrU* textScrU) {
-    MenuBadgeObject* menuBadge    = textScrU->menuBadge;
-    Point            positions[3] = {
+    MenuBadgeObject* menuBadge = textScrU->menuBadge;
+#ifdef REGION_USA
+    SysCode buf[60];
+#else
+    SysCode buf[30];
+#endif
+    VtxXY positions[3] = {
         {24, 11},
         {24, 10},
         {14, 27},
@@ -479,11 +492,6 @@ static void MenuBadge_textScrU_DrawHelpPage(MenuBadge_textScrU* textScrU) {
     SysFont_DrawCurrentToScreen(&textScrU->fonts[0], map + 2, charData + 2, 0);
 
     SysCode* fmt = SysFont_GetMsgBuf(&textScrU->fonts[1], SYSMSG_DIVIDED_U32S);
-#ifdef REGION_USA
-    SysCode buf[60];
-#else
-    SysCode buf[30];
-#endif
 
     SysFont_Format(buf, fmt, menuBadge->helpPage + 1, 11);
     SysFont_SetHAlign(&textScrU->fonts[1], 2, 220);

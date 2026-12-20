@@ -47,7 +47,7 @@ typedef struct {
     /* 0x068 */ MenuBgResource resources[8]; // [0]-[3]: main BG0-BG3, [4]-[7]: sub BG0-BG3
 } MenuTopObject;                             // Size: 0x148
 
-extern const Point         MenuTop_AreaMapPos[];
+extern const VtxXY         MenuTop_AreaMapPos[];
 extern const BinIdentifier MenuTop_BinIdentifiers[14];
 
 // TopData.c
@@ -82,7 +82,9 @@ void MenuTop_LoadBackgrounds(MenuTopObject* topMenu);
 void MenuTop_UpdateBackgrounds(MenuTopObject* topMenu);
 void MenuTop_ReleaseBackgrounds(MenuTopObject* topMenu);
 
+#ifdef REGION_USA
 s32 MenuTop_pointer_CreateTask(TaskPool* pool, s32 dataType, MenuTopObject* topMenu);
+#endif
 s32 MenuTop_luckNum_CreateTask(TaskPool* pool, s32 dataType, MenuTopObject* topMenu);
 s32 MenuTop_luckStar_CreateTask(TaskPool* pool, s32 dataType, MenuTopObject* topMenu);
 s32 MenuTop_lvGauge_CreateTask(TaskPool* pool, s32 dataType, MenuTopObject* topMenu);

@@ -25,8 +25,7 @@ static const SpriteAnimation Save_nameD_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Save_nameD_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -52,8 +51,8 @@ static void Save_nameD_Load(Save_nameD* nameD, Save_nameD_Args* args) {
 
     anim.dataType  = args->dataType;
     anim.animIndex = 2;
-    anim.posX      = 8;
-    anim.posY      = 31;
+    anim.pos.x     = 8;
+    anim.pos.y     = 31;
     _Sprite_Load(&nameD->sprite, &anim);
 }
 

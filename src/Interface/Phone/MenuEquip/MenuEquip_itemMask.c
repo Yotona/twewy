@@ -29,12 +29,11 @@ static const SpriteAnimation MenuEquip_itemMask_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_itemMask_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 4,
@@ -56,14 +55,9 @@ static void MenuEquip_itemMask_Load(MenuEquip_itemMask* itemMask, Sprite* sprite
     SpriteAnimation     anim  = MenuEquip_itemMask_Anim;
     MenuEquipItemEntry* item;
 
-    anim.dataType = args->dataType;
-    {
-        const u16* pos = (const u16*)&data_ov043_020c96f0[args->index];
-
-        anim.animIndex = 0x3D;
-        anim.posX      = pos[0];
-        anim.posY      = pos[1];
-    }
+    anim.dataType  = args->dataType;
+    anim.pos       = MenuEquip_SlotPositions[args->index];
+    anim.animIndex = 0x3D;
 
     item = owner->slots[args->index];
     if (item->itemId != 0xFFFF && item->count == 0) {

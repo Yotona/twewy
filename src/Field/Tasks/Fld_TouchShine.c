@@ -25,8 +25,7 @@ static const SpriteAnimation Fld_TouchShine_Anim = {
     .bits_12_13        = 0,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0400,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_TouchShine_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,9 +52,9 @@ static void Fld_TouchShine_Load(Sprite* sprite, Ov030TouchShineConfig* arg1) {
 
     anim.dataType = arg1->dataType;
     TouchInput_GetCoord(&coord);
-    anim.posX = coord.x;
-    anim.posY = coord.y;
-    SndMgr_PlaySEWithPan(0xC7, anim.posX);
+    anim.pos.x = coord.x;
+    anim.pos.y = coord.y;
+    SndMgr_PlaySEWithPan(0xC7, anim.pos.x);
     _Sprite_Load(sprite, &anim);
 }
 

@@ -52,7 +52,7 @@ typedef struct {
     /* 0x0000 */ MenuEquipItemEntry  equipped[4][5];   // Per character (row 0 is Neku): 4 threads, then food
     /* 0x0320 */ MenuEquipItemEntry  inventory[472];   // Mirrors gSaveData.inventoryItems
     /* 0x4CE0 */ MenuEquipItemEntry* tabItems[9][472]; // Per-tab filtered views into inventory (row 8 = all items)
-    /* 0x8F40 */ MenuEquipItemEntry* slots[26];        // One per cursor slot (see data_ov043_020c96f0): 0-4 Neku,
+    /* 0x8F40 */ MenuEquipItemEntry* slots[26];        // One per cursor slot (see MenuEquip_SlotPositions): 0-4 Neku,
                                                        // 5-9 partner, 10-25 the visible list rows
     /* 0x8FA8 */ char               unk_8FA8[0xD968 - 0x8FA8];
     /* 0xD968 */ MenuEquipStats     stats[4];          // Row 0 is Neku, row N+1 is partner N
@@ -82,23 +82,27 @@ typedef struct {
     /* 0xDA0A */ u8             helpPressed[3];
     /* 0xDA0D */ u8             helpPage;
     /* 0xDA0E */ u16            helpOpen;
-    /* 0xDA10 */ MenuBgResource resources[8];      // [0]-[3]: sub BG0-BG3, [4]-[7]: main BG0-BG3
-    /* 0xDAF0 */ u16            pagedCount[9];     // Indexed by currentTab
-    /* 0xDB02 */ u16            maxScrollRow[9];   // Indexed by currentTab
-    /* 0xDB14 */ u16            scrollBarRange[9]; // Indexed by currentTab
-    /* 0xDB26 */ u16            fitsOnePage[9];    // Indexed by currentTab
-    /* 0xDB38 */ u8             swagAttackShiki;
-    /* 0xDB39 */ u8             swagDefenseShiki;
-    /* 0xDB3A */ u8             swagAttackJoshua;
-    /* 0xDB3B */ u8             swagDefenseJoshua;
-    /* 0xDB3C */ u8             swagAttackBeat;
-    /* 0xDB3D */ u8             swagDefenseBeat;
-    /* 0xDB3E */ char           unk_DB3E[0x2];
-} MenuEquipObject; // Size: 0xDB40
+    /* 0xDA10 */ MenuBgResource resources[8]; // [0]-[3]: sub BG0-BG3, [4]-[7]: main BG0-BG3
+#ifdef REGION_USA
+    /* 0xDAF0 */ u16  pagedCount[9];          // Indexed by currentTab
+    /* 0xDB02 */ u16  maxScrollRow[9];        // Indexed by currentTab
+    /* 0xDB14 */ u16  scrollBarRange[9];      // Indexed by currentTab
+    /* 0xDB26 */ u16  fitsOnePage[9];         // Indexed by currentTab
+    /* 0xDB38 */ u8   swagAttackShiki;
+    /* 0xDB39 */ u8   swagDefenseShiki;
+    /* 0xDB3A */ u8   swagAttackJoshua;
+    /* 0xDB3B */ u8   swagDefenseJoshua;
+    /* 0xDB3C */ u8   swagAttackBeat;
+    /* 0xDB3D */ u8   swagDefenseBeat;
+    /* 0xDB3E */ char unk_DB3E[0x2];
+#else
+    /* 0xDAF0 */ char unk_DAF0[0xDAF4 - 0xDAF0];
+#endif
+} MenuEquipObject; // Size: 0xDB40 (JP 0xDAF4)
 
-extern const Point         data_ov043_020c96f0[26];
-extern const BinIdentifier data_ov043_020c9758[15];
-extern MenuEquipItemEntry  data_ov043_020cc2d8; // Empty slot
+extern const VtxXY         MenuEquip_SlotPositions[26];
+extern const BinIdentifier MenuEquip_BinIdentifiers[15];
+extern MenuEquipItemEntry  MenuEquip_EmptyEntry; // Empty slot
 
 // MenuEquip.c
 void MenuEquip_SwitchPartnerEquipment(MenuEquipObject* menuEquip, u16 index);
@@ -114,7 +118,11 @@ u16  MenuEquip_GetFreePaletteSlot(void);
 s32  MenuEquip_IsCdItem(u32 itemId);
 void MenuEquip_PlayCdTrack(u16 itemId);
 void MenuEquip_ApplySyncGain(MenuEquipObject* menuEquip, u8 character);
-s32  MenuEquip_CanEquipSubCategory(MenuEquipObject* menuEquip, u16 character, u8 subCategory, u8 replacedSubCategory);
+#ifdef REGION_USA
+s32 MenuEquip_CanEquipSubCategory(MenuEquipObject* menuEquip, u16 character, u8 subCategory, u8 replacedSubCategory);
+#else
+s32 MenuEquip_CanEquipSubCategory(MenuEquipObject* menuEquip, u16 character, u16 itemId, u8 subCategory);
+#endif
 void MenuEquip_UpdateStatBonuses(MenuEquipObject* menuEquip);
 void MenuEquip_LoadFromSave(MenuEquipObject* menuEquip);
 void MenuEquip_WriteBackToSave(MenuEquipObject* menuEquip);
@@ -162,12 +170,14 @@ s32   MenuEquip_partner_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject
 s32   MenuEquip_partnerHide_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
 s32   MenuEquip_pointer_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
 s32   MenuEquip_sbar_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
-s32   MenuEquip_sbar2_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
-s32   MenuEquip_shadow_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
-s32   MenuEquip_tab_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
-s32   MenuEquip_textItem_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
-s32   MenuEquip_textScr_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
-s32   MenuEquip_textScrU_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
-s32   MenuEquip_window_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
+#ifdef REGION_USA
+s32 MenuEquip_sbar2_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
+#endif
+s32 MenuEquip_shadow_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
+s32 MenuEquip_tab_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
+s32 MenuEquip_textItem_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
+s32 MenuEquip_textScr_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
+s32 MenuEquip_textScrU_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
+s32 MenuEquip_window_CreateTask(TaskPool* pool, s32 dataType, MenuEquipObject* menuEquip);
 
 #endif // INTERFACE_PHONE_MENUEQUIP_H

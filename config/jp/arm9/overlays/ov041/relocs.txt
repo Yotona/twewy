@@ -37,7 +37,7 @@ from:0x020830a0 kind:arm_call to:0x0200befc module:main
 from:0x020830b0 kind:arm_call to:0x0200befc module:main
 from:0x020830bc kind:load to:0x02067f4c module:main
 from:0x020830c0 kind:load to:0x02068fd8 module:main
-from:0x020830c4 kind:load to:0x02075668 module:main
+from:0x020830c4 kind:load to:0x02072568 add:0x3100 module:main
 from:0x020830cc kind:load to:0x020d43c4 module:overlay(30)
 from:0x020830d0 kind:load to:0x0206bc2c module:main
 from:0x020830e4 kind:arm_call to:0x0200f494 module:main

@@ -85,8 +85,7 @@ static const SpriteAnimation OtosuMenu_CursorAnim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0x0000,
-    .posX              = -13,
-    .posY              = 0x000C,
+    .pos               = {-13, 0x000C},
     .frameInfoCallback = OtosuMenu_Cursor_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -172,8 +171,8 @@ static void OtosuMenu_LoadCursor(OtosuMenuObj* menuObj) {
 
     anim.dataType  = menuObj->objDataType;
     anim.animIndex = 1;
-    anim.posX      = 0x80;
-    anim.posY      = 0xC8;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 0xC8;
     anim.unk_1C    = 0x15;
     anim.unk_20    = 0x18;
     anim.unk_22    = 2;

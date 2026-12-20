@@ -5,10 +5,9 @@
     #define MENUSCENA_OVL_SELF 42
     #define MENUSCENA_OVL_MENU OVERLAY_42_ID
 
-    #define data_0206aa78       data_0206b2d8
-    #define data_0206aa7c       data_0206b2dc
-    #define func_0202b878       func_0202b820
-    #define func_ov030_020b0fe8 func_ov030_020b16f0
+    #define data_0206aa78 data_0206b2d8
+    #define data_0206aa7c data_0206b2dc
+    #define func_0202b878 func_0202b820
 #endif
 
 #include "Interface/Phone/MenuScena.h"
@@ -62,7 +61,7 @@ typedef struct {
 
 void        func_0202b878(void);
 extern void ProcessOverlay_MenuTop(void* state);
-extern void func_ov030_020b0fe8(void* state);
+extern void ProcessOverlay_FieldStart(void* state);
 
 void MenuScena_StageFadeIn(MenuScenaState* state);
 void MenuScena_StageOpenHelp(MenuScenaState* state);
@@ -89,7 +88,7 @@ static const OverlayProcess OvlProc_MenuScena = {
 static const u8 MenuScena_ReportPageCounts[22] = {6, 4, 5, 5, 6, 5, 6, 4, 3, 4, 6, 4, 4, 3, 5, 3, 5, 5, 5, 2, 5, 5};
 
 // Position of each chapter in the list: three weeks of seven days, then the post-game chapter.
-const Point MenuScena_ChapterPositions[22] = {
+const VtxXY MenuScena_ChapterPositions[22] = {
     {0x05, 0x22},
     {0x05, 0x38},
     {0x05, 0x4E},
@@ -581,7 +580,7 @@ void MenuScena_Update(MenuScenaState* state) {
     if (state->done != 0) {
         if (menuScena->startChapter == TRUE) {
             OverlayTag fieldTag;
-            MainOvlDisp_ReplaceTop(&fieldTag, (s32)&OVERLAY_30_ID, func_ov030_020b0fe8, NULL, PROCESS_STAGE_INIT);
+            MainOvlDisp_ReplaceTop(&fieldTag, (s32)&OVERLAY_30_ID, ProcessOverlay_FieldStart, NULL, PROCESS_STAGE_INIT);
         } else {
             OverlayTag menuTag;
             MainOvlDisp_ReplaceTop(&menuTag, (s32)&MENUSCENA_OVL_MENU, ProcessOverlay_MenuTop, NULL, PROCESS_STAGE_INIT);

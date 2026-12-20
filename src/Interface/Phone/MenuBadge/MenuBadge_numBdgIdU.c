@@ -29,8 +29,7 @@ static const SpriteAnimation MenuBadge_numBdgIdU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_numBdgIdU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -78,18 +77,16 @@ static SpriteFrameInfo* MenuBadge_numBdgIdU_GetFrameInfo(Sprite* sprite, s32 arg
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching
+// Nonmatching: scheduling of the anim and position template copies
 static void MenuBadge_numBdgIdU_Load(MenuBadge_numBdgIdU* numBdgId, Sprite* sprites, MenuBadge_numBdgIdU_Args* args) {
-    MenuBadgeObject* menuBadge = numBdgId->menuBadge;
-    SpriteAnimation  anim      = MenuBadge_numBdgIdU_Anim;
-    u16              i;
-
-    const Point data_ov043_020c8fac[2] = {
+    SpriteAnimation anim = MenuBadge_numBdgIdU_Anim;
+    u16             i;
+    VtxXY           positions[2] = {
         {225, 10},
         {236, 10}
     };
-
-    u32 digits[3] = {0};
+    MenuBadgeObject* menuBadge = numBdgId->menuBadge;
+    u32              digits[3] = {0};
 
     anim.dataType = args->dataType;
 
@@ -111,14 +108,14 @@ static void MenuBadge_numBdgIdU_Load(MenuBadge_numBdgIdU* numBdgId, Sprite* spri
     }
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 0x11;
-        anim.posX      = data_ov043_020c8fac[1].x + (i * 4);
-        anim.posY      = data_ov043_020c8fac[1].y;
+        anim.pos.x     = positions[1].x + (i * 4);
+        anim.pos.y     = positions[1].y;
         _Sprite_Load(&sprites[i], &anim);
     }
 
     anim.animIndex = 0x10;
-    anim.posX      = data_ov043_020c8fac[0].x;
-    anim.posY      = data_ov043_020c8fac[0].y;
+    anim.pos.x     = positions[0].x;
+    anim.pos.y     = positions[0].y;
     _Sprite_Load(&sprites[3], &anim);
 }
 

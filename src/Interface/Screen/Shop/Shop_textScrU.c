@@ -24,7 +24,7 @@ static void Shop_textScrU_InitFonts(Shop_textScrU* textScr) {
 static void Shop_textScrU_DrawHeader(Shop_textScrU* textScr) {
     ShopObject* shop = textScr->shop;
     s32         i;
-    Point       pos[3] = {
+    VtxXY       pos[3] = {
         {36,   8},
         {36,  21},
         {36, 153}

@@ -19,22 +19,21 @@ static const TaskHandle Tsk_MenuTop_nameD = {"Tsk_MenuTop_nameD", MenuTop_nameD_
 
 static const SpriteAnimation MenuTop_nameD_Anim = {
     .bits_0_1          = 1,
-    .dataType          = 2,
+    .dataType          = 0,
     .bit_6             = 0,
     .bits_7_9          = 5,
     .bits_10_11        = 0,
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_nameD_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
     .binIden           = &MenuTop_BinIdentifiers[3],
     .unk_18            = 0,
-    .packIndex         = 1,
-    .unk_1C            = 0,
+    .packIndex         = 0,
+    .unk_1C            = 1,
     .unk_1E            = 0,
     .unk_20            = 4,
     .unk_22            = 4,
@@ -48,11 +47,10 @@ static SpriteFrameInfo* MenuTop_nameD_GetFrameInfo(Sprite* sprite, s32 arg, s32 
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching
 static void MenuTop_nameD_Load(Sprite* sprites, MenuTop_nameD_Args* args) {
     SpriteAnimation anim = MenuTop_nameD_Anim;
 
-    const Point positions[8] = {
+    const VtxXY positions[8] = {
         {  8, 139},
         { 91, 139},
         {183, 139},
@@ -63,19 +61,14 @@ static void MenuTop_nameD_Load(Sprite* sprites, MenuTop_nameD_Args* args) {
         {135, 183},
     };
 
-    const s16 frames[8][2] = {
-        {2, 3},
-        {4, 5},
-        {6, 7},
-        {8, 9},
-    };
+    const s16 frames[8] = {2, 3, 4, 5, 6, 7, 8, 9};
 
     anim.dataType = args->dataType;
 
     for (s16 i = 0; i < 8; i++) {
-        anim.animIndex = frames[i][0];
-        anim.posX      = positions[i].x;
-        anim.posY      = positions[i].y;
+        anim.animIndex = frames[i];
+        anim.pos.x     = positions[i].x;
+        anim.pos.y     = positions[i].y;
         _Sprite_Load(&sprites[i], &anim);
     }
 }

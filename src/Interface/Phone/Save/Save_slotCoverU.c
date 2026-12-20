@@ -26,8 +26,7 @@ static const SpriteAnimation Save_slotCoverU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Save_slotCoverU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -51,7 +50,7 @@ static SpriteFrameInfo* Save_slotCoverU_GetFrameInfo(Sprite* sprite, s32 arg, s3
 static void Save_slotCoverU_Load(Save_slotCoverU* slotCoverU, Sprite* sprite, Save_slotCoverU_Args* args) {
     SaveMenuObject* save         = slotCoverU->save;
     SpriteAnimation anim         = Save_slotCoverU_Anim;
-    Point           positions[6] = {
+    VtxXY           positions[6] = {
         { 61, 165},
         { 95, 165},
         {129, 165},
@@ -62,8 +61,8 @@ static void Save_slotCoverU_Load(Save_slotCoverU* slotCoverU, Sprite* sprite, Sa
 
     anim.dataType  = args->dataType;
     anim.animIndex = 35;
-    anim.posX      = positions[args->slot].x + 2;
-    anim.posY      = positions[args->slot].y + 2;
+    anim.pos.x     = positions[args->slot].x + 2;
+    anim.pos.y     = positions[args->slot].y + 2;
     _Sprite_Load(sprite, &anim);
     slotCoverU->visible = args->slot >= save->badgeSlots;
 }

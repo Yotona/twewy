@@ -34,8 +34,7 @@ static const SpriteAnimation Fld_WhichArrow_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0x80,
-    .posY              = 0,
+    .pos               = {0x80, 0},
     .frameInfoCallback = Fld_WhichArrow_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -59,7 +58,7 @@ static SpriteFrameInfo* Fld_WhichArrow_GetFrameInfo(Sprite* sprite, s32 arg, s32
 static void Fld_WhichArrow_Load(Sprite* sprite, Fld_WhichArrow_Args* arrowArgs, s16 arg2) {
     SpriteAnimation anim = Fld_WhichArrow_Anim;
     anim.dataType        = arrowArgs->dataType;
-    anim.posY            = arg2;
+    anim.pos.y           = arg2;
     anim.animIndex       = arrowArgs->unk_6;
     if (arrowArgs->unk_6 == 3) {
         anim.bits_12_13 = 2;

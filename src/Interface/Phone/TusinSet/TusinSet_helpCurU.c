@@ -26,8 +26,7 @@ static const SpriteAnimation TusinSet_helpCurU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_helpCurU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -54,13 +53,13 @@ static void TusinSet_helpCurU_Load(Sprite* sprites, TusinSet_helpCurU_Args* args
     anim.dataType = args->dataType;
 
     anim.animIndex = 33;
-    anim.posX      = 7;
-    anim.posY      = 96;
+    anim.pos.x     = 7;
+    anim.pos.y     = 96;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 34;
-    anim.posX      = 249;
-    anim.posY      = 96;
+    anim.pos.x     = 249;
+    anim.pos.y     = 96;
     _Sprite_Load(&sprites[1], &anim);
 }
 

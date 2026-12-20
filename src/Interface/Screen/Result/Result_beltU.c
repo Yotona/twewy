@@ -55,8 +55,7 @@ static const SpriteAnimation Result_beltU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_beltU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -96,8 +95,8 @@ static void Result_beltU_Load(Result_beltU* beltU, Sprite* sprite, Result_beltU_
 
     anim.dataType  = args->dataType;
     anim.animIndex = args->mode + 0x12;
-    anim.posX      = beltU->posX >> 12;
-    anim.posY      = beltU->posY >> 12;
+    anim.pos.x     = beltU->posX >> 12;
+    anim.pos.y     = beltU->posY >> 12;
     _Sprite_Load(sprite, &anim);
 }
 

@@ -27,8 +27,7 @@ static const SpriteAnimation MenuScena_sceStarU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 80,
-    .posY              = 80,
+    .pos               = {80, 80},
     .frameInfoCallback = MenuScena_sceStarU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -69,8 +68,8 @@ static void MenuScena_sceStarU_Load(MenuScena_sceStarU* sceStarU, Sprite* sprite
             sceStarU->visible[i] = FALSE;
         }
         anim.animIndex = 1;
-        anim.posX      = 24;
-        anim.posY      = posY[i];
+        anim.pos.x     = 24;
+        anim.pos.y     = posY[i];
         _Sprite_Load(sprite, &anim);
         sprite++;
     }

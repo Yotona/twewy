@@ -27,8 +27,7 @@ static const SpriteAnimation Tusin_btnF_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Tusin_btnF_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -54,8 +53,8 @@ static void Tusin_btnF_Load(Tusin_btnF* btnF, Tusin_btnF_Args* args) {
 
     anim.dataType  = args->dataType;
     anim.animIndex = 17;
-    anim.posX      = 58;
-    anim.posY      = 179;
+    anim.pos.x     = 58;
+    anim.pos.y     = 179;
     _Sprite_Load(&btnF->sprite, &anim);
 }
 

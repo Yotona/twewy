@@ -23,8 +23,7 @@ static const SpriteAnimation OtosuGame_shadow_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_shadow_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -57,8 +56,8 @@ static void OtosuGame_shadow_Load(OtosuGame_shadow* self, Sprite* sprite, OtuPin
 
     anim.owner           = self;
     anim.dataType        = args->dataType;
-    anim.posX            = F2I(self->pos.x);
-    anim.posY            = F2I(self->pos.y);
+    anim.pos.x           = F2I(self->pos.x);
+    anim.pos.y           = F2I(self->pos.y);
     anim.unk_02.unk_02   = 1;
     data_0206a890.unk_0C = 0xA;
 

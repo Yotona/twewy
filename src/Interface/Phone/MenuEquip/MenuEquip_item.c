@@ -30,12 +30,11 @@ static const SpriteAnimation MenuEquip_item_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_item_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[6],
+    .binIden           = &MenuEquip_BinIdentifiers[6],
     .unk_18            = 2,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -52,16 +51,11 @@ static SpriteFrameInfo* MenuEquip_item_GetFrameInfo(Sprite* sprite, s32 arg, s32
     Sprite_FrameInfoCallbackSorted(sprite, mode, 0x384000);
 }
 
-// Nonmatching: r1/r2 regswap
 static void MenuEquip_item_Load(MenuEquip_item* item, Sprite* sprite, MenuEquip_item_Args* args) {
     SpriteAnimation anim = MenuEquip_item_Anim;
 
     anim.dataType = args->dataType;
-
-    const u16* pos = (const u16*)&data_ov043_020c96f0[args->index];
-
-    anim.posX     = pos[0];
-    anim.posY     = pos[1];
+    anim.pos      = MenuEquip_SlotPositions[args->index];
     anim.bits_7_9 = MenuEquip_GetFreePaletteSlot();
 
     if (args->itemId == 0xFFFF) {

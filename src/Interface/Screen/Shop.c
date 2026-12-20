@@ -90,7 +90,7 @@ static ShopState* Shop_State;
 
 void        func_0202b878(void);
 extern void ProcessOverlay_FriendList(void* state);
-extern void func_ov043_020bd414(void* state);
+extern void ProcessOverlay_Depart(void* state);
 
 void Shop_StageFadeIn(ShopState* state);
 void Shop_StageMain(ShopState* state);
@@ -1226,7 +1226,7 @@ void Shop_Update(ShopState* state) {
             } break;
             case 2: {
                 OverlayTag tag;
-                MainOvlDisp_ReplaceTop(&tag, (s32)&SHOP_OVL_DEPART, func_ov043_020bd414, NULL, PROCESS_STAGE_INIT);
+                MainOvlDisp_ReplaceTop(&tag, (s32)&SHOP_OVL_DEPART, ProcessOverlay_Depart, NULL, PROCESS_STAGE_INIT);
             } break;
             case 3: {
                 OverlayTag tag;

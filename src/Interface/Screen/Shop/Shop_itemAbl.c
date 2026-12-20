@@ -29,8 +29,7 @@ static const SpriteAnimation Shop_itemAbl_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_itemAbl_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -61,8 +60,8 @@ static void Shop_itemAbl_Load(Shop_itemAbl* abl, Sprite* sprites, Shop_itemAbl_A
     abl->itemIndex  = args->itemIndex;
 
     anim.dataType = args->dataType;
-    anim.posX     = ((args->itemIndex % 6) * 0x21) + 0x16;
-    anim.posY     = ((args->itemIndex / 6) * 0x29) + 0x27;
+    anim.pos.x    = ((args->itemIndex % 6) * 0x21) + 0x16;
+    anim.pos.y    = ((args->itemIndex / 6) * 0x29) + 0x27;
 
     anim.animIndex = 0x0F;
     _Sprite_Load(&sprites[0], &anim);

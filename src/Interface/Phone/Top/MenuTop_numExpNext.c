@@ -28,8 +28,7 @@ static const SpriteAnimation MenuTop_numExpNext_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_numExpNext_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -82,11 +81,11 @@ static void MenuTop_numExpNext_Load(MenuTop_numExpNext* taskData, Sprite* sprite
     for (i = 0; i < 5; i++) {
         anim.animIndex = digits[i] + 10;
 #ifdef REGION_USA
-        anim.posX = i * 6 + 135;
+        anim.pos.x = i * 6 + 135;
 #else
-        anim.posX = i * 8 + 133;
+        anim.pos.x = i * 8 + 133;
 #endif
-        anim.posY = 139;
+        anim.pos.y = 139;
         _Sprite_Load(&sprites[i], &anim);
     }
 }

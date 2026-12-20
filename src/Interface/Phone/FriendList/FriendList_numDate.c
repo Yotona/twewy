@@ -37,8 +37,7 @@ static const SpriteAnimation FriendList_numDate_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_numDate_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -80,13 +79,13 @@ static void FriendList_numDate_Load(FriendList_numDate* numDate, Sprite* sprites
 
     anim.dataType  = args->dataType;
     anim.animIndex = 24;
-    anim.posX      = posX[0];
-    anim.posY      = 183;
+    anim.pos.x     = posX[0];
+    anim.pos.y     = 183;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 36;
-    anim.posX      = posX[11];
-    anim.posY      = 183;
+    anim.pos.x     = posX[11];
+    anim.pos.y     = 183;
     _Sprite_Load(&sprites[11], &anim);
 
     if (args->year == 0 && args->month == 0 && args->day == 0) {
@@ -128,11 +127,11 @@ static void FriendList_numDate_Load(FriendList_numDate* numDate, Sprite* sprites
 
     for (i = 0; i < 10; i++) {
         anim.animIndex = digits[i] + 25;
-        anim.posX      = posX[i + 1] + offsetX[i];
+        anim.pos.x     = posX[i + 1] + offsetX[i];
         if (i == 7) {
-            anim.posY = 183;
+            anim.pos.y = 183;
         } else {
-            anim.posY = 182;
+            anim.pos.y = 182;
         }
         _Sprite_Load(&sprites[i + 1], &anim);
     }
@@ -174,18 +173,18 @@ static void FriendList_numDate_Load(FriendList_numDate* numDate, Sprite* sprites
 
     anim.dataType  = args->dataType;
     anim.animIndex = 24;
-    anim.posX      = posX[0];
-    anim.posY      = 183;
+    anim.pos.x     = posX[0];
+    anim.pos.y     = 183;
     _Sprite_Load(&sprites[0], &anim);
 
     for (i = 0; i < 10; i++) {
         anim.animIndex = digits[i] + 25;
         if (i == 1) {
-            anim.posX = offsetX + posX[i + 1];
+            anim.pos.x = offsetX + posX[i + 1];
         } else {
-            anim.posX = posX[i + 1];
+            anim.pos.x = posX[i + 1];
         }
-        anim.posY = 183;
+        anim.pos.y = 183;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 }

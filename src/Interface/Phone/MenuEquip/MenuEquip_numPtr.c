@@ -25,12 +25,11 @@ static const SpriteAnimation MenuEquip_numPtr_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_numPtr_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 4,
@@ -109,7 +108,7 @@ static void MenuEquip_numPtr_UpdateDigits(MenuEquip_numPtr* numPtr) {
     MenuEquipObject* owner = numPtr->owner;
     s16              digits[4];
     s16              signFrame;
-    s32              frameBase;
+    s16              frameBase;
     s16              i;
 
     MenuEquip_numPtr_CalcDigits4(owner->stats[owner->activePartner + 1].sync, digits, &numPtr->visible[0]);
@@ -169,12 +168,11 @@ static void MenuEquip_numPtr_UpdateDigits(MenuEquip_numPtr* numPtr) {
     }
 }
 
-// Nonmatching: regswap between frameBase and the x counter
 static void MenuEquip_numPtr_Load(MenuEquip_numPtr* numPtr, Sprite* sprites, MenuEquip_numPtr_Args* args) {
     MenuEquipObject* owner = numPtr->owner;
     SpriteAnimation  anim  = MenuEquip_numPtr_Anim;
     s16              digits[4];
-    s32              frameBase;
+    s16              frameBase;
     s16              i;
 
     anim.dataType = args->dataType;
@@ -182,57 +180,57 @@ static void MenuEquip_numPtr_Load(MenuEquip_numPtr* numPtr, Sprite* sprites, Men
     MenuEquip_numPtr_CalcDigits4(owner->stats[owner->activePartner + 1].sync, digits, &numPtr->visible[0]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = i * 5 + 0xA6;
-        anim.posY      = 0x4C;
+        anim.pos.x     = i * 5 + 0xA6;
+        anim.pos.y     = 0x4C;
         _Sprite_Load(&sprites[i], &anim);
     }
 
     anim.animIndex     = 0xB;
-    anim.posX          = 0xB7;
-    anim.posY          = 0x4C;
+    anim.pos.x         = 0xB7;
+    anim.pos.y         = 0x4C;
     numPtr->visible[3] = TRUE;
     _Sprite_Load(&sprites[3], &anim);
 
     anim.animIndex     = digits[3] + 1;
-    anim.posX          = 0xB7;
-    anim.posY          = 0x4C;
+    anim.pos.x         = 0xB7;
+    anim.pos.y         = 0x4C;
     numPtr->visible[4] = TRUE;
     _Sprite_Load(&sprites[4], &anim);
 
     anim.animIndex     = 0xC;
-    anim.posX          = 0xB7;
-    anim.posY          = 0x4C;
+    anim.pos.x         = 0xB7;
+    anim.pos.y         = 0x4C;
     numPtr->visible[5] = TRUE;
     _Sprite_Load(&sprites[5], &anim);
 
     MenuEquip_numPtr_CalcDigits3(0, digits, &numPtr->visible[6]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = i * 5 + 0xDC;
-        anim.posY      = 0x5A;
+        anim.pos.x     = i * 5 + 0xDC;
+        anim.pos.y     = 0x5A;
         _Sprite_Load(&sprites[i + 6], &anim);
         numPtr->visible[i + 6] = FALSE;
     }
 
     anim.animIndex     = 0x2D;
-    anim.posX          = 0xEF;
-    anim.posY          = 0x5A;
+    anim.pos.x         = 0xEF;
+    anim.pos.y         = 0x5A;
     numPtr->visible[9] = FALSE;
     _Sprite_Load(&sprites[9], &anim);
 
     MenuEquip_numPtr_CalcDigits3(owner->stats[owner->activePartner + 1].bravery, digits, &numPtr->visible[10]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 0x23;
-        anim.posX      = i * 5 + 0xEF;
-        anim.posY      = 0x5A;
+        anim.pos.x     = i * 5 + 0xEF;
+        anim.pos.y     = 0x5A;
         _Sprite_Load(&sprites[i + 10], &anim);
     }
 
     MenuEquip_numPtr_CalcDigits3(owner->stats[owner->activePartner + 1].attack, digits, &numPtr->visible[13]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = i * 5 + 0xDC;
-        anim.posY      = 0x62;
+        anim.pos.x     = i * 5 + 0xDC;
+        anim.pos.y     = 0x62;
         _Sprite_Load(&sprites[i + 13], &anim);
     }
 
@@ -243,23 +241,23 @@ static void MenuEquip_numPtr_Load(MenuEquip_numPtr* numPtr, Sprite* sprites, Men
         anim.animIndex = 0x22;
         frameBase      = 0x18;
     }
-    anim.posX           = 0xEF;
-    anim.posY           = 0x62;
+    anim.pos.x          = 0xEF;
+    anim.pos.y          = 0x62;
     numPtr->visible[16] = TRUE;
     _Sprite_Load(&sprites[16], &anim);
     MenuEquip_numPtr_CalcDigits3(owner->stats[owner->activePartner + 1].attackBonus, digits, &numPtr->visible[17]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = frameBase + digits[i];
-        anim.posX      = i * 5 + 0xEF;
-        anim.posY      = 0x62;
+        anim.pos.x     = i * 5 + 0xEF;
+        anim.pos.y     = 0x62;
         _Sprite_Load(&sprites[i + 17], &anim);
     }
 
     MenuEquip_numPtr_CalcDigits3(owner->stats[owner->activePartner + 1].defense, digits, &numPtr->visible[20]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 1;
-        anim.posX      = i * 5 + 0xDC;
-        anim.posY      = 0x6A;
+        anim.pos.x     = i * 5 + 0xDC;
+        anim.pos.y     = 0x6A;
         _Sprite_Load(&sprites[i + 20], &anim);
     }
 
@@ -270,15 +268,15 @@ static void MenuEquip_numPtr_Load(MenuEquip_numPtr* numPtr, Sprite* sprites, Men
         anim.animIndex = 0x22;
         frameBase      = 0x18;
     }
-    anim.posX           = 0xEF;
-    anim.posY           = 0x6A;
+    anim.pos.x          = 0xEF;
+    anim.pos.y          = 0x6A;
     numPtr->visible[23] = TRUE;
     _Sprite_Load(&sprites[23], &anim);
     MenuEquip_numPtr_CalcDigits3(owner->stats[owner->activePartner + 1].defenseBonus, digits, &numPtr->visible[24]);
     for (i = 0; i < 3; i++) {
         anim.animIndex = frameBase + digits[i];
-        anim.posX      = i * 5 + 0xEF;
-        anim.posY      = 0x6A;
+        anim.pos.x     = i * 5 + 0xEF;
+        anim.pos.y     = 0x6A;
         _Sprite_Load(&sprites[i + 24], &anim);
     }
 }

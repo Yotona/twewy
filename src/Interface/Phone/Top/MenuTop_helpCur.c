@@ -26,8 +26,7 @@ static const SpriteAnimation MenuTop_helpCur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_helpCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -54,18 +53,18 @@ static void MenuTop_helpCur_Load(MenuTop_helpCur* helpCur, Sprite* sprites, Menu
     anim.dataType = args->dataType;
 
     anim.animIndex = 1;
-    anim.posX      = 48;
-    anim.posY      = 88;
+    anim.pos.x     = 48;
+    anim.pos.y     = 88;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 3;
-    anim.posX      = 208;
-    anim.posY      = 88;
+    anim.pos.x     = 208;
+    anim.pos.y     = 88;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 5;
-    anim.posX      = 128;
-    anim.posY      = 125;
+    anim.pos.x     = 128;
+    anim.pos.y     = 125;
     _Sprite_Load(&sprites[2], &anim);
 
     for (u16 i = 0; i < 3; i++) {

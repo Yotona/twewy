@@ -178,6 +178,9 @@ typedef struct Battle {
     /* 0x3D90C */ s32 unk3D90C;
 } Battle;                              // Size: 0x3D910
 
+/// The current battle's shared state, allocated by `BtlMgr`.
+extern Battle* gBattle;
+
 /// The battle's graphics packs.
 extern const BinIdentifier Iden_BtlPly00;   // the player
 extern const BinIdentifier Iden_BtlPly01;   // Shiki

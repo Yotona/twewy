@@ -30,8 +30,7 @@ static const SpriteAnimation MenuTop_numHP_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_numHP_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -125,11 +124,11 @@ void MenuTop_numHP_Load(MenuTop_numHP* taskData, Sprite* sprites, MenuTop_numHP_
     for (i = 0; i < 4; i++) {
         anim.animIndex = digits[i] + 10;
 #ifdef REGION_USA
-        anim.posX = i * 6 + 212;
+        anim.pos.x = i * 6 + 212;
 #else
-        anim.posX = i * 8 + 210;
+        anim.pos.x = i * 8 + 210;
 #endif
-        anim.posY = 139;
+        anim.pos.y = 139;
         _Sprite_Load(&sprites[i], &anim);
     }
 }

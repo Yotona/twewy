@@ -24,12 +24,11 @@ static const SpriteAnimation Depart_cur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Depart_cur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020cad88,
+    .binIden           = &Depart_BinIdentifiers[3],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -48,7 +47,6 @@ static SpriteFrameInfo* Depart_cur_GetFrameInfo(Sprite* sprite, s32 arg, s32 mod
     Sprite_FrameInfoCallbackSorted(sprite, mode, 0x3C0000);
 }
 
-// Nonmatching
 static void Depart_cur_Load(DepartCur* cur, Sprite* sprite, DepartCurArgs* args) {
     DepartObject*   depart = cur->depart;
     SpriteAnimation anim   = Depart_cur_Anim;
@@ -58,8 +56,8 @@ static void Depart_cur_Load(DepartCur* cur, Sprite* sprite, DepartCurArgs* args)
 
     anim.dataType  = args->dataType;
     anim.animIndex = 3;
-    anim.posX      = depart->unk_04 * 10 + data_ov043_020ccd00[depart->unk_0C].x;
-    anim.posY      = depart->unk_04 * 37 + data_ov043_020ccd00[depart->unk_0C].y;
+    anim.pos.x     = Depart_FloorPositions[depart->unk_0C].x + depart->unk_04 * 10;
+    anim.pos.y     = Depart_FloorPositions[depart->unk_0C].y + depart->unk_04 * 37;
 
     _Sprite_Load(sprite, &anim);
 }
@@ -73,14 +71,13 @@ static s32 Depart_cur_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: Regalloc
 static s32 Depart_cur_Update(TaskPool* pool, Task* task, void* args) {
     DepartCur*    cur    = task->data;
     DepartObject* depart = cur->depart;
 
     if (depart->unk_04 != cur->unk_48) {
-        cur->sprite.posX = depart->unk_04 * 10 + data_ov043_020ccd00[depart->unk_0C].x;
-        cur->sprite.posY = depart->unk_04 * 37 + data_ov043_020ccd00[depart->unk_0C].y;
+        cur->sprite.posX = Depart_FloorPositions[depart->unk_0C].x + depart->unk_04 * 10;
+        cur->sprite.posY = Depart_FloorPositions[depart->unk_0C].y + depart->unk_04 * 37;
         cur->unk_48      = depart->unk_04;
     }
     Sprite_Update(&cur->sprite);

@@ -30,8 +30,7 @@ static const SpriteAnimation Fld_NSymbolUGEffect_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0000,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_NSymbolUGEffect_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -75,8 +74,8 @@ static void Fld_NSymbolUGEffect_Load(Sprite* sprite, s32 dataType, Ov030UGEffect
     pos           = config->pos;
     posY          = pos[1];
     posX          = pos[0];
-    anim.posY     = posY;
-    anim.posX     = posX;
+    anim.pos.y    = posY;
+    anim.pos.x    = posX;
     if (config->mode == 1) {
         anim.unk_20 = 0x2F;
     }

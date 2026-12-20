@@ -26,8 +26,7 @@ static const SpriteAnimation Shop_numFsgU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_numFsgU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -145,23 +144,23 @@ void Shop_numFsgU_Load(Shop_numFsgU* num, Sprite* sprites, Shop_numFsgU_Args* nu
 
     for (i = 0; i < 3; i++) {
         anim.animIndex = digit[i] + 10;
-        anim.posX      = posX[i] + 100;
-        anim.posY      = 171;
+        anim.pos.x     = posX[i] + 100;
+        anim.pos.y     = 171;
         _Sprite_Load(&sprites[i], &anim);
     }
 
     anim.animIndex = 20;
 #ifdef REGION_USA
-    anim.posX = 121;
+    anim.pos.x = 121;
 #else
-    anim.posX = 118;
+    anim.pos.x = 118;
 #endif
-    anim.posY = 171;
+    anim.pos.y = 171;
     _Sprite_Load(&sprites[3], &anim);
 
     anim.animIndex = 21;
-    anim.posX      = 134;
-    anim.posY      = 171;
+    anim.pos.x     = 134;
+    anim.pos.y     = 171;
     _Sprite_Load(&sprites[4], &anim);
 }
 

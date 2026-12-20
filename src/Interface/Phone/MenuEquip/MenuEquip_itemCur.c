@@ -26,12 +26,11 @@ static const SpriteAnimation MenuEquip_itemCur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_itemCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[2],
+    .binIden           = &MenuEquip_BinIdentifiers[2],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -53,12 +52,7 @@ static void MenuEquip_itemCur_Load(Sprite* sprite, MenuEquip_itemCur_Args* args)
 
     anim.dataType  = args->dataType;
     anim.animIndex = 0x23;
-    {
-        const u16* pos = (const u16*)&data_ov043_020c96f0[0];
-
-        anim.posX = pos[0];
-        anim.posY = pos[1];
-    }
+    anim.pos       = MenuEquip_SlotPositions[0];
     _Sprite_Load(sprite, &anim);
 }
 
@@ -79,14 +73,14 @@ static s32 MenuEquip_itemCur_Update(TaskPool* pool, Task* task, void* args) {
     if (owner->dirtyFlags & 1) {
         itemCur->visible = FALSE;
     } else if (owner->cursorListIndex == 0xFFFF) {
-        itemCur->sprite.posX = data_ov043_020c96f0[owner->cursorSlot].x;
-        itemCur->sprite.posY = data_ov043_020c96f0[owner->cursorSlot].y;
+        itemCur->sprite.posX = MenuEquip_SlotPositions[owner->cursorSlot].x;
+        itemCur->sprite.posY = MenuEquip_SlotPositions[owner->cursorSlot].y;
         itemCur->visible     = TRUE;
     } else if (owner->cursorListIndex >= owner->listScroll && owner->cursorListIndex < owner->listScroll + 16) {
         s32 slot = (u16)(owner->cursorListIndex - owner->listScroll) + 10;
 
-        itemCur->sprite.posX = data_ov043_020c96f0[slot].x;
-        itemCur->sprite.posY = data_ov043_020c96f0[slot].y;
+        itemCur->sprite.posX = MenuEquip_SlotPositions[slot].x;
+        itemCur->sprite.posY = MenuEquip_SlotPositions[slot].y;
         itemCur->visible     = TRUE;
     } else {
         itemCur->visible = FALSE;

@@ -26,8 +26,7 @@ static const SpriteAnimation Result_num_Param_sure_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_num_Param_sure_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -59,52 +58,48 @@ static void Result_num_Param_sure_LoadLabels(Result_num_Param_sure* numParam, Re
 
     for (s16 i = 0; i < 3; i++) {
         anim->animIndex = frames[i];
-        anim->posX      = positions[i][0];
-        anim->posY      = positions[i][1];
+        anim->pos.x     = positions[i][0];
+        anim->pos.y     = positions[i][1];
         _Sprite_Load(&sprites[i], anim);
     }
 }
 
-// Nonmatching: register allocation in the second and third digit loops
 static void Result_num_Param_sure_LoadCounts(Result_num_Param_sure* numParam, ResultObject* owner, Sprite* sprites,
                                              SpriteAnimation* anim) {
-    u16 value;
     s16 i;
     u16 espers[4];
     u16 civvies[4];
     u16 aliens[4];
-    s32 posX;
+    u16 esperValue = owner->esperPP;
+    u16 civvyValue = owner->civvyPP;
+    u16 alienValue = owner->alienPP;
 
-    value     = owner->esperPP;
-    espers[0] = value / 1000;
-    value %= 1000;
-    espers[1] = value / 100;
-    value %= 100;
-    espers[2] = value / 10;
-    espers[3] = value % 10;
+    espers[0] = esperValue / 1000;
+    esperValue %= 1000;
+    espers[1] = esperValue / 100;
+    esperValue %= 100;
+    espers[2] = esperValue / 10;
+    espers[3] = esperValue % 10;
 
-    value      = owner->civvyPP;
-    civvies[0] = value / 1000;
-    value %= 1000;
-    civvies[1] = value / 100;
-    value %= 100;
-    civvies[2] = value / 10;
-    civvies[3] = value % 10;
+    civvies[0] = civvyValue / 1000;
+    civvyValue %= 1000;
+    civvies[1] = civvyValue / 100;
+    civvyValue %= 100;
+    civvies[2] = civvyValue / 10;
+    civvies[3] = civvyValue % 10;
 
-    value     = owner->alienPP;
-    aliens[0] = value / 1000;
-    value %= 1000;
-    aliens[1] = value / 100;
-    value %= 100;
-    aliens[2] = value / 10;
-    aliens[3] = value % 10;
+    aliens[0] = alienValue / 1000;
+    alienValue %= 1000;
+    aliens[1] = alienValue / 100;
+    alienValue %= 100;
+    aliens[2] = alienValue / 10;
+    aliens[3] = alienValue % 10;
 
-    for (i = 0, posX = 0xBF; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         anim->animIndex = espers[i] + 0xF;
-        anim->posX      = posX;
-        anim->posY      = 0x46;
+        anim->pos.x     = 0xBF + i * 7;
+        anim->pos.y     = 0x46;
         _Sprite_Load(&sprites[i + 3], anim);
-        posX += 7;
     }
 
     for (i = 0; i < 3; i++) {
@@ -114,12 +109,11 @@ static void Result_num_Param_sure_LoadCounts(Result_num_Param_sure* numParam, Re
         numParam->visible[i + 3] = FALSE;
     }
 
-    for (i = 0, posX = 0xBF; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         anim->animIndex = civvies[i] + 0xF;
-        anim->posX      = posX;
-        anim->posY      = 0x55;
+        anim->pos.x     = 0xBF + i * 7;
+        anim->pos.y     = 0x55;
         _Sprite_Load(&sprites[i + 7], anim);
-        posX += 7;
     }
 
     for (i = 0; i < 3; i++) {
@@ -129,12 +123,11 @@ static void Result_num_Param_sure_LoadCounts(Result_num_Param_sure* numParam, Re
         numParam->visible[i + 7] = FALSE;
     }
 
-    for (i = 0, posX = 0xBF; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         anim->animIndex = aliens[i] + 0xF;
-        anim->posX      = posX;
-        anim->posY      = 0x64;
+        anim->pos.x     = 0xBF + i * 7;
+        anim->pos.y     = 0x64;
         _Sprite_Load(&sprites[i + 11], anim);
-        posX += 7;
     }
 
     for (i = 0; i < 3; i++) {
@@ -175,8 +168,8 @@ static void Result_num_Param_sure_LoadPoints(Result_num_Param_sure* numParam, Re
 
     for (i = 0, posX = 0x8E; i < 5; i++) {
         anim->animIndex = digits[i] + 0x21;
-        anim->posX      = posX;
-        anim->posY      = 0x7B;
+        anim->pos.x     = posX;
+        anim->pos.y     = 0x7B;
         _Sprite_Load(&sprites[i + 15], anim);
         posX += 7;
     }

@@ -7,7 +7,7 @@
 #include "Engine/Resources/PaletteMgr.h"
 #include "common_data.h"
 
-void func_ov030_020b1cd8(void) {
+void FieldVBlank_ResetDisplay(void) {
     Interrupts_Init();
     HBlank_Init();
     GX_Init();
@@ -98,7 +98,7 @@ void func_ov030_020b1cd8(void) {
     OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_SUB]);
 }
 
-void func_ov030_020b1ff0(void) {
+void FieldVBlank_Callback(void) {
     if (SystemStatusFlags.vblank) {
         Display_Commit();
         DMA_Flush();
@@ -112,7 +112,7 @@ void func_ov030_020b1ff0(void) {
     }
 }
 
-void func_ov030_020b20c0(void) {
-    func_ov030_020b1cd8();
-    Interrupts_RegisterVBlankCallback(func_ov030_020b1ff0, 1);
+void FieldVBlank_Register(void) {
+    FieldVBlank_ResetDisplay();
+    Interrupts_RegisterVBlankCallback(FieldVBlank_Callback, 1);
 }

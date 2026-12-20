@@ -30,8 +30,7 @@ static const SpriteAnimation Result_evo_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_evo_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -58,8 +57,8 @@ static void Result_evo_Load(Result_evo* evo, Sprite* sprite, Result_evo_Args* ar
 
     anim.dataType  = args->dataType;
     anim.bits_7_9  = 6;
-    anim.posX      = posX[args->index];
-    anim.posY      = 0xA5;
+    anim.pos.x     = posX[args->index];
+    anim.pos.y     = 0xA5;
     anim.animIndex = 3;
     evo->visible   = TRUE;
 

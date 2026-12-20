@@ -203,13 +203,13 @@ TusinSet_partner_Render kind:function(arm,size=0x40) addr:0x0208b48c local
 TusinSet_partner_Destroy kind:function(arm,size=0x2c) addr:0x0208b4cc local
 TusinSet_partner_RunTask kind:function(arm,size=0x48) addr:0x0208b4f8 local
 TusinSet_partner_CreateTask kind:function(arm,size=0x34) addr:0x0208b540
-TusinSet_item_GetFrameInfo kind:function(arm,size=0xa8) addr:0x0208b574
-TusinSet_item_Load kind:function(arm,size=0xcc) addr:0x0208b61c
-TusinSet_item_Init kind:function(arm,size=0x20) addr:0x0208b6e8
-TusinSet_item_Update kind:function(arm,size=0x14) addr:0x0208b708
-TusinSet_item_Render kind:function(arm,size=0x20) addr:0x0208b71c
-TusinSet_item_Destroy kind:function(arm,size=0x14) addr:0x0208b73c
-TusinSet_item_RunTask kind:function(arm,size=0x48) addr:0x0208b750
+TusinSet_item_GetFrameInfo kind:function(arm,size=0xa8) addr:0x0208b574 local
+TusinSet_item_Load kind:function(arm,size=0xcc) addr:0x0208b61c local
+TusinSet_item_Init kind:function(arm,size=0x20) addr:0x0208b6e8 local
+TusinSet_item_Update kind:function(arm,size=0x14) addr:0x0208b708 local
+TusinSet_item_Render kind:function(arm,size=0x20) addr:0x0208b71c local
+TusinSet_item_Destroy kind:function(arm,size=0x14) addr:0x0208b73c local
+TusinSet_item_RunTask kind:function(arm,size=0x48) addr:0x0208b750 local
 TusinSet_item_CreateTask kind:function(arm,size=0x58) addr:0x0208b798
 TusinSet_item_ReleaseSprite kind:function(arm,size=0x10) addr:0x0208b7f0
 TusinSet_itemCur_GetFrameInfo kind:function(arm,size=0x9c) addr:0x0208b800 local
@@ -519,12 +519,12 @@ FriendList_helpCurU_Render kind:function(arm,size=0x40) addr:0x020973b0 local
 FriendList_helpCurU_Destroy kind:function(arm,size=0x30) addr:0x020973f0 local
 FriendList_helpCurU_RunTask kind:function(arm,size=0x48) addr:0x02097420 local
 FriendList_helpCurU_CreateTask kind:function(arm,size=0x34) addr:0x02097468
-data_ov044_0209749c kind:data(any) addr:0x0209749c
+@2172 kind:data(byte[6]) addr:0x0209749c local
 OvlProc_Tusin kind:data(any) addr:0x020974a4
 Tusin_BinIdentifiers kind:data(any) addr:0x020974b0
-data_ov044_02097528 kind:data(any) addr:0x02097528
-data_ov044_02097550 kind:data(any) addr:0x02097550
-data_ov044_0209758c kind:data(any) addr:0x0209758c
+@1899 kind:data(any) addr:0x02097528 local
+@1752 kind:data(any) addr:0x02097550 local
+@1745 kind:data(byte[78]) addr:0x0209758c local
 Tsk_Tusin_textScr kind:data(any) addr:0x020975dc local
 @1645 kind:data(any) addr:0x020975e8 local
 @1572 kind:data(any) addr:0x020975f8 local
@@ -546,8 +546,8 @@ Tusin_beltU_Anim kind:data(any) addr:0x02097760 local
 OvlProc_TusinSet kind:data(any) addr:0x0209778c local
 TusinSet_SlotPositions kind:data(any) addr:0x02097798
 TusinSet_BinIdentifiers kind:data(any) addr:0x020977d8
-data_ov044_02097860 kind:data(any) addr:0x02097860
-data_ov044_020978ba kind:data(any) addr:0x020978ba
+@2268 kind:data(any) addr:0x02097860 local
+@2124 kind:data(byte[16]) addr:0x020978ba local
 Tsk_TusinSet_textScr kind:data(any) addr:0x020978cc local
 @1645 kind:data(any) addr:0x020978d8 local
 @1569 kind:data(any) addr:0x020978e8 local
@@ -564,9 +564,9 @@ TusinSet_nameD_Anim kind:data(any) addr:0x020979b0 local
 Tsk_TusinSet_partner kind:data(any) addr:0x020979dc local
 @1570 kind:data(any) addr:0x020979e8 local
 TusinSet_partner_Anim kind:data(any) addr:0x020979f8 local
-Tsk_TusinSet_item kind:data(any) addr:0x02097a24
-data_ov044_02097a30 kind:data(any) addr:0x02097a30
-data_ov044_02097a40 kind:data(any) addr:0x02097a40
+Tsk_TusinSet_item kind:data(any) addr:0x02097a24 local
+@1581 kind:data(any) addr:0x02097a30 local
+TusinSet_item_Anim kind:data(any) addr:0x02097a40 local
 Tsk_TusinSet_itemCur kind:data(any) addr:0x02097a6c local
 @1503 kind:data(any) addr:0x02097a78 local
 TusinSet_itemCur_Anim kind:data(any) addr:0x02097a88 local
@@ -702,52 +702,52 @@ data_ov044_02098604 kind:data(any) addr:0x02098604
 data_ov044_02098620 kind:data(any) addr:0x02098620
 data_ov044_0209863c kind:data(any) addr:0x0209863c
 data_ov044_02098658 kind:data(any) addr:0x02098658
-@1566 kind:data(any) addr:0x02098678 local
-@1440 kind:data(any) addr:0x0209868c local
-@1440 kind:data(any) addr:0x0209869c local
+@1651 kind:data(byte[18]) addr:0x02098678 local
+@1525 kind:data(byte[14]) addr:0x0209868c local
+@1525 kind:data(byte[15]) addr:0x0209869c local
 @1440 kind:data(any) addr:0x020986ac local
-@1440 kind:data(any) addr:0x020986bc local
+@1525 kind:data(byte[14]) addr:0x020986bc local
 @1605 kind:data(any) addr:0x020986cc local
 TusinSet_SequenceName kind:data(any) addr:0x020986dc local
-data_ov044_020986e0 kind:data(any) addr:0x020986e0
+@1972 kind:data(byte[15]) addr:0x020986e0 local
 TusinSet_EmptyItem kind:data(any) addr:0x020986f0
-data_ov044_02098700 kind:data(any) addr:0x02098700
-data_ov044_02098714 kind:data(any) addr:0x02098714
-data_ov044_0209872c kind:data(any) addr:0x0209872c
-data_ov044_02098744 kind:data(any) addr:0x02098744
-data_ov044_0209875c kind:data(any) addr:0x0209875c
-data_ov044_02098774 kind:data(any) addr:0x02098774
-data_ov044_02098790 kind:data(any) addr:0x02098790
-data_ov044_020987ac kind:data(any) addr:0x020987ac
-data_ov044_020987c8 kind:data(any) addr:0x020987c8
-data_ov044_020987e4 kind:data(any) addr:0x020987e4
-data_ov044_02098800 kind:data(any) addr:0x02098800
-data_ov044_0209881c kind:data(any) addr:0x0209881c
-data_ov044_02098838 kind:data(any) addr:0x02098838
-data_ov044_02098854 kind:data(any) addr:0x02098854
-data_ov044_02098870 kind:data(any) addr:0x02098870
-data_ov044_0209888c kind:data(any) addr:0x0209888c
-data_ov044_020988ac kind:data(any) addr:0x020988ac
-data_ov044_020988bc kind:data(any) addr:0x020988bc
-data_ov044_020988c8 kind:data(any) addr:0x020988c8
-data_ov044_020988d4 kind:data(any) addr:0x020988d4
-data_ov044_020988e0 kind:data(any) addr:0x020988e0
-@1563 kind:data(any) addr:0x020988f0 local
-@1500 kind:data(any) addr:0x02098908 local
-@1437 kind:data(any) addr:0x0209891c local
-@1437 kind:data(any) addr:0x02098930 local
-@1462 kind:data(any) addr:0x02098944 local
-data_ov044_0209895c kind:data(any) addr:0x0209895c
-@1437 kind:data(any) addr:0x02098970 local
-@1437 kind:data(any) addr:0x02098988 local
-@1481 kind:data(any) addr:0x0209899c local
-@1437 kind:data(any) addr:0x020989b0 local
-@1839 kind:data(any) addr:0x020989c8 local
-@1473 kind:data(any) addr:0x020989e0 local
-@1473 kind:data(any) addr:0x020989f4 local
-@1437 kind:data(any) addr:0x02098a08 local
+@1985 kind:data(byte[19]) addr:0x02098700 local
+@1986 kind:data(byte[21]) addr:0x02098714 local
+@1987 kind:data(byte[21]) addr:0x0209872c local
+@1982 kind:data(byte[21]) addr:0x02098744 local
+@1981 kind:data(byte[22]) addr:0x0209875c local
+@1980 kind:data(byte[25]) addr:0x02098774 local
+@1988 kind:data(byte[25]) addr:0x02098790 local
+@1984 kind:data(byte[26]) addr:0x020987ac local
+@1978 kind:data(byte[27]) addr:0x020987c8 local
+@1979 kind:data(byte[27]) addr:0x020987e4 local
+@1983 kind:data(byte[27]) addr:0x02098800 local
+@1977 kind:data(any) addr:0x0209881c local
+@1973 kind:data(any) addr:0x02098838 local
+@1975 kind:data(any) addr:0x02098854 local
+@1976 kind:data(any) addr:0x02098870 local
+@1974 kind:data(byte[29]) addr:0x0209888c local
+@2635 kind:data(byte[15]) addr:0x020988ac local
+@2839 kind:data(byte[11]) addr:0x020988bc local
+@2840 kind:data(byte[10]) addr:0x020988c8 local
+@2841 kind:data(byte[10]) addr:0x020988d4 local
+@2842 kind:data(byte[14]) addr:0x020988e0 local
+@1646 kind:data(byte[21]) addr:0x020988f0 local
+@1587 kind:data(byte[17]) addr:0x02098908 local
+@1520 kind:data(byte[18]) addr:0x0209891c local
+@1520 kind:data(byte[19]) addr:0x02098930 local
+@1546 kind:data(byte[21]) addr:0x02098944 local
+@1520 kind:data(byte[18]) addr:0x0209895c local
+@1520 kind:data(byte[21]) addr:0x02098970 local
+@1520 kind:data(byte[17]) addr:0x02098988 local
+@1565 kind:data(byte[18]) addr:0x0209899c local
+@1520 kind:data(byte[21]) addr:0x020989b0 local
+@1922 kind:data(byte[22]) addr:0x020989c8 local
+@1560 kind:data(byte[18]) addr:0x020989e0 local
+@1560 kind:data(byte[19]) addr:0x020989f4 local
+@1520 kind:data(byte[19]) addr:0x02098a08 local
 @1437 kind:data(any) addr:0x02098a1c local
-@1437 kind:data(any) addr:0x02098a34 local
+@1520 kind:data(byte[22]) addr:0x02098a34 local
 FriendList_SequenceName kind:data(any) addr:0x02098a4c local
 data_ov044_02098a50 kind:data(any) addr:0x02098a50
 data_ov044_02098a64 kind:data(any) addr:0x02098a64
@@ -773,23 +773,23 @@ FriendList_ShopIds kind:data(any) addr:0x02098c50
 @2391 kind:data(any) addr:0x02098ca4 local
 @2392 kind:data(any) addr:0x02098cb0 local
 @2393 kind:data(any) addr:0x02098cbc local
-@1722 kind:data(any) addr:0x02098ccc local
-@1596 kind:data(any) addr:0x02098ce4 local
+@1804 kind:data(byte[23]) addr:0x02098ccc local
+@1678 kind:data(byte[19]) addr:0x02098ce4 local
 @1492 kind:data(any) addr:0x02098cf8 local
-@1517 kind:data(any) addr:0x02098d0c local
+@1600 kind:data(byte[23]) addr:0x02098d0c local
 @1536 kind:data(any) addr:0x02098d24 local
 @1492 kind:data(any) addr:0x02098d38 local
-@1492 kind:data(any) addr:0x02098d50 local
-@1573 kind:data(any) addr:0x02098d68 local
+@1574 kind:data(byte[23]) addr:0x02098d50 local
+@1655 kind:data(byte[21]) addr:0x02098d68 local
 @1492 kind:data(any) addr:0x02098d80 local
-@1492 kind:data(any) addr:0x02098d94 local
-@1492 kind:data(any) addr:0x02098dac local
-@1492 kind:data(any) addr:0x02098dc4 local
+@1574 kind:data(byte[23]) addr:0x02098d94 local
+@1574 kind:data(byte[22]) addr:0x02098dac local
+@1574 kind:data(byte[23]) addr:0x02098dc4 local
 @1895 kind:data(any) addr:0x02098ddc local
 @1528 kind:data(any) addr:0x02098df4 local
-@1528 kind:data(any) addr:0x02098e08 local
-@1492 kind:data(any) addr:0x02098e20 local
-@1492 kind:data(any) addr:0x02098e38 local
+@1614 kind:data(byte[21]) addr:0x02098e08 local
+@1574 kind:data(byte[21]) addr:0x02098e20 local
+@1574 kind:data(any) addr:0x02098e38 local
 Tusin_State kind:bss addr:0x02098e60
 TusinSet_State kind:bss addr:0x02098e64
 FriendList_State kind:bss addr:0x02098e68

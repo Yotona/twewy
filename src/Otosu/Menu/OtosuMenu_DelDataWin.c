@@ -13,8 +13,7 @@ static const SpriteAnimation OtosuMenu_DelDataWin_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = {.raw = 0x0800},
-    .posX              = 0x0080,
-    .posY              = 0x0060,
+    .pos               = {0x0080, 0x0060},
     .frameInfoCallback = OtosuMenu_DelDataWin_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -49,8 +48,8 @@ static void OtosuMenu_DelDataWin_Load(PrcCtx* ctx, Sprite* sprites) {
         anim.unk_20    = rows[i][2];
         anim.unk_26    = rows[i][3];
         anim.unk_28    = rows[i][4];
-        anim.posX      = rows[i][5] + 0x80;
-        anim.posY      = rows[i][6] + 0x60;
+        anim.pos.x     = rows[i][5] + 0x80;
+        anim.pos.y     = rows[i][6] + 0x60;
         anim.animIndex = rows[i][7];
         if (_Sprite_Load(&sprites[i], &anim) == 0) {
             OS_WaitForever();

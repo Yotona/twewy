@@ -26,8 +26,7 @@ static const SpriteAnimation MenuBadge_helpCurU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_helpCurU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,13 +52,13 @@ static void MenuBadge_helpCurU_Load(Sprite* sprites, MenuBadge_helpCurU_Args* ar
 
     anim.dataType  = args->dataType;
     anim.animIndex = 0x1E;
-    anim.posX      = 7;
-    anim.posY      = 0x60;
+    anim.pos.x     = 7;
+    anim.pos.y     = 0x60;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 0x1F;
-    anim.posX      = 0xF9;
-    anim.posY      = 0x60;
+    anim.pos.x     = 0xF9;
+    anim.pos.y     = 0x60;
     _Sprite_Load(&sprites[1], &anim);
 }
 

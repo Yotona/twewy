@@ -32,8 +32,7 @@ static const SpriteAnimation MenuTop_iconU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_iconU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -63,18 +62,18 @@ static void MenuTop_iconU_Load(MenuTop_iconU* icon, Sprite* sprite, MenuTop_icon
 
     if (args->area < 21) {
         anim.animIndex = args->iconFrame;
-        anim.posX      = MenuTop_AreaMapPos[args->area].x;
-        anim.posY      = MenuTop_AreaMapPos[args->area].y - 2;
+        anim.pos.x     = MenuTop_AreaMapPos[args->area].x;
+        anim.pos.y     = MenuTop_AreaMapPos[args->area].y - 2;
         icon->visible  = TRUE;
     } else if (args->area <= 34) {
         anim.animIndex = args->iconFrame;
-        anim.posX      = MenuTop_AreaMapPos[21].x;
-        anim.posY      = MenuTop_AreaMapPos[21].y - 2;
+        anim.pos.x     = MenuTop_AreaMapPos[21].x;
+        anim.pos.y     = MenuTop_AreaMapPos[21].y - 2;
         icon->visible  = TRUE;
     } else {
         anim.animIndex = args->iconFrame;
-        anim.posX      = MenuTop_AreaMapPos[22].x;
-        anim.posY      = MenuTop_AreaMapPos[22].y - 2;
+        anim.pos.x     = MenuTop_AreaMapPos[22].x;
+        anim.pos.y     = MenuTop_AreaMapPos[22].y - 2;
         icon->visible  = TRUE;
     }
 

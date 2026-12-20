@@ -10,12 +10,20 @@ enum {
     RESTYPE_CHAR_LG = 2,
 };
 
+typedef union BgResourceHeader {
+    u32 raw;    // 0xFFFFFF00: size in bytes, 0x000000F0: format
+    u8  format; // Low byte of `raw`, accessed on its own
+} BgResourceHeader;
+
+/// The graphics resource header followed by its raw or compressed data.
+typedef struct BgResourceData {
+    BgResourceHeader header;
+    u8               payload[];
+} BgResourceData;
+
 typedef struct {
-    /* 0x00 */ union {
-        u32 raw;    // 0xFFFFFF00: size in bytes, 0x000000F0: format
-        u8  format; // Low byte of `raw`, accessed on its own
-    } header;
-    /* 0x04 */ DmaRequest request;
+    /* 0x00 */ BgResourceHeader header;
+    /* 0x04 */ DmaRequest       request;
 } UnkSmallStruct_DispBG;
 
 typedef struct BgResource {

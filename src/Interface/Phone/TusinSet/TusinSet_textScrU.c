@@ -304,7 +304,7 @@ static void TusinSet_textScrU_InitFonts(TusinSet_textScrU* textScrU) {
 
 static void TusinSet_textScrU_DrawCard(TusinSet_textScrU* textScrU) {
     TusinSetObject* tusinSet      = textScrU->tusinSet;
-    Point           positions[22] = {
+    VtxXY           positions[22] = {
         {         133,  3},
         {           8, 15},
         {          96, 15},
@@ -515,7 +515,7 @@ static void TusinSet_textScrU_DrawHelp(TusinSet_textScrU* textScrU) {
 #else
     SysCode text[30];
 #endif
-    Point positions[3] = {
+    VtxXY positions[3] = {
         {24, 11},
         {24, 10},
         {14, 27},

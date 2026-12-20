@@ -43,8 +43,7 @@ static const SpriteAnimation Result_rankU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Result_rankU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -74,8 +73,8 @@ static void Result_rankU_Load(Result_rankU* rankU, Sprite* sprite, Result_rankU_
 
     anim.dataType  = args->dataType;
     anim.animIndex = args->rank + 1;
-    anim.posX      = rankU->posX >> 12;
-    anim.posY      = 0x20;
+    anim.pos.x     = rankU->posX >> 12;
+    anim.pos.y     = 0x20;
 
     _Sprite_Load(sprite, &anim);
     rankU->visible = TRUE;

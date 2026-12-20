@@ -25,8 +25,7 @@ static const SpriteAnimation TusinSet_icon_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_icon_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -52,13 +51,13 @@ static void TusinSet_icon_Load(TusinSet_icon* icon, TusinSet_icon_Args* args) {
 
     anim.dataType  = args->dataType;
     anim.animIndex = 3;
-    anim.posX      = 218;
-    anim.posY      = 12;
+    anim.pos.x     = 218;
+    anim.pos.y     = 12;
     _Sprite_Load(&icon->sprites[0], &anim);
 
     anim.animIndex = 5;
-    anim.posX      = 243;
-    anim.posY      = 12;
+    anim.pos.x     = 243;
+    anim.pos.y     = 12;
     _Sprite_Load(&icon->sprites[1], &anim);
 }
 

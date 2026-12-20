@@ -28,8 +28,7 @@ static const SpriteAnimation TusinSet_item_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_item_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -50,15 +49,11 @@ static SpriteFrameInfo* TusinSet_item_GetFrameInfo(Sprite* sprite, s32 arg, s32 
     Sprite_FrameInfoCallbackSorted(sprite, mode, 0x384000);
 }
 
-// Nonmatching: r2/r3 swap on the slot position table base
 static void TusinSet_item_Load(TusinSet_item* item, Sprite* sprite, TusinSet_item_Args* args) {
     SpriteAnimation anim = TusinSet_item_Anim;
-    const u16*      pos;
 
     anim.dataType = args->dataType;
-    pos           = (const u16*)&TusinSet_SlotPositions[args->slot];
-    anim.posX     = pos[0];
-    anim.posY     = pos[1];
+    anim.pos      = TusinSet_SlotPositions[args->slot];
     anim.bits_7_9 = 6;
     if (args->itemId == 0xFFFF) {
         anim.packIndex = 1;

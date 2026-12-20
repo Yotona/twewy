@@ -1,3 +1,8 @@
+#ifdef REGION_JP
+    #define func_020243d4 func_02024348
+    #define func_0202366c func_020235c4
+#endif
+
 #include "Interface/Phone/Top.h"
 #include "Save/Inventory.h"
 #include "Save/Savefile.h"
@@ -17,7 +22,7 @@ static s32 MenuTop_textScrU_RunTask(TaskPool* pool, Task* task, void* args, s32 
 
 static const TaskHandle Tsk_MenuTop_textScrU = {"Tsk_MenuTop_textScrU", MenuTop_textScrU_RunTask, 0x4DC};
 
-static const Point MenuTop_textScrU_HelpFontPos[3] = {
+static const VtxXY MenuTop_textScrU_HelpFontPos[3] = {
     {24, 11},
     {24, 10},
     {14, 27},
@@ -32,7 +37,7 @@ static void MenuTop_textScrU_InitFonts(MenuTop_textScrU* textScrU) {
 
 static void MenuTop_textScrU_DrawTrendPage(MenuTop_textScrU* textScrU) {
     MenuTopObject* topMenu     = textScrU->topMenu;
-    const Point    fontPos[10] = {
+    const VtxXY    fontPos[10] = {
         {28,  91},
         {28, 116},
         {28, 141},
@@ -45,7 +50,11 @@ static void MenuTop_textScrU_DrawTrendPage(MenuTop_textScrU* textScrU) {
         { 8,   4}
     };
 
+#ifdef REGION_USA
     SysCode text[180];
+#else
+    SysCode text[60];
+#endif
 
     s32  i;
     u16* map      = topMenu->resources[0].screenMap;
@@ -143,7 +152,12 @@ static void MenuTop_textScrU_DrawEmptyPage(MenuTop_textScrU* textScrU) {
 
 static void MenuTop_textScrU_DrawHelpPage(MenuTop_textScrU* textScrU) {
     MenuTopObject* topMenu = textScrU->topMenu;
-    Point          fontPos[3];
+#ifdef REGION_USA
+    SysCode text[180];
+#else
+    SysCode text[30];
+#endif
+    VtxXY fontPos[3];
     fontPos = MenuTop_textScrU_HelpFontPos;
     u16 i;
 
@@ -163,7 +177,6 @@ static void MenuTop_textScrU_DrawHelpPage(MenuTop_textScrU* textScrU) {
     SysFont_DrawCurrentToScreen(&textScrU->fonts[0], map + 2, charData + 2, 0);
     SysCode* fmt = SysFont_GetMsgBuf(&textScrU->fonts[1], SYSMSG_DIVIDED_U32S);
 
-    SysCode text[180];
     SysFont_Format(text, fmt, topMenu->helpPage + 1, 7);
     SysFont_SetHAlign(&textScrU->fonts[1], 2, 220);
     SysFont_DrawToScreen(&textScrU->fonts[1], text, map + 2, charData + 2, 0);

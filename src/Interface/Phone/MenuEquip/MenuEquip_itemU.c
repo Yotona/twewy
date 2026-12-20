@@ -33,12 +33,11 @@ static const SpriteAnimation MenuEquip_itemU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_itemU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[7],
+    .binIden           = &MenuEquip_BinIdentifiers[7],
     .unk_18            = 2,
     .packIndex         = 1,
     .unk_1C            = 1,
@@ -51,18 +50,21 @@ static const SpriteAnimation MenuEquip_itemU_Anim = {
     .animIndex         = 1,
 };
 
-// Nonmatching: copy loop register allocation
 static void MenuEquip_itemU_LoadPackedData(MenuEquip_itemU* itemU, Sprite* sprite, MenuEquip_itemU_Args* args, u16 packIndex) {
     s32   dataType = args->dataType;
     Data* data;
     u8*   charData;
     u8*   palette;
     u8*   dst;
+    s32   blockY;
+    s32   col;
+    s32   row;
+    s32   blockX;
 
-    if (BinMgr_FindById((s32)&data_ov043_020c9758[6]) == NULL) {
-        data = DatMgr_LoadPackEntry(dataType, NULL, 0, &data_ov043_020c9758[6], packIndex, FALSE);
+    if (BinMgr_FindById((s32)&MenuEquip_BinIdentifiers[6]) == NULL) {
+        data = DatMgr_LoadPackEntry(dataType, NULL, 0, &MenuEquip_BinIdentifiers[6], packIndex, FALSE);
     } else {
-        data = DatMgr_LoadPackEntryDirect(dataType, &data_ov043_020c9758[6], packIndex, 0);
+        data = DatMgr_LoadPackEntryDirect(dataType, &MenuEquip_BinIdentifiers[6], packIndex, 0);
     }
 
     charData = (u8*)Data_GetPackEntryData(data, 1) + 4;
@@ -71,13 +73,11 @@ static void MenuEquip_itemU_LoadPackedData(MenuEquip_itemU* itemU, Sprite* sprit
     dst = (u8*)sprite->unk34 + 4;
     MI_CpuCopyU8(palette, sprite->unk3C, 0x20);
 
-    for (s32 blockY = 0; blockY < 4; blockY++) {
-        for (s32 blockX = 0; blockX < 4; blockX++) {
-            for (s32 row = 0; row < 8; row++) {
-                u8* src = charData + blockY * 0x80 + blockX * 4 + row * 0x10;
-
-                for (s32 col = 0; col < 4; col++) {
-                    *dst++ = *src++;
+    for (blockY = 0; blockY < 4; blockY++) {
+        for (blockX = 0; blockX < 4; blockX++) {
+            for (row = 0; row < 8; row++) {
+                for (col = 0; col < 4; col++) {
+                    *dst++ = charData[blockY * 0x80 + blockX * 4 + row * 0x10 + col];
                 }
             }
         }
@@ -94,8 +94,8 @@ static void MenuEquip_itemU_Load(MenuEquip_itemU* itemU, Sprite* sprite, MenuEqu
     SpriteAnimation anim = MenuEquip_itemU_Anim;
 
     anim.dataType  = args->dataType;
-    anim.posX      = 0xEC;
-    anim.posY      = 0x1C;
+    anim.pos.x     = 0xEC;
+    anim.pos.y     = 0x1C;
     anim.packIndex = args->bufferIndex + 1;
     _Sprite_Load(sprite, &anim);
 

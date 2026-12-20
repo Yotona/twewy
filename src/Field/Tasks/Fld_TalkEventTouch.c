@@ -30,8 +30,7 @@ static const SpriteAnimation Fld_TalkEventTouch_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0000,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_TalkEventTouch_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -56,8 +55,8 @@ static void Fld_TalkEventTouch_LoadPart(Sprite* sprite, Ov030TalkParams* params,
     SpriteAnimation anim = Fld_TalkEventTouch_Anim;
 
     anim.dataType = params->dataType;
-    anim.posX     = params->x;
-    anim.posY     = params->y;
+    anim.pos.x    = params->x;
+    anim.pos.y    = params->y;
     if (params->style == 0) {
         if (part == 0 && params->x >= 0x80) {
             anim.animIndex = 0xA;

@@ -31,9 +31,6 @@ typedef struct BattleObsActor {
     /* 0x0B8 */ BattleListNode node;
 } BattleObsActor; // Size: 0xC4
 
-/// The current battle's shared state, allocated by `BtlMgr`.
-extern Battle* gBattle;
-
 /**
  * @brief Spawns a field object at a random point of the main screen's field
  *

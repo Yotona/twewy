@@ -82,7 +82,7 @@ typedef struct {
 } TusinSetObject; // Size: 0x6324 (JP: 0x62DC)
 
 extern const BinIdentifier TusinSet_BinIdentifiers[];
-extern const Point         TusinSet_SlotPositions[16];
+extern const VtxXY         TusinSet_SlotPositions[16];
 extern TusinSetItem        TusinSet_EmptyItem;
 
 // TusinSetData.c

@@ -15,7 +15,7 @@ typedef struct {
     /* 0x0A */ u16              pinId;
     /* 0x0C */ u16              level;
     /* 0x0E */ u16              maxLevel;
-    /* 0x10 */ s16              count;
+    /* 0x10 */ u16              count;
 } MenuBadge_bdgLV_Args;
 
 static SpriteFrameInfo* MenuBadge_bdgLV_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode);
@@ -32,8 +32,7 @@ static const SpriteAnimation MenuBadge_bdgLV_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuBadge_bdgLV_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -51,20 +50,18 @@ static const SpriteAnimation MenuBadge_bdgLV_Anim = {
 };
 
 static const struct BadgeLevelDigits {
-    s16 ones;
-    s16 tens;
-} data_ov043_020c87dc = {1, 1};
+    u16 tens;
+    u16 ones;
+} MenuBadge_bdgLV_InitialDigits = {1, 1};
 
 static SpriteFrameInfo* MenuBadge_bdgLV_GetFrameInfo(Sprite* sprite, s32 arg, s32 mode) {
     Sprite_FrameInfoCallbackSorted(sprite, mode, 0x3B6000);
 }
 
-// Nonmatching
 static void MenuBadge_bdgLV_Load(MenuBadge_bdgLV* bdgLV, Sprite* sprites, MenuBadge_bdgLV_Args* args) {
     SpriteAnimation anim = MenuBadge_bdgLV_Anim;
 
-    s16 ones = data_ov043_020c87dc.ones;
-    s16 tens = data_ov043_020c87dc.tens;
+    struct BadgeLevelDigits digits = MenuBadge_bdgLV_InitialDigits;
 
     anim.dataType = args->dataType;
     anim.bits_7_9 = 6;
@@ -75,26 +72,28 @@ static void MenuBadge_bdgLV_Load(MenuBadge_bdgLV* bdgLV, Sprite* sprites, MenuBa
         bdgLV->visible[1] = FALSE;
         bdgLV->visible[2] = FALSE;
     } else {
-        if (args->level >= args->maxLevel) {
+        u16 level = args->level;
+
+        if (level >= args->maxLevel) {
             bdgLV->visible[0]  = TRUE;
             bdgLV->visible[1]  = TRUE;
             bdgLV->visible[2]  = FALSE;
-            tens               = 0xA;
-            ones               = 0;
+            digits.tens        = 10;
+            digits.ones        = 0;
             bdgLV->onesOffsetX = -5;
-        } else if (args->level < 10) {
+        } else if (level < 10) {
+            digits.tens        = level;
+            digits.ones        = 0;
             bdgLV->visible[0]  = TRUE;
             bdgLV->visible[1]  = TRUE;
             bdgLV->visible[2]  = FALSE;
-            tens               = args->level;
-            ones               = 0;
             bdgLV->onesOffsetX = -5;
         } else {
+            digits.tens        = level / 10;
+            digits.ones        = level % 10;
             bdgLV->visible[0]  = TRUE;
             bdgLV->visible[1]  = TRUE;
             bdgLV->visible[2]  = TRUE;
-            tens               = args->level / 10;
-            ones               = args->level - (tens * 10);
             bdgLV->onesOffsetX = -6;
         }
 
@@ -106,18 +105,18 @@ static void MenuBadge_bdgLV_Load(MenuBadge_bdgLV* bdgLV, Sprite* sprites, MenuBa
     }
 
     anim.animIndex = 11;
-    anim.posX      = MenuBadge_SlotPositions[args->slot].x - 7;
-    anim.posY      = MenuBadge_SlotPositions[args->slot].y + 13;
+    anim.pos.x     = MenuBadge_SlotPositions[args->slot].x - 7;
+    anim.pos.y     = MenuBadge_SlotPositions[args->slot].y + 13;
     _Sprite_Load(&sprites[0], &anim);
 
-    anim.animIndex = tens + 12;
-    anim.posX      = MenuBadge_SlotPositions[args->slot].x + bdgLV->onesOffsetX;
-    anim.posY      = MenuBadge_SlotPositions[args->slot].y + 13;
+    anim.animIndex = digits.tens + 12;
+    anim.pos.x     = MenuBadge_SlotPositions[args->slot].x + bdgLV->onesOffsetX;
+    anim.pos.y     = MenuBadge_SlotPositions[args->slot].y + 13;
     _Sprite_Load(&sprites[1], &anim);
 
-    anim.animIndex = ones + 12;
-    anim.posX      = MenuBadge_SlotPositions[args->slot].x - 2;
-    anim.posY      = MenuBadge_SlotPositions[args->slot].y + 13;
+    anim.animIndex = digits.ones + 12;
+    anim.pos.x     = MenuBadge_SlotPositions[args->slot].x - 2;
+    anim.pos.y     = MenuBadge_SlotPositions[args->slot].y + 13;
     _Sprite_Load(&sprites[2], &anim);
 
     bdgLV->slot = args->slot;

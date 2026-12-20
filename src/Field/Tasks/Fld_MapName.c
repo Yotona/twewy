@@ -38,8 +38,7 @@ static const SpriteAnimation Fld_MapName_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0,
-    .posX              = 0x3c,
-    .posY              = 0xb,
+    .pos               = {0x3c, 0xb},
     .frameInfoCallback = Fld_MapName_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -64,7 +63,7 @@ void Fld_MapName_Load(Sprite* sprite, Fld_MapName_Args* args, s16 width) {
     SpriteAnimation anim = Fld_MapName_Anim;
 
     anim.dataType = args->dataType;
-    anim.posX     = width;
+    anim.pos.x    = width;
     if (args->onMainEngine != 0) {
         anim.bits_0_1 = 0;
     }

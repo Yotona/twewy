@@ -37,8 +37,7 @@ static const SpriteAnimation Shop_numAblU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_numAblU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -161,20 +160,20 @@ void Shop_numAblU_Load(Shop_numAblU* num, Sprite* sprites, Shop_numAblU_Args* nu
 
     for (i = 0; i < 2; i++) {
         anim.animIndex = revealed[i] + 10;
-        anim.posX      = revealedX + (i * SHOP_NUMABLU_DIGIT_SPACING + SHOP_NUMABLU_POS_X);
-        anim.posY      = 183;
+        anim.pos.x     = revealedX + (i * SHOP_NUMABLU_DIGIT_SPACING + SHOP_NUMABLU_POS_X);
+        anim.pos.y     = 183;
         _Sprite_Load(&sprites[i], &anim);
     }
 
     anim.animIndex = 22;
-    anim.posX      = SHOP_NUMABLU_SLASH_X;
-    anim.posY      = 183;
+    anim.pos.x     = SHOP_NUMABLU_SLASH_X;
+    anim.pos.y     = 183;
     _Sprite_Load(&sprites[2], &anim);
 
     for (i = 0; i < 2; i++) {
         anim.animIndex = revealable[i] + 10;
-        anim.posX      = revealableX + ((i + 3) * SHOP_NUMABLU_DIGIT_SPACING + SHOP_NUMABLU_POS_X);
-        anim.posY      = 183;
+        anim.pos.x     = revealableX + ((i + 3) * SHOP_NUMABLU_DIGIT_SPACING + SHOP_NUMABLU_POS_X);
+        anim.pos.y     = 183;
         _Sprite_Load(&sprites[i + 3], &anim);
     }
 }

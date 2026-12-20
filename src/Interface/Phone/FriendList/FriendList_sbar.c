@@ -30,8 +30,7 @@ static const SpriteAnimation FriendList_sbar_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_sbar_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -89,18 +88,18 @@ static void FriendList_sbar_Load(Sprite* sprites, FriendList_sbar_Args* args) {
     anim.dataType = args->dataType;
 
     anim.animIndex = 16;
-    anim.posX      = 248;
-    anim.posY      = 75;
+    anim.pos.x     = 248;
+    anim.pos.y     = 75;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 14;
-    anim.posX      = 248;
-    anim.posY      = 31;
+    anim.pos.x     = 248;
+    anim.pos.y     = 31;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 15;
-    anim.posX      = 248;
-    anim.posY      = 165;
+    anim.pos.x     = 248;
+    anim.pos.y     = 165;
     _Sprite_Load(&sprites[2], &anim);
 }
 

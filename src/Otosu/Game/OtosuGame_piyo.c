@@ -24,8 +24,7 @@ static const SpriteAnimation OtosuGame_piyo_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = OtosuGame_piyo_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,8 +52,8 @@ static void OtosuGame_piyo_Load(OtosuGame_piyo* self, Sprite* sprite, OtuPinSpri
 
     anim.owner    = self;
     anim.dataType = args->dataType;
-    anim.posX     = F2I(self->pos.x - self->origin.x);
-    anim.posY     = F2I(self->pos.y - self->origin.y);
+    anim.pos.x    = F2I(self->pos.x - self->origin.x);
+    anim.pos.y    = F2I(self->pos.y - self->origin.y);
     anim.bits_7_9 = 5;
 
     _Sprite_Load(sprite, &anim);

@@ -8,19 +8,19 @@
 #include "Engine/File/DatMgr.h"
 #include "Engine/IO/Input.h"
 #include "Engine/IO/Str.h"
+#include "Engine/IO/TouchInput.h"
 #include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Text/BgText.h"
 #include "Util/DbgLog.h"
-#include "common_data.h"
 #include "nitro/reg.h"
 #include <nitro/gx.h>
 
 void Mini108_VBlank(void);
 void Mini108_UnregisterVBlank(void);
 void Mini108_RegisterVBlank(void);
-void func_ov000_02082854(Mini108State* state);
+void ProcessOverlay_Mini108(Mini108State* state);
 
-BinIdentifier data_ov000_020831c0 = {0, "Apl_Abe/Grp_Mini108.bin"};
+static const BinIdentifier Mini108_GrpBin = {0, "Apl_Abe/Grp_Mini108.bin"};
 
 typedef struct {
     u32 unk_00;
@@ -28,10 +28,10 @@ typedef struct {
     u32 unk_08;
 } UnkStruct_Mini108_tuple;
 
-const UnkStruct_Mini108_tuple data_ov000_020831a8 = {0, 0x1000, 0};
-const UnkStruct_Mini108_tuple data_ov000_020831b4 = {0, 0, -0x1000};
+static const UnkStruct_Mini108_tuple Mini108_CameraUp     = {0, 0x1000, 0};
+static const UnkStruct_Mini108_tuple Mini108_CameraTarget = {0, 0, -0x1000};
 
-void func_ov000_020830bc() {
+void Mini108_FadeInStage() {
     s32 val1 = g_DisplaySettings.controls[DISPLAY_MAIN].brightness;
 
     if (val1 > 0) {
@@ -69,12 +69,12 @@ void func_ov000_020830bc() {
     }
 }
 
-void func_ov000_020830b8() {
+void Mini108_IdleStage() {
     return;
 }
 
 // Nonmatching: Data references, register allocation, and bitmagic operations that don't match (see below)
-void func_ov000_02082b1c(Mini108State* state) {
+void Mini108_Setup(Mini108State* state) {
     state->unk_00 = 0;
     state->unk_10 = 0;
     Mini108_RegisterVBlank();
@@ -129,7 +129,7 @@ void func_ov000_02082b1c(Mini108State* state) {
     TouchInput_Init();
 
     state->unk_15e50                     = ResourceMgr_ReinitManagers(&state->unk_48D0);
-    state->unk_84C                       = DatMgr_LoadRawData(2, 0, 0, &data_ov000_020831c0);
+    state->unk_84C                       = DatMgr_LoadRawData(2, 0, 0, &Mini108_GrpBin);
     g_PaletteBuffers[DISPLAY_MAIN].bg[0] = 0x1f;
 
     u8* temp_r1 = Data_GetPackEntryData(state->unk_84C, 1);
@@ -175,15 +175,15 @@ void func_ov000_02082b1c(Mini108State* state) {
     s_04.unk_00 = 1;
     BgText_Init(&state->unk_430, &s_04);
     DebugOvlDisp_Init();
-    DebugOvlDisp_Push(func_ov000_020830b8, state, 0);
-    DebugOvlDisp_Push(func_ov000_020830bc, state, 0);
+    DebugOvlDisp_Push(Mini108_IdleStage, state, 0);
+    DebugOvlDisp_Push(Mini108_FadeInStage, state, 0);
     state->unk_0C = 0;
     if ((InputStatus.buttonState.currButtons & INPUT_BUTTON_L) != 0) {
         state->unk_0C = 1;
     }
 }
 
-void func_ov000_02082b18(Mini108State* unk_r0) {
+void Mini108_InitStub(Mini108State* unk_r0) {
     return;
 }
 
@@ -218,7 +218,7 @@ void Mini108_Update(Mini108State* stateptr) {
             data_02066a58 |= 2;
         }
         OverlayTag tag;
-        MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_0_ID, &func_ov000_02082854, NULL, 0);
+        MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_0_ID, &ProcessOverlay_Mini108, NULL, 0);
         return;
     } else if ((stateptr->buttonState.pressedButtons & INPUT_BUTTON_SELECT) != 0) {
         stateptr->unk_00 = 1;
@@ -240,21 +240,21 @@ void Mini108_Update(Mini108State* stateptr) {
     PaletteMgr_Flush(g_PaletteManagers[1], 0);
 }
 
-const char* data_ov000_020831e0 = "Seq_Mini108(void *)";
+static const char* Mini108_SequenceName = "Seq_Mini108(void *)";
 
 void Mini108_Init(Mini108State* stateptr) {
     if (DbgLog_Print("Seq_Mini108(void *) enter") == 1) {
         data_02066a58 |= 2;
     }
     if (stateptr == NULL) {
-        const char* sequence = data_ov000_020831e0;
+        const char* sequence = Mini108_SequenceName;
         stateptr             = Mem_AllocHeapTail(&gDebugHeap, 0x15e54);
         Mem_SetSequence(&gDebugHeap, stateptr, sequence);
         MainOvlDisp_SetCbArg(stateptr);
     }
     MI_CpuFill(0, stateptr, Mem_GetBlockSize(&gDebugHeap, stateptr));
-    func_ov000_02082b1c(stateptr);
-    func_ov000_02082b18(stateptr);
+    Mini108_Setup(stateptr);
+    Mini108_InitStub(stateptr);
     MainOvlDisp_NextProcessStage();
     MainOvlDisp_Run();
 }
@@ -265,7 +265,7 @@ static const OverlayProcess OvlProc_Mini108 = {
     .exit = Mini108_Exit,
 };
 
-void func_ov000_02082854(Mini108State* state) {
+void ProcessOverlay_Mini108(Mini108State* state) {
     s32 stage = MainOvlDisp_GetProcessStage();
     if (stage == PROCESS_STAGE_EXIT) {
         Mini108_Exit(state);
@@ -274,7 +274,7 @@ void func_ov000_02082854(Mini108State* state) {
     }
 }
 
-void func_ov000_020825c0(void) {
+void Mini108_InitHardware(void) {
     Interrupts_Init();
     HBlank_Init();
     GX_Init();
@@ -300,11 +300,11 @@ void func_ov000_020825c0(void) {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     REG_GFX_FIFO_VIEWPORT     = 0xbfff0000;
     REG_GFX_FIFO_SWAP_BUFFERS = 0;
-    G3i_OrthoW(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, 0);
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, TRUE, NULL);
 
     UnkStruct_Mini108_tuple unk_14 = {0, 0, 0};
-    UnkStruct_Mini108_tuple unk_20 = data_ov000_020831a8;
-    UnkStruct_Mini108_tuple unk_2C = data_ov000_020831b4;
+    UnkStruct_Mini108_tuple unk_20 = Mini108_CameraUp;
+    UnkStruct_Mini108_tuple unk_2C = Mini108_CameraTarget;
     G3i_LookAt(&unk_14, &unk_20, &unk_2C, 1, 0);
 
     REG_GFX_FIFO_MATRIX_STORE = 0;
@@ -323,12 +323,12 @@ void func_ov000_020825c0(void) {
 }
 
 void Mini108_RegisterVBlank(void) {
-    func_ov000_020825c0();
+    Mini108_InitHardware();
     Interrupts_RegisterVBlankCallback(Mini108_VBlank, TRUE);
 }
 
 void Mini108_UnregisterVBlank(void) {
-    func_ov000_020825c0();
+    Mini108_InitHardware();
     Interrupts_RegisterVBlankCallback(NULL, TRUE);
 }
 

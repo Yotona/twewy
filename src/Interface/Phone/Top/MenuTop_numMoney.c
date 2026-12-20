@@ -33,8 +33,7 @@ static const SpriteAnimation MenuTop_numMoney_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_numMoney_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -110,14 +109,14 @@ static void MenuTop_numMoney_Load(MenuTop_numMoney* numMoney, Sprite* sprites, M
     }
 
     anim.animIndex = frameBase;
-    anim.posX      = posX[0] + 71;
-    anim.posY      = 183;
+    anim.pos.x     = posX[0] + 71;
+    anim.pos.y     = 183;
     _Sprite_Load(&sprites[0], &anim);
 
     for (i = 0; i < 7; i++) {
         anim.animIndex = digitBase + digits[i];
-        anim.posX      = posX[i + 1] + 71;
-        anim.posY      = 183;
+        anim.pos.x     = posX[i + 1] + 71;
+        anim.pos.y     = 183;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 
@@ -129,13 +128,13 @@ static void MenuTop_numMoney_Load(MenuTop_numMoney* numMoney, Sprite* sprites, M
     }
 
     anim.animIndex = separatorFrame;
-    anim.posX      = posX[8] + 71;
-    anim.posY      = 183;
+    anim.pos.x     = posX[8] + 71;
+    anim.pos.y     = 183;
     _Sprite_Load(&sprites[8], &anim);
 
     anim.animIndex = separatorFrame;
-    anim.posX      = posX[9] + 71;
-    anim.posY      = 183;
+    anim.pos.x     = posX[9] + 71;
+    anim.pos.y     = 183;
     _Sprite_Load(&sprites[9], &anim);
 }
 #else
@@ -189,14 +188,14 @@ static void MenuTop_numMoney_Load(MenuTop_numMoney* numMoney, Sprite* sprites, M
     }
 
     anim.animIndex = frameBase;
-    anim.posX      = 56;
-    anim.posY      = 183;
+    anim.pos.x     = 56;
+    anim.pos.y     = 183;
     _Sprite_Load(&sprites[0], &anim);
 
     for (i = 0; i < 7; i++) {
         anim.animIndex = digitBase + digits[i];
-        anim.posX      = i * 8 + 64;
-        anim.posY      = 183;
+        anim.pos.x     = i * 8 + 64;
+        anim.pos.y     = 183;
         _Sprite_Load(&sprites[i + 1], &anim);
     }
 }

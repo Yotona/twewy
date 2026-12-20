@@ -97,8 +97,7 @@ static const SpriteAnimation Fld_BustShot_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0400,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_BustShot_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -435,8 +434,8 @@ static void Fld_BustShot_LoadSprite(Sprite* sprite, s32 arg1, BustShotEntry cfg,
     anim.unk_1E    = cfg.unk6;
     anim.binIden   = &Fld_BustShot_Packs[cfg.unk0];
     anim.unk_20    = cfg.unkE;
-    anim.posX      = pos.x;
-    anim.posY      = pos.y;
+    anim.pos.x     = pos.x;
+    anim.pos.y     = pos.y;
     anim.animIndex += cfg.unk4;
     anim.owner = owner;
 

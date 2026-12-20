@@ -25,8 +25,7 @@ static const SpriteAnimation TusinSet_nameU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xc00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_nameU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -49,7 +48,7 @@ static SpriteFrameInfo* TusinSet_nameU_GetFrameInfo(Sprite* sprite, s32 arg, s32
 
 static void TusinSet_nameU_Load(TusinSet_nameU* nameU, Sprite* sprites, TusinSet_nameU_Args* args) {
     SpriteAnimation anim         = TusinSet_nameU_Anim;
-    Point           positions[4] = {
+    VtxXY           positions[4] = {
         {  3,  8},
         {  3, 95},
         {131, 95},
@@ -63,23 +62,23 @@ static void TusinSet_nameU_Load(TusinSet_nameU* nameU, Sprite* sprites, TusinSet
     anim.dataType = args->dataType;
 
     anim.animIndex = 1;
-    anim.posX      = positions[0].x;
-    anim.posY      = positions[0].y;
+    anim.pos.x     = positions[0].x;
+    anim.pos.y     = positions[0].y;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 2;
-    anim.posX      = positions[1].x;
-    anim.posY      = positions[1].y;
+    anim.pos.x     = positions[1].x;
+    anim.pos.y     = positions[1].y;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 3;
-    anim.posX      = positions[2].x;
-    anim.posY      = positions[2].y;
+    anim.pos.x     = positions[2].x;
+    anim.pos.y     = positions[2].y;
     _Sprite_Load(&sprites[2], &anim);
 
     anim.animIndex = 6;
-    anim.posX      = positions[3].x;
-    anim.posY      = positions[3].y;
+    anim.pos.x     = positions[3].x;
+    anim.pos.y     = positions[3].y;
     _Sprite_Load(&sprites[3], &anim);
 }
 

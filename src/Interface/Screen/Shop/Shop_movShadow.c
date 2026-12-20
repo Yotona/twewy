@@ -26,8 +26,7 @@ static const SpriteAnimation Shop_movShadow_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_movShadow_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -54,8 +53,8 @@ static void Shop_movShadow_Load(Shop_movShadow* shadow, Sprite* sprite, Shop_mov
 
     anim.dataType      = args->dataType;
     anim.animIndex     = 36;
-    anim.posX          = shop->touchX + 4;
-    anim.posY          = shop->touchY + 6;
+    anim.pos.x         = shop->touchX + 4;
+    anim.pos.y         = shop->touchY + 6;
     anim.unk_02.unk_02 = 1;
 
     data_0206a890.unk_0C = 20;

@@ -24,8 +24,7 @@ static const SpriteAnimation Fld_ScanMoya_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0400,
-    .posX              = 0,
-    .posY              = 0,
+    .pos               = {0, 0},
     .frameInfoCallback = Fld_ScanMoya_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -56,8 +55,8 @@ static void Fld_ScanMoya_Load(Sprite* sprite, FldScanMoyaArgs* args) {
     pos           = args->pos.x;
     x             = pos;
     pos           = args->pos.y;
-    anim.posX     = x;
-    anim.posY     = pos;
+    anim.pos.x    = x;
+    anim.pos.y    = pos;
     _Sprite_Load(sprite, &anim);
 }
 

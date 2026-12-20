@@ -188,11 +188,11 @@ u16 Result_GetSpecialBonusMultiplier(u16 arg0) {
     return arg0 + 10;
 }
 
-// Nonmatching: basePP loaded into r0 instead of r12
 u32 Result_CalcBattlePP(ResultObject* result) {
-    return (result->specialBonusMultiplier *
-            (result->rateBMultiplier * (result->timeMultiplier * (result->battleCountMultiplier * result->basePP)))) /
-           10000;
+    u32 pp = result->basePP;
+    pp =
+        pp * result->battleCountMultiplier * result->timeMultiplier * result->rateBMultiplier * result->specialBonusMultiplier;
+    return pp / 10000;
 }
 
 u16 Result_CalcOverallRank(u16 rankA, u16 rankB) {
@@ -1106,23 +1106,24 @@ void Result_SaveEquippedPins(ResultObject* result) {
     #define SYNC_PENALTY 10
 #endif
 
-// Nonmatching: final badge loop counter register (r1 vs r3)
 void Result_CommitBattle(ResultObject* result) {
-    u8 partner = gSaveData.playerStats.activePartner;
+    u8  partner = gSaveData.playerStats.activePartner;
+    u16 i;
+    u16 j;
 
     Stats_AddExperience(result->battleCount);
     if (Inventory_GetOwnedCount(ITEM_STICKER_BRAND_AWARENESS)) {
         Result_UpdateBrandTrends(result);
-        for (u16 i = 0; i < 21; i++) {
-            for (u16 j = 0; j < 13; j++) {
+        for (i = 0; i < 21; i++) {
+            for (j = 0; j < 13; j++) {
                 gSaveData.brandTrends[i].scores[j]  = result->trendScores[i][j];
                 gSaveData.brandTrends[i].ranking[j] = result->trendRanking[i][j];
             }
         }
     }
 
-    for (u16 i = 0; i < result->dropCount; i++) {
-        for (u16 j = 0; j < result->dropQuantities[i]; j++) {
+    for (i = 0; i < result->dropCount; i++) {
+        for (j = 0; j < result->dropQuantities[i]; j++) {
             if (result->dropIsMastered[i] == 0) {
                 Result_AddStockpilePin(result->dropPinIDs[i]);
             } else {
@@ -1246,7 +1247,7 @@ void Result_CommitBattle(ResultObject* result) {
         }
     }
 
-    for (u16 i = 0; i < 6; i++) {
+    for (i = 0; i < 6; i++) {
         if (result->badges[i].pinID == 227 && gSaveData.unk_312C == gSaveData.unk_3138) {
             if (gSaveData.unk_1AC0 < 0xFFFF - result->battleCount) {
                 gSaveData.unk_1AC0 += result->battleCount;

@@ -26,8 +26,7 @@ static const SpriteAnimation Shop_boardU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02            = 0,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = Shop_boardU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -91,8 +90,8 @@ static void Shop_boardU_Load(Shop_boardU* board, Sprite* sprite, Shop_boardU_Arg
     u32             iconIndex;
 
     anim.dataType = args->dataType;
-    anim.posX     = 17;
-    anim.posY     = 19;
+    anim.pos.x    = 17;
+    anim.pos.y    = 19;
 
     if (args->itemID == 0xFFFF) {
         board->visible = FALSE;

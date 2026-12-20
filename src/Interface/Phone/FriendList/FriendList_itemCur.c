@@ -26,8 +26,7 @@ static const SpriteAnimation FriendList_itemCur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_itemCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -53,8 +52,8 @@ static void FriendList_itemCur_Load(FriendList_itemCur* itemCur, FriendList_item
 
     anim.dataType  = args->dataType;
     anim.animIndex = 18;
-    anim.posX      = 123;
-    anim.posY      = 49;
+    anim.pos.x     = 123;
+    anim.pos.y     = 49;
     _Sprite_Load(&itemCur->sprite, &anim);
 }
 

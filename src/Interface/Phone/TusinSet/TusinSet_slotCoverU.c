@@ -27,8 +27,7 @@ static const SpriteAnimation TusinSet_slotCoverU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xc00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = TusinSet_slotCoverU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -51,7 +50,7 @@ static SpriteFrameInfo* TusinSet_slotCoverU_GetFrameInfo(Sprite* sprite, s32 arg
 
 static void TusinSet_slotCoverU_Load(TusinSet_slotCoverU* slotCoverU, Sprite* sprite, TusinSet_slotCoverU_Args* args) {
     SpriteAnimation anim         = TusinSet_slotCoverU_Anim;
-    Point           positions[6] = {
+    VtxXY           positions[6] = {
         { 61, 165},
         { 95, 165},
         {129, 165},
@@ -64,8 +63,8 @@ static void TusinSet_slotCoverU_Load(TusinSet_slotCoverU* slotCoverU, Sprite* sp
 
     anim.dataType  = args->dataType;
     anim.animIndex = 35;
-    anim.posX      = positions[args->slot].x + 2;
-    anim.posY      = positions[args->slot].y + 2;
+    anim.pos.x     = positions[args->slot].x + 2;
+    anim.pos.y     = positions[args->slot].y + 2;
     _Sprite_Load(sprite, &anim);
 }
 

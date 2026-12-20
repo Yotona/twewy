@@ -25,8 +25,7 @@ static const SpriteAnimation MenuScena_cur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x400,
-    .posX              = 80,
-    .posY              = 80,
+    .pos               = {80, 80},
     .frameInfoCallback = MenuScena_cur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -52,8 +51,8 @@ static void MenuScena_cur_Load(Sprite* sprite, MenuScena_cur_Args* args) {
 
     anim.dataType  = args->dataType;
     anim.animIndex = 11;
-    anim.posX      = MenuScena_ChapterPositions[0].x + 40;
-    anim.posY      = MenuScena_ChapterPositions[0].y + 11;
+    anim.pos.x     = MenuScena_ChapterPositions[0].x + 40;
+    anim.pos.y     = MenuScena_ChapterPositions[0].y + 11;
     _Sprite_Load(sprite, &anim);
 }
 

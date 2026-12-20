@@ -304,7 +304,7 @@ static void Save_textScrU_InitFonts(Save_textScrU* textScrU) {
 
 static void Save_textScrU_DrawCard(Save_textScrU* textScrU) {
     SaveMenuObject* save          = textScrU->save;
-    Point           positions[22] = {
+    VtxXY           positions[22] = {
         {         133,  3},
         {           8, 15},
         {          96, 15},
@@ -513,7 +513,7 @@ static void Save_textScrU_DrawHelp(Save_textScrU* textScrU) {
 #else
     SysCode text[30];
 #endif
-    Point positions[3] = {
+    VtxXY positions[3] = {
         {24, 11},
         {24, 10},
         {14, 27},

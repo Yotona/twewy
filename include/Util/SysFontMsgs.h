@@ -50,6 +50,8 @@
     #define SYSMSG_EQUIPMENU_HELP_TEXT    10956 // "Use this menu to change your characters'"...
     #define SYSMSG_MINGLEMENU_HELP_LABELS 10965 // "MINGLE MODE"..
     #define SYSMSG_MINGLEMENU_HELP_TEXT   10972 // "From this menu you can enter Mingle Mode"...
+    #define SYSMSG_NREPMENU_HELP_LABELS   10979 // "THE NOISE REPORT"..
+    #define SYSMSG_NREPMENU_HELP_TEXT     10984 // "Check the Noise Report for <cC>info on t"...
     #define SYSMSG_FRIENDMENU_HELP_LABELS 10989 // "THE FRIENDS MENU"..
     #define SYSMSG_FRIENDMENU_HELP_TEXT   10992 // "From this menu you can <cC>look over<cE> "...
     #define SYSMSG_SCENAMENU_HELP_LABELS  10995 // "THE CHAPTER SELECTION MENU"..
@@ -61,6 +63,17 @@
     // menu_map.xls
     #define SYSMSG_AREA_NAMES_START  11564 // "Scramble Crossing"..
     #define SYSMSG_AREA_NAME_UNKNOWN 11606 // "? ? ?"
+    // menu_noizeHelp.xls
+    #define SYSMSG_NOISE_DESC_START 11621 // "Powerful legs propel this hop-happy frog"...
+    // menu_noizeName.xls
+    #define SYSMSG_NOISE_NAMES_START 11717 // "Dixiefrog"..
+    // menu_noizeVal.xls
+    #define SYSMSG_NREP_DROP_RATE_FMT 11813 // ".<u32><u32>{020D}"
+    #define SYSMSG_NREP_UNKNOWN       11816 // "? ? ?"
+    #define SYSMSG_NREP_BEST_TIME     11817 // "Best Time"
+    #define SYSMSG_NREP_NUMBER_FMT    11821 // "No. "
+    #define SYSMSG_NREP_LOWEST_LEVEL  11822 // "Lowest Lv."
+    #define SYSMSG_NREP_DEFEATED      11823 // "Defeated"
     // menu_report.xls
     #define SYSMSG_SECRET_REPORT_TEXT_START   11824 // "As is common knowledge, all <cC>Games<cE"...
     #define SYSMSG_SECRET_REPORT_TITLES_START 12000 // "SECRET REPORT 1"..
@@ -257,6 +270,8 @@
     #define SYSMSG_EQUIPMENU_HELP_TEXT           10879 // "　アイテムメニューでは<cC>キャラクターのそう"...
     #define SYSMSG_MINGLEMENU_HELP_LABELS        10888 // "すれ{0266}いメニュー"..
     #define SYSMSG_MINGLEMENU_HELP_TEXT          10895 // "　すれ{0266}いメニューでは{0729}{02BC}の<cC>セッティングや"...
+    #define SYSMSG_NREPMENU_HELP_LABELS          10902 // "ノイズメニュー"..
+    #define SYSMSG_NREPMENU_HELP_TEXT            10907 // "ノイズメニューでは、これまでに{0718}した\n"...
     #define SYSMSG_FRIENDMENU_HELP_LABELS        10912 // "フレンドリストメニュー"..
     #define SYSMSG_FRIENDMENU_HELP_TEXT          10915 // "　フレンドリストでは　これまでにすれ{0266}い{0729}{02BC}で\n"...
     #define SYSMSG_SCENAMENU_HELP_LABELS         10918 // "チャプターセレクトメニュー"..
@@ -265,6 +280,14 @@
     #define SYSMSG_THREAD_NAMES_START            11207 // "Ｍキャップ"..
     #define SYSMSG_AREA_NAMES_START              11487 // "スクランブル{02E6}{02D8}{02A6}"..
     #define SYSMSG_AREA_NAME_UNKNOWN             11529 // "？？？"
+    #define SYSMSG_NOISE_DESC_START              11544 // "ぴょんぴょんと{0437}ねまわるカエル{047E}ノイズ"...
+    #define SYSMSG_NOISE_NAMES_START             11640 // "ディキシーフログ"..
+    #define SYSMSG_NREP_DROP_RATE_FMT            11736 // "．<u32><u32>{020D}"
+    #define SYSMSG_NREP_UNKNOWN                  11739 // "？？？"
+    #define SYSMSG_NREP_BEST_TIME                11740 // "ベストタイム"
+    #define SYSMSG_NREP_NUMBER_FMT               11744 // "Ｎｏ．"
+    #define SYSMSG_NREP_LOWEST_LEVEL             11745 // "{0710}{0465}レベル"
+    #define SYSMSG_NREP_DEFEATED                 11746 // "たおした{0290}"
     #define SYSMSG_SECRET_REPORT_TEXT_START      11747 // "{032B}{0251}の{0729}り、ここ<cC>ＵＧ<cE>にて{0825"...
     #define SYSMSG_SECRET_REPORT_TITLES_START    11923 // "シークレットレポート１"..
     #define SYSMSG_CHAPTER_STAR_CONDITIONS_START 11945 // "<cC>「{05CB}メガネ」<cE>をゲット！\n<c6>（{0259}ちあわ"...

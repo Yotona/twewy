@@ -15,6 +15,12 @@
 #include <nitro/os/os_owner.h>
 #include <nitro/rtc.h>
 
+#ifdef REGION_JP
+    #define func_0203a96c func_0203b2d0
+    #define func_020417e0 func_02042144
+    #define func_02041f14 func_02042878
+#endif
+
 void func_0203a96c(u8* macAddress);
 s32  func_020417e0(RTCDate* date, RTCTime* time);
 s64  func_02041f14(RTCDate* date, RTCTime* time);

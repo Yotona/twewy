@@ -20,7 +20,7 @@
 #include <nitro/reg.h>
 #include <nitro/types.h>
 
-void func_ov029_020833c4(void);
+void SoundTest_RegisterVBlank(void);
 
 const char* soundEffects[1388] = {
     "SE_battle_in",
@@ -1413,9 +1413,9 @@ const char* soundEffects[1388] = {
     "EV_strmse_reserve10",
 };
 
-const char* data_ov029_02083400 = "Seq_SoundTest()";
+static const char* SoundTest_SequenceName = "Seq_SoundTest()";
 
-void func_ov029_020824a0(SoundTestState* state) {
+void SoundTest_InitText(SoundTestState* state) {
     UnkStruct_usedby_02025b68 local_30;
 
     local_30.unk_00 = 1;
@@ -1472,11 +1472,11 @@ void SoundTest_DrawMenu(SoundTestState* state) {
     Text_RenderToScreen(&state->unk_215A0, 0, state->menuCurrentRow * 8 + 0x10, ">");
 }
 
-void func_ov029_02082824(SoundTestState* state) {
+void SoundTest_FreeText(SoundTestState* state) {
     BgText_Free(&state->unk_21594);
 }
 
-void func_ov029_02082838(SoundTestState* state) {
+void SoundTest_Setup(SoundTestState* state) {
     state->adxIdx          = 0;
     state->unk_219B4       = 0;
     state->unk_219B8       = 0;
@@ -1492,12 +1492,12 @@ void func_ov029_02082838(SoundTestState* state) {
     state->adxVolume       = -CriSndMgr_GetAdxIdxVolume(state->adxIdx);
     state->sePitch         = 0;
     state->adxLoopEnabled  = TRUE;
-    func_ov029_020824a0(state);
+    SoundTest_InitText(state);
     SoundTest_DrawMenu(state);
 }
 
-void func_ov029_020828c0(SoundTestState* state) {
-    func_ov029_02082824(state);
+void SoundTest_Teardown(SoundTestState* state) {
+    SoundTest_FreeText(state);
 }
 
 static void SoundTest_AdjustSePitch(s32* pitch) {
@@ -1563,7 +1563,7 @@ void SoundTest_PlaySelectedSoundType(SoundTestState* state) {
 }
 
 // Nonmatching: Unreachable code that exists in binary
-void func_ov029_02082a38(void) {
+void SoundTest_StopAllTracks(void) {
     s32 idx = 0;
 
     /*// Unreachable code left in original? Possibly a side effect of while loop compilation?
@@ -1594,7 +1594,7 @@ void SoundTest_StopSelectedSoundType(SoundTestState* state) {
             return;
         case MENU_ROW_SEQARC:
         case MENU_ROW_SE:
-            func_ov029_02082a38();
+            SoundTest_StopAllTracks();
             return;
         case MENU_ROW_SEIDX:
             SndMgr_StopPlayingSE(state->seIdx);
@@ -1606,7 +1606,7 @@ void SoundTest_StopAllSounds(void) {
     CriSndMgr_Stop(ADX_TITLE);
     CriSndMgr_Stop(ADX_COUNT);
     CriSndMgr_Stop(78);
-    func_ov029_02082a38();
+    SoundTest_StopAllTracks();
 }
 
 BOOL SoundTest_ControlMenu(SoundTestState* state) {
@@ -1679,10 +1679,10 @@ BOOL SoundTest_ControlMenu(SoundTestState* state) {
             CriSndMgr_SetAdxIdxVolume(state->adxIdx, -state->adxVolume);
             break;
         case MENU_ROW_ADXLOOP:
-            if ((SysControl.buttonState.holdButtons & INPUT_BUTTON_RIGHT)) {
+            if (SysControl.buttonState.currButtons & INPUT_BUTTON_RIGHT) {
                 state->adxLoopEnabled = TRUE;
                 CriSndMgr_SetLpFlg(TRUE);
-            } else if ((SysControl.buttonState.holdButtons & INPUT_BUTTON_LEFT)) {
+            } else if (SysControl.buttonState.currButtons & INPUT_BUTTON_LEFT) {
                 state->adxLoopEnabled = FALSE;
                 CriSndMgr_SetLpFlg(FALSE);
             }
@@ -1692,10 +1692,10 @@ BOOL SoundTest_ControlMenu(SoundTestState* state) {
             SndMgr_SetSequenceSoundPitch(state->seIdx, state->sePitch);
             break;
         case MENU_ROW_NOISE:
-            if ((SysControl.buttonState.holdButtons & INPUT_BUTTON_RIGHT)) {
+            if (SysControl.buttonState.currButtons & INPUT_BUTTON_RIGHT) {
                 state->noiseNoWaveLoad = TRUE;
                 SndMgr_SetPriorityLoadFlag(1);
-            } else if ((SysControl.buttonState.holdButtons & INPUT_BUTTON_LEFT)) {
+            } else if (SysControl.buttonState.currButtons & INPUT_BUTTON_LEFT) {
                 state->noiseNoWaveLoad = FALSE;
                 SndMgr_SetPriorityLoadFlag(0);
             }
@@ -1707,24 +1707,24 @@ BOOL SoundTest_ControlMenu(SoundTestState* state) {
     return SndMgr_IsSEPlaying(state->seIdx);
 }
 
-void func_ov029_02082e40(SoundTestState* param) {
-    const char*     name  = data_ov029_02083400;
+void SoundTest_Init(SoundTestState* param) {
+    const char*     name  = SoundTest_SequenceName;
     SoundTestState* state = Mem_AllocHeapTail(&gDebugHeap, sizeof(SoundTestState));
     Mem_SetSequence(&gDebugHeap, state, name);
     MainOvlDisp_SetCbArg(state);
     state->unk_11584 = DatMgr_AllocateSlot();
-    func_ov029_020833c4();
+    SoundTest_RegisterVBlank();
     Display_SetMainLayers(LAYER_NONE);
     state->unk_11580                                    = ResourceMgr_ReinitManagers(&state->unk_00000);
     g_PaletteBuffers[DISPLAY_MAIN].bg[0]                = 0;
     g_PaletteBuffers[DISPLAY_SUB].bg[0]                 = 0;
     g_DisplaySettings.controls[DISPLAY_MAIN].brightness = 0;
     g_DisplaySettings.controls[DISPLAY_SUB].brightness  = 0;
-    func_ov029_02082838(state);
+    SoundTest_Setup(state);
     MainOvlDisp_NextProcessStage();
 }
 
-void func_ov029_02082ee8(SoundTestState* state) {
+void SoundTest_Main(SoundTestState* state) {
     OamMgr_Reset(&g_OamMgr[DISPLAY_MAIN], 0, 0);
     OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0, 0);
     OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_MAIN]);
@@ -1736,32 +1736,120 @@ void func_ov029_02082ee8(SoundTestState* state) {
     PaletteMgr_Flush(g_PaletteManagers[DISPLAY_SUB], NULL);
 }
 
-void func_ov029_02082f68(SoundTestState* state) {
-    func_ov029_020828c0(state);
+void SoundTest_Exit(SoundTestState* state) {
+    SoundTest_Teardown(state);
     ResourceMgr_ReinitManagers(NULL);
     DatMgr_ClearSlot(state->unk_11584);
     Mem_Free(&gDebugHeap, state);
 }
 
 static const OverlayProcess OvlProc_SoundTest = {
-    .init = func_ov029_02082e40,
-    .main = func_ov029_02082ee8,
-    .exit = func_ov029_02082f68,
+    .init = SoundTest_Init,
+    .main = SoundTest_Main,
+    .exit = SoundTest_Exit,
 };
 
-void func_ov029_02082f9c(SoundTestState* state) {
+void ProcessOverlay_SoundTest(SoundTestState* state) {
 
     s32 stage = MainOvlDisp_GetProcessStage();
     if (stage == PROCESS_STAGE_EXIT) {
-        func_ov029_02082f68(state);
+        SoundTest_Exit(state);
         return;
     }
     OvlProc_SoundTest.funcs[stage](state);
 }
 
-/* Nonmatching */
-void func_ov029_02082fdc(void) {
-    /* Not yet implemented */
+// Nonmatching: sub layer store is folded to a constant, plus BG1 register scheduling
+void SoundTest_InitDisplay(void) {
+    Interrupts_Init();
+    HBlank_Init();
+    GX_Init();
+    func_0202b878();
+    DMA_Init(0x100);
+    Display_Init();
+    GX_DisableBankForLCDC();
+    GX_SetBankForLCDC(GX_VRAM_ALL);
+    GX_SetBankForTex(GX_VRAM_AB);
+    GX_SetBankForTexPltt(GX_VRAM_G);
+    GX_SetBankForBG(GX_VRAM_F);
+    GX_SetBankForOBJ(GX_VRAM_E);
+    GX_SetBankForSubOBJ(GX_VRAM_D);
+    GX_SetBankForSubBG(GX_VRAM_C);
+    GX_SetBankForSubOBJExtPltt(GX_VRAM_I);
+    GX_SetBankForSubBGExtPltt(GX_VRAM_H);
+    MI_CpuFill(0, 0x06800000, 0xA4000);
+    MI_CpuFill(0, 0x06000000, 0x80000);
+    MI_CpuFill(0, 0x06200000, 0x20000);
+    MI_CpuFill(0, 0x06400000, 0x40000);
+    MI_CpuFill(0, 0x06600000, 0x20000);
+    MI_CpuFill(0, 0x06800000, 0xA4000);
+    Display_CommitSynced();
+
+    g_DisplaySettings.controls[DISPLAY_MAIN].dispMode  = GX_DISPMODE_GRAPHICS;
+    g_DisplaySettings.controls[DISPLAY_MAIN].bgMode    = GX_BGMODE_0;
+    g_DisplaySettings.controls[DISPLAY_MAIN].dimension = GX2D3D_MODE_3D;
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX2D3D_MODE_3D);
+
+    Display_InitMainBG1(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 16, 0, 0, 0x1000);
+
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[1].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[2].priority = 1;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[3].priority = 1;
+
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[0].mosaic = FALSE;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[1].mosaic = FALSE;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[2].mosaic = FALSE;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].bgSettings[3].mosaic = FALSE;
+
+    g_DisplaySettings.controls[DISPLAY_MAIN].objTileMode = GX_OBJTILEMODE_1D_32K;
+    g_DisplaySettings.controls[DISPLAY_MAIN].objBmpMode  = GX_OBJBMPMODE_1D_128K;
+    g_DisplaySettings.controls[DISPLAY_SUB].objTileMode  = GX_OBJTILEMODE_1D_128K;
+    g_DisplaySettings.controls[DISPLAY_SUB].objBmpMode   = GX_OBJBMPMODE_1D_128K;
+    Display_SetMainLayers(LAYER_BG0 | LAYER_OBJ);
+    data_0206aa78 = 0x300010;
+    data_0206aa7c = 0x400040;
+
+    g_DisplaySettings.controls[DISPLAY_SUB].bgMode = GX_BGMODE_0;
+    GXs_SetGraphicsMode(GX_BGMODE_0);
+
+    Display_InitSubBG0(DISPLAY_BGMODE_TEXT, GX_BG_SIZE_TEXT_256x256, GX_BG_COLORS_16, 0, 1, 0, 0x4);
+
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[0].priority = 3;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[1].priority = 3;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[2].priority = 3;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[3].priority = 3;
+
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[0].mosaic = FALSE;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[1].mosaic = FALSE;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[2].mosaic = FALSE;
+    g_DisplaySettings.engineState[DISPLAY_SUB].bgSettings[3].mosaic = FALSE;
+
+    g_DisplaySettings.controls[DISPLAY_SUB].objTileMode = GX_OBJTILEMODE_1D_128K;
+    g_DisplaySettings.controls[DISPLAY_SUB].objBmpMode  = GX_OBJBMPMODE_1D_128K;
+    g_DisplaySettings.controls[DISPLAY_SUB].layers      = LAYER_BG0 | LAYER_OBJ;
+
+    REG_POWER_CNT &= ~0x8000;
+    OamMgr_Init3DSpritePipeline();
+
+    g_DisplaySettings.engineState[DISPLAY_MAIN].blendMode   = 1;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].blendLayer0 = 1;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].blendLayer1 = 0x3F;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].blendCoeff0 = 10;
+    g_DisplaySettings.engineState[DISPLAY_MAIN].blendCoeff1 = 6;
+
+    OamMgr_InitEngine(0, DISPLAY_MAIN);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_MAIN], 0, 0);
+    DC_PurgeRange(g_OamMgr[DISPLAY_MAIN].oam, 0x400);
+    GX_LoadOam(g_OamMgr[DISPLAY_MAIN].oam, 0, 0x400);
+    OamMgr_InitEngine(0, DISPLAY_SUB);
+    OamMgr_Reset(&g_OamMgr[DISPLAY_SUB], 0, 0);
+    DC_PurgeRange(g_OamMgr[DISPLAY_SUB].oam, 0x400);
+    GXs_LoadOam(g_OamMgr[DISPLAY_SUB].oam, 0, 0x400);
+    OamMgr_InitEngine(0, DISPLAY_EXTENDED);
+    OamMgr_SetAffineCount(&g_OamMgr[DISPLAY_EXTENDED], 0);
+    OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_MAIN]);
+    OamMgr_ResetCommandQueues(&g_OamMgr[DISPLAY_SUB]);
 }
 
 void SoundTest_InterruptCallback(void) {
@@ -1778,7 +1866,7 @@ void SoundTest_InterruptCallback(void) {
     }
 }
 
-void func_ov029_020833c4(void) {
-    func_ov029_02082fdc();
+void SoundTest_RegisterVBlank(void) {
+    SoundTest_InitDisplay();
     Interrupts_RegisterVBlankCallback(SoundTest_InterruptCallback, TRUE);
 }

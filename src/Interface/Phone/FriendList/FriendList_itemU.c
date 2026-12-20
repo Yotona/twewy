@@ -32,8 +32,7 @@ static const SpriteAnimation FriendList_itemU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xc00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_itemU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -96,7 +95,7 @@ static SpriteFrameInfo* FriendList_itemU_GetFrameInfo(Sprite* sprite, s32 arg, s
 
 static void FriendList_itemU_Load(FriendList_itemU* itemU, Sprite* sprite, FriendList_itemU_Args* args) {
     SpriteAnimation anim         = FriendList_itemU_Anim;
-    Point           positions[9] = {
+    VtxXY           positions[9] = {
         { 81, 105},
         {110, 105},
         { 81, 134},
@@ -109,8 +108,8 @@ static void FriendList_itemU_Load(FriendList_itemU* itemU, Sprite* sprite, Frien
     };
 
     anim.dataType  = args->dataType;
-    anim.posX      = positions[args->slot].x;
-    anim.posY      = positions[args->slot].y;
+    anim.pos.x     = positions[args->slot].x;
+    anim.pos.y     = positions[args->slot].y;
     anim.packIndex = args->slot + args->bufferIndex * 9 + 1;
     _Sprite_Load(sprite, &anim);
 

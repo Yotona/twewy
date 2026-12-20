@@ -29,8 +29,7 @@ static const SpriteAnimation MenuTop_mapTipBrdU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_mapTipBrdU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -62,8 +61,8 @@ static void MenuTop_mapTipBrdU_Load(MenuTop_mapTipBrdU* mapTipBrdU, Sprite* spri
     anim.dataType  = args->dataType;
     anim.bits_7_9  = 5;
     anim.animIndex = mapTipBrdU->topBrand + 24;
-    anim.posX      = MenuTop_AreaMapPos[args->area].x;
-    anim.posY      = MenuTop_AreaMapPos[args->area].y;
+    anim.pos.x     = MenuTop_AreaMapPos[args->area].x;
+    anim.pos.y     = MenuTop_AreaMapPos[args->area].y;
     _Sprite_Load(sprite, &anim);
 }
 

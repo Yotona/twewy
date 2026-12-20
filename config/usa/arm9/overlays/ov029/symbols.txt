@@ -1,26 +1,26 @@
-func_ov029_020824a0 kind:function(arm,size=0xa4) addr:0x020824a0
+SoundTest_InitText kind:function(arm,size=0xa4) addr:0x020824a0
 SoundTest_DrawMenu kind:function(arm,size=0x2e0) addr:0x02082544
-func_ov029_02082824 kind:function(arm,size=0x14) addr:0x02082824
-func_ov029_02082838 kind:function(arm,size=0x88) addr:0x02082838
-func_ov029_020828c0 kind:function(arm,size=0xc) addr:0x020828c0
+SoundTest_FreeText kind:function(arm,size=0x14) addr:0x02082824
+SoundTest_Setup kind:function(arm,size=0x88) addr:0x02082838
+SoundTest_Teardown kind:function(arm,size=0xc) addr:0x020828c0
 SoundTest_AdjustSePitch kind:function(arm,size=0x38) addr:0x020828cc
 SoundTest_AdjustCappedValue kind:function(arm,size=0x50) addr:0x02082904
 SoundTest_PlaySelectedSoundType kind:function(arm,size=0xe4) addr:0x02082954
-func_ov029_02082a38 kind:function(arm,size=0x28) addr:0x02082a38
+SoundTest_StopAllTracks kind:function(arm,size=0x28) addr:0x02082a38
 SoundTest_StopSelectedSoundType kind:function(arm,size=0x5c) addr:0x02082a60
 SoundTest_StopAllSounds kind:function(arm,size=0x24) addr:0x02082abc
 SoundTest_ControlMenu kind:function(arm,size=0x360) addr:0x02082ae0
-func_ov029_02082e40 kind:function(arm,size=0xa8) addr:0x02082e40
-func_ov029_02082ee8 kind:function(arm,size=0x80) addr:0x02082ee8
-func_ov029_02082f68 kind:function(arm,size=0x34) addr:0x02082f68
-func_ov029_02082f9c kind:function(arm,size=0x40) addr:0x02082f9c
-func_ov029_02082fdc kind:function(arm,size=0x318) addr:0x02082fdc
+SoundTest_Init kind:function(arm,size=0xa8) addr:0x02082e40
+SoundTest_Main kind:function(arm,size=0x80) addr:0x02082ee8
+SoundTest_Exit kind:function(arm,size=0x34) addr:0x02082f68
+ProcessOverlay_SoundTest kind:function(arm,size=0x40) addr:0x02082f9c
+SoundTest_InitDisplay kind:function(arm,size=0x318) addr:0x02082fdc
 SoundTest_InterruptCallback kind:function(arm,size=0xd0) addr:0x020832f4
-func_ov029_020833c4 kind:function(arm,size=0x1c) addr:0x020833c4
+SoundTest_RegisterVBlank kind:function(arm,size=0x1c) addr:0x020833c4
 
 OvlProc_SoundTest kind:data(any) addr:0x020833e0
 
-data_ov029_02083400 kind:data(any) addr:0x02083400
+SoundTest_SequenceName kind:data(any) addr:0x02083400 local
 soundEffects kind:data(any) addr:0x02083404
 @2649 kind:data(byte[6]) addr:0x020849b4 local
 @2650 kind:data(byte[6]) addr:0x020849bc local

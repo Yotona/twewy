@@ -12,7 +12,7 @@
 #include "Field/Tasks/Fld_Player.h"
 #include "Field/Tasks/Fld_ScanArea.h"
 #include "Save/Savefile.h"
-extern s8*  func_ov030_020b0534(s16 area);
+extern s8*  FieldSelect_GetAreaName(s16 area);
 extern void func_02011e94(void* dst, s32 arg1, s32 arg2, void* src);
 
 void FieldScan_MarkSeen(s32 id) {
@@ -157,7 +157,7 @@ void FieldDebug_DrawAreaName(void) {
 
     if (field->taskId_DebugText != -1) {
         void* data = EasyTask_GetTaskById(&field->taskPool, field->taskId_DebugText)->data;
-        char* src  = func_ov030_020b0534(gSaveData.fieldArea);
+        char* src  = FieldSelect_GetAreaName(gSaveData.fieldArea);
 
         s32 i;
         for (i = 0; i < 5; i++) {

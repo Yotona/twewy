@@ -27,8 +27,7 @@ static const SpriteAnimation MenuScena_helpCur_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x0,
-    .posX              = 80,
-    .posY              = 80,
+    .pos               = {80, 80},
     .frameInfoCallback = MenuScena_helpCur_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -59,18 +58,18 @@ static void MenuScena_helpCur_Load(MenuScena_helpCur* helpCur, Sprite* sprites, 
     }
 
     anim.animIndex = 1;
-    anim.posX      = 0x30;
-    anim.posY      = 0x58;
+    anim.pos.x     = 0x30;
+    anim.pos.y     = 0x58;
     _Sprite_Load(&sprites[0], &anim);
 
     anim.animIndex = 3;
-    anim.posX      = 0xD0;
-    anim.posY      = 0x58;
+    anim.pos.x     = 0xD0;
+    anim.pos.y     = 0x58;
     _Sprite_Load(&sprites[1], &anim);
 
     anim.animIndex = 5;
-    anim.posX      = 0x80;
-    anim.posY      = 0x7D;
+    anim.pos.x     = 0x80;
+    anim.pos.y     = 0x7D;
     _Sprite_Load(&sprites[2], &anim);
 
     if (Inventory_IsHelpSeen(5) == 0) {

@@ -44,11 +44,11 @@ static s32 Fld_TalkEventCursor_Load(Sprite* sprite, Fld_TalkEventCursor_Args* ar
     Unk_Bitfield    attr;
 
     anim.dataType = args->dataType;
-    anim.posX     = args->posX;
-    anim.posY     = args->posY;
+    anim.pos.x    = args->posX;
+    anim.pos.y    = args->posY;
     anim.animIndex += index;
     if (index == 0 && args->posX < 0x80) {
-        anim.posX -= 0x11;
+        anim.pos.x -= 0x11;
         attr = anim.unk_02;
         attr.unk_05 |= 0x8;
         anim.unk_02 = attr;

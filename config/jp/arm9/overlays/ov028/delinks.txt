@@ -5,7 +5,64 @@
     .bss        start:0x020ed8a0 end:0x020edbc0 kind:bss align:32
 
 src/Interface/Phone/NoiseReport.c:
-    .text       start:0x020e7800 end:0x020ed0e8
-    .rodata     start:0x020ed0e8 end:0x020ed750
-    .data       start:0x020ed760 end:0x020ed8a0
-    .bss        start:0x020ed8a0 end:0x020edbc0
+    .text       start:0x020e7800 end:0x020e83cc
+    .rodata     start:0x020ed0e8 end:0x020ed288
+    .data       start:0x020ed760 end:0x020ed764
+    .bss        start:0x020ed8a0 end:0x020ed8a4
+
+src/Interface/Phone/NoiseReportData.c:
+    complete
+    .text       start:0x020e83cc end:0x020e8788
+    .rodata     start:0x020ed288 end:0x020ed2b4
+    .bss        start:0x020ed8a4 end:0x020edbc0
+
+src/Interface/Phone/NoiseReportSeq.c:
+    .text       start:0x020e8788 end:0x020e9068
+    .rodata     start:0x020ed2b4 end:0x020ed2c0
+    .data       start:0x020ed764 end:0x020ed774
+
+src/Interface/Phone/NoiseReport/NrepBG.c:
+    complete
+    .text       start:0x020e9068 end:0x020e9258
+    .rodata     start:0x020ed2c0 end:0x020ed384
+    .data       start:0x020ed774 end:0x020ed79c
+
+src/Interface/Phone/NoiseReport/NrepFont.c:
+    .text       start:0x020e9258 end:0x020e9c98
+    .rodata     start:0x020ed384 end:0x020ed3c8
+    .data       start:0x020ed79c end:0x020ed7a8
+
+src/Interface/Phone/NoiseReport/NrepFontPage.c:
+    complete
+    .text       start:0x020e9c98 end:0x020ea6f4
+    .rodata     start:0x020ed3c8 end:0x020ed57c
+    .data       start:0x020ed7a8 end:0x020ed7c8
+
+src/Interface/Phone/NoiseReport/NrepIcon.c:
+    complete
+    .text       start:0x020ea6f4 end:0x020eab7c
+    .rodata     start:0x020ed57c end:0x020ed5d8
+    .data       start:0x020ed7c8 end:0x020ed7f4
+
+src/Interface/Phone/NoiseReport/NrepInterD.c:
+    .text       start:0x020eab7c end:0x020ebb40
+    .rodata     start:0x020ed5d8 end:0x020ed694
+    .data       start:0x020ed7f4 end:0x020ed820
+
+src/Interface/Phone/NoiseReport/NrepInterU.c:
+    complete
+    .text       start:0x020ebb40 end:0x020ebdbc
+    .rodata     start:0x020ed694 end:0x020ed720
+    .data       start:0x020ed820 end:0x020ed84c
+
+src/Interface/Phone/NoiseReport/NrepPreview.c:
+    complete
+    .text       start:0x020ebdbc end:0x020ec888
+    .rodata     start:0x020ed720 end:0x020ed73c
+    .data       start:0x020ed84c end:0x020ed874
+
+src/Interface/Phone/NoiseReport/NrepSeal.c:
+    complete
+    .text       start:0x020ec888 end:0x020ed0e8
+    .rodata     start:0x020ed73c end:0x020ed750
+    .data       start:0x020ed874 end:0x020ed8a0

@@ -17,7 +17,7 @@ s32 DepartTextScr_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
 static const TaskHandle Tsk_Depart_textScr = {"Tsk_Depart_textScr", DepartTextScr_RunTask, sizeof(DepartTextScr)};
 
-void func_ov043_020beb44(DepartTextScr* textScr) {
+void Depart_textScr_InitFonts(DepartTextScr* textScr) {
     s32 i;
     for (i = 0; i < 5; i++) {
         SysFont_Init(&textScr->unk_004[i]);
@@ -30,8 +30,34 @@ void func_ov043_020beb44(DepartTextScr* textScr) {
     }
 }
 
-void func_ov043_020bebc0(DepartTextScr* textScr) {
-    // Not yet implemented
+void Depart_textScr_DrawFloors(DepartTextScr* textScr) {
+    DepartObject* depart = textScr->depart;
+    u16           i;
+
+    u16* map      = depart->resources[6].screenMap;
+    u16* charData = depart->resources[6].charData;
+
+    if ((map == NULL) || (charData == NULL)) {
+        OS_WaitForever();
+    }
+
+    for (i = 0; i < 5; i++) {
+        if (depart->floors[i].shopId != 0xFFFF) {
+            s16 y = i * 37 + Depart_FloorPositions[depart->unk_0C].y;
+            s16 x = i * 10 + Depart_FloorPositions[depart->unk_0C].x;
+
+            SysFont_SetPos(&textScr->unk_004[i], x - 35, y - 11);
+            SysFont_SetPos(&textScr->unk_270[i], x - 35, y + 3);
+            SysFont_SetSpacing(&textScr->unk_004[i], TRUE, 0);
+            SysFont_SetSpacing(&textScr->unk_270[i], TRUE, 0);
+            SysFont_SetMsg(&textScr->unk_004[i], depart->floors[i].shopId + SYSMSG_SHOP_GENRES_START);
+            SysFont_SetMsg(&textScr->unk_270[i], depart->floors[i].shopId + SYSMSG_SHOP_NAMES_START);
+            SysFont_SetHAlign(&textScr->unk_004[i], 0, 106);
+            SysFont_SetHAlign(&textScr->unk_270[i], 0, 106);
+            SysFont_DrawCurrentToScreen(&textScr->unk_004[i], map + 2, charData + 2, 0);
+            SysFont_DrawCurrentToScreen(&textScr->unk_270[i], map + 2, charData + 2, 0);
+        }
+    }
 }
 
 s32 DepartTextScr_Init(TaskPool* pool, Task* task, void* args) {
@@ -39,8 +65,8 @@ s32 DepartTextScr_Init(TaskPool* pool, Task* task, void* args) {
     DepartTextScrArgs* textScrArgs = args;
 
     textScr->depart = textScrArgs->depart;
-    func_ov043_020beb44(textScr);
-    func_ov043_020bebc0(textScr);
+    Depart_textScr_InitFonts(textScr);
+    Depart_textScr_DrawFloors(textScr);
     return 1;
 }
 

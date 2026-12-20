@@ -4,7 +4,7 @@ typedef struct {
     /* 0x00 */ Sprite         sprite;
     /* 0x40 */ BOOL           visible;
     /* 0x44 */ MenuTopObject* topMenu;
-    /* 0x48 */ Point          unk_48;
+    /* 0x48 */ VtxXY          unk_48;
     /* 0x4C */ BOOL           onMap;
 } MenuTop_nekuU; // Size: 0x50
 
@@ -27,8 +27,7 @@ static const SpriteAnimation MenuTop_nekuU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_nekuU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -57,14 +56,14 @@ static void MenuTop_nekuU_Load(MenuTop_nekuU* nekuU, Sprite* sprite, MenuTop_nek
 
     if (topMenu->currentArea < 21) {
         anim.animIndex = 13;
-        anim.posX      = MenuTop_AreaMapPos[topMenu->currentArea].x;
-        anim.posY      = MenuTop_AreaMapPos[topMenu->currentArea].y - 2;
+        anim.pos.x     = MenuTop_AreaMapPos[topMenu->currentArea].x;
+        anim.pos.y     = MenuTop_AreaMapPos[topMenu->currentArea].y - 2;
         nekuU->visible = TRUE;
         nekuU->onMap   = TRUE;
     } else {
         anim.animIndex = 13;
-        anim.posX      = 0;
-        anim.posY      = 0;
+        anim.pos.x     = 0;
+        anim.pos.y     = 0;
         nekuU->visible = FALSE;
         nekuU->onMap   = FALSE;
     }

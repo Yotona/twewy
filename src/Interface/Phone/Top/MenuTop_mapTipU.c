@@ -1,3 +1,7 @@
+#ifdef REGION_JP
+    #define func_0202366c func_020235c4
+#endif
+
 #include "Interface/Phone/Top.h"
 #include "Save/Inventory.h"
 
@@ -31,8 +35,7 @@ static const SpriteAnimation MenuTop_mapTipU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuTop_mapTipU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -67,8 +70,8 @@ static void MenuTop_mapTipU_Load(MenuTop_mapTipU* mapTipU, Sprite* sprite, MenuT
     mapTipU->unk_4E   = 0;
 
     anim.animIndex = mapTipU->area + 1;
-    anim.posX      = MenuTop_AreaMapPos[mapTipU->area].x;
-    anim.posY      = MenuTop_AreaMapPos[mapTipU->area].y;
+    anim.pos.x     = MenuTop_AreaMapPos[mapTipU->area].x;
+    anim.pos.y     = MenuTop_AreaMapPos[mapTipU->area].y;
     _Sprite_Load(sprite, &anim);
 
     if (mapTipU->area == 21) {

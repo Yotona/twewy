@@ -1,20 +1,20 @@
-func_ov041_020824a0 kind:function(arm,size=0x160) addr:0x020824a0
-func_ov041_02082600 kind:function(arm,size=0x130) addr:0x02082600
-func_ov041_02082730 kind:function(arm,size=0x88) addr:0x02082730
-func_ov041_020827b8 kind:function(arm,size=0x14) addr:0x020827b8
-func_ov041_020827cc kind:function(arm,size=0x124) addr:0x020827cc
-func_ov041_020828f0 kind:function(arm,size=0x1c) addr:0x020828f0
+STSample_FilterScanResults kind:function(arm,size=0x160) addr:0x020824a0
+STSample_ReceivePacket kind:function(arm,size=0x130) addr:0x02082600
+STSample_InitText kind:function(arm,size=0x88) addr:0x02082730
+STSample_FreeText kind:function(arm,size=0x14) addr:0x020827b8
+STSample_Setup kind:function(arm,size=0x124) addr:0x020827cc
+STSample_Teardown kind:function(arm,size=0x1c) addr:0x020828f0
 STSample_ControlMenu kind:function(arm,size=0x150) addr:0x0208290c
-func_ov041_02082a5c kind:function(arm,size=0xac) addr:0x02082a5c
-func_ov041_02082b08 kind:function(arm,size=0x80) addr:0x02082b08
-func_ov041_02082b88 kind:function(arm,size=0x3c) addr:0x02082b88
-func_ov041_02082bc4 kind:function(arm,size=0x40) addr:0x02082bc4
-func_ov041_02082c04 kind:function(arm,size=0x318) addr:0x02082c04
+STSample_Init kind:function(arm,size=0xac) addr:0x02082a5c
+STSample_Main kind:function(arm,size=0x80) addr:0x02082b08
+STSample_Exit kind:function(arm,size=0x3c) addr:0x02082b88
+ProcessOverlay_STSample kind:function(arm,size=0x40) addr:0x02082bc4
+STSample_InitDisplay kind:function(arm,size=0x318) addr:0x02082c04
 STSample_InterruptCallback kind:function(arm,size=0xd4) addr:0x02082f1c
-func_ov041_02082ff0 kind:function(arm,size=0x1c) addr:0x02082ff0
+STSample_RegisterVBlank kind:function(arm,size=0x1c) addr:0x02082ff0
 
 OvlProc_STSample kind:data(any) addr:0x0208300c
-data_ov041_02083020 kind:data(any) addr:0x02083020
-@1 kind:data(any) addr:0x02083024
-@23 kind:data(any) addr:0x02083034
-@93 kind:data(any) addr:0x02083048
+STSample_SequenceName kind:data(any) addr:0x02083020 local
+@1244 kind:data(byte[15]) addr:0x02083024 local
+@1470 kind:data(byte[19]) addr:0x02083034 local
+@1493 kind:data(byte[11]) addr:0x02083048 local

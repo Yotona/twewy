@@ -268,7 +268,7 @@ void Savefile_ResetAllGameplay(MainData* arg0) {
 
     func_0202255c(arg0->threadFlags);
     func_0202258c(&arg0->battleTouchSlots);
-    func_020225c4(&arg0->unk_1FCA);
+    func_020225c4(arg0->noiseRecords);
     func_020225ec(arg0->bestDefeatTimes);
     Savefile_ResetSecretReports(arg0->secretReports);
 
@@ -1027,7 +1027,7 @@ u16 Inventory_GetNoiseReportCount(void) {
 
     u32 var_r0 = 0;
     for (u16 i = 0; i < 96; i++) {
-        if (mainData->unk_1FCC[i].unk_0 > 0) {
+        if (mainData->noiseRecords[i].unk_2 > 0) {
             var_r0 = (u16)(var_r0 + 1);
         }
     }

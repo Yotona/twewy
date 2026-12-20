@@ -56,8 +56,7 @@ static const SpriteAnimation Fld_MapJumpName_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xc00,
-    .posX              = 0x0,
-    .posY              = 0x0,
+    .pos               = {0x0, 0x0},
     .frameInfoCallback = Fld_MapJumpName_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -133,8 +132,8 @@ void Fld_MapJumpName_Load(Sprite* sprite, Fld_MapJumpName* data) {
 
     anim.dataType = (u16)data->args.dataType;
     dx            = data->x - data->args.origin->x;
-    anim.posX     = Fld_MapJumpName_GetOffsetX(data->args.code) + ((dx * 0x10) >> 0x10);
-    anim.posY     = (data->y - data->args.origin->y) >> 12;
+    anim.pos.x    = Fld_MapJumpName_GetOffsetX(data->args.code) + ((dx * 0x10) >> 0x10);
+    anim.pos.y    = (data->y - data->args.origin->y) >> 12;
     _Sprite_Load(sprite, &anim);
 }
 

@@ -84,7 +84,7 @@ static const BtlActSpAttackTable BtlActSp00_MainAttacks = {
 static const BtlActSpFeatures BtlActSp00_Features = {
     {{&Tsk_BtlFeat00, &Tsk_BtlFeat01, &Tsk_BtlFeat02},
      {&Tsk_BtlFeat10, &Tsk_BtlFeat11, &Tsk_BtlFeat12},
-     {&Tsk_BtlFeat20, &Tsk_BtlFeat21, &Tsk_BtlFeat22}}
+     {&Tsk_BtlFeat20, &Tsk_BtlFeat21, &Tsk_BtlFeat22.handle}}
 };
 
 static void BtlActSp00_ClearUnused(void) {

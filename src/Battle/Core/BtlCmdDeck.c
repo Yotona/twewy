@@ -1,7 +1,5 @@
 #include "Battle/Core/BtlCmdDeck.h"
-#include "Battle/Core/BtlAttackInfo.h"
-#include "Battle/Core/BtlBgScript.h"
-#include "Battle/Core/BtlObsMgr.h"
+#include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlSprite.h"
 #include "Battle/Partner/Beat.h"
 #include "Battle/Partner/Joshua.h"
@@ -14,7 +12,6 @@
 #include "Save/Inventory/Items.h"
 #include "Save/Savefile.h"
 #include "Save/Stats.h"
-#include "SpriteMgr.h"
 
 #include <nitro/fx.h>
 #include <nitro/math.h>
@@ -77,7 +74,7 @@ void BtlCmdDeck_Refill(void) {
 
     switch (deck->partner) {
         case PARTNER_JOSHUA:
-            deck->remaining = func_ov005_020e74fc(&deck->cards[0], deck->capacity, deck->partnerData);
+            deck->remaining = BtlPlayer02_BuildDeck(&deck->cards[0], deck->capacity, deck->partnerData);
             break;
         case PARTNER_SHIKI:
         case PARTNER_BEAT:
@@ -93,7 +90,7 @@ u16 BtlCmdDeck_DealCard(void) {
     u16            card;
 
     if (deck->partner == PARTNER_BEAT) {
-        return func_ov006_020e7538(deck->partnerData);
+        return BtlPlayer03_DrawNextCard(deck->partnerData);
     }
     if (deck->remaining == 0) {
         BtlCmdDeck_Refill();
@@ -120,7 +117,7 @@ void BtlCmdDeck_RenderCard(BattleSprite* sprite, s32 card, BOOL flipped, s32 x, 
             break;
         }
         case PARTNER_BEAT:
-            func_ov006_020e73b8(sprite, card, flipped, x, y, width);
+            BtlPlayer03_DrawCard(sprite, card, flipped, x, y, width);
             break;
     }
 }
@@ -133,10 +130,10 @@ void BtlCmdDeck_UseCard(s32 card, s32 x, s32 y, s32 width) {
 
         switch (deck->partner) {
             case PARTNER_BEAT:
-                func_ov006_020ea6c0(card, position, y);
+                BtlCard_Suit_PlayCard(card, position, y, width);
                 break;
             case PARTNER_JOSHUA:
-                func_ov005_020eb29c(card, position, y);
+                BtlCmd_Num_CreateTask(card, position, y);
                 break;
             case PARTNER_SHIKI:
             default:
@@ -265,10 +262,10 @@ void BtlCmdDeck_DealBoard(BOOL redeal) {
 
     switch (deck->partner) {
         case PARTNER_JOSHUA:
-            func_ov005_020e740c(deck->partnerData, redeal);
+            BtlPlayer02_DealCards(deck->partnerData, redeal);
             break;
         case PARTNER_BEAT:
-            func_ov006_020e74b0(deck->partnerData, redeal);
+            BtlPlayer03_ResetComboDelay(deck->partnerData, redeal);
             break;
         default:
         case PARTNER_SHIKI:

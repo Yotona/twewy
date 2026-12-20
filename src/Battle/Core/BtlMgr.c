@@ -13,6 +13,8 @@
 #include "Battle/Core/BtlStage.h"
 #include "Battle/Core/BtlTouch.h"
 #include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Partner/Beat.h"
+#include "Battle/Partner/Joshua.h"
 #include "Battle/Partner/Last.h"
 #include "Battle/Partner/None.h"
 #include "Battle/Psych/BtlAbility.h"
@@ -70,10 +72,6 @@
 
 extern const TaskHandle Tsk_BtlPlayer01;
 extern const TaskHandle Tsk_BtlCard_Esp;
-extern const TaskHandle data_ov004_020f0120;
-extern const TaskHandle data_ov005_020f0394;
-extern const TaskHandle data_ov005_020f07a0;
-extern const TaskHandle data_ov005_020f0a94;
 extern const TaskHandle Tsk_BtlPlayer00;
 extern const TaskHandle Tsk_BtlPsyAbsorb;
 extern const TaskHandle data_ov003_020d4f74;
@@ -936,14 +934,14 @@ static void BtlMgr_StartBattle(u16 encounterId, s32 isContinuation) {
             break;
 
         case PARTNER_JOSHUA:
-            EasyTask_CreateTask(&gBattle->subPool, &data_ov004_020f0120, NULL, 0, NULL, NULL);
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov005_020f0394, NULL, 0, NULL, NULL);
+            EasyTask_CreateTask(&gBattle->subPool, &Tsk_BtlPlayer02, NULL, 0, NULL, NULL);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlCard_Num, NULL, 0, NULL, NULL);
             EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlAura, NULL, 0, NULL, NULL);
             break;
 
         case PARTNER_BEAT:
-            EasyTask_CreateTask(&gBattle->subPool, &data_ov005_020f07a0, NULL, 0, NULL, NULL);
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov005_020f0a94, NULL, 0, NULL, NULL);
+            EasyTask_CreateTask(&gBattle->subPool, &Tsk_BtlPlayer03, NULL, 0, NULL, NULL);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlCard_Suit, NULL, 0, NULL, NULL);
             EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlAura, NULL, 0, NULL, NULL);
             break;
 
@@ -2042,7 +2040,7 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
             CriSndMgr_Stop(gSaveData.unk_313C);
 
             if (isTrueEnd) {
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, func_ov027_020e860c, NULL, 0);
+                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, 0);
                 return;
             }
 
@@ -2079,7 +2077,7 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
             BtlMgr_CalcBonuses();
             BtlMgr_RecordClearTime(work->encounterId);
             for (i = 0; i < 96; i++) {
-                gSaveData.unk_1FCC[i] = gSaveData.unk_326A[i];
+                gSaveData.noiseRecords[i] = gSaveData.unk_326A[i];
             }
             CriSndMgr_Stop(gSaveData.unk_313C);
 
@@ -2102,12 +2100,12 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
             BtlMgr_CalcBonuses();
             BtlMgr_RecordClearTime(work->encounterId);
             for (i = 0; i < 96; i++) {
-                gSaveData.unk_1FCC[i] = gSaveData.unk_326A[i];
+                gSaveData.noiseRecords[i] = gSaveData.unk_326A[i];
             }
 
             if (isTrueEnd) {
                 CriSndMgr_Stop(gSaveData.unk_313C);
-                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, func_ov027_020e860c, NULL, 0);
+                MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, 0);
             } else {
                 MainOvlDisp_ReplaceTop(&tag2, &OVERLAY_44_ID, (void*)0x02084A88, NULL, 0);
             }
@@ -2129,7 +2127,7 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
             OverlayTag tag;
 
             CriSndMgr_Stop(gSaveData.unk_313C);
-            MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, func_ov027_020e860c, NULL, 0);
+            MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, 0);
             return;
         }
 
@@ -2173,7 +2171,7 @@ static void BtlMgr_LeaveRetry(BattleMgrWork* work) {
             OverlayTag tag;
 
             CriSndMgr_Stop(gSaveData.unk_313C);
-            MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, func_ov027_020e860c, NULL, 0);
+            MainOvlDisp_ReplaceTop(&tag, &OVERLAY_27_ID, ProcessOverlay_ChkBtl, NULL, 0);
             return;
         }
 
@@ -2303,7 +2301,7 @@ static void BtlMgr_Init(BattleMgrWork* work) {
         s32 i;
 
         for (i = 0; i < 96; i++) {
-            gSaveData.unk_326A[i] = gSaveData.unk_1FCC[i];
+            gSaveData.unk_326A[i] = gSaveData.noiseRecords[i];
         }
 
         gSaveData.battleLevel          = gSaveData.playerStats.currentLevel;

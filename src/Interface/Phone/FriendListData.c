@@ -373,7 +373,7 @@ s32 FriendList_IsPointOnBtn(s16 x, s16 y) {
 }
 
 s16 FriendList_GetArrowAtPoint(s16 x, s16 y) {
-    Point positions[6] = {
+    VtxXY positions[6] = {
         {210,  39},
         {210,  79},
         {210, 119},
@@ -426,13 +426,13 @@ s32 FriendList_IsPointOnSbarKnob(s16 x, s16 y, s16 knobX, s16 knobY) {
 
 s16 FriendList_GetSbarArrowAtPoint(s16 x, s16 y) {
 #ifdef REGION_USA
-    Point pos[2] = {
+    VtxXY pos[2] = {
         {241,  23},
         {241, 161},
     };
     s16 size[2] = {15, 9};
 #else
-    Point pos[2] = {
+    VtxXY pos[2] = {
         {244,  23},
         {244, 161},
     };

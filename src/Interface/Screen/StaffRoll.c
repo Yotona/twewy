@@ -728,30 +728,40 @@ s32 FontRoll_CreateTask(TaskPool* taskPool, s32 arg1, s32 arg2, s32 arg3, u16 ar
     return EasyTask_CreateTask(taskPool, &data_ov042_0208481c, NULL, 0, NULL, &args);
 }
 
-u8* func_ov042_02083b48(FontRoll* fontRoll, s32 arg1, s32 arg2) {
-    u8* temp_r1 = fontRoll->unk_EA8->buffer;
-    if (arg1 == 0) {
-        return temp_r1 + (arg2 * 2);
+// One line of the credits list: its height in pixels and its horizontal alignment
+typedef struct {
+    /* 0x0 */ u8 height;
+    /* 0x1 */ u8 align;
+} StaffRollLine;
+
+typedef struct {
+    /* 0x0 */ u16 msgBase;
+    /* 0x2 */ s16 lineCount;
+} StaffRollCredits;
+
+const StaffRollCredits data_ov042_0208480c = {16959, 445};
+const StaffRollCredits data_ov042_02084810 = {16853, 106};
+
+const StaffRollCredits* data_ov042_02084924[2] = {&data_ov042_02084810, &data_ov042_0208480c};
+
+StaffRollLine* func_ov042_02083b48(FontRoll* fontRoll, s32 list, s32 line) {
+    StaffRollLine* lines = fontRoll->unk_EA8->buffer;
+
+    if (list == 0) {
+        return &lines[line];
     }
-    return temp_r1 + ((arg2 + 0x6A) * 2);
+    return &lines[line + 106];
 }
 
-struct unk2084924 {
-    s16 unk_00;
-    s16 unk_02;
-} data_ov042_02084924[2];
-
 s32 func_ov042_02083b64(FontRoll* fontRoll) {
-    s32 var_r5 = 0xC0;
+    const StaffRollCredits* credits = data_ov042_02084924[fontRoll->unk_00C];
+    s32                     total   = 192;
+    StaffRollLine*          lines   = func_ov042_02083b48(fontRoll, fontRoll->unk_00C, 0);
 
-    struct unk2084924* temp_r4 = &data_ov042_02084924[fontRoll->unk_00C];
-
-    u8* temp_r0 = func_ov042_02083b48(fontRoll, fontRoll->unk_00C, 0);
-
-    for (s32 i = 0; i < temp_r4->unk_02; i++) {
-        var_r5 += temp_r0[i] + 0xA;
+    for (s32 i = 0; i < credits->lineCount; i++) {
+        total += lines[i].height + 10;
     }
-    return var_r5;
+    return total;
 }
 
 void func_ov042_02083bb8(FontRoll* fontRoll) {
@@ -812,74 +822,78 @@ void func_ov042_02083cf0(FontRoll* fontRoll) {
     fontRoll->unk_E98 = (fontRoll->unk_E98 + 1) % 30;
 }
 
-// Nonmatching
+// Nonmatching: operand order of the final height sum
 s32 func_ov042_02083df8(FontRoll* fontRoll) {
-    s32 temp_r5 = fontRoll->unk_E9C;
-    if (temp_r5 == -1) {
+    s32 last = fontRoll->unk_E9C;
+
+    if (last == -1) {
         return 1;
     }
-    if (fontRoll->unk_EAC >= data_ov042_02084924[fontRoll->unk_00C].unk_00) {
+    if (fontRoll->unk_EAC >= data_ov042_02084924[fontRoll->unk_00C]->lineCount) {
         return 0;
     }
 
-    SysFont* temp_r4 = &fontRoll->fonts[temp_r5];
-    s32      temp    = temp_r4->y;
+    SysFont* font   = &fontRoll->fonts[last];
+    s32      top    = font->y;
+    u8       bottom = F2I(fontRoll->unk_EA0) + 192;
+    s32      distance;
 
-    u8 var_r3 = ((s32)fontRoll->unk_EA0 >> 0xC) + 0xC0;
-    if (var_r3 < temp) {
-        var_r3 += 0x100;
+    if (bottom < top) {
+        distance = bottom + 256 - top;
+    } else {
+        distance = bottom - top;
     }
 
-    u8* temp_r5_3 = func_ov042_02083b48(fontRoll, fontRoll->unk_00C, fontRoll->unk_EAC);
-    if ((s32)(var_r3 - temp) >= SysFont_MeasureCurrentHeight(temp_r4) + *temp_r5_3) {
+    StaffRollLine* line = func_ov042_02083b48(fontRoll, fontRoll->unk_00C, fontRoll->unk_EAC);
+
+    if (distance >= line->height + SysFont_MeasureCurrentHeight(font)) {
         return 1;
     }
     return 0;
 }
 
-// Nonmatching
+// Nonmatching: register allocation of the next font slot
 void func_ov042_02083e8c(FontRoll* fontRoll) {
-    s32 var_r4 = (fontRoll->unk_E9C == -1) ? 0 : (fontRoll->unk_E9C + 1) % 30;
+    s32 next = (fontRoll->unk_E9C == -1) ? 0 : (fontRoll->unk_E9C + 1) % 30;
 
-    struct unk2084924* temp_r8 = &data_ov042_02084924[fontRoll->unk_00C];
-    u8*                sp0     = func_ov042_02083b48(fontRoll, fontRoll->unk_00C, fontRoll->unk_EAC);
+    const StaffRollCredits* credits = data_ov042_02084924[fontRoll->unk_00C];
+    StaffRollLine*          line    = func_ov042_02083b48(fontRoll, fontRoll->unk_00C, fontRoll->unk_EAC);
+
+    SysFont* font = &fontRoll->fonts[next];
 
     if (fontRoll->unk_E98 == -1) {
-        fontRoll->unk_E98 = var_r4;
+        fontRoll->unk_E98 = next;
     }
-    fontRoll->unk_E9C = var_r4;
+    fontRoll->unk_E9C = next;
 
-    SysFont* temp_r7 = fontRoll->fonts;
-    u32      temp_r9 = ((s32)fontRoll->unk_EA0 >> 0xC) + 0xC0;
+    u32            y      = F2I(fontRoll->unk_EA0) + 192;
+    StaffRollUnkA* group1 = fontRoll->unk_000->unk_10[fontRoll->engine].group1;
+    StaffRollUnkB* group2 = fontRoll->unk_000->unk_10[fontRoll->engine].group2;
+    s32            layer  = fontRoll->bgLayer;
 
-    StaffRollUnkA* temp_r11 = &fontRoll->unk_000->unk_10[fontRoll->engine].group1[fontRoll->bgLayer];
-    StaffRollUnkB* temp_r4  = &fontRoll->unk_000->unk_10[fontRoll->engine].group2[fontRoll->bgLayer];
+    SysFont_Init(font);
+    SysFont_SetMsg(font, credits->msgBase + fontRoll->unk_EAC);
+    SysFont_SetColor(font, 14);
 
-    s32 temp_r5 = fontRoll->bgLayer;
-
-    SysFont_Init(&temp_r7[var_r4]);
-    SysFont_SetMsg(&temp_r7[var_r4], &temp_r8[fontRoll->unk_EAC]);
-    SysFont_SetColor(&temp_r7[var_r4], 14);
-
-    switch (sp0[1]) {
+    switch (line->align) {
         case 0:
-            SysFont_SetHAlign(&temp_r7[var_r4], 1, 156);
+            SysFont_SetHAlign(font, 1, 156);
             break;
         case 1:
-            SysFont_SetHAlign(&temp_r7[var_r4], 0, 156);
+            SysFont_SetHAlign(font, 0, 156);
             break;
         case 2:
-            SysFont_SetHAlign(&temp_r7[var_r4], 2, 156);
+            SysFont_SetHAlign(font, 2, 156);
             break;
     }
 
-    SysFont_SetSpacing(&temp_r7[var_r4], TRUE, 0);
-    SysFont_SetPos(&temp_r7[var_r4], 100, (u8)temp_r9);
+    SysFont_SetSpacing(font, TRUE, 0);
+    SysFont_SetPos(font, 100, (u8)y);
 
-    u8* var_r2 = Data_GetPackEntryData(temp_r4->data, 1);
-    u8* var_r3 = Data_GetPackEntryData(temp_r11->data, 1);
+    u8* screen = Data_GetPackEntryData(group2[layer].data, 1);
+    u8* chars  = Data_GetPackEntryData(group1[layer].data, 1);
 
-    SysFont_DrawCurrentToScreen(&temp_r7[var_r4], var_r2 + 4, var_r3 + 4, 0);
+    SysFont_DrawCurrentToScreen(font, screen + 4, chars + 4, 0);
     func_ov042_02083bb8(fontRoll);
     fontRoll->unk_EAC++;
 }

@@ -13,6 +13,7 @@ src/Interface/Phone/Tusin.c:
 src/Interface/Phone/TusinData.c:
     .text       start:0x02084d44 end:0x02085ae4
     .rodata     start:0x02097528 end:0x020975dc
+    complete
 
 src/Interface/Phone/Tusin/Tusin_textScr.c:
     complete
@@ -57,6 +58,7 @@ src/Interface/Phone/TusinSet.c:
     .bss        start:0x02098e64 end:0x02098e68
 
 src/Interface/Phone/TusinSetData.c:
+    complete
     .text       start:0x02088b5c end:0x0208a55c
     .rodata     start:0x02097860 end:0x020978cc
     .data       start:0x020988ac end:0x020988f0
@@ -92,6 +94,7 @@ src/Interface/Phone/TusinSet/TusinSet_partner.c:
     .data       start:0x02098944 end:0x0209895c
 
 src/Interface/Phone/TusinSet/TusinSet_item.c:
+    complete
     .text       start:0x0208b574 end:0x0208b800
     .rodata     start:0x02097a24 end:0x02097a6c
     .data       start:0x0209895c end:0x02098970

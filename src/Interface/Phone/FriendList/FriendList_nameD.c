@@ -23,8 +23,7 @@ static const SpriteAnimation FriendList_nameD_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0x800,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = FriendList_nameD_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
@@ -47,7 +46,7 @@ static SpriteFrameInfo* FriendList_nameD_GetFrameInfo(Sprite* sprite, s32 arg, s
 
 static void FriendList_nameD_Load(FriendList_nameD* nameD, FriendList_nameD_Args* args) {
     SpriteAnimation anim         = FriendList_nameD_Anim;
-    Point           positions[3] = {
+    VtxXY           positions[3] = {
         {41,  40},
         {41,  88},
         {41, 136},
@@ -56,8 +55,8 @@ static void FriendList_nameD_Load(FriendList_nameD* nameD, FriendList_nameD_Args
     anim.dataType = args->dataType;
     for (u16 i = 0; i < 3; i++) {
         anim.animIndex = 2;
-        anim.posX      = positions[i].x;
-        anim.posY      = positions[i].y;
+        anim.pos.x     = positions[i].x;
+        anim.pos.y     = positions[i].y;
         _Sprite_Load(&nameD->sprites[i], &anim);
     }
 }

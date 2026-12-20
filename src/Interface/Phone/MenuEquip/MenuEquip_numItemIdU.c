@@ -27,12 +27,11 @@ static const SpriteAnimation MenuEquip_numItemIdU_Anim = {
     .bits_12_13        = 1,
     .bits_14_15        = 0,
     .unk_02.raw        = 0xC00,
-    .posX              = 0x50,
-    .posY              = 0x50,
+    .pos               = {0x50, 0x50},
     .frameInfoCallback = MenuEquip_numItemIdU_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &data_ov043_020c9758[5],
+    .binIden           = &MenuEquip_BinIdentifiers[5],
     .unk_18            = 0,
     .packIndex         = 0,
     .unk_1C            = 1,
@@ -78,8 +77,8 @@ static SpriteFrameInfo* MenuEquip_numItemIdU_GetFrameInfo(Sprite* sprite, s32 ar
     Sprite_FrameInfoCallback(sprite, mode);
 }
 
-// Nonmatching: regswap
 static void MenuEquip_numItemIdU_Load(MenuEquip_numItemIdU* numItemIdU, Sprite* sprites, MenuEquip_numItemIdU_Args* args) {
+    u16              i;
     MenuEquipObject* owner       = numItemIdU->owner;
     SpriteAnimation  anim        = MenuEquip_numItemIdU_Anim;
     s16              digitPos[2] = {236, 10};
@@ -89,12 +88,12 @@ static void MenuEquip_numItemIdU_Load(MenuEquip_numItemIdU* numItemIdU, Sprite* 
 
     anim.dataType = args->dataType;
 
-    for (u16 i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         numItemIdU->visible[i] = TRUE;
     }
 
     if (owner->cursorItem.itemId == 0xFFFF) {
-        for (u16 i = 0; i < 3; i++) {
+        for (i = 0; i < 3; i++) {
             numItemIdU->visible[i] = FALSE;
         }
     } else {
@@ -107,16 +106,16 @@ static void MenuEquip_numItemIdU_Load(MenuEquip_numItemIdU* numItemIdU, Sprite* 
         digits[2] = number % 100 % 10;
     }
 
-    for (u16 i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         anim.animIndex = digits[i] + 41;
-        anim.posX      = digitPos[0] + i * 4;
-        anim.posY      = digitPos[1];
+        anim.pos.x     = digitPos[0] + i * 4;
+        anim.pos.y     = digitPos[1];
         _Sprite_Load(&sprites[i], &anim);
     }
 
     anim.animIndex = 40;
-    anim.posX      = sepPos[0];
-    anim.posY      = sepPos[1];
+    anim.pos.x     = sepPos[0];
+    anim.pos.y     = sepPos[1];
     _Sprite_Load(&sprites[3], &anim);
 }
 
