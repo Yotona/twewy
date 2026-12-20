@@ -39,8 +39,10 @@ s32 func_ov018_020fd274(TaskPool* pool, Task* task, Boss00BlinkParams* boss, s32
 
     temp_r4 = task->data;
     MI_CpuSet(temp_r4, 0U, sizeof(*temp_r4));
-    temp_r4->initial  = *boss;
-    temp_r4->position = boss->position;
+    temp_r4->initial    = *boss;
+    temp_r4->position.x = temp_r4->initial.position.x;
+    temp_r4->position.y = temp_r4->initial.position.y;
+    temp_r4->position.z = temp_r4->initial.position.z;
     BtlEnmMgr_LoadSprite(arg3, &temp_r4->sprites[0], &data_ov018_020fedf8, (const u8*)data_ov018_020ff288, 0U, 4U, 0x40U, 2,
                          0U, 0);
     BtlSprite_SetFlip(&temp_r4->sprites[0], (s32)(temp_r4->initial.flipped));
@@ -112,7 +114,6 @@ s32 func_ov018_020fd5a4(TaskPool* pool, Task* task, void* args) {
 
 s32 func_ov018_020fd5cc(TaskPool* pool, Task* task, void* args) {
     s32          temp_r1;
-    u16          var_r0;
     Boss00Blink* boss;
 
     boss = task->data;
@@ -121,12 +122,11 @@ s32 func_ov018_020fd5cc(TaskPool* pool, Task* task, void* args) {
     }
     if ((s32)(boss->initial.duration) > 0x64) {
         boss->position.x = (s32)((boss->xStep * (u16)(boss->period - boss->frame)) + boss->position.x);
-        var_r0           = boss->period - boss->frame;
+        boss->position.z = (s32)((boss->zStep * (u16)(boss->period - boss->frame)) + boss->position.z);
     } else {
         boss->position.x = (s32)((boss->xStep * boss->frame) + boss->position.x);
-        var_r0           = (u16)(boss->frame);
+        boss->position.z = (s32)((boss->zStep * boss->frame) + boss->position.z);
     }
-    boss->position.z = (s32)((boss->zStep * var_r0) + boss->position.z);
     if ((boss->frame == (boss->period - 1)) && ((s32)(boss->initial.duration) > 0x64)) {
         BtlSprite_SetAnimFromTable((void*)&boss->sprites[0], 1U, 0);
     }
@@ -143,12 +143,14 @@ s32 func_ov018_020fd5cc(TaskPool* pool, Task* task, void* args) {
 s32 func_ov018_020fd6c8(TaskPool* pool, Task* task, void* args) {
     s32          temp_r4;
     s32          temp_r4_2;
+    s32          temp_r4_3;
     Boss00Blink* boss;
 
     boss      = task->data;
     temp_r4   = BtlStage_ToScreenX(0, boss->position.x);
+    temp_r4_3 = BtlStage_ToScreenY(0, boss->position.y, boss->position.z);
     temp_r4_2 = 0x7FFFFFFF - boss->position.y;
-    BtlSprite_SetPosition((void*)&boss->sprites[0], temp_r4, BtlStage_ToScreenY(0, boss->position.y, boss->position.z));
+    BtlSprite_SetPosition((void*)&boss->sprites[0], temp_r4, temp_r4_3);
     BtlSprite_SetSortKey((void*)&boss->sprites[0], temp_r4_2);
     BtlSprite_Render((void*)&boss->sprites[0]);
     BtlHit_DrawSpark((void*)&boss->sprites[1], boss->position.x, boss->position.y);
@@ -158,12 +160,14 @@ s32 func_ov018_020fd6c8(TaskPool* pool, Task* task, void* args) {
 s32 func_ov018_020fd738(TaskPool* pool, Task* task, void* args) {
     s32          temp_r4;
     s32          temp_r4_2;
+    s32          temp_r4_3;
     Boss00Blink* boss;
 
     boss      = task->data;
     temp_r4   = BtlStage_ToScreenX(1, boss->position.x);
+    temp_r4_3 = BtlStage_ToScreenY(1, boss->position.y, boss->position.z);
     temp_r4_2 = 0x7FFFFFFF - boss->position.y;
-    BtlSprite_SetPosition((void*)&boss->sprites[0], temp_r4, BtlStage_ToScreenY(1, boss->position.y, boss->position.z));
+    BtlSprite_SetPosition((void*)&boss->sprites[0], temp_r4, temp_r4_3);
     BtlSprite_SetSortKey((void*)&boss->sprites[0], temp_r4_2);
     BtlSprite_Render((void*)&boss->sprites[0]);
     BtlHit_DrawSpark((void*)&boss->sprites[1], boss->position.x, boss->position.y);
@@ -201,7 +205,7 @@ void func_ov018_020fd858(Boss00Lrg* boss, s32 arg1) {
         pool   = &gBattle->mainPool;
     } else {
         handle = &data_ov018_020ff25c;
-        pool   = &gBattle->mainPool;
+        pool   = &gBattle->subPool;
     }
     params.position = boss->actor.position;
     params.flipped  = boss->sprite.flags & 1;

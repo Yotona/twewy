@@ -121,12 +121,12 @@ void func_ov024_020f2b70(BtlBoss15* boss) {
     s32          temp_r2;
     s32          temp_r2_2;
     s32          temp_r2_4;
-    BattleStage* camera;
     BattleActor* mainActor;
+    BattleStage* camera;
 
     temp_ip   = boss->unk_224;
-    camera    = &gBattle->stages[0];
     mainActor = gBattle->player;
+    camera    = &gBattle->stages[0];
     switch (temp_ip) {
         case 0:
             if (boss->unk_220 == 0) {
@@ -141,7 +141,8 @@ void func_ov024_020f2b70(BtlBoss15* boss) {
                 } else {
                     boss->unk_23C = (s32)(boss->actor.position.x + ((RNG_Next(0x41U) + 0xA0) << 0xC));
                 }
-                boss->unk_240 = (s32)(boss->actor.position.y + ((RNG_Next(0x81U) - 0x40) << 0xC));
+                s32 dy        = (RNG_Next(0x81U) - 0x40) << 0xC;
+                boss->unk_240 = (s32)(boss->actor.position.y + dy);
                 temp_r4_2     = boss->actor.radius;
                 BtlStage_ClampToFloor((void*)&boss->unk_23C, (void*)&boss->unk_240, temp_r4_2 << 0xC,
                                       ((temp_r4_2 / 2)) << 0xC);
@@ -291,8 +292,8 @@ void func_ov024_020f3178(BtlBoss15* boss) {
 }
 
 void func_ov024_020f3194(BtlBoss15* boss) {
-    s32               temp_r5;
     BattleEnemyActor* partner;
+    s32               temp_r5;
 
     partner = boss->partner;
     temp_r5 = BtlEnmAi_UpdateSpecialWait((void*)boss, 0, 0);
@@ -340,7 +341,7 @@ s32 func_ov024_020f32dc(TaskPool* pool, Task* task, void* args) {
     BtlBoss15*        boss;
 
     boss = task->data;
-    switch ((u32)CombatActor_PopPendingCommand((void*)&boss->actor)) {
+    switch ((u32)BtlActor_PopPendingCommand((void*)&boss->actor)) {
         default:
             break;
         case 1:

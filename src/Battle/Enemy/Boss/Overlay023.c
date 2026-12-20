@@ -8,7 +8,7 @@ const BattleSpriteDesc data_ov023_020f74a8 = {&data_ov023_020f74a0, data_ov023_0
 
 const BattleSpriteDesc data_ov023_020f74b8 = {&data_ov023_020f74a0, data_ov023_020f74f8, 2, 0x1A, 0};
 
-const BattleSpriteDesc data_ov023_020f74c8 = {&data_ov023_020f74a0, data_ov023_020f7518, 0, 0x19, 0xC4};
+const BattleSpriteDesc data_ov023_020f74c8 = {&data_ov023_020f74a0, data_ov023_020f7518.anims, 0, 0x19, 0xC4};
 
 const BattleSpriteDesc data_ov023_020f74d8 = {&data_ov023_020f74a0, data_ov023_020f74f8, 3, 0x1A, 0};
 
@@ -21,45 +21,18 @@ const BattleSpriteAnim data_ov023_020f74f8[4] = {
     {0x16, 0x18, 0x17, 1},
 };
 
-const BattleSpriteAnim data_ov023_020f7518[34] = {
-    { 1,  3,  2,  0},
-    { 4,  6,  5,  0},
-    { 4,  6,  5,  1},
-    { 4,  6,  5,  2},
-    { 4,  6,  5,  3},
-    { 4,  6,  5,  4},
-    { 4,  6,  5,  5},
-    { 7,  9,  8,  0},
-    { 7,  9,  8,  1},
-    { 7,  9,  8,  2},
-    {10, 12, 11,  0},
-    {10, 12, 11,  1},
-    {10, 12, 11,  2},
-    {10, 12, 11,  3},
-    {10, 12, 11,  4},
-    {10, 12, 11,  5},
-    {10, 12, 11,  6},
-    {10, 12, 11,  7},
-    {10, 12, 11,  8},
-    {13, 15, 14,  0},
-    {13, 15, 14,  1},
-    {13, 15, 14,  2},
-    {13, 15, 14,  3},
-    {10, 12, 11,  9},
-    {10, 12, 11, 10},
-    {10, 12, 11, 11},
-    {10, 12, 11, 12},
-    {10, 12, 11, 13},
-    {13, 15, 14,  4},
-    {13, 15, 14,  5},
-    {13, 15, 14,  6},
-    {13, 15, 14,  7},
-    {13, 15, 14,  8},
-    {13, 15, 14,  9},
+const Overlay023Anim34Word data_ov023_020f7518 = {
+    .anims =
+        {
+                {1, 3, 2, 0},     {4, 6, 5, 0},     {4, 6, 5, 1},     {4, 6, 5, 2},     {4, 6, 5, 3},    {4, 6, 5, 4},
+                {4, 6, 5, 5},     {7, 9, 8, 0},     {7, 9, 8, 1},     {7, 9, 8, 2},     {10, 12, 11, 0}, {10, 12, 11, 1},
+                {10, 12, 11, 2},  {10, 12, 11, 3},  {10, 12, 11, 4},  {10, 12, 11, 5},  {10, 12, 11, 6}, {10, 12, 11, 7},
+                {10, 12, 11, 8},  {13, 15, 14, 0},  {13, 15, 14, 1},  {13, 15, 14, 2},  {13, 15, 14, 3}, {10, 12, 11, 9},
+                {10, 12, 11, 10}, {10, 12, 11, 11}, {10, 12, 11, 12}, {10, 12, 11, 13}, {13, 15, 14, 4}, {13, 15, 14, 5},
+                {13, 15, 14, 6},  {13, 15, 14, 7},  {13, 15, 14, 8},  {13, 15, 14, 9},
+                },
+    .word = 0x7C,
 };
-
-// Unreferenced retail word between the animation entries and the following bounds.
-const u32 data_ov023_020f7628 = 0x7C;
 
 const u32 data_ov023_020f762c[2] = {
     0x0058FFC0,
@@ -92,7 +65,9 @@ const BattleSpriteAnim data_ov023_020f766c[5] = {
     {0x2A, 0x2C, 0x2B, 0},
 };
 
-const TaskHandle data_ov023_020f7694 = {data_ov023_020f79f8, func_ov023_020f4544, 0x188};
+const Overlay023TaskHead data_ov023_020f7694 = {data_ov023_020f79f8, func_ov023_020f4544};
+
+const u32 data_ov023_020f769c = 0x188;
 
 const TaskStages data_ov023_020f76a0 = {
     func_ov023_020f4328,
@@ -179,11 +154,17 @@ const BinIdentifier data_ov023_020f7868 = {3, data_ov023_020f7a70};
 
 const TaskHandle data_ov023_020f7870 = {data_ov023_020f7a60, func_ov023_020f5a58, 0x6C};
 
-const TaskStages data_ov023_020f787c = {
-    func_ov023_020f56ac,
-    func_ov023_020f580c,
-    func_ov023_020f59bc,
-    func_ov023_020f5a44,
+const Overlay023TaskStages1 data_ov023_020f787c = {
+    .iter =
+        {
+               func_ov023_020f56ac, },
+};
+
+const Overlay023TaskStages3 data_ov023_020f7880 = {
+    .iter =
+        {
+               func_ov023_020f580c, func_ov023_020f59bc,
+               func_ov023_020f5a44, },
 };
 
 const BattleSpriteAnim data_ov023_020f788c[1] = {
@@ -201,9 +182,10 @@ const BinIdentifier data_ov023_020f78a4 = {3, data_ov023_020f7aa4};
 
 const BinIdentifier data_ov023_020f78ac = {3, data_ov023_020f7ac8};
 
-const TaskHandle data_ov023_020f78b4 = {data_ov023_020f7a8c, func_ov023_020f63ec, 0xD8};
-
-const u32 data_ov023_020f78c0[4] = {0x00292A1B, 0xFF900200, 0xE, 1};
+const Overlay023TaskWithParams data_ov023_020f78b4 = {
+    .task   = {data_ov023_020f7a8c, func_ov023_020f63ec, 0xD8},
+    .params = {0x00292A1B, 0xFF900200, 0xE, 1},
+};
 
 const u32 data_ov023_020f78d0[2] = {
     0x00200000,
@@ -216,11 +198,18 @@ const u32 data_ov023_020f78d8[3] = {
     0x00000452,
 };
 
-const TaskStages data_ov023_020f78e4 = {
-    func_ov023_020f6ef4,
-    func_ov023_020f72a4,
-    func_ov023_020f7328,
-    func_ov023_020f73c0,
+const Overlay023TaskStages2 data_ov023_020f78e4 = {
+    .iter =
+        {
+               func_ov023_020f6ef4, func_ov023_020f72a4,
+               },
+};
+
+const Overlay023TaskStages2 data_ov023_020f78ec = {
+    .iter =
+        {
+               func_ov023_020f7328, func_ov023_020f73c0,
+               },
 };
 
 const BattleSpriteAnim data_ov023_020f78f4[2] = {
@@ -228,16 +217,22 @@ const BattleSpriteAnim data_ov023_020f78f4[2] = {
     {4, 6, 5, 0},
 };
 
-const BattleSpriteAnim data_ov023_020f7904[8] = {
-    {1, 3, 2, 0},
-    {1, 3, 2, 1},
-    {1, 3, 2, 2},
-    {1, 3, 2, 3},
-    {1, 3, 2, 4},
-    {1, 3, 2, 5},
-    {1, 3, 2, 6},
-    {1, 3, 2, 7},
+const Overlay023Anim7Half data_ov023_020f7904 = {
+    .anims =
+        {
+                {1, 3, 2, 0},
+                {1, 3, 2, 1},
+                {1, 3, 2, 2},
+                {1, 3, 2, 3},
+                {1, 3, 2, 4},
+                {1, 3, 2, 5},
+                {1, 3, 2, 6},
+                },
+    .lastCharDataIndex = 1,
+    .lastAnimDataIndex = 3,
 };
+
+const u16 data_ov023_020f7940[2] = {2, 7};
 
 const BinIdentifier data_ov023_020f7944 = {3, data_ov023_020f7b08};
 
@@ -330,13 +325,11 @@ void func_ov023_020f1080(BtlBoss11UG* ug, s32* arg1, s32* arg2) {
     mainActor = gBattle->player;
     *arg1     = mainActor->position.x;
     *arg2     = mainActor->position.y;
-    temp_r3   = *arg1;
     if ((s32)(mainActor->position.x) < (s32)ug->actor.position.x) {
-        var_r3 = temp_r3 - 0x28000;
+        *arg1 -= 0x28000;
     } else {
-        var_r3 = temp_r3 + 0x28000;
+        *arg1 += 0x28000;
     }
-    *arg1     = var_r3;
     temp_ip_2 = ug->actor.radius;
     BtlStage_ClampToFloor((void*)arg1, (void*)arg2, temp_ip_2 << 0xC, ((temp_ip_2 / 2)) << 0xC);
 }
@@ -347,8 +340,8 @@ void func_ov023_020f10e8(BtlBoss11UG* ug, s32* arg1, s32* arg2) {
     BattleStage* camera;
 
     camera  = &gBattle->stages[0];
-    *arg1   = RNG_Next(((s32)gBattle->stages[0].width >> 0xC) + 1) << 0xC;
-    *arg2   = RNG_Next(((s32)(camera->height) >> 0xC) + 1) << 0xC;
+    *arg1   = RNG_Next(((s32)camera->width >> 0xC) + 1) << 0xC;
+    *arg2   = RNG_Next(((s32)camera->height >> 0xC) + 1) << 0xC;
     temp_r3 = ug->actor.radius;
     BtlStage_ClampToFloor((void*)arg1, (void*)arg2, temp_r3 << 0xC, ((temp_r3 / 2)) << 0xC);
 }
@@ -361,9 +354,7 @@ void func_ov023_020f1160(BtlBoss11UG* ug) {
         return;
     }
     temp_r2 = gBattle->bossMaxHp * 3;
-    if ((s32)(gBattle->bossDamageByPartner + gBattle->bossDamageByPlayer) <
-        (s32)((s32)(temp_r2 + ((u32)(temp_r2 >> 1) >> 0x1E)) >> 2))
-    {
+    if ((s32)(gBattle->bossDamageByPartner + gBattle->bossDamageByPlayer) < (s32)(temp_r2 / 4)) {
         return;
     }
     ug->unk_25C = 1;
@@ -503,14 +494,13 @@ void func_ov023_020f14d4(BtlBoss11UG* ug) {
         case 0:
             if (ug->unk_1F8 == 0) {
                 BtlEnmAi_FacePlayer((void*)ug);
-                temp_r0 = ug->actor.isFlipped;
                 if ((s32)ug->actor.position.x < (s32)(ug->unk_220)) {
-                    if (temp_r0 == 0) {
+                    if (ug->actor.isFlipped == 0) {
                         BtlSprite_SetAnimFromTable((void*)&ug->sprite, 4U, 1);
                     } else {
                         BtlSprite_SetAnimFromTable((void*)&ug->sprite, 1U, 1);
                     }
-                } else if (temp_r0 == 0) {
+                } else if (ug->actor.isFlipped == 0) {
                     BtlSprite_SetAnimFromTable((void*)&ug->sprite, 1U, 1);
                 } else {
                     BtlSprite_SetAnimFromTable((void*)&ug->sprite, 4U, 1);
@@ -540,27 +530,25 @@ void func_ov023_020f14d4(BtlBoss11UG* ug) {
                 func_020265d4(&ug->arcPhase, 0x5B00, (u16)(ug->unk_1F8));
                 temp_r1   = *(u32*)&camera->height;
                 temp_r0_3 = ug->unk_218;
-                temp_r3_2 = ug->arcAngle;
                 if (temp_r0_3 < (s32)((s32)(temp_r1 + (temp_r1 >> 0x1F)) >> 1)) {
-                    var_r0 = temp_r0_3 + (FX_SinIdx(temp_r3_2) * 0x30);
+                    var_r0 = temp_r0_3 + (FX_SinIdx((u16)ug->arcAngle) * 0x30);
                 } else {
-                    var_r0 = temp_r0_3 - (FX_SinIdx(temp_r3_2) * 0x30);
+                    var_r0 = temp_r0_3 - (FX_SinIdx((u16)ug->arcAngle) * 0x30);
                 }
                 ug->actor.position.y = var_r0;
                 ug->unk_1F8          = (s16)(ug->unk_1F8 - 1);
             }
             BtlEnmAi_FacePlayer((void*)ug);
-            temp_r0_4 = ug->actor.isFlipped;
             if ((s32)ug->actor.position.x < (s32)(ug->unk_220)) {
                 temp_r0_5 = (void*)&ug->sprite;
-                if (temp_r0_4 == 0) {
+                if (ug->actor.isFlipped == 0) {
                     BtlSprite_SetAnimFromTable((void*)temp_r0_5, 5U, 0);
                 } else {
                     BtlSprite_SetAnimFromTable((void*)temp_r0_5, 2U, 0);
                 }
             } else {
                 temp_r0_6 = (void*)&ug->sprite;
-                if (temp_r0_4 == 0) {
+                if (ug->actor.isFlipped == 0) {
                     BtlSprite_SetAnimFromTable((void*)temp_r0_6, 2U, 0);
                 } else {
                     BtlSprite_SetAnimFromTable((void*)temp_r0_6, 5U, 0);
@@ -597,17 +585,17 @@ void func_ov023_020f17c4(BtlBoss11UG* ug) {
     s32          var_ge;
     s32          var_r0;
     s32          var_r0_2;
-    s32          var_r5;
+    BattleActor* mainActor;
     s32          var_r7;
     u32          temp_r1_2;
     u32          temp_r2_3;
-    BattleActor* mainActor;
+    s32          var_r5;
 
     temp_r2   = ug->unk_1FC;
     mainActor = gBattle->player;
     switch (temp_r2) {
         default:
-            return;
+            break;
         case 0:
             if (ug->unk_1F8 == 0) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 1U, 1);
@@ -629,14 +617,12 @@ void func_ov023_020f17c4(BtlBoss11UG* ug) {
             ug->unk_220 = (s32)(mainActor->position.x);
             ug->unk_224 = (s32)(mainActor->position.y);
             ug->unk_228 = 0;
-            temp_r0     = ug->unk_220;
             if ((s32)ug->actor.position.x < (s32)(mainActor->position.x)) {
-                var_r0 = temp_r0 - 0x28000;
+                ug->unk_220 -= 0x28000;
             } else {
-                var_r0 = temp_r0 + 0x28000;
+                ug->unk_220 += 0x28000;
             }
-            ug->unk_220 = var_r0;
-            var_r7      = ug->actor.position.x - ug->unk_220;
+            var_r7 = ug->actor.position.x - ug->unk_220;
             if (var_r7 < 0) {
                 var_r7 = 0 - var_r7;
             }
@@ -664,11 +650,7 @@ void func_ov023_020f17c4(BtlBoss11UG* ug) {
             if (var_r0_2 < 0) {
                 var_r0_2 = 0 - var_r0_2;
             }
-            var_ge = var_r0_2 >= 0x50000;
-            if (var_r0_2 < 0x50000) {
-                var_ge = var_r5 >= (s32)(ug->unk_258);
-            }
-            if (!var_ge) {
+            if ((var_r0_2 < 0x50000) && (var_r5 < (s32)(ug->unk_258))) {
                 ug->unk_1F8 = 0;
                 ug->unk_1FC = (s16)(ug->unk_1FC + 1);
                 return;
@@ -708,9 +690,9 @@ void func_ov023_020f17c4(BtlBoss11UG* ug) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f1aac(BtlBoss11UG* ug) {
-    BattleEnemyShotRootLaserArgs generator;
-    BattleEnemyShotSource        shot0;
     BattleEnemyShotSource        shot1;
+    BattleEnemyShotSource        shot0;
+    BattleEnemyShotRootLaserArgs generator;
 
     s16          temp_lr;
     BattleStage* camera;
@@ -718,16 +700,16 @@ void func_ov023_020f1aac(BtlBoss11UG* ug) {
     camera = &gBattle->stages[0];
     func_ov003_020cc834(&shot1, (void*)&(ug->actor), data_ov023_020f79a4[0], 0x113);
     func_ov003_020cc834(&shot0, (void*)&(ug->actor), NULL, 0x113);
-    if (ug->actor.isFlipped != 0) {
-        shot1.core.position.x += 0x24000;
-    } else {
+    if (ug->actor.isFlipped == 0) {
         shot1.core.position.x -= 0x24000;
+    } else {
+        shot1.core.position.x += 0x24000;
     }
     shot1.core.position.z -= 0x33000;
-    if (ug->actor.isFlipped != 0) {
-        shot0.core.position.x += 0x24000;
-    } else {
+    if (ug->actor.isFlipped == 0) {
         shot0.core.position.x -= 0x24000;
+    } else {
+        shot0.core.position.x += 0x24000;
     }
     shot0.core.position.z -= 0x33000;
     shot0.animationMode      = 1;
@@ -737,9 +719,9 @@ void func_ov023_020f1aac(BtlBoss11UG* ug) {
     generator.childSource    = &shot0;
     generator.childAnimation = 2;
     generator.kind           = 0;
-    generator.spacing        = 8;
     generator.animation      = -1;
-    temp_lr                  = (s16)(u16)((s32)((s32)(camera->width) >> 0xC) / 8);
+    generator.spacing        = 8;
+    temp_lr                  = (s16)(u16)((s32)((s32)(camera->width) >> 0xC) / generator.spacing);
     generator.horizontalMin  = temp_lr;
     generator.horizontalMax  = temp_lr;
     generator.verticalMin    = 1;
@@ -790,32 +772,32 @@ void func_ov023_020f1c18(BtlBoss11UG* ug) {
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
-void func_ov023_020f1d44(BtlBoss11UG* ug, s16 arg1, u16 arg2) {
-    BattleEnemyShotRootLaserArgs generator;
-    BattleEnemyShotSource        shot0;
+void func_ov023_020f1d44(BtlBoss11UG* ug, s32 arg1, u16 arg2) {
     BattleEnemyShotSource        shot1;
+    BattleEnemyShotSource        shot0;
+    BattleEnemyShotRootLaserArgs generator;
 
     func_ov003_020cc834(&shot1, (void*)&(ug->actor), data_ov023_020f79a4[0], 0x113);
     func_ov003_020cc834(&shot0, (void*)&(ug->actor), data_ov023_020f79a4[0], 0x113);
-    if (ug->actor.isFlipped != 0) {
-        shot1.core.position.x += 0x24000;
-    } else {
+    if (ug->actor.isFlipped == 0) {
         shot1.core.position.x -= 0x24000;
+    } else {
+        shot1.core.position.x += 0x24000;
     }
     shot1.core.position.z -= 0x33000;
-    if (ug->actor.isFlipped != 0) {
-        shot0.core.position.x += 0x24000;
-    } else {
+    if (ug->actor.isFlipped == 0) {
         shot0.core.position.x -= 0x24000;
+    } else {
+        shot0.core.position.x += 0x24000;
     }
     shot0.core.position.z -= 0x33000;
+    shot0.animationMode      = 1;
     shot1.sound              = 0x311;
     shot0.sound              = 0x30F;
     generator.source         = &shot1;
+    generator.ownerAnimation = 1;
     generator.childSource    = &shot0;
     generator.childAnimation = 2;
-    shot0.animationMode      = 1;
-    generator.ownerAnimation = 1;
     generator.kind           = 0;
     generator.animation      = 3;
     generator.spacing        = 8;
@@ -834,12 +816,12 @@ void func_ov023_020f1d44(BtlBoss11UG* ug, s16 arg1, u16 arg2) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f1e8c(BtlBoss11UG* ug) {
-    s16 temp_r2_2;
     u8  temp_r2;
+    s16 temp_r2_2;
 
     switch (ug->unk_1FC) {
         default:
-            return;
+            break;
         case 0:
             if (ug->unk_1F8 == 0) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 0xAU, 1);
@@ -855,9 +837,8 @@ void func_ov023_020f1e8c(BtlBoss11UG* ug) {
         case 1:
             if (ug->unk_1F8 == 0) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 0xBU, 0);
-                temp_r2     = RNG_Next(2U) + 1;
-                ug->unk_255 = temp_r2;
-                ug->unk_1FA = (s16)(u8)(temp_r2 * 0x22);
+                ug->unk_255 = RNG_Next(2U) + 1;
+                ug->unk_1FA = (s16)(u8)(ug->unk_255 * 0x22);
                 if (data_ov023_020f7c60 != 0) {
                     func_ov023_020f1d44((void*)ug, ug->unk_256, (u16)(s16)(ug->unk_255 - 1));
                 } else {
@@ -916,8 +897,8 @@ void func_ov023_020f213c(BtlBoss11UG* ug, const Vec* position) {
     BattleEnemyShotSource shot;
 
     func_ov003_020cc834(&shot, (void*)&(ug->actor), data_ov023_020f79a4[1], 0x114);
-    shot.core.timer = 0x12C;
     shot.core.flags |= 0x44;
+    shot.core.timer      = 0x12C;
     shot.core.position.x = position->x;
     shot.core.position.y = position->y;
     shot.core.position.z = position->z;
@@ -925,7 +906,6 @@ void func_ov023_020f213c(BtlBoss11UG* ug, const Vec* position) {
     func_ov003_020d33f0(&shot, 0x2000, 0, 0xE00, 4, 0xA, 6, 0xC00);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f21d8(BtlBoss11UG* ug) {
     Vec position;
 
@@ -938,14 +918,12 @@ void func_ov023_020f21d8(BtlBoss11UG* ug) {
 
     switch (ug->unk_1FC) {
         default:
-            return;
+            break;
         case 0:
             if (ug->unk_1F8 == 0) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 0xEU, 1);
                 if (data_ov023_020f7c60 != 0) {
-                    temp_r0   = ug->unk_254;
-                    temp_r1_2 = temp_r0 >> 0x1F;
-                    if ((temp_r1_2 + Overlay023_RotateRight((temp_r0 << 0x1F) - temp_r1_2, 0x1F)) != 0) {
+                    if (((s32)ug->unk_254 % 2) != 0) {
                         BtlEnmAi_TurnAround((void*)ug);
                     }
                 } else {
@@ -988,19 +966,17 @@ void func_ov023_020f21d8(BtlBoss11UG* ug) {
             if (ug->unk_1F8 == 0) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 0x11U, 0);
                 if (data_ov023_020f7c60 != 0) {
-                    var_r1 = 6;
+                    ug->unk_1FA = 6;
                 } else {
-                    var_r1 = 0x32;
+                    ug->unk_1FA = 0x32;
                 }
-                ug->unk_1FA = var_r1;
-                temp_r0_2   = ug->actor.position.x;
                 if (ug->actor.isFlipped == 0) {
-                    position.x = temp_r0_2 - 0x30000;
+                    position.x = ug->actor.position.x - 0x30000;
                 } else {
-                    position.x = temp_r0_2 + 0x30000;
+                    position.x = ug->actor.position.x + 0x30000;
                 }
-                position.z = -0x30000;
                 position.y = ug->actor.position.y;
+                position.z = -0x30000;
                 if (data_ov023_020f7c60 != 0) {
                     ug->shotPositions[ug->unk_254] = position;
                     ug->unk_254                    = (u8)(ug->unk_254 + 1);
@@ -1043,14 +1019,14 @@ void func_ov023_020f21d8(BtlBoss11UG* ug) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f2534(BtlBoss11UG* ug) {
-    BattleEnemyShotSource shot0;
     BattleEnemyShotSource shot1;
+    BattleEnemyShotSource shot0;
 
     s16 temp_r2;
 
     switch (ug->unk_1FC) {
         default:
-            return;
+            break;
         case 0:
             if (ug->unk_1F8 == 0) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 0x13U, 1);
@@ -1078,12 +1054,12 @@ void func_ov023_020f2534(BtlBoss11UG* ug) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 0x15U, 0);
                 ug->unk_1FA = 0x3C;
                 func_ov003_020cc834(&shot1, (void*)&(ug->actor), data_ov023_020f79a4[2], 0x115);
+                shot1.core.flags &= ~1;
                 shot1.core.position.z -= 0x20000;
                 shot1.sound = 0x305;
-                shot1.core.flags &= ~1;
                 func_ov003_020cc834(&shot0, (void*)&(ug->actor), data_ov023_020f79a4[3], 0x115);
-                shot0.animation = 1;
                 shot0.core.flags |= 0x44;
+                shot0.animation  = 1;
                 shot0.core.timer = 0x12C;
                 shot0.sound      = 0x306;
                 ug->shotTaskIds[0] =
@@ -1120,7 +1096,7 @@ void func_ov023_020f2818(BtlBoss11UG* ug) {
 
     switch (ug->unk_1FC) {
         default:
-            return;
+            break;
         case 0:
             if (ug->unk_1F8 == 0) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 0x1CU, 1);
@@ -1222,7 +1198,7 @@ void func_ov023_020f2b28(BtlBoss11UG* ug) {
     camera  = &gBattle->stages[0];
     switch (temp_r2) {
         default:
-            return;
+            break;
         case 0:
             if (ug->unk_1F8 == 0) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 0x17U, 1);
@@ -1289,13 +1265,11 @@ void func_ov023_020f2b28(BtlBoss11UG* ug) {
                 BtlSprite_SetAnimFromTable((void*)&ug->sprite, 0x1BU, 1);
             }
             if (SpriteMgr_IsAnimationFinished((void*)&ug->sprite) != 0) {
-                temp_r0   = *(u32*)&camera->width;
-                temp_r0_2 = temp_r0 + (temp_r0 >> 0x1F);
-                var_r0    = ug->actor.position.x - (temp_r0_2 >> 1);
+                var_r0 = ug->actor.position.x - (camera->width / 2);
                 if (var_r0 < 0) {
                     var_r0 = 0 - var_r0;
                 }
-                temp_r5_2 = FX_Divide(var_r0, temp_r0_2 >> 1) * 0x64;
+                temp_r5_2 = FX_Divide(var_r0, camera->width / 2) * 0x64;
                 if ((s32)RNG_Next(0x64U) < (s32)(temp_r5_2 >> 0xC)) {
                     ug->unk_256 = 0xB4;
                     func_ov023_020f11bc((void*)ug, func_ov023_020f1e8c);
@@ -1336,9 +1310,9 @@ void func_ov023_020f2eb4(void) {
 
     camera = &gBattle->stages[0];
     BtlStage_SetFieldRect(0, 0x50, 0x174, 0x1C0, 0x1F0);
-    camera->viewTop  = FX_Atan2Idx(0, camera->width);
-    camera->floorTop = 0;
-    camera->shakeX   = -0x40000;
+    camera->floorSlope = FX_Atan2Idx(0, camera->width);
+    camera->floorTop   = 0;
+    camera->panOffsetY = -0x40000;
 }
 
 void func_ov023_020f2f14(void) {
@@ -1346,10 +1320,10 @@ void func_ov023_020f2f14(void) {
 
     camera = &gBattle->stages[1];
     BtlStage_SetFieldRect(1, 0x70, 0x1A8, 0x190, 0x200);
-    camera->shakeX = 0;
+    camera->panOffsetY = 0;
 }
 
-void func_ov023_020f2f5c(void) {
+void func_ov023_020f2f5c(BtlBoss11UG* ug) {
     gBattle->stages[0].flags = 0;
     gBattle->stages[1].flags = 0;
     func_ov023_020f2eb4();
@@ -1358,7 +1332,7 @@ void func_ov023_020f2f5c(void) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f2f94(BtlBoss11UG* ug) {
-    s8 var_r4;
+    s32 var_r4;
 
     var_r4 = 0;
     do {
@@ -1373,7 +1347,7 @@ s32 func_ov023_020f2fbc(TaskPool* pool, Task* task, void* args) {
 
     ug = task->data;
     MI_CpuSet((void*)ug, 0U, 0x260U);
-    func_ov023_020f2f5c();
+    func_ov023_020f2f5c(ug);
     BtlEnmMgr_InitActor((void*)ug, (void*)args);
     BtlEnmAi_LoadMainSprite((void*)ug);
     BtlEnmAi_FacePlayer((void*)ug);
@@ -1394,7 +1368,7 @@ s32 func_ov023_020f3048(TaskPool* pool, Task* task, void* args) {
     BtlBoss11UG*        ug;
 
     ug      = task->data;
-    temp_r0 = (u32)CombatActor_PopPendingCommand((void*)&ug->actor);
+    temp_r0 = (u32)BtlActor_PopPendingCommand((void*)&ug->actor);
     switch (temp_r0) {
         default:
             break;
@@ -1534,7 +1508,7 @@ s32 func_ov023_020f34a4(u16 arg0, BtlBossDollRG* arg1) {
     BtlBossDollEffParams params;
     params.owner     = arg1;
     params.animIndex = arg0;
-    return EasyTask_CreateTask(&gBattle->mainPool, &data_ov023_020f7650, NULL, 0, NULL, &params);
+    return EasyTask_CreateTask(&gBattle->subPool, &data_ov023_020f7650, NULL, 0, NULL, &params);
 }
 
 void func_ov023_020f34f0(BtlBossDollRG* arg0, BtlBossDollRGCallback arg1) {
@@ -1559,16 +1533,18 @@ void func_ov023_020f3510(BtlBossDollRG* arg0) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov023_020f3550(BtlBossDollRG* arg0, s32 arg1, s32 arg2) {
-    s32  var_r4;
-    u16* temp_r3;
-    u16  temp_lr;
+    u16*         temp_r3;
+    u16          temp_lr;
+    s32          var_r4;
+    BattleActor* owner;
 
+    owner   = arg0->owner;
     temp_r3 = arg0->command;
     temp_lr = *temp_r3;
     if (temp_lr != 0) {
         var_r4   = 0;
         *temp_r3 = 0;
-        if (arg0->owner->isFlipped == 0) {
+        if (owner->isFlipped == 0) {
             var_r4 = 1;
         }
         arg0->unk_160 = var_r4;
@@ -1578,12 +1554,6 @@ s32 func_ov023_020f3550(BtlBossDollRG* arg0, s32 arg1, s32 arg2) {
         }
     }
     switch (temp_lr) {
-        default:
-        case 0:
-        case 3:
-        case 6:
-        case 7:
-            return 0;
         case 4:
             func_ov023_020f34f0((void*)arg0, func_ov023_020f37ec);
             return 1;
@@ -1605,6 +1575,12 @@ s32 func_ov023_020f3550(BtlBossDollRG* arg0, s32 arg1, s32 arg2) {
         case 8:
             func_ov023_020f34f0((void*)arg0, func_ov023_020f4164);
             return 1;
+        default:
+        case 0:
+        case 3:
+        case 6:
+        case 7:
+            return 0;
     }
 }
 
@@ -1781,9 +1757,9 @@ void func_ov023_020f3a40(BtlBossDollRG* arg0) {
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f3b28(BtlBossDollRG* arg0) {
     s32          temp_r0;
-    u16          temp_r5;
-    u16          var_r0;
+    s32          var_r0;
     BattleActor* temp_r4;
+    s32          temp_r5;
 
     temp_r4               = gBattle->partner;
     arg0->actor.zVelocity = 0;
@@ -1819,6 +1795,7 @@ void func_ov023_020f3b28(BtlBossDollRG* arg0) {
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f3c74(BtlBossDollRG* arg0) {
     BattleAttackInfo attack;
+    BattleActor*     partner = gBattle->partner;
 
     if (arg0->stateStep == 0) {
         arg0->actor.zVelocity = 0;
@@ -1826,7 +1803,7 @@ void func_ov023_020f3c74(BtlBossDollRG* arg0) {
     switch (arg0->stateStep) {
         case 0:
             if (arg0->stateTimer == 0) {
-                BtlSe_PlayAtSubX(0x158, ((BattleActor*)gBattle->partner)->position.x);
+                BtlSe_PlayAtSubX(0x158, partner->position.x);
                 BtlSprite_SetAnimFromTable(&arg0->sprites[0], 6U, 1);
                 arg0->animSequence = 0;
                 arg0->stateTimer   = (s16)(arg0->stateTimer + 1);
@@ -1943,13 +1920,11 @@ void func_ov023_020f3e74(BtlBossDollRG* arg0) {
         case 2:
             if (arg0->stateTimer == 0) {
                 BtlSprite_SetAnimFromTable(&arg0->sprites[0], 2U, 0);
-                temp_r0_3 = arg0->targetPosition.x;
                 if (arg0->actor.isFlipped == 0) {
-                    var_r0_2 = temp_r0_3 + 0x28000;
+                    arg0->targetPosition.x += 0x28000;
                 } else {
-                    var_r0_2 = temp_r0_3 - 0x28000;
+                    arg0->targetPosition.x -= 0x28000;
                 }
-                arg0->targetPosition.x = var_r0_2;
                 BtlActor_SetJumpDuration((void*)arg0, 0x10);
                 arg0->stateTimer = 0x10;
             }
@@ -2038,7 +2013,7 @@ s32 func_ov023_020f4328(TaskPool* pool, Task* task, void* args) {
     temp_r5 = params->owner;
     temp_r6 = gBattle->partner;
     MI_CpuSet((void*)temp_r4, 0U, 0x188U);
-    CombatActor_Init(&temp_r4->actor, 1);
+    BtlActor_Init(&temp_r4->actor, 1);
     temp_r4->owner            = (void*)params->owner;
     temp_r4->command          = params->command;
     temp_r4->actor.position.x = (s32)(temp_r5->position.x - 0x8000);
@@ -2081,7 +2056,7 @@ s32 func_ov023_020f4458(TaskPool* pool, Task* task, void* args) {
     if (temp_r1 != NULL) {
         temp_r1(temp_r4);
     }
-    CombatActor_UpdatePhysics(&temp_r4->actor);
+    BtlActor_UpdatePhysics(&temp_r4->actor);
     BtlSprite_Update((void*)&temp_r4->sprites[0]);
     BtlSprite_Update((void*)&temp_r4->sprites[1]);
     return 1;
@@ -2095,7 +2070,7 @@ s32 func_ov023_020f44bc(TaskPool* pool, Task* task, void* args) {
         return 1;
     }
     temp_r4->actor.position.z = (s32)(temp_r4->actor.position.z + temp_r4->zOffset);
-    CombatActor_Render(&temp_r4->actor, (void*)&temp_r4->sprites[0]);
+    BtlActor_Render(&temp_r4->actor, (void*)&temp_r4->sprites[0]);
     BtlHit_DrawSparkOnActor((void*)&temp_r4->sprites[1], (void*)temp_r4);
     temp_r4->actor.position.z = (s32)(temp_r4->actor.position.z - temp_r4->zOffset);
     return 1;
@@ -2121,17 +2096,18 @@ s32 func_ov023_020f458c(BtlBossPlayer01RG* rg, void* arg1) {
 
     spawnArgs[0] = rg;
     spawnArgs[1] = arg1;
-    return EasyTask_CreateTask((void*)(BtlEnmMgr_GetActorPool((void*)rg)), &data_ov023_020f7694, NULL, 0, NULL,
-                               (void*)spawnArgs);
+    return EasyTask_CreateTask((void*)(BtlEnmMgr_GetActorPool((void*)rg)), (const TaskHandle*)&data_ov023_020f7694, NULL, 0,
+                               NULL, (void*)spawnArgs);
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f45c4(BtlBossPly01Eff* arg0) {
+    BattleEnemyActor* owner = arg0->owner;
     if (arg0->unk_6C != 0) {
         return;
     }
     arg0->unk_6C = 1;
-    BtlEnmAi_PlaySe((void*)arg0->owner, 0x166);
+    BtlEnmAi_PlaySe((void*)owner, 0x166);
 }
 
 void func_ov023_020f45f4(BtlBossPly01Eff* arg0) {
@@ -2220,11 +2196,11 @@ s32 func_ov023_020f4690(TaskPool* pool, Task* task, void* args) {
                 effect->unk_66 = (s16)(RNG_Next(0x79U) + 0x3C);
             }
             temp_r1_2 = effect->unk_64;
-            if ((s32)temp_r1_2 <= (s32)(effect->unk_66)) {
-                effect->unk_64 = (s16)(temp_r1_2 + 1);
-            } else {
+            if ((s32)temp_r1_2 > (s32)(effect->unk_66)) {
                 effect->unk_64 = 0;
                 effect->unk_68 = 0;
+            } else {
+                effect->unk_64 = (s16)(temp_r1_2 + 1);
             }
             break;
     }
@@ -2234,23 +2210,22 @@ s32 func_ov023_020f4690(TaskPool* pool, Task* task, void* args) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov023_020f4870(TaskPool* pool, Task* task, void* args) {
-    VtxXY screen;
+    s16 screenX;
+    s16 screenY;
 
     BtlBossPly01Eff*  effect;
     s32               warp;
     BattleEnemyActor* owner;
-    Vec*              ownerPos;
 
-    effect   = task->data;
-    owner    = effect->owner;
-    ownerPos = &owner->actor.position;
+    effect = task->data;
+    owner  = effect->owner;
     if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
-    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex((void*)effect), &screen.x, &screen.y, ownerPos->x, ownerPos->y,
-                           ownerPos->z);
-    warp = 0x80000FFF - ownerPos->y;
-    BtlSprite_SetPosition((void*)&effect->sprite, screen.x, screen.y);
+    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex((void*)effect), &screenX, &screenY, owner->actor.position.x,
+                           owner->actor.position.y, owner->actor.position.z);
+    warp = 0x80000FFF - owner->actor.position.y;
+    BtlSprite_SetPosition((void*)&effect->sprite, screenX, screenY);
     BtlSprite_SetSortKey((void*)&effect->sprite, warp);
     BtlSprite_Render((void*)&effect->sprite);
     return 1;
@@ -2435,7 +2410,7 @@ void func_ov023_020f4d68(BtlBossPlayer01RG* rg) {
 
     switch (rg->unk_1D0) {
         default:
-            return;
+            break;
         case 0:
             if (rg->unk_1CC == 0) {
                 *(u16*)&rg->unk_1C4 = 2U;
@@ -2576,10 +2551,11 @@ void func_ov023_020f500c(BtlBossPlayer01RG* rg) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f519c(BtlBossPlayer01RG* rg) {
-    if (rg->unk_1D0 != 0) {
-        return;
-    }
-    if (rg->unk_1CC != 0) {
+    if (rg->unk_1D0 == 0) {
+        if (rg->unk_1CC != 0) {
+            return;
+        }
+    } else {
         return;
     }
     rg->unk_1C4 = 4;
@@ -2596,10 +2572,11 @@ void func_ov023_020f519c(BtlBossPlayer01RG* rg) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f5230(BtlBossPlayer01RG* rg) {
-    if (rg->unk_1D0 != 0) {
-        return;
-    }
-    if (rg->unk_1CC != 0) {
+    if (rg->unk_1D0 == 0) {
+        if (rg->unk_1CC != 0) {
+            return;
+        }
+    } else {
         return;
     }
     rg->unk_1C4 = 5;
@@ -2628,6 +2605,7 @@ void func_ov023_020f52bc(BtlBossPlayer01RG* rg) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov023_020f5308(TaskPool* pool, Task* task, void* args) {
+    BtlBossPlayer01RG* rg;
     BattleStage*       camera;
     s32                temp_r0_3;
     s32                temp_r0_5;
@@ -2635,24 +2613,23 @@ s32 func_ov023_020f5308(TaskPool* pool, Task* task, void* args) {
     u32                temp_r0_2;
     u32                temp_r0_4;
     u32                temp_r1;
-    BtlBossPlayer01RG* rg;
 
-    rg     = task->data;
     camera = &gBattle->stages[1];
+    rg     = task->data;
     MI_CpuSet((void*)rg, 0U, 0x1DCU);
     temp_r0 = *(u32*)&camera->width;
     temp_r1 = *(u32*)&camera->height;
-    BtlEnmMgr_PlacePartner(((s32)(temp_r0 + (temp_r0 >> 0x1F)) >> 1) + 0x40000, (s32)(temp_r1 + (temp_r1 >> 0x1F)) >> 1);
+    BtlEnmMgr_PlacePartner(((s32)temp_r0 / 2) + 0x40000, (s32)temp_r1 / 2);
     BtlEnmMgr_InitActor((void*)rg, (void*)args);
     BtlEnmAi_LoadSubSprite((void*)rg);
     BtlEnmAi_FacePartner((void*)rg);
     BtlEnmMgr_LinkWithGroup((void*)rg, 0x36);
     temp_r0_2            = *(u32*)&camera->width;
-    temp_r0_3            = ((s32)(temp_r0_2 + (temp_r0_2 >> 0x1F)) >> 1) - 0x40000;
+    temp_r0_3            = ((s32)temp_r0_2 / 2) - 0x40000;
     rg->homeX            = temp_r0_3;
     rg->actor.position.x = temp_r0_3;
     temp_r0_4            = *(u32*)&camera->height;
-    temp_r0_5            = (s32)(temp_r0_4 + (temp_r0_4 >> 0x1F)) >> 1;
+    temp_r0_5            = (s32)temp_r0_4 / 2;
     rg->homeY            = temp_r0_5;
     rg->actor.position.y = temp_r0_5;
     rg->actor.zGravity   = 0;
@@ -2663,8 +2640,8 @@ s32 func_ov023_020f5308(TaskPool* pool, Task* task, void* args) {
     rg->unk_1D8          = 1;
     BtlEnmAi_ResetState((void*)rg);
     rg->actor.zVelocity = 0;
-    rg->actor.zGravity  = 0;
     rg->unk_1D4         = func_ov023_020f4aa8;
+    rg->actor.zGravity  = 0;
     rg->unk_1D0         = 0;
     rg->unk_1CC         = 0;
     func_ov023_020f458c((void*)rg, (void*)&rg->unk_1C4);
@@ -2681,7 +2658,7 @@ s32 func_ov023_020f5410(TaskPool* pool, Task* task, void* args) {
     if (data_ov023_020f7c60 != 0) {
         return 1;
     }
-    temp_r0 = (u32)CombatActor_PopPendingCommand((void*)&rg->actor);
+    temp_r0 = (u32)BtlActor_PopPendingCommand((void*)&rg->actor);
     switch (temp_r0) {
         default:
             break;
@@ -2779,8 +2756,6 @@ s32 func_ov023_020f5600(BtlPiranha* arg0, BtlPiranha* arg1) {
         if (((s32)(temp_r2 - 0x10000) < temp_r1) && (temp_r1 < (s32)(temp_r2 + 0x10000))) {
             return 1;
         }
-
-        return 0;
     }
     return 0;
 }
@@ -2797,17 +2772,10 @@ s32 func_ov023_020f5644(BtlPiranha* arg0) {
         var_r6 = 0xF;
         var_r5 = 0x1E;
     }
-    if (var_r6 < var_r5) {
-    loop_5:
+    for (; var_r6 < var_r5; var_r6++) {
         if ((var_r6 != arg0->index) && (func_ov023_020f5600((void*)arg0, (void*)data_ov023_020f7c64[var_r6]) != 0)) {
             return 1;
         }
-        var_r6 += 1;
-        if (var_r6 >= var_r5) {
-
-            return 0;
-        }
-        goto loop_5;
     }
     return 0;
 }
@@ -2819,9 +2787,9 @@ s32 func_ov023_020f56ac(TaskPool* pool, Task* task, void* args) {
     u16          temp_r0;
     u16          temp_r5_2;
     u16          temp_ret;
-    BattleStage* camera;
-    u8           temp_r1;
     BtlPiranha*  piranha;
+    u8           temp_r1;
+    BattleStage* camera;
 
     piranha = task->data;
     camera  = &gBattle->stages[0];
@@ -2839,8 +2807,8 @@ s32 func_ov023_020f56ac(TaskPool* pool, Task* task, void* args) {
     temp_r0              = RNG_Next(3U);
     anim.anim.animIndex  = temp_r5_2 + 1;
     anim.anim.unk_20     = temp_r0 + 4;
-    anim.anim.unk_1C     = 1;
     anim.anim.bits_10_11 = 0;
+    anim.anim.unk_1C     = 1;
     anim.anim.unk_26     = 2;
     anim.anim.unk_28     = 3;
     anim.animTable       = 0;
@@ -2870,7 +2838,7 @@ s32 func_ov023_020f580c(TaskPool* pool, Task* task, void* args) {
     s32         var_r8;
     u16         temp_r9;
     u16         temp_ret;
-    u16         var_r10;
+    s32         var_r10;
     u8          temp_r0;
 
     piranha = task->data;
@@ -2885,12 +2853,11 @@ s32 func_ov023_020f580c(TaskPool* pool, Task* task, void* args) {
         piranha->moveTimer = (u8)(temp_r0 - 1);
         BtlMgr_MoveByAngle((void*)&piranha->position, (void*)&piranha->position.y, piranha->angle, 0x119A);
     } else {
+        previous           = piranha->position;
         piranha->moveTimer = 0xCU;
         temp_r9            = piranha->angle;
-        previous.x         = piranha->position.x;
-        previous.y         = piranha->position.y;
         piranha->angle     = func_ov023_020f55c8((void*)piranha);
-        if ((RNG_Next(0x80U) >> 6) != 0) {
+        if (((u32)RNG_Next(0x80U) >> 6) != 0) {
             var_r10 = RNG_Next(0x2000U);
         } else {
             var_r10 = 0 - RNG_Next(0x2000U);
@@ -2899,8 +2866,7 @@ s32 func_ov023_020f580c(TaskPool* pool, Task* task, void* args) {
     loop_10:
         BtlMgr_MoveByAngle((void*)&piranha->position, (void*)&piranha->position.y, piranha->angle, 0x119A);
         if (func_ov023_020f5644((void*)piranha) != 0) {
-            piranha->position.x = previous.x;
-            piranha->position.y = previous.y;
+            piranha->position = previous;
             var_r8 += 1;
             piranha->angle = (u16)(piranha->angle + var_r10);
             if (var_r8 < 4) {
@@ -2908,7 +2874,7 @@ s32 func_ov023_020f580c(TaskPool* pool, Task* task, void* args) {
             }
         }
         if (func_02026528(piranha->angle, temp_r9) >= 0x3000) {
-            BtlSprite_SetAnim(&piranha->sprite, func_ov023_020f57ec(&piranha->sprite), 0);
+            BtlSprite_SetAnim(&piranha->sprite, (u16)(func_ov023_020f57ec(&piranha->sprite) + 0), 0);
         } else if (BtlSprite_SetAnim(&piranha->sprite, func_ov023_020f557c((s32)(piranha->angle)), 0) != 0) {
             temp_ret                          = RNG_Next(0x136U);
             piranha->sprite.sprite.frameTimer = temp_ret / 10 + 1;
@@ -2923,7 +2889,8 @@ s32 func_ov023_020f580c(TaskPool* pool, Task* task, void* args) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov023_020f59bc(TaskPool* pool, Task* task, void* args) {
-    VtxXY screen;
+    s16 screenX;
+    s16 screenY;
 
     BtlPiranha* piranha;
     s32         temp_r5;
@@ -2932,10 +2899,10 @@ s32 func_ov023_020f59bc(TaskPool* pool, Task* task, void* args) {
     if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
-    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex(&piranha->sprite), (void*)&screen.x, (void*)&screen.y,
+    BtlStage_WorldToScreen(BtlEnmMgr_GetSpriteStageIndex(&piranha->sprite), (void*)&screenX, (void*)&screenY,
                            piranha->position.x, piranha->position.y, 0x10000);
     temp_r5 = 0x801FFFFF - piranha->position.y;
-    BtlSprite_SetPosition(&piranha->sprite, (s32)screen.x, (s32)screen.y);
+    BtlSprite_SetPosition(&piranha->sprite, (s32)screenX, (s32)screenY);
     BtlSprite_SetSortKey(&piranha->sprite, temp_r5);
     BtlSprite_Render(&piranha->sprite);
     return 1;
@@ -2947,13 +2914,13 @@ s32 func_ov023_020f5a44(TaskPool* pool, Task* task, void* args) {
 }
 
 s32 func_ov023_020f5a58(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov023_020f787c;
+    TaskStages stages = *(const TaskStages*)&data_ov023_020f787c;
     return stages.iter[arg3](pool, task, arg2);
 }
 
-s32 func_ov023_020f5aa0(s32 unused0, s8 arg1) {
+s32 func_ov023_020f5aa0(s32 unused0, s32 arg1) {
     s8 index = arg1;
-    return EasyTask_CreateTask(&gBattle->mainPool, &data_ov023_020f7870, NULL, 0, NULL, &index);
+    return EasyTask_CreateTask(&gBattle->subPool, &data_ov023_020f7870, NULL, 0, NULL, &index);
 }
 
 void func_ov023_020f5ae8(BtlFldBoss11RG* rg, BtlFldBoss11RGCallback arg1) {
@@ -2974,8 +2941,8 @@ void func_ov023_020f5ba0(BtlFldBoss11RG* rg) {
     s16 temp_r1;
 
     if (rg->stateTimer == 0) {
-        rg->camera->shakeX = -0x48000;
-        rg->stateTimer     = 0x64;
+        rg->camera->panOffsetY = -0x48000;
+        rg->stateTimer         = 0x64;
     }
     temp_r1 = rg->stateTimer;
     if ((s32)temp_r1 > 0) {
@@ -3013,7 +2980,7 @@ void func_ov023_020f5c18(BattleStage* camera) {
     camera->viewX += stepX;
     camera->focusY += stepY;
     camera->focusZ += stepZ;
-    camera->viewY = camera->focusZ + (camera->shakeX + camera->focusY);
+    camera->viewY = camera->focusZ + (camera->panOffsetY + camera->focusY);
 
     minX = camera->left + 0x80000;
     maxX = camera->left + camera->width / 2;
@@ -3051,40 +3018,32 @@ void func_ov023_020f5e68(BtlFldBoss11RG* rg) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f5e84(BtlFldBoss11RG* rg) {
-    VtxXY screen;
+    s16 screenX;
+    s16 screenY;
+    s32 temp_ip;
+    s32 temp_r4;
 
-    BattleSprite* temp_r0_2;
-    s16           temp_r2;
-    s32           temp_ip;
-    s32           temp_r4;
-    u16           temp_r1;
-    u32           temp_r0;
-
-    temp_r1 = rg->scrollTimer;
-    temp_ip = temp_r1 * 0x452;
-    temp_r0 = (u32)rg->camera->width;
-    temp_r4 = (temp_ip >> 0xC) - (0x30 * (((u32)(temp_ip >> 0xC) >> 0x1F) + ((temp_r1 * 0x452) / 196608)));
-    BtlStage_WorldToScreen(1, (void*)&screen.x, (void*)&screen.y, (s32)(temp_r0 + (temp_r0 >> 0x1F)) >> 1, -0x80000, 0);
-    temp_r2  = screen.y + temp_r4;
-    screen.y = temp_r2;
-    BtlSprite_SetPosition(&rg->sprite, (s32)screen.x, (s32)temp_r2);
+    temp_ip = rg->scrollTimer * 0x452;
+    temp_r4 = (temp_ip >> 0xC) % 0x30;
+    BtlStage_WorldToScreen(1, (void*)&screenX, (void*)&screenY, rg->camera->width / 2, -0x80000, 0);
+    screenY = (s16)(screenY + temp_r4);
+    BtlSprite_SetPosition(&rg->sprite, (s32)screenX, (s32)screenY);
     BtlSprite_Render(&rg->sprite);
     if (temp_r4 > 0) {
-        BtlSprite_SetPosition(&rg->sprite, (s32)screen.x, (s32)(s16)(screen.y - 0x30));
+        BtlSprite_SetPosition(&rg->sprite, (s32)screenX, (s32)(s16)(screenY - 0x30));
         BtlSprite_Render(&rg->sprite);
     }
-    BtlSprite_SetPosition(&rg->sprite, (s32)screen.x, (s32)screen.y);
+    BtlSprite_SetPosition(&rg->sprite, (s32)screenX, (s32)screenY);
     BtlSprite_Render(&rg->sprite);
     if (temp_r4 < 0x30) {
-        BtlSprite_SetPosition(&rg->sprite, (s32)screen.x, (s32)(s16)(screen.y + 0x30));
+        BtlSprite_SetPosition(&rg->sprite, (s32)screenX, (s32)(s16)(screenY + 0x30));
         BtlSprite_Render(&rg->sprite);
     }
-    temp_r0_2 = &rg->sprite;
     if (data_ov023_020f7c60 != 0) {
-        BtlSprite_SetPaletteSource((void*)temp_r0_2, 5);
+        BtlSprite_SetPaletteSource((void*)&rg->sprite, 5);
         return;
     }
-    BtlSprite_SetPaletteSource((void*)temp_r0_2, 4);
+    BtlSprite_SetPaletteSource((void*)&rg->sprite, 4);
 }
 
 void func_ov023_020f5fc4(BtlFldBoss11RG* rg) {
@@ -3114,7 +3073,7 @@ s32 func_ov023_020f5fd4(TaskPool* pool, Task* task, void* args) {
     MI_CpuSet((void*)rg, 0U, 0xD8U);
     func_ov023_020f5afc();
     rg->camera = &gBattle->stages[1];
-    gBattle->stages[1].flags |= 1;
+    rg->camera->flags |= 1;
     temp_r0              = DatMgr_LoadPackEntry(1, NULL, 0, (BinIdentifier*)&data_ov023_020f78a4, 1, 0);
     rg->data             = temp_r0;
     var_r1               = Data_GetPackEntryData(temp_r0, 1);
@@ -3137,7 +3096,7 @@ s32 func_ov023_020f5fd4(TaskPool* pool, Task* task, void* args) {
     func_0200d858(&rg->maps[1], 0, 1, 0);
     var_r1_2    = Data_GetPackEntryData(rg->data, 3);
     rg->palette = PaletteMgr_AllocPalette((void*)g_PaletteManagers[1], (void*)var_r1_2, 0U, 0, 0xFU);
-    if (*(s32*)args == 0) {
+    if (*(u16*)args == 0) {
         temp_r3           = rg->camera;
         temp_r3->viewX    = (s32)(temp_r3->targetX);
         temp_r3_2         = rg->camera;
@@ -3177,11 +3136,10 @@ s32 func_ov023_020f6268(TaskPool* pool, Task* task, void* args) {
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov023_020f62dc(TaskPool* pool, Task* task, void* args) {
     BtlFldBoss11RG* state = task->data;
-    Data*           data  = state->data;
     if (data_ov023_020f7c60 != 0) {
-        PaletteMgr_SetSource(g_PaletteManagers[1], state->palette, Data_GetPackEntryData(data, 4));
+        PaletteMgr_SetSource(g_PaletteManagers[1], state->palette, Data_GetPackEntryData(state->data, 4));
     } else {
-        PaletteMgr_SetSource(g_PaletteManagers[1], state->palette, Data_GetPackEntryData(data, 3));
+        PaletteMgr_SetSource(g_PaletteManagers[1], state->palette, Data_GetPackEntryData(state->data, 3));
     }
     func_ov023_020f5e84(state);
     return 1;
@@ -3242,7 +3200,7 @@ void func_ov023_020f64f8(BattleStage* camera) {
     camera->viewX += stepX;
     camera->focusY += stepY;
     camera->focusZ += stepZ;
-    camera->viewY = camera->focusZ + (camera->shakeX + camera->focusY);
+    camera->viewY = camera->focusZ + (camera->panOffsetY + camera->focusY);
 
     minX = camera->left + 0x70000;
     maxX = (camera->left - 0x80000) + camera->width;
@@ -3273,23 +3231,22 @@ void func_ov023_020f6624(BtlFldBoss11UG* ug) {
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f6718(BtlFldBoss11UG* ug, s32 arg1, u8 arg2, s32 arg3, u16 arg4, s32 arg5) {
     s32             step       = (arg5 * ug->animationTimer) >> 12;
-    s32             entryIndex = arg1 + (step % 8) * 3 + 1;
+    s32             entryIndex = arg1 + ((step % 8) * 3 + 1);
     s32             scroll     = (step / 8) % arg3;
     BgResourceData* tiles      = Data_GetPackEntryData(ug->animationData, entryIndex);
     // Retail still adds the four-byte resource header if the lookup fails.
-    u8* pixels   = tiles != NULL ? tiles->payload : (u8*)4;
-    s32 rowBytes = arg2 << 5;
+    u8* pixels = (u8*)tiles + 4;
     if (scroll != 0) {
         func_02001b44(7, g_BgResourceManagers[0]->vramBase + (ug->charResources[0]->bitmapIndex << 8) + ((arg4 + 0x200) << 5),
-                      &pixels[(arg3 - scroll) * rowBytes], scroll * rowBytes);
+                      &pixels[(arg3 - scroll) * (arg2 << 5)], scroll * (arg2 << 5));
     }
     if (scroll == arg3) {
         return;
     }
     func_02001b44(7,
                   g_BgResourceManagers[0]->vramBase + (ug->charResources[0]->bitmapIndex << 8) + ((arg4 + 0x200) << 5) +
-                      scroll * rowBytes,
-                  pixels, (arg3 - scroll) * rowBytes);
+                      scroll * (arg2 << 5),
+                  pixels, (arg3 - scroll) * (arg2 << 5));
 }
 
 void func_ov023_020f682c(BtlFldBoss11UG* ug) {
@@ -3318,9 +3275,8 @@ void func_ov023_020f6898(BtlFldBoss11UG* ug) {
         ug->highlightedSprite = (s32)RNG_Next(3U);
     }
     DatMgr_ReleaseData((void*)ug->stepData);
-    temp_r0      = DatMgr_LoadPackEntry(1, NULL, 0, (BinIdentifier*)&data_ov023_020f797c, ug->stepIndex + 1, 0);
-    ug->stepData = temp_r0;
-    tiles        = Data_GetPackEntryData(temp_r0, 1);
+    ug->stepData = DatMgr_LoadPackEntry(1, NULL, 0, (BinIdentifier*)&data_ov023_020f797c, ug->stepIndex + 1, 0);
+    tiles        = Data_GetPackEntryData(ug->stepData, 1);
     func_02001b44(7, (*g_BgResourceManagers)->vramBase + (ug->charResources[1]->bitmapIndex << 8) + 0x4800, tiles->payload,
                   0x1000);
 }
@@ -3339,7 +3295,7 @@ void func_ov023_020f6a44(BtlFldBoss11UG* ug) {
     }
     temp_r1 = ug->stateTimer;
     if ((s32)temp_r1 > 0) {
-        func_02026590(&ug->camera->shakeX, 0, (u16)temp_r1);
+        func_02026590(&ug->camera->panOffsetY, 0, (u16)temp_r1);
         ug->stateTimer = (s16)(ug->stateTimer - 1);
     }
     if ((s32)(ug->stateTimer) > 0) {
@@ -3366,7 +3322,8 @@ void func_ov023_020f6b2c(BtlFldBoss11UG* ug) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f6b64(BtlFldBoss11UG* ug) {
-    VtxXY screen;
+    s16 screenX;
+    s16 screenY;
 
     BattleSprite* sprite;
     s32           temp_ip;
@@ -3375,23 +3332,23 @@ void func_ov023_020f6b64(BtlFldBoss11UG* ug) {
 
     temp_r2 = ug->scrollTimer;
     temp_ip = temp_r2 * 0x452;
-    temp_r4 = (temp_ip >> 0xC) - (0x50 * (((u32)(temp_ip >> 0xC) >> 0x1F) + ((temp_r2 * 0x452) / 327680)));
-    BtlStage_WorldToScreen(0, (void*)&screen.x, (void*)&screen.y, 0xF3000, 0, -0x91000);
-    screen.y += temp_r4;
+    temp_r4 = (temp_ip >> 0xC) % 0x50;
+    BtlStage_WorldToScreen(0, (void*)&screenX, (void*)&screenY, 0xF3000, 0, -0x91000);
+    screenY += temp_r4;
     if (temp_r4 < 0x50) {
-        BtlSprite_SetPosition(&ug->scrollingSprites[0], (s32)screen.x, (s32)screen.y);
+        BtlSprite_SetPosition(&ug->scrollingSprites[0], (s32)screenX, (s32)screenY);
         BtlSprite_Render(&ug->scrollingSprites[0]);
     }
     if (temp_r4 > 0x10) {
-        BtlSprite_SetPosition(&ug->scrollingSprites[0], (s32)screen.x, (s32)(s16)(screen.y - 0x50));
+        BtlSprite_SetPosition(&ug->scrollingSprites[0], (s32)screenX, (s32)(s16)(screenY - 0x50));
         BtlSprite_Render(&ug->scrollingSprites[0]);
     }
     if (temp_r4 < 0x10) {
-        BtlSprite_SetPosition(&ug->scrollingSprites[1], (s32)screen.x, (s32)(s16)(screen.y + 0x40));
+        BtlSprite_SetPosition(&ug->scrollingSprites[1], (s32)screenX, (s32)(s16)(screenY + 0x40));
         BtlSprite_Render(&ug->scrollingSprites[1]);
     }
     if (temp_r4 > 0) {
-        BtlSprite_SetPosition(&ug->scrollingSprites[1], (s32)screen.x, (s32)(s16)(screen.y - 0x10));
+        BtlSprite_SetPosition(&ug->scrollingSprites[1], (s32)screenX, (s32)(s16)(screenY - 0x10));
         BtlSprite_Render(&ug->scrollingSprites[1]);
     }
     sprite = &ug->scrollingSprites[0];
@@ -3412,7 +3369,8 @@ void func_ov023_020f6cb0(BtlFldBoss11UG* ug) {
 void func_ov023_020f6cd8(BtlFldBoss11UG* ug) {
     u32 i;
     for (i = 0; i < 3; i++) {
-        BtlSprite_LoadFromTable(0, &ug->extraSprites[i], (BinIdentifier*)data_ov023_020f795c, data_ov023_020f7904, 0, 4, 0);
+        BtlSprite_LoadFromTable(0, &ug->extraSprites[i], (BinIdentifier*)data_ov023_020f795c, data_ov023_020f7904.anims, 0, 4,
+                                0);
         BtlSprite_SetPriority(&ug->extraSprites[i], 3);
     }
 }
@@ -3424,63 +3382,53 @@ void func_ov023_020f6d44(BtlFldBoss11UG* ug) {
     }
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov023_020f6d6c(BtlFldBoss11UG* ug) {
-    VtxXY screen;
-
-    BattleSprite* sprite;
-    BattleSprite* var_r9;
-    s16           var_r6;
-    s32           temp_r3;
-    s32           temp_r3_2;
+    s16           screenX;
+    s16           screenY;
+    s32           var_r0;
+    s32           var_r4;
+    s32           var_r5;
+    s32           var_r6;
+    s32           var_r7;
     s32           var_r8;
-    u16           var_r0;
-    u32           temp_r1;
-    u32           temp_r2;
-    u32           temp_r2_2;
-    u32           temp_r2_3;
-    u32           var_r5;
+    s32           temp_r3_2;
+    BattleSprite* var_r9;
 
     if ((s32)(ug->stepIndex) >= 0xC) {
         return;
     }
-    BtlStage_WorldToScreen(0, (void*)&screen.x, (void*)&screen.y, 0x2A000, 0, -0x70000);
+    BtlStage_WorldToScreen(0, (void*)&screenX, (void*)&screenY, 0x2A000, 0, -0x70000);
+    var_r4 = 0x7FFFFFFF;
     var_r5 = 0;
     var_r8 = 0;
+    var_r9 = &ug->extraSprites[0];
     do {
-        var_r9    = &ug->extraSprites[var_r5];
-        temp_r3   = ug->stepIndex;
-        temp_r1   = (u32)temp_r3 >> 0x1F;
-        var_r0    = temp_r1 + Overlay023_RotateRight((temp_r3 << 0x1F) - temp_r1, 0x1F);
-        temp_r2   = (u32)temp_r3 >> 0x1F;
-        temp_r3_2 = temp_r2 + Overlay023_RotateRight((temp_r3 << 0x1E) - temp_r2, 0x1E);
+        var_r0 = ug->stepIndex % 2;
         if (var_r5 == ug->highlightedSprite) {
             var_r0 += 4;
         }
-        if (((temp_r3_2 < 2) &&
-             (temp_r2_2 = var_r5 >> 0x1F, ((temp_r2_2 + Overlay023_RotateRight((var_r5 << 0x1F) - temp_r2_2, 0x1F)) == 0))) ||
-            ((temp_r3_2 >= 2) &&
-             (temp_r2_3 = var_r5 >> 0x1F, ((temp_r2_3 + Overlay023_RotateRight((var_r5 << 0x1F) - temp_r2_3, 0x1F)) == 1))))
-        {
-            var_r6 = screen.x;
+        temp_r3_2 = ug->stepIndex % 4;
+        if (((temp_r3_2 < 2) && ((var_r5 % 2) == 0)) || ((temp_r3_2 >= 2) && ((var_r5 % 2) == 1))) {
+            var_r6 = screenX;
         } else {
             var_r0 += 2;
-            var_r6 = screen.x + 0x29;
+            var_r6 = screenX + 0x29;
         }
+        var_r7 = screenY + var_r8;
         BtlSprite_SetAnimFromTable((void*)var_r9, var_r0, 0);
-        BtlSprite_SetPosition((void*)var_r9, (s32)(s16)(var_r6 - 0x10), (s32)(s16)(screen.y + var_r8));
-        BtlSprite_SetSortKey((void*)var_r9, 0x7FFFFFFF);
+        BtlSprite_SetPosition((void*)var_r9, (s32)(s16)(var_r6 - 0x10), (s32)(s16)var_r7);
+        BtlSprite_SetSortKey((void*)var_r9, var_r4);
         BtlSprite_Update((void*)var_r9);
         BtlSprite_Render((void*)var_r9);
         var_r5 += 1;
         var_r8 += 0x1B;
+        var_r9 += 1;
     } while (var_r5 < 3U);
-    sprite = &ug->extraSprites[0];
     if (data_ov023_020f7c60 != 0) {
-        BtlSprite_SetPaletteSource((void*)sprite, 5);
+        BtlSprite_SetPaletteSource((void*)&ug->extraSprites[0], 5);
         return;
     }
-    BtlSprite_SetPaletteSource((void*)sprite, 4);
+    BtlSprite_SetPaletteSource((void*)&ug->extraSprites[0], 4);
 }
 
 void func_ov023_020f6ecc(BtlFldBoss11UG* ug) {
@@ -3525,7 +3473,7 @@ s32 func_ov023_020f6ef4(TaskPool* pool, Task* task, void* args) {
     MI_CpuSet((void*)ug, 0U, 0x288U);
     func_ov023_020f644c();
     ug->camera = &gBattle->stages[0];
-    gBattle->stages[0].flags |= 1;
+    ug->camera->flags |= 1;
     temp_r0                      = DatMgr_LoadPackEntry(1, NULL, 0, (BinIdentifier*)&data_ov023_020f7944, 1, 0);
     ug->data                     = temp_r0;
     var_r1                       = Data_GetPackEntryData(temp_r0, 1);
@@ -3561,7 +3509,7 @@ s32 func_ov023_020f6ef4(TaskPool* pool, Task* task, void* args) {
     var_r1_2          = Data_GetPackEntryData(ug->data, 9);
     ug->palette       = PaletteMgr_AllocPalette((void*)(*g_PaletteManagers), (void*)var_r1_2, 0U, 0, 0xFU);
     ug->animationData = DatMgr_LoadRawData(1, NULL, 0, (BinIdentifier*)&data_ov023_020f794c);
-    if (*(s32*)args == 0) {
+    if (*(u16*)args == 0) {
         temp_r3           = ug->camera;
         temp_r3->viewX    = (s32)(temp_r3->targetX);
         temp_r3_2         = ug->camera;
@@ -3570,7 +3518,7 @@ s32 func_ov023_020f6ef4(TaskPool* pool, Task* task, void* args) {
         temp_r3_3->focusZ = (s32)(temp_r3_3->targetZ);
         func_ov023_020f6434((void*)ug, func_ov023_020f6a44);
     } else {
-        ug->camera->shakeX = 0;
+        ug->camera->panOffsetY = 0;
         func_ov023_020f6434((void*)ug, NULL);
     }
     func_ov023_020f6624((void*)ug);
@@ -3605,11 +3553,10 @@ s32 func_ov023_020f72a4(TaskPool* pool, Task* task, void* args) {
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov023_020f7328(TaskPool* pool, Task* task, void* args) {
     BtlFldBoss11UG* state = task->data;
-    Data*           data  = state->data;
     if (data_ov023_020f7c60 != 0) {
-        PaletteMgr_SetSource(g_PaletteManagers[0], state->palette, Data_GetPackEntryData(data, 10));
+        PaletteMgr_SetSource(g_PaletteManagers[0], state->palette, Data_GetPackEntryData(state->data, 10));
     } else {
-        PaletteMgr_SetSource(g_PaletteManagers[0], state->palette, Data_GetPackEntryData(data, 9));
+        PaletteMgr_SetSource(g_PaletteManagers[0], state->palette, Data_GetPackEntryData(state->data, 9));
     }
     func_ov023_020f6b64(state);
     func_ov023_020f6d6c(state);
@@ -3637,6 +3584,6 @@ s32 func_ov023_020f73c0(TaskPool* pool, Task* task, void* args) {
 }
 
 s32 func_ov023_020f7458(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov023_020f78e4;
+    TaskStages stages = *(const TaskStages*)&data_ov023_020f78e4;
     return stages.iter[arg3](pool, task, arg2);
 }

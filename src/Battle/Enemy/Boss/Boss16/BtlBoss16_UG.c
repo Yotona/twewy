@@ -26,9 +26,7 @@ void func_ov024_020f4d3c(BtlBoss16* boss) {
         return;
     }
     temp_r2 = gBattle->bossMaxHp * 3;
-    if ((s32)(gBattle->bossDamageByPartner + gBattle->bossDamageByPlayer) <
-        (s32)((s32)(temp_r2 + ((u32)(temp_r2 >> 1) >> 0x1E)) >> 2))
-    {
+    if ((s32)(gBattle->bossDamageByPartner + gBattle->bossDamageByPlayer) < (s32)(temp_r2 / 4)) {
         return;
     }
     boss->unk_228 = 1;
@@ -100,9 +98,9 @@ void func_ov024_020f4f70(BtlBoss16* boss) {
 }
 
 void func_ov024_020f4fd8(BtlBoss16* boss) {
+    s32 temp_r4;
     s32 temp_r0;
     s32 temp_r0_2;
-    s32 temp_r4;
 
     if (boss->unk_20C == 0) {
         BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0U, 0);
@@ -115,10 +113,10 @@ void func_ov024_020f4fd8(BtlBoss16* boss) {
         // The SDK macro evaluates RNG_Next twice per coordinate, as retail does.
         temp_r0                = FX32_CONVERT(RNG_Next((u32)((s32)gBattle->stages[0].width >> 0xC)));
         temp_r0_2              = FX32_CONVERT(RNG_Next((u32)((s32)gBattle->stages[0].height >> 0xC)));
-        boss->homeX            = temp_r0;
-        boss->actor.position.x = temp_r0;
-        boss->homeY            = temp_r0_2;
-        boss->actor.position.y = temp_r0_2;
+        boss->actor.position.x = boss->homeX = temp_r0;
+
+        boss->actor.position.y = boss->homeY = temp_r0_2;
+
         BtlEnmAi_FacePlayer((void*)boss);
         BtlEnmAi_PlaySe((void*)boss, 0x2B5);
     }
@@ -155,7 +153,7 @@ void func_ov024_020f5244(BtlBoss16* boss) {
 
 void func_ov024_020f52a8(BtlBoss16* boss) {
     s16 temp_r5;
-    s16 var_r0;
+    s32 var_r0;
 
     if (boss->unk_20C == 0) {
         BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x17U, 1);
@@ -230,7 +228,7 @@ s32 func_ov024_020f54a8(TaskPool* pool, Task* task, void* args) {
     BtlBoss16*        boss;
 
     boss = task->data;
-    switch ((u32)CombatActor_PopPendingCommand((void*)&boss->actor)) {
+    switch ((u32)BtlActor_PopPendingCommand((void*)&boss->actor)) {
         default:
             break;
         case 1:

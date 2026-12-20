@@ -4,12 +4,12 @@ const BinIdentifier data_ov018_020ff2f0 = {3, data_ov018_020ff5f0};
 
 const TaskHandle data_ov018_020ff2f8 = {data_ov018_020ff5dc, func_ov018_020fe3dc, 0x94};
 
-const u16 data_ov018_020ff304[7] = {
-    0x002C, 0x0028, 0x0028, 0x002C, 0x0033, 0x0033, 0x0033,
-};
-
 const u16 data_ov018_020ff312[7] = {
     0x001F, 0x0020, 0x0020, 0x0021, 0x0022, 0x0023, 0x0024,
+};
+
+const u16 data_ov018_020ff304[7] = {
+    0x002C, 0x0028, 0x0028, 0x002C, 0x0033, 0x0033, 0x0033,
 };
 
 const TaskStages data_ov018_020ff320 = {
@@ -30,6 +30,8 @@ const BattleSpriteAnim data_ov018_020ff330[7] = {
 };
 
 char data_ov018_020ff5dc[20] = "TaskBoss00OBJ_UG";
+
+char data_ov018_020ff5f0[36] = "Apl_Mor/Grp_BtlFldBoss00OBJ_UG.bin";
 
 void func_ov018_020fdeb8(Boss00OBJUG* ug, void (*arg1)(Boss00OBJUG*)) {
     ug->unk_78 = arg1;
@@ -58,8 +60,7 @@ s32 func_ov018_020fdecc(Boss00Bounce* bounce, s32* position, s32* velocity) {
                 bounce->duration = 0xE;
                 bounce->phase    = (s16)(bounce->phase + 1);
             }
-        default:
-            return 1;
+            break;
         case 1:
             if (bounce->timer == 0) {
                 *velocity = 0xB33;
@@ -74,8 +75,7 @@ s32 func_ov018_020fdecc(Boss00Bounce* bounce, s32* position, s32* velocity) {
                 bounce->duration = 0xC;
                 bounce->phase    = (s16)(bounce->phase + 1);
             }
-
-            return 1;
+            break;
         case 2:
             if (bounce->timer == 0) {
                 *velocity = 0x666;
@@ -90,9 +90,9 @@ s32 func_ov018_020fdecc(Boss00Bounce* bounce, s32* position, s32* velocity) {
                 return 0;
             }
             bounce->timer = (s16)(temp_r1_3 + 1);
-
-            return 1;
+            break;
     }
+    return 1;
 }
 
 void func_ov018_020fe090(Boss00OBJUG* ug) {
@@ -154,13 +154,12 @@ s32 func_ov018_020fe1c0(TaskPool* pool, Task* task, void* args) {
     ug->unk_64 = (s32)(ug->spawn.position.y);
     ug->unk_68 = (s32)(ug->spawn.position.z);
     temp_ip_2  = ug->spawn.variant;
-    if ((u32)temp_ip_2 < 4U) {
-        BtlSprite_LoadFromTable(0, (void*)&ug->sprite, &data_ov018_020ff2f0, data_ov018_020ff330, (u16)(s32)temp_ip_2,
-                                (u16)(s32)data_ov018_020ff312[(u32)(data_ov018_020ff646 << 0x1E) >> 0x1D],
-                                (u16)(s32)data_ov018_020ff304[temp_ip_2]);
+    if (temp_ip_2 < 4U) {
+        BtlSprite_LoadFromTable(0, (void*)&ug->sprite, &data_ov018_020ff2f0, data_ov018_020ff330, temp_ip_2,
+                                data_ov018_020ff312[data_ov018_020ff646 & 3], data_ov018_020ff304[temp_ip_2]);
     } else {
-        BtlSprite_LoadFromTable(0, (void*)&ug->sprite, &data_ov018_020ff2f0, data_ov018_020ff330, (u16)(s32)temp_ip_2,
-                                (u16)(s32)data_ov018_020ff312[temp_ip_2], (u16)(s32)data_ov018_020ff304[temp_ip_2]);
+        BtlSprite_LoadFromTable(0, (void*)&ug->sprite, &data_ov018_020ff2f0, data_ov018_020ff330, temp_ip_2,
+                                data_ov018_020ff312[temp_ip_2], data_ov018_020ff304[temp_ip_2]);
     }
     func_ov018_020fdeb8((void*)&ug->sprite, func_ov018_020fe18c);
     return 1;
@@ -173,19 +172,19 @@ s32 func_ov018_020fe2bc(TaskPool* pool, Task* task) {
     if ((u32)(ug->spawn.variant) >= 4U) {
         ug->unk_68 = (s32)(ug->spawn.position.z);
     } else {
-        BtlSprite_SetPaletteSource((void*)ug, (s32)data_ov018_020ff312[(u32)(data_ov018_020ff646 << 0x1E) >> 0x1D]);
+        BtlSprite_SetPaletteSource((void*)ug, (s32)data_ov018_020ff312[data_ov018_020ff646 & 3]);
     }
     func_ov018_020fdeb8((void*)ug, func_ov018_020fe18c);
     return 1;
 }
 
 s32 func_ov018_020fe318(TaskPool* pool, Task* task, void* args) {
-    s32 (*temp_r1)(void*);
     Boss00OBJUG* ug;
+    s32 (*temp_r1)(void*);
 
     ug = task->data;
     if (data_ov018_020ff646 & 4) {
-        return func_ov018_020fe2bc((s32)pool, (void*)task);
+        return func_ov018_020fe2bc(pool, task);
     }
     temp_r1 = ((s32(*)(void*))ug->unk_78);
     if (temp_r1 != NULL) {
@@ -222,34 +221,32 @@ void func_ov018_020fe424(void) {
     Boss00AttackSpawn spawn;
     s32               temp_r0;
     s32               temp_r0_2;
-    TaskPool*         pool;
 
-    pool             = &gBattle->commonPool;
     temp_r0          = gBattle->stages[0].width;
     spawn.position.x = (s32)(temp_r0 + ((u32)temp_r0 >> 0x1F)) >> 1;
     temp_r0_2        = gBattle->stages[0].height;
     spawn.position.y = (s32)(temp_r0_2 + ((u32)temp_r0_2 >> 0x1F)) >> 1;
     spawn.position.z = -0x7C000;
     spawn.variant    = 4;
-    EasyTask_CreateTask((void*)pool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
+    EasyTask_CreateTask((void*)&gBattle->commonPool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
     spawn.position.x = 0x10000;
     spawn.position.z = -0x12000;
     spawn.position.y = gBattle->stages[0].height;
     spawn.variant    = 0;
-    EasyTask_CreateTask((void*)pool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
+    EasyTask_CreateTask((void*)&gBattle->commonPool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
     spawn.position.x = 0x74000;
     spawn.position.y = gBattle->stages[0].height;
     spawn.variant    = 1;
     spawn.position.z = -0x12000;
-    EasyTask_CreateTask((void*)pool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
+    EasyTask_CreateTask((void*)&gBattle->commonPool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
     spawn.position.x = 0x10F000;
     spawn.position.z = -0x12000;
     spawn.position.y = gBattle->stages[0].height;
     spawn.variant    = 2;
-    EasyTask_CreateTask((void*)pool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
+    EasyTask_CreateTask((void*)&gBattle->commonPool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
     spawn.position.x = 0x16B000;
     spawn.variant    = 3;
     spawn.position.y = gBattle->stages[0].height;
     spawn.position.z = -0x12000;
-    EasyTask_CreateTask((void*)pool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
+    EasyTask_CreateTask((void*)&gBattle->commonPool, &data_ov018_020ff2f8, NULL, 0, NULL, &spawn);
 }

@@ -63,23 +63,20 @@ static s32 BtlEff_Fall_Init(TaskPool* pool, Task* task, void* args) {
     BtlSprite_LoadFromTable(0, (BattleSprite*)temp_r4, &data_ov016_0212909c, data_ov016_021290e4, 0, 7, 0);
 
     s32 temp_r1 = ((Ov016SpriteParams*)temp_r4->unk_60)->unk2;
-    if (temp_r1 <= 14) {
-        switch (temp_r1 - 10) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-                break;
-            default:
-                goto escape;
-        }
+    switch (temp_r1) {
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+            goto skip_stop;
+        case 25:
+            break;
+        default:
+            BtlEnmMgr_StopAnim((BattleSprite*)temp_r4);
+            break;
     }
-    if (temp_r1 != 25) {
-    escape:
-        BtlEnmMgr_StopAnim((BattleSprite*)temp_r4);
-    }
-
+skip_stop:
     BtlSe_PlayAtMainX(500, ((Boss01*)temp_r4->unk_64)->unk_28);
     return 1;
 }
@@ -88,11 +85,13 @@ static s32 BtlEff_Fall_Init(TaskPool* pool, Task* task, void* args) {
 static s32 BtlEff_Fall_Update(TaskPool* pool, Task* task, void* args) {
     BtlEff_Fall* eff    = task->data;
     s32          var_r5 = 1;
+    s32          temp_r1;
 
     if (eff->unk_64->position.z >= 0) {
-        var_r5 = 0;
-        if (eff->unk_74 != 0x191) {
-            if (eff->unk_74 == 0xE6) {
+        var_r5  = 0;
+        temp_r1 = eff->unk_74;
+        if (temp_r1 != 0x191) {
+            if (temp_r1 == 0xE6) {
                 BtlEff_Bomb_CreateTaskDefault(eff->unk_74, &eff->unk_6C, eff->unk_64->position.x, eff->unk_64->position.y,
                                               eff->unk_64->position.z);
             } else {

@@ -1,5 +1,7 @@
 #include "Battle/Enemy/Boss/Boss00.h"
 
+const TaskHandle data_ov018_020ff104 = {data_ov018_020ff4b8, func_ov018_020fb0b0, 0x274};
+
 const TaskStages data_ov018_020fedb0 = {
     func_ov018_020fa924,
     func_ov018_020faa78,
@@ -153,7 +155,7 @@ s32 func_ov018_020f574c(Boss00Lrg* boss, u32 arg1, s32 arg2) {
     s32                     var_r0;
     s32                     var_r11;
     s32                     var_r6;
-    s32                     var_r8;
+    u16                     var_r8;
     u16                     var_r10;
     BattleEnemyParams*      temp_r8;
 
@@ -181,7 +183,7 @@ s32 func_ov018_020f574c(Boss00Lrg* boss, u32 arg1, s32 arg2) {
         var_r8  = 0;
     }
     if (boss->unk_26C == temp_r4) {
-        var_r6 = BtlSprite_SetAnimFromTable((void*)&boss->sprite.sprite, (u16)arg1, local18);
+        var_r6 = BtlSprite_SetAnimFromTable((void*)&boss->sprite.sprite, arg1, local18);
         if (boss->unk_270 != temp_r5) {
             BtlSprite_SetPaletteSource((void*)&boss->sprite.sprite, (s32)var_r10);
         }
@@ -197,9 +199,8 @@ s32 func_ov018_020f574c(Boss00Lrg* boss, u32 arg1, s32 arg2) {
         BtlSprite_Release((void*)&boss->sprite.sprite);
         BtlEnmMgr_LoadSprite(0, (void*)&boss->sprite.sprite,
                              &((BinIdentifier*)(void*)((const u8*)(&data_ov018_020fedf0)))[var_r11],
-                             (const u8*)data_ov018_020feee4, (u16)arg1, (u16)(s32)var_r10, (u16)(s32)var_r9->charTiles, 2,
-                             (u16)var_r8, (s16)(s32)temp_r4);
-        var_r6  = BtlSprite_SetAnimFromTable((void*)&boss->sprite.sprite, (u16)arg1, local18);
+                             (const u8*)data_ov018_020feee4, arg1, var_r10, (u16)(s32)var_r9->charTiles, 2, var_r8, temp_r4);
+        var_r6  = BtlSprite_SetAnimFromTable((void*)&boss->sprite.sprite, arg1, local18);
         temp_r0 = &boss->sprite;
         if (boss->actor.isFlipped == 1) {
             BtlSprite_SetFlip((void*)temp_r0, 1);
@@ -212,7 +213,7 @@ s32 func_ov018_020f574c(Boss00Lrg* boss, u32 arg1, s32 arg2) {
     return var_r6;
 }
 
-void func_ov018_020f58e4(Boss00Lrg* boss, s16 arg1) {
+void func_ov018_020f58e4(Boss00Lrg* boss, s16 arg1, s32 arg2, s32 arg3) {
     boss->unk_230 = arg1;
     func_ov018_020f574c((void*)boss, (u32)arg1, 1);
 }
@@ -248,7 +249,7 @@ void func_ov018_020f599c(Boss00Lrg* boss) {
     s32 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = boss->unk_228 - (0x52 * ((boss->unk_228 / 82)));
+    temp_r5 = boss->unk_228 % 0x52;
     if (temp_r5 < 0xE) {
         func_ov018_020f574c((void*)boss, 0U, 1);
     } else if (temp_r5 < 0x18) {
@@ -262,10 +263,10 @@ void func_ov018_020f599c(Boss00Lrg* boss) {
     } else {
         func_ov018_020f574c((void*)boss, 5U, 1);
     }
-    if ((boss->unk_228 - (0x52 * ((boss->unk_228 / 82)))) == 0xE) {
+    if ((boss->unk_228 % 0x52) == 0xE) {
         BtlSe_PlayAtMainX(0x1B2, boss->actor.position.x);
     }
-    if ((boss->unk_228 - (0x52 * ((boss->unk_228 / 82)))) == 0x33) {
+    if ((boss->unk_228 % 0x52) == 0x33) {
         BtlSe_PlayAtMainX(0x1B2, boss->actor.position.x);
     }
     boss->unk_228 = (s16)(boss->unk_228 + 1);
@@ -274,7 +275,7 @@ void func_ov018_020f599c(Boss00Lrg* boss) {
     if (temp_r0 > 0x2000) {
         boss->unk_250 = 0x2000;
     }
-    temp_lr_2 = boss->unk_228 - (0x52 * ((boss->unk_228 / 82)));
+    temp_lr_2 = boss->unk_228 % 0x52;
     if ((temp_lr_2 != 0xE) && (temp_lr_2 != 0x33)) {
 
     } else {
@@ -291,23 +292,23 @@ void func_ov018_020f5b54(Boss00Lrg* boss, s32 x, s32 y, s32 z, s32 arg4, s32 arg
     Boss00SmlSplArgs args;
 
     args.spawn.group              = 0x20;
-    args.spawn.x                  = x;
-    args.spawn.y                  = y;
-    args.unk_22                   = arg8;
     args.spawn.sprite             = boss->spriteIndex;
     args.spawn.spawnFlags.bits.b0 = 0;
+    args.spawn.x                  = x;
+    args.spawn.y                  = y;
     args.spawn.z                  = z;
     args.unk_14                   = arg4;
     args.unk_18                   = arg5;
     args.unk_1C                   = arg6;
     args.unk_20                   = arg7;
-    EasyTask_CreateTask(&gBattle->mainPool, &data_ov018_020fed74, NULL, 0, NULL, &args);
+    args.unk_22                   = arg8;
+    EasyTask_CreateTask(&gBattle->subPool, &data_ov018_020fed74, NULL, 0, NULL, &args);
 }
 
 void func_ov018_020f5be8(Boss00Lrg* boss, s32 arg1, s32 arg2, s32 arg3) {
-    f32 var_r0_3;
     f32 var_r0_5;
     s32 temp_r8;
+    f32 var_r0_3;
     s32 var_r0;
     s32 var_r0_2;
     s32 var_r0_4;
@@ -356,9 +357,10 @@ void func_ov018_020f5be8(Boss00Lrg* boss, s32 arg1, s32 arg2, s32 arg3) {
         }
         var_r0_5 = (f32)((var_r7_3 * (RNG_Next(0x40U) + 0x19)) << 0xC) - 0.5f;
     }
-    func_ov018_020f5b54((void*)boss, boss->actor.position.x - gBattle->stages[0].viewX, boss->actor.position.y,
-                        boss->actor.position.z, (s32)var_r0_5 + ((gBattle->stages[1].width / 2)),
-                        ((gBattle->stages[1].height / 2)) + (temp_r8 << 0xC), (s32)var_r0_3, (u16)arg1, (s16)arg2);
+    ((void (*)(Boss00Lrg*, s32, s32, s32, s32, s32, s32, s32, s32))func_ov018_020f5b54)(
+        (void*)boss, boss->actor.position.x - gBattle->stages[0].viewX, boss->actor.position.y, boss->actor.position.z,
+        (s32)var_r0_5 + ((gBattle->stages[1].width / 2)), (temp_r8 << 0xC) + ((gBattle->stages[1].height / 2)), (s32)var_r0_3,
+        arg1, arg2);
 }
 
 void func_ov018_020f5d6c(Boss00Lrg* boss, s32 arg1, s32 arg2, s32 arg3) {
@@ -367,9 +369,9 @@ void func_ov018_020f5d6c(Boss00Lrg* boss, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void func_ov018_020f5d8c(Boss00Lrg* boss, s32 arg1, s32 arg2, s32 arg3) {
-    f32 var_r0_3;
     f32 var_r0_5;
     s32 temp_r8;
+    f32 var_r0_3;
     s32 var_r0;
     s32 var_r0_2;
     s32 var_r0_4;
@@ -418,9 +420,10 @@ void func_ov018_020f5d8c(Boss00Lrg* boss, s32 arg1, s32 arg2, s32 arg3) {
         }
         var_r0_5 = (f32)((var_r7_3 * (RNG_Next(0x12U) + 0x5B)) << 0xC) - 0.5f;
     }
-    func_ov018_020f5b54((void*)boss, boss->actor.position.x - gBattle->stages[0].viewX, boss->actor.position.y,
-                        boss->actor.position.z, (s32)var_r0_5 + ((gBattle->stages[1].width / 2)),
-                        (gBattle->stages[1].height / 2), (s32)var_r0_3 + (temp_r8 << 0xC), (u16)arg1, (s16)arg2);
+    ((void (*)(Boss00Lrg*, s32, s32, s32, s32, s32, s32, s32, s32))func_ov018_020f5b54)(
+        (void*)boss, boss->actor.position.x - gBattle->stages[0].viewX, boss->actor.position.y, boss->actor.position.z,
+        (s32)var_r0_5 + ((gBattle->stages[1].width / 2)), (gBattle->stages[1].height / 2), (s32)var_r0_3 + (temp_r8 << 0xC),
+        arg1, arg2);
 }
 
 void func_ov018_020f5f08(Boss00Lrg* boss, s32 arg1, s32 arg2, s32 arg3) {
@@ -522,7 +525,7 @@ void func_ov018_020f6134(Boss00Lrg* boss) {
 }
 
 void func_ov018_020f6194(Boss00Lrg* boss) {
-    s16          var_r8;
+    s32          var_r8;
     s32          temp_r0;
     s32          temp_r0_2;
     s32          temp_r0_3;
@@ -628,15 +631,14 @@ void func_ov018_020f637c(Boss00Lrg* boss) {
     if ((s32)(boss->unk_22A) > 0) {
         do {
             func_ov018_020f5d6c((void*)boss, 0x80, (s32)(s16)((RNG_Next(4U) * 0xA) + 0x50), (s32)RNG_Next(2U));
-            temp_r0_2 = var_r9 + 1;
-            temp_r0   = temp_r0_2 << 0x10;
-            var_r9    = temp_r0_2;
-        } while ((s32)(boss->unk_22A) > (s32)(temp_r0 >> 0x10));
+            var_r9++;
+            temp_r0 = var_r9 << 0x10;
+        } while ((s32)(boss->unk_22A) > (s32)(var_r9));
     }
     if ((s32)(boss->unk_22A) >= 0xC) {
         return;
     }
-    boss->unk_22A = (s16)(boss->unk_22A + 1);
+    boss->unk_22A++;
 }
 
 void func_ov018_020f6498(Boss00Lrg* boss) {
@@ -664,8 +666,6 @@ void func_ov018_020f6498(Boss00Lrg* boss) {
     temp_r4   = (Boss00Lrg*)(*(BattleActor**)&boss->partner);
     mainActor = gBattle->player;
     switch (temp_r3) {
-        default:
-            return;
         case 0:
             if (boss->unk_226 == 0) {
                 func_ov018_020f574c((void*)boss, 0x40U, 0);
@@ -679,9 +679,9 @@ void func_ov018_020f6498(Boss00Lrg* boss) {
                 boss->unk_226 = 0;
                 if (data_ov018_020ff646 & 0x100) {
                     boss->unk_236 = 3;
-                } else {
-                    boss->unk_236 = 1;
+                    return;
                 }
+                boss->unk_236 = 1;
                 return;
             }
             boss->unk_226 = (s16)(temp_r2 + 1);
@@ -705,14 +705,16 @@ void func_ov018_020f6498(Boss00Lrg* boss) {
         case 2:
             if (boss->unk_226 == 0) {
                 if (temp_r4->sprite.flags & 1) {
-                    boss->actor.position.x = mainActor->position.x + ((RNG_Next(0x21U) + 0x40) << 0xC);
+                    s32 delta              = (RNG_Next(0x21U) + 0x40) << 0xC;
+                    boss->actor.position.x = mainActor->position.x + delta;
                     BtlEnmAi_SetFacing((void*)boss, 1);
                     temp_r0 = gBattle->stages[0].width - 0x40000;
                     if ((s32)boss->actor.position.x > temp_r0) {
                         boss->actor.position.x = temp_r0;
                     }
                 } else {
-                    boss->actor.position.x = mainActor->position.x - ((RNG_Next(0x21U) + 0x40) << 0xC);
+                    s32 delta              = (RNG_Next(0x21U) + 0x40) << 0xC;
+                    boss->actor.position.x = mainActor->position.x - delta;
                     BtlEnmAi_SetFacing((void*)boss, 0);
                     if ((s32)boss->actor.position.x < 0x40000) {
                         boss->actor.position.x = 0x40000;
@@ -823,7 +825,7 @@ void func_ov018_020f6ac0(Boss00Lrg* boss) {
     s16 temp_r0_2;
     s16 temp_r1_2;
     s16 temp_r1_3;
-    s16 var_r4;
+    s32 var_r4;
     s32 temp_r1_4;
     s32 var_r0;
     s32 var_r1;
@@ -849,16 +851,15 @@ void func_ov018_020f6ac0(Boss00Lrg* boss) {
     } else if ((s32)var_r4 > (s32)(RNG_Next(0x40U) + 0x60)) {
         BtlEnmAi_FaceMainCentre((void*)boss);
     }
-    temp_r0_2 = boss->unk_236;
     if (boss->sprite.flags & 1) {
-        if (temp_r0_2 != 0) {
+        if (boss->unk_236 != 0) {
             var_r1 = 0x1400;
         } else {
             var_r1 = 0x2800;
         }
         var_r0 = boss->actor.position.x + var_r1;
     } else {
-        if (temp_r0_2 != 0) {
+        if (boss->unk_236 != 0) {
             var_r1_2 = 0x1400;
         } else {
             var_r1_2 = 0x2800;
@@ -892,11 +893,11 @@ void func_ov018_020f6ac0(Boss00Lrg* boss) {
         case 3:
             func_02026590((void*)&boss->actor.position.z, -0x10000, (u16)(s16)(0x78 - boss->unk_226));
             temp_r1_3 = boss->unk_226;
-            if ((s32)temp_r1_3 <= 0x78) {
-                boss->unk_226 = (s16)(temp_r1_3 + 1);
-            } else {
+            if ((s32)temp_r1_3 > 0x78) {
                 boss->unk_226 = 0;
                 boss->unk_236 = 0;
+            } else {
+                boss->unk_226 = (s16)(temp_r1_3 + 1);
             }
             break;
     }
@@ -905,7 +906,7 @@ void func_ov018_020f6ac0(Boss00Lrg* boss) {
     {
         func_ov018_020f5f4c((void*)boss, func_ov018_020f60a0);
     } else {
-        boss->unk_22C = (s16)(boss->unk_22C + 1);
+        boss->unk_22C++;
     }
     if ((boss->unk_22E == 1) && ((u32)data_ov018_020ff642 < 5U)) {
         func_ov018_020f5d6c((void*)boss, 0x80, 0x78, (s32)RNG_Next(2U));
@@ -928,11 +929,9 @@ void func_ov018_020f6dac(Boss00Lrg* boss) {
     temp_r3   = boss->unk_236;
     mainActor = gBattle->player;
     switch (temp_r3) {
-        default:
-            return;
         case 0:
             func_ov018_020f599c((void*)boss);
-            temp_ip = boss->unk_228 - (0x52 * ((boss->unk_228 / 82)));
+            temp_ip = boss->unk_228 % 82;
             if ((temp_ip < 9) || ((temp_ip >= 0x2A) && (temp_ip < 0x33))) {
                 boss->unk_226 = 0;
                 boss->unk_236 = (s16)(boss->unk_236 + 1);
@@ -1041,8 +1040,6 @@ void func_ov018_020f705c(Boss00Lrg* boss) {
     temp_r3   = boss->unk_236;
     temp_r2_2 = (s32)((boss->actor.position.x - ((temp_r2 / 2))) * 0x10) >> 0x10;
     switch (temp_r3) {
-        default:
-            return;
         case 0:
             if (boss->unk_226 == 0) {
                 temp_r6 = boss->unk_228 - (0x52 * ((boss->unk_228 / 82)));
@@ -1095,7 +1092,7 @@ void func_ov018_020f705c(Boss00Lrg* boss) {
             return;
         case 2:
             if (boss->unk_226 == 0) {
-                func_ov018_020f58e4((void*)boss, 0xB);
+                func_ov018_020f58e4((void*)boss, 0xB, 0xE, 1);
             }
             if (func_ov018_020f596c((void*)boss, 0xB) != 0) {
                 temp_r0_2 = boss->sprite.flags & 1;
@@ -1227,8 +1224,6 @@ void func_ov018_020f755c(Boss00Lrg* boss) {
     switch (boss->unk_236) { /* switch 1; irregular */
         case 0:
             switch (boss->unk_232) {
-                default:
-                    return;
                 case 0:
                     if (boss->unk_226 == 0) {
                         func_ov018_020f574c((void*)boss, 7U, 1);
@@ -1438,8 +1433,6 @@ void func_ov018_020f7b70(Boss00Lrg* boss) {
     s32 var_r1;
 
     switch (boss->unk_236) {
-        default:
-            return;
         case 0:
             boss->actor.flags &= ~0x10000000;
             data_ov018_020ff646 |= 0x40;
@@ -1453,9 +1446,8 @@ void func_ov018_020f7b70(Boss00Lrg* boss) {
                     var_r1 = 0 - var_r1;
                 }
                 boss->unk_234 = (s16)var_r1;
-                temp_r0       = boss->unk_234 * 4;
                 if (boss->sprite.flags & 1) {
-                    temp_r0_2 = temp_r0 + 0x14;
+                    temp_r0_2 = boss->unk_234 * 4 + 0x14;
                     temp_r0_3 = temp_r0_2 << 0xC;
                     if (temp_r0_2 > 0) {
                         var_r0 = 0.5f + (f32)temp_r0_3;
@@ -1464,7 +1456,7 @@ void func_ov018_020f7b70(Boss00Lrg* boss) {
                     }
                     boss->unk_254 = (s32)(boss->actor.position.x + (s32)var_r0);
                 } else {
-                    temp_r0_4 = temp_r0 + 0x14;
+                    temp_r0_4 = boss->unk_234 * 4 + 0x14;
                     temp_r0_5 = temp_r0_4 << 0xC;
                     if (temp_r0_4 > 0) {
                         var_r0_2 = 0.5f + (f32)temp_r0_5;
@@ -1506,7 +1498,7 @@ void func_ov018_020f7b70(Boss00Lrg* boss) {
             return;
         case 3:
             if (boss->unk_226 == 0) {
-                func_ov018_020f58e4((void*)boss, 0x10);
+                func_ov018_020f58e4((void*)boss, 0x10, 0x15, 1);
                 func_ov018_020f5d6c((void*)boss, 0x80, 0x78, 1);
             }
             if (func_ov018_020f596c((void*)boss, 0x10) != 0) {
@@ -1515,11 +1507,11 @@ void func_ov018_020f7b70(Boss00Lrg* boss) {
             if (func_ov018_020f596c((void*)boss, 0x12) != 0) {
                 func_ov018_020f5d6c((void*)boss, 0x80, 0x78, 1);
             }
-            if (func_ov018_020f596c((void*)boss, 0x15) == 0) {
-                boss->unk_226 = (s16)(boss->unk_226 + 1);
-            } else {
+            if (func_ov018_020f596c((void*)boss, 0x15) != 0) {
                 boss->unk_226 = 0;
                 boss->unk_236 = (s16)(boss->unk_236 + 1);
+            } else {
+                boss->unk_226 = (s16)(boss->unk_226 + 1);
             }
             func_ov018_020f58fc((void*)boss, 0x10, 0x15, 1);
             return;
@@ -1533,7 +1525,6 @@ void func_ov018_020f7b70(Boss00Lrg* boss) {
 }
 
 void func_ov018_020f7f70(Boss00Lrg* boss) {
-    s16 temp_r0;
     s16 temp_r1;
     s16 temp_r2_2;
     s32 temp_r1_2;
@@ -1545,18 +1536,10 @@ void func_ov018_020f7f70(Boss00Lrg* boss) {
     temp_r1   = boss->unk_22A;
     temp_r2   = (u32)temp_r1 >> 0x1F;
     temp_r1_2 = ((s32)temp_r1 % 2);
-    switch (temp_r1_2) {
-        case 1:
-            temp_r0 = boss->unk_226;
-            if ((temp_r0 != 0x32) && (temp_r0 != 0x96)) {
-                if ((temp_r1_2 == 0) && (boss->unk_226 == 0x64)) {
-                    goto block_11;
-                }
-            } else {
-            block_11:
-                func_ov018_020f574c((void*)boss, 0x17U, 1);
-            }
-            break;
+    if (((temp_r1_2 == 1) && ((boss->unk_226 == 0x32) || (boss->unk_226 == 0x96))) ||
+        ((temp_r1_2 == 0) && (boss->unk_226 == 0x64)))
+    {
+        func_ov018_020f574c((void*)boss, 0x17U, 1);
     }
     if (SpriteMgr_IsAnimationFinished((void*)&boss->sprite.sprite) != 0) {
         func_ov018_020f574c((void*)boss, 0x16U, 0);
@@ -1615,7 +1598,7 @@ s32 func_ov018_020f8150(Boss00Lrg* boss) {
     s16 temp_r2;
     s16 temp_r2_2;
     s16 temp_r4;
-    s16 var_r3;
+    s32 var_r3;
 
     if (boss->sprite.flags & 1) {
         var_r3 = 0x12C;
@@ -1665,8 +1648,6 @@ void func_ov018_020f8280(Boss00Lrg* boss) {
 
     /* The timer >= 30 path is dominated by the timer > 27 assignment. */
     switch (boss->unk_236) {
-        default:
-            return;
         case 0:
             if (boss->unk_226 == 0) {
                 data_ov018_020ff646 |= 0x10;
@@ -1685,21 +1666,18 @@ void func_ov018_020f8280(Boss00Lrg* boss) {
         case 1:
             if (boss->unk_238 == 4) {
                 if (boss->unk_226 == 0) {
-                    func_ov018_020f58e4((void*)boss, 0x13);
+                    func_ov018_020f58e4((void*)boss, 0x13, 0x14, 1);
                     boss->unk_234 = 0xA;
-                    var_r1        = 0x18000;
-                    if (!(boss->sprite.flags & 1)) {
-                        var_r1 = -0x18000;
-                    }
+                    var_r1        = (boss->sprite.flags & 1) ? 0x18000 : -0x18000;
                     boss->unk_254 = (s32)(boss->actor.position.x + var_r1);
-                    boss->unk_258 = (s32)(((gBattle->stages[0].height / 3) + ((u32)gBattle->stages[0].height >> 0x1F)) * 2);
+                    boss->unk_258 = (s32)((gBattle->stages[0].height / 3) * 2);
                     boss->unk_25C = -0x10000;
                 }
                 func_02026590((void*)&boss->actor.position.x, boss->unk_254, (u16)(boss->unk_234 - boss->unk_226));
                 func_020265d4((void*)((Vec*)&boss->actor.position.y), boss->unk_258, (u16)(boss->unk_234 - boss->unk_226));
                 func_020265d4((void*)((Vec*)&boss->actor.position.z), boss->unk_25C, (u16)(boss->unk_234 - boss->unk_226));
                 if (func_ov018_020f596c((void*)boss, 0x14) != 0) {
-                    func_ov018_020f58e4((void*)boss, 0x1B);
+                    func_ov018_020f58e4((void*)boss, 0x1B, 0x1F, 1);
                     boss->unk_234 = (s16)(data_ov018_020ff648[0] + 2);
                     boss->unk_226 = 0;
                     boss->unk_236 = (s16)(boss->unk_236 + 1);
@@ -1711,11 +1689,10 @@ void func_ov018_020f8280(Boss00Lrg* boss) {
             }
             if (boss->unk_226 == 0) {
                 boss->unk_234 = 0xD;
-                temp_r1_2     = boss->unk_234;
                 if (boss->sprite.flags & 1) {
-                    var_r1_2 = temp_r1_2 * 0x2800;
+                    var_r1_2 = boss->unk_234 * 0x2800;
                 } else {
-                    var_r1_2 = 0 - (temp_r1_2 * 0x2800);
+                    var_r1_2 = 0 - (boss->unk_234 * 0x2800);
                 }
                 boss->unk_254 = (s32)(boss->actor.position.x + var_r1_2);
                 boss->unk_258 = (s32)((gBattle->stages[0].height / 2));
@@ -1726,7 +1703,7 @@ void func_ov018_020f8280(Boss00Lrg* boss) {
             func_020265d4((void*)((Vec*)&boss->actor.position.y), boss->unk_258, (u16)(boss->unk_234 - boss->unk_226));
             func_020265d4((void*)((Vec*)&boss->actor.position.z), boss->unk_25C, (u16)(boss->unk_234 - boss->unk_226));
             if (SpriteMgr_IsAnimationFinished((void*)&boss->sprite.sprite) != 0) {
-                func_ov018_020f58e4((void*)boss, 0x1B);
+                func_ov018_020f58e4((void*)boss, 0x1B, 0x1F, 1);
                 boss->unk_234 = (s16)(data_ov018_020ff648[0] + 2);
                 boss->unk_226 = 0;
                 boss->unk_236 = (s16)(boss->unk_236 + 1);
@@ -1914,19 +1891,16 @@ void func_ov018_020f8b70(Boss00Lrg* boss) {
     mainActor     = gBattle->player;
     boss->unk_250 = 0;
     switch (boss->unk_236) {
-        default:
-            return;
         case 0:
             var_r0 = (s32)(mainActor->position.x - boss->actor.position.x) >> 0xC;
             if (var_r0 < 0) {
                 var_r0 = 0 - var_r0;
             }
-            temp_r1 = boss->unk_236;
             if (var_r0 < 0x60) {
-                boss->unk_236 = (s16)(temp_r1 + 1);
+                boss->unk_236++;
                 return;
             }
-            boss->unk_236 = (s16)(temp_r1 + 2);
+            boss->unk_236 += 2;
             return;
         case 1:
             if (boss->unk_226 == 0) {
@@ -1952,7 +1926,7 @@ void func_ov018_020f8b70(Boss00Lrg* boss) {
                 func_ov018_020f574c((void*)boss, 3U, 1);
             }
             if (boss->unk_226 == 9) {
-                func_ov018_020f58e4((void*)boss, 0x22);
+                func_ov018_020f58e4((void*)boss, 0x22, 0x23, 1);
             }
             if ((s32)(boss->unk_226) > 9) {
                 func_ov018_020f58fc((void*)boss, 0x22, 0x23, 1);
@@ -1965,7 +1939,7 @@ void func_ov018_020f8b70(Boss00Lrg* boss) {
                 boss->unk_226 = (s16)(temp_r1_2 + 1);
                 return;
             }
-            func_ov018_020f58e4((void*)boss, 0x24);
+            func_ov018_020f58e4((void*)boss, 0x24, 0x28, 1);
             boss->unk_226 = 0;
             boss->unk_236 = (s16)(boss->unk_236 + 2);
             return;
@@ -1984,7 +1958,7 @@ void func_ov018_020f8b70(Boss00Lrg* boss) {
                 boss->unk_226 = (s16)(temp_r1_3 + 1);
                 return;
             }
-            func_ov018_020f58e4((void*)boss, 0x24);
+            func_ov018_020f58e4((void*)boss, 0x24, 0x28, 1);
             boss->unk_226 = 0;
             boss->unk_236 = (s16)(boss->unk_236 + 1);
             return;
@@ -2053,13 +2027,11 @@ void func_ov018_020f90d0(Boss00Lrg* boss) {
             if (boss->unk_226 == 0) {
                 boss->actor.flags |= 0x10000000;
                 BtlEnmAi_FacePlayer((void*)boss);
-                temp_r0 = mainActor->position.x;
                 if (boss->sprite.flags & 1) {
-                    var_r0 = temp_r0 - 0x60000;
+                    boss->unk_254 = mainActor->position.x - 0x60000;
                 } else {
-                    var_r0 = temp_r0 + 0x60000;
+                    boss->unk_254 = mainActor->position.x + 0x60000;
                 }
-                boss->unk_254 = var_r0;
                 boss->unk_258 = (s32)(mainActor->position.y);
                 boss->unk_25C = (s32)(mainActor->position.z - 0x100000);
                 BtlSe_PlayAtMainX(0x1B8, boss->actor.position.x);
@@ -2089,13 +2061,11 @@ void func_ov018_020f90d0(Boss00Lrg* boss) {
             return;
         case 2:
             if (boss->unk_226 == 0) {
-                temp_r0_2 = boss->actor.position.x;
                 if (boss->sprite.flags & 1) {
-                    var_r0_2 = temp_r0_2 + 0x200000;
+                    boss->unk_254 = boss->actor.position.x + 0x200000;
                 } else {
-                    var_r0_2 = temp_r0_2 - 0x200000;
+                    boss->unk_254 = boss->actor.position.x - 0x200000;
                 }
-                boss->unk_254 = var_r0_2;
                 boss->unk_25C = 0;
                 func_ov018_020f574c((void*)boss, 0x35U, 1);
                 BtlSe_PlayAtMainX(0x1BD, boss->actor.position.x);
@@ -2182,13 +2152,11 @@ void func_ov018_020f9354(Boss00Lrg* boss) {
                     BtlEnmAi_TurnAround((void*)boss);
                 }
                 BtlSe_PlayAtMainX(0x1B8, boss->actor.position.x);
-                temp_r0 = boss->actor.position.x;
                 if (boss->sprite.flags & 1) {
-                    var_r0 = temp_r0 + 0x32000;
+                    boss->unk_254 = boss->actor.position.x + 0x32000;
                 } else {
-                    var_r0 = temp_r0 - 0x32000;
+                    boss->unk_254 = boss->actor.position.x - 0x32000;
                 }
-                boss->unk_254 = var_r0;
                 boss->unk_25C = -0x40000;
                 boss->unk_234 = 0x14;
                 goto block_17;
@@ -2501,33 +2469,32 @@ void func_ov018_020f9354(Boss00Lrg* boss) {
 }
 
 void func_ov018_020fa234(Boss00Lrg* boss) {
+    BattleActor*      mainActor;
     Boss00AttackSpawn spawn;
-
-    s16          temp_r1;
-    s16          temp_r1_3;
-    s16          temp_r1_4;
-    s16          temp_r3;
-    s16          var_r0;
-    s16          var_r0_2;
-    s32          temp_r0;
-    s32          temp_r2;
-    s32          temp_r4_2;
-    s32          temp_r6_2;
-    s32          temp_r6_3;
-    s32          var_r1;
-    s32          var_r1_2;
-    s32          var_r7;
-    u32          temp_r0_2;
-    u32          temp_r1_2;
-    u32          var_r2;
-    BattleActor* mainActor;
+    s16               temp_r1;
+    s16               temp_r1_3;
+    s16               temp_r1_4;
+    s16               temp_r3;
+    s16               var_r0;
+    s16               var_r0_2;
+    s32               temp_r0;
+    s32               temp_r2;
+    s32               temp_r4_2;
+    s32               temp_r6_2;
+    s32               temp_r6_3;
+    s32               var_r1;
+    s32               var_r1_2;
+    s32               var_r7;
+    u32               temp_r0_2;
+    u32               temp_r1_2;
+    u32               var_r2;
 
     temp_r3   = boss->unk_236;
     mainActor = gBattle->player;
     switch (temp_r3) {
         case 0:
             if (boss->unk_226 == 0) {
-                func_ov018_020f58e4((void*)boss, 0x29);
+                func_ov018_020f58e4((void*)boss, 0x29, 0x2D, 0);
                 BtlSe_PlayAtMainX(0x1B8, boss->actor.position.x);
             }
             temp_r1 = boss->unk_226;
@@ -2655,7 +2622,7 @@ void func_ov018_020fa50c(Boss00Lrg* boss) {
                 data_ov018_020ff646 |= 0x20;
                 boss->unk_258 = (s32)((gBattle->stages[0].height / 2));
                 boss->unk_25C = -0x20000;
-                func_ov018_020f58e4((void*)boss, 0x22);
+                func_ov018_020f58e4((void*)boss, 0x22, 0x23, 1);
             }
             func_02026590((void*)&boss->actor.position.x, boss->unk_254, (u16)(0x1E - boss->unk_226));
             func_02026590((void*)&boss->actor.position.y, boss->unk_258, (u16)(0x1E - boss->unk_226));
@@ -2671,7 +2638,7 @@ void func_ov018_020fa50c(Boss00Lrg* boss) {
             return;
         case 1:
             if (boss->unk_226 == 0) {
-                func_ov018_020f58e4((void*)boss, 0x36);
+                func_ov018_020f58e4((void*)boss, 0x36, 0x3F, 1);
                 temp_r0_2 = boss->actor.position.x;
                 if (boss->sprite.flags & 1) {
                     var_r0_2 = temp_r0_2 - 0x8000;
@@ -2760,8 +2727,8 @@ s32 func_ov018_020fa924(TaskPool* pool, Task* task, void* args) {
     boss->unk_228          = 0;
     *(s16*)&boss->unk_264  = 0;
     temp_r3                = temp_r5->entry;
-    BtlEnmMgr_LoadSprite(0, (void*)&boss->sprite.sprite, &data_ov018_020fedf0, (void*)temp_r5->table, (u16)(s32)temp_r3,
-                         (u16)(s32)(temp_r5->paletteEntry), (u16)(s32)(temp_r5->charTiles), 2, 2U,
+    BtlEnmMgr_LoadSprite(0, (void*)&boss->sprite.sprite, &data_ov018_020fedf0, (void*)temp_r5->table, temp_r5->entry,
+                         temp_r5->paletteEntry, temp_r5->charTiles, 2, 2U,
                          (s16)(s32)((s16*)(void*)((const u8*)data_ov018_020fee5c))[temp_r3]);
     BtlEnmAi_FacePlayer((void*)boss);
     boss->actor.flags |= 0x10000000;
@@ -2792,13 +2759,12 @@ s32 func_ov018_020faa78(TaskPool* pool, Task* task, void* args) {
         return 1;
     }
     if ((s32)(boss->unk_238) < 5) {
-        temp_r1 = boss->flags18C;
         if (data_ov018_020ff646 & 3) {
-            if (temp_r1 & 0x100) {
-                boss->flags18C = (u16)(temp_r1 & ~0x100);
+            if (boss->flags18C & 0x100) {
+                boss->flags18C = (u16)(boss->flags18C & ~0x100);
             }
         } else {
-            boss->flags18C = (u16)(temp_r1 | 0x100);
+            boss->flags18C = (u16)(boss->flags18C | 0x100);
         }
     }
     if (!(boss->flags18C & 0x1000)) {
@@ -2871,15 +2837,13 @@ s32 func_ov018_020faa78(TaskPool* pool, Task* task, void* args) {
             }
             break;
     }
-    switch (CombatActor_PopPendingCommand((void*)&boss->actor)) { /* switch 4; irregular */
+    switch (BtlActor_PopPendingCommand((void*)&boss->actor)) { /* switch 4; irregular */
         case 1:
         case 2:
-            temp_r1_2 = boss->actor.maxHp;
-            temp_r2   = boss->actor.currentHp;
             if (boss->spriteIndex == 0) {
-                var_r0 = (s32)((temp_r1_2 - temp_r2) * 0x64) / temp_r1_2;
+                var_r0 = (s32)((boss->actor.maxHp - boss->actor.currentHp) * 0x64) / boss->actor.maxHp;
             } else {
-                var_r0 = (s32)((temp_r1_2 - temp_r2) * 0x78) / temp_r1_2;
+                var_r0 = (s32)((boss->actor.maxHp - boss->actor.currentHp) * 0x78) / boss->actor.maxHp;
             }
             boss->unk_264 = (u16)var_r0;
             temp_r0_4     = boss->actor.flags;
@@ -2908,10 +2872,10 @@ s32 func_ov018_020faa78(TaskPool* pool, Task* task, void* args) {
     if (temp_r1_3 != NULL) {
         temp_r1_3(boss);
     }
-    CombatActor_UpdateEffects(0, (void*)&boss->actor);
-    data_ov018_020ff650 = (s32)(boss->actor.position.x - mainActor->position.x);
-    data_ov018_020ff64c = (s32)(boss->actor.position.y - mainActor->position.y);
-    data_ov018_020ff654 = boss->actor.position.z - mainActor->position.z;
+    BtlActor_UpdateEffects(0, (void*)&boss->actor);
+    *((s32*)((u8*)data_ov018_020ff648 + 8))   = (s32)(boss->actor.position.x - mainActor->position.x);
+    *((s32*)((u8*)data_ov018_020ff648 + 4))   = (s32)(boss->actor.position.y - mainActor->position.y);
+    *((s32*)((u8*)data_ov018_020ff648 + 0xC)) = boss->actor.position.z - mainActor->position.z;
     if (boss->collider.hitLayers != 0) {
         BtlCollision_ApplyPush((void*)&boss->collider, &boss->actor.position.x, &boss->actor.position.y,
                                &boss->actor.position.z);

@@ -14,11 +14,7 @@ const BattleSpriteAnim data_ov018_020ff2a0[4] = {
 
 const TaskHandle data_ov018_020ff2c0 = {data_ov018_020ff5b4, func_ov018_020fd9a0, 0x74};
 
-const TaskHandle data_ov018_020ff2cc = {data_ov018_020ff5c8, func_ov018_020fde70, 0x14};
-
 char data_ov018_020ff5b4[20] = "TaskBoss00_Spark";
-
-char data_ov018_020ff5c8[20] = "Task_Boss00Light_RG";
 
 u8 data_ov018_020ff658[8];
 
@@ -26,21 +22,20 @@ s32 func_ov018_020fd9a0(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
     s16 screenX;
     s16 screenY;
 
-    s16          temp_r3;
-    Boss00Spark* boss;
-    u8           temp_r2;
-
+    s16               temp_r3;
+    Boss00Spark*      boss;
+    u32               temp_r2;
     BattleEnemyActor* owner;
+    BattleEnemyActor* existingOwner;
 
-    boss = task->data;
+    boss          = task->data;
+    existingOwner = (BattleEnemyActor*)boss->owner;
     switch (arg3) {
-        default:
-            return 1;
         case 0:
             MI_CpuSet((void*)((void*)boss), 0U, 0x74U);
-            temp_r2                          = *(u8*)(void*)data_ov018_020ff658 + 1;
-            *(u8*)(void*)data_ov018_020ff658 = temp_r2;
-            if ((u32)temp_r2 > 1U) {
+            *(u8*)(void*)data_ov018_020ff658 = *(u8*)(void*)data_ov018_020ff658 + 1;
+            temp_r2                          = *(u8*)(void*)data_ov018_020ff658;
+            if ((u8)temp_r2 > 1U) {
                 return 0;
             }
             if (BtlEnmMgr_IsSpecialActive() != 0) {
@@ -54,8 +49,8 @@ s32 func_ov018_020fd9a0(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
             }
             temp_r3 = boss->spawn.unk_0E;
             BtlSprite_LoadFromTable(1, (void*)((BattleSprite*)boss), &data_ov018_020fec90[owner->spriteIndex],
-                                    data_ov018_020ff2a0, (u16)(s32)(u16)temp_r3, 0x13U,
-                                    (u16)(s32)((u16*)(void*)((const u8*)data_ov018_020ff298))[temp_r3]);
+                                    data_ov018_020ff2a0, (u16)temp_r3, 0x13U,
+                                    (u16)((u16*)(void*)((const u8*)data_ov018_020ff298))[temp_r3]);
             BtlSprite_SetAnimFromTable((void*)((BattleSprite*)boss), (u16)(boss->spawn.unk_0E), 1);
             BtlSe_PlayAtSubX(0x1A5, (s32)(boss->spawn.position.x));
             if (boss->spawn.direction != 0) {
@@ -63,8 +58,7 @@ s32 func_ov018_020fd9a0(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
             } else {
                 BtlSprite_SetFlip((void*)((BattleSprite*)boss), 0);
             }
-
-            return 1;
+            break;
         case 1:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 0;
@@ -73,8 +67,7 @@ s32 func_ov018_020fd9a0(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
                 return 0;
             }
             BtlSprite_Update((void*)((BattleSprite*)boss));
-
-            return 1;
+            break;
         case 2:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 0;
@@ -90,17 +83,19 @@ s32 func_ov018_020fd9a0(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
                 BtlSprite_SetSortKey((void*)((BattleSprite*)boss), 0);
             }
             BtlSprite_Render((void*)((BattleSprite*)boss));
-
-            return 1;
+            break;
         case 3:
-            *(u8*)(void*)data_ov018_020ff658 -= 1;
-            if (boss->owner == NULL) {
+            temp_r2                          = *(u8*)(void*)data_ov018_020ff658 - 1;
+            *(u8*)(void*)data_ov018_020ff658 = temp_r2;
+            if (existingOwner == NULL) {
                 return 1;
             }
             if (*(s32*)&boss->sprite.sprite.frameInfoCallback != 0) {
                 BtlSprite_Release((void*)((BattleSprite*)boss));
             }
-
-            return 1;
+            break;
+        default:
+            break;
     }
+    return 1;
 }

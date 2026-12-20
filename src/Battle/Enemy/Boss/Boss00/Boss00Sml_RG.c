@@ -1,8 +1,23 @@
 #include "Battle/Enemy/Boss/Boss00.h"
 
+// The delinked animation table splits the first entry into one symbol per field;
+// each split symbol keeps the original 8-byte BattleSpriteAnim stride.
+typedef struct Overlay018AnimFieldSlot {
+    u16 value;
+    u16 padding[3];
+} Overlay018AnimFieldSlot;
+
+#define Overlay018_AnimField(table, index) (((const Overlay018AnimFieldSlot*)&(table))[(index)].value)
+
 Boss00SmlCallback const data_ov018_020fec60[2] = {
     func_ov018_020f37c4,
     func_ov018_020f3be8,
+};
+
+const u32 data_ov018_020fec74[3] = {
+    0x00000000,
+    0x00000001,
+    0x00000002,
 };
 
 const u32 data_ov018_020fec68[3] = {
@@ -11,11 +26,11 @@ const u32 data_ov018_020fec68[3] = {
     0x0000000C,
 };
 
-const u32 data_ov018_020fec74[3] = {
-    0x00000000,
-    0x00000001,
-    0x00000002,
+const BinIdentifier data_ov018_020fec90[1] = {
+    {3, data_ov018_020ff460},
 };
+
+const BinIdentifier data_ov018_020fec98 = {3, data_ov018_020ff47c};
 
 const TaskStages data_ov018_020fec80 = {
     func_ov018_020f4668,
@@ -28,8 +43,8 @@ void func_ov018_020f2ce0(Boss00Sml* boss) {
     s32 temp_r2;
     s32 temp_r3;
 
-    temp_r2 = boss->homeX;
     temp_r3 = (gBattle->stages[1].width / 2);
+    temp_r2 = boss->homeX;
     if (temp_r2 < (s32)(temp_r3 - 0x5A000)) {
         data_ov018_020ff644 += 1;
         boss->flags18C = (u16)(boss->flags18C | 0x100);
@@ -45,17 +60,16 @@ void func_ov018_020f2ce0(Boss00Sml* boss) {
 }
 
 void func_ov018_020f2d90(Boss00Sml* boss, u16 arg1, s32 arg2) {
-    const BattleSpriteAnim* entry;
-    s32                     temp_r4;
-    u16                     temp_r5;
+    s32 temp_r4;
+    u16 temp_r5;
 
     temp_r4 = boss->sprite.flags & 1;
     BtlSprite_SetPaletteMode((void*)&boss->sprite, 0);
     BtlSprite_Release((void*)&boss->sprite);
-    entry   = &data_ov018_020fecd0[arg1];
-    temp_r5 = (u16)entry->animDataIndex;
-    BtlSprite_LoadDirect(1, (void*)&boss->sprite, &data_ov018_020fec90[boss->spriteIndex], (s32)entry->charDataIndex,
-                         (u16)(s32)entry->animIndex, (u16)(s32)entry->cellDataIndex, 0x13U, (u16)(s32)temp_r5);
+    temp_r5 = Overlay018_AnimField(data_ov018_020fecd6, arg1);
+    BtlSprite_LoadDirect(1, (void*)&boss->sprite, &data_ov018_020fec90[boss->spriteIndex],
+                         Overlay018_AnimField(data_ov018_020fecd0, arg1), Overlay018_AnimField(data_ov018_020fecd2, arg1),
+                         Overlay018_AnimField(data_ov018_020fecd4, arg1), 0x13U, temp_r5);
     BtlSprite_SetFlip((void*)&boss->sprite, temp_r4);
     BtlSprite_SetAnim((void*)&boss->sprite, temp_r5, arg2);
 }
@@ -136,11 +150,10 @@ void func_ov018_020f309c(Boss00Sml* boss) {
     switch (temp_r2) {
         case 0:
             if (boss->flags18C & 0x800) {
-                var_r0 = temp_r2 + 1;
+                boss->unk_1C4 = (s16)(temp_r2 + 1);
             } else {
-                var_r0 = temp_r2 + 2;
+                boss->unk_1C4 = (s16)(temp_r2 + 2);
             }
-            boss->unk_1C4 = var_r0;
             boss->actor.flags |= 0x80000000;
             return;
         case 1:
@@ -203,8 +216,12 @@ void func_ov018_020f3284(Boss00Sml* boss) {
             if (BtlEnmAi_ClaimSubAttackSlot((s32)boss) == 0) {
                 return;
             }
-            choices[0] = data_ov018_020fec60[0];
-            choices[1] = data_ov018_020fec60[1];
+            {
+                // Keep the table address as a named relocation instead of folding it into the merged rodata section.
+                const volatile Boss00SmlCallback* table = (const volatile Boss00SmlCallback*)data_ov018_020fec60;
+                choices[0]                              = table[0];
+                choices[1]                              = table[1];
+            }
             func_ov018_020f2e48(boss, choices[RNG_Next(2U)]);
             if (boss->spriteIndex != 0) {
                 return;
@@ -250,7 +267,7 @@ void func_ov018_020f339c(Boss00Sml* boss) {
     }
     spawn.unk_0E    = 3;
     spawn.direction = var_r4;
-    EasyTask_CreateTask(&gBattle->mainPool, &data_ov018_020ff2c0, NULL, 0, NULL, &spawn);
+    EasyTask_CreateTask(&gBattle->subPool, &data_ov018_020ff2c0, NULL, 0, NULL, &spawn);
 }
 
 void func_ov018_020f34ec(Boss00Sml* boss) {
@@ -356,8 +373,6 @@ void func_ov018_020f37c4(Boss00Sml* boss) {
     temp_r3 = boss->unk_1C4;
     partner = gBattle->partner;
     switch (temp_r3) {
-        default:
-            return;
         case 0:
             if (BtlEnmAi_UpdateFlash((void*)boss) != 0) {
                 return;
@@ -384,9 +399,12 @@ void func_ov018_020f37c4(Boss00Sml* boss) {
                 boss->actor.flags |= 0x10;
                 boss->flags18C = (u16)(boss->flags18C | 1);
                 boss->unk_1C2  = 5;
-                boss->unk_1EC  = (s32)((partner->position.x - boss->actor.position.x) * 2);
-                boss->unk_1F0  = (s32)((partner->position.y - boss->actor.position.y) * 2);
-                boss->unk_1F4  = (s32)(-0x20000 - boss->actor.position.z);
+                s32 temp_x     = (s32)((partner->position.x - boss->actor.position.x) * 2);
+                s32 temp_z     = (s32)(-0x20000 - boss->actor.position.z);
+                s32 temp_y     = (s32)((partner->position.y - boss->actor.position.y) * 2);
+                boss->unk_1EC  = temp_x;
+                boss->unk_1F0  = temp_y;
+                boss->unk_1F4  = temp_z;
                 func_ov003_020cb0b4((void*)boss, (void*)&boss->unk_1EC, 1);
                 BtlSe_PlayAtSubX(0x1A7, boss->actor.position.x);
             }
@@ -420,13 +438,11 @@ void func_ov018_020f37c4(Boss00Sml* boss) {
                 boss->flags18C = (u16)(boss->flags18C & ~1);
                 boss->unk_1C2  = 0x28;
             }
-            temp_r0 = partner->position.x;
             if (boss->actor.isFlipped == 0) {
-                var_r0 = temp_r0 + 0x1000;
+                boss->actor.position.x = partner->position.x + 0x1000;
             } else {
-                var_r0 = temp_r0 - 0x1000;
+                boss->actor.position.x = partner->position.x - 0x1000;
             }
-            boss->actor.position.x = var_r0;
             boss->actor.position.y = partner->position.y + 0x1000;
             boss->actor.position.z = partner->position.z - 0x20000;
             if (boss->unk_1C0 == ((boss->unk_1C2 / 2))) {
@@ -498,8 +514,6 @@ void func_ov018_020f3be8(Boss00Sml* boss) {
     temp_r3 = boss->unk_1C4;
     partner = gBattle->partner;
     switch (temp_r3) {
-        default:
-            return;
         case 0:
             if (BtlEnmAi_UpdateFlash((void*)boss) != 0) {
                 return;
@@ -686,7 +700,7 @@ void func_ov018_020f4220(Boss00Sml* boss) {
                 }
                 spawn.direction = var_r1;
                 spawn.unk_0E    = RNG_Next(2U) + 1;
-                EasyTask_CreateTask(&gBattle->mainPool, &data_ov018_020ff2c0, NULL, 0, NULL, &spawn);
+                EasyTask_CreateTask(&gBattle->subPool, &data_ov018_020ff2c0, NULL, 0, NULL, &spawn);
             }
             BtlSe_PlayAtSubX(0x1A9, boss->actor.position.x);
         } else {
@@ -829,17 +843,16 @@ s32 func_ov018_020f48f4(TaskPool* pool, Task* task, void* args) {
     boss->homeY            = (s32)params->unk_18;
     boss->homeZ            = (s32)params->unk_1C;
     if ((s32)(boss->homeX) < (s32)((gBattle->stages[1].width / 2))) {
-        var_r0 = 0;
+        boss->actor.isFlipped = 0;
     } else {
-        var_r0 = 1;
+        boss->actor.isFlipped = 1;
     }
-    boss->actor.isFlipped = var_r0;
-    boss->flags18C        = (u16)params->unk_20;
-    boss->unk_1CC         = 1;
-    boss->unk_1D0         = 0;
-    temp_ip               = params->unk_22;
-    temp_r2               = (u32)temp_ip >> 0x1F;
-    boss->unk_1C2         = (s16)(temp_ip - (((s32)temp_ip % 2)));
+    boss->flags18C = (u16)params->unk_20;
+    boss->unk_1CC  = 1;
+    boss->unk_1D0  = 0;
+    temp_ip        = params->unk_22;
+    temp_r2        = (u32)temp_ip >> 0x1F;
+    boss->unk_1C2  = (s16)(temp_ip - (((s32)temp_ip % 2)));
     if ((s32)(RNG_Next(0x20U) - 0x10) > 0) {
         var_r0_2 = 0.5f + (f32)((RNG_Next(0x20U) - 0x10) << 0xC);
     } else {
@@ -866,7 +879,7 @@ s32 func_ov018_020f48f4(TaskPool* pool, Task* task, void* args) {
     spawn.direction = var_r0_5;
     temp_r0_3       = params->unk_22;
     temp_r3         = (u32)temp_r0_3 >> 0x1F;
-    spawn.unk_0E    = ((s32)temp_r0_3 % 2) + ((temp_r0_3 / 2));
+    spawn.unk_0E    = ((temp_r0_3 / 2)) + ((s32)temp_r0_3 % 2);
     EasyTask_CreateTask((void*)&gBattle->mainPool, &data_ov018_020fed80, NULL, 0, NULL, &spawn);
     boss->actor.flags |= 0x10;
     BtlSprite_LoadDirect(1, (void*)&boss->sprite, &data_ov018_020fec90[boss->spriteIndex], 7, 9U, 8U, 0x13U, 0U);
@@ -894,11 +907,11 @@ s32 func_ov018_020f4bf0(TaskPool* pool, Task* task, void* args) {
         if ((temp_r1 != func_ov018_020f309c) && (temp_r1 != func_ov018_020f40f0)) {
             goto block_5;
         }
-        CombatActor_PopPendingCommand((void*)&boss->actor);
+        BtlActor_PopPendingCommand((void*)&boss->actor);
         return 1;
     }
 block_5:
-    switch (CombatActor_PopPendingCommand((void*)&boss->actor)) {
+    switch (BtlActor_PopPendingCommand((void*)&boss->actor)) {
         case 1:
             if (!(boss->actor.flags & 0x10)) {
                 func_ov018_020f2e48((void*)&boss->actor, func_ov018_020f4220);
@@ -936,7 +949,7 @@ block_5:
     if (temp_r1_2 != NULL) {
         temp_r1_2(boss);
     }
-    CombatActor_UpdateEffects(1, (void*)&boss->actor);
+    BtlActor_UpdateEffects(1, (void*)&boss->actor);
     BtlSprite_Update((void*)&boss->sprite);
     BtlSprite_Update((void*)&boss->subSprite);
     return (boss->unk_1CC);
@@ -977,11 +990,6 @@ block_5:
     return 1;
 }
 
-const BinIdentifier data_ov018_020fec90[2] = {
-    {3, data_ov018_020ff460},
-    {3, data_ov018_020ff47c},
-};
-
 const TaskStages data_ov018_020feca0 = {
     func_ov018_020f48f4,
     func_ov018_020f4bf0,
@@ -989,9 +997,11 @@ const TaskStages data_ov018_020feca0 = {
     func_ov018_020f4ea0,
 };
 
-const BattleSpriteDesc data_ov018_020fecb0 = {&data_ov018_020fec90[0], data_ov018_020fecd0, 4, 0x13, 0x40};
+const BattleSpriteDesc data_ov018_020fecb0 = {&data_ov018_020fec90[0], (const BattleSpriteAnim*)&data_ov018_020fecd0, 4, 0x13,
+                                              0x40};
 
-const BattleSpriteDesc data_ov018_020fecc0 = {&data_ov018_020fec98, data_ov018_020fecd0, 4, 0x13, 0x40};
+const BattleSpriteDesc data_ov018_020fecc0 = {&data_ov018_020fec98, (const BattleSpriteAnim*)&data_ov018_020fecd0, 4, 0x13,
+                                              0x40};
 
 const BattleSpriteDesc* data_ov018_020ff42c[2] = {
     &data_ov018_020fecb0,
@@ -1016,27 +1026,26 @@ s32 func_ov018_020f4ed4(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
     return stages.iter[arg3](pool, task, arg2);
 }
 
-const BattleSpriteAnim data_ov018_020fecd0[19] = {
-    {0x0001, 0x0003, 0x0002, 0x0000},
-    {0x0001, 0x0003, 0x0002, 0x0001},
-    {0x0001, 0x0003, 0x0002, 0x0002},
-    {0x0007, 0x0009, 0x0008, 0x0001},
-    {0x0007, 0x0009, 0x0008, 0x0000},
-    {0x000A, 0x000C, 0x000B, 0x0000},
-    {0x000A, 0x000C, 0x000B, 0x0001},
-    {0x000A, 0x000C, 0x000B, 0x0002},
-    {0x000A, 0x000C, 0x000B, 0x0003},
-    {0x000A, 0x000C, 0x000B, 0x0004},
-    {0x0001, 0x0003, 0x0002, 0x0003},
-    {0x0001, 0x0003, 0x0002, 0x0004},
-    {0x0001, 0x0003, 0x0002, 0x0005},
-    {0x000D, 0x000F, 0x000E, 0x0000},
-    {0x000D, 0x000F, 0x000E, 0x0001},
-    {0x000D, 0x000F, 0x000E, 0x0002},
-    {0x0010, 0x0012, 0x0011, 0x0000},
-    {0x0010, 0x0012, 0x0011, 0x0001},
-    {0x0010, 0x0012, 0x0011, 0x0002},
+const u8 data_ov018_020fecd0[2] = {0x01, 0x00};
+
+const u8 data_ov018_020fecd2[2] = {0x03, 0x00};
+
+const u8 data_ov018_020fecd4[2] = {0x02, 0x00};
+
+const u8 data_ov018_020fecd6[146] = {
+    0x00, 0x00, 0x01, 0x00, 0x03, 0x00, 0x02, 0x00, 0x01, 0x00, 0x01, 0x00, 0x03, 0x00, 0x02, 0x00, 0x02, 0x00, 0x07,
+    0x00, 0x09, 0x00, 0x08, 0x00, 0x01, 0x00, 0x07, 0x00, 0x09, 0x00, 0x08, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x0C, 0x00,
+    0x0B, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x0C, 0x00, 0x0B, 0x00, 0x01, 0x00, 0x0A, 0x00, 0x0C, 0x00, 0x0B, 0x00, 0x02,
+    0x00, 0x0A, 0x00, 0x0C, 0x00, 0x0B, 0x00, 0x03, 0x00, 0x0A, 0x00, 0x0C, 0x00, 0x0B, 0x00, 0x04, 0x00, 0x01, 0x00,
+    0x03, 0x00, 0x02, 0x00, 0x03, 0x00, 0x01, 0x00, 0x03, 0x00, 0x02, 0x00, 0x04, 0x00, 0x01, 0x00, 0x03, 0x00, 0x02,
+    0x00, 0x05, 0x00, 0x0D, 0x00, 0x0F, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x0F, 0x00, 0x0E, 0x00, 0x01, 0x00,
+    0x0D, 0x00, 0x0F, 0x00, 0x0E, 0x00, 0x02, 0x00, 0x10, 0x00, 0x12, 0x00, 0x11, 0x00, 0x00, 0x00, 0x10, 0x00, 0x12,
+    0x00, 0x11, 0x00, 0x01, 0x00, 0x10, 0x00, 0x12, 0x00, 0x11, 0x00, 0x02, 0x00,
 };
+
+const TaskHandle data_ov018_020fed74 = {data_ov018_020ff448, func_ov018_020f4f1c, 0x208};
+
+const TaskHandle data_ov018_020fed68 = {data_ov018_020ff434, func_ov018_020f4ed4, 0x208};
 
 char data_ov018_020ff448[24] = "Task_Boss00Sml_RG_Spl";
 

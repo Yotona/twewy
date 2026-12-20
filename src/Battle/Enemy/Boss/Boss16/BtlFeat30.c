@@ -1,5 +1,6 @@
 #include "Battle/Core/BtlList.h"
 #include "Battle/Enemy/Boss/Boss1516.h"
+#include "Display.h"
 
 const BtlFeat30VariantIndices data_ov024_020f68e4 = {
     .palettes = {0x22, 0x2B, 0x1F},
@@ -99,39 +100,13 @@ const Boss1516TimelineRow data_ov024_020f69fc[32] = {
     {36,  2, 1},
     {23,  1, 2},
 };
-const Boss1516TimelineRow data_ov024_020f6abc[32] = {
-    {0x0009, 0x0024, 0},
-    {    10,      4, 1},
-    {     9,      2, 0},
-    {    11,      6, 1},
-    {    12,      4, 1},
-    {    12,      2, 1},
-    {    13,      4, 1},
-    {     9,      2, 0},
-    {    14,      6, 1},
-    {    15,      4, 1},
-    {    15,      2, 1},
-    {    16,      4, 1},
-    {     9,      2, 0},
-    {    17,      6, 1},
-    {    18,      4, 1},
-    {    18,      2, 1},
-    {    13,      4, 1},
-    {     9,      2, 0},
-    {    14,      6, 1},
-    {    15,      4, 1},
-    {    15,      2, 1},
-    {    10,      4, 1},
-    {     9,      2, 0},
-    {    11,      6, 1},
-    {    12,      4, 1},
-    {    12,      2, 1},
-    {     9,     35, 0},
-    {    19,      6, 1},
-    {    20,      4, 1},
-    {    21,      2, 1},
-    {    22,      2, 1},
-    {     9,      1, 2},
+// Interior labels split the first row from the remaining timeline entries.
+const u16 data_ov024_020f6abc[1]  = {0x0009};
+const u16 data_ov024_020f6abe[1]  = {0x0024};
+const u16 data_ov024_020f6ac0[94] = {
+    0, 10, 4, 1,  9, 2,  0,  11, 6,  1,  12, 4,  1, 12, 2,  1,  13, 4, 1,  9, 2,  0,  14, 6,  1,  15, 4,  1, 15, 2,  1, 16,
+    4, 1,  9, 2,  0, 17, 6,  1,  18, 4,  1,  18, 2, 1,  13, 4,  1,  9, 2,  0, 14, 6,  1,  15, 4,  1,  15, 2, 1,  10, 4, 1,
+    9, 2,  0, 11, 6, 1,  12, 4,  1,  12, 2,  1,  9, 35, 0,  19, 6,  1, 20, 4, 1,  21, 2,  1,  22, 2,  1,  9, 1,  2,
 };
 
 const TaskHandle Tsk_BtlFeat30 = {data_ov024_020f6c24, func_ov024_020f6528, 0x340};
@@ -159,10 +134,10 @@ void func_ov024_020f57bc(BtlFeat30* feat, Boss16EffectStep* steps, const char* n
     feat->stepName = name;
 }
 
-void func_ov024_020f57c8(BtlFeat30* feat, s32 arg1) {
+void func_ov024_020f57c8(BtlFeat30* feat, u16 arg1) {
     Data* temp_r0;
     Data* temp_r0_2;
-    u16   temp_r4;
+    s32   temp_r4;
     u16   temp_r4_2;
 
     temp_r0 = feat->unk_28C;
@@ -173,7 +148,7 @@ void func_ov024_020f57c8(BtlFeat30* feat, s32 arg1) {
     if (temp_r0_2 != NULL) {
         DatMgr_ReleaseData((void*)temp_r0_2);
     }
-    temp_r4       = data_ov024_020f6abc[arg1].packIndex;
+    temp_r4       = ((const Boss1516TimelineRow*)data_ov024_020f6abc)[arg1].packIndex;
     feat->unk_28C = DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2_Sini, (s32)temp_r4, 0);
     feat->unk_290 =
         DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2_Sini, (s32)data_ov024_020f69fc[arg1].packIndex, 0);
@@ -195,7 +170,7 @@ void func_ov024_020f57c8(BtlFeat30* feat, s32 arg1) {
             SndMgr_StartPlayingSE(SEIDX_SE_B001_SP02);
             break;
     }
-    temp_r4_2 = data_ov024_020f6abc[arg1].animation;
+    temp_r4_2 = ((const Boss1516TimelineRow*)data_ov024_020f6ac0)[arg1].packIndex;
     if (feat->sprite_10.sprite.animIndex == (temp_r4_2 + 1)) {
         return;
     }
@@ -236,8 +211,8 @@ s32 func_ov024_020f5a2c(BtlFeat30* feat) {
 s32 func_ov024_020f5a3c(BtlFeat30* feat) {
 
     BtlFeat30AnimTables     anims   = data_ov024_020f68f0;
-    u16                     variant = *(u16*)&feat->unk_0C;
     BtlFeat30VariantIndices indices = data_ov024_020f68e4;
+    u16                     variant = *(u16*)&feat->unk_0C;
 
     BtlSprite_LoadFromTable(1, &feat->sprite_10, &(&Iden_BtlPly00)[indices.bins[variant]], anims.tables[variant], 0U,
                             indices.palettes[variant], 0x50U);
@@ -254,7 +229,7 @@ void func_ov024_020f5b48(s32 arg0, BattleActor** arg1) {
     BtlCutIn_GetSnapshotScreenX(arg0, (void*)arg1);
     BtlCutIn_GetSnapshotScreenY(arg0, (void*)arg1);
     BtlCutIn_SetSpecialKind((void*)((void*)2));
-    CombatActor_SetPendingCommand((void*)(*arg1), 6);
+    BtlActor_SetPendingCommand((void*)(*arg1), 6);
     BtlCutIn_SetSnapshotScreenX(arg0, (void*)arg1, -0x14);
     BtlCutIn_SetSnapshotScreenY(arg0, (void*)arg1, -0x14);
 }
@@ -302,17 +277,18 @@ s32 func_ov024_020f5d5c(BtlFeat30* feat) {
     temp_lr       = feat->unk_326;
     feat->unk_326 = (u16)(temp_lr + 1);
     temp_ip       = feat->unk_324;
-    if (temp_lr == data_ov024_020f6abc[temp_ip].duration) {
+    if (temp_lr == ((const Boss1516TimelineRow*)data_ov024_020f6abe)[temp_ip].packIndex) {
         feat->unk_324 = (u16)(temp_ip + 1);
         feat->unk_326 = 0U;
-        temp_r1       = feat->unk_324;
-        if (temp_r1 == 0x20) {
-            func_ov024_020f5790((void*)feat);
-            return 0;
-        }
-        func_ov024_020f57c8((void*)feat, (s32)temp_r1);
+    } else {
         return 0;
     }
+    temp_r1 = feat->unk_324;
+    if (temp_r1 == 0x20) {
+        func_ov024_020f5790((void*)feat);
+        return 0;
+    }
+    func_ov024_020f57c8((void*)feat, temp_r1);
     return 0;
 }
 
@@ -352,40 +328,18 @@ void func_ov024_020f5eb4(BtlFeat30* feat) {
     void* var_r5_2;
 
     g_DisplaySettings.engineState[0].bgSettings[1].priority = 2;
-    g_DisplaySettings.controls[0].layers                    = g_DisplaySettings.controls[0].layers & ~4 & ~8;
-    switch (g_DisplaySettings.engineState[0].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[0].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[0].bgOffsets[1].hOffset   = 0;
-    g_DisplaySettings.engineState[0].bgOffsets[1].vOffset   = 0;
+    g_DisplaySettings.controls[0].layers &= ~LAYER_BG2;
+    g_DisplaySettings.controls[0].layers &= ~LAYER_BG3;
+    Display_SetBGOffset(DISPLAY_MAIN, DISPLAY_BG1, 0, 0);
     g_DisplaySettings.engineState[1].bgSettings[1].priority = 2;
-    g_DisplaySettings.controls[1].layers                    = g_DisplaySettings.controls[1].layers & ~4 & ~8;
-    switch (g_DisplaySettings.engineState[1].bgSettings[1].bgMode) {
-        default:
-            break;
-        case DISPLAY_BGMODE_AFFINE:
-        case DISPLAY_BGMODE_PLTT:
-        case DISPLAY_BGMODE_BMP256:
-        case DISPLAY_BGMODE_BMPDIRECT:
-        case DISPLAY_BGMODE_BMPLARGE:
-            g_DisplaySettings.engineState[1].bgAffines[1].unk_14 = 1;
-            break;
-    }
-    g_DisplaySettings.engineState[1].bgOffsets[1].hOffset = 0;
-    g_DisplaySettings.engineState[1].bgOffsets[1].vOffset = 0;
-    feat->unk_288                                         = DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2, 1, 0);
-    temp_r0                                               = DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2, 4, 0);
-    feat->unk_284                                         = temp_r0;
-    var_r1                                                = Data_GetPackEntryData(temp_r0, 4);
-    var_r5                                                = Data_GetPackEntryData(temp_r0, 3);
+    g_DisplaySettings.controls[1].layers &= ~LAYER_BG2;
+    g_DisplaySettings.controls[1].layers &= ~LAYER_BG3;
+    Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0);
+    feat->unk_288 = DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2, 1, 0);
+    feat->unk_284 = DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2, 4, 0);
+    temp_r0       = feat->unk_284;
+    var_r1        = Data_GetPackEntryData(temp_r0, 4);
+    var_r5        = Data_GetPackEntryData(temp_r0, 3);
     feat->unk_294 = BgResMgr_AllocChar32((void*)(g_BgResourceManagers[0]), (void*)var_r1,
                                          g_DisplaySettings.engineState[0].bgSettings[1].charBase, 0, 0x8000);
     feat->unk_2A4 = PaletteMgr_AllocPalette((void*)(g_PaletteManagers[0]), (void*)var_r5, 0U, 0, 0xAU);
@@ -500,8 +454,8 @@ s32 func_ov024_020f62d8(TaskPool* pool, Task* task, void* args) {
     BtlSprite_Update((void*)&feat->sprite_1B0);
     BtlSprite_Update((void*)&feat->sprite_218);
     feat->unk_2AC = (s32)(feat->unk_2AC - 0x6000);
-    BtlFeat_ForEachEnmSnapshot(0, (s32)func_ov024_020f5b48, (void*)feat);
-    BtlFeat_ForEachEnmSnapshot(1, (s32)func_ov024_020f5b48, (void*)feat);
+    BtlFeat_ForEachEnmSnapshot(0, (BtlFeatEnmSnapshotCallback)func_ov024_020f5b48, (void*)feat);
+    BtlFeat_ForEachEnmSnapshot(1, (BtlFeatEnmSnapshotCallback)func_ov024_020f5b48, (void*)feat);
     return 1;
 }
 

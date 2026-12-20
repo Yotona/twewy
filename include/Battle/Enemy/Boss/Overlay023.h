@@ -254,7 +254,7 @@ void func_ov023_020f14d4(BtlBoss11UG* arg0);
 void func_ov023_020f17c4(BtlBoss11UG* arg0);
 void func_ov023_020f1aac(BtlBoss11UG* arg0);
 void func_ov023_020f1c18(BtlBoss11UG* arg0);
-void func_ov023_020f1d44(BtlBoss11UG* arg0, s16 arg1, u16 arg2);
+void func_ov023_020f1d44(BtlBoss11UG* arg0, s32 arg1, u16 arg2);
 void func_ov023_020f1e8c(BtlBoss11UG* arg0);
 void func_ov023_020f213c(BtlBoss11UG* arg0, const Vec* position);
 void func_ov023_020f21d8(BtlBoss11UG* arg0);
@@ -266,7 +266,7 @@ void func_ov023_020f2e68(BtlBoss11UG* arg0);
 void func_ov023_020f2e84(BtlBoss11UG* arg0);
 void func_ov023_020f2eb4(void);
 void func_ov023_020f2f14(void);
-void func_ov023_020f2f5c(void);
+void func_ov023_020f2f5c(BtlBoss11UG* ug);
 void func_ov023_020f2f94(BtlBoss11UG* arg0);
 s32  func_ov023_020f2fbc(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov023_020f3048(TaskPool* arg0, Task* arg1, void* arg2);
@@ -336,7 +336,7 @@ s32  func_ov023_020f580c(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov023_020f59bc(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov023_020f5a44(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov023_020f5a58(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
-s32  func_ov023_020f5aa0(s32 unused0, s8 arg1);
+s32  func_ov023_020f5aa0(s32 unused0, s32 arg1);
 void func_ov023_020f5ae8(BtlFldBoss11RG* arg0, BtlFldBoss11RGCallback arg1);
 void func_ov023_020f5afc(void);
 void func_ov023_020f5ba0(BtlFldBoss11RG* arg0);
@@ -374,87 +374,121 @@ s32  func_ov023_020f7328(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov023_020f73c0(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov023_020f7458(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
 
-extern const BinIdentifier     data_ov023_020f74a0;
-extern const BattleSpriteDesc  data_ov023_020f74a8;
-extern const BattleSpriteDesc  data_ov023_020f74b8;
-extern const BattleSpriteDesc  data_ov023_020f74c8;
-extern const BattleSpriteDesc  data_ov023_020f74d8;
-extern const BattleSpriteDesc  data_ov023_020f74e8;
-extern const BattleSpriteAnim  data_ov023_020f74f8[4];
-extern const BattleSpriteAnim  data_ov023_020f7518[34];
-extern const u32               data_ov023_020f762c[2];
-extern const TaskStages        data_ov023_020f7634;
-extern const TaskHandle        data_ov023_020f7644;
-extern const TaskHandle        data_ov023_020f7650;
-extern const TaskStages        data_ov023_020f765c;
-extern const BattleSpriteAnim  data_ov023_020f766c[5];
-extern const TaskHandle        data_ov023_020f7694;
-extern const TaskStages        data_ov023_020f76a0;
-extern const BattleSpriteAnim  data_ov023_020f76b0[17];
-extern const TaskHandle        data_ov023_020f7738;
-extern const TaskStages        data_ov023_020f7744;
-extern const BattleSpriteAnim  data_ov023_020f7754[3];
-extern const BinIdentifier     data_ov023_020f776c;
-extern const TaskStages        data_ov023_020f7774;
-extern const BattleSpriteDesc  data_ov023_020f7784;
-extern const BattleSpriteAnim  data_ov023_020f7794[18];
-extern const u32               data_ov023_020f7824[14];
-extern const TaskHandle        data_ov023_020f785c;
-extern const BinIdentifier     data_ov023_020f7868;
-extern const TaskHandle        data_ov023_020f7870;
-extern const BattleSpriteAnim  data_ov023_020f788c[1];
-extern const TaskStages        data_ov023_020f7894;
-extern const BinIdentifier     data_ov023_020f78a4;
-extern const BinIdentifier     data_ov023_020f78ac;
-extern const TaskHandle        data_ov023_020f78b4;
-extern const u32               data_ov023_020f78c0[4];
-extern const u32               data_ov023_020f78d0[2];
-extern const u32               data_ov023_020f78d8[3];
-extern const BattleSpriteAnim  data_ov023_020f78f4[2];
-extern const BattleSpriteAnim  data_ov023_020f7904[8];
-extern const BinIdentifier     data_ov023_020f7944;
-extern const BinIdentifier     data_ov023_020f794c;
-extern const BinIdentifier     data_ov023_020f7954;
-extern const BinIdentifier     data_ov023_020f795c[4];
-extern const BinIdentifier     data_ov023_020f797c;
-extern const u8                data_ov023_020f7984[4];
-extern const u8                data_ov023_020f7988[4];
-extern const TaskHandle        data_ov023_020f798c;
-extern const BattleSpriteDesc* data_ov023_020f79a0[1];
-extern const BattleSpriteDesc* data_ov023_020f79a4[4];
-extern char                    data_ov023_020f79b4[28];
-extern char                    data_ov023_020f79d0[20];
-extern char                    data_ov023_020f79e4[20];
-extern char                    data_ov023_020f79f8[20];
-extern char                    data_ov023_020f7a0c[24];
-extern const BattleSpriteDesc* data_ov023_020f7a24[1];
-extern char                    data_ov023_020f7a28[24];
-extern char                    data_ov023_020f7a40[32];
-extern char                    data_ov023_020f7a60[16];
-extern char                    data_ov023_020f7a70[28];
-extern char                    data_ov023_020f7a8c[24];
-extern char                    data_ov023_020f7aa4[36];
-extern char                    data_ov023_020f7ac8[40];
-extern char                    data_ov023_020f7af0[24];
-extern char                    data_ov023_020f7b08[36];
-extern char                    data_ov023_020f7b2c[36];
-extern char                    data_ov023_020f7b50[40];
-extern char                    data_ov023_020f7b78[40];
-extern char                    data_ov023_020f7ba0[40];
-extern char                    data_ov023_020f7bc8[40];
-extern char                    data_ov023_020f7bf0[40];
-extern char                    data_ov023_020f7c18[72];
-extern s32                     data_ov023_020f7c60;
-extern BtlPiranha*             data_ov023_020f7c64[31];
-static inline s32              Overlay023_MultiplyHigh(s32 a, s32 b) {
+typedef struct Overlay023Anim34Word {
+    BattleSpriteAnim anims[34];
+    u32              word;
+} Overlay023Anim34Word;
+
+typedef struct Overlay023TaskHead {
+    const char* taskName;
+    s32 (*taskFunc)(struct TaskPool*, struct Task*, void*, s32);
+} Overlay023TaskHead;
+
+typedef struct Overlay023TaskStages1 {
+    s32 (*iter[1])(TaskPool*, Task*, void*);
+} Overlay023TaskStages1;
+
+typedef struct Overlay023TaskStages2 {
+    s32 (*iter[2])(TaskPool*, Task*, void*);
+} Overlay023TaskStages2;
+
+typedef struct Overlay023TaskStages3 {
+    s32 (*iter[3])(TaskPool*, Task*, void*);
+} Overlay023TaskStages3;
+
+typedef struct Overlay023TaskWithParams {
+    TaskHandle task;
+    u32        params[4];
+} Overlay023TaskWithParams;
+
+typedef struct Overlay023Anim7Half {
+    BattleSpriteAnim anims[7];
+    u16              lastCharDataIndex;
+    u16              lastAnimDataIndex;
+} Overlay023Anim7Half;
+
+extern const BinIdentifier            data_ov023_020f74a0;
+extern const BattleSpriteDesc         data_ov023_020f74a8;
+extern const BattleSpriteDesc         data_ov023_020f74b8;
+extern const BattleSpriteDesc         data_ov023_020f74c8;
+extern const BattleSpriteDesc         data_ov023_020f74d8;
+extern const BattleSpriteDesc         data_ov023_020f74e8;
+extern const BattleSpriteAnim         data_ov023_020f74f8[4];
+extern const Overlay023Anim34Word     data_ov023_020f7518;
+extern const u32                      data_ov023_020f762c[2];
+extern const TaskStages               data_ov023_020f7634;
+extern const TaskHandle               data_ov023_020f7644;
+extern const TaskHandle               data_ov023_020f7650;
+extern const TaskStages               data_ov023_020f765c;
+extern const BattleSpriteAnim         data_ov023_020f766c[5];
+extern const Overlay023TaskHead       data_ov023_020f7694;
+extern const u32                      data_ov023_020f769c;
+extern const TaskStages               data_ov023_020f76a0;
+extern const BattleSpriteAnim         data_ov023_020f76b0[17];
+extern const TaskHandle               data_ov023_020f7738;
+extern const TaskStages               data_ov023_020f7744;
+extern const BattleSpriteAnim         data_ov023_020f7754[3];
+extern const BinIdentifier            data_ov023_020f776c;
+extern const TaskStages               data_ov023_020f7774;
+extern const BattleSpriteDesc         data_ov023_020f7784;
+extern const BattleSpriteAnim         data_ov023_020f7794[18];
+extern const u32                      data_ov023_020f7824[14];
+extern const TaskHandle               data_ov023_020f785c;
+extern const BinIdentifier            data_ov023_020f7868;
+extern const TaskHandle               data_ov023_020f7870;
+extern const Overlay023TaskStages1    data_ov023_020f787c;
+extern const Overlay023TaskStages3    data_ov023_020f7880;
+extern const BattleSpriteAnim         data_ov023_020f788c[1];
+extern const TaskStages               data_ov023_020f7894;
+extern const BinIdentifier            data_ov023_020f78a4;
+extern const BinIdentifier            data_ov023_020f78ac;
+extern const Overlay023TaskWithParams data_ov023_020f78b4;
+extern const u32                      data_ov023_020f78d0[2];
+extern const u32                      data_ov023_020f78d8[3];
+extern const Overlay023TaskStages2    data_ov023_020f78e4;
+extern const Overlay023TaskStages2    data_ov023_020f78ec;
+extern const BattleSpriteAnim         data_ov023_020f78f4[2];
+extern const Overlay023Anim7Half      data_ov023_020f7904;
+extern const u16                      data_ov023_020f7940[2];
+extern const BinIdentifier            data_ov023_020f7944;
+extern const BinIdentifier            data_ov023_020f794c;
+extern const BinIdentifier            data_ov023_020f7954;
+extern const BinIdentifier            data_ov023_020f795c[4];
+extern const BinIdentifier            data_ov023_020f797c;
+extern const u8                       data_ov023_020f7984[4];
+extern const u8                       data_ov023_020f7988[4];
+extern const TaskHandle               data_ov023_020f798c;
+extern const BattleSpriteDesc*        data_ov023_020f79a0[1];
+extern const BattleSpriteDesc*        data_ov023_020f79a4[4];
+extern char                           data_ov023_020f79b4[28];
+extern char                           data_ov023_020f79d0[20];
+extern char                           data_ov023_020f79e4[20];
+extern char                           data_ov023_020f79f8[20];
+extern char                           data_ov023_020f7a0c[24];
+extern const BattleSpriteDesc*        data_ov023_020f7a24[1];
+extern char                           data_ov023_020f7a28[24];
+extern char                           data_ov023_020f7a40[32];
+extern char                           data_ov023_020f7a60[16];
+extern char                           data_ov023_020f7a70[28];
+extern char                           data_ov023_020f7a8c[24];
+extern char                           data_ov023_020f7aa4[36];
+extern char                           data_ov023_020f7ac8[40];
+extern char                           data_ov023_020f7af0[24];
+extern char                           data_ov023_020f7b08[36];
+extern char                           data_ov023_020f7b2c[36];
+extern char                           data_ov023_020f7b50[40];
+extern char                           data_ov023_020f7b78[40];
+extern char                           data_ov023_020f7ba0[40];
+extern char                           data_ov023_020f7bc8[40];
+extern char                           data_ov023_020f7bf0[40];
+extern char                           data_ov023_020f7c18[72];
+extern s32                            data_ov023_020f7c60;
+extern BtlPiranha*                    data_ov023_020f7c64[31];
+static inline s32                     Overlay023_MultiplyHigh(s32 a, s32 b) {
     return (s32)(((s64)a * b) >> 32);
 }
 static inline u32 Overlay023_RotateRight(u32 value, u32 shift) {
     return (value >> shift) | (value << (32 - shift));
 }
-
-extern const TaskStages data_ov023_020f787c;
-
-extern const TaskStages data_ov023_020f78e4;
 
 #endif

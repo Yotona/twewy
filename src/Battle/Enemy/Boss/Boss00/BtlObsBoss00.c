@@ -23,25 +23,21 @@ const BattleSpriteAnim data_ov018_020ff380[4] = {
 
 const TaskHandle data_ov018_020ff3a0 = {data_ov018_020ff614, func_ov018_020fea10, 0x194};
 
-char data_ov018_020ff5f0[36] = "Apl_Mor/Grp_BtlFldBoss00OBJ_UG.bin";
-
 char data_ov018_020ff614[44] = "Tsk_BtlObsBoss00";
 
 void func_ov018_020fe5d8(BtlObsBoss00* arg0, void (*arg1)(BtlObsBoss00*)) {
-    arg0->unk_184     = arg1;
-    arg0->unk_188     = 0;
-    arg0->unk_18A     = 0;
-    arg0->actor.flags = (s32)(arg0->actor.flags & ~0x200 & ~0x400);
+    arg0->unk_184 = arg1;
+    arg0->unk_188 = 0;
+    arg0->unk_18A = 0;
+    arg0->actor.flags &= ~0x200;
+    arg0->actor.flags &= ~0x400;
 }
 
 s32 func_ov018_020fe600(BattleActor* actor) {
-    if ((actor->xVelocity == 0) && (actor->yVelocity == 0)) {
-        if ((s32)actor->position.z >= 0) {
-            return 1;
-        }
+    if ((actor->xVelocity != 0) || (actor->yVelocity != 0)) {
         return 0;
     }
-    return 0;
+    return (s32)actor->position.z >= 0;
 }
 
 void func_ov018_020fe62c(BtlObsBoss00* arg0) {
@@ -115,16 +111,16 @@ s32 func_ov018_020fe7c8(TaskPool* pool, Task* task, void* args) {
     animation.anim.unk_1E     = 0x400;
     animation.anim.unk_26     = 0x1A;
     animation.anim.unk_28     = 0x1B;
-    animation.animTable       = data_ov018_020ff380;
     animation.anim.unk_20     = 0x26;
     animation.anim.animIndex  = 1;
+    animation.animTable       = data_ov018_020ff380;
     BtlSprite_Load((void*)&boss->sprites[0], &animation);
     BtlObsMgr_LoadHitEffect(0, (void*)&boss->sprites[1], ((u16*)args)[1]);
     boss->unk_18C = 1;
     boss->unk_190 = 1;
     func_ov018_020fe5d8((void*)boss, func_ov018_020fe62c);
     if (BtlAbility_IsActive(0xD) != 0) {
-        boss->actor.currentHp = (s16)(boss->actor.currentHp * BtlAbility_GetValue(0xD));
+        boss->actor.currentHp *= (s16)BtlAbility_GetValue(0xD);
     }
     return 1;
 }
@@ -135,7 +131,7 @@ s32 func_ov018_020fe8b8(TaskPool* pool, Task* task, void* args) {
     BtlObsBoss00* boss;
 
     boss = task->data;
-    switch ((u32)CombatActor_PopPendingCommand((void*)&boss->actor)) {
+    switch ((u32)BtlActor_PopPendingCommand((void*)&boss->actor)) {
         default:
             break;
         case 1:
@@ -172,7 +168,7 @@ s32 func_ov018_020fe9a4(TaskPool* pool, Task* task, void* args) {
         return 1;
     }
     if (boss->unk_18C != 0) {
-        CombatActor_Render((void*)&boss->actor, (void*)&boss->sprites[0]);
+        BtlActor_Render((void*)&boss->actor, (void*)&boss->sprites[0]);
         BtlHit_DrawSparkOnActor((void*)&boss->sprites[1], (void*)&boss->actor);
     }
     return 1;

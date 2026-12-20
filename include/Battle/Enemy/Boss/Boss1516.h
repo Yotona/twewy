@@ -172,6 +172,12 @@ typedef struct BtlFeat30VariantIndices {
     u16 bins[3];
 } BtlFeat30VariantIndices;
 
+/// A TaskHandle followed by its trailing state word, as laid out in the retail table.
+typedef struct Boss1516TaskHandle {
+    TaskHandle handle;
+    u32        trailing;
+} Boss1516TaskHandle;
+
 typedef struct BtlFeat30 {
     /* 0x00 */ Boss16EffectStep* steps;
     /* 0x04 */ u8                unk_04[0x4];
@@ -233,10 +239,10 @@ s32  func_ov024_020f1080(BattleEnemyActor* arg0);
 s32  func_ov024_020f10d8(void* arg0);
 void func_ov024_020f10ec(s32 arg0, Vec* arg1, Vec* arg2);
 void func_ov024_020f1118(BtlBoss15* arg0, BattleSpriteDesc* setup, s16 arg2);
-s32  func_ov024_020f1168(BtlBoss15* arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4);
-s32  func_ov024_020f15ec(BtlBoss15* arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4);
-s32  func_ov024_020f17f8(BtlBoss15* arg0, s32* taskIds, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-s32  func_ov024_020f1bac(BtlBoss15* arg0, BattleSpriteDesc* arg1, s32 arg2, s32 arg3, s32 arg4);
+s32  func_ov024_020f1168(BtlBoss15* arg0, u16 arg1, s32 arg2, u16 arg3, u16 arg4);
+s32  func_ov024_020f15ec(BtlBoss15* arg0, u16 arg1, u16 arg2, s16 arg3, s16 arg4);
+s32  func_ov024_020f17f8(BtlBoss15* arg0, s32* taskIds, u16 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32  func_ov024_020f1bac(BtlBoss15* arg0, BattleSpriteDesc* arg1, u16 arg2, u16 arg3, s32 arg4);
 void func_ov024_020f2020(BtlBoss15* arg0, void (*arg1)(BtlBoss15*));
 void func_ov024_020f2048(BtlBoss15* arg0);
 void func_ov024_020f2070(BtlBoss15* arg0);
@@ -274,9 +280,9 @@ s32  func_ov024_020f3588(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov024_020f359c(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov024_020f35b0(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
 void func_ov024_020f35f8(BtlBoss16* arg0, BattleSpriteDesc* setup, s16 arg2);
-s32  func_ov024_020f3634(BtlBoss16* arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4);
-s32  func_ov024_020f38e4(BtlBoss16* arg0, s32* shotIds, s32 arg2);
-s32  func_ov024_020f3b3c(BtlBoss16* arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, s16 arg5);
+s32  func_ov024_020f3634(BtlBoss16* arg0, u16 arg1, s32 arg2, u16 arg3, u16 arg4);
+s32  func_ov024_020f38e4(BtlBoss16* arg0, s32* shotIds, u16 arg2);
+s32  func_ov024_020f3b3c(BtlBoss16* arg0, u16 arg1, s32 arg2, s32 arg3, u16 arg4, s16 arg5);
 s16  func_ov024_020f3e68(BtlBoss16* arg0);
 s32  func_ov024_020f3e94(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov024_020f3f38(TaskPool* arg0, Task* arg1, void* arg2);
@@ -321,7 +327,7 @@ s32  func_ov024_020f5734(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov024_020f5748(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
 void func_ov024_020f5790(BtlFeat30* arg0);
 void func_ov024_020f57bc(BtlFeat30* feat, Boss16EffectStep* steps, const char* name);
-void func_ov024_020f57c8(BtlFeat30* arg0, s32 arg1);
+void func_ov024_020f57c8(BtlFeat30* arg0, u16 arg1);
 s32  func_ov024_020f5984(BtlFeat30* feat);
 s32  func_ov024_020f59a0(BtlFeat30* arg0);
 s32  func_ov024_020f59dc(BtlFeat30* arg0);
@@ -356,8 +362,7 @@ extern const BattleSpriteAnim        data_ov024_020f65f4[31];
 extern const Boss15StatePair         data_ov024_020f66ec;
 extern const Boss15StateTriple       data_ov024_020f66f4;
 extern const TaskStages              data_ov024_020f6700;
-extern const TaskHandle              data_ov024_020f6710;
-extern const u32                     data_ov024_020f671c;
+extern const Boss1516TaskHandle      data_ov024_020f6710;
 extern const BattleSpriteDesc*       data_ov024_020f6ba0[3];
 extern char                          data_ov024_020f6bac[20];
 extern const Boss15StateTriple       data_ov024_020f6720;
@@ -400,7 +405,9 @@ extern char                          data_ov024_020f6c24[16];
 extern Boss16EffectStep              data_ov024_020f6c34[11];
 extern char                          data_ov024_020f6c60[32];
 
-extern const Boss1516TimelineRow data_ov024_020f6abc[32];
+extern const u16 data_ov024_020f6abc[1];
+extern const u16 data_ov024_020f6abe[1];
+extern const u16 data_ov024_020f6ac0[94];
 
 extern const Boss1516TimelineRow data_ov024_020f69fc[32];
 

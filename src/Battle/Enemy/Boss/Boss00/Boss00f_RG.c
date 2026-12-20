@@ -65,16 +65,13 @@ void func_ov018_020fcdf0(Boss00fRG* boss) {
 }
 
 void func_ov018_020fce78(Boss00fRG* boss) {
-    u16 temp_r2;
-
-    temp_r2 = boss->flags18C;
     if (data_ov018_020ff646 & 0x100) {
-        boss->flags18C = (u16)(temp_r2 & ~1);
+        boss->flags18C &= ~1;
         boss->actor.flags &= ~0x10;
         BtlEnmAi_AddToSubList((void*)boss);
         return;
     }
-    boss->flags18C = (u16)(temp_r2 | 1);
+    boss->flags18C |= 1;
     boss->actor.flags |= 0x10;
     BtlEnmAi_RemoveFromSubList((void*)boss);
 }
@@ -134,7 +131,7 @@ s32 func_ov018_020fd124(TaskPool* pool, Task* task, void* args) {
     if (BtlEnmMgr_IsPausedForSpecial((void*)boss) != 0) {
         return 1;
     }
-    temp_r0 = CombatActor_PopPendingCommand((void*)&boss->actor);
+    temp_r0 = BtlActor_PopPendingCommand((void*)&boss->actor);
     if ((temp_r0 != 1) && (temp_r0 == 3)) {
         func_ov018_020fcdc8((void*)&boss->actor, func_ov018_020fced0);
     }
@@ -142,7 +139,7 @@ s32 func_ov018_020fd124(TaskPool* pool, Task* task, void* args) {
     if (temp_r1 != NULL) {
         temp_r1(boss);
     }
-    CombatActor_UpdateEffects(1, (void*)&boss->actor);
+    BtlActor_UpdateEffects(1, (void*)&boss->actor);
     BtlSprite_Update((void*)&boss->sprite);
     BtlSprite_Update((void*)&boss->subSprite);
     return (boss->unk_3AC);
@@ -156,7 +153,7 @@ s32 func_ov018_020fd1a0(TaskPool* pool, Task* task, void* args) {
         return 1;
     }
     if (!(boss->flags18C & 1)) {
-        CombatActor_Render((void*)&boss->actor, (void*)&boss->sprite);
+        BtlActor_Render((void*)&boss->actor, (void*)&boss->sprite);
         BtlHit_DrawSparkOnActor((void*)&boss->subSprite, (void*)boss);
     }
     return 1;

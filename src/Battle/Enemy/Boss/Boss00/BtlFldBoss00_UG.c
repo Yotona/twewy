@@ -188,7 +188,7 @@ void func_ov018_020f277c(BattleStage* camera) {
     camera->viewX += stepX;
     camera->focusY += stepY;
     camera->focusZ += stepZ;
-    camera->viewY = camera->focusZ + (camera->shakeX + camera->focusY);
+    camera->viewY = camera->focusZ + (camera->panOffsetY + camera->focusY);
 
     minX = camera->left + 0x80000;
     maxX = (camera->left - 0x80000) + camera->width;
@@ -240,10 +240,7 @@ s32 func_ov018_020f29b0(TaskPool* pool, Task* task, void* args) {
     gBattle->stages[0].flags |= 1;
     BtlStage_SetFieldRect(0, 0x20, 0x192, 0x1E0, 0x1DA);
     BtlStage_SetFieldRect(1, 0x70, 0x1C8, 0x190, 0x200);
-    if ((args != NULL) && (*(u16*)args != 0)) {
-        func_ov018_020f2b44(pool, task);
-        func_ov018_020f2768((void*)boss, NULL);
-    } else {
+    if ((args == NULL) || (*(u16*)args == 0)) {
         func_ov018_020f296c(&params, 1);
         func_ov018_020f1f70(&boss->layer, &params);
         actor->position.x = (s32)((gBattle->stages[0].width / 2));
@@ -256,13 +253,16 @@ s32 func_ov018_020f29b0(TaskPool* pool, Task* task, void* args) {
         temp_r1_3->focusZ = (s32)(temp_r1_3->targetZ);
         func_ov018_020fe424();
         func_ov018_020f2768((void*)boss, func_ov018_020f2904);
+    } else {
+        func_ov018_020f2b44(pool, task, args);
+        func_ov018_020f2768((void*)boss, NULL);
     }
     func_ov018_020f26b8(&boss->layer, gBattle->stages[0].viewX - 0x80000, gBattle->stages[0].viewY - 0x60000);
     func_ov018_020f25c4(&boss->layer);
     return 1;
 }
 
-s32 func_ov018_020f2b44(TaskPool* pool, Task* task) {
+s32 func_ov018_020f2b44(TaskPool* pool, Task* task, void* args) {
     BgLayerParams params;
 
     s32           var_r1;
@@ -294,7 +294,7 @@ s32 func_ov018_020f2ba8(TaskPool* pool, Task* task, void* args) {
     }
     if (data_ov018_020ff646 & 4) {
         func_ov018_020f2538(&boss->layer);
-        return func_ov018_020f2b44(pool, task);
+        return func_ov018_020f2b44(pool, task, args);
     }
     func_ov018_020f277c(boss->camera);
     func_ov018_020f26b8(&boss->layer, gBattle->stages[0].viewX - 0x80000, gBattle->stages[0].viewY - 0x60000);

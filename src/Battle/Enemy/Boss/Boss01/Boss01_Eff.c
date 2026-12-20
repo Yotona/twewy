@@ -61,11 +61,12 @@ s32 Boss01_Eff_Update(TaskPool* pool, Task* task, void* args) {
             eff->unk_78 += 286;
 
             if (eff->unk_78 > 737) {
-                eff->unk_70++;
-            } else {
-                eff->unk_74++;
                 eff->unk_70 = 0;
+                eff->unk_74++;
+            } else {
+                eff->unk_70++;
             }
+            break;
 
         case 1:
             eff->unk_60.unk_0.x += eff->unk_7C;
@@ -83,11 +84,10 @@ s32 Boss01_Eff_Update(TaskPool* pool, Task* task, void* args) {
             if (eff->unk_60.unk_0.z >= 0) {
                 return 0;
             }
-
-        default:
-            BtlSprite_Update(&eff->sprite);
-            return 1;
+            break;
     }
+    BtlSprite_Update(&eff->sprite);
+    return 1;
 }
 
 s32 Boss01_Eff_Render(TaskPool* pool, Task* task, void* args) {

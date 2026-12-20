@@ -3,6 +3,15 @@
 #include <nitro/g3.h>
 #include <nitro/math.h>
 
+// The delinked VtxXY table is split after its first x component; both halves
+// keep the original 4-byte stride.
+typedef struct Overlay021CoordSlot {
+    s16 value;
+    s16 next;
+} Overlay021CoordSlot;
+
+#define Overlay021_CoordAt(table, index) (((const Overlay021CoordSlot*)(table))[(index)].value)
+
 const BattleAnimSeqStep data_ov021_020f72e4[2] = {
     {11, 11},
     -1, 65535
@@ -163,10 +172,14 @@ const BattleSpriteAnim data_ov021_020f75dc[10] = {
 
 const TaskHandle data_ov021_020f762c = {data_ov021_020f7e4c, func_ov021_020f23a0, 0x3AC};
 
-const TaskStages data_ov021_020f7638 = {
-    func_ov021_020f1df8,
-    func_ov021_020f2038,
-    func_ov021_020f21c4,
+const Overlay021TaskStages3 data_ov021_020f7638 = {
+    .iter =
+        {
+               func_ov021_020f1df8, func_ov021_020f2038,
+               func_ov021_020f21c4, },
+};
+
+const Overlay021TaskStage data_ov021_020f7644 = {
     func_ov021_020f2344,
 };
 
@@ -256,12 +269,10 @@ const BattleBgAnimFrame data_ov021_020f775e[3] = {
     { 0, -1,  0}
 };
 
-const VtxXY data_ov021_020f7770[5] = {
-    {  0, 44},
-    { 20, 24},
-    { 20, 24},
-    {-20, 24},
-    {-20, 24},
+const s16 data_ov021_020f7770[1] = {0};
+
+const s16 data_ov021_020f7772[9] = {
+    44, 20, 24, 20, 24, -20, 24, -20, 24,
 };
 
 const BattleBgAnimFrame data_ov021_020f7784[5] = {
@@ -313,11 +324,20 @@ const TaskStages data_ov021_020f7830 = {
     func_ov021_020f4c9c,
 };
 
-const BattleAnimLayerFrame data_ov021_020f7840[4] = {
-    {2,  1, 22, 0},
-    {2,  3, 23, 0},
-    {2,  5, 24, 0},
-    {0, -1,  0, 0},
+const Overlay021AnimFrames3 data_ov021_020f7840 = {
+    .frames =
+        {
+                 {2, 1, 22, 0},
+                 {2, 3, 23, 0},
+                 {2, 5, 24, 0},
+                 },
+    .nextDataId = 0,
+    .nextEntry  = -1,
+};
+
+const Overlay021AnimTail data_ov021_020f785c = {
+    .duration    = 0,
+    .randomRange = 0,
 };
 
 const BattleAnimLayerFrame data_ov021_020f7860[4] = {
@@ -338,10 +358,14 @@ const TaskStages data_ov021_020f788c = {
 
 const TaskHandle data_ov021_020f789c = {data_ov021_020f7fc4, func_ov021_020f60ac, 0x98};
 
-const TaskStages data_ov021_020f78a8 = {
-    func_ov021_020f5de8,
-    func_ov021_020f5fc8,
-    func_ov021_020f6004,
+const Overlay021TaskStages3 data_ov021_020f78a8 = {
+    .iter =
+        {
+               func_ov021_020f5de8, func_ov021_020f5fc8,
+               func_ov021_020f6004, },
+};
+
+const Overlay021TaskStage data_ov021_020f78b4 = {
     func_ov021_020f6098,
 };
 
@@ -389,9 +413,13 @@ const BattleSpriteDesc* data_ov021_020f7944[5] = {
 
 char data_ov021_020f7958[32] = "Apl_Mot/Grp_BtlBoss06_RBG.bin";
 
-char data_ov021_020f7978[32] = "Apl_Mot/Grp_BtlBoss06_RGBG.bin";
+char data_ov021_020f7978[20] = "Apl_Mot/Grp_BtlBoss0";
 
-char data_ov021_020f7998[32] = "Apl_Mot/Grp_BtlBoss06_UGBG.bin";
+char data_ov021_020f798c[12] = "6_RGBG.bin";
+
+char data_ov021_020f7998[8] = "Apl_Mot/";
+
+char data_ov021_020f79a0[24] = "Grp_BtlBoss06_UGBG.bin";
 
 char data_ov021_020f79b8[32] = "Apl_Mot/Grp_BtlBoss06_RG_PC.bin";
 
@@ -399,7 +427,9 @@ char data_ov021_020f79d8[36] = "Apl_Mot/Grp_BtlBoss06_RG_PAL.bin";
 
 char data_ov021_020f79fc[36] = "Apl_Mot/Grp_BtlBoss06_RG_EFF.bin";
 
-char data_ov021_020f7a20[36] = "Apl_Mot/Grp_BtlBoss06_UBG_00.bin";
+char data_ov021_020f7a20[4] = "Apl_";
+
+char data_ov021_020f7a24[32] = "Mot/Grp_BtlBoss06_UBG_00.bin";
 
 char data_ov021_020f7a44[36] = "Apl_Mot/Grp_BtlBoss06_UG_OBJ.bin";
 
@@ -608,67 +638,51 @@ char data_ov021_020f800c[20] = "Apl_Mot/b_fix.nsbtx";
 
 char data_ov021_020f8020[32] = "Apl_Mot/b_fix_a.nsbtx";
 
-u8                       data_ov021_020f8040[4]; // bind-shot mode (halfword); retail gives each object four bytes
-u8                       data_ov021_020f8044[4]; // UG pattern-sequence step (halfword)
-BtlBoss06RGContext       data_ov021_020f8048;
-BtlBoss06SharedState     data_ov021_020f8050;
-BtlFieldBoss06UG*        data_ov021_020f8064;
-u16                      data_ov021_020f8068[32];
-BtlBoss06BackdropPalette data_ov021_020f80a8;
+u8 data_ov021_020f8040[4]; // bind-shot mode (halfword); retail gives each object four bytes
+u8 data_ov021_020f8044[4]; // UG pattern-sequence step (halfword)
+u8 data_ov021_020f8048[8];
+u8 data_ov021_020f8050[20];
+u8 data_ov021_020f8064[4];
+u8 data_ov021_020f8068[64];
+u8 data_ov021_020f80a8[536];
 
 // Nonmatching: Recovered C; instruction matching remains.
-s8 func_ov021_020f1080(void) {
-    s16 var_r0;
-    s16 var_r0_2;
-    s16 var_r0_3;
-    s16 var_r2;
-    s16 var_r3;
-    s32 temp_z;
-    s8  temp_r0;
-    s8  temp_r1;
+s16 func_ov021_020f1080(void) {
+    s16 i;
+    s16 count;
+    s16 rnd;
+    s8  mask;
 
-    temp_r1 = data_ov021_020f8048.boss->unk_397;
-    if (temp_r1 == 0) {
-        return -1;
+    mask = gBoss06RGContext.boss->unk_397;
+    if (mask == 0) {
+        return 0xFF;
     }
-    temp_r0 = data_ov021_020f8048.boss->unk_399;
-    if (temp_r0 != -1) {
-        return temp_r0;
+    if (gBoss06RGContext.boss->unk_399 != -1) {
+        return gBoss06RGContext.boss->unk_399;
     }
-    var_r0_2 = 0;
-loop_5:
-    if (((temp_r1 >> var_r0_2) & 1) && ((((s8)data_ov021_020f8048.boss->unk_398 >> var_r0_2) & 1) != 1)) {
-        return (s8)var_r0_2;
-    }
-    var_r0_2 += 1;
-    if ((s32)var_r0_2 >= 3) {
-        var_r0_3 = 0;
-        var_r3   = 0;
-        do {
-            temp_z = ((temp_r1 >> var_r3) & 1) == 0;
-            var_r3 += 1;
-            if (!temp_z) {
-                var_r0_3 += 1;
+    for (i = 0; i < 3; i++) {
+        if ((mask >> i) & 1) {
+            if ((((s8)gBoss06RGContext.boss->unk_398 >> i) & 1) != 1) {
+                return i;
             }
-        } while ((s32)var_r3 < 3);
-        var_r2 = (s16)RNG_Next((u32)var_r0_3);
-        var_r0 = 0;
-    loop_14:
-        if (((s8)data_ov021_020f8048.boss->unk_397 >> var_r0) & 1) {
-            if (var_r2 == 0) {
-                return (s8)var_r0;
-            }
-            var_r2 -= 1;
-            goto block_18;
         }
-    block_18:
-        var_r0 += 1;
-        if ((s32)var_r0 >= 3) {
-            return (s8)var_r0;
-        }
-        goto loop_14;
     }
-    goto loop_5;
+    count = 0;
+    for (i = 0; i < 3; i++) {
+        if ((mask >> i) & 1) {
+            count += 1;
+        }
+    }
+    rnd = (s16)RNG_Next((u32)count);
+    for (i = 0; i < 3; i++) {
+        if ((gBoss06RGContext.boss->unk_397 >> i) & 1) {
+            if (rnd == 0) {
+                return i;
+            }
+            rnd -= 1;
+        }
+    }
+    return i;
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
@@ -676,7 +690,7 @@ s16 func_ov021_020f1174(void) {
     s32 var_r1;
     s8  temp_r2;
 
-    temp_r2 = data_ov021_020f8048.boss->unk_396;
+    temp_r2 = gBoss06RGContext.boss->unk_396;
     if (temp_r2 == 0) {
         return 0xFF;
     }
@@ -693,8 +707,8 @@ loop_3:
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f11bc(s16 part, s32* x, s32* y, s32* z) {
+    BtlBoss06RG*         boss  = gBoss06RGContext.boss;
     BtlBoss06PartOffsets table = data_ov021_020f7648;
-    BtlBoss06RG*         boss  = data_ov021_020f8048.boss;
 
     if (!((boss->unk_396 >> part) & 1)) {
         return;
@@ -706,50 +720,50 @@ void func_ov021_020f11bc(s16 part, s32* x, s32* y, s32* z) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f1268(s32 arg0) {
-    data_ov021_020f8048.boss->unk_396 = (s8)(data_ov021_020f8048.boss->unk_396 | (1 << arg0));
-    data_ov021_020f8048.boss->unk_399 = -1;
+    gBoss06RGContext.boss->unk_396 = (s8)(gBoss06RGContext.boss->unk_396 | (1 << arg0));
+    gBoss06RGContext.boss->unk_399 = -1;
     switch (arg0) {
         case 0:
-            BtlSprite_SetAnimFromTable(&data_ov021_020f8048.boss->sprite_230[0], 0xDU, 0);
-            data_ov021_020f8048.boss->unk_382 = 1;
+            BtlSprite_SetAnimFromTable(&gBoss06RGContext.boss->sprite_230[0], 0xDU, 0);
+            gBoss06RGContext.boss->unk_382 = 1;
             break;
         case 1:
-            BtlSprite_SetAnimFromTable(&data_ov021_020f8048.boss->sprite_230[1], 0xFU, 0);
-            data_ov021_020f8048.boss->unk_382 = 1;
+            BtlSprite_SetAnimFromTable(&gBoss06RGContext.boss->sprite_230[1], 0xFU, 0);
+            gBoss06RGContext.boss->unk_382 = 1;
             break;
         case 2:
-            BtlSprite_SetAnimFromTable(&data_ov021_020f8048.boss->sprite_230[2], 0x11U, 0);
-            data_ov021_020f8048.boss->unk_382 = 1;
+            BtlSprite_SetAnimFromTable(&gBoss06RGContext.boss->sprite_230[2], 0x11U, 0);
+            gBoss06RGContext.boss->unk_382 = 1;
             break;
     }
-    data_ov021_020f8048.boss->unk_39A = 0;
+    gBoss06RGContext.boss->unk_39A = 0;
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f134c(void) {
-    BtlSprite_SetAnimFromTable(&data_ov021_020f8048.boss->sprite_230[0], 0xCU, 0);
-    BtlSprite_SetAnimFromTable(&data_ov021_020f8048.boss->sprite_230[1], 0xEU, 0);
-    BtlSprite_SetAnimFromTable(&data_ov021_020f8048.boss->sprite_230[2], 0x10U, 0);
-    data_ov021_020f8048.boss->unk_396 = 0;
+    BtlSprite_SetAnimFromTable(&gBoss06RGContext.boss->sprite_230[0], 0xCU, 0);
+    BtlSprite_SetAnimFromTable(&gBoss06RGContext.boss->sprite_230[1], 0xEU, 0);
+    BtlSprite_SetAnimFromTable(&gBoss06RGContext.boss->sprite_230[2], 0x10U, 0);
+    gBoss06RGContext.boss->unk_396 = 0;
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f13b0(void) {
-    BtlSprite_SetAnimFromTable(&data_ov021_020f8048.boss->sprite_230[0], 0xCU, 0);
-    BtlSprite_SetAnimFromTable(&data_ov021_020f8048.boss->sprite_230[1], 0xEU, 0);
-    BtlSprite_SetAnimFromTable(&data_ov021_020f8048.boss->sprite_230[2], 0x10U, 0);
-    data_ov021_020f8048.boss->unk_398 = (s8)(data_ov021_020f8048.boss->unk_398 | data_ov021_020f8048.boss->unk_396);
-    data_ov021_020f8048.boss->unk_396 = 0;
+    BtlSprite_SetAnimFromTable(&gBoss06RGContext.boss->sprite_230[0], 0xCU, 0);
+    BtlSprite_SetAnimFromTable(&gBoss06RGContext.boss->sprite_230[1], 0xEU, 0);
+    BtlSprite_SetAnimFromTable(&gBoss06RGContext.boss->sprite_230[2], 0x10U, 0);
+    gBoss06RGContext.boss->unk_398 = (s8)(gBoss06RGContext.boss->unk_398 | gBoss06RGContext.boss->unk_396);
+    gBoss06RGContext.boss->unk_396 = 0;
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
-void func_ov021_020f142c(s8 arg0) {
-    if (arg0 == -1) {
+void func_ov021_020f142c(u8 arg0) {
+    if (arg0 == 0xFF) {
         return;
     }
-    data_ov021_020f8048.boss->unk_397 = (s8)(data_ov021_020f8048.boss->unk_397 | (1 << arg0));
-    data_ov021_020f8048.boss->unk_399 = arg0;
-    data_ov021_020f8048.boss->unk_394 = 0x4B0;
+    gBoss06RGContext.boss->unk_397 = (s8)(gBoss06RGContext.boss->unk_397 | (1 << arg0));
+    gBoss06RGContext.boss->unk_399 = arg0;
+    gBoss06RGContext.boss->unk_394 = 0x4B0;
 }
 
 void func_ov021_020f1474(BtlBoss06RG* rg, void (*arg1)(BtlBoss06RG*)) {
@@ -811,7 +825,7 @@ void func_ov021_020f1584(BtlBoss06RG* rg) {
     s32 screenY;
     s32 screenZ;
     s16 temp_r0;
-    s8  temp_r0_2;
+    s32 temp_r0_2;
 
     temp_r0 = func_ov021_020f1174();
     if (temp_r0 != 0xFF) {
@@ -824,7 +838,7 @@ void func_ov021_020f1584(BtlBoss06RG* rg) {
         return;
     }
     temp_r0_2 = func_ov021_020f1080();
-    if (temp_r0_2 == -1) {
+    if (temp_r0_2 == 0xFF) {
         return;
     }
     rg->unk_394 = (s16)(rg->unk_394 + 1);
@@ -859,8 +873,6 @@ void func_ov021_020f16a8(BtlBoss06RG* rg) {
     Vec position;
 
     switch (rg->unk_38C) {
-        default:
-            return;
         case 0:
             BtlEnmAnim_SeqRestart((void*)rg, &data_ov021_020f7308, &rg->spriteSequence, data_ov021_020f72f4, 1U);
             func_ov021_020f1498(&rg->offsetAnims[3], data_ov021_020f7dd2);
@@ -870,28 +882,28 @@ void func_ov021_020f16a8(BtlBoss06RG* rg) {
             BtlSprite_LoadFromTable(1, (void*)&rg->sprite_1C0, &data_ov021_020f7540, data_ov021_020f7428, 0x13U, 4U, 0x19U);
             rg->unk_3A4 = 1;
             BtlEnmMgr_PlaySe(1, 0x31B, rg->actor.position.x);
-            data_ov021_020f8048.counter = 0;
-            rg->unk_38C                 = (u32)(rg->unk_38C + 1);
+            gBoss06RGContext.counter = 0;
+            rg->unk_38C              = (u32)(rg->unk_38C + 1);
             return;
         case 1:
-            data_ov021_020f8048.counter += 1;
-            if ((u32)data_ov021_020f8048.counter >= 6U) {
+            gBoss06RGContext.counter = (u16)(gBoss06RGContext.counter + 1);
+            if ((u32)gBoss06RGContext.counter >= 6U) {
                 BtlEnmMgr_PlaySe(1, 0x31B, rg->actor.position.x);
-                data_ov021_020f8048.counter = 0;
+                gBoss06RGContext.counter = 0;
             }
             if ((s32)(rg->unk_384) >= 0x5A) {
                 BtlSprite_SetAnimFromTable((void*)&rg->sprite_1C0, 0x14U, 0);
                 BtlEnmMgr_PlaySe(1, 0x31C, rg->actor.position.x);
-                data_ov021_020f8048.counter = 0;
-                rg->unk_38C                 = (u32)(rg->unk_38C + 1);
+                rg->unk_38C              = (u32)(rg->unk_38C + 1);
+                gBoss06RGContext.counter = 0;
             }
             rg->unk_384 = (s32)(rg->unk_384 + 1);
             return;
         case 2:
-            data_ov021_020f8048.counter += 1;
-            if ((u32)data_ov021_020f8048.counter >= 0xCU) {
+            gBoss06RGContext.counter = (u16)(gBoss06RGContext.counter + 1);
+            if ((u32)gBoss06RGContext.counter >= 0xCU) {
                 BtlEnmMgr_PlaySe(1, 0x31C, rg->actor.position.x);
-                data_ov021_020f8048.counter = 0;
+                gBoss06RGContext.counter = 0;
             }
             if ((s32)(rg->unk_384) >= 0xB4) {
                 BtlSprite_Release((void*)&rg->sprite_1C0);
@@ -927,7 +939,7 @@ void func_ov021_020f198c(BtlBoss06RG* rg) {
     rg->unk_384 = (s32)(rg->unk_384 + 1);
     switch (rg->unk_38C) {
         default:
-            return;
+            break;
         case 0:
             BtlEnmMgr_PlaySe(1, 0x32B, rg->actor.position.x);
             BtlEnmAnim_SeqRestart((void*)rg, &data_ov021_020f7308, &rg->spriteSequence, data_ov021_020f72ec, 1U);
@@ -970,8 +982,8 @@ void func_ov021_020f198c(BtlBoss06RG* rg) {
             BtlSprite_SetAnimFromTable((void*)&rg->sprite_230[1], 0xEU, 0);
             BtlSprite_SetAnimFromTable((void*)&rg->sprite_230[2], 0x10U, 0);
             temp_r5 = ((rg->actor.maxHp * 0xA) / 100);
-            BtlMgr_AddUnitHp(1, (void*)rg, temp_r5);
-            BtlPop_Num_Spawn(1, (s32)temp_r5, (void*)rg, 1);
+            BtlMgr_AddUnitHp(1, (void*)&rg->actor, temp_r5);
+            BtlPop_Num_Spawn(1, temp_r5, (void*)&rg->actor, (u8)1);
             BtlEnmMgr_PlaySe(1, 0x32C, rg->actor.position.x);
             return;
     }
@@ -1050,7 +1062,7 @@ s32 func_ov021_020f1df8(TaskPool* pool, Task* task, void* args) {
 
     rg = task->data;
     MI_CpuSet((void*)rg, 0U, 0x3ACU);
-    data_ov021_020f8048.boss = rg;
+    gBoss06RGContext.boss = rg;
     BtlEnmMgr_InitActor((void*)rg, (void*)args);
     BtlEnmMgr_GetSpriteDesc((void*)rg);
     rg->unk_3A8          = 1;
@@ -1087,7 +1099,8 @@ s32 func_ov021_020f1df8(TaskPool* pool, Task* task, void* args) {
     func_ov021_020f1498(&rg->offsetAnims[1], (const BtlBoss06Keyframe*)data_ov021_020f7e2c);
     func_ov021_020f1498(&rg->offsetAnims[2], data_ov021_020f7df0);
     func_ov021_020f1474((void*)((BattleActor*)rg), func_ov021_020f1678);
-    rg->actor.flags |= 0x08000010;
+    rg->actor.flags |= 0x08000000;
+    rg->actor.flags |= 0x10;
     return 1;
 }
 
@@ -1097,7 +1110,7 @@ s32 func_ov021_020f2038(TaskPool* pool, Task* task, void* args) {
     BtlBoss06RG*        rg;
 
     rg = task->data;
-    switch ((u32)CombatActor_PopPendingCommand((void*)&rg->actor)) {
+    switch ((u32)BtlActor_PopPendingCommand((void*)&rg->actor)) {
         case 0:
         case 2:
         case 4:
@@ -1161,7 +1174,8 @@ s32 func_ov021_020f2038(TaskPool* pool, Task* task, void* args) {
 s32 func_ov021_020f21c4(TaskPool* pool, Task* task, void* args) {
     s16          baseX;
     s16          baseY;
-    s16          offsetPos[2];
+    s16          posX;
+    s16          posY;
     BtlBoss06RG* rg;
 
     rg    = task->data;
@@ -1171,22 +1185,22 @@ s32 func_ov021_020f21c4(TaskPool* pool, Task* task, void* args) {
     BtlSprite_SetPosition((void*)&rg->sprite, (s32)baseX, (s32)baseY);
     BtlSprite_SetSortKey((void*)&rg->sprite, rg->actor.position.y + 2);
     BtlSprite_Render((void*)&rg->sprite);
-    offsetPos[0] = baseX;
-    offsetPos[1] = baseY;
-    func_ov021_020f1540(&rg->offsetAnims[0], &offsetPos[0], &offsetPos[1]);
-    BtlSprite_SetPosition((void*)&rg->sprite_230[0], (s32)offsetPos[0], (s32)offsetPos[1]);
+    posX = baseX;
+    posY = baseY;
+    func_ov021_020f1540(&rg->offsetAnims[0], &posX, &posY);
+    BtlSprite_SetPosition((void*)&rg->sprite_230[0], (s32)posX, (s32)posY);
     BtlSprite_SetSortKey((void*)&rg->sprite_230[0], rg->actor.position.y + 3);
     BtlSprite_Render((void*)&rg->sprite_230[0]);
-    offsetPos[0] = baseX;
-    offsetPos[1] = baseY;
-    func_ov021_020f1540(&rg->offsetAnims[1], &offsetPos[0], &offsetPos[1]);
-    BtlSprite_SetPosition((void*)&rg->sprite_230[1], (s32)offsetPos[0], (s32)offsetPos[1]);
+    posX = baseX;
+    posY = baseY;
+    func_ov021_020f1540(&rg->offsetAnims[1], &posX, &posY);
+    BtlSprite_SetPosition((void*)&rg->sprite_230[1], (s32)posX, (s32)posY);
     BtlSprite_SetSortKey((void*)&rg->sprite_230[1], rg->actor.position.y + 1);
     BtlSprite_Render((void*)&rg->sprite_230[1]);
-    offsetPos[0] = baseX;
-    offsetPos[1] = baseY;
-    func_ov021_020f1540(&rg->offsetAnims[2], &offsetPos[0], &offsetPos[1]);
-    BtlSprite_SetPosition((void*)&rg->sprite_230[2], (s32)offsetPos[0], (s32)offsetPos[1]);
+    posX = baseX;
+    posY = baseY;
+    func_ov021_020f1540(&rg->offsetAnims[2], &posX, &posY);
+    BtlSprite_SetPosition((void*)&rg->sprite_230[2], (s32)posX, (s32)posY);
     BtlSprite_SetSortKey((void*)&rg->sprite_230[2], rg->actor.position.y + 3);
     BtlSprite_Render((void*)&rg->sprite_230[2]);
     if (rg->unk_3A4 != 0) {
@@ -1215,7 +1229,7 @@ s32 func_ov021_020f2344(TaskPool* pool, Task* task, void* args) {
 }
 
 s32 func_ov021_020f23a0(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov021_020f7638;
+    TaskStages stages = *(const TaskStages*)&data_ov021_020f7638;
     return stages.iter[arg3](pool, task, arg2);
 }
 
@@ -1245,59 +1259,56 @@ void func_ov021_020f2504(BtlBoss06UG* ug, s32 arg1) {
     func_ov021_020f24e0(ug, table.steps[arg1]);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f253c(BtlBoss06UG* ug) {
     switch (gBoss06PatternStep) {
-        default:
-            return;
         case 0:
             if ((s32)(ug->unk_2A8) >= 0x53FC) {
                 return;
             }
             BtlActSp00_SpawnCutInOnly(&gBattle->specialPool, 0);
-            gBoss06PatternStep += 1;
+            gBoss06PatternStep = (u16)(gBoss06PatternStep + 1);
             return;
         case 1:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return;
             }
             func_ov021_020f142c(0);
-            gBoss06PatternStep += 1;
-            data_ov021_020f8050.patternIndex += 1;
+            gBoss06SharedState.patternIndex = (u16)(gBoss06SharedState.patternIndex + 1);
+            gBoss06PatternStep              = (u16)(gBoss06PatternStep + 1);
             return;
         case 2:
             if ((s32)(ug->unk_2A8) >= 0x4650) {
                 return;
             }
             BtlActSp00_SpawnCutInOnly(&gBattle->specialPool, 2);
-            gBoss06PatternStep += 1;
+            gBoss06PatternStep = (u16)(gBoss06PatternStep + 1);
             return;
         case 3:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return;
             }
             func_ov021_020f142c(2);
-            gBoss06PatternStep += 1;
-            data_ov021_020f8050.patternIndex += 1;
+            gBoss06SharedState.patternIndex = (u16)(gBoss06SharedState.patternIndex + 1);
+            gBoss06PatternStep              = (u16)(gBoss06PatternStep + 1);
             return;
         case 4:
             BtlEnmAi_PlaySe((void*)ug, 0x4DC);
-            gBoss06PatternStep += 1;
+            gBoss06PatternStep = (u16)(gBoss06PatternStep + 1);
             return;
         case 5:
             if ((s32)(ug->unk_2A8) >= 0x2EE0) {
                 return;
             }
             BtlActSp00_SpawnCutInOnly(&gBattle->specialPool, 1);
-            gBoss06PatternStep += 1;
+            gBoss06PatternStep = (u16)(gBoss06PatternStep + 1);
             return;
         case 6:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return;
             }
             func_ov021_020f142c(1);
-            gBoss06PatternStep += 1;
-            data_ov021_020f8050.patternIndex += 1;
+            gBoss06SharedState.patternIndex = (u16)(gBoss06SharedState.patternIndex + 1);
+            gBoss06PatternStep              = (u16)(gBoss06PatternStep + 1);
             return;
         case 7:
             if ((s32)(ug->unk_2A8) > 0) {
@@ -1307,7 +1318,7 @@ void func_ov021_020f253c(BtlBoss06UG* ug) {
                 return;
             }
             gBattle->flags |= 4;
-            gBoss06PatternStep += 1;
+            gBoss06PatternStep = (u16)(gBoss06PatternStep + 1);
             return;
         case 8:
             if (ug->unk_2B8 == func_ov021_020f39cc) {
@@ -1325,12 +1336,12 @@ void func_ov021_020f253c(BtlBoss06UG* ug) {
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
-void func_ov021_020f278c(BtlBoss06UG* ug, s32 arg1, s32 arg2) {
+void func_ov021_020f278c(BtlBoss06UG* ug, u16 arg1, s32 arg2) {
     BattleSpriteDesc* temp_r4;
 
     temp_r4 = BtlEnmMgr_GetSpriteDesc((void*)ug);
     BtlSprite_Release((void*)&ug->sprite);
-    BtlEnmMgr_LoadSprite(0, (void*)&ug->sprite, temp_r4->iden, (const u8*)temp_r4->table, (u16)arg1, 0U,
+    BtlEnmMgr_LoadSprite(0, (void*)&ug->sprite, temp_r4->iden, (const u8*)temp_r4->table, arg1, 0U,
                          (u16)(s32)(temp_r4->charTiles), 0, 2U, (s16)(s32)data_ov021_020f75b4[arg1]);
     Sprite_ChangePalette((void*)&ug->sprite, 0, (void*)ug->unk_23C, 5U, 1U);
     ug->sprite.basePaletteSource = ug->sprite.sprite.unk3C;
@@ -1342,9 +1353,8 @@ void func_ov021_020f278c(BtlBoss06UG* ug, s32 arg1, s32 arg2) {
     }
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f2840(BtlBoss06UG* ug, s32 arg1, s32 arg2) {
-    BtlSprite_LoadFromTable(2, (void*)&ug->sprite_1D0, &data_ov021_020f7578, data_ov021_020f75dc, (u16)arg1, 4U, 0x28U);
+    BtlSprite_LoadFromTableNoProto(2, (void*)&ug->sprite_1D0, &data_ov021_020f7578, data_ov021_020f75dc, arg1, 4U, 0x28U);
     if (arg2 & 1) {
         ug->sprite_1D0.sprite.animationMode = 2;
     } else {
@@ -1359,10 +1369,10 @@ void func_ov021_020f28a4(BtlBoss06UG* ug, s32 arg1, s32 arg2) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov021_020f28d0(BtlBoss06UG* ug) {
-    s32          var_ip;
     s32          var_r0;
     s32          var_r2;
     BattleActor* temp_r3;
+    s32          var_ip;
 
     temp_r3 = gBattle->player;
     var_ip  = 2;
@@ -1397,10 +1407,10 @@ s32 func_ov021_020f2928(BtlBoss06UG* ug) {
     }
     if (var_r0 <= 0x2C000) {
         var_r4 = 0;
-    } else if ((data_ov021_020f8050.bindShotCount == 0) && (gBoss06BindMode == 0)) {
+    } else if ((gBoss06SharedState.bindShotCount == 0) && (gBoss06BindMode == 0)) {
         if ((u32)RNG_Next(0x64U) < 0xFU) {
-            var_r4 = 3;
-            data_ov021_020f8050.bindShotCount += 1;
+            var_r4                           = 3;
+            gBoss06SharedState.bindShotCount = (u16)(gBoss06SharedState.bindShotCount + 1);
         }
     }
     return var_r4;
@@ -1418,10 +1428,10 @@ s32 func_ov021_020f29c0(BtlBoss06UG* ug) {
     }
     if (var_r0 <= 0x2C000) {
         var_r4 = 0;
-    } else if ((data_ov021_020f8050.bindShotCount == 0) && (gBoss06BindMode == 0)) {
+    } else if ((gBoss06SharedState.bindShotCount == 0) && (gBoss06BindMode == 0)) {
         if ((u32)RNG_Next(0x64U) < 0xFU) {
-            var_r4 = 3;
-            data_ov021_020f8050.bindShotCount += 1;
+            var_r4                           = 3;
+            gBoss06SharedState.bindShotCount = (u16)(gBoss06SharedState.bindShotCount + 1);
         }
     }
     return var_r4;
@@ -1448,7 +1458,6 @@ void func_ov021_020f2a48(BtlBoss06UG* ug) {
     func_ov021_020f2504((void*)ug, var_r1);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov021_020f2aa0(s32* arg0, s32* arg1, s32* arg2, s32* arg3) {
     s16 temp_ip;
     s16 temp_r2_2;
@@ -1469,12 +1478,6 @@ s32 func_ov021_020f2aa0(s32* arg0, s32* arg1, s32* arg2, s32* arg3) {
         if (var_r7 < 0x1000) {
             return 1;
         }
-
-        temp_ip   = FX_CosIdx(temp_r0);
-        temp_r2_2 = FX_SinIdx(temp_r0);
-        *arg2 += FX_Mul(temp_ip, FX32_ONE);
-        *arg3 += FX_Mul(temp_r2_2, FX32_ONE);
-        return 0;
     }
     temp_ip   = FX_CosIdx(temp_r0);
     temp_r2_2 = FX_SinIdx(temp_r0);
@@ -1487,29 +1490,28 @@ s32 func_ov021_020f2aa0(s32* arg0, s32* arg1, s32* arg2, s32* arg3) {
 void func_ov021_020f2b74(u16 arg0, BtlBoss06ShotUGParams* shot) {
     s32 var_r5;
     s32 var_r6;
-    s32 var_r8;
-    u16 temp_r0;
-    u16 temp_r10;
     u16 var_r10;
+    u16 temp_r0;
+    s32 var_r8;
     u16 var_r7;
 
-    temp_r10 = arg0 + (u16)(RNG_Next(0xE38U) + 0xFFFFF8E4);
-    var_r8   = 0x1000;
-    if (RNG_Next(2U) != 0) {
-        var_r10 = temp_r10 - 0x2000;
+    var_r10 = arg0 + (u16)(RNG_Next(0xE38U) + 0xFFFFF8E4);
+    if (RNG_Next(2U) == 0) {
+        var_r10 += 0x2000;
+        var_r8 = -0x1000;
     } else {
-        var_r10 = temp_r10 + 0x2000;
-        var_r8  = -0x1000;
+        var_r10 -= 0x2000;
+        var_r8 = 0x1000;
     }
-    if (data_ov021_020f8050.patternIndex == 3) {
+    if (gBoss06SharedState.patternIndex == 3) {
         temp_r0     = RNG_Next(3U);
         shot->speed = (s32)data_ov021_020f76a8[temp_r0];
         var_r6      = data_ov021_020f76b4[temp_r0];
         var_r7      = data_ov021_020f766c[temp_r0];
     } else {
-        var_r7      = data_ov021_020f766c[data_ov021_020f8050.patternIndex];
-        var_r6      = data_ov021_020f76b4[data_ov021_020f8050.patternIndex];
-        shot->speed = (s32)data_ov021_020f76a8[data_ov021_020f8050.patternIndex];
+        var_r7      = data_ov021_020f766c[gBoss06SharedState.patternIndex];
+        var_r6      = data_ov021_020f76b4[gBoss06SharedState.patternIndex];
+        shot->speed = (s32)data_ov021_020f76a8[gBoss06SharedState.patternIndex];
     }
     var_r5      = 0;
     shot->phase = 0U;
@@ -1517,9 +1519,9 @@ void func_ov021_020f2b74(u16 arg0, BtlBoss06ShotUGParams* shot) {
         shot->angle = var_r10;
         EasyTask_CreateTask((void*)&gBattle->mainPool, (void*)&data_ov021_020f789c, NULL, 0, NULL, (void*)shot);
         var_r5 += 1;
+        var_r10 += var_r8;
         shot->speed = (s32)(shot->speed + var_r6);
         shot->phase = (u16)(shot->phase + var_r7);
-        var_r10 += var_r8;
     } while (var_r5 < 5);
 }
 
@@ -1591,33 +1593,34 @@ void func_ov021_020f2e24(BtlBoss06UG* ug) {
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f2f0c(BtlBoss06UG* ug) {
     BtlBoss06ShotUGParams params;
-    u16                   flips[5];
-    u16                   animations[5];
     u16                   variants[5];
+    u16                   animations[5];
+    u16                   flips[5];
 
-    u32 temp_r8;
+    u32        temp_r8;
+    const u16* base = (const u16*)data_ov021_020f766c;
 
-    variants[0]   = data_ov021_020f766c[0xD];
-    variants[1]   = data_ov021_020f766c[0xE];
-    variants[2]   = data_ov021_020f766c[0xF];
-    variants[3]   = data_ov021_020f766c[0x10];
+    variants[0]   = base[0xD];
+    variants[1]   = base[0xE];
+    variants[2]   = base[0xF];
+    variants[3]   = base[0x10];
     temp_r8       = ug->unk_2B4;
-    variants[4]   = data_ov021_020f766c[0x11];
-    animations[0] = data_ov021_020f766c[0x12];
-    animations[1] = data_ov021_020f766c[0x13];
-    animations[2] = data_ov021_020f766c[0x14];
-    animations[3] = data_ov021_020f766c[0x15];
-    animations[4] = data_ov021_020f766c[0x16];
-    flips[0]      = data_ov021_020f766c[3];
-    flips[1]      = data_ov021_020f766c[4];
-    flips[2]      = data_ov021_020f766c[5];
-    flips[3]      = data_ov021_020f766c[6];
-    flips[4]      = data_ov021_020f766c[7];
+    variants[4]   = base[0x11];
+    animations[0] = base[0x12];
+    animations[1] = base[0x13];
+    animations[2] = base[0x14];
+    animations[3] = base[0x15];
+    animations[4] = base[0x16];
+    flips[0]      = base[3];
+    flips[1]      = base[4];
+    flips[2]      = base[5];
+    flips[3]      = base[6];
+    flips[4]      = base[7];
     switch (temp_r8) {
         default:
             break;
         case 0:
-            func_ov021_020f278c((void*)ug, (s32)(u16)(ug->spriteIndex + 5), 1);
+            func_ov021_020f278c((void*)ug, ug->spriteIndex + 5, 1);
             if (ug->spriteIndex == 0) {
                 ug->actor.position.x -= 0xB000;
                 ug->actor.position.y -= 0xF000;
@@ -1631,19 +1634,19 @@ void func_ov021_020f2f0c(BtlBoss06UG* ug) {
         case 1:
             if (SpriteMgr_IsAnimationFinished((void*)&ug->sprite) != 0) {
                 ug->unk_2C0 = 1;
-                ug->unk_230 = data_ov021_020f7770[ug->spriteIndex].x;
-                ug->unk_232 = data_ov021_020f7770[ug->spriteIndex].y;
+                ug->unk_230 = Overlay021_CoordAt(data_ov021_020f7770, ug->spriteIndex);
+                ug->unk_232 = Overlay021_CoordAt(data_ov021_020f7772, ug->spriteIndex);
                 func_ov021_020f2840((void*)ug, 0, 0);
                 BtlEnmMgr_PlaySe(0, 0x31B, ug->actor.position.x);
-                data_ov021_020f8050.soundTimer = 0;
-                ug->unk_2B4                    = (u32)(ug->unk_2B4 + 1);
+                ug->unk_2B4                   = (u32)(ug->unk_2B4 + 1);
+                gBoss06SharedState.soundTimer = 0;
             }
             break;
         case 2:
-            data_ov021_020f8050.soundTimer += 1;
-            if ((u32)data_ov021_020f8050.soundTimer >= 6U) {
+            gBoss06SharedState.soundTimer = (u16)(gBoss06SharedState.soundTimer + 1);
+            if ((u32)gBoss06SharedState.soundTimer >= 6U) {
                 BtlEnmMgr_PlaySe(0, 0x31B, ug->actor.position.x);
-                data_ov021_020f8050.soundTimer = 0;
+                gBoss06SharedState.soundTimer = 0;
             }
             if ((s32)(ug->unk_2AC) > 0x78) {
                 ug->unk_230 = 0;
@@ -1651,32 +1654,33 @@ void func_ov021_020f2f0c(BtlBoss06UG* ug) {
                 func_ov021_020f28a4((void*)ug, (s32)animations[ug->spriteIndex], 0);
                 BtlSprite_SetFlip((void*)&ug->sprite_1D0, (s32)flips[ug->spriteIndex]);
                 BtlEnmMgr_PlaySe(0, 0x31C, ug->actor.position.x);
-                data_ov021_020f8050.soundTimer = 0;
-                ug->unk_2B4                    = (u32)(ug->unk_2B4 + 1);
+                ug->unk_2B4                   = (u32)(ug->unk_2B4 + 1);
+                gBoss06SharedState.soundTimer = 0;
             }
             ug->unk_2AC = (s32)(ug->unk_2AC + 1);
             break;
         case 3:
-            data_ov021_020f8050.soundTimer += 1;
-            if ((u32)data_ov021_020f8050.soundTimer >= 0xCU) {
+            gBoss06SharedState.soundTimer = (u16)(gBoss06SharedState.soundTimer + 1);
+            if ((u32)gBoss06SharedState.soundTimer >= 0xCU) {
                 BtlEnmMgr_PlaySe(0, 0x31C, ug->actor.position.x);
-                data_ov021_020f8050.soundTimer = 0;
+                gBoss06SharedState.soundTimer = 0;
             }
             if ((s32)(ug->unk_2AC) > 0xF0) {
                 BtlEnmAi_PlaySe((void*)ug, 0x4D7);
                 BtlEnmMgr_PlaySe(0, 0x321, ug->actor.position.x);
                 BtlSprite_Release((void*)&ug->sprite_1D0);
                 ug->unk_2C0 = 0;
-                func_ov021_020f278c((void*)ug, (s32)(u16)(ug->spriteIndex + 0xA), 1);
+                func_ov021_020f278c((void*)ug, ug->spriteIndex + 0xA, 1);
                 if (ug->spriteIndex == 0) {
                     BtlEnmAnim_ShakeStart(&ug->scriptedMotion, data_ov021_020f7ea8);
                 }
                 BtlEnmAnim_SlotSetAnims(&ug->spriteSlot, data_ov021_020f7e80[ug->spriteIndex]);
                 ug->spriteSlot.flags = (u16)(ug->spriteSlot.flags & ~1);
-                params.position.x    = ug->actor.position.x + (data_ov021_020f7770[ug->spriteIndex].x << 0xC);
-                params.position.y    = ug->actor.position.y + (data_ov021_020f7770[ug->spriteIndex].y << 0xC) + 0x20000;
-                params.position.z    = ug->actor.position.z - 0x20000;
-                params.variant       = variants[ug->spriteIndex];
+                params.position.x = ug->actor.position.x + (Overlay021_CoordAt(data_ov021_020f7770, ug->spriteIndex) << 0xC);
+                params.position.y =
+                    ug->actor.position.y + (Overlay021_CoordAt(data_ov021_020f7772, ug->spriteIndex) << 0xC) + 0x20000;
+                params.position.z = ug->actor.position.z - 0x20000;
+                params.variant    = variants[ug->spriteIndex];
                 EasyTask_CreateTask((void*)&gBattle->mainPool, (void*)&data_ov021_020f789c, NULL, 0, NULL, &params);
                 ug->unk_2B4 = (u32)(ug->unk_2B4 + 1);
             }
@@ -1738,7 +1742,7 @@ void func_ov021_020f338c(BtlBoss06UG* ug) {
         ug->unk_230 = 0;
         ug->unk_232 = 0;
         BtlEnmMgr_LoadSprite(0, (void*)&ug->sprite_1D0, &data_ov021_020f7558, (const u8*)data_ov021_020f7390, 0x10U, 0U, 0xC8U,
-                             0, 2U, (s16)(s32)data_ov021_020f75b4[0x10]);
+                             0, 2U, ((const s16*)(const u32*)data_ov021_020f75b4)[0x10]);
         ug->sprite_1D0.sprite.animationMode = 1;
         Sprite_ChangePalette((void*)&ug->sprite_1D0, 0, (void*)ug->unk_23C, 5U, 1U);
         ug->sprite_1D0.sprite.animationMode = 0;
@@ -1768,18 +1772,19 @@ void func_ov021_020f35c0(BtlBoss06UG* ug) {
     BtlBoss06ShotUGParams params;
     u16                   angles[5];
 
-    s32 temp_r1;
+    s32                 temp_r1;
+    const volatile u16* p = (const volatile u16*)data_ov021_020f766c;
 
     temp_r1   = (s32)ug->unk_2B4;
-    angles[0] = data_ov021_020f766c[8];
-    angles[1] = data_ov021_020f766c[9];
-    angles[2] = data_ov021_020f766c[0xA];
-    angles[3] = data_ov021_020f766c[0xB];
-    angles[4] = data_ov021_020f766c[0xC];
+    angles[0] = p[8];
+    angles[1] = p[9];
+    angles[2] = p[0xA];
+    angles[3] = p[0xB];
+    angles[4] = p[0xC];
     switch (temp_r1) {
         case 0:
             BtlEnmAi_PlaySe((void*)ug, 0x4D7);
-            func_ov021_020f278c((void*)ug, (s32)(u16)(ug->spriteIndex + 5), 1);
+            func_ov021_020f278c((void*)ug, ug->spriteIndex + 5, 1);
             if (ug->spriteIndex == 0) {
                 ug->actor.position.x -= 0xB000;
                 ug->actor.position.y -= 0xF000;
@@ -1793,16 +1798,17 @@ void func_ov021_020f35c0(BtlBoss06UG* ug) {
             if (SpriteMgr_IsAnimationFinished((void*)&ug->sprite) == 0) {
                 return;
             }
-            func_ov021_020f278c((void*)ug, (s32)(u16)(ug->spriteIndex + 0xA), 1);
+            func_ov021_020f278c((void*)ug, ug->spriteIndex + 0xA, 1);
             if (ug->spriteIndex == 0) {
                 BtlEnmAnim_ShakeStart(&ug->scriptedMotion, data_ov021_020f7ea8);
             }
             BtlEnmAnim_SlotSetAnims(&ug->spriteSlot, data_ov021_020f7e80[ug->spriteIndex]);
             ug->spriteSlot.flags = (u16)(ug->spriteSlot.flags & ~1);
-            params.position.x    = ug->actor.position.x + (data_ov021_020f7770[ug->spriteIndex].x << 0xC);
-            params.position.y    = ug->actor.position.y + (data_ov021_020f7770[ug->spriteIndex].y << 0xC) + 0x20000;
-            params.position.z    = ug->actor.position.z - 0x20000;
-            params.variant       = 5;
+            params.position.x    = ug->actor.position.x + (Overlay021_CoordAt(data_ov021_020f7770, ug->spriteIndex) << 0xC);
+            params.position.y =
+                ug->actor.position.y + (Overlay021_CoordAt(data_ov021_020f7772, ug->spriteIndex) << 0xC) + 0x20000;
+            params.position.z = ug->actor.position.z - 0x20000;
+            params.variant    = 5;
             func_ov021_020f2b74(angles[ug->spriteIndex], &params);
             BtlEnmMgr_PlaySe(0, 0x320, ug->actor.position.x);
             ug->unk_2B4 += 1;
@@ -1823,7 +1829,7 @@ void func_ov021_020f37f4(BtlBoss06UG* ug) {
 
     switch ((s32)ug->unk_2B4) {
         case 0:
-            func_ov021_020f278c((void*)ug, (s32)(u16)(ug->spriteIndex + 5), 1);
+            func_ov021_020f278c((void*)ug, ug->spriteIndex + 5, 1);
             BtlEnmAnim_SlotSetAnims(&ug->spriteSlot, data_ov021_020f7e6c[ug->spriteIndex]);
             ug->spriteSlot.flags = (u16)(ug->spriteSlot.flags & ~1);
             ug->unk_2B4 += 1;
@@ -1832,14 +1838,14 @@ void func_ov021_020f37f4(BtlBoss06UG* ug) {
             if (SpriteMgr_IsAnimationFinished((void*)&ug->sprite) == 0) {
                 return;
             }
-            func_ov021_020f278c((void*)ug, (s32)(u16)(ug->spriteIndex + 0xA), 1);
+            func_ov021_020f278c((void*)ug, ug->spriteIndex + 0xA, 1);
             BtlEnmAnim_SlotSetAnims(&ug->spriteSlot, data_ov021_020f7e80[ug->spriteIndex]);
             ug->spriteSlot.flags = (u16)(ug->spriteSlot.flags & ~1);
             params.group         = 0x34;
             params.sprite        = ug->spriteIndex - 1;
-            params.x             = ug->actor.position.x + (data_ov021_020f7770[ug->spriteIndex].x << 0xC);
-            params.y             = ug->actor.position.y + (data_ov021_020f7770[ug->spriteIndex].y << 0xC) + 0x20000;
-            params.z             = ug->actor.position.z - 0x20000;
+            params.x             = ug->actor.position.x + (Overlay021_CoordAt(data_ov021_020f7770, ug->spriteIndex) << 0xC);
+            params.y = ug->actor.position.y + (Overlay021_CoordAt(data_ov021_020f7772, ug->spriteIndex) << 0xC) + 0x20000;
+            params.z = ug->actor.position.z - 0x20000;
             EasyTask_CreateTask((void*)&gBattle->mainPool, (void*)&data_ov021_020f78ec, NULL, 0, NULL, &params);
             BtlEnmMgr_PlaySe(0, 0x322, ug->actor.position.x);
             ug->unk_2B4 += 1;
@@ -1849,7 +1855,7 @@ void func_ov021_020f37f4(BtlBoss06UG* ug) {
                 return;
             }
             BtlEnmAnim_ShakeStop(&ug->scriptedMotion);
-            data_ov021_020f8050.bindShotCount -= 1;
+            gBoss06SharedState.bindShotCount = (u16)(gBoss06SharedState.bindShotCount - 1);
             func_ov021_020f24e0((void*)ug, func_ov021_020f2e24);
             return;
     }
@@ -1897,7 +1903,7 @@ void func_ov021_020f39cc(BtlBoss06UG* ug) {
                 ((BattleActor*)gBattle->player)->position.x = (s32)(((s32)(temp_r0 + (temp_r0 >> 0x1F)) >> 1) + 0x60000);
                 temp_r0_2                                   = (u32)camera->height;
                 ((BattleActor*)gBattle->player)->position.y = (s32)(((s32)(temp_r0_2 + (temp_r0_2 >> 0x1F)) >> 1) + 0x80000);
-                func_ov021_020f6e18((void*)&ug->backdrop, data_ov021_020f8050.backdropIndex);
+                func_ov021_020f6e18((void*)&ug->backdrop, gBoss06SharedState.backdropIndex);
                 ug->unk_2BC = 1;
             }
             temp_r0_3   = ug->unk_2AC + 1;
@@ -1906,15 +1912,15 @@ void func_ov021_020f39cc(BtlBoss06UG* ug) {
                 g_DisplaySettings.controls[0].brightness = 0;
                 g_DisplaySettings.controls[1].brightness = 0;
                 ug->unk_2AC                              = 0;
-                data_ov021_020f8050.scale                = 0x1000;
+                gBoss06SharedState.scale                 = 0x1000;
                 ug->unk_2B4                              = (u32)(ug->unk_2B4 + 1);
             }
             break;
         case 2:
-            temp_r3                   = data_ov021_020f8050.scale + 0x400;
-            data_ov021_020f8050.scale = temp_r3;
+            temp_r3                  = gBoss06SharedState.scale + 0x400;
+            gBoss06SharedState.scale = temp_r3;
             func_ov021_020f6ef4((void*)&ug->backdrop, (u32)(temp_r3 * 0x10) >> 0x10);
-            if (data_ov021_020f8050.scale == 0x1F000) {
+            if (gBoss06SharedState.scale == 0x1F000) {
                 ug->unk_2B4 = (u32)(ug->unk_2B4 + 1);
             }
             break;
@@ -1932,7 +1938,7 @@ void func_ov021_020f39cc(BtlBoss06UG* ug) {
             if (temp_r0_4 > 5) {
                 g_DisplaySettings.controls[0].brightness = 0;
                 g_DisplaySettings.controls[1].brightness = 0;
-                data_ov021_020f8050.phaseStep            = 0x1000;
+                gBoss06SharedState.phaseStep             = 0x1000;
                 ug->unk_2B4                              = (u32)(ug->unk_2B4 + 1);
             }
             func_ov021_020f6ef4((void*)&ug->backdrop, 0x1FU);
@@ -1945,16 +1951,16 @@ void func_ov021_020f39cc(BtlBoss06UG* ug) {
                 ug->unk_2B4        = (u32)(ug->unk_2B4 + 1);
                 gBoss06PatternStep = 9;
             } else {
-                temp_r3_2                 = data_ov021_020f8050.phase + data_ov021_020f8050.phaseStep;
-                data_ov021_020f8050.phase = temp_r3_2;
+                temp_r3_2                = gBoss06SharedState.phase + gBoss06SharedState.phaseStep;
+                gBoss06SharedState.phase = temp_r3_2;
                 func_ov021_020f70f4(&ug->backdrop, (u16)((s32)(temp_r3_2 * 0x10) >> 0x10));
-                if (data_ov021_020f8050.phase == 0x10000) {
-                    data_ov021_020f8050.phaseStep = -0x800;
+                if (gBoss06SharedState.phase == 0x10000) {
+                    gBoss06SharedState.phaseStep = -0x800;
                 }
-                if (data_ov021_020f8050.phase == 0) {
+                if (gBoss06SharedState.phase == 0) {
                     temp_r0_6 = (u32)camera->width;
                     BtlEnmMgr_PlaySe(0, 0x329, ((s32)(temp_r0_6 + (temp_r0_6 >> 0x1F)) >> 1) + 0x60000);
-                    data_ov021_020f8050.phaseStep = 0x800;
+                    gBoss06SharedState.phaseStep = 0x800;
                 }
                 func_ov021_020f6ef4((void*)&ug->backdrop, 0x1FU);
             }
@@ -1993,25 +1999,24 @@ void func_ov021_020f3d90(BtlBoss06UG* ug) {
     ug->spriteSlot.flags = (u16)(ug->spriteSlot.flags & ~2);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov021_020f3e10(TaskPool* pool, Task* task, void* args) {
     BattleEnemySpawn spawn;
 
+    BtlBoss06UG*       ug;
     Data*              var_r0;
     Data*              var_r0_3;
-    s16                var_r5;
+    s32                var_r5;
     u16                temp_r2;
     u16                temp_r2_2;
     u16                temp_r7;
     BattleSpriteDesc*  temp_r0;
     BattleEnemyParams* temp_r0_2;
     void*              temp_r1;
-    BtlBoss06UG*       ug;
 
     ug = task->data;
     func_ov021_020f23e8();
     MI_CpuSet((void*)ug, 0U, 0x2CCU);
-    data_ov021_020f8050.bindShotCount = 0;
+    gBoss06SharedState.bindShotCount = 0;
     BtlEnmMgr_InitActor((void*)ug, (void*)args);
     temp_r0     = BtlEnmMgr_GetSpriteDesc((void*)ug);
     ug->unk_2BC = 0;
@@ -2033,14 +2038,11 @@ s32 func_ov021_020f3e10(TaskPool* pool, Task* task, void* args) {
         } else {
             var_r0_3 = DatMgr_LoadUncompressedBin(2, (void*)&data_ov021_020f7578);
         }
-        ug->unk_234          = var_r0_3;
-        ug->actor.position.x = 0xC0000;
-        ug->homeX            = 0xC0000;
-        ug->actor.position.y = 0x60000;
-        ug->homeY            = 0x60000;
-        ug->actor.position.z = 0;
-        ug->homeZ            = 0;
-        temp_r2              = temp_r0->entry;
+        ug->unk_234 = var_r0_3;
+        ug->homeX = ug->actor.position.x = 0xC0000;
+        ug->homeY = ug->actor.position.y = 0x60000;
+        ug->homeZ = ug->actor.position.z = 0;
+        temp_r2                          = temp_r0->entry;
         BtlEnmMgr_LoadSprite(0, (void*)&ug->sprite, temp_r0->iden, (const u8*)((void*)temp_r0->table), (u16)(s32)temp_r2, 0U,
                              (u16)(s32)(temp_r0->charTiles), 0, 2U, (s16)(s32)data_ov021_020f75b4[temp_r2]);
         ug->sprite.sprite.animationMode = 1;
@@ -2060,9 +2062,9 @@ s32 func_ov021_020f3e10(TaskPool* pool, Task* task, void* args) {
         } while ((s32)var_r5 <= 4);
         gBattle->goal = 2;
         gBattle->flags |= 0x200000;
-        gBoss06PatternStep               = 0;
-        gBoss06BindMode                  = 0;
-        data_ov021_020f8050.patternIndex = 0;
+        gBoss06PatternStep              = 0;
+        gBoss06BindMode                 = 0;
+        gBoss06SharedState.patternIndex = 0;
     } else {
         temp_r2_2 = temp_r0->entry;
         BtlEnmMgr_LoadSprite(0, (void*)&ug->sprite, temp_r0->iden, (const u8*)((void*)temp_r0->table), (u16)(s32)temp_r2_2, 0U,
@@ -2090,7 +2092,7 @@ s32 func_ov021_020f41a4(TaskPool* pool, Task* task, void* args) {
     BtlBoss06UG*        ug;
 
     ug = task->data;
-    switch ((u32)CombatActor_PopPendingCommand((void*)&ug->actor)) {
+    switch ((u32)BtlActor_PopPendingCommand((void*)&ug->actor)) {
         default:
             break;
         case 1:
@@ -2103,6 +2105,15 @@ s32 func_ov021_020f41a4(TaskPool* pool, Task* task, void* args) {
             break;
         case 6:
             func_ov021_020f24e0((void*)&ug->actor, func_ov021_020f3d90);
+            break;
+        case 4:
+        case 5:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
             break;
     }
     func_ov021_020f253c((void*)&ug->actor);
@@ -2124,18 +2135,16 @@ s32 func_ov021_020f41a4(TaskPool* pool, Task* task, void* args) {
     return (ug->unk_2C8);
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov021_020f42d4(TaskPool* pool, Task* task, void* args) {
-    s32          temp_r1;
+    BtlBoss06UG* ug;
     s32          temp_r5;
     s32          temp_r6;
-    u16          temp_r0;
-    BtlBoss06UG* ug;
+    s32          temp_r1;
 
     ug      = task->data;
     temp_r5 = BtlStage_ToScreenX(0, ug->actor.position.x);
-    temp_r1 = ug->actor.flags;
     temp_r6 = BtlStage_ToScreenY(0, ug->actor.position.y, ug->actor.position.z);
+    temp_r1 = ug->actor.flags;
     if (temp_r1 & 0x1000) {
         ug->actor.flags         = (s32)(temp_r1 & ~0x1000);
         ug->sprite.paletteTimer = 0xC;
@@ -2148,11 +2157,10 @@ s32 func_ov021_020f42d4(TaskPool* pool, Task* task, void* args) {
     BtlSprite_SetSortKey((void*)&ug->sprite, 1);
     BtlSprite_Render((void*)&ug->sprite);
     if ((ug->spriteIndex != 0) && (BtlEnmMgr_IsSpecialActive() == 0)) {
-        temp_r0 = ug->spriteIndex - 1;
         if (ug->sprite.paletteMode == 2) {
-            func_ov021_020f4d94(temp_r0);
+            func_ov021_020f4d94(ug->spriteIndex - 1);
         } else {
-            func_ov021_020f4e94(temp_r0);
+            func_ov021_020f4e94(ug->spriteIndex - 1);
         }
     }
     if (ug->unk_2C0 != 0) {
@@ -2221,7 +2229,7 @@ void func_ov021_020f458c(BattleStage* camera) {
     }
     camera->focusY += stepY;
     camera->focusZ += stepZ;
-    camera->viewY = camera->focusZ + (camera->shakeX + camera->focusY);
+    camera->viewY = camera->focusZ + (camera->panOffsetY + camera->focusY);
     if (camera->viewY < 0x178000) {
         camera->viewY = 0x178000;
     } else if (camera->viewY > 0x198000) {
@@ -2245,12 +2253,12 @@ void func_ov021_020f4724(BtlFieldBoss06RG* rg) {
     s16 temp_r1;
 
     if (rg->unk_D0 == 0) {
-        rg->unk_00->shakeX = -0x48000;
-        rg->unk_D0         = 0x64;
+        rg->unk_00->panOffsetY = -0x48000;
+        rg->unk_D0             = 0x64;
     }
     temp_r1 = rg->unk_D0;
     if ((s32)temp_r1 > 0) {
-        func_02026590((void*)&rg->unk_00->shakeX, 0, (u16)temp_r1);
+        func_02026590((void*)&rg->unk_00->panOffsetY, 0, (u16)temp_r1);
         rg->unk_D0 = (s16)(rg->unk_D0 - 1);
     }
     if ((s32)(rg->unk_D0) > 0) {
@@ -2314,7 +2322,7 @@ s32 func_ov021_020f479c(TaskPool* pool, Task* task, void* args) {
     BtlEnmAnim_LayerInitLoaded(&rg->animations[0], NULL, 0, 1U, 0U, 0U);
     BtlEnmAnim_LayerInitLoaded(&rg->animations[1], NULL, 0, 1U, 0U, 0U);
     BtlEnmAnim_LayerInit(&rg->animations[0], &data_ov021_020f7548, &rg->screenMapEntrys[0], &rg->tiles[0][0],
-                         data_ov021_020f7840);
+                         data_ov021_020f7840.frames);
     BtlEnmAnim_LayerInit(&rg->animations[1], &data_ov021_020f7548, &rg->screenMapEntrys[0], &rg->tiles[0][1],
                          data_ov021_020f7860);
     temp_r0_7       = DatMgr_LoadPackEntry(1, NULL, 0, &data_ov021_020f7568, 2, 0);
@@ -2325,19 +2333,19 @@ s32 func_ov021_020f479c(TaskPool* pool, Task* task, void* args) {
     func_0200d858((void*)&rg->screenMapEntrys[1], 0, 0, 0);
     gBattle->stages[1].flags = 0;
     BtlStage_SetFieldRect(1, 0x70, 0x118, 0x190, 0x1F8);
-    if ((args != NULL) && (*(s32*)args != 0)) {
+    if ((args != NULL) && (*(u16*)args != 0)) {
         func_ov021_020f44c4((void*)rg, NULL);
     } else {
         temp_r0_9 = (u32)camera->width;
         temp_r1_9 = (u32)camera->height;
         BtlStage_SetCameraTarget(1, (s32)(temp_r0_9 + (temp_r0_9 >> 0x1F)) >> 1, (s32)(temp_r1_9 + (temp_r1_9 >> 0x1F)) >> 1,
                                  0);
-        camera->shakeX = 0;
-        camera->viewX  = (s32)camera->targetX;
-        camera->focusY = (s32)camera->targetY;
-        temp_r5        = camera->targetZ;
-        camera->focusZ = temp_r5;
-        camera->viewY  = (s32)(temp_r5 + (camera->shakeX + camera->focusY));
+        camera->panOffsetY = 0;
+        camera->viewX      = (s32)camera->targetX;
+        camera->focusY     = (s32)camera->targetY;
+        temp_r5            = camera->targetZ;
+        camera->focusZ     = temp_r5;
+        camera->viewY      = (s32)(temp_r5 + (camera->panOffsetY + camera->focusY));
         func_ov021_020f44c4((void*)rg, func_ov021_020f4724);
     }
     func_ov021_020f4630((void*)rg);
@@ -2397,27 +2405,27 @@ s32 func_ov021_020f4d4c(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f4d94(u16 arg0) {
     if (SysControl.frameCount & 1) {
-        PaletteMgr_ReleaseResource(*g_PaletteManagers, data_ov021_020f8064->palettes[arg0]);
-        data_ov021_020f8064->palettes[arg0] =
-            PaletteMgr_AllocPalette(*g_PaletteManagers, data_ov021_020f8064->unk_14, 0, arg0 + 1, 1);
-        data_ov021_020f8064->paletteFlags[arg0] = 1;
+        PaletteMgr_ReleaseResource(*g_PaletteManagers, gBoss06FieldUG->palettes[arg0]);
+        gBoss06FieldUG->palettes[arg0] =
+            PaletteMgr_AllocPaletteNoProto(*g_PaletteManagers, gBoss06FieldUG->unk_14, 0, arg0 + 1, 1);
+        gBoss06FieldUG->paletteFlags[arg0] = 1;
         return;
     }
-    PaletteMgr_ReleaseResource(*g_PaletteManagers, data_ov021_020f8064->palettes[arg0]);
-    data_ov021_020f8064->palettes[arg0] =
-        PaletteMgr_AllocPalette(*g_PaletteManagers, data_ov021_020f8064->unk_10, 0, arg0 + 1, 1);
-    data_ov021_020f8064->paletteFlags[arg0] = 0;
+    PaletteMgr_ReleaseResource(*g_PaletteManagers, gBoss06FieldUG->palettes[arg0]);
+    gBoss06FieldUG->palettes[arg0] =
+        PaletteMgr_AllocPaletteNoProto(*g_PaletteManagers, gBoss06FieldUG->unk_10, 0, arg0 + 1, 1);
+    gBoss06FieldUG->paletteFlags[arg0] = 0;
 }
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f4e94(u16 arg0) {
-    if (data_ov021_020f8064->paletteFlags[arg0] == 0) {
+    if (gBoss06FieldUG->paletteFlags[arg0] == 0) {
         return;
     }
-    PaletteMgr_ReleaseResource(*g_PaletteManagers, data_ov021_020f8064->palettes[arg0]);
-    data_ov021_020f8064->palettes[arg0] =
-        PaletteMgr_AllocPalette(*g_PaletteManagers, data_ov021_020f8064->unk_10, 0, arg0 + 1, 1);
-    data_ov021_020f8064->paletteFlags[arg0] = 0;
+    PaletteMgr_ReleaseResource(*g_PaletteManagers, gBoss06FieldUG->palettes[arg0]);
+    gBoss06FieldUG->palettes[arg0] =
+        PaletteMgr_AllocPaletteNoProto(*g_PaletteManagers, gBoss06FieldUG->unk_10, 0, arg0 + 1, 1);
+    gBoss06FieldUG->paletteFlags[arg0] = 0;
 }
 
 void func_ov021_020f4f24(void) {
@@ -2473,11 +2481,11 @@ void func_ov021_020f5064(BattleStage* camera) {
     camera->viewX += stepX;
     camera->focusY += stepY;
     camera->focusZ += stepZ;
-    camera->viewY = camera->focusZ + (camera->shakeX + camera->focusY);
+    camera->viewY = camera->focusZ + (camera->panOffsetY + camera->focusY);
 
     minX = camera->left + 0x80000;
     maxX = (camera->left - 0x80000) + camera->width;
-    minY = camera->top + 0x60000 + camera->viewY;
+    minY = camera->top + 0x60000 + camera->viewTop;
     maxY = (camera->top - 0x60000) + camera->height;
     if (camera->viewX < minX) {
         camera->viewX = minX;
@@ -2509,7 +2517,7 @@ void func_ov021_020f51e4(BtlFieldBoss06UG* ug) {
                         temp_lr->viewY - 0x60000);
 }
 
-void func_ov021_020f534c(void) {
+void func_ov021_020f534c(BtlFieldBoss06UG* ug) {
     BattleList*     list;
     BattleActor*    actor;
     BattleActor*    temp_r3_2;
@@ -2544,7 +2552,7 @@ void func_ov021_020f53ec(BtlFieldBoss06UG* ug) {
     }
     temp_r1 = ug->unk_1AC;
     if ((s32)temp_r1 > 0) {
-        func_02026590((void*)&ug->unk_00->shakeX, 0, (u16)temp_r1);
+        func_02026590((void*)&ug->unk_00->panOffsetY, 0, (u16)temp_r1);
         ug->unk_1AC = (s16)(ug->unk_1AC - 1);
     }
     if ((s32)(ug->unk_1AC) > 0) {
@@ -2592,8 +2600,8 @@ s32 func_ov021_020f5460(TaskPool* pool, Task* task, void* args) {
     camera = &gBattle->stages[0];
     MI_CpuSet((void*)ug, 0U, 0x1C4U);
     func_ov021_020f4f24();
-    var_r2              = 0;
-    data_ov021_020f8064 = ug;
+    var_r2         = 0;
+    gBoss06FieldUG = ug;
     do {
         ug->paletteFlags[var_r2] = 0;
         var_r2 += 1;
@@ -2617,7 +2625,7 @@ s32 func_ov021_020f5460(TaskPool* pool, Task* task, void* args) {
     var_r8     = 0;
     ug->unk_10 = var_r0;
     do {
-        resource  = PaletteMgr_AllocPalette((void*)(*g_PaletteManagers), (void*)ug->unk_10, 0U, var_r8 + 1, 1U);
+        resource  = PaletteMgr_AllocPaletteNoProto((void*)(*g_PaletteManagers), (void*)ug->unk_10, 0U, var_r8 + 1, 1U);
         temp_r1_4 = &ug->palettes[var_r8];
         var_r8 += 1;
         *temp_r1_4 = resource;
@@ -2648,10 +2656,10 @@ s32 func_ov021_020f5460(TaskPool* pool, Task* task, void* args) {
     func_0200d858((void*)&ug->screenMapEntrys[2], 0, 0, 0);
     gBattle->stages[0].flags = 0;
     BtlStage_SetFieldRect(0, 0x40, 0x60, 0x1C0, 0x1E0);
-    camera->floorTop = 0x80000;
-    camera->viewTop  = FX_Atan2Idx(0, 0x180);
-    camera->viewY    = 0;
-    if ((args != NULL) && (*(s32*)args != 0)) {
+    camera->floorTop   = 0x80000;
+    camera->floorSlope = FX_Atan2Idx(0, 0x180);
+    camera->viewTop    = 0;
+    if ((args != NULL) && (*(u16*)args != 0)) {
         func_ov021_020f504c((void*)ug, NULL);
     } else {
         temp_r5               = gBattle->stages[0].width;
@@ -2660,12 +2668,12 @@ s32 func_ov021_020f5460(TaskPool* pool, Task* task, void* args) {
         mainActor->position.y = (s32)(((gBattle->stages[0].height / 2)) + 0x80000);
         mainActor->position.z = 0;
         BtlStage_SetCameraTarget(0, mainActor->position.x, mainActor->position.y, 0);
-        camera->shakeX = -0x80000;
-        camera->viewX  = (s32)camera->targetX;
-        camera->focusY = (s32)camera->targetY;
-        temp_r4        = camera->targetZ;
-        camera->focusZ = temp_r4;
-        camera->viewY  = (s32)(temp_r4 + (camera->shakeX + camera->focusY));
+        camera->panOffsetY = -0x80000;
+        camera->viewX      = (s32)camera->targetX;
+        camera->focusY     = (s32)camera->targetY;
+        temp_r4            = camera->targetZ;
+        camera->focusZ     = temp_r4;
+        camera->viewY      = (s32)(temp_r4 + (camera->panOffsetY + camera->focusY));
         func_ov021_020f504c((void*)ug, func_ov021_020f53ec);
     }
     func_ov021_020f51e4((void*)ug);
@@ -2693,7 +2701,7 @@ s32 func_ov021_020f5b30(TaskPool* pool, Task* task, void* args) {
     if (temp_r1 != NULL) {
         temp_r1(ug);
     }
-    func_ov021_020f534c();
+    func_ov021_020f534c(ug);
     func_ov021_020f5064((void*)ug->unk_00);
     func_ov021_020f51e4((void*)ug);
     return 1;
@@ -2706,9 +2714,9 @@ s32 func_ov021_020f5b8c(TaskPool* pool, Task* task, void* args) {
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov021_020f5b94(TaskPool* pool, Task* task, void* args) {
     s32               var_r4;
-    s32               var_r6_2;
     BattleStage*      camera;
     BtlFieldBoss06UG* ug;
+    s32               var_r6_2;
 
     ug     = task->data;
     var_r4 = 0;
@@ -2772,8 +2780,8 @@ void func_ov021_020f5cc4(BtlBoss06ShotUG* shot) {
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov021_020f5de8(TaskPool* pool, Task* task, void* args) {
     const BtlBoss06ShotUGParams* params = args;
-    s32                          var_r5;
     BtlBoss06ShotUG*             shot;
+    u16                          var_r5;
 
     shot = task->data;
     MI_CpuSet((void*)shot, 0U, 0x98U);
@@ -2854,9 +2862,9 @@ s32 func_ov021_020f5fc8(TaskPool* pool, Task* task, void* args) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov021_020f6004(TaskPool* pool, Task* task, void* args) {
+    BtlBoss06ShotUG* shot;
     s32              temp_r5;
     s32              temp_r6;
-    BtlBoss06ShotUG* shot;
 
     shot    = task->data;
     temp_r5 = BtlStage_ToScreenX(0, shot->position.x);
@@ -2876,7 +2884,7 @@ s32 func_ov021_020f6098(TaskPool* pool, Task* task, void* args) {
 }
 
 s32 func_ov021_020f60ac(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov021_020f78a8;
+    TaskStages stages = *(const TaskStages*)&data_ov021_020f78a8;
     return stages.iter[arg3](pool, task, arg2);
 }
 
@@ -3048,22 +3056,16 @@ void func_ov021_020f6624(BtlBoss06BindShot* shot, void (*arg1)(BtlBoss06BindShot
     shot->unk_1C8 = 0;
 }
 
-// Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f6648(BtlBoss06BindShot* shot) {
-    u16          temp_r2_2;
-    u16          var_r0;
-    BattleActor* mainActor;
+    BattleActor* mainActor = gBattle->player;
 
-    mainActor = gBattle->player;
-    temp_r2_2 = shot->unk_1E0;
-    if ((u32)(u16)(temp_r2_2 - FX_Atan2Idx(mainActor->position.y - shot->actor.position.y,
-                                           mainActor->position.x - shot->actor.position.x)) < 0x8000U)
+    if ((u32)(u16)(shot->unk_1E0 - FX_Atan2Idx(mainActor->position.y - shot->actor.position.y,
+                                               mainActor->position.x - shot->actor.position.x)) < 0x8000U)
     {
-        var_r0 = temp_r2_2 - 0x200;
+        shot->unk_1E0 -= 0x200;
     } else {
-        var_r0 = temp_r2_2 + 0x200;
+        shot->unk_1E0 += 0x200;
     }
-    shot->unk_1E0 = var_r0;
 }
 
 void func_ov021_020f66a8(BtlBoss06BindShot* shot, s32 arg1) {
@@ -3078,24 +3080,20 @@ s32 func_ov021_020f6724(BtlBoss06BindShot* shot) {
     s32 var_r4;
     s32 var_r5;
     s32 var_r6;
-    u16 temp_r2;
-    u16 var_r0;
 
     temp_r1 = gBattle->stages[0].height;
     temp_r3 = gBattle->stages[0].width;
     var_r5  = ((s32)(temp_r3 + ((u32)temp_r3 >> 0x1F)) >> 1) - shot->actor.position.x;
     var_r6  = (((s32)(temp_r1 + ((u32)temp_r1 >> 0x1F)) >> 1) + 0x20000) - shot->actor.position.y;
     var_r4  = 0;
-    temp_r2 = shot->unk_1E0;
-    if ((u32)(u16)(temp_r2 - FX_Atan2Idx(var_r6, var_r5)) < 0x8000U) {
-        var_r0 = temp_r2 - 0x200;
+    if ((u32)(u16)(shot->unk_1E0 - FX_Atan2Idx(var_r6, var_r5)) < 0x8000U) {
+        shot->unk_1E0 -= 0x200;
     } else {
-        var_r0 = temp_r2 + 0x200;
+        shot->unk_1E0 += 0x200;
     }
     if (var_r5 < 0) {
         var_r5 = 0 - var_r5;
     }
-    shot->unk_1E0 = var_r0;
     if (var_r5 < 0x3000) {
         if (var_r6 < 0) {
             var_r6 = 0 - var_r6;
@@ -3127,25 +3125,25 @@ void func_ov021_020f67c0(BtlBoss06BindShot* shot) {
 
 // Nonmatching: Recovered C; instruction matching remains.
 void func_ov021_020f68ac(BtlBoss06BindShot* shot) {
+    BattleActor* mainActor = gBattle->player;
     s32          temp_r1;
     s32          temp_r2;
-    s32          temp_r2_2;
-    BattleActor* mainActor;
+    s32          temp_r3;
 
-    mainActor     = gBattle->player;
-    temp_r2       = shot->unk_1DC + 0x80;
-    shot->unk_1DC = temp_r2;
-    if (temp_r2 >= 0x2000) {
+    shot->unk_1DC += 0x80;
+    if (shot->unk_1DC >= 0x2000) {
         shot->unk_1DC = 0x2000;
         func_ov021_020f6624((void*)shot, func_ov021_020f694c);
-        shot->actor.flags = shot->actor.flags & ~0x10 & ~0x20;
+        shot->actor.flags &= ~0x10;
+        shot->actor.flags &= ~0x20;
         BtlCollision_SetDisabled((void*)&shot->collider, 0);
     }
     temp_r1               = mainActor->position.x;
-    mainActor->position.x = (s32)(temp_r1 + ((s32)(shot->actor.position.x - temp_r1) >> 1));
-    temp_r2_2             = mainActor->position.y + ((s32)(shot->actor.position.y - mainActor->position.y) >> 1);
-    mainActor->position.y = temp_r2_2;
-    BtlStage_SetCameraTarget(0, mainActor->position.x, temp_r2_2, 0);
+    temp_r3               = shot->actor.position.y;
+    temp_r2               = mainActor->position.y;
+    mainActor->position.x = temp_r1 + ((shot->actor.position.x - temp_r1) >> 1);
+    mainActor->position.y += (temp_r3 - temp_r2) >> 1;
+    BtlStage_SetCameraTarget(0, mainActor->position.x, mainActor->position.y, 0);
 }
 
 void func_ov021_020f694c(BtlBoss06BindShot* shot) {
@@ -3201,7 +3199,8 @@ void func_ov021_020f6a50(BtlBoss06BindShot* shot) {
 // Nonmatching: Recovered C; instruction matching remains.
 s32 func_ov021_020f6ae8(TaskPool* pool, Task* task, void* args) {
     BattleEnemySpawn*  cmd       = args;
-    u16                angles[4] = {0xE000, 0, 0x8000, 0xA000};
+    const u16*         src       = (const u16*)data_ov021_020f78d4;
+    u16                angles[4] = {src[0], src[1], src[2], src[3]};
     BattleSpriteDesc*  temp_r4;
     BtlBoss06BindShot* shot;
 
@@ -3238,7 +3237,7 @@ s32 func_ov021_020f6c24(TaskPool* pool, Task* task, void* args) {
     if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 0;
     }
-    switch (CombatActor_PopPendingCommand((void*)&shot->actor)) {
+    switch (BtlActor_PopPendingCommand((void*)&shot->actor)) {
         case 1:
         case 2:
             break;
@@ -3270,8 +3269,8 @@ s32 func_ov021_020f6cd8(TaskPool* pool, Task* task, void* args) {
 
     shot    = task->data;
     temp_r6 = BtlStage_ToScreenX(0, shot->actor.position.x);
-    temp_r2 = shot->unk_1DC;
     temp_r5 = BtlStage_ToScreenY(0, shot->actor.position.y, shot->actor.position.z);
+    temp_r2 = shot->unk_1DC;
     BtlSprite_SetAffineTransform((void*)&shot->sprite, 0U, temp_r2, temp_r2, 1);
     temp_r7   = (s16)(u16)temp_r5;
     temp_r5_2 = (s16)(u16)temp_r6;
@@ -3386,12 +3385,12 @@ void func_ov021_020f70f4(BtlBoss06Backdrop* backdrop, u16 arg1) {
     u16           temp_r9;
     u32           temp_r0_2;
     u32           temp_r3_3;
-    u32           temp_r5;
-    u32           temp_r6_2;
-    u32           temp_r6_3;
-    u32           temp_r7;
-    u32           temp_r8;
-    u32           temp_r8_2;
+    s32           temp_r5;
+    s32           temp_r6_2;
+    s32           temp_r6_3;
+    s32           temp_r7;
+    s32           temp_r8;
+    s32           temp_r8_2;
     const u16*    mainPalette;
     NNSG3dResTex* tex;
     NNSG3dResTex* tex2;
@@ -3402,17 +3401,17 @@ void func_ov021_020f70f4(BtlBoss06Backdrop* backdrop, u16 arg1) {
         temp_r10 = var_r11;
         temp_r1  = mainPalette[temp_r10];
         var_r11 += 1;
-        temp_r3                              = ((s32)temp_r1 >> 5) & 0x1F;
-        temp_r0_2                            = temp_r1 << 6;
-        temp_r8                              = (0x1F - (temp_r0_2 >> 0x10)) * arg1;
-        temp_r6                              = temp_r1 & 0x1F;
-        temp_r7                              = (0x1F - temp_r3) * arg1;
-        temp_r6_2                            = (0x1F - temp_r6) * arg1;
-        data_ov021_020f80a8.colors[temp_r10] = ((u32)(((temp_r7 / 31) + temp_r3) << 0x10) >> 0xB) +
-                                               ((u32)(((temp_r8 / 31) + (temp_r0_2 >> 0x10)) << 0x10) >> 6) +
-                                               (u16)((temp_r6_2 / 31) + temp_r6);
+        temp_r3                                 = ((s32)temp_r1 >> 5) & 0x1F;
+        temp_r0_2                               = temp_r1 << 6;
+        temp_r8                                 = (0x1F - (temp_r0_2 >> 0x10)) * arg1;
+        temp_r6                                 = temp_r1 & 0x1F;
+        temp_r7                                 = (0x1F - temp_r3) * arg1;
+        temp_r6_2                               = (0x1F - temp_r6) * arg1;
+        gBoss06BackdropPalette.colors[temp_r10] = ((u32)(((temp_r7 / 31) + temp_r3) << 0x10) >> 0xB) +
+                                                  ((u32)(((temp_r8 / 31) + (temp_r0_2 >> 0x10)) << 0x10) >> 6) +
+                                                  (u16)((temp_r6_2 / 31) + temp_r6);
     } while (var_r11 < 0x100);
-    func_02001b44(2, 0x3E00, data_ov021_020f80a8.colors, 0x200);
+    func_02001b44(2, 0x3E00, gBoss06BackdropPalette.colors, 0x200);
     tex2       = func_0202bd5c(backdrop->resources[1]->buffer);
     var_r1     = 0;
     subPalette = (const u16*)((const u8*)tex2 + tex2->plttOfsData);
@@ -3420,17 +3419,17 @@ void func_ov021_020f70f4(BtlBoss06Backdrop* backdrop, u16 arg1) {
         temp_r10_2 = var_r1;
         temp_r3_2  = subPalette[temp_r10_2];
         var_r1 += 1;
-        temp_r9                         = ((s32)temp_r3_2 >> 5) & 0x1F;
-        temp_r6_3                       = (0x1F - temp_r9) * arg1;
-        temp_r0_4                       = temp_r3_2 & 0x1F;
-        temp_r3_3                       = temp_r3_2 << 6;
-        temp_r8_2                       = (0x1F - (temp_r3_3 >> 0x10)) * arg1;
-        temp_r5                         = (0x1F - temp_r0_4) * arg1;
-        data_ov021_020f8068[temp_r10_2] = ((u32)(((temp_r6_3 / 31) + temp_r9) << 0x10) >> 0xB) +
-                                          ((u32)(((temp_r8_2 / 31) + (temp_r3_3 >> 0x10)) << 0x10) >> 6) +
-                                          (u16)((temp_r5 / 31) + temp_r0_4);
+        temp_r9                   = ((s32)temp_r3_2 >> 5) & 0x1F;
+        temp_r6_3                 = (0x1F - temp_r9) * arg1;
+        temp_r0_4                 = temp_r3_2 & 0x1F;
+        temp_r3_3                 = temp_r3_2 << 6;
+        temp_r8_2                 = (0x1F - (temp_r3_3 >> 0x10)) * arg1;
+        temp_r5                   = (0x1F - temp_r0_4) * arg1;
+        gBoss06Colors[temp_r10_2] = ((u32)(((temp_r6_3 / 31) + temp_r9) << 0x10) >> 0xB) +
+                                    ((u32)(((temp_r8_2 / 31) + (temp_r3_3 >> 0x10)) << 0x10) >> 6) +
+                                    (u16)((temp_r5 / 31) + temp_r0_4);
     } while (var_r1 < 0x20);
-    func_02001b44(2, 0x3DC0, data_ov021_020f8068, 0x40);
+    func_02001b44(2, 0x3DC0, gBoss06Colors, 0x40);
 }
 
 void func_ov021_020f72c8(BtlBoss06Backdrop* arg0) {

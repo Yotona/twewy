@@ -80,9 +80,10 @@ const TaskStages data_ov024_020f6700 = {
     func_ov024_020f2830,
 };
 
-const TaskHandle data_ov024_020f6710 = {data_ov024_020f6bac, func_ov024_020f2844, 0x230};
-
-const u32 data_ov024_020f671c = 0x00000016;
+const Boss1516TaskHandle data_ov024_020f6710 = {
+    {data_ov024_020f6bac, func_ov024_020f2844, 0x230},
+    0x00000016,
+};
 
 const BattleSpriteDesc* data_ov024_020f6ba0[3] = {
     &data_ov024_020f659c,
@@ -93,8 +94,8 @@ const BattleSpriteDesc* data_ov024_020f6ba0[3] = {
 char data_ov024_020f6bac[20] = "Tsk_BtlBoss15_RG";
 
 s32 func_ov024_020f1080(BattleEnemyActor* enemy) {
-    s32               id      = enemy->group;
     BattleEnemyActor* partner = enemy->partner;
+    s32               id      = enemy->group;
     return (id == 0x37 && partner->group == 0x3A) || (id == 0x38 && partner->group == 0x39) ||
            (id == 0x39 && partner->group == 0x38) || (id == 0x3A && partner->group == 0x37);
 }
@@ -117,14 +118,16 @@ void func_ov024_020f10ec(s32 scalar, Vec* src, Vec* dest) {
 }
 
 void func_ov024_020f1118(BtlBoss15* boss, BattleSpriteDesc* setup, s16 arg2) {
-    setup->iden         = BtlEnmMgr_GetSpriteDesc((void*)boss)->iden;
-    setup->table        = data_ov024_020f65cc;
-    setup->entry        = arg2;
-    setup->paletteEntry = (u32)(arg2 - 2) <= 1 ? 0x25 : 0x24;
-    setup->charTiles    = arg2 == 2 ? 0x10 : 0;
+    BattleSpriteDesc* desc = setup;
+
+    desc->iden         = BtlEnmMgr_GetSpriteDesc((void*)boss)->iden;
+    desc->table        = data_ov024_020f65cc;
+    desc->entry        = arg2;
+    desc->paletteEntry = (u32)(arg2 - 2) <= 1 ? 0x25 : 0x24;
+    desc->charTiles    = arg2 == 2 ? 0x10 : 0;
 }
 
-s32 func_ov024_020f1168(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
+s32 func_ov024_020f1168(BtlBoss15* boss, u16 arg1, s32 arg2, u16 arg3, u16 arg4) {
     BattleEnemyShotSource shot;
 
     s16          temp_r0;
@@ -132,16 +135,12 @@ s32 func_ov024_020f1168(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, u16 arg4)
     s16          temp_r0_5;
     s16          temp_r0_7;
     s32          temp_r2;
-    u16          temp_r1_2;
-    u16          temp_r1_3;
-    u32          temp_r1;
     BattleActor* target;
 
-    temp_r1 = boss->unk_1F4;
-    target  = BtlEnmMgr_GetActorTarget((void*)boss);
-    switch (temp_r1) {
+    target = BtlEnmMgr_GetActorTarget((void*)boss);
+    switch (boss->unk_1F4) {
         default:
-            return 1;
+            break;
         case 0:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x10U, 1);
@@ -154,18 +153,17 @@ s32 func_ov024_020f1168(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, u16 arg4)
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 1:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x11U, 1);
             }
             if (boss->sprite.sprite.frameTimer == 1) {
-                temp_r1_2 = boss->sprite.sprite.currentFrame;
                 if (boss->actor.isFlipped == 0) {
-                    temp_r0 = data_ov024_020f657a[temp_r1_2 - 8];
+                    temp_r0 = data_ov024_020f657a[boss->sprite.sprite.currentFrame - 8];
                     boss->actor.position.x -= FX32_CONVERT(temp_r0);
                 } else {
-                    temp_r0_3 = data_ov024_020f657a[temp_r1_2 - 8];
+                    temp_r0_3 = data_ov024_020f657a[boss->sprite.sprite.currentFrame - 8];
                     boss->actor.position.x += FX32_CONVERT(temp_r0_3);
                 }
             }
@@ -177,10 +175,10 @@ s32 func_ov024_020f1168(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, u16 arg4)
                     func_ov024_020f1118((void*)boss, &boss->shotLoadParams, 1);
                     func_ov003_020cc834(&shot, (void*)boss, &boss->shotLoadParams, arg1);
                     shot.core.flags |= 0x8000;
-                    if (boss->actor.isFlipped != 0) {
-                        shot.core.position.x += 0x28000;
-                    } else {
+                    if (boss->actor.isFlipped == 0) {
                         shot.core.position.x -= 0x28000;
+                    } else {
+                        shot.core.position.x += 0x28000;
                     }
                     shot.core.position.z -= 0x20000;
                     if (boss->spriteIndex == 1) {
@@ -203,7 +201,7 @@ s32 func_ov024_020f1168(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, u16 arg4)
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 2:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x12U, 1);
@@ -223,19 +221,18 @@ s32 func_ov024_020f1168(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, u16 arg4)
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 3:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x13U, 1);
                 BtlEnmAi_ReleaseAttackSlot((void*)boss);
             }
             if (boss->sprite.sprite.frameTimer == 1) {
-                temp_r1_3 = boss->sprite.sprite.currentFrame;
                 if (boss->actor.isFlipped == 0) {
-                    temp_r0_5 = data_ov024_020f6570[temp_r1_3 - 0x10];
+                    temp_r0_5 = data_ov024_020f6570[boss->sprite.sprite.currentFrame - 0x10];
                     boss->actor.position.x += FX32_CONVERT(temp_r0_5);
                 } else {
-                    temp_r0_7 = data_ov024_020f6570[temp_r1_3 - 0x10];
+                    temp_r0_7 = data_ov024_020f6570[boss->sprite.sprite.currentFrame - 0x10];
                     boss->actor.position.x -= FX32_CONVERT(temp_r0_7);
                 }
             }
@@ -244,11 +241,12 @@ s32 func_ov024_020f1168(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, u16 arg4)
             }
             boss->unk_1EC = (s32)(boss->unk_1EC + 1);
 
-            return 1;
+            break;
     }
+    return 1;
 }
 
-s32 func_ov024_020f15ec(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, s16 arg4) {
+s32 func_ov024_020f15ec(BtlBoss15* boss, u16 arg1, u16 arg2, s16 arg3, s16 arg4) {
     BattleEnemyShotSource shot;
 
     s32 temp_r0_3;
@@ -271,8 +269,9 @@ s32 func_ov024_020f15ec(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, s16 arg4)
             } else {
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
+            break;
         default:
-            return 1;
+            break;
         case 1:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x1DU, 0);
@@ -293,7 +292,7 @@ s32 func_ov024_020f15ec(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, s16 arg4)
                 boss->unk_1F4 += 1;
             }
 
-            return 1;
+            break;
         case 2:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x1EU, 1);
@@ -303,11 +302,12 @@ s32 func_ov024_020f15ec(BtlBoss15* boss, s32 arg1, s32 arg2, s32 arg3, s16 arg4)
             }
             boss->unk_1EC = (s32)(boss->unk_1EC + 1);
 
-            return 1;
+            break;
     }
+    return 1;
 }
 
-s32 func_ov024_020f17f8(BtlBoss15* boss, s32* taskIds, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 func_ov024_020f17f8(BtlBoss15* boss, s32* taskIds, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
     BattleEnemyShotSource shot;
 
     s16          temp_r0_3;
@@ -316,26 +316,20 @@ s32 func_ov024_020f17f8(BtlBoss15* boss, s32* taskIds, s32 arg2, s32 arg3, s32 a
     s32          temp_r0_7;
     s32          temp_r0_8;
     s32          temp_r1_2;
-    s32          var_r0_3;
-    u16          temp_r0_2;
-    u16          temp_r1_3;
-    u32          temp_r1;
     BattleActor* target;
 
-    temp_r1 = boss->unk_1F4;
-    target  = BtlEnmMgr_GetActorTarget((void*)boss);
-    switch (temp_r1) {
+    target = BtlEnmMgr_GetActorTarget((void*)boss);
+    switch (boss->unk_1F4) {
         default:
-            return 1;
+            break;
         case 0:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0xCU, 1);
                 BtlEnmAi_FaceTarget((void*)boss);
-                temp_r0 = boss->actor.position.x;
                 if (boss->actor.isFlipped == 0) {
-                    boss->actor.position.x = temp_r0 - 0x6000;
+                    boss->actor.position.x -= 0x6000;
                 } else {
-                    boss->actor.position.x = temp_r0 + 0x6000;
+                    boss->actor.position.x += 0x6000;
                 }
             }
             if (SpriteMgr_IsAnimationFinished((void*)&boss->sprite) != 0) {
@@ -345,7 +339,7 @@ s32 func_ov024_020f17f8(BtlBoss15* boss, s32* taskIds, s32 arg2, s32 arg3, s32 a
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 1:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0xDU, 0);
@@ -359,20 +353,19 @@ s32 func_ov024_020f17f8(BtlBoss15* boss, s32* taskIds, s32 arg2, s32 arg3, s32 a
                 boss->unk_1F4 = (u32)(boss->unk_1F4 + 1);
             }
 
-            return 1;
+            break;
         case 2:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0xEU, 1);
                 func_ov024_020f1118((void*)boss, &boss->shotLoadParams, 0);
                 func_ov003_020cc834(&shot, (void*)boss, &boss->shotLoadParams, arg2);
+                shot.core.flags &= ~1;
                 shot.core.timer = 0x78;
-                temp_r0_2       = shot.core.flags & ~1;
-                shot.core.flags = temp_r0_2;
-                shot.core.flags = temp_r0_2 | 0x44;
-                if (boss->actor.isFlipped != 0) {
-                    shot.core.position.x += 0x6000;
-                } else {
+                shot.core.flags |= 0x44;
+                if (boss->actor.isFlipped == 0) {
                     shot.core.position.x -= 0x6000;
+                } else {
+                    shot.core.position.x += 0x6000;
                 }
                 shot.core.position.z -= 0x18000;
                 shot.sound = 0x2A2;
@@ -389,12 +382,11 @@ s32 func_ov024_020f17f8(BtlBoss15* boss, s32* taskIds, s32 arg2, s32 arg3, s32 a
                 }
             }
             if (boss->sprite.sprite.frameTimer == 1) {
-                temp_r1_3 = boss->sprite.sprite.currentFrame;
                 if (boss->actor.isFlipped == 0) {
-                    temp_r0_3 = data_ov024_020f6574[temp_r1_3 - 8];
+                    temp_r0_3 = data_ov024_020f6574[boss->sprite.sprite.currentFrame - 8];
                     boss->actor.position.x -= FX32_CONVERT(temp_r0_3);
                 } else {
-                    temp_r0_5 = data_ov024_020f6574[temp_r1_3 - 8];
+                    temp_r0_5 = data_ov024_020f6574[boss->sprite.sprite.currentFrame - 8];
                     boss->actor.position.x += FX32_CONVERT(temp_r0_5);
                 }
             }
@@ -405,50 +397,46 @@ s32 func_ov024_020f17f8(BtlBoss15* boss, s32* taskIds, s32 arg2, s32 arg3, s32 a
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 3:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0xFU, 1);
-                temp_r0_7 = boss->actor.position.x;
                 if (boss->actor.isFlipped == 0) {
-                    boss->actor.position.x = temp_r0_7 + 0xB000;
+                    boss->actor.position.x += 0xB000;
                 } else {
-                    boss->actor.position.x = temp_r0_7 - 0xB000;
+                    boss->actor.position.x -= 0xB000;
                 }
             }
             if (SpriteMgr_IsAnimationFinished((void*)&boss->sprite) != 0) {
-                temp_r0_8 = boss->actor.position.x;
                 if (boss->actor.isFlipped == 0) {
-                    var_r0_3 = temp_r0_8 + 0x10000;
+                    boss->actor.position.x += 0x10000;
                 } else {
-                    var_r0_3 = temp_r0_8 - 0x10000;
+                    boss->actor.position.x -= 0x10000;
                 }
-                boss->actor.position.x = var_r0_3;
                 return 0;
             }
             boss->unk_1EC = (s32)(boss->unk_1EC + 1);
 
-            return 1;
+            break;
     }
+    return 1;
 }
 
-s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, u16 arg2, u16 arg3, s32 arg4) {
     Vec                   direction;
-    BattleEnemyShotSource shot0;
     BattleEnemyShotSource shot1;
+    BattleEnemyShotSource shot0;
 
     s32          temp_r0;
     s32          temp_r1_2;
     s32          temp_r1_3;
     s32          temp_r1_4;
-    u32          temp_r1;
     BattleActor* temp_r4;
 
-    temp_r1 = boss->unk_1F4;
     temp_r4 = BtlEnmMgr_GetActorTarget((void*)boss);
-    switch (temp_r1) {
+    switch (boss->unk_1F4) {
         default:
-            return 1;
+            break;
         case 0:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x14U, 1);
@@ -466,7 +454,7 @@ s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 a
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 1:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x15U, 0);
@@ -481,7 +469,7 @@ s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 a
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 2:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x16U, 1);
@@ -494,7 +482,7 @@ s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 a
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 3:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x17U, 0);
@@ -508,7 +496,7 @@ s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 a
                 boss->unk_1F4 = (u32)(boss->unk_1F4 + 1);
             }
 
-            return 1;
+            break;
         case 4:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x18U, 1);
@@ -519,10 +507,10 @@ s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 a
                 func_ov024_020f1118((void*)boss, arg1, 3);
                 func_ov003_020cc834(&shot1, (void*)boss, &boss->shotLoadParams, arg2);
                 func_ov003_020cc834(&shot0, (void*)boss, arg1, arg3);
-                if (boss->actor.isFlipped != 0) {
-                    shot1.core.position.x += 0x24000;
-                } else {
+                if (boss->actor.isFlipped == 0) {
                     shot1.core.position.x -= 0x24000;
+                } else {
+                    shot1.core.position.x += 0x24000;
                 }
                 temp_r1_4             = shot1.core.position.z - 0x10000;
                 shot1.core.position.z = temp_r1_4;
@@ -544,7 +532,7 @@ s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 a
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 5:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x19U, 1);
@@ -556,7 +544,7 @@ s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 a
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 6:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x1AU, 0);
@@ -570,7 +558,7 @@ s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 a
                 boss->unk_1EC = (s32)(boss->unk_1EC + 1);
             }
 
-            return 1;
+            break;
         case 7:
             if (boss->unk_1EC == 0) {
                 BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x1BU, 1);
@@ -585,8 +573,9 @@ s32 func_ov024_020f1bac(BtlBoss15* boss, BattleSpriteDesc* arg1, s32 arg2, s32 a
             }
             boss->unk_1EC = (s32)(boss->unk_1EC + 1);
 
-            return 1;
+            break;
     }
+    return 1;
 }
 
 void func_ov024_020f2020(BtlBoss15* boss, void (*arg1)(BtlBoss15*)) {
@@ -646,11 +635,10 @@ void func_ov024_020f2188(BtlBoss15* boss) {
     if (boss->unk_220 == 0) {
         BtlEnmAi_FindSubSpotFromHome((void*)boss, (s32*)&target);
         temp_r2 = gBattle->stages[1].width;
-        temp_r0 = temp_r2 + ((u32)(temp_r2 >> 1) >> 0x1E);
-        if (target.x < (s32)((temp_r2 / 2))) {
-            var_r0 = (temp_r0 >> 2) - 0x14000;
+        if (target.x < (s32)(temp_r2 / 2)) {
+            var_r0 = (temp_r2 / 4) - 0x14000;
         } else {
-            var_r0 = ((temp_r0 >> 2) * 3) + 0x14000;
+            var_r0 = ((temp_r2 / 4) * 3) + 0x14000;
         }
         boss->unk_1DC = var_r0;
         boss->unk_1E0 = target.y;
@@ -770,7 +758,7 @@ s32 func_ov024_020f25ac(TaskPool* pool, Task* task, void* args) {
     BtlBoss15*        boss;
 
     boss = task->data;
-    switch ((u32)CombatActor_PopPendingCommand((void*)&boss->actor)) {
+    switch ((u32)BtlActor_PopPendingCommand((void*)&boss->actor)) {
         default:
             break;
         case 1:

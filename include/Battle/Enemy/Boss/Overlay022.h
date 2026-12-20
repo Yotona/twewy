@@ -129,6 +129,11 @@ typedef struct BtlBoss10SoundTriple {
     s32 ids[3];
 } BtlBoss10SoundTriple;
 
+typedef struct BtlBoss10SoundLeadPair {
+    s32                lead;
+    BtlBoss10SoundPair pair;
+} BtlBoss10SoundLeadPair;
+
 typedef struct BtlBoss10RGStateTable {
     BtlBoss10RGCallback steps[5];
 } BtlBoss10RGStateTable;
@@ -231,54 +236,51 @@ s32  func_ov022_020f52b8(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov022_020f5330(TaskPool* arg0, Task* arg1, void* arg2);
 s32  func_ov022_020f5344(TaskPool* arg0, Task* arg1, void* arg2, s32 arg3);
 
-extern const BinIdentifier         data_ov022_020f538c;
-extern const BattleSpriteAnim      data_ov022_020f5394[1];
-extern const BattleSpriteDesc      data_ov022_020f539c;
-extern const BattleSpriteDesc      data_ov022_020f53ac;
-extern const BattleSpriteAnim      data_ov022_020f53bc[32];
-extern const BattleSpriteDesc      data_ov022_020f54bc;
-extern const TaskHandle            data_ov022_020f54cc;
-extern const TaskStages            data_ov022_020f54d8;
-extern const BattleSpriteAnim      data_ov022_020f54e8[32];
-extern const TaskHandle            data_ov022_020f55e8;
-extern const TaskStages            data_ov022_020f55f4;
-extern const BattleSpriteAnim      data_ov022_020f5604[32];
-extern const TaskHandle            data_ov022_020f5704;
-extern const TaskStages            data_ov022_020f5710;
-extern const BattleSpriteAnim      data_ov022_020f5720[32];
-extern const TaskHandle            data_ov022_020f5820;
-extern const TaskStages            data_ov022_020f582c;
-extern const BattleSpriteAnim      data_ov022_020f583c[32];
-extern const BtlBoss10SoundPair    data_ov022_020f593c;
-extern const BtlBoss10SoundTriple  data_ov022_020f5944;
-extern const BtlBoss10SoundTriple  data_ov022_020f5950;
-extern const TaskStages            data_ov022_020f595c;
-extern const s32                   data_ov022_020f596c[5];
-extern const BtlBoss10RGStateTable data_ov022_020f5980;
-extern const VtxXY                 data_ov022_020f5994[8];
-// Retail also labels the first Y component inside this table.
-#define data_ov022_020f5996 (&data_ov022_020f5994[0].y)
+extern const BinIdentifier          data_ov022_020f538c;
+extern const BattleSpriteAnim       data_ov022_020f5394[1];
+extern const BattleSpriteDesc       data_ov022_020f539c;
+extern const BattleSpriteDesc       data_ov022_020f53ac;
+extern const BattleSpriteAnim       data_ov022_020f53bc[32];
+extern const BattleSpriteDesc       data_ov022_020f54bc;
+extern const TaskHandle             data_ov022_020f54cc;
+extern const TaskStages             data_ov022_020f54d8;
+extern const BattleSpriteAnim       data_ov022_020f54e8[32];
+extern const TaskHandle             data_ov022_020f55e8;
+extern const TaskStages             data_ov022_020f55f4;
+extern const BattleSpriteAnim       data_ov022_020f5604[32];
+extern const TaskHandle             data_ov022_020f5704;
+extern const TaskStages             data_ov022_020f5710;
+extern const BattleSpriteAnim       data_ov022_020f5720[32];
+extern const TaskHandle             data_ov022_020f5820;
+extern const TaskStages             data_ov022_020f582c;
+extern const BattleSpriteAnim       data_ov022_020f583c[32];
+extern const BtlBoss10SoundPair     data_ov022_020f593c;
+extern const BtlBoss10SoundTriple   data_ov022_020f5944;
+extern const BtlBoss10SoundTriple   data_ov022_020f5950;
+extern const TaskStages             data_ov022_020f595c;
+extern const s32                    data_ov022_020f596c[5];
+extern const BtlBoss10RGStateTable  data_ov022_020f5980;
+extern const s16                    data_ov022_020f5994[1];
+extern const s16                    data_ov022_020f5996[15];
 extern const TaskHandle             data_ov022_020f59b4;
-extern const u32                    data_ov022_020f59c0;
-extern const BtlBoss10SoundPair     data_ov022_020f59c4;
+extern const BtlBoss10SoundLeadPair data_ov022_020f59c0;
 extern const BtlBoss10UGStateTriple data_ov022_020f59cc;
 extern const BtlBoss10SoundTriple   data_ov022_020f59d8;
 extern const BtlBoss10SoundTriple   data_ov022_020f59e4;
 extern const TaskStages             data_ov022_020f59f0;
 extern const BtlBoss10UGStateTable  data_ov022_020f5a00;
 extern const s32                    data_ov022_020f5a14[5];
-extern const VtxXY                  data_ov022_020f5a28[8];
-// Retail also labels the first Y component inside this table.
-#define data_ov022_020f5a2a (&data_ov022_020f5a28[0].y)
-extern const TaskHandle        data_ov022_020f5a48;
-extern const BattleSpriteDesc* data_ov022_020f5a60[6];
-extern char                    data_ov022_020f5a78[28];
-extern char                    data_ov022_020f5a94[24];
-extern char                    data_ov022_020f5aac[24];
-extern char                    data_ov022_020f5ac4[24];
-extern char                    data_ov022_020f5adc[24];
-extern char                    data_ov022_020f5af4[20];
-extern char                    data_ov022_020f5b08[24];
+extern const s16                    data_ov022_020f5a28[1];
+extern const s16                    data_ov022_020f5a2a[15];
+extern const TaskHandle             data_ov022_020f5a48;
+extern const BattleSpriteDesc*      data_ov022_020f5a60[6];
+extern char                         data_ov022_020f5a78[28];
+extern char                         data_ov022_020f5a94[24];
+extern char                         data_ov022_020f5aac[24];
+extern char                         data_ov022_020f5ac4[24];
+extern char                         data_ov022_020f5adc[24];
+extern char                         data_ov022_020f5af4[20];
+extern char                         data_ov022_020f5b08[24];
 
 static inline s32 Overlay022_MultiplyHigh(s32 a, s32 b) {
     return (s32)(((s64)a * b) >> 32);

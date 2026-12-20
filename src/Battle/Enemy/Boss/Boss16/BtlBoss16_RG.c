@@ -85,11 +85,10 @@ void func_ov024_020f4264(BtlBoss16* boss) {
     if (boss->unk_21C == 0) {
         BtlEnmAi_FindSubSpotFromHome((void*)boss, (s32*)&target);
         temp_r2 = gBattle->stages[1].width;
-        temp_r0 = temp_r2 + ((u32)(temp_r2 >> 1) >> 0x1E);
-        if (target.x < (s32)((temp_r2 / 2))) {
-            var_r0 = (temp_r0 >> 2) - 0x14000;
+        if (target.x < (s32)(temp_r2 / 2)) {
+            var_r0 = (temp_r2 / 4) - 0x14000;
         } else {
-            var_r0 = ((temp_r0 >> 2) * 3) + 0x14000;
+            var_r0 = ((temp_r2 / 4) * 3) + 0x14000;
         }
         boss->unk_1DC = var_r0;
         boss->unk_1E0 = target.y;
@@ -125,10 +124,8 @@ void func_ov024_020f4378(BtlBoss16* boss) {
     }
     if ((boss->unk_1F4 == 2) && (boss->unk_1EC == 0)) {
         BtlEnmAi_FindSubSpotFromHome((void*)boss, (s32*)&target);
-        boss->homeX            = target.x;
-        boss->actor.position.x = target.x;
-        boss->homeY            = target.y;
-        boss->actor.position.y = target.y;
+        boss->actor.position.x = boss->homeX = target.x;
+        boss->actor.position.y = boss->homeY = target.y;
         BtlEnmAi_FacePartner((void*)boss);
         BtlEnmAi_PlaySe((void*)boss, 0x2B5);
     }
@@ -159,7 +156,6 @@ void func_ov024_020f44c4(BtlBoss16* boss) {
 
 void func_ov024_020f4524(BtlBoss16* boss) {
     s16          temp_r3;
-    s32          temp_r0;
     BattleActor* partner;
 
     temp_r3 = boss->unk_220;
@@ -170,11 +166,10 @@ void func_ov024_020f4524(BtlBoss16* boss) {
                 boss->unk_210 = (s32)(partner->position.x);
                 boss->targetY = (s32)(partner->position.y);
                 boss->unk_218 = (s32)(partner->position.z);
-                temp_r0       = boss->unk_210;
                 if ((s32)boss->actor.position.x < (s32)(partner->position.x)) {
-                    boss->unk_210 = (s32)(temp_r0 - 0x3C000);
+                    boss->unk_210 -= 0x3C000;
                 } else {
-                    boss->unk_210 = (s32)(temp_r0 + 0x3C000);
+                    boss->unk_210 += 0x3C000;
                 }
             }
             if (BtlEnmMgr_UpdateLeap((void*)boss, 1, boss->unk_210, boss->targetY, boss->unk_218, 0x5000) == 0) {
@@ -213,7 +208,7 @@ void func_ov024_020f46cc(BtlBoss16* boss) {
 }
 
 void func_ov024_020f4730(BtlBoss16* boss) {
-    s16 var_r0;
+    s32 var_r0;
     s16 var_r5;
     u32 temp_r0;
 
@@ -233,7 +228,7 @@ void func_ov024_020f4730(BtlBoss16* boss) {
         var_r5 = var_r0;
         if (gBtlEnmAura.activeMain != 0) {
             temp_r0 = var_r5 * 3;
-            var_r5  = (s16)((s32)((temp_r0 + (temp_r0 >> 0x1F)) << 0xF) >> 0x10);
+            var_r5  = (s16)((temp_r0 + (temp_r0 >> 0x1F)) >> 1);
         }
         BtlMgr_AddUnitHp(1, (void*)boss, var_r5);
         BtlPop_Num_Spawn(1, (s32)var_r5, (void*)boss, 1);
@@ -293,7 +288,7 @@ s32 func_ov024_020f495c(TaskPool* pool, Task* task, void* args) {
     BtlBoss16*        boss;
 
     boss = task->data;
-    switch ((u32)CombatActor_PopPendingCommand((void*)&boss->actor)) {
+    switch ((u32)BtlActor_PopPendingCommand((void*)&boss->actor)) {
         default:
             break;
         case 1:

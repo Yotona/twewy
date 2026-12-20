@@ -298,13 +298,13 @@ typedef struct BtlFieldBoss06UG {
 } BtlFieldBoss06UG; // Size: 0x1C4
 BOOL          BtlTouch_IsGesture(u16);
 NNSG3dResTex* func_0202bd5c(void*);
-s8            func_ov021_020f1080(void);
+s16           func_ov021_020f1080(void);
 s16           func_ov021_020f1174(void);
 void          func_ov021_020f11bc(s16 part, s32* x, s32* y, s32* z);
 void          func_ov021_020f1268(s32 arg0);
 void          func_ov021_020f134c(void);
 void          func_ov021_020f13b0(void);
-void          func_ov021_020f142c(s8 arg0);
+void          func_ov021_020f142c(u8 arg0);
 void          func_ov021_020f1474(BtlBoss06RG* arg0, void (*arg1)(BtlBoss06RG*));
 void          func_ov021_020f1498(BtlBoss06KeyframeAnim* anim, const BtlBoss06Keyframe* frames);
 void          func_ov021_020f14bc(BtlBoss06KeyframeAnim* anim);
@@ -329,7 +329,7 @@ void          func_ov021_020f23e8(void);
 void          func_ov021_020f24e0(BtlBoss06UG* arg0, void (*arg1)(BtlBoss06UG*));
 void          func_ov021_020f2504(BtlBoss06UG* arg0, s32 arg1);
 void          func_ov021_020f253c(BtlBoss06UG* arg0);
-void          func_ov021_020f278c(BtlBoss06UG* arg0, s32 arg1, s32 arg2);
+void          func_ov021_020f278c(BtlBoss06UG* arg0, u16 arg1, s32 arg2);
 void          func_ov021_020f2840(BtlBoss06UG* arg0, s32 arg1, s32 arg2);
 void          func_ov021_020f28a4(BtlBoss06UG* arg0, s32 arg1, s32 arg2);
 s32           func_ov021_020f28d0(BtlBoss06UG* arg0);
@@ -371,7 +371,7 @@ void          func_ov021_020f4f24(void);
 void          func_ov021_020f504c(BtlFieldBoss06UG* arg0, void (*arg1)(BtlFieldBoss06UG*));
 void          func_ov021_020f5064(BattleStage* arg0);
 void          func_ov021_020f51e4(BtlFieldBoss06UG* arg0);
-void          func_ov021_020f534c(void);
+void          func_ov021_020f534c(BtlFieldBoss06UG* ug);
 void          func_ov021_020f53ec(BtlFieldBoss06UG* arg0);
 s32           func_ov021_020f5460(TaskPool* arg0, Task* arg1, void* arg2);
 s32           func_ov021_020f5b30(TaskPool* arg0, Task* arg1, void* arg2);
@@ -463,17 +463,28 @@ extern const BattleBgAnimFrame     data_ov021_020f7728[3];
 extern const BattleBgAnimFrame     data_ov021_020f773a[3];
 extern const BattleBgAnimFrame     data_ov021_020f774c[3];
 extern const BattleBgAnimFrame     data_ov021_020f775e[3];
-extern const VtxXY                 data_ov021_020f7770[5];
-#define data_ov021_020f7772 (&data_ov021_020f7770[0].y)
-extern const BattleBgAnimFrame    data_ov021_020f7784[5];
-extern const BattleBgAnimFrame    data_ov021_020f77a2[5];
-extern const BattleBgAnimFrame    data_ov021_020f77c0[5];
-extern const BattleBgAnimFrame    data_ov021_020f77de[5];
-extern const BtlVec2              data_ov021_020f77fc[5];
-extern const TaskHandle           data_ov021_020f7824;
-extern const TaskStages           data_ov021_020f7830;
-extern const BattleAnimLayerFrame data_ov021_020f7840[4];
-#define data_ov021_020f785c (&data_ov021_020f7840[3].duration)
+extern const s16                   data_ov021_020f7770[1];
+extern const s16                   data_ov021_020f7772[9];
+extern const BattleBgAnimFrame     data_ov021_020f7784[5];
+extern const BattleBgAnimFrame     data_ov021_020f77a2[5];
+extern const BattleBgAnimFrame     data_ov021_020f77c0[5];
+extern const BattleBgAnimFrame     data_ov021_020f77de[5];
+extern const BtlVec2               data_ov021_020f77fc[5];
+extern const TaskHandle            data_ov021_020f7824;
+extern const TaskStages            data_ov021_020f7830;
+typedef struct Overlay021AnimFrames3 {
+    BattleAnimLayerFrame frames[3];
+    u16                  nextDataId;
+    s16                  nextEntry;
+} Overlay021AnimFrames3;
+
+typedef struct Overlay021AnimTail {
+    u16 duration;
+    s16 randomRange;
+} Overlay021AnimTail;
+
+extern const Overlay021AnimFrames3       data_ov021_020f7840;
+extern const Overlay021AnimTail          data_ov021_020f785c;
 extern const BattleAnimLayerFrame        data_ov021_020f7860[4];
 extern const TaskHandle                  data_ov021_020f7880;
 extern const TaskStages                  data_ov021_020f788c;
@@ -488,87 +499,102 @@ extern const BinIdentifier               data_ov021_020f7910[2];
 extern const BattleSpriteDesc*           data_ov021_020f7940[1];
 extern const BattleSpriteDesc*           data_ov021_020f7944[5];
 extern char                              data_ov021_020f7958[32];
-extern char                              data_ov021_020f7978[32];
-#define data_ov021_020f798c (&data_ov021_020f7978[20])
-extern char data_ov021_020f7998[32];
-#define data_ov021_020f79a0 (&data_ov021_020f7998[8])
-extern char data_ov021_020f79b8[32];
-extern char data_ov021_020f79d8[36];
-extern char data_ov021_020f79fc[36];
-extern char data_ov021_020f7a20[36];
-#define data_ov021_020f7a24 (&data_ov021_020f7a20[4])
-extern char                     data_ov021_020f7a44[36];
-extern char                     data_ov021_020f7a68[40];
-extern char                     data_ov021_020f7a90[40];
-extern char                     data_ov021_020f7ab8[40];
-extern char                     data_ov021_020f7ae0[40];
-extern char                     data_ov021_020f7b08[40];
-extern char                     data_ov021_020f7b30[40];
-extern char                     data_ov021_020f7b58[40];
-extern char                     data_ov021_020f7b80[40];
-extern char                     data_ov021_020f7ba8[40];
-extern char                     data_ov021_020f7bd0[40];
-extern char                     data_ov021_020f7bf8[40];
-extern char                     data_ov021_020f7c20[40];
-extern char                     data_ov021_020f7c48[40];
-extern char                     data_ov021_020f7c70[40];
-extern char                     data_ov021_020f7c98[40];
-extern char                     data_ov021_020f7cc0[40];
-extern BtlBoss06Keyframe        data_ov021_020f7ce8[];
-extern BtlBoss06Keyframe        data_ov021_020f7cf4[];
-extern BtlBoss06Keyframe        data_ov021_020f7d00[];
-extern BtlBoss06Keyframe        data_ov021_020f7d0c[];
-extern BtlBoss06Keyframe        data_ov021_020f7d18[];
-extern BtlBoss06Keyframe        data_ov021_020f7d24[];
-extern BtlBoss06Keyframe        data_ov021_020f7d30[];
-extern BtlBoss06Keyframe        data_ov021_020f7d3c[];
-extern BtlBoss06Keyframe        data_ov021_020f7d48[];
-extern BtlBoss06Keyframe        data_ov021_020f7d54[];
-extern BtlBoss06Keyframe        data_ov021_020f7d66[];
-extern BtlBoss06Keyframe        data_ov021_020f7d78[];
-extern BtlBoss06Keyframe        data_ov021_020f7d8a[];
-extern BtlBoss06Keyframe        data_ov021_020f7da2[];
-extern BtlBoss06Keyframe        data_ov021_020f7dba[];
-extern BtlBoss06Keyframe        data_ov021_020f7dd2[];
-extern BtlBoss06Keyframe        data_ov021_020f7df0[];
-extern BtlBoss06Keyframe        data_ov021_020f7e0e[5];
-extern u32                      data_ov021_020f7e2c[8];
-extern char                     data_ov021_020f7e4c[20];
-extern u16                      data_ov021_020f7e60[6];
-extern const BattleBgAnimFrame* data_ov021_020f7e6c[5];
-extern const BattleBgAnimFrame* data_ov021_020f7e80[5];
-extern const BattleBgAnimFrame* data_ov021_020f7e94[5];
-extern BattleShakeStep          data_ov021_020f7ea8[3];
-extern BattleShakeStep          data_ov021_020f7ecc[4];
-extern BattleShakeStep          data_ov021_020f7efc[11];
-extern char                     data_ov021_020f7f80[20];
-extern char                     data_ov021_020f7f94[24];
-extern char                     data_ov021_020f7fac[24];
-extern char                     data_ov021_020f7fc4[24];
-extern char                     data_ov021_020f7fdc[24];
-extern char                     data_ov021_020f7ff4[24];
-extern char                     data_ov021_020f800c[20];
-extern char                     data_ov021_020f8020[32];
-extern u8                       data_ov021_020f8040[4];
-extern u8                       data_ov021_020f8044[4];
-extern BtlBoss06RGContext       data_ov021_020f8048;
-extern BtlBoss06SharedState     data_ov021_020f8050;
-extern BtlFieldBoss06UG*        data_ov021_020f8064;
-extern u16                      data_ov021_020f8068[32];
-extern BtlBoss06BackdropPalette data_ov021_020f80a8;
-static inline s32               Overlay021_MultiplyHigh(s32 a, s32 b) {
+extern char                              data_ov021_020f7978[20];
+extern char                              data_ov021_020f798c[12];
+extern char                              data_ov021_020f7998[8];
+extern char                              data_ov021_020f79a0[24];
+extern char                              data_ov021_020f79b8[32];
+extern char                              data_ov021_020f79d8[36];
+extern char                              data_ov021_020f79fc[36];
+extern char                              data_ov021_020f7a20[4];
+extern char                              data_ov021_020f7a24[32];
+extern char                              data_ov021_020f7a44[36];
+extern char                              data_ov021_020f7a68[40];
+extern char                              data_ov021_020f7a90[40];
+extern char                              data_ov021_020f7ab8[40];
+extern char                              data_ov021_020f7ae0[40];
+extern char                              data_ov021_020f7b08[40];
+extern char                              data_ov021_020f7b30[40];
+extern char                              data_ov021_020f7b58[40];
+extern char                              data_ov021_020f7b80[40];
+extern char                              data_ov021_020f7ba8[40];
+extern char                              data_ov021_020f7bd0[40];
+extern char                              data_ov021_020f7bf8[40];
+extern char                              data_ov021_020f7c20[40];
+extern char                              data_ov021_020f7c48[40];
+extern char                              data_ov021_020f7c70[40];
+extern char                              data_ov021_020f7c98[40];
+extern char                              data_ov021_020f7cc0[40];
+extern BtlBoss06Keyframe                 data_ov021_020f7ce8[];
+extern BtlBoss06Keyframe                 data_ov021_020f7cf4[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d00[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d0c[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d18[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d24[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d30[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d3c[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d48[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d54[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d66[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d78[];
+extern BtlBoss06Keyframe                 data_ov021_020f7d8a[];
+extern BtlBoss06Keyframe                 data_ov021_020f7da2[];
+extern BtlBoss06Keyframe                 data_ov021_020f7dba[];
+extern BtlBoss06Keyframe                 data_ov021_020f7dd2[];
+extern BtlBoss06Keyframe                 data_ov021_020f7df0[];
+extern BtlBoss06Keyframe                 data_ov021_020f7e0e[5];
+extern u32                               data_ov021_020f7e2c[8];
+extern char                              data_ov021_020f7e4c[20];
+extern u16                               data_ov021_020f7e60[6];
+extern const BattleBgAnimFrame*          data_ov021_020f7e6c[5];
+extern const BattleBgAnimFrame*          data_ov021_020f7e80[5];
+extern const BattleBgAnimFrame*          data_ov021_020f7e94[5];
+extern BattleShakeStep                   data_ov021_020f7ea8[3];
+extern BattleShakeStep                   data_ov021_020f7ecc[4];
+extern BattleShakeStep                   data_ov021_020f7efc[11];
+extern char                              data_ov021_020f7f80[20];
+extern char                              data_ov021_020f7f94[24];
+extern char                              data_ov021_020f7fac[24];
+extern char                              data_ov021_020f7fc4[24];
+extern char                              data_ov021_020f7fdc[24];
+extern char                              data_ov021_020f7ff4[24];
+extern char                              data_ov021_020f800c[20];
+extern char                              data_ov021_020f8020[32];
+extern u8                                data_ov021_020f8040[4];
+extern u8                                data_ov021_020f8044[4];
+extern u8                                data_ov021_020f8048[8];
+extern u8                                data_ov021_020f8050[20];
+extern u8                                data_ov021_020f8064[4];
+extern u8                                data_ov021_020f8068[64];
+extern u8                                data_ov021_020f80a8[536];
+static inline s32                        Overlay021_MultiplyHigh(s32 a, s32 b) {
     return (s32)(((s64)a * b) >> 32);
 }
 static inline u32 Overlay021_RotateRight(u32 value, u32 shift) {
     return (value >> shift) | (value << (32 - shift));
 }
 
-extern const TaskStages data_ov021_020f7638;
+typedef struct Overlay021TaskStages3 {
+    s32 (*iter[3])(TaskPool*, Task*, void*);
+} Overlay021TaskStages3;
 
-extern const TaskStages data_ov021_020f78a8;
+typedef struct Overlay021TaskStage {
+    s32 (*iter)(TaskPool*, Task*, void*);
+} Overlay021TaskStage;
+
+extern const Overlay021TaskStages3 data_ov021_020f7638;
+extern const Overlay021TaskStage   data_ov021_020f7644;
+
+extern const Overlay021TaskStages3 data_ov021_020f78a8;
+extern const Overlay021TaskStage   data_ov021_020f78b4;
 
 // The two states are byte arrays because mwcc only gives byte arrays their own section, as retail addresses them.
-#define gBoss06BindMode    (*(u16*)data_ov021_020f8040)
-#define gBoss06PatternStep (*(u16*)data_ov021_020f8044)
+#define gBoss06BindMode        (*(u16*)data_ov021_020f8040)
+#define gBoss06PatternStep     (*(u16*)data_ov021_020f8044)
+#define gBoss06RGContext       (*(BtlBoss06RGContext*)data_ov021_020f8048)
+#define gBoss06SharedState     (*(BtlBoss06SharedState*)data_ov021_020f8050)
+#define gBoss06FieldUG         (*(BtlFieldBoss06UG**)data_ov021_020f8064)
+#define gBoss06Colors          ((u16*)data_ov021_020f8068)
+#define gBoss06BackdropPalette (*(BtlBoss06BackdropPalette*)data_ov021_020f80a8)
 
 #endif

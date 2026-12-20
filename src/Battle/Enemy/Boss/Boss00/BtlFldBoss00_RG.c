@@ -162,12 +162,12 @@ void func_ov018_020f1924(BtlFldBoss00* arg0) {
     s16 temp_r1;
 
     if (arg0->stateTimer == 0) {
-        arg0->camera->shakeX = -0x48000;
-        arg0->stateTimer     = 0x64;
+        arg0->camera->panOffsetY = -0x48000;
+        arg0->stateTimer         = 0x64;
     }
     temp_r1 = arg0->stateTimer;
     if ((s32)temp_r1 > 0) {
-        func_02026590(&arg0->camera->shakeX, 0, (u16)temp_r1);
+        func_02026590(&arg0->camera->panOffsetY, 0, (u16)temp_r1);
         arg0->stateTimer = (s16)(arg0->stateTimer - 1);
     }
     if ((s32)(arg0->stateTimer) > 0) {
@@ -196,7 +196,7 @@ void func_ov018_020f19a0(BtlFldBoss00* arg0) {
             spawn.position.z = 0;
             spawn.direction  = 0;
             spawn.unk_0E     = 0;
-            EasyTask_CreateTask(&gBattle->mainPool, &data_ov018_020ff2c0, NULL, 0, NULL, &spawn);
+            EasyTask_CreateTask(&gBattle->subPool, &data_ov018_020ff2c0, NULL, 0, NULL, &spawn);
             arg0->stateStep = 1;
             return;
         case 1:
@@ -236,7 +236,7 @@ void func_ov018_020f1a90(BattleStage* camera) {
     camera->viewX += stepX;
     camera->focusY += stepY;
     camera->focusZ += stepZ;
-    camera->viewY = camera->focusZ + (camera->shakeX + camera->focusY);
+    camera->viewY = camera->focusZ + (camera->panOffsetY + camera->focusY);
 
     minX = camera->left + 0x80000;
     maxX = 0x180000 - camera->left;
@@ -260,8 +260,8 @@ void func_ov018_020f1b94(BgLayerParams* params, s32 index) {
 }
 
 s32 func_ov018_020f1be4(TaskPool* pool, Task* task, void* args) {
-    Boss00AttackSpawn spawn;
     BgLayerParams     params;
+    Boss00AttackSpawn spawn;
 
     BattleStage*  temp_ip;
     BattleStage*  temp_ip_2;
@@ -274,10 +274,7 @@ s32 func_ov018_020f1be4(TaskPool* pool, Task* task, void* args) {
     func_ov018_020f186c();
     boss->camera = &gBattle->stages[1];
     gBattle->stages[1].flags |= 1;
-    if ((args != NULL) && (*(u16*)args != 0)) {
-        func_ov018_020f1d68(pool, task);
-        func_ov018_020f1910((void*)boss, func_ov018_020f19a0);
-    } else {
+    if ((args == NULL) || (*(u16*)args == 0)) {
         func_ov018_020f1b94(&params, 3);
         func_ov018_020f1118(&boss->layer, &params);
         *(s16*)&data_ov018_020ff644 = 0;
@@ -290,10 +287,13 @@ s32 func_ov018_020f1be4(TaskPool* pool, Task* task, void* args) {
         temp_ip_2                   = boss->camera;
         temp_ip_2->focusZ           = (s32)(temp_ip_2->targetZ);
         spawn.position.x            = 0x40000;
-        EasyTask_CreateTask(&gBattle->mainPool, &data_ov018_020ff2cc, NULL, 0, NULL, &spawn);
+        EasyTask_CreateTask(&gBattle->subPool, &data_ov018_020ff2cc, NULL, 0, NULL, &spawn);
         spawn.position.x = 0xC0000;
-        EasyTask_CreateTask(&gBattle->mainPool, &data_ov018_020ff2cc, NULL, 0, NULL, &spawn);
+        EasyTask_CreateTask(&gBattle->subPool, &data_ov018_020ff2cc, NULL, 0, NULL, &spawn);
         func_ov018_020f1910((void*)boss, func_ov018_020f1924);
+    } else {
+        func_ov018_020f1d68(pool, task, args);
+        func_ov018_020f1910((void*)boss, func_ov018_020f19a0);
     }
     temp_r2 = boss->camera;
     func_ov018_020f1860(&boss->layer, temp_r2->viewX - 0x80000, temp_r2->viewY - 0x60000);
@@ -301,7 +301,7 @@ s32 func_ov018_020f1be4(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-s32 func_ov018_020f1d68(TaskPool* pool, Task* task) {
+s32 func_ov018_020f1d68(TaskPool* pool, Task* task, void* args) {
     BgLayerParams params;
 
     BtlFldBoss00* boss;
@@ -328,7 +328,7 @@ s32 func_ov018_020f1db0(TaskPool* pool, Task* task, void* args) {
     }
     if (data_ov018_020ff646 & 8) {
         func_ov018_020f16e0(&boss->layer);
-        func_ov018_020f1d68(pool, task);
+        func_ov018_020f1d68(pool, task, args);
     }
     func_ov018_020f1a90(boss->camera);
     temp_r2 = boss->camera;

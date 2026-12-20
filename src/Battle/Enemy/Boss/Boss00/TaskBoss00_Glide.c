@@ -6,15 +6,13 @@ const BattleSpriteAnim data_ov018_020ff1a4[1] = {
 
 const TaskHandle data_ov018_020ff1ac = {data_ov018_020ff554, func_ov018_020fc330, 0x94};
 
-const TaskStages data_ov018_020ff1b8 = {
-    func_ov018_020fc11c,
-    func_ov018_020fc1c0,
-    func_ov018_020fc2ac,
-    func_ov018_020fc31c,
+const Boss00GlideTaskStages data_ov018_020ff1b8 = {
+    {
+     func_ov018_020fc11c, func_ov018_020fc1c0,
+     func_ov018_020fc2ac, func_ov018_020fc31c,
+     },
+    {0x6000},
 };
-
-// Unreferenced retail words after the four task-stage callbacks.
-const u32 data_ov018_020ff1c8[1] = {0x6000};
 
 char data_ov018_020ff554[20] = "TaskBoss00_Glide";
 
@@ -24,12 +22,9 @@ s32 func_ov018_020fc11c(TaskPool* pool, Task* task, void* args) {
 
     boss = task->data;
     MI_CpuSet((void*)boss, 0U, 0x94U);
-    boss->unk_60 = *(BattleEnemyActor**)args;
-    temp_r5      = *(BattleEnemyActor**)args;
-    boss->unk_64 = *(u16*)&temp_r5->actor.baseArgs.power;
-    boss->unk_66 = *(u16*)&temp_r5->actor.baseArgs.comboFrames;
-    boss->unk_68 = *(u16*)&temp_r5->actor.baseArgs.powerPercent;
-    boss->unk_6A = *(u16*)&temp_r5->actor.baseArgs.effectPercent;
+    boss->unk_60                      = *(BattleEnemyActor**)args;
+    temp_r5                           = *(BattleEnemyActor**)args;
+    *(BattleAttackArgs*)&boss->unk_64 = temp_r5->actor.baseArgs;
     BtlEnmMgr_LoadSprite(0, (void*)boss, &data_ov018_020fee00, (const u8*)data_ov018_020ff1a4, 0U, 4U, 0U, 2, 2U, 4);
     BtlSprite_SetFlip((void*)&boss->sprite, boss->unk_60->sprite.flags & 1);
     return 1;
@@ -69,6 +64,7 @@ s32 func_ov018_020fc1c0(TaskPool* pool, Task* task, void* args) {
 s32 func_ov018_020fc2ac(TaskPool* pool, Task* task, void* args) {
     s32          temp_r4;
     s32          temp_r4_2;
+    s32          temp_r5;
     Boss00Glide* boss;
 
     boss = task->data;
@@ -76,8 +72,9 @@ s32 func_ov018_020fc2ac(TaskPool* pool, Task* task, void* args) {
         return 1;
     }
     temp_r4   = BtlStage_ToScreenX(0, boss->unk_74);
+    temp_r5   = BtlStage_ToScreenY(0, boss->unk_78, boss->unk_7C);
     temp_r4_2 = 0x7FFFFFFF - boss->unk_78;
-    BtlSprite_SetPosition((void*)&boss->sprite, temp_r4, BtlStage_ToScreenY(0, boss->unk_78, boss->unk_7C));
+    BtlSprite_SetPosition((void*)&boss->sprite, temp_r4, temp_r5);
     BtlSprite_SetSortKey((void*)&boss->sprite, temp_r4_2);
     BtlSprite_Render((void*)&boss->sprite);
     return 1;
@@ -89,7 +86,7 @@ s32 func_ov018_020fc31c(TaskPool* pool, Task* task, void* args) {
 }
 
 s32 func_ov018_020fc330(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov018_020ff1b8;
+    TaskStages stages = data_ov018_020ff1b8.stages;
     return stages.iter[arg3](pool, task, arg2);
 }
 

@@ -1,14 +1,17 @@
 #include "Battle/Enemy/Boss/Boss00.h"
 
-const TaskStages data_ov018_020ff2d8 = {
-    func_ov018_020fdbf8,
-    func_ov018_020fdc38,
-    func_ov018_020fde50,
-    func_ov018_020fde58,
+// Unreferenced retail words after the four task-stage callbacks.
+const Boss00LightTaskStages data_ov018_020ff2d8 = {
+    {
+     func_ov018_020fdbf8, func_ov018_020fdc38,
+     func_ov018_020fde50, func_ov018_020fde58,
+     },
+    {0x11, 0x8D},
 };
 
-// Unreferenced retail words after the four task-stage callbacks.
-const u32 data_ov018_020ff2e8[2] = {0x11, 0x8D};
+const TaskHandle data_ov018_020ff2cc = {data_ov018_020ff5c8, func_ov018_020fde70, 0x14};
+
+char data_ov018_020ff5c8[20] = "Task_Boss00Light_RG";
 
 s32 func_ov018_020fdbf8(TaskPool* pool, Task* task, void* arg2) {
     Boss00LightRG* boss;
@@ -83,6 +86,6 @@ s32 func_ov018_020fde58(TaskPool* pool, Task* task, void* args) {
 }
 
 s32 func_ov018_020fde70(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov018_020ff2d8;
+    TaskStages stages = data_ov018_020ff2d8.stages;
     return stages.iter[arg3](pool, task, arg2);
 }
