@@ -96,10 +96,12 @@ static void func_ov017_02125840(BtlBoss02_00_RG* rg) {
         BtlSprite_Update(&rg->unk_1D8);
 
         s32 var_r1 = gBattle->partner->position.z - rg->unk_244;
+        s32 var_f2i;
         if (var_r1 < 0) {
             var_r1 = -var_r1;
         }
-        if (rg->unk_248 == 1 && F2I(var_r1) <= 0x10 &&
+        var_f2i = F2I(var_r1);
+        if (rg->unk_248 == 1 && var_f2i <= 0x10 &&
             BtlHit_AttackCharacter(BtlHit_GetAttackInfo(240), &rg->attackArgs, rg->unk_23C) != BTL_HIT_RESULT_MISSED)
         {
             func_ov017_02130178(1, 1256, 1388, rg->base.actor.position.x);

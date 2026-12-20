@@ -181,7 +181,7 @@ static s32  func_ov017_0213eeb8();
 static s32  func_ov017_0213ef4c();
 static void func_ov017_0213f0bc(s32);
 static void func_ov017_0213f15c(s32);
-static void func_ov017_0213f20c(u8);
+static void func_ov017_0213f20c(s32);
 static s32  func_ov017_0213f5fc(s32);
 static void func_ov017_02140b9c(void*, s16);
 static s32  func_ov017_02140c40(void*, s32, s32, s32, s16);
@@ -415,20 +415,19 @@ static s32 func_ov017_021302b8(s32 arg0) {
 }
 
 static void func_ov017_021302f0(void* arg0) {
-    SubroutineArgs subroutine_arg0;
-    s32            spC;
-    s32            sp8;
-    s32            temp_r4;
-    s32            temp_r5;
-    s32            var_r8;
-    u16            temp_r3;
-    u16            var_r2;
-    u32            temp_r0;
-    u32            temp_r1;
-    u32            temp_r1_2;
+    s32 sp8[2];
+    s32 sp0[2];
+    s32 temp_r4;
+    s32 temp_r5;
+    s32 var_r8;
+    u16 temp_r3;
+    u16 var_r2;
+    s32 temp_r0;
 
-    sp8     = data_ov017_02142040.unk20;
-    spC     = data_ov017_02142040.unk24;
+    sp8[0]  = data_ov017_02142040.unk20;
+    sp8[1]  = data_ov017_02142040.unk24;
+    sp0[0]  = data_ov017_02142040.unk28;
+    sp0[1]  = data_ov017_02142040.unk2C;
     temp_r4 = func_ov003_020cb744(1);
     temp_r5 = func_ov003_020cb7a4(1);
     if ((s32)(((Boss03*)arg0)->unk28 - (temp_r4 >> 1)) >= 0) {
@@ -442,12 +441,10 @@ static void func_ov017_021302f0(void* arg0) {
         var_r8 = 0;
     }
     temp_r0                = ((u32)(var_r8 << 0x10) >> 0xF) + var_r2 + RNG_Next(3) + 1;
-    temp_r1                = temp_r0 >> 0x1F;
-    temp_r3                = temp_r1 + ROTATE_RIGHT((temp_r0 << 0x1E) - temp_r1, 0x1E);
-    temp_r1_2              = temp_r3 >> 0x1F;
-    ((Boss03*)arg0)->unk28 = (s32)((&sp8)[temp_r1_2 + ROTATE_RIGHT((temp_r3 << 0x1F) - temp_r1_2, 0x1F)] + (temp_r4 >> 1));
+    temp_r3                = (u16)(temp_r0 % 4);
+    ((Boss03*)arg0)->unk28 = (s32)(sp8[temp_r3 % 2] + (temp_r4 >> 1));
     ((Boss03*)arg0)->unk2C = (s32)(temp_r5 >> 1);
-    ((Boss03*)arg0)->unk30 = (s32)(&subroutine_arg0)[temp_r3 >> 1].unk0;
+    ((Boss03*)arg0)->unk30 = sp0[(u32)temp_r3 >> 1];
 }
 
 static void func_ov017_021303d4(void* arg0) {
@@ -467,71 +464,68 @@ static void* func_ov017_02130408(s32 arg0) {
 }
 
 static void func_ov017_02130444(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4, void* arg5) {
-    s16 sp20;
-    s32 sp18;
-    s32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 temp_r7;
-    s32 var_r11;
-    s32 var_r11_2;
-    s32 var_r4;
-    s32 var_r4_2;
-    s32 var_r5;
-    s32 var_r5_2;
-
-    s32 var_r6 = (arg5 != NULL) ? ((Boss03*)arg5)->unk30 : -0x80000;
+    typedef struct {
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;
+        union {
+            s32 unkC;
+            s16 unkC_16;
+        };
+    } LocalArgs;
+    LocalArgs sp14;
+    s32       sp10;
+    s32       spC;
+    s32       temp_r7;
+    s32       var_r11;
+    s32       var_r4;
+    s32       var_r5;
+    s32       var_r6 = (arg5 != NULL) ? ((Boss03*)arg5)->unk30 : -0x80000;
 
     if (arg2 != 0) {
         var_r11 = 0;
         var_r4  = 0;
         var_r5  = 0;
         if (arg0 != NULL) {
-            ((SubroutineArgs*)&sp14)->unk0 = ((Boss03*)arg0)->unk0;
-            ((SubroutineArgs*)&sp14)->unk4 = (s32)((Boss03*)arg0)->unk4;
-            ((SubroutineArgs*)&sp14)->unk8 = (s32)((Boss03*)arg0)->unk8;
-            ((SubroutineArgs*)&sp14)->unkC = (s32)((Boss03*)arg0)->unkC;
+            sp14 = *(LocalArgs*)arg0;
         } else if ((arg4 == 0) && (arg5 != NULL)) {
-            sp14    = ((Boss03*)arg5)->unk28;
-            sp18    = ((Boss03*)arg5)->unk2C;
-            var_r11 = ((Boss03*)arg5)->unk40;
-            var_r4  = ((Boss03*)arg5)->unk44;
-            var_r5  = ((Boss03*)arg5)->unk38;
+            sp14.unk0 = ((Boss03*)arg5)->unk28;
+            sp14.unk4 = ((Boss03*)arg5)->unk2C;
+            var_r11   = ((Boss03*)arg5)->unk40;
+            var_r4    = ((Boss03*)arg5)->unk44;
+            var_r5    = ((Boss03*)arg5)->unk38_32;
         } else {
-            sp14 = RNG_Next((func_ov003_020cb744(0) >> 0xC) + 1) << 0xC;
-            sp18 = RNG_Next((func_ov003_020cb7a4(0) >> 0xC) + 1) << 0xC;
+            sp14.unk0 = RNG_Next((func_ov003_020cb744(0) >> 0xC) + 1) << 0xC;
+            sp14.unk4 = RNG_Next((func_ov003_020cb7a4(0) >> 0xC) + 1) << 0xC;
         }
-        sp20 = 0;
-        sp10 = BtlBoss03_AppearBlackBall_CreateTask(0, sp14, sp18, var_r6, var_r11, var_r4, var_r5);
+        sp14.unkC_16 = 0;
+        sp10         = BtlBoss03_AppearBlackBall_CreateTask(0, sp14.unk0, sp14.unk4, var_r6, var_r11, var_r4, var_r5);
     }
 
     if (arg3 != 0) {
-        var_r11_2 = 0;
-        var_r4_2  = 0;
-        var_r5_2  = 0;
+        var_r11 = 0;
+        var_r4  = 0;
+        var_r5  = 0;
         if (arg1 != NULL) {
-            ((SubroutineArgs*)&sp14)->unk0 = ((Boss03*)arg1)->unk0;
-            ((SubroutineArgs*)&sp14)->unk4 = (s32)((Boss03*)arg1)->unk4;
-            ((SubroutineArgs*)&sp14)->unk8 = (s32)((Boss03*)arg1)->unk8;
-            ((SubroutineArgs*)&sp14)->unkC = (s32)((Boss03*)arg1)->unkC;
+            sp14 = *(LocalArgs*)arg1;
         } else if ((arg4 == 1) && (arg5 != NULL)) {
-            sp14      = ((Boss03*)arg5)->unk28;
-            sp18      = ((Boss03*)arg5)->unk2C;
-            var_r11_2 = ((Boss03*)arg5)->unk40;
-            var_r4_2  = ((Boss03*)arg5)->unk44;
-            var_r5_2  = ((Boss03*)arg5)->unk38;
+            sp14.unk0 = ((Boss03*)arg5)->unk28;
+            sp14.unk4 = ((Boss03*)arg5)->unk2C;
+            var_r11   = ((Boss03*)arg5)->unk40;
+            var_r4    = ((Boss03*)arg5)->unk44;
+            var_r5    = ((Boss03*)arg5)->unk38_32;
         } else {
-            temp_r7 = RNG_Next(0x41) - 0x20;
-            sp14    = func_ov003_020cb764(1) + (temp_r7 << 0xC);
-            if (RNG_Next(0x64) >= 0x32U) {
-                sp14 += 0x40000;
+            temp_r7   = RNG_Next(0x41) - 0x20;
+            sp14.unk0 = func_ov003_020cb764(1) + (temp_r7 << 0xC);
+            if (RNG_Next(0x64) < 0x32U) {
+                sp14.unk0 -= 0x40000;
             } else {
-                sp14 -= 0x40000;
+                sp14.unk0 += 0x40000;
             }
-            sp18 = RNG_Next((func_ov003_020cb7a4(1) >> 0xC) + 1) << 0xC;
+            sp14.unk4 = RNG_Next((func_ov003_020cb7a4(1) >> 0xC) + 1) << 0xC;
         }
-        sp20 = 1;
-        spC  = BtlBoss03_AppearBlackBall_CreateTask(1, sp14, sp18, var_r6, var_r11_2, var_r4_2, var_r5_2);
+        sp14.unkC_16 = 1;
+        spC          = BtlBoss03_AppearBlackBall_CreateTask(1, sp14.unk0, sp14.unk4, var_r6, var_r11, var_r4, var_r5);
     }
 
     if ((arg2 != 0) && (arg3 != 0)) {
@@ -544,7 +538,7 @@ static s32 func_ov017_02130630(s32 arg0) {
 }
 
 static s32 func_ov017_0213064c(s32 arg0, BattleEnemyActor* arg1, void* arg2) {
-    s32 temp_r0 = ((Boss03*)arg1)->unk7C;
+    s32 temp_r0 = ((Boss03*)arg1)->unk7C_32;
 
     if ((temp_r0 >= 0x2B) && (temp_r0 <= 0x2E)) {
         return 0;
@@ -555,7 +549,7 @@ static s32 func_ov017_0213064c(s32 arg0, BattleEnemyActor* arg1, void* arg2) {
 static s32 func_ov017_0213066c(s32 arg0, BattleEnemyActor* arg1, void* arg2) {
     s32 temp_r0;
 
-    temp_r0 = ((Boss03*)arg1)->unk7C;
+    temp_r0 = ((Boss03*)arg1)->unk7C_32;
     if ((temp_r0 >= 0x2B) && (temp_r0 <= 0x2E)) {
         return 0;
     }
@@ -586,9 +580,9 @@ const TaskHandle Tsk_BtlBoss03_00_RG = {"Tsk_BtlBoss03_00_RG", BtlBoss03_00_RG_R
 
 static void func_ov017_02130698(BtlBoss03_00_RG* rg, void (*arg1)(BtlBoss03_00_RG*)) {
     BtlEnmAi_ResetState(&rg->base);
-    rg->unk_1C8      = arg1;
-    rg->base.partner = 0;
-    rg->base.unk_188 = 0;
+    rg->unk_1C8 = arg1;
+    rg->unk_1C4 = 0;
+    rg->unk_1C0 = 0;
 }
 
 static void func_ov017_021306c0(BtlBoss03_00_RG* rg) {
@@ -664,6 +658,10 @@ static void func_ov017_0213082c(BtlBoss03_00_RG* rg) {
                 BtlSprite_SetAnimFromTable(&rg->base.sprite, 8, 1);
             }
             if (SpriteMgr_IsAnimationFinished(&rg->base.sprite.sprite) != FALSE) {
+                subroutine_arg0.unk0    = (s32)rg;
+                subroutine_arg0.unkC_16 = 1;
+                subroutine_arg0.unk4    = 0;
+                subroutine_arg0.unk8    = 0;
                 BtlBoss03_SeqEntry_CreateTask(&subroutine_arg0);
                 ((Boss03*)temp_r4)->unkC = 1;
                 ((Boss03*)temp_r4)->unk8 = 1;
@@ -810,6 +808,7 @@ static s32 BtlBoss03_00_UG_Init(TaskPool* pool, Task* task, void* args) {
     BtlCollision_SetDisabled(&ug->base.collider, 1);
     BtlSprite_Release(&ug->base.sprite);
     ug->unk_1CC = 1;
+    return 1;
 }
 
 static s32 BtlBoss03_00_UG_Update(TaskPool* pool, Task* task, void* args) {
@@ -834,16 +833,16 @@ static s32 BtlBoss03_00_UG_Update(TaskPool* pool, Task* task, void* args) {
         ((Boss03*)temp_r4)->unk54  = (s32)(((Boss03*)temp_r4)->unk54 | 4);
     }
     temp_r0 = (s32)func_ov017_02130630(0);
-    temp_r1 = ((Boss03*)temp_r4)->unk1D0;
+    temp_r1 = ((Boss03*)temp_r4)->unk1D0_32;
     if (temp_r0 < temp_r1) {
-        ((Boss03*)temp_r4)->unk1D4 = (s16)(((Boss03*)temp_r4)->unk1D4 + (temp_r1 - temp_r0));
-        ((Boss03*)temp_r5)->unk2   = (s16)(((Boss03*)temp_r5)->unk2 + (((Boss03*)temp_r4)->unk1D0 - temp_r0));
-        if ((s32)((Boss03*)temp_r4)->unk1D4 >= 4) {
+        ((Boss03*)temp_r5)->unk0_16  = (s16)(((Boss03*)temp_r5)->unk0_16 + (temp_r1 - temp_r0));
+        ((Boss03*)temp_r5)->unk2_s16 = (s16)(((Boss03*)temp_r5)->unk2_s16 + (((Boss03*)temp_r4)->unk1D0_32 - temp_r0));
+        if ((s32)((Boss03*)temp_r5)->unk0_16 >= 4) {
             ((Boss03*)temp_r5)->unk4 = 1;
         }
     }
-    ((Boss03*)temp_r4)->unk1D0 = temp_r0;
-    temp_r1_2                  = ((Boss03*)temp_r4)->unk1C8;
+    ((Boss03*)temp_r4)->unk1D0_32 = temp_r0;
+    temp_r1_2                     = ((Boss03*)temp_r4)->unk1C8;
     if (temp_r1_2 != NULL) {
         temp_r1_2(temp_r4);
     }
@@ -1171,12 +1170,16 @@ static void func_ov017_02131458(BtlBoss03_01_RG* rg) {
 
         case 1: {
             if (rg->unk_1C0 == 0) {
-                rg->base.spriteIndex = (rg->base.spriteIndex == 1) ? 2 : 1;
-                void* temp           = BtlEnmMgr_GetSpriteDesc(&rg->base);
+                if (rg->base.spriteIndex == 1) {
+                    rg->base.spriteIndex = 2;
+                } else {
+                    rg->base.spriteIndex = 1;
+                }
+                void* temp = BtlEnmMgr_GetSpriteDesc(&rg->base);
                 BtlSprite_SetPaletteSource(&rg->base.sprite, ((Boss03*)temp)->unkA);
                 ((Boss03*)rg)->unkD4  = (s32)((Boss03*)rg)->unkC0;
                 void* temp_r0         = BtlEnmMgr_GetParams(&rg->base);
-                ((Boss03*)rg)->unk192 = (s16)((Boss03*)temp_r0)->unk10;
+                ((Boss03*)rg)->unk192 = (s16)((Boss03*)temp_r0)->unk10_16;
                 ((Boss03*)rg)->unk194 = (s16)((Boss03*)temp_r0)->unk12;
                 BtlBoss03_01_RG_PlaySE_BtlFb(rg, 1);
             }
@@ -1265,27 +1268,14 @@ static void func_ov017_021316f0(BtlBoss03_01_RG* rg) {
 }
 
 static void func_ov017_021318a8(BtlBoss03_01_RG* rg) {
-    u16   sp92;
-    s16   sp8E;
-    s32   sp88;
-    s32   sp80;
-    s32   sp74;
-    s16   sp66;
-    s16   sp62;
-    s32   sp5C;
-    s32   sp54;
-    s32   sp48;
-    s16   sp3A;
-    s16   sp36;
-    s32   sp30;
-    s32   sp28;
-    s32   sp1C;
-    void* var_r6;
-    s16   temp_r1_4;
-    s32   var_r4;
-    s32   var_r4_2;
-    s32   var_r5;
-    u16   temp_r1_3;
+    BattleEnemyShotSource shot1;
+    BattleEnemyShotSource shot2;
+    BattleEnemyShotSource shot3;
+    void*                 var_r6;
+    s16                   temp_r1_4;
+    s32                   var_r4_2;
+    u16                   var_r5;
+    u16                   temp_r1_3;
 
     switch (rg->unk_1C4) {
         case 0: {
@@ -1313,39 +1303,41 @@ static void func_ov017_021318a8(BtlBoss03_01_RG* rg) {
             }
             if ((rg->base.sprite.sprite.cellIndex == 4) && (rg->base.sprite.sprite.frameTimer == 1)) {
                 temp_r1_3 = rg->base.spriteIndex;
-                var_r4_2  = 0x30000;
                 if (temp_r1_3 == 0) {
                     var_r6 = &data_ov017_021425d8;
                 } else {
                     var_r6 = &data_ov017_021425e8;
                 }
                 if (((Boss03*)rg)->unk24 == 0) {
-                    var_r5   = 0x8000;
                     var_r4_2 = -0x30000;
+                    var_r5   = 0x8000;
                 } else {
-                    var_r5 = 0;
+                    var_r4_2 = 0x30000;
+                    var_r5   = 0;
                 }
                 if (temp_r1_3 == 0) {
-                    ((s32(*)())func_ov003_020cc834)(&sp74, rg, var_r6, 0, 0);
-                    sp80 += var_r4_2;
-                    sp88 -= 0x28000;
-                    sp8E = 0x20;
-                    sp92 = ((Boss03*)var_r6)->unk8;
-                    func_ov003_020d1dc0((BattleEnemyShotSource*)&sp74, 0x4000, var_r5, 0x1000, 5);
+                    func_ov003_020cc834(&shot1, (BattleNoiseActor*)rg, var_r6, 0xF8);
+                    shot1.core.flags = 0;
+                    shot1.core.flags |= 0x20;
+                    shot1.core.position.x += var_r4_2;
+                    shot1.core.position.z -= 0x28000;
+                    shot1.animation = ((Boss03*)var_r6)->unk8_u16;
+                    func_ov003_020d1dc0(&shot1, 0x4000, var_r5, 0x1000, 5);
                     BtlSe_PlayPanned(SEIDX_SE_B005_FIRING_SHOT, BtlStage_ToScreenX(1, rg->base.actor.position.x));
                 } else {
-                    ((s32(*)())func_ov003_020cc834)(&sp48, rg, var_r6, 0, 0);
-                    ((s32(*)())func_ov003_020cc834)(&sp1C, rg, var_r6, 0xF8, 0);
-                    sp54 += var_r4_2;
-                    sp62 = 0x20;
-                    sp36 = 0x20;
-                    sp5C -= 0x28000;
-                    sp28 += var_r4_2;
-                    sp30 -= 0x28000;
-                    sp66 = ((Boss03*)var_r6)->unk8 - 0x16;
-                    sp3A = ((Boss03*)var_r6)->unk8 - 0x16;
-                    func_ov003_020d0518((BattleEnemyShotSource*)&sp48, 0x4000, var_r5, 0x1000, 4,
-                                        (BattleEnemyShotSource*)&sp1C, 0x3000, var_r5, 0x1000, 3, 0x1E);
+                    func_ov003_020cc834(&shot2, (BattleNoiseActor*)rg, var_r6, 0xF8);
+                    func_ov003_020cc834(&shot3, (BattleNoiseActor*)rg, var_r6, 0xF8);
+                    shot2.core.flags = 0;
+                    shot2.core.flags |= 0x20;
+                    shot3.core.flags = 0;
+                    shot3.core.flags |= 0x20;
+                    shot2.core.position.x += var_r4_2;
+                    shot2.core.position.z -= 0x28000;
+                    shot3.core.position.x += var_r4_2;
+                    shot3.core.position.z -= 0x28000;
+                    shot2.animation = ((Boss03*)var_r6)->unk8_u16 - 0x16;
+                    shot3.animation = ((Boss03*)var_r6)->unk8_u16 - 0x16;
+                    func_ov003_020d0518(&shot2, 0x4000, var_r5, 0x1000, 4, &shot3, 0x3000, var_r5, 0x1000, 3, 0x1E);
                     BtlSe_PlayPanned(SEIDX_SE_B005_FIRING_RAPID_SLOW, BtlStage_ToScreenX(1, rg->base.actor.position.x));
                     ((Boss03*)rg)->unk1E8 = 0x1E;
                 }
@@ -1399,15 +1391,11 @@ static void func_ov017_021318a8(BtlBoss03_01_RG* rg) {
 }
 
 static void func_ov017_02131cd0(BtlBoss03_01_RG* rg) {
-    u16   sp26;
-    s16   sp22;
-    s32   sp1C;
-    s32   sp14;
-    s32   sp8;
-    void* var_r5_2;
-    s32   var_r9;
-    u16   temp_r0;
-    u16   var_r10;
+    BattleEnemyShotSource shot;
+    void*                 var_r5_2;
+    s32                   var_r9;
+    u16                   temp_r0;
+    u32                   var_r10;
 
     switch (rg->unk_1C4) {
         case 0: {
@@ -1434,7 +1422,7 @@ static void func_ov017_02131cd0(BtlBoss03_01_RG* rg) {
                 }
             }
             if ((rg->base.sprite.sprite.cellIndex == 4) && (rg->base.sprite.sprite.frameTimer == 1)) {
-                s32 var_r6 = 0x30000;
+                s32 var_r6;
                 if (rg->base.spriteIndex == 0) {
                     var_r5_2 = &data_ov017_021425d8;
                 } else {
@@ -1442,21 +1430,23 @@ static void func_ov017_02131cd0(BtlBoss03_01_RG* rg) {
                 }
                 if (rg->base.actor.isFlipped == FALSE) {
                     var_r6 = -0x30000;
-                }
-                ((s32(*)())func_ov003_020cc834)(&sp8, rg, var_r5_2, 0xF8, 0);
-                var_r9 = 0;
-                sp22   = 0x20;
-                sp14 += var_r6;
-                sp1C -= 0x28000;
-                var_r10 = 0;
-                temp_r0 = ((Boss03*)var_r5_2)->unk8;
-                if (rg->base.spriteIndex == 0) {
-                    sp26 = temp_r0;
                 } else {
-                    sp26 = temp_r0 - 0x16;
+                    var_r6 = 0x30000;
                 }
+                func_ov003_020cc834(&shot, (BattleNoiseActor*)rg, var_r5_2, 0xF8);
+                shot.core.flags = 0;
+                shot.core.flags |= 0x20;
+                shot.core.position.x += var_r6;
+                shot.core.position.z -= 0x28000;
+                if (rg->base.spriteIndex == 0) {
+                    shot.animation = ((Boss03*)var_r5_2)->unk8_u16;
+                } else {
+                    shot.animation = ((Boss03*)var_r5_2)->unk8_u16 - 0x16;
+                }
+                var_r9  = 0;
+                var_r10 = 0;
                 do {
-                    func_ov003_020d23e8((BattleEnemyShotSource*)&sp8, var_r10, 0x2000, 0x800, 0x400, 0x800);
+                    func_ov003_020d23e8(&shot, var_r10, 0x2000, 0x800, 0x400, 0x800);
                     var_r9 += 1;
                     var_r10 += 0x2000;
                 } while (var_r9 < 8);
@@ -1473,9 +1463,9 @@ static void func_ov017_02131cd0(BtlBoss03_01_RG* rg) {
         case 2: {
             if (rg->unk_1C0 == 0) {
                 if (rg->base.spriteIndex == 0) {
-                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 2, 1);
+                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 2, 0);
                 } else {
-                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 17, 1);
+                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 17, 0);
                 }
             }
             if (rg->unk_1C0 < 60) {
@@ -1502,9 +1492,14 @@ static void func_ov017_02131cd0(BtlBoss03_01_RG* rg) {
 }
 
 static void func_ov017_02131fcc(BtlBoss03_01_RG* rg) {
-    SubroutineArgs subroutine_arg0;
-    BattleSprite*  sprite  = &rg->base.sprite;
-    RGBlob*        temp_r4 = rg->base.unk_188;
+    struct {
+        void* unk_00;
+        void* unk_04;
+        void* unk_08;
+        u16   unk_0C;
+    } subroutine_arg0;
+    BattleSprite* sprite  = &rg->base.sprite;
+    RGBlob*       temp_r4 = rg->base.unk_188;
 
     switch (rg->unk_1C4) {
         case 0: {
@@ -1544,9 +1539,9 @@ static void func_ov017_02131fcc(BtlBoss03_01_RG* rg) {
         case 2: {
             if (rg->unk_1C0 == 0) {
                 if (rg->base.spriteIndex == 0) {
-                    BtlSprite_SetAnimFromTable(sprite, 1, 1);
+                    BtlSprite_SetAnimFromTable(sprite, 1, 0);
                 } else {
-                    BtlSprite_SetAnimFromTable(sprite, 27, 1);
+                    BtlSprite_SetAnimFromTable(sprite, 27, 0);
                 }
             }
             if (rg->unk_1E0 == 0) {
@@ -1605,6 +1600,10 @@ static void func_ov017_02131fcc(BtlBoss03_01_RG* rg) {
                 Boss03_BeginFadeOut(0);
                 BtlSe_Play(SEIDX_SE_B005_NINGEN_LION_HENSHIN02);
 
+                subroutine_arg0.unk_00 = rg;
+                subroutine_arg0.unk_0C = 2;
+                subroutine_arg0.unk_08 = NULL;
+                subroutine_arg0.unk_04 = NULL;
                 BtlBoss03_SeqEntry_CreateTask(&subroutine_arg0);
                 temp_r4->unk_20 = 1;
                 temp_r4->unk_10 = 1;
@@ -1616,11 +1615,6 @@ static void func_ov017_02131fcc(BtlBoss03_01_RG* rg) {
 }
 
 static void func_ov017_02132378(BtlBoss03_01_RG* rg) {
-    s16   sp10;
-    s32   spC;
-    s32   sp8;
-    void* sp4;
-
     RGBlob* temp_r4 = rg->base.unk_188;
 
     switch (rg->unk_1C4) {
@@ -1696,9 +1690,9 @@ static void func_ov017_02132378(BtlBoss03_01_RG* rg) {
         case 4: {
             if (rg->unk_1C0 == 0) {
                 if (rg->base.spriteIndex == 0) {
-                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 1, 1);
+                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 1, 0);
                 } else {
-                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 27, 1);
+                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 27, 0);
                 }
                 rg->unk_1C2 = 30;
             }
@@ -1729,9 +1723,9 @@ static void func_ov017_02132378(BtlBoss03_01_RG* rg) {
         case 6: {
             if (rg->unk_1C0 == 0) {
                 if (rg->base.spriteIndex == 0) {
-                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 3, 1);
+                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 3, 0);
                 } else {
-                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 29, 1);
+                    BtlSprite_SetAnimFromTable(&rg->base.sprite, 29, 0);
                 }
                 BtlSe_PlayPanned(SEIDX_SE_B005_NINGEN_LION_HENSHIN, BtlStage_ToScreenX(1, rg->base.actor.position.x));
                 rg->unk_1C2 = 30;
@@ -1761,18 +1755,23 @@ static void func_ov017_02132378(BtlBoss03_01_RG* rg) {
                     if (task != NULL) {
                         task->markedForDel = TRUE;
                     }
-                    void* temp_r0_11              = rg + (i * 4);
-                    ((Boss03*)temp_r0_11)->unk1EC = -1;
+                    ((s32*)((u8*)rg + 0x1EC))[i] = -1;
                 }
 
                 func_ov017_0213f15c(1);
                 Boss03_BeginFadeOut(0);
                 BtlSe_Play(SEIDX_SE_B005_NINGEN_LION_HENSHIN02);
-                sp4  = rg;
-                sp10 = 3;
-                spC  = 0;
-                sp8  = 0;
-                BtlBoss03_SeqEntry_CreateTask(&sp4);
+                struct {
+                    void* unk_00;
+                    void* unk_04;
+                    void* unk_08;
+                    u16   unk_0C;
+                } args;
+                args.unk_00 = rg;
+                args.unk_0C = 3;
+                args.unk_08 = NULL;
+                args.unk_04 = NULL;
+                BtlBoss03_SeqEntry_CreateTask(&args);
                 rg->base.flags18C |= 1;
                 rg->base.actor.flags |= ACTOR_FLAG_INTANGIBLE;
                 BtlCollision_SetDisabled(&rg->base.collider, 1);
@@ -1992,11 +1991,11 @@ static s32 BtlBoss03_01_RG_RunTask(TaskPool* pool, Task* task, void* args, s32 s
 static s32 BtlBoss03_01_RG_Init(BtlBoss03_01_RG* rg, void* arg1) {
     MI_CpuSet(rg, 0, sizeof(BtlBoss03_01_RG));
 
-    u16 temp_r0 = ((Boss03*)arg1)->unk4;
+    u16 temp_r0 = ((Boss03*)arg1)->unk4_16;
     if (temp_r0 == 1) {
-        ((Boss03*)arg1)->unk4 = 2;
+        ((Boss03*)arg1)->unk4_16 = 2;
     } else if (temp_r0 == 2) {
-        ((Boss03*)arg1)->unk4 = 1;
+        ((Boss03*)arg1)->unk4_16 = 1;
     }
 
     BtlEnmMgr_InitActor(&rg->base, arg1);
@@ -2172,15 +2171,15 @@ const TaskHandle Tsk_BtlBoss03_01_UG = {"Tsk_BtlBoss03_01_UG", BtlBoss03_01_UG_R
 
 static void func_ov017_02133524(void* arg0, void (*arg1)(void*)) {
     BtlEnmAi_ResetState(arg0);
-    ((Boss03*)arg0)->unk1C8 = arg1;
-    ((Boss03*)arg0)->unk1C4 = 0;
-    ((Boss03*)arg0)->unk1C0 = 0;
+    ((Boss03*)arg0)->unk1C8    = arg1;
+    ((Boss03*)arg0)->unk1C4_16 = 0;
+    ((Boss03*)arg0)->unk1C0    = 0;
 }
 
 static void func_ov017_0213354c(void* arg0) {
     u32 temp_r0;
 
-    if (((Boss03*)arg0)->unk80 != 0) {
+    if (((Boss03*)arg0)->unk80_16 != 0) {
         func_ov017_02133524(arg0, func_ov017_02133d9c);
         ((Boss03*)arg0)->unk220 = 0;
         return;
@@ -2215,7 +2214,7 @@ static void func_ov017_02133624(void* arg0) {
     temp_r1 = ((Boss03*)arg0)->unk1C0;
     if (temp_r1 == 0) {
         ((Boss03*)arg0)->unk1C0 = (s16)(temp_r1 + 1);
-        if (((Boss03*)arg0)->unk80 == 0) {
+        if (((Boss03*)arg0)->unk80_16 == 0) {
             gBattle->goal = BATTLE_GOAL_SCRIPTED;
         }
     }
@@ -2237,7 +2236,7 @@ static void func_ov017_0213368c(void* arg0) {
     }
     if (((Boss03*)temp_r4)->unk4 != 0) {
         ((Boss03*)temp_r4)->unk4 = 0;
-        func_ov017_02135edc(arg0, 1, ((Boss03*)temp_r4)->unk14);
+        func_ov017_02135edc(arg0, 1, ((Boss03*)temp_r4)->unk14_16);
         func_ov017_02133524(arg0, func_ov017_02133718);
     }
     if (((Boss03*)temp_r4)->unk10 == 0) {
@@ -2270,7 +2269,7 @@ static void func_ov017_021337e4(void* arg0) {
     temp_r4 = ((Boss03*)arg0)->unk188;
     if (((Boss03*)arg0)->unk1C0 == 0) {
         ((Boss03*)arg0)->unk224 = (u16)(((Boss03*)arg0)->unk224 | 2);
-        if (((Boss03*)arg0)->unk80 == 0) {
+        if (((Boss03*)arg0)->unk80_16 == 0) {
             BtlSprite_Release(arg0 + 0x84);
             func_ov017_02140a8c(0, arg0 + 0x84, 0, 0);
             BtlSprite_SetAnimFromTable(arg0 + 0x84, 0U, 0U);
@@ -2282,20 +2281,20 @@ static void func_ov017_021337e4(void* arg0) {
             ((Boss03*)temp_r4)->unk18 = 1;
         }
     }
-    if ((((Boss03*)arg0)->unk80 == 0) && (func_ov017_0213ef4c() > 0)) {
+    if ((((Boss03*)arg0)->unk80_16 == 0) && (func_ov017_0213ef4c() > 0)) {
         ((Boss03*)temp_r4)->unk18 = 0;
         func_ov017_02133524(arg0, func_ov017_02134190);
         return;
     }
     BtlEnmAi_FacePlayer(arg0);
-    if (((Boss03*)arg0)->unk80 == 0) {
+    if (((Boss03*)arg0)->unk80_16 == 0) {
         if (func_ov003_020cb648(arg0, 0x1E) != 0) {
             ((Boss03*)temp_r4)->unk18 = 0;
             func_ov017_02133524(arg0, func_ov017_02135124);
             return;
         }
         if ((func_ov003_020cb648(arg0, 0x46) != 0) ||
-            ((s32)((Boss03*)temp_r4)->unk0 >= (s32)(((u32)((Boss03*)arg0)->unk6E >> 0x1F) + (((Boss03*)arg0)->unk6E / 10))))
+            ((s32)((Boss03*)temp_r4)->unk0_16 >= (s32)(((Boss03*)arg0)->unk6E_16 / 10)))
         {
             ((Boss03*)temp_r4)->unk18 = 0;
             func_ov017_02133524(arg0, func_ov017_02134d58);
@@ -2310,45 +2309,40 @@ static void func_ov017_021337e4(void* arg0) {
         goto block_18;
     }
 block_18:
-    temp_r0 = ((Boss03*)arg0)->unk80;
-    switch (temp_r0) { /* irregular */
-        case 1:
-            if ((((Boss03*)temp_r4)->unk24 == 0) && (((Boss03*)temp_r4)->unk1C != 0) && (func_ov017_02135eb0(arg0, 0) != 0)) {
-                ((Boss03*)temp_r4)->unk1C = 0;
-                ((Boss03*)temp_r4)->unk18 = 0;
-                ((Boss03*)temp_r4)->unk24 = 1;
-                func_ov017_02133524(arg0, func_ov017_0213400c);
-                func_ov003_020cb578(arg0, 0);
-                return;
-            }
-        default:
-        block_28:
-            if ((BtlTouch_GetTapped(ACTOR_KIND_ENEMY) == arg0) || (BtlTouch_GetDragged(ACTOR_KIND_ENEMY) == arg0) ||
-                (BtlTouch_GetSlashed(ACTOR_KIND_ENEMY) == arg0) || (BtlTouch_GetRapidTapped(ACTOR_KIND_ENEMY) == arg0))
-            {
-                ((Boss03*)arg0)->unk220 = 1;
-            }
-            if ((((Boss03*)arg0)->unk220 != 0) ||
-                (temp_r2 = ((Boss03*)arg0)->unk1C0, ((s32)temp_r2 >= (s32)((Boss03*)arg0)->unk1C2)))
-            {
-                ((Boss03*)temp_r4)->unk18 = 0;
-                if ((((Boss03*)arg0)->unk220 != 0) || (BtlEnmAi_RollAttack(arg0) == 0)) {
-                    func_ov017_0213354c(arg0);
-                    return;
-                }
-                func_ov017_021335c8(arg0);
-                return;
-            }
-            ((Boss03*)arg0)->unk1C0 = (s16)(temp_r2 + 1);
+    temp_r0 = ((Boss03*)arg0)->unk80_16;
+    if (temp_r0 == 1) {
+        if ((((Boss03*)temp_r4)->unk24 == 0) && (((Boss03*)temp_r4)->unk1C != 0) && (func_ov017_02135eb0(arg0, 0) != 0)) {
+            ((Boss03*)temp_r4)->unk1C = 0;
+            ((Boss03*)temp_r4)->unk18 = 0;
+            ((Boss03*)temp_r4)->unk24 = 1;
+            func_ov017_02133524(arg0, func_ov017_0213400c);
+            func_ov003_020cb578(arg0, 0);
             return;
-        case 2:
-            if (((Boss03*)temp_r4)->unk24 == 0) {
-                func_ov017_02133524(arg0, func_ov017_0213400c);
-                func_ov003_020cb578(arg0, 0);
-                return;
-            }
-            goto block_28;
+        }
+    } else if (temp_r0 == 2) {
+        if (((Boss03*)temp_r4)->unk24 == 0) {
+            func_ov017_02133524(arg0, func_ov017_0213400c);
+            func_ov003_020cb578(arg0, 0);
+            return;
+        }
     }
+    if ((BtlTouch_GetTapped(ACTOR_KIND_ENEMY) == arg0) || (BtlTouch_GetDragged(ACTOR_KIND_ENEMY) == arg0) ||
+        (BtlTouch_GetSlashed(ACTOR_KIND_ENEMY) == arg0) || (BtlTouch_GetRapidTapped(ACTOR_KIND_ENEMY) == arg0))
+    {
+        ((Boss03*)arg0)->unk220 = 1;
+    }
+    if ((((Boss03*)arg0)->unk220 != 0) || (temp_r2 = ((Boss03*)arg0)->unk1C0, ((s32)temp_r2 >= (s32)((Boss03*)arg0)->unk1C2)))
+    {
+        ((Boss03*)temp_r4)->unk18 = 0;
+        if ((((Boss03*)arg0)->unk220 != 0) || (BtlEnmAi_RollAttack(arg0) == 0)) {
+            func_ov017_0213354c(arg0);
+            return;
+        }
+        func_ov017_021335c8(arg0);
+        return;
+    }
+    ((Boss03*)arg0)->unk1C0 = (s16)(temp_r2 + 1);
+    return;
 }
 
 static void func_ov017_02133ad0(void* arg0) {
@@ -2361,24 +2355,24 @@ static void func_ov017_02133ad0(void* arg0) {
     s32 temp_r5;
 
     temp_r5 = func_ov003_020cb744(0);
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
     temp_r4 = func_ov003_020cb7a4(0);
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) { /* irregular */
         case 0:
             temp_r0 = ((Boss03*)arg0)->unk1C0;
             if (temp_r0 == 0) {
-                ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0 + 1);
-                ((Boss03*)arg0)->unk224 = (u16)(((Boss03*)arg0)->unk224 | 2);
-                ((Boss03*)arg0)->unk1D0 = (s32)(RNG_Next((temp_r5 >> 0xC) + 1) << 0xC);
-                ((Boss03*)arg0)->unk1D4 = (s32)(RNG_Next((temp_r4 >> 0xC) + 1) << 0xC);
-                ((Boss03*)arg0)->unk1D8 = 0;
-                ((Boss03*)arg0)->unk1C2 = func_ov017_02135dac(arg0, 0x4000);
-                if (((Boss03*)arg0)->unk80 == 0) {
+                ((Boss03*)arg0)->unk1C0    = (s16)(temp_r0 + 1);
+                ((Boss03*)arg0)->unk224    = (u16)(((Boss03*)arg0)->unk224 | 2);
+                ((Boss03*)arg0)->unk1D0_32 = (s32)(RNG_Next((temp_r5 >> 0xC) + 1) << 0xC);
+                ((Boss03*)arg0)->unk1D4_32 = (s32)(RNG_Next((temp_r4 >> 0xC) + 1) << 0xC);
+                ((Boss03*)arg0)->unk1D8    = 0;
+                ((Boss03*)arg0)->unk1C2    = func_ov017_02135dac(arg0, 0x4000);
+                if (((Boss03*)arg0)->unk80_16 == 0) {
                     BtlSprite_Release(arg0 + 0x84);
                     func_ov017_02140a8c(0, arg0 + 0x84, 1, 0);
                     temp_r2_2 = ((Boss03*)arg0)->unk24;
-                    if (((temp_r2_2 == 0) && ((s32)((Boss03*)arg0)->unk1D0 < (s32)((Boss03*)arg0)->unk28)) ||
-                        ((temp_r2_2 == 1) && ((s32)((Boss03*)arg0)->unk1D0 >= (s32)((Boss03*)arg0)->unk28)))
+                    if (((temp_r2_2 == 0) && ((s32)((Boss03*)arg0)->unk1D0_32 < (s32)((Boss03*)arg0)->unk28)) ||
+                        ((temp_r2_2 == 1) && ((s32)((Boss03*)arg0)->unk1D0_32 >= (s32)((Boss03*)arg0)->unk28)))
                     {
                         BtlSprite_SetAnimFromTable(arg0 + 0x84, 0U, 1U);
                     } else {
@@ -2386,8 +2380,8 @@ static void func_ov017_02133ad0(void* arg0) {
                     }
                 } else {
                     temp_r2_3 = ((Boss03*)arg0)->unk24;
-                    if (((temp_r2_3 == 0) && ((s32)((Boss03*)arg0)->unk1D0 < (s32)((Boss03*)arg0)->unk28)) ||
-                        ((temp_r2_3 == 1) && ((s32)((Boss03*)arg0)->unk1D0 >= (s32)((Boss03*)arg0)->unk28)))
+                    if (((temp_r2_3 == 0) && ((s32)((Boss03*)arg0)->unk1D0_32 < (s32)((Boss03*)arg0)->unk28)) ||
+                        ((temp_r2_3 == 1) && ((s32)((Boss03*)arg0)->unk1D0_32 >= (s32)((Boss03*)arg0)->unk28)))
                     {
                         BtlSprite_SetAnimFromTable(arg0 + 0x84, 1U, 1U);
                     } else {
@@ -2398,8 +2392,8 @@ static void func_ov017_02133ad0(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -2410,8 +2404,8 @@ static void func_ov017_02133ad0(void* arg0) {
             ((Boss03*)arg0)->unk2C = (s32)(((Boss03*)arg0)->unk2C + ((Boss03*)arg0)->unk1E0);
             ((Boss03*)arg0)->unk30 = (s32)(((Boss03*)arg0)->unk30 + ((Boss03*)arg0)->unk1E4);
             if (((s32)((Boss03*)arg0)->unk1C0 >= (s32)((Boss03*)arg0)->unk1C2) || (func_ov003_020cc300(arg0, 0) == 0)) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 2;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 2;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -2434,20 +2428,20 @@ static void func_ov017_02133d9c(void* arg0) {
     s32 sp8;
     s32 sp4;
     s16 temp_r1;
-    s32 temp_r4;
     s32 var_r1;
     u32 var_r0;
     u32 var_r6;
+    s32 temp_r4;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r1) { /* irregular */
         case 0:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 ((Boss03*)arg0)->unk224 = (u16)(((Boss03*)arg0)->unk224 & ~2);
             }
             if (func_ov017_02135438(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -2456,9 +2450,8 @@ static void func_ov017_02133d9c(void* arg0) {
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 temp_r4 = (RNG_Next(0x41) + 0x40) << 0xC;
                 var_r6  = func_ov003_020cc430(arg0, 0, temp_r4, 0xC00);
-                func_02047e84(0);
-                var_r0 = RNG_Next(0);
-                var_r1 = 0;
+                var_r0  = RNG_Next(((s32(*)(u32))func_02047e84)(var_r6));
+                var_r1  = 0;
             loop_10:
                 if (var_r6 & 1) {
                     if (var_r0 != 0) {
@@ -2497,8 +2490,8 @@ static void func_ov017_02133f74(void* arg0) {
     if (func_ov017_02135438(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
         ((Boss03*)arg0)->unk54 = (s32)(((Boss03*)arg0)->unk54 | 0x10);
         func_ov017_02133524(arg0, func_ov017_0213368c);
-        ((Boss03*)temp_r4)->unk14 = func_ov017_02135ecc(arg0, 1);
-        ((Boss03*)temp_r4)->unk8  = 1;
+        ((Boss03*)temp_r4)->unk14_16 = func_ov017_02135ecc(arg0, 1);
+        ((Boss03*)temp_r4)->unk8     = 1;
         BtlSprite_Release(arg0 + 0x84);
         return;
     }
@@ -2510,31 +2503,30 @@ static void func_ov017_0213400c(void* arg0) {
     u16   var_r0;
     void* temp_r0;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r1) { /* irregular */
         case 0:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 ((Boss03*)arg0)->unk224 = (u16)(((Boss03*)arg0)->unk224 & ~2);
             }
             if (func_ov017_02135438(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
             return;
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
-                if (((Boss03*)arg0)->unk80 == 1) {
-                    var_r0 = 2;
+                if (((Boss03*)arg0)->unk80_16 == 1) {
+                    ((Boss03*)arg0)->unk80_16 = 2;
                 } else {
-                    var_r0 = 1;
+                    ((Boss03*)arg0)->unk80_16 = 1;
                 }
-                ((Boss03*)arg0)->unk80 = var_r0;
                 BtlSprite_SetPaletteSource(arg0 + 0x84, ((Boss03*)BtlEnmMgr_GetSpriteDesc(arg0))->unkA);
                 ((Boss03*)arg0)->unkD4  = (s32)((Boss03*)arg0)->unkC0;
                 temp_r0                 = BtlEnmMgr_GetParams(arg0);
-                ((Boss03*)arg0)->unk192 = (s16)((Boss03*)temp_r0)->unk10;
+                ((Boss03*)arg0)->unk192 = (s16)((Boss03*)temp_r0)->unk10_16;
                 ((Boss03*)arg0)->unk194 = (s16)((Boss03*)temp_r0)->unk12;
                 BtlBoss03_01_RG_PlaySE_BtlFb(arg0, 0);
             }
@@ -2554,7 +2546,7 @@ static void func_ov017_02134190(void* arg0) {
     s16 temp_r1_2;
     s16 temp_r2;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r1) { /* irregular */
         case 0:
             temp_r1_2 = ((Boss03*)arg0)->unk1C0;
@@ -2565,8 +2557,8 @@ static void func_ov017_02134190(void* arg0) {
                 } else {
                     func_ov017_0213f20c(0);
                 }
-                if (((Boss03*)arg0)->unk80 == 0) {
-                    BtlSprite_Release(arg0);
+                if (((Boss03*)arg0)->unk80_16 == 0) {
+                    BtlSprite_Release(arg0 + 0x84);
                     func_ov017_02140a8c(0, arg0 + 0x84, 3, 0);
                     BtlSprite_SetAnimFromTable(arg0 + 0x84, 0U, 1U);
                 } else {
@@ -2577,7 +2569,7 @@ static void func_ov017_02134190(void* arg0) {
                 BtlSe_PlayPanned(seIdx, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
                 ((Boss03*)arg0)->unk224 = (u16)(((Boss03*)arg0)->unk224 & ~2);
             }
-            if ((((Boss03*)arg0)->unk9A == 4) && (((Boss03*)arg0)->unk8C == 1)) {
+            if ((((Boss03*)arg0)->unk9A == 4) && (((Boss03*)arg0)->unk8C_16 == 1)) {
                 if (func_ov017_0213ef4c() > 0) {
                     do {
                         func_ov017_02140b9c(arg0, 0);
@@ -2588,8 +2580,8 @@ static void func_ov017_02134190(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -2609,74 +2601,63 @@ static void func_ov017_02134190(void* arg0) {
 }
 
 static void func_ov017_02134378(void* arg0) {
-    u16   sp92;
-    s16   sp8E;
-    s32   sp88;
-    s32   sp80;
-    s32   sp74;
-    s16   sp66;
-    s16   sp62;
-    s32   sp5C;
-    s32   sp54;
-    s32   sp48;
-    s16   sp3A;
-    s16   sp36;
-    s32   sp30;
-    s32   sp28;
-    s32   sp1C;
-    void* var_r7;
-    s32   temp_r4;
-    s32   var_r4;
-    s32   var_r5;
-    s32   var_r6;
-    u16   temp_r1;
+    BattleEnemyShotSource shot1;
+    BattleEnemyShotSource shot2;
+    BattleEnemyShotSource shot3;
+    void*                 var_r7;
+    s32                   temp_r4;
+    s32                   var_r5;
+    u16                   var_r6;
+    u16                   temp_r1;
 
     if (((Boss03*)arg0)->unk1C0 == 0) {
-        SndMgrSeIdx seIdx = (((Boss03*)arg0)->unk80 == 0) ? SEIDX_MINAMI_BTL_ATCM04 : SEIDX_MINAMI_H_BTL_ATCS03;
+        SndMgrSeIdx seIdx = (((Boss03*)arg0)->unk80_16 == 0) ? SEIDX_MINAMI_BTL_ATCM04 : SEIDX_MINAMI_H_BTL_ATCS03;
         BtlSe_PlayPanned(seIdx, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
         ((Boss03*)arg0)->unk218 = 0x3C;
         ((Boss03*)arg0)->unk224 = (u16)(((Boss03*)arg0)->unk224 | 2);
     }
     temp_r4 = func_ov017_021355a0(arg0, arg0 + 0x218, 0, ((Boss03*)arg0)->unk1C0);
     if (((Boss03*)arg0)->unk1C0 == 0xC) {
-        temp_r1 = ((Boss03*)arg0)->unk80;
-        var_r5  = 0x30000;
+        temp_r1 = ((Boss03*)arg0)->unk80_16;
         if (temp_r1 == 0) {
             var_r7 = &data_ov017_021425d8;
         } else {
             var_r7 = &data_ov017_021425e8;
         }
         if (((Boss03*)arg0)->unk24 == 0) {
-            var_r6 = 0x8000;
             var_r5 = -0x30000;
+            var_r6 = 0x8000;
         } else {
+            var_r5 = 0x30000;
             var_r6 = 0;
         }
         if (temp_r1 == 0) {
-            ((s32(*)())func_ov003_020cc834)(&sp74, arg0, var_r7, 0);
-            sp80 += var_r5;
-            sp88 -= 0x28000;
-            sp8E = 0x20;
-            sp92 = ((Boss03*)var_r7)->unk8;
-            func_ov003_020d1dc0((BattleEnemyShotSource*)&sp74, 0x4000, var_r6, 0x1000, 5);
+            func_ov003_020cc834(&shot1, (BattleNoiseActor*)arg0, var_r7, 0xF2);
+            shot1.core.flags = 0;
+            shot1.core.flags |= 0x20;
+            shot1.core.position.x += var_r5;
+            shot1.core.position.z -= 0x28000;
+            shot1.animation = ((Boss03*)var_r7)->unk8_u16;
+            func_ov003_020d1dc0(&shot1, 0x4000, var_r6, 0x1000, 5);
             BtlSe_PlayPanned(SEIDX_SE_B005_FIRING_SHOT, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
         } else {
-            ((s32(*)())func_ov003_020cc834)(&sp48, arg0, var_r7, 0);
-            ((s32(*)())func_ov003_020cc834)(&sp1C, arg0, var_r7, 0xF2, 0);
-            sp62 = 0x20;
-            sp36 = 0x20;
-            sp54 += var_r5;
-            sp5C -= 0x28000;
-            sp28 += var_r5;
-            sp30 -= 0x28000;
-            sp66 = ((Boss03*)var_r7)->unk8 - 0x16;
-            sp3A = ((Boss03*)var_r7)->unk8 - 0x16;
+            func_ov003_020cc834(&shot2, (BattleNoiseActor*)arg0, var_r7, 0xF2);
+            func_ov003_020cc834(&shot3, (BattleNoiseActor*)arg0, var_r7, 0xF2);
+            shot2.core.flags = 0;
+            shot2.core.flags |= 0x20;
+            shot3.core.flags = 0;
+            shot3.core.flags |= 0x20;
+            shot2.core.position.x += var_r5;
+            shot2.core.position.z -= 0x28000;
+            shot3.core.position.x += var_r5;
+            shot3.core.position.z -= 0x28000;
+            shot2.animation = ((Boss03*)var_r7)->unk8_u16 - 0x16;
+            shot3.animation = ((Boss03*)var_r7)->unk8_u16 - 0x16;
             BtlSe_PlayPanned(SEIDX_SE_B005_FIRING_RAPID_SLOW, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
-            func_ov003_020d0518((BattleEnemyShotSource*)&sp48, 0x4000, var_r6, 0x1000, 4, (BattleEnemyShotSource*)&sp1C,
-                                0x3000, var_r6, 0x1000, 3, 0x1E);
+            func_ov003_020d0518(&shot2, 0x4000, var_r6, 0x1000, 4, &shot3, 0x3000, var_r6, 0x1000, 3, 0x1E);
         }
     }
-    if ((((Boss03*)arg0)->unk80 != 0) && (((Boss03*)arg0)->unk1C0 == 0x2A)) {
+    if ((((Boss03*)arg0)->unk80_16 != 0) && (((Boss03*)arg0)->unk1C0 == 0x2A)) {
         BtlSe_PlayPanned(SEIDX_SE_B005_FIRING_RAPID_SLOW, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
     }
     if (temp_r4 == 0) {
@@ -2687,34 +2668,29 @@ static void func_ov017_02134378(void* arg0) {
 }
 
 static void func_ov017_02134600(void* arg0) {
-    u16   sp26;
-    s16   sp22;
-    s32   sp1C;
-    s32   sp14;
-    s32   sp8;
-    void* var_r5_2;
-    s16   temp_r1;
-    s16   temp_r1_2;
-    s32   var_r6;
-    s32   var_r9;
-    u16   temp_r0;
-    u16   var_r10;
-    void* temp_r0_2;
-    void* temp_r0_3;
+    BattleEnemyShotSource shot;
+    void*                 var_r5_2;
+    s16                   temp_r1;
+    s16                   temp_r1_2;
+    s32                   var_r6;
+    s32                   var_r9;
+    u32                   var_r10;
+    void*                 temp_r0_2;
+    void*                 temp_r0_3;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r1) { /* irregular */
         case 0:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 SndMgrSeIdx seIdx;
-                if (((Boss03*)arg0)->unk80 == 0) {
+                if (((Boss03*)arg0)->unk80_16 == 0) {
                     seIdx = SEIDX_MINAMI_BTL_FB05;
                 } else {
                     seIdx = SEIDX_MINAMI_H_BTL_ATCS01;
                 }
                 BtlSe_PlayPanned(seIdx, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
-                if (((Boss03*)arg0)->unk80 == 0) {
-                    BtlSprite_Release(arg0);
+                if (((Boss03*)arg0)->unk80_16 == 0) {
+                    BtlSprite_Release(arg0 + 0x84);
                     func_ov017_02140a8c(0, arg0 + 0x84, 4, 0);
                     BtlSprite_SetAnimFromTable(arg0 + 0x84, 0U, 1U);
                 } else {
@@ -2722,38 +2698,39 @@ static void func_ov017_02134600(void* arg0) {
                 }
                 ((Boss03*)arg0)->unk224 = (u16)(((Boss03*)arg0)->unk224 | 2);
             }
-            if ((((Boss03*)arg0)->unk9A == 4) && (((Boss03*)arg0)->unk8C == 1)) {
-                var_r6 = 0x30000;
-                if (((Boss03*)arg0)->unk80 == 0) {
+            if ((((Boss03*)arg0)->unk9A == 4) && (((Boss03*)arg0)->unk8C_16 == 1)) {
+                if (((Boss03*)arg0)->unk80_16 == 0) {
                     var_r5_2 = &data_ov017_021425d8;
                 } else {
                     var_r5_2 = &data_ov017_021425e8;
                 }
                 if (((Boss03*)arg0)->unk24 == 0) {
                     var_r6 = -0x30000;
-                }
-                ((s32(*)())func_ov003_020cc834)(&sp8, arg0, var_r5_2, 0xF2, 0);
-                var_r9 = 0;
-                sp22   = 0x20;
-                sp14 += var_r6;
-                sp1C -= 0x28000;
-                var_r10 = 0;
-                temp_r0 = ((Boss03*)var_r5_2)->unk8;
-                if (((Boss03*)arg0)->unk80 == 0) {
-                    sp26 = temp_r0;
                 } else {
-                    sp26 = temp_r0 - 0x16;
+                    var_r6 = 0x30000;
                 }
+                func_ov003_020cc834(&shot, (BattleNoiseActor*)arg0, var_r5_2, 0xF2);
+                shot.core.flags = 0;
+                shot.core.flags |= 0x20;
+                shot.core.position.x += var_r6;
+                shot.core.position.z -= 0x28000;
+                if (((Boss03*)arg0)->unk80_16 == 0) {
+                    shot.animation = ((Boss03*)var_r5_2)->unk8_u16;
+                } else {
+                    shot.animation = ((Boss03*)var_r5_2)->unk8_u16 - 0x16;
+                }
+                var_r9  = 0;
+                var_r10 = 0;
                 do {
-                    func_ov003_020d23e8((BattleEnemyShotSource*)&sp8, var_r10, 0x2000, 0x800, 0x400, 0x800);
+                    func_ov003_020d23e8(&shot, var_r10, 0x2000, 0x800, 0x400, 0x800);
                     var_r9 += 1;
                     var_r10 += 0x2000;
                 } while (var_r9 < 8);
                 BtlSe_PlayPanned(SEIDX_SE_B005_FIRING_SPIRAL, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -2761,10 +2738,10 @@ static void func_ov017_02134600(void* arg0) {
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 temp_r0_2 = arg0 + 0x84;
-                if (((Boss03*)arg0)->unk80 == 0) {
-                    BtlSprite_SetAnimFromTable(temp_r0_2, 2, 1);
+                if (((Boss03*)arg0)->unk80_16 == 0) {
+                    BtlSprite_SetAnimFromTable(temp_r0_2, 2, 0);
                 } else {
-                    BtlSprite_SetAnimFromTable(temp_r0_2, 17, 1);
+                    BtlSprite_SetAnimFromTable(temp_r0_2, 17, 0);
                 }
             }
             temp_r1_2 = ((Boss03*)arg0)->unk1C0;
@@ -2772,13 +2749,13 @@ static void func_ov017_02134600(void* arg0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r1_2 + 1);
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 2;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 2;
             return;
         case 2:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 temp_r0_3 = arg0 + 0x84;
-                if (((Boss03*)arg0)->unk80 == 0) {
+                if (((Boss03*)arg0)->unk80_16 == 0) {
                     BtlSprite_SetAnimFromTable(temp_r0_3, 3, 1);
                 } else {
                     BtlSprite_SetAnimFromTable(temp_r0_3, 18, 1);
@@ -2793,52 +2770,27 @@ static void func_ov017_02134600(void* arg0) {
 }
 
 static void func_ov017_021348c0(void* arg0) {
-    SubroutineArgs subroutine_arg0;
-    s32            sp100;
-    s32            spF8;
-    s32            spEC;
-    u16            spDE;
-    s16            spDA;
-    s32            spD4;
-    s32            spCC;
-    s32            spC0;
-    s32            spBC;
-    s32            spB8;
-    s32            spB4;
-    s32            spB0;
-    s16            spAE;
-    s16            spAC;
-    s32            spA8;
-    s32            spA4;
-    s32            spA0;
-    s16            sp9C;
-    void*          sp98;
-    void*          sp94;
-    s16            sp86;
-    s16            sp82;
-    s32            sp7C;
-    s32            sp74;
-    s32            sp68;
-    s16            sp5A;
-    s16            sp56;
-    s32            sp50;
-    s32            sp48;
-    s32            sp3C;
-    void*          var_r6;
-    void*          var_r7;
-    s16            temp_r1;
-    s32            var_r4_2;
-    s32            var_r5;
-    u16            temp_r1_2;
-    void*          temp_r0;
-    void*          temp_r0_2;
+    BattleEnemyShotSource          shotA1;
+    BattleEnemyShotSource          shotA2;
+    BattleEnemyShotSplitArgs       splitArgs;
+    BattleEnemyShotSource          shotB1;
+    BattleEnemyShotSource          shotB2;
+    BattleEnemyShotChargeSplitArgs chargeArgs;
+    s16                            temp_r1;
+    u16                            temp_r1_2;
+    s32                            var_r4_2;
+    s32                            var_r5;
+    void*                          var_r6;
+    void*                          var_r7;
+    void*                          temp_r0;
+    void*                          temp_r0_2;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
-    switch (temp_r1) { /* irregular */
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
+    switch (temp_r1) {
         case 0:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 SndMgrSeIdx seIdx;
-                if (((Boss03*)arg0)->unk80 == 0) {
+                if (((Boss03*)arg0)->unk80_16 == 0) {
                     seIdx = SEIDX_MINAMI_BTL_FB07;
                 } else if (RNG_Next(0x64) < 0x32U) {
                     seIdx = SEIDX_MINAMI_H_BTL_ATCS02;
@@ -2847,8 +2799,8 @@ static void func_ov017_021348c0(void* arg0) {
                 }
 
                 BtlSe_PlayPanned(seIdx, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
-                if (((Boss03*)arg0)->unk80 == 0) {
-                    BtlSprite_Release(arg0);
+                if (((Boss03*)arg0)->unk80_16 == 0) {
+                    BtlSprite_Release(arg0 + 0x84);
                     func_ov017_02140a8c(0, arg0 + 0x84, 4, 0);
                     BtlSprite_SetAnimFromTable(arg0 + 0x84, 4U, 1U);
                 } else {
@@ -2856,8 +2808,8 @@ static void func_ov017_021348c0(void* arg0) {
                 }
                 ((Boss03*)arg0)->unk224 = (u16)(((Boss03*)arg0)->unk224 | 2);
             }
-            if ((((Boss03*)arg0)->unk9A == 0xA) && (((Boss03*)arg0)->unk8C == 1)) {
-                temp_r1_2 = ((Boss03*)arg0)->unk80;
+            if ((((Boss03*)arg0)->unk9A == 0xA) && (((Boss03*)arg0)->unk8C_16 == 1)) {
+                temp_r1_2 = ((Boss03*)arg0)->unk80_16;
                 var_r4_2  = 0x24000;
                 if (temp_r1_2 == 0) {
                     var_r6 = &data_ov017_02142608;
@@ -2874,72 +2826,72 @@ static void func_ov017_021348c0(void* arg0) {
                 }
                 if (temp_r1_2 == 0) {
                     BtlBoss03_ShotEff_CreateTask((s32)arg0);
-                    ((s32(*)())func_ov003_020cc834)(&spEC, arg0, var_r6, 0xF2, 0);
-                    ((s32(*)())func_ov003_020cc834)(&spC0, arg0, var_r7, 0xF2, 0);
-                    ((Boss03DataStruct*)&sp100)->unk6 = 0x20;
-                    spDA                              = 0x20;
-                    spF8 += var_r4_2;
-                    sp100 -= 0x32000;
-                    spCC += var_r4_2;
-                    spD4 -= 0x32000;
-                    ((Boss03DataStruct*)&sp100)->unkA = (u16)((Boss03*)var_r6)->unk8;
-                    sp98                              = &spC0;
-                    sp94                              = &spEC;
-                    sp9C                              = 0x1E;
-                    spDE                              = ((Boss03*)var_r7)->unk8;
-                    spA0                              = ((Boss03*)arg0)->unk28 + var_r5;
-                    spAE                              = 8;
-                    spB8                              = 0xCCD;
-                    spA4                              = ((Boss03*)arg0)->unk2C;
-                    spA8                              = -0x50000;
-                    spAC                              = 0x1E;
-                    spBC                              = 0xC00;
-                    spB0                              = 0x4000;
-                    spB4                              = 0x4000;
-                    func_ov003_020d2bc0((BattleEnemyShotSplitArgs*)&sp94);
+                    func_ov003_020cc834(&shotA1, (BattleNoiseActor*)arg0, var_r6, 0xF2);
+                    func_ov003_020cc834(&shotA2, (BattleNoiseActor*)arg0, var_r7, 0xF2);
+                    shotA1.core.flags = 0;
+                    shotA1.core.flags |= 0x20;
+                    shotA2.core.flags = 0;
+                    shotA2.core.flags |= 0x20;
+                    shotA1.core.position.x += var_r4_2;
+                    shotA1.core.position.z -= 0x32000;
+                    shotA2.core.position.x += var_r4_2;
+                    shotA2.core.position.z -= 0x32000;
+                    shotA1.animation            = ((Boss03*)var_r6)->unk8_u16;
+                    shotA2.animation            = ((Boss03*)var_r7)->unk8_u16;
+                    splitArgs.source            = &shotA1;
+                    splitArgs.childSource       = &shotA2;
+                    splitArgs.travelFrames      = 0x1E;
+                    splitArgs.target.x          = ((Boss03*)arg0)->unk28 + var_r5;
+                    splitArgs.target.y          = ((Boss03*)arg0)->unk2C;
+                    splitArgs.target.z          = -0x50000;
+                    splitArgs.pattern.delay     = 0x1E;
+                    splitArgs.pattern.count     = 8;
+                    splitArgs.pattern.speed     = 0x4000;
+                    splitArgs.pattern.velocityZ = 0x4000;
+                    splitArgs.pattern.damping   = 0xCCD;
+                    splitArgs.yScale            = 0xC00;
+                    func_ov003_020d2bc0(&splitArgs);
                     BtlSe_PlayPanned(SEIDX_SE_B005_FIRING_SPLIT, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
                 } else {
                     BtlBoss03_ShotEff_CreateTask((s32)arg0);
-                    ((s32(*)())func_ov003_020cc834)(&sp68, arg0, var_r6, 0xF2, 0);
-                    ((s32(*)())func_ov003_020cc834)(&sp3C, arg0, var_r7, 0xF2, 0);
-                    sp82 = 0x20;
-                    sp56 = 0x20;
-                    sp74 += var_r4_2;
-                    sp7C -= 0x32000;
-                    sp48 += var_r4_2;
-                    sp50 -= 0x32000;
-                    if (((Boss03*)arg0)->unk80 == 0) {
-                        sp86 = ((Boss03*)var_r6)->unk8 - 0x16;
-                        sp5A = ((Boss03*)var_r7)->unk8 - 0x16;
+                    func_ov003_020cc834(&shotB1, (BattleNoiseActor*)arg0, var_r6, 0xF2);
+                    func_ov003_020cc834(&shotB2, (BattleNoiseActor*)arg0, var_r7, 0xF2);
+                    shotB1.core.flags = 0;
+                    shotB1.core.flags |= 0x20;
+                    shotB2.core.flags = 0;
+                    shotB2.core.flags |= 0x20;
+                    shotB1.core.position.x += var_r4_2;
+                    shotB1.core.position.z -= 0x32000;
+                    shotB2.core.position.x += var_r4_2;
+                    shotB2.core.position.z -= 0x32000;
+                    if (((Boss03*)arg0)->unk80_16 == 0) {
+                        shotB1.animation = ((Boss03*)var_r6)->unk8_u16 - 0x16;
+                        shotB2.animation = ((Boss03*)var_r7)->unk8_u16 - 0x16;
                     }
-                    {
-                        BattleEnemyShotChargeSplitArgs charge;
-
-                        charge.source                = (BattleEnemyShotSource*)&sp68;
-                        charge.childSource           = (BattleEnemyShotSource*)&sp3C;
-                        charge.travelFrames          = 0x1E;
-                        charge.target.x              = ((Boss03*)arg0)->unk28 + var_r5;
-                        charge.target.y              = ((Boss03*)arg0)->unk2C;
-                        charge.target.z              = -0x50000;
-                        charge.patterns[0].delay     = 0x1E;
-                        charge.patterns[0].count     = 8;
-                        charge.patterns[0].speed     = 0x4000;
-                        charge.patterns[0].velocityZ = 0x4000;
-                        charge.patterns[0].damping   = 0x800;
-                        charge.patterns[1].delay     = 0x3C;
-                        charge.patterns[1].count     = 8;
-                        charge.patterns[1].speed     = 0x4000;
-                        charge.patterns[1].velocityZ = 0x4000;
-                        charge.patterns[1].damping   = 0x400;
-                        charge.yScale                = 0xC00;
-                        func_ov003_020cd988(&charge);
-                    }
+                    chargeArgs.source                = &shotB1;
+                    chargeArgs.childSource           = &shotB2;
+                    chargeArgs.travelFrames          = 0x1E;
+                    chargeArgs.target.x              = ((Boss03*)arg0)->unk28 + var_r5;
+                    chargeArgs.target.y              = ((Boss03*)arg0)->unk2C;
+                    chargeArgs.target.z              = -0x50000;
+                    chargeArgs.patterns[0].delay     = 0x1E;
+                    chargeArgs.patterns[0].count     = 8;
+                    chargeArgs.patterns[0].speed     = 0x4000;
+                    chargeArgs.patterns[0].velocityZ = 0x4000;
+                    chargeArgs.patterns[0].damping   = 0x800;
+                    chargeArgs.patterns[1].delay     = 0x3C;
+                    chargeArgs.patterns[1].count     = 8;
+                    chargeArgs.patterns[1].speed     = 0x4000;
+                    chargeArgs.patterns[1].velocityZ = 0x4000;
+                    chargeArgs.patterns[1].damping   = 0x400;
+                    chargeArgs.yScale                = 0xC00;
+                    func_ov003_020cd988(&chargeArgs);
                     BtlSe_PlayPanned(SEIDX_SE_B005_FIRING_BURST, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
                 }
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -2947,15 +2899,15 @@ static void func_ov017_021348c0(void* arg0) {
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 temp_r0 = arg0 + 0x84;
-                if (((Boss03*)arg0)->unk80 == 0) {
+                if (((Boss03*)arg0)->unk80_16 == 0) {
                     BtlSprite_SetAnimFromTable(temp_r0, 5, 1);
                 } else {
                     BtlSprite_SetAnimFromTable(temp_r0, 20, 1);
                 }
             }
             if ((SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) && ((s32)((Boss03*)arg0)->unk1C0 >= 0x3C)) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 2;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 2;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -2963,7 +2915,7 @@ static void func_ov017_021348c0(void* arg0) {
         case 2:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 temp_r0_2 = arg0 + 0x84;
-                if (((Boss03*)arg0)->unk80 == 0) {
+                if (((Boss03*)arg0)->unk80_16 == 0) {
                     BtlSprite_SetAnimFromTable(temp_r0_2, 6, 1);
                 } else {
                     BtlSprite_SetAnimFromTable(temp_r0_2, 21, 1);
@@ -2990,25 +2942,22 @@ static void func_ov017_02134d58(void* arg0) {
     void*          temp_r0_3;
     void*          temp_r4;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     temp_r4 = ((Boss03*)arg0)->unk188;
     switch (temp_r1) {
-        default:
-            return;
         case 0:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 ((Boss03*)arg0)->unk218 = 0x1E;
-                ((Boss03*)arg0)->unk44  = 0;
-                ((Boss03*)arg0)->unk40  = 0;
-                ((Boss03*)arg0)->unk224 = (u16)(((Boss03*)arg0)->unk224 & ~2);
+                ((Boss03*)arg0)->unk40 = ((Boss03*)arg0)->unk44 = 0;
+                ((Boss03*)arg0)->unk224                         = (u16)(((Boss03*)arg0)->unk224 & ~2);
             }
             temp_r4_2 = func_ov017_021355a0(arg0, arg0 + 0x218, 0, ((Boss03*)arg0)->unk1C0);
             if (((Boss03*)arg0)->unk1C0 == 0xC) {
                 func_ov017_0213f0bc(0);
             }
             if (temp_r4_2 == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -3017,8 +2966,8 @@ static void func_ov017_02134d58(void* arg0) {
             temp_r1_2 = ((Boss03*)arg0)->unk1C0;
             if (temp_r1_2 == 0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r1_2 + 1);
-                if (((Boss03*)arg0)->unk80 == 0) {
-                    BtlSprite_Release(arg0);
+                if (((Boss03*)arg0)->unk80_16 == 0) {
+                    BtlSprite_Release(arg0 + 0x84);
                     func_ov017_02140a8c(0, arg0 + 0x84, 6, 0);
                     BtlSprite_SetAnimFromTable(arg0 + 0x84, 0, 1);
                 } else {
@@ -3028,21 +2977,21 @@ static void func_ov017_02134d58(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 2;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 2;
             return;
         case 2:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 temp_r0 = arg0 + 0x84;
-                if (((Boss03*)arg0)->unk80 == 0) {
-                    BtlSprite_SetAnimFromTable(temp_r0, 1, 1);
+                if (((Boss03*)arg0)->unk80_16 == 0) {
+                    BtlSprite_SetAnimFromTable(temp_r0, 1, 0);
                 } else {
-                    BtlSprite_SetAnimFromTable(temp_r0, 27, 1);
+                    BtlSprite_SetAnimFromTable(temp_r0, 27, 0);
                 }
             }
             if (((Boss03*)arg0)->unk21C == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 3;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 3;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -3052,7 +3001,7 @@ static void func_ov017_02134d58(void* arg0) {
             if (temp_r1_3 == 0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r1_3 + 1);
                 temp_r0_2               = arg0 + 0x84;
-                if (((Boss03*)arg0)->unk80 == 0) {
+                if (((Boss03*)arg0)->unk80_16 == 0) {
                     BtlSprite_SetAnimFromTable(temp_r0_2, 2, 1);
                 } else {
                     BtlSprite_SetAnimFromTable(temp_r0_2, 28, 1);
@@ -3062,15 +3011,15 @@ static void func_ov017_02134d58(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 4;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 4;
             return;
         case 4:
             temp_r1_4 = ((Boss03*)arg0)->unk1C0;
             if (temp_r1_4 == 0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r1_4 + 1);
                 temp_r0_3               = arg0 + 0x84;
-                if (((Boss03*)arg0)->unk80 == 0) {
+                if (((Boss03*)arg0)->unk80_16 == 0) {
                     BtlSprite_SetAnimFromTable(temp_r0_3, 3, 1);
                 } else {
                     BtlSprite_SetAnimFromTable(temp_r0_3, 29, 1);
@@ -3080,15 +3029,15 @@ static void func_ov017_02134d58(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 5;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 5;
             return;
         case 5:
             temp_r1_5 = ((Boss03*)arg0)->unk1C0;
             if (temp_r1_5 == 0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r1_5 + 1);
-                if (((Boss03*)arg0)->unk80 == 0) {
-                    BtlSprite_Release(arg0);
+                if (((Boss03*)arg0)->unk80_16 == 0) {
+                    BtlSprite_Release(arg0 + 0x84);
                     func_ov017_02140a8c(0, arg0 + 0x84, 7, 0);
                     BtlSprite_SetAnimFromTable(arg0 + 0x84, 0U, 1U);
                 } else {
@@ -3101,16 +3050,18 @@ static void func_ov017_02134d58(void* arg0) {
             func_ov017_0213f15c(0);
             EasyFade_FadeBothDisplays(2, 0x10, 0x1000);
             BtlSe_Play(SEIDX_SE_B005_NINGEN_LION_HENSHIN02);
-            subroutine_arg0.unk0 = (s32)arg0;
-            subroutine_arg0.unk4 = 0;
-            subroutine_arg0.unk8 = 0;
-            subroutine_arg0.unkC = 2;
+            subroutine_arg0.unk0    = (s32)arg0;
+            subroutine_arg0.unkC_16 = 2;
+            subroutine_arg0.unk8    = 0;
+            subroutine_arg0.unk4    = 0;
             BtlBoss03_SeqEntry_CreateTask(&subroutine_arg0);
             ((Boss03*)arg0)->unk54    = (s32)(((Boss03*)arg0)->unk54 | 4);
             ((Boss03*)temp_r4)->unk20 = 1;
             ((Boss03*)temp_r4)->unk10 = 1;
             ((Boss03*)arg0)->unk1CC   = 0;
             ((Boss03*)arg0)->unk54    = (s32)(((Boss03*)arg0)->unk54 | 4);
+            return;
+        default:
             return;
     }
 }
@@ -3124,7 +3075,7 @@ static void func_ov017_02135124(void* arg0) {
     ((Boss03*)temp_r5)->unkC = 1;
     ((Boss03*)arg0)->unk18C  = (u16)(((Boss03*)arg0)->unk18C | 1);
     ((Boss03*)arg0)->unk54   = (s32)(((Boss03*)arg0)->unk54 | 0x10);
-    BtlCollision_SetDisabled(&((BattleEnemyActor*)arg0)->collider, 0);
+    BtlCollision_SetDisabled(&((BattleEnemyActor*)arg0)->collider, 1);
     func_ov017_02133524(arg0, func_ov017_0213368c);
     BtlSprite_Release(arg0 + 0x84);
 }
@@ -3132,7 +3083,7 @@ static void func_ov017_02135124(void* arg0) {
 static void func_ov017_02135190(void* arg0) {
     s16 temp_r1;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r1) { /* irregular */
         case 0:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -3140,8 +3091,8 @@ static void func_ov017_02135190(void* arg0) {
             }
             EasyFade_FadeBothDisplays(0, 0, 0x1000);
             if (((s32)((Boss03*)arg0)->unk1C0 > 0) && (EasyFade_IsFading() == 0)) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -3190,13 +3141,13 @@ static void func_ov017_021352ec(void* arg0) {
             }
             BtlSe_PlayPanned(var_r4, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
         }
-        if (((Boss03*)arg0)->unk80 == 0) {
+        if (((Boss03*)arg0)->unk80_16 == 0) {
             BtlSprite_Release(arg0 + 0x84);
             func_ov017_02140a8c(0, arg0 + 0x84, 2, 0);
         }
     }
 
-    if (((Boss03*)arg0)->unk80 == 0) {
+    if (((Boss03*)arg0)->unk80_16 == 0) {
         var_r0 = BtlEnmAi_UpdateLaunch(arg0, 1);
     } else {
         var_r0 = BtlEnmAi_UpdateLaunch(arg0, 0xA);
@@ -3214,7 +3165,7 @@ static void func_ov017_021353c4(void* arg0) {
     temp_r1 = ((Boss03*)arg0)->unk1C0;
     if (temp_r1 == 0) {
         ((Boss03*)arg0)->unk1C0 = (s16)(temp_r1 + 1);
-        if (((Boss03*)arg0)->unk80 == 0) {
+        if (((Boss03*)arg0)->unk80_16 == 0) {
             BtlSprite_Release(arg0 + 0x84);
             func_ov017_02140a8c(0, arg0 + 0x84, 0, 0);
         }
@@ -3228,8 +3179,8 @@ static void func_ov017_021353c4(void* arg0) {
 static s32 func_ov017_02135438(void* arg0, s16 arg1) {
     if (arg1 == 0) {
         ((Boss03*)arg0)->unk54 = (s32)(((Boss03*)arg0)->unk54 | 0x10);
-        if (((Boss03*)arg0)->unk80 == 0) {
-            BtlSprite_Release(arg0);
+        if (((Boss03*)arg0)->unk80_16 == 0) {
+            BtlSprite_Release(arg0 + 0x84);
             func_ov017_02140a8c(0, arg0 + 0x84, 1, 0);
             BtlSprite_SetAnimFromTable(arg0 + 0x84, 6U, 1U);
         } else {
@@ -3247,8 +3198,8 @@ static s32 func_ov017_02135438(void* arg0, s16 arg1) {
 static s32 func_ov017_021354e4(void* arg0, s16 arg1) {
     if (arg1 == 0) {
         ((Boss03*)arg0)->unk18C = (u16)(((Boss03*)arg0)->unk18C & ~1);
-        if (((Boss03*)arg0)->unk80 == 0) {
-            BtlSprite_Release(arg0);
+        if (((Boss03*)arg0)->unk80_16 == 0) {
+            BtlSprite_Release(arg0 + 0x84);
             func_ov017_02140a8c(0, arg0 + 0x84, 1, 0);
             BtlSprite_SetAnimFromTable(arg0 + 0x84, 7U, 1U);
         } else {
@@ -3273,8 +3224,8 @@ static s32 func_ov017_021355a0(void* arg0, s16* arg1, s32 arg2, s16 arg3) {
     u16 var_r0_2;
 
     if (arg3 == 0) {
-        if (((Boss03*)arg0)->unk80 == 0) {
-            BtlSprite_Release(arg0);
+        if (((Boss03*)arg0)->unk80_16 == 0) {
+            BtlSprite_Release(arg0 + 0x84);
             func_ov017_02140a8c(0, arg0 + 0x84, 4, 0);
             BtlSprite_SetAnimFromTable(arg0 + 0x84, 0U, 1U);
         } else {
@@ -3282,7 +3233,7 @@ static s32 func_ov017_021355a0(void* arg0, s16* arg1, s32 arg2, s16 arg3) {
         }
     }
     temp_r0 = ((Boss03*)arg0)->unkC8;
-    switch ((s32)temp_r0) { /* irregular */
+    switch ((s32)temp_r0) {
         case 0:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 if (arg2 == 0) {
@@ -3292,8 +3243,7 @@ static s32 func_ov017_021355a0(void* arg0, s16* arg1, s32 arg2, s16 arg3) {
                 }
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 1U, var_r0);
             }
-        default:
-            return 1;
+            break;
         case 15:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 if (arg2 == 0) {
@@ -3303,8 +3253,7 @@ static s32 func_ov017_021355a0(void* arg0, s16* arg1, s32 arg2, s16 arg3) {
                 }
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 0x10U, var_r0_2);
             }
-            /* Duplicate return node #35. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 1:
             temp_r0_2 = *arg1;
             if ((s32)temp_r0_2 > 0) {
@@ -3312,8 +3261,7 @@ static s32 func_ov017_021355a0(void* arg0, s16* arg1, s32 arg2, s16 arg3) {
             } else {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 3U, 1U);
             }
-            /* Duplicate return node #35. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 16:
             temp_r0_3 = *arg1;
             if ((s32)temp_r0_3 > 0) {
@@ -3321,16 +3269,17 @@ static s32 func_ov017_021355a0(void* arg0, s16* arg1, s32 arg2, s16 arg3) {
             } else {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 0x12U, 1U);
             }
-            /* Duplicate return node #35. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 18:
         case 3:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 return 0;
             }
-            /* Duplicate return node #35. Try simplifying control flow for better match */
-            return 1;
+            break;
+        default:
+            break;
     }
+    return 1;
 }
 
 static s32 BtlBoss03_01_UG_Init(TaskPool* pool, Task* task, void* args) {
@@ -3342,7 +3291,7 @@ static s32 BtlBoss03_01_UG_Init(TaskPool* pool, Task* task, void* args) {
     func_ov003_020cb744(0);
     func_ov003_020cb7a4(0);
     MI_CpuSet(temp_r4, 0, 0x228);
-    if (((Boss03*)args)->unk4 == 0) {
+    if (((Boss03*)args)->unk4_u16 == 0) {
         if (gBattle->state == BATTLE_STATE_SETUP) {
             BtlBoss03_KindanMgr_CreateTask();
             func_ov017_0213df24(0);
@@ -3357,10 +3306,10 @@ static s32 BtlBoss03_01_UG_Init(TaskPool* pool, Task* task, void* args) {
     BtlEnmMgr_InitActor((BattleEnemyActor*)temp_r4, args);
     BtlEnmAi_LoadMainSprite((BattleEnemyActor*)temp_r4);
     BtlEnmAi_FacePlayer((BattleEnemyActor*)temp_r4);
-    ((Boss03*)temp_r4)->unk188 = (void*)(temp_r4 + 0x1E8);
-    var_r6                     = 0;
-    ((Boss03*)temp_r4)->unk20C = 0;
-    ((Boss03*)temp_r4)->unk54  = (s32)(((Boss03*)temp_r4)->unk54 | 0x40000000);
+    ((Boss03*)temp_r4)->unk188    = (void*)(temp_r4 + 0x1E8);
+    var_r6                        = 0;
+    ((Boss03*)temp_r4)->unk20C_32 = 0;
+    ((Boss03*)temp_r4)->unk54     = (s32)(((Boss03*)temp_r4)->unk54 | 0x40000000);
     do {
         func_ov017_02135e08(temp_r4, var_r6);
         var_r6 += 1;
@@ -3368,7 +3317,7 @@ static s32 BtlBoss03_01_UG_Init(TaskPool* pool, Task* task, void* args) {
     ((Boss03*)temp_r4)->unk1CC = 1;
     ((Boss03*)temp_r4)->unk224 = (u16)(((Boss03*)temp_r4)->unk224 & ~1);
     ((Boss03*)temp_r4)->unk224 = (u16)(((Boss03*)temp_r4)->unk224 & ~2);
-    if (((Boss03*)args)->unk4 == 0) {
+    if (((Boss03*)args)->unk4_u16 == 0) {
         func_ov017_02135868(temp_r4);
     } else {
         func_ov017_02135a38(temp_r4);
@@ -3450,9 +3399,9 @@ static s32 BtlBoss03_01_UG_Update(TaskPool* pool, Task* task, void* args) {
     }
     temp_r1 = ((Boss03*)temp_r4)->unk210 - ((Boss03*)temp_r4)->unk6C;
     if ((s32)temp_r1 > 0) {
-        ((Boss03*)temp_r4)->unk1E8 = (s16)(((Boss03*)temp_r4)->unk1E8 + temp_r1);
+        ((Boss03*)temp_r5)->unk0_16 = (s16)(((Boss03*)temp_r5)->unk0_16 + temp_r1);
     }
-    if ((((Boss03*)temp_r4)->unk80 == 1) && (((u32)(((Boss03*)temp_r4)->unk224 << 0x1F) >> 0x1F) == 0) &&
+    if ((((Boss03*)temp_r4)->unk80_16 == 1) && (((u32)(((Boss03*)temp_r4)->unk224 << 0x1F) >> 0x1F) == 0) &&
         (func_ov003_020cb648((BattleEnemyActor*)temp_r4, 0xA) != 0))
     {
         ((Boss03*)temp_r4)->unk224 = (u16)((((Boss03*)temp_r4)->unk224 & ~1) | 1);
@@ -3462,7 +3411,7 @@ static s32 BtlBoss03_01_UG_Update(TaskPool* pool, Task* task, void* args) {
     switch (temp_r0) { /* irregular */
         case ACTOR_CMD_KNOCKDOWN:
             if (((u32)(((Boss03*)temp_r4)->unk224 << 0x1E) >> 0x1F) != 1) {
-                ((Boss03*)temp_r4)->unk38 = 0;
+                ((Boss03*)temp_r4)->unk38_32 = 0;
             } else {
                 ((Boss03*)temp_r5)->unk18 = 0;
                 BtlCollision_SetDisabled(&((BattleEnemyActor*)temp_r4)->collider, 0);
@@ -3470,7 +3419,7 @@ static s32 BtlBoss03_01_UG_Update(TaskPool* pool, Task* task, void* args) {
             }
             break;
         case ACTOR_CMD_DEFEAT:
-            if (((Boss03*)temp_r4)->unk80 != 0) {
+            if (((Boss03*)temp_r4)->unk80_16 != 0) {
                 BtlCollision_SetDisabled(&((BattleEnemyActor*)temp_r4)->collider, 1);
                 func_ov017_02133524(temp_r4, func_ov017_021352a0);
             }
@@ -3489,12 +3438,12 @@ static s32 BtlBoss03_01_UG_Update(TaskPool* pool, Task* task, void* args) {
             func_ov017_02135e7c(temp_r4, var_r6);
             var_r6 += 1;
         } while (var_r6 < 3);
-        ((Boss03*)temp_r5)->unk14 = (s16)(((Boss03*)temp_r5)->unk14 - 1);
-        if ((s32)((Boss03*)temp_r5)->unk14 < 0) {
-            ((Boss03*)temp_r5)->unk14 = 0;
+        ((Boss03*)temp_r5)->unk14_16 = (s16)(((Boss03*)temp_r5)->unk14_16 - 1);
+        if ((s32)((Boss03*)temp_r5)->unk14_16 < 0) {
+            ((Boss03*)temp_r5)->unk14_16 = 0;
         }
     }
-    if ((gBattle->state == BATTLE_STATE_FIGHT) && (((Boss03*)temp_r4)->unk80 != 0) && !(((Boss03*)temp_r4)->unk54 & 4) &&
+    if ((gBattle->state == BATTLE_STATE_FIGHT) && (((Boss03*)temp_r4)->unk80_16 != 0) && !(((Boss03*)temp_r4)->unk54 & 4) &&
         (func_ov017_02135eb0(temp_r4, 2) != 0))
     {
         func_ov017_02135e08(temp_r4, 2);
@@ -3510,16 +3459,16 @@ static s32 BtlBoss03_01_UG_Update(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlBoss03_01_UG_Render(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_Render(((Boss03*)task->data)->unk18);
+    BtlEnmAi_Render(task->data);
     return 1;
 }
 
 static s32 BtlBoss03_01_UG_Destroy(TaskPool* pool, Task* task, void* args) {
     void* temp_r4;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
+    temp_r4 = task->data;
     BtlEnmAi_ReleaseMain(temp_r4);
-    if ((((Boss03*)temp_r4)->unk80 == 0) && (((Boss03*)temp_r4)->unk208 == 0)) {
+    if ((((Boss03*)temp_r4)->unk80_16 == 0) && (((Boss03*)temp_r4)->unk208_32 == 0)) {
         func_ov017_0213e074();
     }
     return 1;
@@ -3543,7 +3492,7 @@ static void func_ov017_02135d60(void* arg0) {
 
 static s16 func_ov017_02135dac(void* arg0, s32 arg1) {
     return func_ov003_020cb910(arg0 + 0x1DC, arg0 + 0x1E0, arg0 + 0x1E4, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C,
-                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0, ((Boss03*)arg0)->unk1D4,
+                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0_32, ((Boss03*)arg0)->unk1D4_32,
                                ((Boss03*)arg0)->unk1D8, arg1);
 }
 
@@ -3552,15 +3501,15 @@ static void func_ov017_02135e08(void* arg0, s32 arg1) {
     s32 temp_r4;
     s32 var_r1;
 
-    if (((Boss03*)arg0)->unk80 != 0) {
+    if (((Boss03*)arg0)->unk80_16 != 0) {
         var_r1 = 1;
     } else {
         var_r1 = 0;
     }
     temp_r4 = var_r1 * 0xC;
-    temp_r7 = *((arg1 * 4) + (&data_ov017_021426e2 + temp_r4));
+    temp_r7 = ((s16*)((u8*)&data_ov017_021426e2 + temp_r4))[arg1 * 2];
     ((Boss03*)(arg0 + (arg1 * 2)))->unk212 =
-        (s16)(*((arg1 * 4) + (&data_ov017_021426e0 + temp_r4)) + ((0 - temp_r7) + RNG_Next((temp_r7 * 2) + 1)));
+        (s16)(*(s16*)((u8*)&data_ov017_021426e0 + temp_r4 + (arg1 << 2)) + ((0 - temp_r7) + RNG_Next((temp_r7 * 2) + 1)));
 }
 
 static void func_ov017_02135e7c(void* arg0, s32 arg1) {
@@ -3592,9 +3541,9 @@ static void func_ov017_02135edc(void* arg0, s32 arg1, s16 arg2) {
 
 static void func_ov017_02135eec(void* arg0, void (*arg1)(void*)) {
     BtlEnmAi_ResetState(arg0);
-    ((Boss03*)arg0)->unk1C8 = arg1;
-    ((Boss03*)arg0)->unk1C4 = 0;
-    ((Boss03*)arg0)->unk1C0 = 0;
+    ((Boss03*)arg0)->unk1C8    = arg1;
+    ((Boss03*)arg0)->unk1C4_16 = 0;
+    ((Boss03*)arg0)->unk1C0    = 0;
 }
 
 static void func_ov017_02135f14(void* arg0) {
@@ -3663,7 +3612,7 @@ static void func_ov017_021360ac(void* arg0) {
     if (((s32)func_ov017_02130630(0) == 0) ||
         (temp_r1 = ((Boss03*)arg0)->unk6E, temp_r0 = ((Boss03*)arg0)->unk6C * 0x64, ((s32)(temp_r0 / temp_r1) < 0x1E)))
     {
-        ((Boss03*)arg0)->unk1F8 = (u8)(((Boss03*)arg0)->unk1F8 & ~2);
+        ((Boss03*)arg0)->unk1F8_8 = (u8)(((Boss03*)arg0)->unk1F8_8 & ~2);
         func_ov017_02135eec(arg0, func_ov017_02136fa0);
         func_ov017_0213e3b8();
         return;
@@ -3693,19 +3642,17 @@ static void func_ov017_021361ac(void* arg0) {
     s16 temp_r2;
     s32 var_r0;
 
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) {
-        default:
-            return;
         case 0:
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
-            ((Boss03*)arg0)->unk54  = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
+            ((Boss03*)arg0)->unk54     = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
             return;
         case 1:
             if (func_ov017_0213731c(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 2;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 2;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -3714,16 +3661,15 @@ static void func_ov017_021361ac(void* arg0) {
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 func_ov017_021302f0(arg0);
                 if (func_ov017_021378e4() != 0) {
-                    var_r0 = 0;
+                    ((Boss03*)arg0)->unk30 = 0;
                 } else {
-                    var_r0 = -0x40000;
+                    ((Boss03*)arg0)->unk30 = -0x40000;
                 }
-                ((Boss03*)arg0)->unk30 = var_r0;
                 BtlEnmAi_FacePartner(arg0);
             }
             if (func_ov017_021373d8(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 3;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 3;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -3738,18 +3684,15 @@ static void func_ov017_021362b0(void* arg0) {
     s16 temp_r0;
     s16 temp_r2;
 
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) { /* irregular */
         case 0:
             temp_r0 = ((Boss03*)arg0)->unk1C0;
             if (temp_r0 == 0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0 + 1);
-                if ((func_ov017_021378e4() != 0) && (((Boss03*)arg0)->unk30 != 0)) {
-                    /* Duplicate return node #11. Try simplifying control flow for better match */
-                    func_ov017_02135eec(arg0, func_ov017_021361ac);
-                    return;
-                }
-                if ((func_ov017_021378e4() == 0) && (((Boss03*)arg0)->unk30 == 0)) {
+                if (((func_ov017_021378e4() != 0) && (((Boss03*)arg0)->unk30 != 0)) ||
+                    ((func_ov017_021378e4() == 0) && (((Boss03*)arg0)->unk30 == 0)))
+                {
                     func_ov017_02135eec(arg0, func_ov017_021361ac);
                     return;
                 }
@@ -3760,8 +3703,8 @@ static void func_ov017_021362b0(void* arg0) {
             if (BtlEnmAi_UpdateFlash(arg0) != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -3781,7 +3724,7 @@ static void func_ov017_021363c4(void* arg0) {
     s16 temp_r0;
     s16 temp_r2;
 
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) { /* irregular */
         case 0:
             temp_r0 = ((Boss03*)arg0)->unk1C0;
@@ -3792,8 +3735,8 @@ static void func_ov017_021363c4(void* arg0) {
             if (BtlEnmAi_UpdateFlash(arg0) != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -3839,23 +3782,21 @@ static void func_ov017_021364b8(void* arg0) {
     s32   var_r0_7;
     void* temp_r4;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     temp_r4 = gBattle->partner;
     switch (temp_r1) {
-        default:
-            return;
         case 0:
             temp_r0 = ((Boss03*)arg0)->unk1C0;
             if (temp_r0 == 0) {
-                ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0 + 1);
-                ((Boss03*)arg0)->unk1F8 = (u8)(((Boss03*)arg0)->unk1F8 & ~2);
+                ((Boss03*)arg0)->unk1C0   = (s16)(temp_r0 + 1);
+                ((Boss03*)arg0)->unk1F8_8 = (u8)(((Boss03*)arg0)->unk1F8_8 & ~2);
             }
             if (BtlEnmAi_UpdateFlash(arg0) != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
-            ((Boss03*)arg0)->unk54  = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
+            ((Boss03*)arg0)->unk54     = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
             return;
         case 1:
             temp_r0_2 = ((Boss03*)arg0)->unk1C0;
@@ -3870,8 +3811,8 @@ static void func_ov017_021364b8(void* arg0) {
             if (EasyTask_ValidateTaskId(&gBattle->subPool, arg0 + 0x1FC) != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 2;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 2;
             return;
         case 2:
             temp_r0_3 = ((Boss03*)arg0)->unk1C0;
@@ -3880,9 +3821,9 @@ static void func_ov017_021364b8(void* arg0) {
                 BtlSprite_Release(arg0 + 0x84);
                 func_ov017_02140a8c(1, arg0 + 0x84, 9, 0);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 2U, 1U);
-                ((Boss03*)arg0)->unk1E8 = (s32)((Boss03*)arg0)->unk28;
-                ((Boss03*)arg0)->unk1EC = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)arg0)->unk1F0 = (s32)((Boss03*)arg0)->unk30;
+                ((Boss03*)arg0)->unk1E8_32 = (s32)((Boss03*)arg0)->unk28;
+                ((Boss03*)arg0)->unk1EC    = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)arg0)->unk1F0    = (s32)((Boss03*)arg0)->unk30;
                 if (((Boss03*)arg0)->unk24 == 0) {
                     ((Boss03*)arg0)->unk1DC = -0x8000;
                 } else {
@@ -3892,8 +3833,8 @@ static void func_ov017_021364b8(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 3;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 3;
             return;
         case 3:
             temp_r0_4 = ((Boss03*)arg0)->unk1C0;
@@ -3904,16 +3845,16 @@ static void func_ov017_021364b8(void* arg0) {
             }
             ((Boss03*)arg0)->unk28 = (s32)(((Boss03*)arg0)->unk28 + ((Boss03*)arg0)->unk1DC);
             if (func_ov017_021377d4(arg0) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 4;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 4;
                 return;
             }
             BtlStage_WorldToScreen(1, &spA, &sp8, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
             if (func_ov003_020cc7c0(spA, sp8, 0x40) != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 0xC;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 0xC;
             return;
         case 4:
             temp_r0_5 = ((Boss03*)arg0)->unk1C0;
@@ -3923,8 +3864,8 @@ static void func_ov017_021364b8(void* arg0) {
                 BtlSe_PlayPanned(SEIDX_SE_B006_TUKAMIKOUGEKI_01, BtlStage_ToScreenX(1, ((Boss03*)arg0)->unk28));
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 5;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 5;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -3934,36 +3875,34 @@ static void func_ov017_021364b8(void* arg0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 5U, 1U);
                 BtlBoss03_EffCatch_CreateTask(arg0);
             }
-            if ((((u32)(((Boss03*)arg0)->unk1F8 << 0x1F) >> 0x1F) == 0) && (func_ov003_020cc354(temp_r4) == 0) &&
+            if ((((u32)(((Boss03*)arg0)->unk1F8_8 << 0x1F) >> 0x1F) == 0) && (func_ov003_020cc354(temp_r4) == 0) &&
                 (func_ov017_021377d4(arg0) != 0))
             {
-                ((Boss03*)arg0)->unk1F8 = (u8)((((Boss03*)arg0)->unk1F8 & ~1) | 1);
+                ((Boss03*)arg0)->unk1F8_8 = (u8)((((Boss03*)arg0)->unk1F8_8 & ~1) | 1);
                 func_ov003_020cc784(temp_r4, 0);
-                ((Boss03*)temp_r4)->unk38 = 0;
+                ((Boss03*)temp_r4)->unk38_32 = 0;
                 BtlActor_SetPendingCommand(temp_r4, ACTOR_CMD_KNOCKDOWN);
-                ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 | 0x20000);
-                gBattle->flags            = (s32)(gBattle->flags | BATTLE_FLAG_NO_LEVEL_UP);
-                ((Boss03*)temp_r4)->unk10 = 0x12C;
+                ((Boss03*)temp_r4)->unk54    = (s32)(((Boss03*)temp_r4)->unk54 | 0x20000);
+                gBattle->flags               = (s32)(gBattle->flags | BATTLE_FLAG_NO_LEVEL_UP);
+                ((Boss03*)temp_r4)->unk10_16 = 0x12C;
                 if (((Boss03*)arg0)->unk24 == 0) {
                     ((Boss03*)temp_r4)->unk24 = 1;
                 } else {
                     ((Boss03*)temp_r4)->unk24 = 0;
                 }
             }
-            if (((u32)(((Boss03*)arg0)->unk1F8 << 0x1F) >> 0x1F) != 0) {
-                temp_r0_6 = ((Boss03*)arg0)->unk28;
+            if (((u32)(((Boss03*)arg0)->unk1F8_8 << 0x1F) >> 0x1F) != 0) {
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0 = temp_r0_6 - 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x48000);
                 } else {
-                    var_r0 = temp_r0_6 + 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x48000);
                 }
-                ((Boss03*)temp_r4)->unk28 = var_r0;
                 ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                 ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x20000);
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 6;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 6;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -3973,14 +3912,12 @@ static void func_ov017_021364b8(void* arg0) {
             if (temp_r0_7 == 0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0_7 + 1);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 6U, 1U);
-                if (((u32)(((Boss03*)arg0)->unk1F8 << 0x1F) >> 0x1F) != 0) {
-                    temp_r0_8 = ((Boss03*)arg0)->unk28;
+                if (((u32)(((Boss03*)arg0)->unk1F8_8 << 0x1F) >> 0x1F) != 0) {
                     if (((Boss03*)arg0)->unk24 == 0) {
-                        var_r0_2 = temp_r0_8 - 0x18000;
+                        ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x18000);
                     } else {
-                        var_r0_2 = temp_r0_8 + 0x18000;
+                        ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x18000);
                     }
-                    ((Boss03*)temp_r4)->unk28 = var_r0_2;
                     ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                     ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x70000);
                 }
@@ -3988,38 +3925,34 @@ static void func_ov017_021364b8(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 7;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 7;
             return;
         case 7:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 7U, 1U);
-                if (((u32)(((Boss03*)arg0)->unk1F8 << 0x1F) >> 0x1F) != 0) {
-                    temp_r0_9 = ((Boss03*)arg0)->unk28;
+                if (((u32)(((Boss03*)arg0)->unk1F8_8 << 0x1F) >> 0x1F) != 0) {
                     if (((Boss03*)arg0)->unk24 == 0) {
-                        var_r0_3 = temp_r0_9 - 0x18000;
+                        ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x18000);
                     } else {
-                        var_r0_3 = temp_r0_9 + 0x18000;
+                        ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x18000);
                     }
-                    ((Boss03*)temp_r4)->unk28 = var_r0_3;
                     ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                     ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x70000);
                 }
             }
-            if ((((u32)(((Boss03*)arg0)->unk1F8 << 0x1F) >> 0x1F) != 0) && (((Boss03*)arg0)->unk1C0 == 0xC)) {
-                temp_r0_10 = ((Boss03*)arg0)->unk28;
+            if ((((u32)(((Boss03*)arg0)->unk1F8_8 << 0x1F) >> 0x1F) != 0) && (((Boss03*)arg0)->unk1C0 == 0xC)) {
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_4 = temp_r0_10 - 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x48000);
                 } else {
-                    var_r0_4 = temp_r0_10 + 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x48000);
                 }
-                ((Boss03*)temp_r4)->unk28 = var_r0_4;
                 ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                 ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x50000);
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 8;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 8;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -4030,20 +3963,18 @@ static void func_ov017_021364b8(void* arg0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0_11 + 1);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 8U, 1U);
             }
-            if (((u32)(((Boss03*)arg0)->unk1F8 << 0x1F) >> 0x1F) != 0) {
-                temp_r0_12 = ((Boss03*)arg0)->unk28;
+            if (((u32)(((Boss03*)arg0)->unk1F8_8 << 0x1F) >> 0x1F) != 0) {
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_5 = temp_r0_12 - 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x48000);
                 } else {
-                    var_r0_5 = temp_r0_12 + 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x48000);
                 }
-                ((Boss03*)temp_r4)->unk28 = var_r0_5;
-                ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x20000);
-                ((Boss03*)temp_r4)->unk38 = 0x20000;
-                ((Boss03*)arg0)->unk1F8   = (u8)(((Boss03*)arg0)->unk1F8 & ~1);
+                ((Boss03*)temp_r4)->unk2C    = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)temp_r4)->unk30    = (s32)(((Boss03*)arg0)->unk30 - 0x20000);
+                ((Boss03*)temp_r4)->unk38_32 = 0x20000;
+                ((Boss03*)arg0)->unk1F8_8    = (u8)(((Boss03*)arg0)->unk1F8_8 & ~1);
                 func_ov003_020cc784(temp_r4, 1);
-                ((Boss03*)temp_r4)->unk10 = 0;
+                ((Boss03*)temp_r4)->unk10_16 = 0;
                 func_ov003_020cc784(temp_r4, 1);
                 func_ov017_0213e3a4();
                 BtlBoss03_FailPly_CreateTask(arg0, temp_r4);
@@ -4051,28 +3982,26 @@ static void func_ov017_021364b8(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 9;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 9;
             return;
         case 9:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 9U, 1U);
                 func_ov017_0213778c(arg0, func_ov003_020cb764(1), ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
-                temp_r0_13 = ((Boss03*)arg0)->unk1D0;
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_6 = temp_r0_13 + 0x50000;
+                    ((Boss03*)arg0)->unk1D0_32 = (s32)(((Boss03*)arg0)->unk1D0_32 + 0x50000);
                 } else {
-                    var_r0_6 = temp_r0_13 - 0x50000;
+                    ((Boss03*)arg0)->unk1D0_32 = (s32)(((Boss03*)arg0)->unk1D0_32 - 0x50000);
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0_6;
                 ((Boss03*)arg0)->unk1C2 = func_ov017_02137730(arg0, 0x4000);
             }
             ((Boss03*)arg0)->unk28 = (s32)(((Boss03*)arg0)->unk28 + ((Boss03*)arg0)->unk1DC);
             ((Boss03*)arg0)->unk2C = (s32)(((Boss03*)arg0)->unk2C + ((Boss03*)arg0)->unk1E0);
             ((Boss03*)arg0)->unk30 = (s32)(((Boss03*)arg0)->unk30 + ((Boss03*)arg0)->unk1E4);
             if (((s32)((Boss03*)arg0)->unk1C0 >= (s32)((Boss03*)arg0)->unk1C2) || (func_ov003_020cc300(arg0, 1) == 0)) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 0xA;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 0xA;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -4087,19 +4016,17 @@ static void func_ov017_021364b8(void* arg0) {
                 return;
             }
             func_ov017_02135eec(arg0, func_ov017_021360ac);
-            ((Boss03*)arg0)->unk1F8 = (u8)(((Boss03*)arg0)->unk1F8 | 2);
+            ((Boss03*)arg0)->unk1F8_8 = (u8)(((Boss03*)arg0)->unk1F8_8 | 2);
             return;
         case 12:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 func_ov017_0213778c(arg0, func_ov003_020cb764(1), ((Boss03*)arg0)->unk1EC, ((Boss03*)arg0)->unk1F0);
-                temp_r0_15 = ((Boss03*)arg0)->unk1D0;
-                if ((s32)((Boss03*)arg0)->unk1E8 < temp_r0_15) {
-                    var_r0_7 = temp_r0_15 + 0x50000;
+                if ((s32)((Boss03*)arg0)->unk1E8_32 < (s32)((Boss03*)arg0)->unk1D0_32) {
+                    ((Boss03*)arg0)->unk1D0_32 += 0x50000;
                 } else {
-                    var_r0_7 = temp_r0_15 - 0x50000;
+                    ((Boss03*)arg0)->unk1D0_32 -= 0x50000;
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0_7;
-                if ((s32)((Boss03*)arg0)->unk1D0 > (s32)((Boss03*)arg0)->unk28) {
+                if ((s32)((Boss03*)arg0)->unk1D0_32 > (s32)((Boss03*)arg0)->unk28) {
                     var_r1 = 1;
                 } else {
                     var_r1 = 0;
@@ -4108,10 +4035,12 @@ static void func_ov017_021364b8(void* arg0) {
             }
             if (func_ov017_0213727c(arg0, 0, ((Boss03*)arg0)->unk1C0) == 0) {
                 func_ov017_02135eec(arg0, func_ov017_021360ac);
-                ((Boss03*)arg0)->unk1F8 = (u8)(((Boss03*)arg0)->unk1F8 | 2);
+                ((Boss03*)arg0)->unk1F8_8 = (u8)(((Boss03*)arg0)->unk1F8_8 | 2);
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
+            return;
+        default:
             return;
     }
 }
@@ -4125,11 +4054,9 @@ static void func_ov017_02136d90(void* arg0) {
     s32   var_r4;
     void* temp_r4;
 
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     temp_r4 = func_ov003_020cc750(1);
     switch (temp_r2) {
-        default:
-            return;
         case 0:
             temp_r0 = ((Boss03*)arg0)->unk1C0;
             if (temp_r0 == 0) {
@@ -4139,17 +4066,17 @@ static void func_ov017_02136d90(void* arg0) {
             if (BtlEnmAi_UpdateFlash(arg0) != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 2;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 2;
             return;
         case 1:
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 2;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 2;
             return;
         case 2:
             if (func_ov017_0213731c(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 3;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 3;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -4178,16 +4105,16 @@ static void func_ov017_02136d90(void* arg0) {
                 BtlEnmAi_FacePartner(arg0);
             }
             if (func_ov017_021373d8(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 4;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 4;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
             return;
         case 4:
             if (func_ov017_02137494(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 5;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 5;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -4199,16 +4126,21 @@ static void func_ov017_02136d90(void* arg0) {
 }
 
 static void func_ov017_02136fa0(void* arg0) {
-    SubroutineArgs subroutine_arg0;
-    void*          temp_r4;
+    struct {
+        void* unk0;
+        void* unk4;
+        void* unk8;
+        u16   unkC;
+    } subroutine_arg0;
+    void* temp_r4;
 
     temp_r4                = ((Boss03*)arg0)->unk188;
     ((Boss03*)arg0)->unk54 = (s32)(((Boss03*)arg0)->unk54 | 0x40000010);
     EasyFade_FadeBothDisplays(2, 0x10, 0x1000);
-    subroutine_arg0.unk0 = (s32)arg0;
-    subroutine_arg0.unk4 = 0;
-    subroutine_arg0.unk8 = 0;
+    subroutine_arg0.unk0 = arg0;
     subroutine_arg0.unkC = 1;
+    subroutine_arg0.unk8 = NULL;
+    subroutine_arg0.unk4 = NULL;
     BtlBoss03_SeqEntry_CreateTask(&subroutine_arg0);
     ((Boss03*)arg0)->unk1CC  = 0;
     ((Boss03*)temp_r4)->unk8 = 1;
@@ -4220,7 +4152,7 @@ static void func_ov017_02136fa0(void* arg0) {
 static void func_ov017_02137020(void* arg0) {
     s16 temp_r1;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r1) { /* irregular */
         case 0:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -4231,8 +4163,8 @@ static void func_ov017_02137020(void* arg0) {
             }
             EasyFade_FadeBothDisplays(0, 0, 0x1000);
             if (((s32)((Boss03*)arg0)->unk1C0 > 0) && (EasyFade_IsFading() == 0)) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -4241,26 +4173,24 @@ static void func_ov017_02137020(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1F8 = (u8)(((Boss03*)arg0)->unk1F8 | 2);
+            ((Boss03*)arg0)->unk1F8_8 = (u8)(((Boss03*)arg0)->unk1F8_8 | 2);
             func_ov017_02135eec(arg0, func_ov017_021360ac);
             return;
     }
 }
 
 static void func_ov017_02137110(void* arg0) {
-    s16   temp_r1;
-    u32   var_r1;
     u8    temp_r0;
+    u32   var_r1;
+    s16   temp_r1;
     void* temp_r3;
     void* temp_r3_2;
 
     temp_r1 = ((Boss03*)arg0)->unk1C0;
     if (temp_r1 == 0) {
         ((Boss03*)arg0)->unk1C0 = (s16)(temp_r1 + 1);
-        temp_r0                 = ((Boss03*)arg0)->unk1F8;
-        var_r1                  = (u32)(temp_r0 << 0x1F) >> 0x1F;
-        if (var_r1 != 0) {
-            ((Boss03*)arg0)->unk1F8 = (u8)(temp_r0 & ~1);
+        if (((Boss03*)arg0)->unk1F8_0 != 0) {
+            ((Boss03*)arg0)->unk1F8_8 = (u8)(((Boss03*)arg0)->unk1F8_8 & ~1);
             func_ov003_020cc784(gBattle->partner, 1);
             temp_r3                     = gBattle->partner;
             ((Boss03*)temp_r3)->unk54   = (s32)(((Boss03*)temp_r3)->unk54 & ~0x20000);
@@ -4360,14 +4290,13 @@ static s32 func_ov017_02137494(void* arg0, s32 arg1) {
         BtlSprite_SetAnimFromTable(arg0 + 0x84, 0, 1);
     }
     temp_r0 = ((Boss03*)arg0)->unkC8;
-    switch (temp_r0) { /* irregular */
+    switch (temp_r0) {
         case 0:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 1, 1);
                 BtlSe_PlayPanned(SEIDX_SE_B006_KINNKYORI_KOUGEKI_S, BtlStage_ToScreenX(1, ((Boss03*)arg0)->unk28));
             }
-        default:
-            return 1;
+            break;
         case 1:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 2, 1);
@@ -4385,16 +4314,17 @@ static s32 func_ov017_02137494(void* arg0, s32 arg1) {
             }
             BtlEnmAi_AttackAt(0xF90000U >> 0x10, arg0, ((Boss03*)arg0)->unk28 + var_r4, ((Boss03*)arg0)->unk2C,
                               ((Boss03*)arg0)->unk30 - (s32)var_r0);
-            /* Duplicate return node #18. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 2:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 func_ov017_02137228(arg0, 0);
                 return 0;
             }
-            /* Duplicate return node #18. Try simplifying control flow for better match */
-            return 1;
+            break;
+        default:
+            break;
     }
+    return 1;
 }
 
 static s32 func_ov017_02137600(void* arg0, s32 arg1) {
@@ -4412,13 +4342,12 @@ static s32 func_ov017_02137600(void* arg0, s32 arg1) {
         BtlSprite_SetAnimFromTable(arg0 + 0x84, 0, 1);
     }
     temp_r0 = ((Boss03*)arg0)->unkC8;
-    switch (temp_r0) { /* irregular */
+    switch (temp_r0) {
         case 0:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 1, 1);
             }
-        default:
-            return 1;
+            break;
         case 1:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 2, 1);
@@ -4427,42 +4356,38 @@ static s32 func_ov017_02137600(void* arg0, s32 arg1) {
                 BtlEnmAi_AttackAt(0xFAU, arg0, ((Boss03*)arg0)->unk28 + var_r5, ((Boss03*)arg0)->unk2C,
                                   ((Boss03*)arg0)->unk30 - 0x20000);
             }
-            /* Duplicate return node #17. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 2:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 func_ov017_02137228(arg0, 0);
                 return 0;
             }
-            /* Duplicate return node #17. Try simplifying control flow for better match */
-            return 1;
+            break;
+        default:
+            break;
     }
+    return 1;
 }
 
 static s16 func_ov017_02137730(void* arg0, s32 arg1) {
     return func_ov003_020cb910(arg0 + 0x1DC, arg0 + 0x1E0, arg0 + 0x1E4, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C,
-                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0, ((Boss03*)arg0)->unk1D4,
+                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0_32, ((Boss03*)arg0)->unk1D4_32,
                                ((Boss03*)arg0)->unk1D8, arg1);
 }
 
 static void func_ov017_0213778c(void* arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((Boss03*)arg0)->unk1D0 = arg1;
-    ((Boss03*)arg0)->unk1D4 = arg2;
-    ((Boss03*)arg0)->unk1D8 = arg3;
+    ((Boss03*)arg0)->unk1D0_32 = arg1;
+    ((Boss03*)arg0)->unk1D4_32 = arg2;
+    ((Boss03*)arg0)->unk1D8    = arg3;
 }
 
 static s32 func_ov017_0213779c(void* arg0) {
-    func_ov003_020cba54(((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0,
-                        ((Boss03*)arg0)->unk1D4, ((Boss03*)arg0)->unk1D8);
+    func_ov003_020cba54(((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0_32,
+                        ((Boss03*)arg0)->unk1D4_32, ((Boss03*)arg0)->unk1D8);
 }
 
 static s32 func_ov017_021377d4(void* arg0) {
-    s32 var_ip;
-
-    var_ip = 0x48000;
-    if (((Boss03*)arg0)->unk24 == 0) {
-        var_ip = -0x48000;
-    }
+    s32 var_ip = (((Boss03*)arg0)->unk24 == 0) ? -0x48000 : 0x48000;
     return func_ov003_020cc38c(gBattle->partner, ((Boss03*)arg0)->unk28 + var_ip, ((Boss03*)arg0)->unk2C,
                                ((Boss03*)arg0)->unk30 - 0x20000, 0x10000, 0x20000, 0x10000);
 }
@@ -4474,9 +4399,9 @@ static void func_ov017_02137834(void* arg0, s32 arg1) {
 static void func_ov017_02137848(void* arg0, s32 arg1) {
     s16 temp_r5;
 
-    temp_r5 = *(s32*)((char*)&data_ov017_021426fa + (arg1 * 4));
+    temp_r5 = ((s16*)&data_ov017_021426fa)[arg1 * 2];
     ((Boss03*)(arg0 + (arg1 * 2)))->unk200 =
-        (s16)(*(s32*)((char*)&data_ov017_021426f8 + (arg1 * 4)) + ((0 - temp_r5) + RNG_Next((temp_r5 * 2) + 1)));
+        (s16)(*(s16*)((char*)&data_ov017_021426f8 + (arg1 * 4)) + ((0 - temp_r5) + RNG_Next((temp_r5 * 2) + 1)));
 }
 
 static s32 func_ov017_0213789c(s32 arg0, s32 arg1) {
@@ -4488,14 +4413,12 @@ static s32 func_ov017_0213789c(s32 arg0, s32 arg1) {
 
 static void func_ov017_021378b8(void* arg0, s32 arg1) {
     s16* temp_r1;
-    s32  temp_r3;
 
-    temp_r3 = arg1 * 2;
     if ((s32)((Boss03*)(arg0 + (arg1 * 2)))->unk200 <= 0) {
         return;
     }
-    temp_r1              = arg0 + 0x200;
-    *(temp_r1 + temp_r3) = *(temp_r1 + temp_r3) - 1;
+    temp_r1       = (s16*)(arg0 + 0x200);
+    temp_r1[arg1] = temp_r1[arg1] - 1;
 }
 
 static s32 func_ov017_021378e4(void) {
@@ -4518,8 +4441,8 @@ static s32 func_ov017_02137914(TaskPool* pool, Task* task, void* args) {
     ((Boss03*)temp_r5)->unk54 = (s32)(((Boss03*)temp_r5)->unk54 | 0x20);
     func_ov003_020cb520(temp_r5, 0);
     func_ov017_02137834(temp_r5, 0);
-    ((Boss03*)temp_r5)->unk1CC = 1;
-    ((Boss03*)temp_r5)->unk1F8 = (u8)(((Boss03*)temp_r5)->unk1F8 & ~2);
+    ((Boss03*)temp_r5)->unk1CC   = 1;
+    ((Boss03*)temp_r5)->unk1F8_8 = (u8)(((Boss03*)temp_r5)->unk1F8_8 & ~2);
     if (gBattle->state == BATTLE_STATE_SETUP) {
         if (!(InputStatus.buttonState.currButtons & INPUT_BUTTON_A)) {
             ((Boss03*)temp_r5)->unk18C = (u16)(((Boss03*)temp_r5)->unk18C | 1);
@@ -4551,10 +4474,10 @@ static s32 func_ov017_02137914(TaskPool* pool, Task* task, void* args) {
 static s32 func_ov017_02137aa0(TaskPool* pool, Task* task, void* args) {
     void (*temp_r1_2)(void*);
     s16   temp_r1;
+    void* temp_r4;
     s16*  temp_r5;
     s32   temp_r0;
     s32   temp_r0_2;
-    void* temp_r4;
 
     temp_r4                    = task->data;
     temp_r5                    = ((Boss03*)((Boss03*)temp_r4)->unk184)->unk188;
@@ -4590,12 +4513,12 @@ static s32 func_ov017_02137aa0(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 func_ov017_02137ba8(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_RenderNoise(((Boss03*)task->data)->unk18);
+    BtlEnmAi_RenderNoise(task->data);
     return 1;
 }
 
 static s32 func_ov017_02137bbc(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_ReleaseNoise(((Boss03*)task->data)->unk18);
+    BtlEnmAi_ReleaseNoise(task->data);
     return 1;
 }
 
@@ -4611,9 +4534,9 @@ s32 func_ov017_02137bd0(TaskPool* pool, Task* task, void* args, s32 stage) {
 
 static void func_ov017_02137c18(void* arg0, void (*arg1)(void*)) {
     BtlEnmAi_ResetState(arg0);
-    ((Boss03*)arg0)->unk1C8 = arg1;
-    ((Boss03*)arg0)->unk1C4 = 0;
-    ((Boss03*)arg0)->unk1C0 = 0;
+    ((Boss03*)arg0)->unk1C8    = arg1;
+    ((Boss03*)arg0)->unk1C4_16 = 0;
+    ((Boss03*)arg0)->unk1C0    = 0;
 }
 
 static void func_ov017_02137c40(void* arg0) {
@@ -4625,10 +4548,10 @@ static void func_ov017_02137c54(void* arg0) {
     u32 temp_r1;
     u8  temp_r2;
 
-    temp_r2 = ((Boss03*)arg0)->unk208;
+    temp_r2 = ((Boss03*)arg0)->unk208_8;
     temp_r1 = (u32)(temp_r2 << 0x1D) >> 0x1F;
     if (temp_r1 != 0) {
-        ((Boss03*)arg0)->unk208 = (u8)(temp_r2 & ~4);
+        ((Boss03*)arg0)->unk208_8 = (u8)(temp_r2 & ~4);
         func_ov017_02137c18(arg0, func_ov017_021389d0);
         return;
     }
@@ -4670,7 +4593,7 @@ static void func_ov017_02137d64(void* arg0) {
 
     BtlEnmAi_FacePlayer(arg0);
     if ((func_ov017_02130630(1) == 0) || ((s32)((s32)(((Boss03*)arg0)->unk6C * 0x64) / (s16)((Boss03*)arg0)->unk6E) < 0x1E)) {
-        ((Boss03*)arg0)->unk208 = (u8)(((Boss03*)arg0)->unk208 & ~2);
+        ((Boss03*)arg0)->unk208_8 = (u8)(((Boss03*)arg0)->unk208_8 & ~2);
         func_ov017_02137c18(arg0, func_ov017_02138b70);
         func_ov017_0213e3b8();
         return;
@@ -4688,9 +4611,9 @@ static void func_ov017_02137d64(void* arg0) {
          (BtlTouch_GetSlashed(ACTOR_KIND_ENEMY) == arg0) || (BtlTouch_GetRapidTapped(ACTOR_KIND_ENEMY) == arg0)) &&
         ((u32)RNG_Next(0x64) < 0x14U))
     {
-        ((Boss03*)arg0)->unk208 = (u8)(((Boss03*)arg0)->unk208 | 4);
+        ((Boss03*)arg0)->unk208_8 = (u8)(((Boss03*)arg0)->unk208_8 | 4);
     }
-    temp_r3 = (u32)(((Boss03*)arg0)->unk208 << 0x1D) >> 0x1F;
+    temp_r3 = (u32)(((Boss03*)arg0)->unk208_8 << 0x1D) >> 0x1F;
     if ((temp_r3 != 0) || (temp_r2 = ((Boss03*)arg0)->unk1C0, ((s32)temp_r2 >= (s32)((Boss03*)arg0)->unk1C2))) {
         if ((temp_r3 != 0) || (BtlEnmAi_RollAttack(arg0) != 0)) {
             func_ov017_02137c54(arg0);
@@ -4709,25 +4632,25 @@ static void func_ov017_02137edc(void* arg0) {
     s32 temp_r6;
 
     temp_r6 = func_ov003_020cb744(0);
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
     temp_r4 = func_ov003_020cb7a4(0);
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) { /* irregular */
         case 0:
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
-            ((Boss03*)arg0)->unk1D0 = (s32)(RNG_Next((temp_r6 >> 0xC) + 1) << 0xC);
-            ((Boss03*)arg0)->unk1D4 = (s32)(RNG_Next((temp_r4 >> 0xC) + 1) << 0xC);
-            var_r1                  = 0;
-            ((Boss03*)arg0)->unk1D8 = 0;
-            if ((s32)((Boss03*)arg0)->unk1D0 > (s32)((Boss03*)arg0)->unk28) {
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
+            ((Boss03*)arg0)->unk1D0_32 = (s32)(RNG_Next((temp_r6 >> 0xC) + 1) << 0xC);
+            ((Boss03*)arg0)->unk1D4_32 = (s32)(RNG_Next((temp_r4 >> 0xC) + 1) << 0xC);
+            var_r1                     = 0;
+            ((Boss03*)arg0)->unk1D8    = 0;
+            if ((s32)((Boss03*)arg0)->unk1D0_32 > (s32)((Boss03*)arg0)->unk28) {
                 var_r1 = 1;
             }
             BtlEnmAi_SetFacing(arg0, var_r1);
             return;
         case 1:
             if (func_ov017_02138eb4(arg0, 1, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 2;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 2;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -4793,11 +4716,9 @@ static void func_ov017_021380dc(void* arg0) {
     s32   var_r0_9;
     void* temp_r4;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     temp_r4 = gBattle->player;
     switch (temp_r1) {
-        default:
-            return;
         case 0:
             temp_r0 = ((Boss03*)arg0)->unk1C0;
             if (temp_r0 == 0) {
@@ -4812,8 +4733,8 @@ static void func_ov017_021380dc(void* arg0) {
             if (((Boss03*)arg0)->unk204 != -1) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             temp_r0_2 = ((Boss03*)arg0)->unk1C0;
@@ -4822,9 +4743,9 @@ static void func_ov017_021380dc(void* arg0) {
                 BtlSprite_Release(arg0 + 0x84);
                 func_ov017_02140a8c(0, arg0 + 0x84, 9, 0);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 2, 1);
-                ((Boss03*)arg0)->unk1E8 = (s32)((Boss03*)arg0)->unk28;
-                ((Boss03*)arg0)->unk1EC = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)arg0)->unk1F0 = (s32)((Boss03*)arg0)->unk30;
+                ((Boss03*)arg0)->unk1E8_32 = (s32)((Boss03*)arg0)->unk28;
+                ((Boss03*)arg0)->unk1EC    = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)arg0)->unk1F0    = (s32)((Boss03*)arg0)->unk30;
                 if (((Boss03*)arg0)->unk24 == 0) {
                     ((Boss03*)arg0)->unk1DC = -0x8000;
                 } else {
@@ -4834,8 +4755,8 @@ static void func_ov017_021380dc(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 2;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 2;
             return;
         case 2:
             temp_r0_3 = ((Boss03*)arg0)->unk1C0;
@@ -4848,8 +4769,8 @@ static void func_ov017_021380dc(void* arg0) {
             }
             ((Boss03*)arg0)->unk28 = (s32)(((Boss03*)arg0)->unk28 + ((Boss03*)arg0)->unk1DC);
             if (func_ov017_02139550(arg0) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 3;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 3;
                 return;
             }
             BtlStage_WorldToScreen(0, &spA, &sp8, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
@@ -4862,8 +4783,8 @@ static void func_ov017_021380dc(void* arg0) {
             if (var_r0 != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 0xB;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 0xB;
             return;
         case 3:
             temp_r0_4 = ((Boss03*)arg0)->unk1C0;
@@ -4873,8 +4794,8 @@ static void func_ov017_021380dc(void* arg0) {
                 BtlSe_PlayPanned(SEIDX_SE_B006_TUKAMIKOUGEKI_01, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 4;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 4;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -4884,38 +4805,35 @@ static void func_ov017_021380dc(void* arg0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 5, 1);
                 BtlBoss03_EffCatch_CreateTask(arg0);
             }
-            if ((((u32)(((Boss03*)arg0)->unk208 << 0x1F) >> 0x1F) == 0) && (func_ov003_020cc354(temp_r4) == 0) &&
+            if ((((u32)(((Boss03*)arg0)->unk208_8 << 0x1F) >> 0x1F) == 0) && (func_ov003_020cc354(temp_r4) == 0) &&
                 (func_ov017_02139550(arg0) != 0))
             {
-                ((Boss03*)arg0)->unk208 = (u8)((((Boss03*)arg0)->unk208 & ~1) | 1);
+                ((Boss03*)arg0)->unk208_8 = (u8)((((Boss03*)arg0)->unk208_8 & ~1) | 1);
                 func_ov003_020cc784(temp_r4, 0);
                 BtlActor_SetPendingCommand(temp_r4, ACTOR_CMD_KNOCKDOWN);
-                ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 | 0x20000);
-                gBattle->flags            = (s32)(gBattle->flags | BATTLE_FLAG_NO_LEVEL_UP);
-                ((Boss03*)temp_r4)->unk10 = 0x12C;
+                ((Boss03*)temp_r4)->unk54    = (s32)(((Boss03*)temp_r4)->unk54 | 0x20000);
+                gBattle->flags               = (s32)(gBattle->flags | BATTLE_FLAG_NO_LEVEL_UP);
+                ((Boss03*)temp_r4)->unk10_16 = 0x12C;
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_2 = 1;
+                    ((Boss03*)temp_r4)->unk24 = 1;
                 } else {
-                    var_r0_2 = 0;
+                    ((Boss03*)temp_r4)->unk24 = 0;
                 }
-                ((Boss03*)temp_r4)->unk24 = var_r0_2;
                 func_ov003_020cc784(temp_r4, 0);
-                ((Boss03*)temp_r4)->unk38 = 0;
+                ((Boss03*)temp_r4)->unk38_32 = 0;
             }
-            if (((u32)(((Boss03*)arg0)->unk208 << 0x1F) >> 0x1F) != 0) {
-                temp_r0_5 = ((Boss03*)arg0)->unk28;
+            if (((u32)(((Boss03*)arg0)->unk208_8 << 0x1F) >> 0x1F) != 0) {
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_3 = temp_r0_5 - 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x48000);
                 } else {
-                    var_r0_3 = temp_r0_5 + 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x48000);
                 }
-                ((Boss03*)temp_r4)->unk28 = var_r0_3;
                 ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                 ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x20000);
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 5;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 5;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -4925,14 +4843,12 @@ static void func_ov017_021380dc(void* arg0) {
             if (temp_r0_6 == 0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0_6 + 1);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 6, 1);
-                if (((u32)(((Boss03*)arg0)->unk208 << 0x1F) >> 0x1F) != 0) {
-                    temp_r0_7 = ((Boss03*)arg0)->unk28;
+                if (((u32)(((Boss03*)arg0)->unk208_8 << 0x1F) >> 0x1F) != 0) {
                     if (((Boss03*)arg0)->unk24 == 0) {
-                        var_r0_4 = temp_r0_7 - 0x18000;
+                        ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x18000);
                     } else {
-                        var_r0_4 = temp_r0_7 + 0x18000;
+                        ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x18000);
                     }
-                    ((Boss03*)temp_r4)->unk28 = var_r0_4;
                     ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                     ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x70000);
                 }
@@ -4940,38 +4856,34 @@ static void func_ov017_021380dc(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 6;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 6;
             return;
         case 6:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 7, 1);
-                if (((u32)(((Boss03*)arg0)->unk208 << 0x1F) >> 0x1F) != 0) {
-                    temp_r0_8 = ((Boss03*)arg0)->unk28;
+                if (((u32)(((Boss03*)arg0)->unk208_8 << 0x1F) >> 0x1F) != 0) {
                     if (((Boss03*)arg0)->unk24 == 0) {
-                        var_r0_5 = temp_r0_8 - 0x18000;
+                        ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x18000);
                     } else {
-                        var_r0_5 = temp_r0_8 + 0x18000;
+                        ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x18000);
                     }
-                    ((Boss03*)temp_r4)->unk28 = var_r0_5;
                     ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                     ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x70000);
                 }
             }
-            if ((((u32)(((Boss03*)arg0)->unk208 << 0x1F) >> 0x1F) != 0) && (((Boss03*)arg0)->unk1C0 == 0xC)) {
-                temp_r0_9 = ((Boss03*)arg0)->unk28;
+            if ((((u32)(((Boss03*)arg0)->unk208_8 << 0x1F) >> 0x1F) != 0) && (((Boss03*)arg0)->unk1C0 == 0xC)) {
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_6 = temp_r0_9 - 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x48000);
                 } else {
-                    var_r0_6 = temp_r0_9 + 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x48000);
                 }
-                ((Boss03*)temp_r4)->unk28 = var_r0_6;
                 ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                 ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x50000);
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 7;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 7;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -4982,21 +4894,19 @@ static void func_ov017_021380dc(void* arg0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0_10 + 1);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 8, 1);
             }
-            if (((u32)(((Boss03*)arg0)->unk208 << 0x1F) >> 0x1F) != 0) {
-                temp_r0_11 = ((Boss03*)arg0)->unk28;
+            if (((u32)(((Boss03*)arg0)->unk208_8 << 0x1F) >> 0x1F) != 0) {
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_7 = temp_r0_11 - 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 - 0x48000);
                 } else {
-                    var_r0_7 = temp_r0_11 + 0x48000;
+                    ((Boss03*)temp_r4)->unk28 = (s32)(((Boss03*)arg0)->unk28 + 0x48000);
                 }
-                ((Boss03*)temp_r4)->unk28 = var_r0_7;
-                ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x20000);
-                ((Boss03*)temp_r4)->unk38 = 0x20000;
-                ((Boss03*)arg0)->unk208   = (u8)(((Boss03*)arg0)->unk208 & ~1);
+                ((Boss03*)temp_r4)->unk2C    = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)temp_r4)->unk30    = (s32)(((Boss03*)arg0)->unk30 - 0x20000);
+                ((Boss03*)temp_r4)->unk38_32 = 0x20000;
+                ((Boss03*)arg0)->unk208_8    = (u8)(((Boss03*)arg0)->unk208_8 & ~1);
                 func_ov003_020cc784(temp_r4, 1);
                 BtlCollision_SetDisabled(arg0 + 0x144, 0);
-                ((Boss03*)temp_r4)->unk10 = 0;
+                ((Boss03*)temp_r4)->unk10_16 = 0;
                 func_ov003_020cc784(temp_r4, 1);
                 func_ov017_0213e3a4();
                 BtlBoss03_FailPly_CreateTask(arg0, temp_r4);
@@ -5004,28 +4914,26 @@ static void func_ov017_021380dc(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 8;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 8;
             return;
         case 8:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 9, 1);
                 func_ov017_02139464(arg0, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
-                temp_r0_12 = ((Boss03*)arg0)->unk1D0;
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_8 = temp_r0_12 + 0x20000;
+                    ((Boss03*)arg0)->unk1D0_32 = (s32)(((Boss03*)arg0)->unk1D0_32 + 0x20000);
                 } else {
-                    var_r0_8 = temp_r0_12 - 0x20000;
+                    ((Boss03*)arg0)->unk1D0_32 = (s32)(((Boss03*)arg0)->unk1D0_32 - 0x20000);
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0_8;
                 ((Boss03*)arg0)->unk1C2 = func_ov017_02139408(arg0, 0x4000);
             }
             ((Boss03*)arg0)->unk28 = (s32)(((Boss03*)arg0)->unk28 + ((Boss03*)arg0)->unk1DC);
             ((Boss03*)arg0)->unk2C = (s32)(((Boss03*)arg0)->unk2C + ((Boss03*)arg0)->unk1E0);
             ((Boss03*)arg0)->unk30 = (s32)(((Boss03*)arg0)->unk30 + ((Boss03*)arg0)->unk1E4);
             if (((s32)((Boss03*)arg0)->unk1C0 >= (s32)((Boss03*)arg0)->unk1C2) || (func_ov003_020cc300(arg0, 0) == 0)) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 9;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 9;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -5051,7 +4959,7 @@ static void func_ov017_021380dc(void* arg0) {
                     var_r0_9 = BtlStage_ToWorldX(0, 0xC0);
                 }
                 func_ov017_02139464(arg0, var_r0_9, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
-                if ((s32)((Boss03*)arg0)->unk1D0 > (s32)((Boss03*)arg0)->unk28) {
+                if ((s32)((Boss03*)arg0)->unk1D0_32 > (s32)((Boss03*)arg0)->unk28) {
                     var_r1 = 1;
                 } else {
                     var_r1 = 0;
@@ -5066,23 +4974,25 @@ static void func_ov017_021380dc(void* arg0) {
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
             return;
+        default:
+            return;
     }
 }
 
 static void func_ov017_021389d0(void* arg0) {
-    s16   temp_r2;
-    s32   temp_r7;
-    s32   var_r4;
-    s32   var_r5;
     void* temp_r4;
+    s32   temp_r7;
+    s32   var_r5;
+    s32   var_r4;
+    s16   temp_r2;
 
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
     temp_r4 = func_ov003_020cc750(0);
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) { /* irregular */
         case 0:
             if (func_ov017_0213903c(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -5090,9 +5000,10 @@ static void func_ov017_021389d0(void* arg0) {
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 temp_r7 = ((Boss03*)temp_r4)->unk28;
-                var_r5  = 0x50000;
                 if ((u32)RNG_Next(0x64) < 0x32U) {
                     var_r5 = -0x50000;
+                } else {
+                    var_r5 = 0x50000;
                 }
                 ((Boss03*)arg0)->unk28 = (s32)(temp_r7 + var_r5);
                 ((Boss03*)arg0)->unk2C = (s32)((Boss03*)temp_r4)->unk2C;
@@ -5109,8 +5020,8 @@ static void func_ov017_021389d0(void* arg0) {
                 BtlEnmAi_FacePlayer(arg0);
             }
             if (func_ov017_021390e4(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 2;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 2;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -5126,17 +5037,22 @@ static void func_ov017_021389d0(void* arg0) {
 }
 
 static void func_ov017_02138b70(void* arg0) {
-    SubroutineArgs subroutine_arg0;
-    void*          temp_r4;
+    struct {
+        void* unk0;
+        void* unk4;
+        void* unk8;
+        u16   unkC;
+    } subroutine_arg0;
+    void* temp_r4;
 
     temp_r4                = ((Boss03*)arg0)->unk188;
     ((Boss03*)arg0)->unk54 = (s32)(((Boss03*)arg0)->unk54 | 0x10);
     BtlCollision_SetDisabled(arg0 + 0x144, 1);
     EasyFade_FadeBothDisplays(2, 0x10, 0x1000);
-    subroutine_arg0.unk0 = (s32)arg0;
-    subroutine_arg0.unk4 = 0;
-    subroutine_arg0.unk8 = 0;
+    subroutine_arg0.unk0 = arg0;
     subroutine_arg0.unkC = 1;
+    subroutine_arg0.unk8 = NULL;
+    subroutine_arg0.unk4 = NULL;
     BtlBoss03_SeqEntry_CreateTask(&subroutine_arg0);
     ((Boss03*)arg0)->unk1CC  = 0;
     ((Boss03*)temp_r4)->unk8 = 1;
@@ -5148,7 +5064,7 @@ static void func_ov017_02138b70(void* arg0) {
 static void func_ov017_02138bfc(void* arg0) {
     s16 temp_r1;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r1) { /* irregular */
         case 0:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -5158,8 +5074,8 @@ static void func_ov017_02138bfc(void* arg0) {
             }
             EasyFade_FadeBothDisplays(0, 0, 0x1000);
             if (((s32)((Boss03*)arg0)->unk1C0 > 0) && (EasyFade_IsFading() == 0)) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -5168,7 +5084,7 @@ static void func_ov017_02138bfc(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk208 = (u8)(((Boss03*)arg0)->unk208 | 2);
+            ((Boss03*)arg0)->unk208_8 = (u8)(((Boss03*)arg0)->unk208_8 | 2);
             func_ov017_02137c18(arg0, func_ov017_02137d64);
             return;
     }
@@ -5195,9 +5111,8 @@ static void func_ov017_02138ce0(void* arg0) {
             }
             BtlSe_PlayPanned(var_r5, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
         }
-        temp_r0 = ((Boss03*)arg0)->unk208;
-        if (((u32)(temp_r0 << 0x1F) >> 0x1F) != 0) {
-            ((Boss03*)arg0)->unk208 = (u8)(temp_r0 & ~1);
+        if (((Boss03*)arg0)->unk208_0 != 0) {
+            ((Boss03*)arg0)->unk208_8 = (u8)(((Boss03*)arg0)->unk208_8 & ~1);
             func_ov003_020cc784(gBattle->player, 1);
             BtlCollision_SetDisabled(arg0 + 0x144, 0);
             temp_r3                     = gBattle->player;
@@ -5318,33 +5233,33 @@ static s32 func_ov017_02139194(void* arg0, s16 arg1) {
         func_ov017_02140a8c(0, arg0 + 0x84, 0xC, 0);
         BtlSprite_SetAnimFromTable(arg0 + 0x84, 0, 1);
     }
-    temp_r0 = ((Boss03*)arg0)->unkC8;
     if (((Boss03*)arg0)->unk24 == 1) {
         var_r5 = 0x40000;
     }
-    switch (temp_r0) { /* irregular */
+    temp_r0 = ((Boss03*)arg0)->unkC8;
+    switch (temp_r0) {
         case 0:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 1, 1);
                 BtlSe_PlayPanned(SEIDX_SE_B006_KINNKYORI_KOUGEKI_S, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
             }
-        default:
-            return 1;
+            break;
         case 1:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 2, 1);
             }
             BtlEnmAi_AttackAt(0xF3U, arg0, ((Boss03*)arg0)->unk28 + var_r5, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
-            /* Duplicate return node #15. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 2:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 func_ov017_02138fdc(arg0, 0);
                 return 0;
             }
-            /* Duplicate return node #15. Try simplifying control flow for better match */
-            return 1;
+            break;
+        default:
+            break;
     }
+    return 1;
 }
 
 static s32 func_ov017_021392b8(void* arg0, s32 arg1) {
@@ -5366,13 +5281,12 @@ static s32 func_ov017_021392b8(void* arg0, s32 arg1) {
         BtlSprite_SetAnimFromTable(arg0 + 0x84, 0, 1);
     }
     temp_r0 = ((Boss03*)arg0)->unkC8;
-    switch (temp_r0) { /* irregular */
+    switch (temp_r0) {
         case 0:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 1, 1);
             }
-        default:
-            return 1;
+            break;
         case 1:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 2, 1);
@@ -5384,41 +5298,40 @@ static s32 func_ov017_021392b8(void* arg0, s32 arg1) {
                 ((Boss03*)temp_r6)->unk40 = var_r5;
                 ((Boss03*)temp_r6)->unk48 = 0x19A;
             }
-            /* Duplicate return node #18. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 2:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 func_ov017_02138fdc(arg0, 0);
                 return 0;
             }
-            /* Duplicate return node #18. Try simplifying control flow for better match */
-            return 1;
+            break;
     }
+    return 1;
 }
 
 static s16 func_ov017_02139408(void* arg0, s32 arg1) {
     return func_ov003_020cb910(arg0 + 0x1DC, arg0 + 0x1E0, arg0 + 0x1E4, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C,
-                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0, ((Boss03*)arg0)->unk1D4,
+                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0_32, ((Boss03*)arg0)->unk1D4_32,
                                ((Boss03*)arg0)->unk1D8, arg1);
 }
 
 static void func_ov017_02139464(void* arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((Boss03*)arg0)->unk1D0 = arg1;
-    ((Boss03*)arg0)->unk1D4 = arg2;
-    ((Boss03*)arg0)->unk1D8 = arg3;
+    ((Boss03*)arg0)->unk1D0_32 = arg1;
+    ((Boss03*)arg0)->unk1D4_32 = arg2;
+    ((Boss03*)arg0)->unk1D8    = arg3;
 }
 
 static s32 func_ov017_02139474(void* arg0) {
-    func_ov003_020cba54(((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0,
-                        ((Boss03*)arg0)->unk1D4, ((Boss03*)arg0)->unk1D8);
+    func_ov003_020cba54(((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0_32,
+                        ((Boss03*)arg0)->unk1D4_32, ((Boss03*)arg0)->unk1D8);
 }
 
 static void func_ov017_021394ac(void* arg0, s32 arg1) {
     s16 temp_r5;
 
-    temp_r5 = *(s32*)((char*)&data_ov017_0214357e + (arg1 * 4));
+    temp_r5 = ((s16*)&data_ov017_0214357e)[arg1 * 2];
     ((Boss03*)(arg0 + (arg1 * 2)))->unk202 =
-        (s16)(*(s32*)((char*)&data_ov017_0214357c + (arg1 * 4)) + ((0 - temp_r5) + RNG_Next((temp_r5 * 2) + 1)));
+        (s16)(*(s16*)((char*)&data_ov017_0214357c + (arg1 * 4)) + ((0 - temp_r5) + RNG_Next((temp_r5 * 2) + 1)));
 }
 
 static void func_ov017_02139500(void* arg0, s32 arg1) {
@@ -5441,12 +5354,7 @@ static s32 func_ov017_02139534(void* arg0, s32 arg1) {
 }
 
 static s32 func_ov017_02139550(void* arg0) {
-    s32 var_ip;
-
-    var_ip = 0x48000;
-    if (((Boss03*)arg0)->unk24 == 0) {
-        var_ip = -0x48000;
-    }
+    s32 var_ip = (((Boss03*)arg0)->unk24 == 0) ? -0x48000 : 0x48000;
     return func_ov003_020cc38c(gBattle->player, ((Boss03*)arg0)->unk28 + var_ip, ((Boss03*)arg0)->unk2C,
                                ((Boss03*)arg0)->unk30, 0x10000, 0x20000, 0x10000);
 }
@@ -5458,7 +5366,6 @@ static s32 BtlBoss03_02_UG_RunTask(TaskPool* pool, Task* task, void* args, s32 s
 const TaskHandle Tsk_BtlBoss03_02_UG = {"Tsk_BtlBoss03_02_UG", BtlBoss03_02_UG_RunTask, 0x218};
 
 static s32 BtlBoss03_02_UG_Init(TaskPool* pool, Task* task, void* args) {
-    u8    temp_r1;
     void* temp_r4;
     void* temp_r5;
 
@@ -5476,14 +5383,13 @@ static s32 BtlBoss03_02_UG_Init(TaskPool* pool, Task* task, void* args) {
     BtlEnmMgr_InitActor((BattleEnemyActor*)temp_r4, args);
     BtlEnmAi_LoadMainSprite((BattleEnemyActor*)temp_r4);
     BtlEnmAi_FacePlayer((BattleEnemyActor*)temp_r4);
-    ((Boss03*)temp_r4)->unk54  = (s32)(((Boss03*)temp_r4)->unk54 | 0x40000020);
-    ((Boss03*)temp_r4)->unk188 = (void*)(temp_r4 + 0x1F4);
-    ((Boss03*)temp_r4)->unk1CC = 1;
-    ((Boss03*)temp_r4)->unk210 = -1;
+    ((Boss03*)temp_r4)->unk54     = (s32)(((Boss03*)temp_r4)->unk54 | 0x40000020);
+    ((Boss03*)temp_r4)->unk188    = (void*)(temp_r4 + 0x1F4);
+    ((Boss03*)temp_r4)->unk1CC    = 1;
+    ((Boss03*)temp_r4)->unk210_32 = -1;
     func_ov017_021394ac(temp_r4, 0);
-    temp_r1 = ((Boss03*)temp_r4)->unk208;
     if (gBattle->state == BATTLE_STATE_SETUP) {
-        ((Boss03*)temp_r4)->unk208 = (u8)(temp_r1 | 2);
+        ((Boss03*)temp_r4)->unk208_8 = (u8)(((Boss03*)temp_r4)->unk208_8 | 2);
         Input_PollState(&InputStatus);
         if (!(InputStatus.buttonState.currButtons & INPUT_BUTTON_A)) {
             func_ov017_02137c18(temp_r4, func_ov017_02137cd4);
@@ -5496,8 +5402,8 @@ static s32 BtlBoss03_02_UG_Init(TaskPool* pool, Task* task, void* args) {
             BtlSprite_Release(temp_r4 + 0x84);
         }
     } else {
-        ((Boss03*)temp_r4)->unk208 = (u8)(temp_r1 & ~2);
-        ((Boss03*)temp_r4)->unk6C  = (s16)((Boss03*)temp_r5)->unk6C;
+        ((Boss03*)temp_r4)->unk208_8 = (u8)(((Boss03*)temp_r4)->unk208_8 & ~2);
+        ((Boss03*)temp_r4)->unk6C    = (s16)((Boss03*)temp_r5)->unk6C;
         if (!(((Boss03*)temp_r5)->unk18C & 1)) {
             ((Boss03*)temp_r4)->unk28 = (s32)((Boss03*)temp_r5)->unk28;
             ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)temp_r5)->unk2C;
@@ -5517,12 +5423,12 @@ static s32 BtlBoss03_02_UG_Init(TaskPool* pool, Task* task, void* args) {
 static s32 BtlBoss03_02_UG_Update(TaskPool* pool, Task* task, void* args) {
     void (*temp_r1_2)(void*);
     s16   temp_r1;
+    void* temp_r4;
     s16*  temp_r5;
     s32   temp_r0;
     s32   temp_r0_2;
-    void* temp_r4;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
+    temp_r4 = task->data;
     temp_r5 = ((Boss03*)temp_r4)->unk188;
     if (BtlEnmMgr_IsPausedForSpecial(temp_r4) != 0) {
         if (((Boss03*)temp_r4)->unk20 == 6) {
@@ -5535,8 +5441,8 @@ static s32 BtlBoss03_02_UG_Update(TaskPool* pool, Task* task, void* args) {
         case ACTOR_CMD_DEFEAT:
             break;
         case ACTOR_CMD_KNOCKDOWN:
-            if (((u32)(((Boss03*)temp_r4)->unk208 << 0x1E) >> 0x1F) == 0) {
-                ((Boss03*)temp_r4)->unk38 = 0;
+            if (((u32)(((Boss03*)temp_r4)->unk208_8 << 0x1E) >> 0x1F) == 0) {
+                ((Boss03*)temp_r4)->unk38_32 = 0;
             } else {
                 BtlCollision_SetDisabled(&((BattleEnemyActor*)temp_r4)->collider, 0);
                 ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 & ~0x10000000);
@@ -5545,9 +5451,9 @@ static s32 BtlBoss03_02_UG_Update(TaskPool* pool, Task* task, void* args) {
             break;
         case ACTOR_CMD_FEAT:
             BtlCollision_SetDisabled(&((BattleEnemyActor*)temp_r4)->collider, 0);
-            temp_r0_2                 = (((Boss03*)temp_r4)->unk54 & ~0x10000000) | 1;
-            ((Boss03*)temp_r4)->unk54 = temp_r0_2;
-            if (temp_r0_2 == 0) {
+            ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 & ~0x10000000);
+            ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 | 1);
+            if (((Boss03*)temp_r4)->unk54 == 0) {
                 func_ov017_02137c18(temp_r4, func_ov017_02138e44);
             }
             break;
@@ -5555,7 +5461,7 @@ static s32 BtlBoss03_02_UG_Update(TaskPool* pool, Task* task, void* args) {
     if ((gBattle->state == BATTLE_STATE_FIGHT) && (BtlEnmMgr_IsPausedForSpecial(temp_r4) == 0)) {
         func_ov017_02139500(temp_r4, 0);
     }
-    if (((Boss03*)temp_r4)->unk210 != -1) {
+    if (((Boss03*)temp_r4)->unk210_32 != -1) {
         ((Boss03*)temp_r4)->unk214 = (s32)(((Boss03*)temp_r4)->unk214 + 1);
     }
     temp_r1 = ((Boss03*)temp_r4)->unk200 - ((Boss03*)temp_r4)->unk6C;
@@ -5573,16 +5479,11 @@ static s32 BtlBoss03_02_UG_Update(TaskPool* pool, Task* task, void* args) {
 
 static s32 BtlBoss03_02_UG_Render(TaskPool* pool, Task* task, void* args) {
     s32   temp_r1;
-    s32   var_z;
     void* temp_r4;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
-    temp_r1 = ((Boss03*)temp_r4)->unk210;
-    var_z   = temp_r1 == -1;
-    if (temp_r1 != -1) {
-        var_z = ((Boss03*)temp_r4)->unk214 == 0;
-    }
-    if (var_z) {
+    temp_r4 = task->data;
+    temp_r1 = ((Boss03*)temp_r4)->unk210_32;
+    if ((temp_r1 == -1) || (((Boss03*)temp_r4)->unk214 == 0)) {
         BtlEnmAi_Render(temp_r4);
     } else {
         BtlEnmAi_UpdateAffine(temp_r4);
@@ -5594,7 +5495,7 @@ static s32 BtlBoss03_02_UG_Render(TaskPool* pool, Task* task, void* args) {
 static s32 BtlBoss03_02_UG_Destroy(TaskPool* pool, Task* task, void* args) {
     void* temp_r4;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
+    temp_r4 = task->data;
     BtlEnmAi_ReleaseMain(temp_r4);
     if (((Boss03*)temp_r4)->unk1FC == 0) {
         func_ov017_0213e074();
@@ -5614,9 +5515,9 @@ static s32 BtlBoss03_02_UG_RunTask(TaskPool* pool, Task* task, void* args, s32 s
 
 static void func_ov017_021399dc(void* arg0, void (*arg1)(void*)) {
     BtlEnmAi_ResetState(arg0);
-    ((Boss03*)arg0)->unk1C8 = arg1;
-    ((Boss03*)arg0)->unk1C4 = 0;
-    ((Boss03*)arg0)->unk1C0 = 0;
+    ((Boss03*)arg0)->unk1C8    = arg1;
+    ((Boss03*)arg0)->unk1C4_16 = 0;
+    ((Boss03*)arg0)->unk1C0    = 0;
 }
 
 static void func_ov017_02139a04(void* arg0) {
@@ -5722,16 +5623,16 @@ static void func_ov017_02139c54(void* arg0) {
 static void func_ov017_02139d14(void* arg0) {
     s16 temp_r2;
 
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) { /* irregular */
         case 0:
             if (((Boss03*)arg0)->unk1C0 == 0) {
-                ((Boss03*)arg0)->unk54  = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
-                ((Boss03*)arg0)->unk1FA = (u8)(((Boss03*)arg0)->unk1FA & ~8);
+                ((Boss03*)arg0)->unk54    = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
+                ((Boss03*)arg0)->unk1FA_8 = (u8)(((Boss03*)arg0)->unk1FA_8 & ~8);
             }
             if (func_ov017_0213a818(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -5739,7 +5640,7 @@ static void func_ov017_02139d14(void* arg0) {
         case 1:
             if (func_ov017_0213a8e0(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
                 func_ov017_021399dc(arg0, func_ov017_02139b40);
-                ((Boss03*)arg0)->unk1FA = (u8)(((Boss03*)arg0)->unk1FA | 8);
+                ((Boss03*)arg0)->unk1FA_8 = (u8)(((Boss03*)arg0)->unk1FA_8 | 8);
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -5751,18 +5652,15 @@ static void func_ov017_02139de0(void* arg0) {
     s16 temp_r0;
     s16 temp_r2;
 
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) { /* irregular */
         case 0:
             temp_r0 = ((Boss03*)arg0)->unk1C0;
             if (temp_r0 == 0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0 + 1);
-                if ((func_ov017_0213ada0() != 0) && (((Boss03*)arg0)->unk30 != 0)) {
-                    /* Duplicate return node #11. Try simplifying control flow for better match */
-                    func_ov017_021399dc(arg0, func_ov017_02139d14);
-                    return;
-                }
-                if ((func_ov017_0213ada0() == 0) && (((Boss03*)arg0)->unk30 == 0)) {
+                if (((func_ov017_0213ada0() != 0) && (((Boss03*)arg0)->unk30 != 0)) ||
+                    ((func_ov017_0213ada0() == 0) && (((Boss03*)arg0)->unk30 == 0)))
+                {
                     func_ov017_021399dc(arg0, func_ov017_02139d14);
                     return;
                 }
@@ -5773,8 +5671,8 @@ static void func_ov017_02139de0(void* arg0) {
             if (BtlEnmAi_UpdateFlash(arg0) != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -5796,7 +5694,7 @@ static void func_ov017_02139f1c(void* arg0) {
     s16 temp_r0;
     s16 temp_r2;
 
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) { /* irregular */
         case 0:
             temp_r0 = ((Boss03*)arg0)->unk1C0;
@@ -5807,8 +5705,8 @@ static void func_ov017_02139f1c(void* arg0) {
             if (BtlEnmAi_UpdateFlash(arg0) != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -5842,22 +5740,22 @@ static void func_ov017_0213a01c(void* arg0) {
     u8    temp_r0_4;
     void* temp_r0_6;
 
-    temp_r0 = ((Boss03*)arg0)->unk1C4;
+    temp_r0 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r0) {
         default:
-            return;
+            break;
         case 0:
             temp_r0_2 = ((Boss03*)arg0)->unk1C0;
             if (temp_r0_2 == 0) {
-                ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0_2 + 1);
-                ((Boss03*)arg0)->unk54  = (s32)(((Boss03*)arg0)->unk54 & ~0x40000000);
-                ((Boss03*)arg0)->unk1FA = (u8)(((Boss03*)arg0)->unk1FA & ~8);
+                ((Boss03*)arg0)->unk1C0   = (s16)(temp_r0_2 + 1);
+                ((Boss03*)arg0)->unk54    = (s32)(((Boss03*)arg0)->unk54 & ~0x40000000);
+                ((Boss03*)arg0)->unk1FA_8 = (u8)(((Boss03*)arg0)->unk1FA_8 & ~8);
             }
             if (BtlEnmAi_UpdateFlash(arg0) != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             temp_r0_3 = ((Boss03*)arg0)->unk1C0;
@@ -5872,22 +5770,22 @@ static void func_ov017_0213a01c(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 2;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 2;
             return;
         case 2:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 0xD, 0);
                 if ((s32)((Boss03*)arg0)->unk28 < (s32)(func_ov003_020cb744(1) >> 1)) {
-                    var_r0 = func_ov003_020cb764(0) + 0x20000;
+                    var_r0 = func_ov003_020cb764(1) + 0x20000;
                 } else {
-                    var_r0 = func_ov003_020cb764(0) - 0x20000;
+                    var_r0 = func_ov003_020cb764(1) - 0x20000;
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0;
-                ((Boss03*)arg0)->unk1D4 = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)arg0)->unk1D8 = (s32)((Boss03*)arg0)->unk30;
-                ((Boss03*)arg0)->unk1C2 = func_ov017_0213ac5c(arg0, 0x8000);
-                ((Boss03*)arg0)->unk1F4 = BtlBoss03_EffRush_CreateTask(arg0);
+                ((Boss03*)arg0)->unk1D0_32 = var_r0;
+                ((Boss03*)arg0)->unk1D4_32 = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)arg0)->unk1D8    = (s32)((Boss03*)arg0)->unk30;
+                ((Boss03*)arg0)->unk1C2    = func_ov017_0213ac5c(arg0, 0x8000);
+                ((Boss03*)arg0)->unk1F4_32 = BtlBoss03_EffRush_CreateTask(arg0);
             }
             temp_r0_4 = ((Boss03*)BtlHit_GetAttackInfo(0xFD))->unk7;
             temp_r0_5 = temp_r0_4 << 0xC;
@@ -5903,25 +5801,25 @@ static void func_ov017_0213a01c(void* arg0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r2 + 1);
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 3;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 3;
             return;
         case 3:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 0xE, 1);
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_3 = func_ov003_020cb764(0) - 0x40000;
+                    var_r0_3 = func_ov003_020cb764(1) - 0x40000;
                 } else {
-                    var_r0_3 = func_ov003_020cb764(0) + 0x40000;
+                    var_r0_3 = func_ov003_020cb764(1) + 0x40000;
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0_3;
-                ((Boss03*)arg0)->unk1D4 = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)arg0)->unk1D8 = (s32)((Boss03*)arg0)->unk30;
-                ((Boss03*)arg0)->unk1C2 = func_ov017_0213ac5c(arg0, 0x4000);
+                ((Boss03*)arg0)->unk1D0_32 = var_r0_3;
+                ((Boss03*)arg0)->unk1D4_32 = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)arg0)->unk1D8    = (s32)((Boss03*)arg0)->unk30;
+                ((Boss03*)arg0)->unk1C2    = func_ov017_0213ac5c(arg0, 0x4000);
                 EasyTask_ValidateTaskId(&gBattle->subPool, arg0 + 0x1F4);
-                temp_r0_6 = EasyTask_GetTaskById(&gBattle->subPool, ((Boss03*)arg0)->unk1F4);
+                temp_r0_6 = EasyTask_GetTaskById(&gBattle->subPool, ((Boss03*)arg0)->unk1F4_32);
                 if (temp_r0_6 != NULL) {
-                    ((Boss03*)temp_r0_6)->unk4 = (u16)(((Boss03*)temp_r0_6)->unk4 | 0x10);
+                    ((Boss03*)temp_r0_6)->unk4_u16 |= 0x10;
                 }
             }
             temp_r2_2 = ((Boss03*)arg0)->unk1C0;
@@ -5929,33 +5827,33 @@ static void func_ov017_0213a01c(void* arg0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r2_2 + 1);
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 4;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 4;
             return;
         case 4:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 0xF, 0);
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_4 = func_ov003_020cb764(0) - 0x50000;
+                    var_r0_4 = func_ov003_020cb764(1) - 0x50000;
                 } else {
-                    var_r0_4 = func_ov003_020cb764(0) + 0x50000;
+                    var_r0_4 = func_ov003_020cb764(1) + 0x50000;
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0_4;
-                ((Boss03*)arg0)->unk1D4 = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)arg0)->unk1D8 = (s32)((Boss03*)arg0)->unk30;
-                ((Boss03*)arg0)->unk1C2 = func_ov017_0213ac5c(arg0, 0x2000);
+                ((Boss03*)arg0)->unk1D0_32 = var_r0_4;
+                ((Boss03*)arg0)->unk1D4_32 = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)arg0)->unk1D8    = (s32)((Boss03*)arg0)->unk30;
+                ((Boss03*)arg0)->unk1C2    = func_ov017_0213ac5c(arg0, 0x2000);
             }
             temp_r2_3 = ((Boss03*)arg0)->unk1C0;
             if ((s32)temp_r2_3 < (s32)((Boss03*)arg0)->unk1C2) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r2_3 + 1);
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 5;
-            ((Boss03*)arg0)->unk28  = (s32)((Boss03*)arg0)->unk1D0;
-            ((Boss03*)arg0)->unk1E4 = 0;
-            ((Boss03*)arg0)->unk1E0 = 0;
-            ((Boss03*)arg0)->unk1DC = 0;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 5;
+            ((Boss03*)arg0)->unk28     = (s32)((Boss03*)arg0)->unk1D0_32;
+            ((Boss03*)arg0)->unk1E4    = 0;
+            ((Boss03*)arg0)->unk1E0    = 0;
+            ((Boss03*)arg0)->unk1DC    = 0;
             return;
         case 5:
             temp_r0_7 = ((Boss03*)arg0)->unk1C0;
@@ -5967,7 +5865,7 @@ static void func_ov017_0213a01c(void* arg0) {
                 return;
             }
             func_ov017_021399dc(arg0, func_ov017_02139b40);
-            ((Boss03*)arg0)->unk1FA = (u8)(((Boss03*)arg0)->unk1FA | 8);
+            ((Boss03*)arg0)->unk1FA_8 = (u8)(((Boss03*)arg0)->unk1FA_8 | 8);
             return;
     }
 }
@@ -5977,10 +5875,10 @@ static void func_ov017_0213a458(void* arg0) {
         BtlSprite_Release(arg0 + 0x84);
         func_ov017_02140a8c(1, arg0 + 0x84, 9, 0);
         BtlSprite_SetAnimFromTable(arg0 + 0x84, 0xB, 1);
-        ((Boss03*)arg0)->unk54  = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
-        ((Boss03*)arg0)->unk1FA = (u8)(((Boss03*)arg0)->unk1FA & ~8);
+        ((Boss03*)arg0)->unk54    = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
+        ((Boss03*)arg0)->unk1FA_8 = (u8)(((Boss03*)arg0)->unk1FA_8 & ~8);
     }
-    if ((((Boss03*)arg0)->unk9A == 0xD) && (((Boss03*)arg0)->unk8C == 1)) {
+    if ((((Boss03*)arg0)->unk9A == 0xD) && (((Boss03*)arg0)->unk8C_16 == 1)) {
         if (func_ov017_0213ef4c() > 0) {
             do {
                 func_ov017_02140cbc(arg0);
@@ -5992,14 +5890,14 @@ static void func_ov017_0213a458(void* arg0) {
     }
     if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
         func_ov017_021399dc(arg0, func_ov017_02139b40);
-        ((Boss03*)arg0)->unk1FA = (u8)(((Boss03*)arg0)->unk1FA & ~8);
+        ((Boss03*)arg0)->unk1FA_8 = (u8)(((Boss03*)arg0)->unk1FA_8 & ~8);
         return;
     }
     ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
 }
 
 static void func_ov017_0213a558(void* arg0) {
-    s16 temp_r1 = ((Boss03*)arg0)->unk1C4;
+    s16 temp_r1 = ((Boss03*)arg0)->unk1C4_16;
 
     switch (temp_r1) { /* irregular */
         case 0:
@@ -6007,13 +5905,13 @@ static void func_ov017_0213a558(void* arg0) {
                 BtlSprite_Release(arg0 + 0x84);
                 func_ov017_02140a8c(1, arg0 + 0x84, 0xB, 0);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 2, 1);
-                ((Boss03*)arg0)->unk54  = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
-                ((Boss03*)arg0)->unk1FA = (u8)(((Boss03*)arg0)->unk1FA & ~8);
+                ((Boss03*)arg0)->unk54    = (s32)(((Boss03*)arg0)->unk54 | 0x40000000);
+                ((Boss03*)arg0)->unk1FA_8 = (u8)(((Boss03*)arg0)->unk1FA_8 & ~8);
             }
             EasyFade_FadeBothDisplays(0, 0, 0x1000);
             if (((s32)((Boss03*)arg0)->unk1C0 > 0) && (EasyFade_IsFading() == 0)) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 1;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 1;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -6027,7 +5925,7 @@ static void func_ov017_0213a558(void* arg0) {
                 ((Boss03*)arg0)->unk54 = (s32)(((Boss03*)arg0)->unk54 | 0x2000);
                 BtlEnmAi_Defeat(arg0);
             }
-            ((Boss03*)arg0)->unk1FA = (u8)(((Boss03*)arg0)->unk1FA | 8);
+            ((Boss03*)arg0)->unk1FA_8 = (u8)(((Boss03*)arg0)->unk1FA_8 | 8);
             return;
     }
 }
@@ -6117,11 +6015,10 @@ static s32 func_ov017_0213a8e0(void* arg0, s16 arg1) {
         ((Boss03*)arg0)->unk18C = (u16)(((Boss03*)arg0)->unk18C & ~1);
         func_ov017_021302f0(arg0);
         if (func_ov017_0213ada0() != 0) {
-            var_r0 = 0;
+            ((Boss03*)arg0)->unk30 = 0;
         } else {
-            var_r0 = -0x40000;
+            ((Boss03*)arg0)->unk30 = -0x40000;
         }
-        ((Boss03*)arg0)->unk30 = var_r0;
         BtlEnmAi_FacePartner(arg0);
         BtlSprite_Release(arg0 + 0x84);
         func_ov017_02140a8c(1, arg0 + 0x84, 0xB, 0);
@@ -6153,17 +6050,16 @@ static s32 func_ov017_0213a9cc(void* arg0, s16 arg1) {
         func_ov017_02140a8c(1, arg0 + 0x84, 0xC, 0);
         BtlSprite_SetAnimFromTable(arg0 + 0x84, 3, 1);
     }
-    temp_r0 = ((Boss03*)arg0)->unkC8;
     if (((Boss03*)arg0)->unk24 == 1) {
         var_r4 = 0x40000;
     }
-    switch (temp_r0) { /* irregular */
+    temp_r0 = ((Boss03*)arg0)->unkC8;
+    switch (temp_r0) {
         case 3:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 4, 1);
             }
-        default:
-            return 1;
+            break;
         case 4:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 5, 1);
@@ -6177,16 +6073,17 @@ static s32 func_ov017_0213a9cc(void* arg0, s16 arg1) {
             }
             BtlEnmAi_AttackAt(0xF90000U >> 0x10, arg0, ((Boss03*)arg0)->unk28 + var_r4, ((Boss03*)arg0)->unk2C,
                               ((Boss03*)arg0)->unk30 - (s32)var_r0);
-            /* Duplicate return node #18. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 5:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 func_ov017_0213a7a0(arg0, 0);
                 return 0;
             }
-            /* Duplicate return node #18. Try simplifying control flow for better match */
-            return 1;
+            break;
+        default:
+            break;
     }
+    return 1;
 }
 
 static s32 func_ov017_0213ab24(void* arg0, s32 arg1) {
@@ -6204,13 +6101,12 @@ static s32 func_ov017_0213ab24(void* arg0, s32 arg1) {
         BtlSprite_SetAnimFromTable(arg0 + 0x84, 3, 1);
     }
     temp_r0 = ((Boss03*)arg0)->unkC8;
-    switch (temp_r0) { /* irregular */
+    switch (temp_r0) {
         case 3:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 4, 1);
             }
-        default:
-            return 1;
+            break;
         case 4:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 5, 1);
@@ -6220,72 +6116,61 @@ static s32 func_ov017_0213ab24(void* arg0, s32 arg1) {
                 BtlEnmAi_AttackAt(0xFAU, arg0, ((Boss03*)arg0)->unk28 + var_r5, ((Boss03*)arg0)->unk2C,
                                   ((Boss03*)arg0)->unk30 - 0x20000);
             }
-            /* Duplicate return node #17. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 5:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 func_ov017_0213a7a0(arg0, 0);
                 return 0;
             }
-            /* Duplicate return node #17. Try simplifying control flow for better match */
-            return 1;
+            break;
+        default:
+            break;
     }
+    return 1;
 }
 
 static s16 func_ov017_0213ac5c(void* arg0, s32 arg1) {
     return func_ov003_020cb910(arg0 + 0x1DC, arg0 + 0x1E0, arg0 + 0x1E4, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C,
-                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0, ((Boss03*)arg0)->unk1D4,
+                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0_32, ((Boss03*)arg0)->unk1D4_32,
                                ((Boss03*)arg0)->unk1D8, arg1);
 }
 
 static void func_ov017_0213acb8(void* arg0, s32 arg1, s16 arg2) {
-    ((Boss03*)(arg0 + (arg1 * 2)))->unk1EC = arg2;
+    ((Boss03*)(arg0 + (arg1 * 2)))->unk1EC_16 = arg2;
 }
 
 static void func_ov017_0213acc8(void* arg0, s32 arg1) {
     s16 temp_r5;
 
-    temp_r5 = *(s32*)((char*)&data_ov017_02142772 + (arg1 * 4));
-    ((Boss03*)(arg0 + (arg1 * 2)))->unk1EC =
-        (s16)(*(s32*)((char*)&data_ov017_02142770 + (arg1 * 4)) + ((0 - temp_r5) + RNG_Next((temp_r5 * 2) + 1)));
+    temp_r5 = ((s16*)&data_ov017_02142772)[arg1 * 2];
+    ((Boss03*)(arg0 + (arg1 * 2)))->unk1EC_16 =
+        (s16)(*(s16*)((char*)&data_ov017_02142770 + (arg1 * 4)) + ((0 - temp_r5) + RNG_Next((temp_r5 * 2) + 1)));
 }
 
 static void func_ov017_0213ad1c(void* arg0, s32 arg1) {
-    s32*  temp_ip;
-    s32   temp_r3;
-    void* temp_r0;
-
-    temp_ip = arg0 + 0x1EC;
-    temp_r3 = arg1 * 2;
-    temp_r0 = arg0 + (arg1 * 2);
-    temp_ip[temp_r3]--;
-    if ((s32)((Boss03*)temp_r0)->unk1EC < 0) {
-        ((Boss03*)temp_r0)->unk1EC = 0;
+    ((s16*)(arg0 + 0x1EC))[arg1]--;
+    if ((s32)((Boss03*)(arg0 + (arg1 * 2)))->unk1EC_16 < 0) {
+        ((Boss03*)(arg0 + (arg1 * 2)))->unk1EC_16 = 0;
     }
 }
 
 static s32 func_ov017_0213ad4c(void* arg0, s32 arg1) {
-    if (((Boss03*)(arg0 + (arg1 * 2)))->unk1EC == 0) {
+    if (((Boss03*)(arg0 + (arg1 * 2)))->unk1EC_16 == 0) {
         return 1;
     }
     return 0;
 }
 
 static void func_ov017_0213ad68(void* arg0, s32 arg1) {
-    ((Boss03*)(arg0 + (arg1 * 2)))->unk1EC = 0;
+    ((Boss03*)(arg0 + (arg1 * 2)))->unk1EC_16 = 0;
 }
 
 static void func_ov017_0213ad7c(void* arg0) {
-    u8 temp_r0;
-    u8 var_r0;
-
-    temp_r0 = ((Boss03*)arg0)->unk1FA;
     if (func_ov017_0213eeb8() == 1) {
-        var_r0 = temp_r0 | 4;
+        ((Boss03*)arg0)->unk1FA_8 |= 4;
     } else {
-        var_r0 = temp_r0 | 2;
+        ((Boss03*)arg0)->unk1FA_8 |= 2;
     }
-    ((Boss03*)arg0)->unk1FA = var_r0;
 }
 
 static s32 func_ov017_0213ada0(void) {
@@ -6300,7 +6185,7 @@ static s32 BtlBoss03_03_RG_Init(TaskPool* pool, Task* task, void* args) {
     void* temp_r4;
     void* temp_r5;
 
-    temp_r5 = ((Boss03*)task->data)->unk18;
+    temp_r5 = task->data;
     temp_r4 = func_ov003_020cb42c(1, 0x2C, 0);
     MI_CpuSet(temp_r5, 0, 0x1FC);
     BtlEnmMgr_InitActor(temp_r5, args);
@@ -6309,8 +6194,8 @@ static s32 BtlBoss03_03_RG_Init(TaskPool* pool, Task* task, void* args) {
     func_ov017_0213ed98((s32)func_ov017_0213ad7c, (s32)temp_r5);
     ((Boss03*)temp_r5)->unk54 = (s32)(((Boss03*)temp_r5)->unk54 | 0x20);
     func_ov003_020cb520(temp_r5, 0);
-    ((Boss03*)temp_r5)->unk1CC = 1;
-    ((Boss03*)temp_r5)->unk1FA = (u8)(((Boss03*)temp_r5)->unk1FA & ~1);
+    ((Boss03*)temp_r5)->unk1CC   = 1;
+    ((Boss03*)temp_r5)->unk1FA_8 = (u8)(((Boss03*)temp_r5)->unk1FA_8 & ~1);
     if (gBattle->state == BATTLE_STATE_SETUP) {
         func_ov017_021302f0(temp_r5);
         func_ov017_021399dc(temp_r5, func_ov017_02139ae0);
@@ -6340,7 +6225,7 @@ static s32 BtlBoss03_03_RG_Update(TaskPool* pool, Task* task, void* args) {
     u8    temp_r1;
     void* temp_r4;
 
-    temp_r4                    = ((Boss03*)task->data)->unk18;
+    temp_r4                    = task->data;
     ((Boss03*)temp_r4)->unk188 = ((Boss03*)((Boss03*)temp_r4)->unk184)->unk188;
     if (BtlEnmMgr_IsPausedForSpecial(temp_r4) != 0) {
         if (((Boss03*)temp_r4)->unk20 == 6) {
@@ -6348,10 +6233,10 @@ static s32 BtlBoss03_03_RG_Update(TaskPool* pool, Task* task, void* args) {
         }
         return 1;
     }
-    if ((((u32)(((Boss03*)temp_r4)->unk1FA << 0x1F) >> 0x1F) == 0) &&
+    if ((((u32)(((Boss03*)temp_r4)->unk1FA_8 << 0x1F) >> 0x1F) == 0) &&
         (func_ov003_020cb648((BattleEnemyActor*)temp_r4, 0xA) != 0))
     {
-        ((Boss03*)temp_r4)->unk1FA = (u8)((((Boss03*)temp_r4)->unk1FA & ~1) | 1);
+        ((Boss03*)temp_r4)->unk1FA_8 = (u8)((((Boss03*)temp_r4)->unk1FA_8 & ~1) | 1);
         BtlSe_PlayPanned(SEIDX_MINAMI_N_BTL_FB05, BtlStage_ToScreenX(1, ((Boss03*)temp_r4)->unk28));
     }
     temp_r0 = BtlActor_PopPendingCommand(temp_r4);
@@ -6369,8 +6254,7 @@ static s32 BtlBoss03_03_RG_Update(TaskPool* pool, Task* task, void* args) {
             break;
     }
     if (((Boss03*)temp_r4)->unk1EA != 2) {
-        temp_r0_3 = ((Boss03*)temp_r4)->unk1FA;
-        if ((((u32)(temp_r0_3 << 0x1E) >> 0x1F) != 1) && (((u32)(temp_r0_3 << 0x1D) >> 0x1F) != 1)) {
+        if ((((Boss03*)temp_r4)->unk1FA_1 != 1) && (((Boss03*)temp_r4)->unk1FA_2 != 1)) {
 
         } else {
             ((Boss03*)temp_r4)->unk1EA = 1;
@@ -6395,12 +6279,12 @@ static s32 BtlBoss03_03_RG_Update(TaskPool* pool, Task* task, void* args) {
             break;
         case 1: /* switch 2 */
             if (func_ov017_0213ad4c(temp_r4, 2) != 0) {
-                temp_r1 = ((Boss03*)temp_r4)->unk1FA;
+                temp_r1 = ((Boss03*)temp_r4)->unk1FA_8;
                 if (((u32)(temp_r1 << 0x1E) >> 0x1F) == 1) {
-                    ((Boss03*)temp_r4)->unk1FA = (u8)(temp_r1 & ~2);
+                    ((Boss03*)temp_r4)->unk1FA_8 = (u8)(temp_r1 & ~2);
                     func_ov017_0213acb8(temp_r4, 0, 0xF0);
                 } else if (((u32)(temp_r1 << 0x1D) >> 0x1F) == 1) {
-                    ((Boss03*)temp_r4)->unk1FA = (u8)(temp_r1 & ~4);
+                    ((Boss03*)temp_r4)->unk1FA_8 = (u8)(temp_r1 & ~4);
                     func_ov017_0213acb8(temp_r4, 0, 0x12C);
                 } else {
                     func_ov017_0213acc8(temp_r4, 0);
@@ -6429,12 +6313,12 @@ static s32 BtlBoss03_03_RG_Update(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlBoss03_03_RG_Render(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_Render(((Boss03*)task->data)->unk18);
+    BtlEnmAi_Render(task->data);
     return 1;
 }
 
 static s32 BtlBoss03_03_RG_Destroy(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_ReleaseNoise(((Boss03*)task->data)->unk18);
+    BtlEnmAi_ReleaseNoise(task->data);
     return 1;
 }
 
@@ -6456,7 +6340,7 @@ static s32 BtlBoss03_03_UG_Init(TaskPool* pool, Task* task, void* args) {
     void* temp_r4;
     void* temp_r5;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
+    temp_r4 = task->data;
     temp_r5 = func_ov003_020cb42c(0, 0x2C, 0);
     MI_CpuSet(temp_r4, 0, 0x1DC);
     ((Boss03*)temp_r4)->unk188 = (void*)(temp_r4 + 0x1D4);
@@ -6479,13 +6363,14 @@ static s32 BtlBoss03_03_UG_Init(TaskPool* pool, Task* task, void* args) {
     BtlCollision_SetDisabled(&((BattleEnemyActor*)temp_r4)->collider, 1);
     BtlSprite_Release(temp_r4 + 0x84);
     ((Boss03*)temp_r4)->unk1CC = 1;
+    return 1;
 }
 
 static s32 BtlBoss03_03_UG_Update(TaskPool* pool, Task* task, void* args) {
     void* temp_r4;
     void* temp_r5;
 
-    temp_r4                                       = ((Boss03*)task->data)->unk18;
+    temp_r4                                       = task->data;
     temp_r5                                       = temp_r4 + 0x1D4;
     ((Boss03*)((Boss03*)temp_r4)->unk184)->unk188 = temp_r5;
     if (BtlEnmMgr_IsPausedForSpecial(temp_r4) != 0) {
@@ -6499,8 +6384,8 @@ static s32 BtlBoss03_03_UG_Update(TaskPool* pool, Task* task, void* args) {
         ((Boss03*)temp_r4)->unk1CC = 0;
         ((Boss03*)temp_r4)->unk54  = (s32)(((Boss03*)temp_r4)->unk54 | 4);
     }
-    if ((s32)((Boss03*)temp_r4)->unk1D0 > func_ov017_02130630(0)) {
-        ((Boss03*)temp_r4)->unk1D4 = 1;
+    if ((s32)((Boss03*)temp_r4)->unk1D0_16 > func_ov017_02130630(0)) {
+        ((Boss03*)temp_r5)->unk0 = 1;
     }
     ((Boss03*)temp_r4)->unk1D0 = (s16)func_ov017_02130630(0);
     return ((Boss03*)temp_r4)->unk1CC;
@@ -6511,7 +6396,7 @@ static s32 BtlBoss03_03_UG_Render(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlBoss03_03_UG_Destroy(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_ReleaseMain(((Boss03*)task->data)->unk18);
+    BtlEnmAi_ReleaseMain(task->data);
     func_ov017_0213e074();
     return 1;
 }
@@ -6533,9 +6418,9 @@ static s32 BtlBoss03_03_UG_RunTask(TaskPool* pool, Task* task, void* args, s32 s
 
 static void func_ov017_0213b454(void* arg0, void (*arg1)(void*)) {
     BtlEnmAi_ResetState(arg0);
-    ((Boss03*)arg0)->unk1C8 = arg1;
-    ((Boss03*)arg0)->unk1C4 = 0;
-    ((Boss03*)arg0)->unk1C0 = 0;
+    ((Boss03*)arg0)->unk1C8    = arg1;
+    ((Boss03*)arg0)->unk1C4_16 = 0;
+    ((Boss03*)arg0)->unk1C0    = 0;
 }
 
 static void func_ov017_0213b47c(void* arg0) {
@@ -6548,10 +6433,10 @@ static void func_ov017_0213b490(void* arg0) {
     u8  temp_r2;
     void (*var_r1)(void*);
 
-    temp_r2 = ((Boss03*)arg0)->unk200;
+    temp_r2 = ((Boss03*)arg0)->unk200_u8;
     temp_r1 = (u32)(temp_r2 << 0x1C) >> 0x1F;
     if (temp_r1 != 0) {
-        ((Boss03*)arg0)->unk200 = (u8)(temp_r2 & ~8);
+        ((Boss03*)arg0)->unk200_u8 = (u8)(temp_r2 & ~8);
         func_ov017_0213b454(arg0, func_ov017_0213c60c);
         return;
     }
@@ -6605,9 +6490,9 @@ static void func_ov017_0213b594(void* arg0) {
          (BtlTouch_GetSlashed(ACTOR_KIND_ENEMY) == arg0) || (BtlTouch_GetRapidTapped(ACTOR_KIND_ENEMY) == arg0)) &&
         (func_ov003_020cb648(arg0, 0x28) != 0) && ((u32)RNG_Next(0x64) < 0x21U))
     {
-        ((Boss03*)arg0)->unk200 = (u8)(((Boss03*)arg0)->unk200 | 8);
+        ((Boss03*)arg0)->unk200_u8 = (u8)(((Boss03*)arg0)->unk200_u8 | 8);
     }
-    temp_r3 = (u32)(((Boss03*)arg0)->unk200 << 0x1C) >> 0x1F;
+    temp_r3 = (u32)(((Boss03*)arg0)->unk200_u8 << 0x1C) >> 0x1F;
     if ((temp_r3 != 0) || (temp_r2 = ((Boss03*)arg0)->unk1C0, ((s32)temp_r2 >= (s32)((Boss03*)arg0)->unk1C2))) {
         if ((temp_r3 != 0) || (BtlEnmAi_RollAttack(arg0) != 0)) {
             func_ov017_0213b490(arg0);
@@ -6626,25 +6511,25 @@ static void func_ov017_0213b6d0(void* arg0) {
     s32 temp_r6;
 
     temp_r6 = func_ov003_020cb744(0);
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
     temp_r4 = func_ov003_020cb7a4(0);
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) { /* irregular */
         case 0:
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
-            ((Boss03*)arg0)->unk1D0 = (s32)(RNG_Next((temp_r6 >> 0xC) + 1) << 0xC);
-            ((Boss03*)arg0)->unk1D4 = (s32)(RNG_Next((temp_r4 >> 0xC) + 1) << 0xC);
-            var_r1                  = 0;
-            ((Boss03*)arg0)->unk1D8 = 0;
-            if ((s32)((Boss03*)arg0)->unk1D0 > (s32)((Boss03*)arg0)->unk28) {
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
+            ((Boss03*)arg0)->unk1D0_32 = (s32)(RNG_Next((temp_r6 >> 0xC) + 1) << 0xC);
+            ((Boss03*)arg0)->unk1D4_32 = (s32)(RNG_Next((temp_r4 >> 0xC) + 1) << 0xC);
+            var_r1                     = 0;
+            ((Boss03*)arg0)->unk1D8    = 0;
+            if ((s32)((Boss03*)arg0)->unk1D0_32 > (s32)((Boss03*)arg0)->unk28) {
                 var_r1 = 1;
             }
             BtlEnmAi_SetFacing(arg0, var_r1);
             return;
         case 1:
             if (func_ov017_0213cbcc(arg0, 1, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 2;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 2;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -6710,11 +6595,9 @@ static void func_ov017_0213b8cc(void* arg0) {
     s32   var_r0_9;
     void* temp_r4;
 
-    temp_r1 = ((Boss03*)arg0)->unk1C4;
+    temp_r1 = ((Boss03*)arg0)->unk1C4_16;
     temp_r4 = gBattle->player;
     switch (temp_r1) {
-        default:
-            return;
         case 0:
             temp_r0 = ((Boss03*)arg0)->unk1C0;
             if (temp_r0 == 0) {
@@ -6729,8 +6612,8 @@ static void func_ov017_0213b8cc(void* arg0) {
             if (((Boss03*)arg0)->unk1FC != -1) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             temp_r0_2 = ((Boss03*)arg0)->unk1C0;
@@ -6739,9 +6622,9 @@ static void func_ov017_0213b8cc(void* arg0) {
                 BtlSprite_Release(arg0 + 0x84);
                 func_ov017_02140a8c(0, arg0 + 0x84, 9, 1);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 2, 1);
-                ((Boss03*)arg0)->unk1E8 = (s32)((Boss03*)arg0)->unk28;
-                ((Boss03*)arg0)->unk1EC = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)arg0)->unk1F0 = (s32)((Boss03*)arg0)->unk30;
+                ((Boss03*)arg0)->unk1E8_32 = (s32)((Boss03*)arg0)->unk28;
+                ((Boss03*)arg0)->unk1EC    = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)arg0)->unk1F0    = (s32)((Boss03*)arg0)->unk30;
                 if (((Boss03*)arg0)->unk24 == 0) {
                     ((Boss03*)arg0)->unk1DC = -0x8000;
                 } else {
@@ -6751,8 +6634,8 @@ static void func_ov017_0213b8cc(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 2;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 2;
             return;
         case 2:
             temp_r0_3 = ((Boss03*)arg0)->unk1C0;
@@ -6765,8 +6648,8 @@ static void func_ov017_0213b8cc(void* arg0) {
             }
             ((Boss03*)arg0)->unk28 = (s32)(((Boss03*)arg0)->unk28 + ((Boss03*)arg0)->unk1DC);
             if (func_ov017_0213d298(arg0) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 3;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 3;
                 return;
             }
             BtlStage_WorldToScreen(0, &spA, &sp8, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
@@ -6779,8 +6662,8 @@ static void func_ov017_0213b8cc(void* arg0) {
             if (var_r0 != 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 0xB;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 0xB;
             return;
         case 3:
             temp_r0_4 = ((Boss03*)arg0)->unk1C0;
@@ -6790,8 +6673,8 @@ static void func_ov017_0213b8cc(void* arg0) {
                 BtlSe_PlayPanned(SEIDX_SE_B006_TUKAMIKOUGEKI_01, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 4;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 4;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -6801,39 +6684,33 @@ static void func_ov017_0213b8cc(void* arg0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 5, 1);
                 BtlBoss03_EffCatch_CreateTask(arg0);
             }
-            if ((((u32)(((Boss03*)arg0)->unk200 << 0x1F) >> 0x1F) == 0) && (func_ov003_020cc354(temp_r4) == 0) &&
+            if ((((u32)(((Boss03*)arg0)->unk200_u8 << 0x1F) >> 0x1F) == 0) && (func_ov003_020cc354(temp_r4) == 0) &&
                 (func_ov017_0213d298(arg0) != 0))
             {
-                ((Boss03*)arg0)->unk200 = (u8)((((Boss03*)arg0)->unk200 & ~1) | 1);
+                ((Boss03*)arg0)->unk200_u8 = (u8)((((Boss03*)arg0)->unk200_u8 & ~1) | 1);
                 func_ov003_020cc784(temp_r4, 0);
                 BtlCollision_SetDisabled(arg0 + 0x144, 1);
                 BtlActor_SetPendingCommand(temp_r4, ACTOR_CMD_KNOCKDOWN);
-                ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 | 0x20000);
-                gBattle->flags            = (s32)(gBattle->flags | BATTLE_FLAG_NO_LEVEL_UP);
-                ((Boss03*)temp_r4)->unk10 = 0x12C;
+                ((Boss03*)temp_r4)->unk54    = (s32)(((Boss03*)temp_r4)->unk54 | 0x20000);
+                gBattle->flags               = (s32)(gBattle->flags | BATTLE_FLAG_NO_LEVEL_UP);
+                ((Boss03*)temp_r4)->unk10_16 = 0x12C;
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_2 = 1;
+                    ((Boss03*)temp_r4)->unk24 = 1;
                 } else {
-                    var_r0_2 = 0;
+                    ((Boss03*)temp_r4)->unk24 = 0;
                 }
-                ((Boss03*)temp_r4)->unk24 = var_r0_2;
                 func_ov003_020cc784(temp_r4, 0);
-                ((Boss03*)temp_r4)->unk38 = 0;
+                ((Boss03*)temp_r4)->unk38_32 = 0;
             }
-            if (((u32)(((Boss03*)arg0)->unk200 << 0x1F) >> 0x1F) != 0) {
-                temp_r0_5 = ((Boss03*)arg0)->unk28;
-                if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_3 = temp_r0_5 - 0x48000;
-                } else {
-                    var_r0_3 = temp_r0_5 + 0x48000;
-                }
-                ((Boss03*)temp_r4)->unk28 = var_r0_3;
+            if (((u32)(((Boss03*)arg0)->unk200_u8 << 0x1F) >> 0x1F) != 0) {
+                ((Boss03*)temp_r4)->unk28 =
+                    (((Boss03*)arg0)->unk24 == 0) ? (((Boss03*)arg0)->unk28 - 0x48000) : (((Boss03*)arg0)->unk28 + 0x48000);
                 ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                 ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x20000);
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 5;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 5;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -6843,14 +6720,9 @@ static void func_ov017_0213b8cc(void* arg0) {
             if (temp_r0_6 == 0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0_6 + 1);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 6, 1);
-                if (((u32)(((Boss03*)arg0)->unk200 << 0x1F) >> 0x1F) != 0) {
-                    temp_r0_7 = ((Boss03*)arg0)->unk28;
-                    if (((Boss03*)arg0)->unk24 == 0) {
-                        var_r0_4 = temp_r0_7 - 0x18000;
-                    } else {
-                        var_r0_4 = temp_r0_7 + 0x18000;
-                    }
-                    ((Boss03*)temp_r4)->unk28 = var_r0_4;
+                if (((u32)(((Boss03*)arg0)->unk200_u8 << 0x1F) >> 0x1F) != 0) {
+                    ((Boss03*)temp_r4)->unk28 = (((Boss03*)arg0)->unk24 == 0) ? (((Boss03*)arg0)->unk28 - 0x18000)
+                                                                              : (((Boss03*)arg0)->unk28 + 0x18000);
                     ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                     ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x70000);
                 }
@@ -6858,38 +6730,28 @@ static void func_ov017_0213b8cc(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 6;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 6;
             return;
         case 6:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 7, 1);
-                if (((u32)(((Boss03*)arg0)->unk200 << 0x1F) >> 0x1F) != 0) {
-                    temp_r0_8 = ((Boss03*)arg0)->unk28;
-                    if (((Boss03*)arg0)->unk24 == 0) {
-                        var_r0_5 = temp_r0_8 - 0x18000;
-                    } else {
-                        var_r0_5 = temp_r0_8 + 0x18000;
-                    }
-                    ((Boss03*)temp_r4)->unk28 = var_r0_5;
+                if (((u32)(((Boss03*)arg0)->unk200_u8 << 0x1F) >> 0x1F) != 0) {
+                    ((Boss03*)temp_r4)->unk28 = (((Boss03*)arg0)->unk24 == 0) ? (((Boss03*)arg0)->unk28 - 0x18000)
+                                                                              : (((Boss03*)arg0)->unk28 + 0x18000);
                     ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                     ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x70000);
                 }
             }
-            if ((((u32)(((Boss03*)arg0)->unk200 << 0x1F) >> 0x1F) != 0) && (((Boss03*)arg0)->unk1C0 == 0xC)) {
-                temp_r0_9 = ((Boss03*)arg0)->unk28;
-                if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_6 = temp_r0_9 - 0x48000;
-                } else {
-                    var_r0_6 = temp_r0_9 + 0x48000;
-                }
-                ((Boss03*)temp_r4)->unk28 = var_r0_6;
+            if ((((u32)(((Boss03*)arg0)->unk200_u8 << 0x1F) >> 0x1F) != 0) && (((Boss03*)arg0)->unk1C0 == 0xC)) {
+                ((Boss03*)temp_r4)->unk28 =
+                    (((Boss03*)arg0)->unk24 == 0) ? (((Boss03*)arg0)->unk28 - 0x48000) : (((Boss03*)arg0)->unk28 + 0x48000);
                 ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
                 ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x50000);
             }
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 7;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 7;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -6900,21 +6762,16 @@ static void func_ov017_0213b8cc(void* arg0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r0_10 + 1);
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 8, 1);
             }
-            if (((u32)(((Boss03*)arg0)->unk200 << 0x1F) >> 0x1F) != 0) {
-                temp_r0_11 = ((Boss03*)arg0)->unk28;
-                if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_7 = temp_r0_11 - 0x48000;
-                } else {
-                    var_r0_7 = temp_r0_11 + 0x48000;
-                }
-                ((Boss03*)temp_r4)->unk28 = var_r0_7;
-                ((Boss03*)temp_r4)->unk2C = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)temp_r4)->unk30 = (s32)(((Boss03*)arg0)->unk30 - 0x20000);
-                ((Boss03*)temp_r4)->unk38 = 0x20000;
-                ((Boss03*)arg0)->unk200   = (u8)(((Boss03*)arg0)->unk200 & ~1);
+            if (((u32)(((Boss03*)arg0)->unk200_u8 << 0x1F) >> 0x1F) != 0) {
+                ((Boss03*)temp_r4)->unk28 =
+                    (((Boss03*)arg0)->unk24 == 0) ? (((Boss03*)arg0)->unk28 - 0x48000) : (((Boss03*)arg0)->unk28 + 0x48000);
+                ((Boss03*)temp_r4)->unk2C    = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)temp_r4)->unk30    = (s32)(((Boss03*)arg0)->unk30 - 0x20000);
+                ((Boss03*)temp_r4)->unk38_32 = 0x20000;
+                ((Boss03*)arg0)->unk200_u8   = (u8)(((Boss03*)arg0)->unk200_u8 & ~1);
                 func_ov003_020cc784(temp_r4, 1);
                 BtlCollision_SetDisabled(arg0 + 0x144, 0);
-                ((Boss03*)temp_r4)->unk10 = 0;
+                ((Boss03*)temp_r4)->unk10_16 = 0;
                 func_ov003_020cc784(temp_r4, 1);
                 ((Boss03*)arg0)->unk204 = 0;
                 func_ov017_0213e3a4();
@@ -6923,28 +6780,26 @@ static void func_ov017_0213b8cc(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 8;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 8;
             return;
         case 8:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 9, 1);
                 func_ov017_0213d198(arg0, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
-                temp_r0_12 = ((Boss03*)arg0)->unk1D0;
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_8 = temp_r0_12 + 0x20000;
+                    ((Boss03*)arg0)->unk1D0_32 = (s32)(((Boss03*)arg0)->unk1D0_32 + 0x20000);
                 } else {
-                    var_r0_8 = temp_r0_12 - 0x20000;
+                    ((Boss03*)arg0)->unk1D0_32 = (s32)(((Boss03*)arg0)->unk1D0_32 - 0x20000);
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0_8;
                 ((Boss03*)arg0)->unk1C2 = func_ov017_0213d13c(arg0, 0x4000);
             }
             ((Boss03*)arg0)->unk28 = (s32)(((Boss03*)arg0)->unk28 + ((Boss03*)arg0)->unk1DC);
             ((Boss03*)arg0)->unk2C = (s32)(((Boss03*)arg0)->unk2C + ((Boss03*)arg0)->unk1E0);
             ((Boss03*)arg0)->unk30 = (s32)(((Boss03*)arg0)->unk30 + ((Boss03*)arg0)->unk1E4);
             if (((s32)((Boss03*)arg0)->unk1C0 >= (s32)((Boss03*)arg0)->unk1C2) || (func_ov003_020cc300(arg0, 0) == 0)) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 9;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 9;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
@@ -6970,7 +6825,7 @@ static void func_ov017_0213b8cc(void* arg0) {
                     var_r0_9 = BtlStage_ToWorldX(0, 0xC0);
                 }
                 func_ov017_0213d198(arg0, var_r0_9, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
-                if ((s32)((Boss03*)arg0)->unk1D0 > (s32)((Boss03*)arg0)->unk28) {
+                if ((s32)((Boss03*)arg0)->unk1D0_32 > (s32)((Boss03*)arg0)->unk28) {
                     var_r1 = 1;
                 } else {
                     var_r1 = 0;
@@ -6984,6 +6839,8 @@ static void func_ov017_0213b8cc(void* arg0) {
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
+            return;
+        default:
             return;
     }
 }
@@ -7017,10 +6874,10 @@ static void func_ov017_0213c1d4(void* arg0) {
         var_r0 = (f32)temp_r0_2 - 0.5f;
     }
     temp_r0_3 = (s32)var_r0;
-    temp_r1   = ((Boss03*)arg0)->unk1C4;
+    temp_r1   = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r1) {
         default:
-            return;
+            break;
         case 0:
             temp_r0_4 = ((Boss03*)arg0)->unk1C0;
             if (temp_r0_4 == 0) {
@@ -7035,8 +6892,8 @@ static void func_ov017_0213c1d4(void* arg0) {
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) == 0) {
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             if (((Boss03*)arg0)->unk1C0 == 0) {
@@ -7046,11 +6903,11 @@ static void func_ov017_0213c1d4(void* arg0) {
                 } else {
                     var_r0_2 = (func_ov003_020cb744(0) - temp_r0_3) - 0x30000;
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0_2;
-                ((Boss03*)arg0)->unk1D4 = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)arg0)->unk1D8 = (s32)((Boss03*)arg0)->unk30;
-                ((Boss03*)arg0)->unk1C2 = func_ov017_0213d13c(arg0, 0x8000);
-                ((Boss03*)arg0)->unk1FC = BtlBoss03_EffRush_CreateTask(arg0);
+                ((Boss03*)arg0)->unk1D0_32 = var_r0_2;
+                ((Boss03*)arg0)->unk1D4_32 = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)arg0)->unk1D8    = (s32)((Boss03*)arg0)->unk30;
+                ((Boss03*)arg0)->unk1C2    = func_ov017_0213d13c(arg0, 0x8000);
+                ((Boss03*)arg0)->unk1FC    = BtlBoss03_EffRush_CreateTask(arg0);
             }
             ((Boss03*)arg0)->unk28 = (s32)(((Boss03*)arg0)->unk28 + ((Boss03*)arg0)->unk1DC);
             ((Boss03*)arg0)->unk2C = (s32)(((Boss03*)arg0)->unk2C + ((Boss03*)arg0)->unk1E0);
@@ -7069,26 +6926,25 @@ static void func_ov017_0213c1d4(void* arg0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r2 + 1);
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 2;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 2;
             return;
         case 2:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 0xE, 1);
-                temp_r0_7 = ((Boss03*)arg0)->unk28;
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_4 = temp_r0_7 - 0x20000;
+                    var_r0_4 = ((Boss03*)arg0)->unk28 - 0x20000;
                 } else {
-                    var_r0_4 = temp_r0_7 + 0x20000;
+                    var_r0_4 = ((Boss03*)arg0)->unk28 + 0x20000;
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0_4;
-                ((Boss03*)arg0)->unk1D4 = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)arg0)->unk1D8 = (s32)((Boss03*)arg0)->unk30;
-                ((Boss03*)arg0)->unk1C2 = func_ov017_0213d13c(arg0, 0x4000);
+                ((Boss03*)arg0)->unk1D0_32 = var_r0_4;
+                ((Boss03*)arg0)->unk1D4_32 = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)arg0)->unk1D8    = (s32)((Boss03*)arg0)->unk30;
+                ((Boss03*)arg0)->unk1C2    = func_ov017_0213d13c(arg0, 0x4000);
                 EasyTask_ValidateTaskId(&gBattle->mainPool, arg0 + 0x1FC);
                 temp_r0_8 = EasyTask_GetTaskById(&gBattle->mainPool, ((Boss03*)arg0)->unk1FC);
                 if (temp_r0_8 != NULL) {
-                    ((Boss03*)temp_r0_8)->unk4 = (u16)(((Boss03*)temp_r0_8)->unk4 | 0x10);
+                    ((Boss03*)temp_r0_8)->unk4_u16 |= 0x10;
                 }
             }
             ((Boss03*)arg0)->unk28 = (s32)(((Boss03*)arg0)->unk28 + ((Boss03*)arg0)->unk1DC);
@@ -7099,22 +6955,21 @@ static void func_ov017_0213c1d4(void* arg0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r2_2 + 1);
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 3;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 3;
             return;
         case 3:
             if (((Boss03*)arg0)->unk1C0 == 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 0xF, 0);
-                temp_r0_9 = ((Boss03*)arg0)->unk28;
                 if (((Boss03*)arg0)->unk24 == 0) {
-                    var_r0_5 = temp_r0_9 - 0x10000;
+                    var_r0_5 = ((Boss03*)arg0)->unk28 - 0x10000;
                 } else {
-                    var_r0_5 = temp_r0_9 + 0x10000;
+                    var_r0_5 = ((Boss03*)arg0)->unk28 + 0x10000;
                 }
-                ((Boss03*)arg0)->unk1D0 = var_r0_5;
-                ((Boss03*)arg0)->unk1D4 = (s32)((Boss03*)arg0)->unk2C;
-                ((Boss03*)arg0)->unk1D8 = (s32)((Boss03*)arg0)->unk30;
-                ((Boss03*)arg0)->unk1C2 = func_ov017_0213d13c(arg0, 0x2000);
+                ((Boss03*)arg0)->unk1D0_32 = var_r0_5;
+                ((Boss03*)arg0)->unk1D4_32 = (s32)((Boss03*)arg0)->unk2C;
+                ((Boss03*)arg0)->unk1D8    = (s32)((Boss03*)arg0)->unk30;
+                ((Boss03*)arg0)->unk1C2    = func_ov017_0213d13c(arg0, 0x2000);
             }
             ((Boss03*)arg0)->unk28 = (s32)(((Boss03*)arg0)->unk28 + ((Boss03*)arg0)->unk1DC);
             ((Boss03*)arg0)->unk2C = (s32)(((Boss03*)arg0)->unk2C + ((Boss03*)arg0)->unk1E0);
@@ -7124,12 +6979,12 @@ static void func_ov017_0213c1d4(void* arg0) {
                 ((Boss03*)arg0)->unk1C0 = (s16)(temp_r2_3 + 1);
                 return;
             }
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 4;
-            ((Boss03*)arg0)->unk28  = (s32)((Boss03*)arg0)->unk1D0;
-            ((Boss03*)arg0)->unk1E4 = 0;
-            ((Boss03*)arg0)->unk1E0 = 0;
-            ((Boss03*)arg0)->unk1DC = 0;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 4;
+            ((Boss03*)arg0)->unk28     = (s32)((Boss03*)arg0)->unk1D0_32;
+            ((Boss03*)arg0)->unk1E4    = 0;
+            ((Boss03*)arg0)->unk1E0    = 0;
+            ((Boss03*)arg0)->unk1DC    = 0;
             return;
         case 4:
             temp_r0_10 = ((Boss03*)arg0)->unk1C0;
@@ -7151,30 +7006,25 @@ static void func_ov017_0213c60c(void* arg0) {
     s32   var_r7;
     void* temp_r4;
 
-    temp_r2 = ((Boss03*)arg0)->unk1C4;
     temp_r4 = func_ov003_020cc750(0);
+    temp_r2 = ((Boss03*)arg0)->unk1C4_16;
     switch (temp_r2) {
-        default:
-            return;
         case 0:
-            ((Boss03*)arg0)->unk1C0 = 0;
-            ((Boss03*)arg0)->unk1C4 = 1;
+            ((Boss03*)arg0)->unk1C0    = 0;
+            ((Boss03*)arg0)->unk1C4_16 = 1;
             return;
         case 1:
             if (func_ov017_0213cd60(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 2;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 2;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
             return;
         case 2:
             if (((Boss03*)arg0)->unk1C0 == 0) {
-                temp_r6 = ((Boss03*)temp_r4)->unk28;
-                var_r7  = 0x50000;
-                if ((u32)RNG_Next(0x64) < 0x32U) {
-                    var_r7 = -0x50000;
-                }
+                temp_r6                = ((Boss03*)temp_r4)->unk28;
+                var_r7                 = ((u32)RNG_Next(0x64) < 0x32U) ? -0x50000 : 0x50000;
                 ((Boss03*)arg0)->unk28 = (s32)(temp_r6 + var_r7);
                 ((Boss03*)arg0)->unk2C = (s32)((Boss03*)temp_r4)->unk2C;
                 ((Boss03*)arg0)->unk30 = (s32)((Boss03*)temp_r4)->unk30;
@@ -7188,22 +7038,24 @@ static void func_ov017_0213c60c(void* arg0) {
                 BtlEnmAi_FacePlayer(arg0);
             }
             if (func_ov017_0213ce14(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 3;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 3;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
             return;
         case 3:
             if (func_ov017_0213ced0(arg0, ((Boss03*)arg0)->unk1C0) == 0) {
-                ((Boss03*)arg0)->unk1C0 = 0;
-                ((Boss03*)arg0)->unk1C4 = 4;
+                ((Boss03*)arg0)->unk1C0    = 0;
+                ((Boss03*)arg0)->unk1C4_16 = 4;
                 return;
             }
             ((Boss03*)arg0)->unk1C0 = (s16)(((Boss03*)arg0)->unk1C0 + 1);
             return;
         case 4:
             func_ov017_0213b454(arg0, func_ov017_0213b594);
+            return;
+        default:
             return;
     }
 }
@@ -7222,16 +7074,15 @@ static void func_ov017_0213c7c0(void* arg0) {
         EasyTask_ValidateTaskId(&gBattle->mainPool, arg0 + 0x1FC);
         temp_r0 = EasyTask_GetTaskById(&gBattle->mainPool, ((Boss03*)arg0)->unk1FC);
         if (temp_r0 != NULL) {
-            ((Boss03*)temp_r0)->unk4 = (u16)(((Boss03*)temp_r0)->unk4 | 0x10);
+            ((Boss03*)temp_r0)->unk4_u16 = (u16)(((Boss03*)temp_r0)->unk4_u16 | 0x10);
         }
         BtlSprite_Release(arg0 + 0x84);
         func_ov017_02140a8c(0, arg0 + 0x84, 9, 1);
         if (SndMgr_IsSEPlaying(SEIDX_HANEKOMA_N_BTL_DMG03) == 0) {
             BtlSe_PlayPanned(SEIDX_HANEKOMA_N_BTL_DMG03, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
         }
-        temp_r0_2 = ((Boss03*)arg0)->unk200;
-        if (((u32)(temp_r0_2 << 0x1F) >> 0x1F) != 0) {
-            ((Boss03*)arg0)->unk200 = (u8)(temp_r0_2 & ~1);
+        if (((Boss03*)arg0)->unk200_0 != 0) {
+            ((Boss03*)arg0)->unk200_u8 = (u8)(((Boss03*)arg0)->unk200_u8 & ~1);
             func_ov003_020cc784(gBattle->player, 1);
             BtlCollision_SetDisabled(arg0 + 0x144, 0);
             temp_r3                     = gBattle->player;
@@ -7256,9 +7107,8 @@ static void func_ov017_0213c930(void* arg0) {
     void* temp_r3_2;
 
     if (((Boss03*)arg0)->unk1C0 == 0) {
-        temp_r0 = ((Boss03*)arg0)->unk200;
-        if (((u32)(temp_r0 << 0x1F) >> 0x1F) != 0) {
-            ((Boss03*)arg0)->unk200 = (u8)(temp_r0 & ~1);
+        if (((Boss03*)arg0)->unk200_0 != 0) {
+            ((Boss03*)arg0)->unk200_u8 = (u8)(((Boss03*)arg0)->unk200_u8 & ~1);
             func_ov003_020cc784(gBattle->player, 1);
             BtlCollision_SetDisabled(arg0 + 0x144, 0);
             temp_r3                     = gBattle->player;
@@ -7272,7 +7122,7 @@ static void func_ov017_0213c930(void* arg0) {
         EasyTask_ValidateTaskId(&gBattle->mainPool, arg0 + 0x1FC);
         temp_r0_2 = EasyTask_GetTaskById(&gBattle->mainPool, ((Boss03*)arg0)->unk1FC);
         if (temp_r0_2 != NULL) {
-            ((Boss03*)temp_r0_2)->unk4 = (u16)(((Boss03*)temp_r0_2)->unk4 | 0x10);
+            ((Boss03*)temp_r0_2)->unk4_u16 = (u16)(((Boss03*)temp_r0_2)->unk4_u16 | 0x10);
         }
         BtlSprite_Release(arg0 + 0x84);
         func_ov017_02140a8c(0, arg0 + 0x84, 8, 1);
@@ -7296,9 +7146,8 @@ static void func_ov017_0213ca84(void* arg0) {
     if (temp_r2 == 0) {
         ((Boss03*)arg0)->unk1C0 = (s16)(temp_r2 + 1);
         func_ov003_020cb520(arg0, 1);
-        temp_r0 = ((Boss03*)arg0)->unk200;
-        if (((u32)(temp_r0 << 0x1F) >> 0x1F) != 0) {
-            ((Boss03*)arg0)->unk200 = (u8)(temp_r0 & ~1);
+        if (((Boss03*)arg0)->unk200_0 != 0) {
+            ((Boss03*)arg0)->unk200_u8 = (u8)(((Boss03*)arg0)->unk200_u8 & ~1);
             func_ov003_020cc784(gBattle->player, 1);
             BtlCollision_SetDisabled(arg0 + 0x144, 0);
             temp_r3                     = gBattle->player;
@@ -7312,7 +7161,7 @@ static void func_ov017_0213ca84(void* arg0) {
         EasyTask_ValidateTaskId(&gBattle->mainPool, arg0 + 0x1FC);
         temp_r0_2 = EasyTask_GetTaskById(&gBattle->mainPool, ((Boss03*)arg0)->unk1FC);
         if (temp_r0_2 != NULL) {
-            ((Boss03*)temp_r0_2)->unk4 = (u16)(((Boss03*)temp_r0_2)->unk4 | 0x10);
+            ((Boss03*)temp_r0_2)->unk4_u16 = (u16)(((Boss03*)temp_r0_2)->unk4_u16 | 0x10);
         }
         BtlSprite_Release(arg0 + 0x84);
         func_ov017_02140a8c(0, arg0 + 0x84, 8, 1);
@@ -7413,33 +7262,33 @@ static s32 func_ov017_0213ced0(void* arg0, s16 arg1) {
         func_ov017_02140a8c(0, arg0 + 0x84, 0xC, 1);
         BtlSprite_SetAnimFromTable(arg0 + 0x84, 3, 1);
     }
-    temp_r0 = ((Boss03*)arg0)->unkC8;
     if (((Boss03*)arg0)->unk24 == 1) {
         var_r4 = 0x40000;
     }
-    switch (temp_r0) { /* irregular */
+    temp_r0 = ((Boss03*)arg0)->unkC8;
+    switch (temp_r0) {
         case 3:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 4, 1);
                 BtlSe_PlayPanned(SEIDX_SE_B006_KINNKYORI_KOUGEKI_S, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
             }
-        default:
-            return 1;
+            break;
         case 4:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 5, 1);
             }
             BtlEnmAi_AttackAt(0xF3U, arg0, ((Boss03*)arg0)->unk28 + var_r4, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30);
-            /* Duplicate return node #15. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 5:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 func_ov017_0213cd00(arg0, 0);
                 return 0;
             }
-            /* Duplicate return node #15. Try simplifying control flow for better match */
-            return 1;
+            break;
+        default:
+            break;
     }
+    return 1;
 }
 
 static s32 func_ov017_0213cfec(void* arg0, s32 arg1) {
@@ -7461,13 +7310,12 @@ static s32 func_ov017_0213cfec(void* arg0, s32 arg1) {
         BtlSprite_SetAnimFromTable(arg0 + 0x84, 3, 1);
     }
     temp_r0 = ((Boss03*)arg0)->unkC8;
-    switch (temp_r0) { /* irregular */
+    switch (temp_r0) {
         case 3:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 4, 1);
             }
-        default:
-            return 1;
+            break;
         case 4:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 BtlSprite_SetAnimFromTable(arg0 + 0x84, 5, 1);
@@ -7479,41 +7327,40 @@ static s32 func_ov017_0213cfec(void* arg0, s32 arg1) {
                 ((Boss03*)temp_r6)->unk40 = var_r5;
                 ((Boss03*)temp_r6)->unk48 = 0x19A;
             }
-            /* Duplicate return node #18. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 5:
             if (SpriteMgr_IsAnimationFinished((Sprite*)((u8*)arg0 + 0x84)) != 0) {
                 func_ov017_0213cd00(arg0, 0);
                 return 0;
             }
-            /* Duplicate return node #18. Try simplifying control flow for better match */
-            return 1;
+            break;
     }
+    return 1;
 }
 
 static s16 func_ov017_0213d13c(void* arg0, s32 arg1) {
     return func_ov003_020cb910(arg0 + 0x1DC, arg0 + 0x1E0, arg0 + 0x1E4, ((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C,
-                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0, ((Boss03*)arg0)->unk1D4,
+                               ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0_32, ((Boss03*)arg0)->unk1D4_32,
                                ((Boss03*)arg0)->unk1D8, arg1);
 }
 
 static void func_ov017_0213d198(void* arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((Boss03*)arg0)->unk1D0 = arg1;
-    ((Boss03*)arg0)->unk1D4 = arg2;
-    ((Boss03*)arg0)->unk1D8 = arg3;
+    ((Boss03*)arg0)->unk1D0_32 = arg1;
+    ((Boss03*)arg0)->unk1D4_32 = arg2;
+    ((Boss03*)arg0)->unk1D8    = arg3;
 }
 
 static s32 func_ov017_0213d1a8(void* arg0) {
-    func_ov003_020cba54(((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0,
-                        ((Boss03*)arg0)->unk1D4, ((Boss03*)arg0)->unk1D8);
+    func_ov003_020cba54(((Boss03*)arg0)->unk28, ((Boss03*)arg0)->unk2C, ((Boss03*)arg0)->unk30, ((Boss03*)arg0)->unk1D0_32,
+                        ((Boss03*)arg0)->unk1D4_32, ((Boss03*)arg0)->unk1D8);
 }
 
 static void func_ov017_0213d1e0(void* arg0, s32 arg1) {
     s16 temp_r5;
 
-    temp_r5 = *(s32*)((char*)&data_ov017_021435be + (arg1 * 4));
+    temp_r5 = ((s16*)&data_ov017_021435be)[arg1 * 2];
     ((Boss03*)(arg0 + (arg1 * 2)))->unk1F6 =
-        (s16)(*(s32*)((char*)&data_ov017_021435bc + (arg1 * 4)) + ((0 - temp_r5) + RNG_Next((temp_r5 * 2) + 1)));
+        (s16)(*(s16*)((char*)&data_ov017_021435bc + (arg1 * 4)) + ((0 - temp_r5) + RNG_Next((temp_r5 * 2) + 1)));
 }
 
 static void func_ov017_0213d234(void* arg0, s32 arg1) {
@@ -7521,14 +7368,12 @@ static void func_ov017_0213d234(void* arg0, s32 arg1) {
 }
 
 static void func_ov017_0213d248(void* arg0, s32 arg1) {
-    s32   temp_ip;
-    s32   temp_r3;
+    s16*  temp_ip;
     void* temp_r0;
 
-    temp_ip = arg0 + 0x1F6;
-    temp_r3 = arg1 * 2;
-    temp_r0 = arg0 + (arg1 * 2);
-    ((s32*)temp_ip)[temp_r3]--;
+    temp_ip       = (s16*)(arg0 + 0x1F6);
+    temp_r0       = arg0 + (arg1 * 2);
+    temp_ip[arg1] = temp_ip[arg1] - 1;
     if ((s32)((Boss03*)temp_r0)->unk1F6 < 0) {
         ((Boss03*)temp_r0)->unk1F6 = 0;
     }
@@ -7542,24 +7387,19 @@ static s32 func_ov017_0213d27c(s32 arg0, s32 arg1) {
 }
 
 static s32 func_ov017_0213d298(void* arg0) {
-    s32 var_ip = 0x48000;
-    if (((Boss03*)arg0)->unk24 == 0) {
-        var_ip = -0x48000;
-    }
+    s32 var_ip = (((Boss03*)arg0)->unk24 == 0) ? -0x48000 : 0x48000;
     return func_ov003_020cc38c(gBattle->player, ((Boss03*)arg0)->unk28 + var_ip, ((Boss03*)arg0)->unk2C,
                                ((Boss03*)arg0)->unk30, 0x10000, 0x20000, 0x10000);
 }
 
 static s32 func_ov017_0213d2f4(void* arg0) {
-    s32   temp_r1;
-    s32   temp_r1_2;
     void* temp_r4;
+    s32   value;
 
     temp_r4 = gBattle->player;
-    temp_r1 = ((Boss03*)arg0)->unk28;
-    if (((temp_r1 < func_ov003_020cb764(0)) && ((s32)((Boss03*)temp_r4)->unk28 > temp_r1)) ||
-        ((temp_r1_2 = ((Boss03*)arg0)->unk28, (temp_r1_2 > func_ov003_020cb764(0))) &&
-         ((s32)((Boss03*)temp_r4)->unk28 < temp_r1_2)))
+    value   = func_ov003_020cb764(0);
+    if (((((Boss03*)arg0)->unk28 < value) && ((s32)((Boss03*)temp_r4)->unk28 > ((Boss03*)arg0)->unk28)) ||
+        ((((Boss03*)arg0)->unk28 > func_ov003_020cb764(0)) && ((s32)((Boss03*)temp_r4)->unk28 < ((Boss03*)arg0)->unk28)))
     {
         return 1;
     }
@@ -7575,18 +7415,18 @@ const TaskHandle data_ov017_021427ac = {"Tsk_BtlBoss03_04_UG", BtlBoss03_04_UG_R
 static s32 BtlBoss03_04_UG_Init(TaskPool* pool, Task* task, void* args) {
     void** temp_r4;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
+    temp_r4 = task->data;
     MI_CpuSet(temp_r4, 0, 0x20C);
     func_ov017_0213df24(1);
     func_ov017_0213e088(8U, 1);
     BtlEnmMgr_InitActor((BattleEnemyActor*)temp_r4, args);
     BtlEnmAi_LoadMainSprite((BattleEnemyActor*)temp_r4);
     BtlEnmAi_FacePlayer((BattleEnemyActor*)temp_r4);
-    ((Boss03*)temp_r4)->unk1CC = 1;
-    ((Boss03*)temp_r4)->unk200 = (u8)(((Boss03*)temp_r4)->unk200 & ~2);
+    ((Boss03*)temp_r4)->unk1CC    = 1;
+    ((Boss03*)temp_r4)->unk200_u8 = (u8)(((Boss03*)temp_r4)->unk200_u8 & ~2);
     func_ov017_0213d1e0(temp_r4, 0);
     func_ov017_0213d234(temp_r4, 1);
-    ((Boss03*)temp_r4)->unk200 = (u8)(((Boss03*)temp_r4)->unk200 | 4);
+    ((Boss03*)temp_r4)->unk200_u8 = (u8)(((Boss03*)temp_r4)->unk200_u8 | 4);
     func_ov017_0213b454(temp_r4, &func_ov017_0213b534);
     ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 | 0x40000000);
     return 1;
@@ -7598,24 +7438,24 @@ static s32 BtlBoss03_04_UG_Update(TaskPool* pool, Task* task, void* args) {
     s32    temp_r0_2;
     void** temp_r4;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
+    temp_r4 = task->data;
     if (BtlEnmMgr_IsPausedForSpecial(temp_r4) != 0) {
         if (((Boss03*)temp_r4)->unk20 == 6) {
             BtlActor_PopPendingCommand((BattleActor*)temp_r4);
         }
         return 1;
     }
-    if ((((u32)(((Boss03*)temp_r4)->unk200 << 0x1E) >> 0x1F) == 0) &&
+    if ((((u32)(((Boss03*)temp_r4)->unk200_u8 << 0x1E) >> 0x1F) == 0) &&
         (func_ov003_020cb648((BattleEnemyActor*)temp_r4, 0x32) != 0))
     {
-        ((Boss03*)temp_r4)->unk200 = (u8)(((Boss03*)temp_r4)->unk200 | 2);
+        ((Boss03*)temp_r4)->unk200_u8 = (u8)(((Boss03*)temp_r4)->unk200_u8 | 2);
         BtlSe_PlayPanned(SEIDX_HANEKOMA_N_BTL_FB04, BtlStage_ToScreenX(0, ((Boss03*)temp_r4)->unk28));
     }
     temp_r0 = BtlActor_PopPendingCommand((BattleActor*)temp_r4);
     switch (temp_r0) { /* irregular */
         case ACTOR_CMD_KNOCKDOWN:
-            if (((u32)(((Boss03*)temp_r4)->unk200 << 0x1D) >> 0x1F) == 0) {
-                ((Boss03*)temp_r4)->unk38 = 0;
+            if (((u32)(((Boss03*)temp_r4)->unk200_u8 << 0x1D) >> 0x1F) == 0) {
+                ((Boss03*)temp_r4)->unk38_32 = 0;
             } else {
                 BtlCollision_SetDisabled(&((BattleEnemyActor*)temp_r4)->collider, 0);
                 ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 & ~0x10000000);
@@ -7628,9 +7468,9 @@ static s32 BtlBoss03_04_UG_Update(TaskPool* pool, Task* task, void* args) {
             break;
         case ACTOR_CMD_FEAT:
             BtlCollision_SetDisabled(&((BattleEnemyActor*)temp_r4)->collider, 0);
-            temp_r0_2                 = (((Boss03*)temp_r4)->unk54 & ~0x10000000) | 1;
-            ((Boss03*)temp_r4)->unk54 = temp_r0_2;
-            if (temp_r0_2 == 0) {
+            ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 & ~0x10000000);
+            ((Boss03*)temp_r4)->unk54 = (s32)(((Boss03*)temp_r4)->unk54 | 1);
+            if (((Boss03*)temp_r4)->unk54 == 0) {
                 func_ov017_0213b454(temp_r4, &func_ov017_0213ca84);
             }
             break;
@@ -7650,12 +7490,12 @@ static s32 BtlBoss03_04_UG_Update(TaskPool* pool, Task* task, void* args) {
 }
 
 static s32 BtlBoss03_04_UG_Render(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_Render(((Boss03*)task->data)->unk18);
+    BtlEnmAi_Render(task->data);
     return 1;
 }
 
 static s32 BtlBoss03_04_UG_Destroy(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_ReleaseMain(((Boss03*)task->data)->unk18);
+    BtlEnmAi_ReleaseMain(task->data);
     func_ov017_0213e074();
     return 1;
 }
@@ -7718,10 +7558,10 @@ static void func_ov017_0213d6b4(s32 arg0, s32 arg1) {
     void* temp_r4 = EasyTask_GetTaskData(&gBattle->mainPool, arg0);
     void* temp_r0 = EasyTask_GetTaskData(&gBattle->subPool, arg1);
 
-    ((Boss03*)temp_r4)->unk0  = arg1;
-    ((Boss03*)temp_r0)->unk0  = arg0;
-    ((Boss03*)temp_r4)->unk7C = (void*)(temp_r0 + 4);
-    ((Boss03*)temp_r0)->unk7C = (void*)(temp_r4 + 4);
+    ((Boss03*)temp_r4)->unk0      = arg1;
+    ((Boss03*)temp_r0)->unk0      = arg0;
+    ((Boss03*)temp_r4)->unk7C_ptr = (void*)(temp_r0 + 4);
+    ((Boss03*)temp_r0)->unk7C_ptr = (void*)(temp_r4 + 4);
 }
 
 static s32 BtlBoss03_AppearBlackBall_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
@@ -7745,20 +7585,20 @@ static s32 BtlBoss03_AppearBlackBall_Init(void* arg0, void* arg1) {
 
     MI_CpuSet(arg0, 0, 0xE4);
     BtlActor_Init(arg0 + 4, ACTOR_KIND_OBJECT);
-    ((Boss03*)arg0)->unk74 = 0xC;
-    ((Boss03*)arg0)->unk76 = 0x1E;
-    ((Boss03*)arg0)->unk40 = 0x2B8;
-    var_r0                 = 0;
-    ((Boss03*)arg0)->unk4C = 0;
-    ((Boss03*)arg0)->unk50 = 0xF33;
-    ((Boss03*)arg0)->unk54 = 0;
-    ((Boss03*)arg0)->unk2C = (s32)((Boss03*)arg1)->unk4;
-    ((Boss03*)arg0)->unk30 = (s32)((Boss03*)arg1)->unk8;
-    ((Boss03*)arg0)->unk34 = (s32)((Boss03*)arg1)->unkC;
-    ((Boss03*)arg0)->unk44 = (s32)((Boss03*)arg1)->unk10;
-    ((Boss03*)arg0)->unk48 = (s32)((Boss03*)arg1)->unk14;
-    ((Boss03*)arg0)->unk3C = (s32)((Boss03*)arg1)->unk18;
-    ((Boss03*)arg0)->unk0  = (void*)-1;
+    ((Boss03*)arg0)->unk74    = 0xC;
+    ((Boss03*)arg0)->unk76    = 0x1E;
+    ((Boss03*)arg0)->unk40    = 0x2B8;
+    var_r0                    = 0;
+    ((Boss03*)arg0)->unk4C    = 0;
+    ((Boss03*)arg0)->unk50    = 0xF33;
+    ((Boss03*)arg0)->unk54    = 0;
+    ((Boss03*)arg0)->unk2C    = (s32)((Boss03*)arg1)->unk4;
+    ((Boss03*)arg0)->unk30    = (s32)((Boss03*)arg1)->unk8;
+    ((Boss03*)arg0)->unk34_32 = (s32)((Boss03*)arg1)->unkC;
+    ((Boss03*)arg0)->unk44    = (s32)((Boss03*)arg1)->unk10;
+    ((Boss03*)arg0)->unk48    = (s32)((Boss03*)arg1)->unk14;
+    ((Boss03*)arg0)->unk3C_32 = (s32)((Boss03*)arg1)->unk18;
+    ((Boss03*)arg0)->unk0     = (void*)-1;
     if (((Boss03*)arg1)->unk0 == 1) {
         var_r0 = 1;
     }
@@ -7767,10 +7607,8 @@ static s32 BtlBoss03_AppearBlackBall_Init(void* arg0, void* arg1) {
 }
 
 static s32 BtlBoss03_AppearBlackBall_Update(void* arg0) {
+    SubroutineArgs vec;
     SubroutineArgs subroutine_arg0;
-    s32            sp18;
-    s32            sp14;
-    s32            sp10;
     s16            temp_r0_2;
     s16            temp_r0_3;
     s16            temp_r0_4;
@@ -7798,60 +7636,59 @@ static s32 BtlBoss03_AppearBlackBall_Update(void* arg0) {
                 ((Boss03*)arg0)->unkE0 = (s16)(temp_r0_3 + 1);
                 BtlSprite_SetAnimFromTable(arg0 + 0x80, 0, 0);
             }
-            if ((s32)((Boss03*)arg0)->unk34 > -0x40000) {
+            if ((s32)((Boss03*)arg0)->unk34_32 > -0x40000) {
                 ((Boss03*)arg0)->unkE0 = 0;
                 ((Boss03*)arg0)->unkE2 = 1;
             }
-        default:
-            BtlSprite_Update(arg0 + 0x80);
-            return 1;
+            break;
         case 1:
             temp_r0_4 = ((Boss03*)arg0)->unkE0;
             if (temp_r0_4 == 0) {
                 ((Boss03*)arg0)->unkE0 = (s16)(temp_r0_4 + 1);
                 BtlSprite_SetAnimFromTable(arg0 + 0x80, 6, 0);
             }
-            if (((Boss03*)arg0)->unk34 == 0) {
+            if (((Boss03*)arg0)->unk34_32 == 0) {
                 ((Boss03*)arg0)->unkE0 = 0;
                 ((Boss03*)arg0)->unkE2 = 2;
             }
-            /* Duplicate return node #32. Try simplifying control flow for better match */
-            BtlSprite_Update(arg0 + 0x80);
-            return 1;
+            break;
         case 2:
-            if (((Boss03*)arg0)->unk34 == 0) {
-                if ((((Boss03*)arg0)->unk0 != -1) && (((Boss03*)((Boss03*)arg0)->unk7C)->unk30 != 0)) {
-                    /* Duplicate return node #32. Try simplifying control flow for better match */
-                    BtlSprite_Update(arg0 + 0x80);
-                    return 1;
+            if (((Boss03*)arg0)->unk34_32 == 0) {
+                if ((((Boss03*)arg0)->unk0 != -1) && (((Boss03*)((Boss03*)arg0)->unk7C_32)->unk30 != 0)) {
+                    break;
                 }
                 var_r4    = NULL;
                 var_r5    = NULL;
                 temp_r0_5 = BtlEnmMgr_IsSubScreen(arg0 + 0x80);
                 if (temp_r0_5 != 0) {
-                    sp10   = ((Boss03*)arg0)->unk2C;
-                    var_r4 = &sp10;
-                    sp14   = ((Boss03*)arg0)->unk30;
-                    sp18   = ((Boss03*)arg0)->unk34;
+                    vec.unk0 = ((Boss03*)arg0)->unk2C;
+                    var_r4   = (s32*)&vec;
+                    vec.unk4 = ((Boss03*)arg0)->unk30;
+                    vec.unk8 = ((Boss03*)arg0)->unk34_32;
                 } else {
-                    var_r5 = &subroutine_arg0;
+                    subroutine_arg0.unk0 = (s32)((Boss03*)arg0)->unk2C;
+                    subroutine_arg0.unk4 = (s32)((Boss03*)arg0)->unk30;
+                    var_r5               = &subroutine_arg0;
+                    subroutine_arg0.unk8 = (s32)((Boss03*)arg0)->unk34_32;
                 }
                 if (((Boss03*)arg0)->unk0 != -1) {
-                    temp_r1 = ((Boss03*)arg0)->unk7C;
                     if (temp_r0_5 == 0) {
-                        sp10      = ((Boss03*)temp_r1)->unk28;
-                        sp14      = ((Boss03*)((Boss03*)arg0)->unk7C)->unk2C;
-                        var_r4    = &sp10;
-                        sp18      = ((Boss03*)((Boss03*)arg0)->unk7C)->unk30;
+                        vec.unk0  = ((Boss03*)((Boss03*)arg0)->unk7C_32)->unk28;
+                        vec.unk4  = ((Boss03*)((Boss03*)arg0)->unk7C_32)->unk2C;
+                        var_r4    = (s32*)&vec;
+                        vec.unk8  = ((Boss03*)((Boss03*)arg0)->unk7C_32)->unk30;
                         temp_r0_6 = EasyTask_GetTaskById(&gBattle->subPool, ((Boss03*)arg0)->unk0);
                         if (temp_r0_6 != NULL) {
-                            ((Boss03*)temp_r0_6)->unk4 = (u16)(((Boss03*)temp_r0_6)->unk4 | 0x10);
+                            ((Boss03*)temp_r0_6)->unk4_u16 = (u16)(((Boss03*)temp_r0_6)->unk4_u16 | 0x10);
                         }
                     } else {
-                        var_r5    = &subroutine_arg0;
-                        temp_r0_7 = EasyTask_GetTaskById(&gBattle->mainPool, ((Boss03*)arg0)->unk0);
+                        subroutine_arg0.unk0 = (s32)((Boss03*)((Boss03*)arg0)->unk7C_32)->unk28;
+                        subroutine_arg0.unk4 = (s32)((Boss03*)((Boss03*)arg0)->unk7C_32)->unk2C;
+                        var_r5               = &subroutine_arg0;
+                        subroutine_arg0.unk8 = (s32)((Boss03*)((Boss03*)arg0)->unk7C_32)->unk30;
+                        temp_r0_7            = EasyTask_GetTaskById(&gBattle->mainPool, ((Boss03*)arg0)->unk0);
                         if (temp_r0_7 != NULL) {
-                            ((Boss03*)temp_r0_7)->unk4 = (u16)(((Boss03*)temp_r0_7)->unk4 | 0x10);
+                            ((Boss03*)temp_r0_7)->unk4_u16 = (u16)(((Boss03*)temp_r0_7)->unk4_u16 | 0x10);
                         }
                     }
                 }
@@ -7859,10 +7696,12 @@ static s32 BtlBoss03_AppearBlackBall_Update(void* arg0) {
                 func_ov017_0213efa8(var_r4, var_r5);
                 return 0;
             }
-            /* Duplicate return node #32. Try simplifying control flow for better match */
-            BtlSprite_Update(arg0 + 0x80);
-            return 1;
+            break;
+        default:
+            break;
     }
+    BtlSprite_Update(arg0 + 0x80);
+    return 1;
 }
 
 static s32 BtlBoss03_AppearBlackBall_Render(s32 arg0) {
@@ -7912,91 +7751,103 @@ static s32 BtlBoss03_BlckBall_Abs_RunTask(TaskPool* pool, Task* task, void* args
     temp_r5 = ((Boss03*)task)->unk18;
     switch (stage) {
         default:
-            return 1;
+            break;
         case 0:
-            if (BtlEnmMgr_IsSubScreen(args + 0x84) != 0) {
+            if (BtlEnmMgr_IsSubScreen((void*)((u8*)*(void**)args + 0x84)) != 0) {
                 var_r0 = 1;
             } else {
                 var_r0 = 0;
             }
             temp_r4 = func_ov017_02130408(var_r0);
             MI_CpuSet(temp_r5, 0, 0x98);
-            func_ov017_02140b14((u32)(((Boss03*)args)->unk84 << 0x1E) >> 0x1E, (BattleSprite*)temp_r5, 0, 0);
+            func_ov017_02140b14((u32)(((Boss03*)*(void**)args)->unk84 << 0x1E) >> 0x1E, (BattleSprite*)temp_r5, 0, 0);
             BtlSprite_SetAnimFromTable((BattleSprite*)temp_r5, 6, 0);
-            ((Boss03*)temp_r5)->unk60 = (s32)((Boss03*)args)->unk28;
-            ((Boss03*)temp_r5)->unk64 = (s32)((Boss03*)args)->unk2C;
-            ((Boss03*)temp_r5)->unk68 = (s32)((Boss03*)args)->unk30;
-            ((Boss03*)temp_r5)->unk6C = (s32)(((Boss03*)temp_r4)->unk28 + ((RNG_Next(0x31) - 0x18) << 0xC));
-            ((Boss03*)temp_r5)->unk70 = (s32)((Boss03*)temp_r4)->unk2C;
-            ((Boss03*)temp_r5)->unk74 = (s32)((((Boss03*)temp_r4)->unk30 - 0x20000) + ((RNG_Next(0x41) - 0x20) << 0xC));
+            ((Boss03*)temp_r5)->unk60_32 = (s32)((Boss03*)*(void**)args)->unk28;
+            ((Boss03*)temp_r5)->unk64_32 = (s32)((Boss03*)*(void**)args)->unk2C;
+            ((Boss03*)temp_r5)->unk68    = (s32)((Boss03*)*(void**)args)->unk30;
+            {
+                s32 dx                       = RNG_Next(0x31) - 0x18;
+                ((Boss03*)temp_r5)->unk6C_32 = (s32)(((Boss03*)temp_r4)->unk28 + (dx << 0xC));
+            }
+            ((Boss03*)temp_r5)->unk70_32 = (s32)((Boss03*)temp_r4)->unk2C;
+            {
+                s32 dz                       = RNG_Next(0x41) - 0x20;
+                ((Boss03*)temp_r5)->unk74_32 = (s32)((((Boss03*)temp_r4)->unk30 - 0x20000) + (dz << 0xC));
+            }
             func_ov003_020cb910((s32*)((u8*)temp_r5 + 0x78), (s32*)((u8*)temp_r5 + 0x7C), (s32*)((u8*)temp_r5 + 0x80),
-                                ((Boss03*)temp_r5)->unk60, ((Boss03*)temp_r5)->unk64, ((Boss03*)temp_r5)->unk68,
-                                ((Boss03*)temp_r5)->unk6C, ((Boss03*)temp_r5)->unk70, ((Boss03*)temp_r5)->unk74, 0x2000);
-            ((Boss03*)temp_r5)->unk90 = 1;
-            ((Boss03*)temp_r5)->unk94 = (void*)args;
-            ((Boss03*)args)->unk18E   = 0;
-            temp_r1                   = args;
-            ((Boss03*)temp_r1)->unk54 = (s32)(((Boss03*)temp_r1)->unk54 | 0x20);
-            temp_r1_2                 = ((Boss03*)args)->unk184;
+                                ((Boss03*)temp_r5)->unk60_32, ((Boss03*)temp_r5)->unk64_32, ((Boss03*)temp_r5)->unk68,
+                                ((Boss03*)temp_r5)->unk6C_32, ((Boss03*)temp_r5)->unk70_32, ((Boss03*)temp_r5)->unk74_32,
+                                0x2000);
+            ((Boss03*)temp_r5)->unk90        = 1;
+            ((Boss03*)temp_r5)->unk94        = *(void**)args;
+            ((Boss03*)*(void**)args)->unk18E = 0;
+            temp_r1                          = *(void**)args;
+            ((Boss03*)temp_r1)->unk54        = (s32)(((Boss03*)temp_r1)->unk54 | 0x20);
+            temp_r1_2                        = ((Boss03*)*(void**)args)->unk184;
             if (temp_r1_2 != NULL) {
                 ((Boss03*)temp_r1_2)->unk54 = (s32)(((Boss03*)temp_r1_2)->unk54 | 0x20);
             }
-            if (gBattle->lockOnTarget == args) {
+            if (gBattle->lockOnTarget == *(void**)args) {
                 gBattle->lockOnTarget = 0;
             }
-            temp_r0 = ((Boss03*)args)->unk184;
+            temp_r0 = ((Boss03*)*(void**)args)->unk184;
             if (temp_r0 != NULL) {
-                ((Boss03*)temp_r0)->unk184                = 0;
-                ((Boss03*)((Boss03*)args)->unk184)->unk78 = 0;
-                ((Boss03*)args)->unk184                   = NULL;
-                ((Boss03*)args)->unk78                    = 0;
+                ((Boss03*)temp_r0)->unk184                         = 0;
+                ((Boss03*)((Boss03*)*(void**)args)->unk184)->unk78 = 0;
+                ((Boss03*)*(void**)args)->unk184                   = NULL;
+                ((Boss03*)*(void**)args)->unk78                    = 0;
             }
-            temp_r0_2                    = args;
+            temp_r0_2                    = *(void**)args;
             ((Boss03*)temp_r0_2)->unk18C = (u16)(((Boss03*)temp_r0_2)->unk18C | 0x1000);
-            BtlEnmAi_Defeat(args);
-            /* Duplicate return node #36. Try simplifying control flow for better match */
-            return 1;
+            BtlEnmAi_Defeat(*(void**)args);
+            break;
         case 1:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
             }
-            if (((Boss03*)temp_r5)->unk88 != 0) {
-
-            } else {
-                if (((Boss03*)temp_r5)->unk84 == 0) {
-                    if (BtlEnmMgr_IsSubScreen(((Boss03*)temp_r5)->unk94 + 0x84) != 0) {
-                        var_r0_2 = 1;
-                    } else {
-                        var_r0_2 = 0;
+            switch (((Boss03*)temp_r5)->unk88) {
+                case 0: {
+                    if (((Boss03*)temp_r5)->unk84_16 == 0) {
+                        if (BtlEnmMgr_IsSubScreen(((Boss03*)temp_r5)->unk94 + 0x84) != 0) {
+                            var_r0_2 = 1;
+                        } else {
+                            var_r0_2 = 0;
+                        }
+                        temp_r4_2                    = func_ov017_02130408(var_r0_2);
+                        ((Boss03*)temp_r5)->unk84_16 = (s16)(((Boss03*)temp_r5)->unk84_16 + 1);
+                        ((Boss03*)temp_r5)->unk60_32 = (s32)((Boss03*)((Boss03*)temp_r5)->unk94)->unk28;
+                        ((Boss03*)temp_r5)->unk64_32 = (s32)((Boss03*)((Boss03*)temp_r5)->unk94)->unk2C;
+                        ((Boss03*)temp_r5)->unk68    = (s32)((Boss03*)((Boss03*)temp_r5)->unk94)->unk30;
+                        {
+                            s32 dx2                      = RNG_Next(0x31) - 0x18;
+                            ((Boss03*)temp_r5)->unk6C_32 = (s32)(((Boss03*)temp_r4_2)->unk28 + (dx2 << 0xC));
+                        }
+                        ((Boss03*)temp_r5)->unk70_32 = (s32)((Boss03*)temp_r4_2)->unk2C;
+                        {
+                            s32 dz2                      = RNG_Next(0x41) - 0x20;
+                            ((Boss03*)temp_r5)->unk74_32 = (s32)((((Boss03*)temp_r4_2)->unk30 - 0x20000) + (dz2 << 0xC));
+                        }
+                        func_ov003_020cb910(
+                            (s32*)((u8*)temp_r5 + 0x78), (s32*)((u8*)temp_r5 + 0x7C), (s32*)((u8*)temp_r5 + 0x80),
+                            ((Boss03*)temp_r5)->unk60_32, ((Boss03*)temp_r5)->unk64_32, ((Boss03*)temp_r5)->unk68,
+                            ((Boss03*)temp_r5)->unk6C_32, ((Boss03*)temp_r5)->unk70_32, ((Boss03*)temp_r5)->unk74_32, 0x2000);
                     }
-                    temp_r4_2                 = func_ov017_02130408(var_r0_2);
-                    ((Boss03*)temp_r5)->unk84 = (s16)(((Boss03*)temp_r5)->unk84 + 1);
-                    ((Boss03*)temp_r5)->unk60 = (s32)((Boss03*)((Boss03*)temp_r5)->unk94)->unk28;
-                    ((Boss03*)temp_r5)->unk64 = (s32)((Boss03*)((Boss03*)temp_r5)->unk94)->unk2C;
-                    ((Boss03*)temp_r5)->unk68 = (s32)((Boss03*)((Boss03*)temp_r5)->unk94)->unk30;
-                    ((Boss03*)temp_r5)->unk6C = (s32)(((Boss03*)temp_r4_2)->unk28 + ((RNG_Next(0x31) - 0x18) << 0xC));
-                    ((Boss03*)temp_r5)->unk70 = (s32)((Boss03*)temp_r4_2)->unk2C;
-                    ((Boss03*)temp_r5)->unk74 =
-                        (s32)((((Boss03*)temp_r4_2)->unk30 - 0x20000) + ((RNG_Next(0x41) - 0x20) << 0xC));
-                    func_ov003_020cb910((s32*)((u8*)temp_r5 + 0x78), (s32*)((u8*)temp_r5 + 0x7C), (s32*)((u8*)temp_r5 + 0x80),
-                                        ((Boss03*)temp_r5)->unk60, ((Boss03*)temp_r5)->unk64, ((Boss03*)temp_r5)->unk68,
-                                        ((Boss03*)temp_r5)->unk6C, ((Boss03*)temp_r5)->unk70, ((Boss03*)temp_r5)->unk74,
-                                        0x2000);
-                }
-                ((Boss03*)temp_r5)->unk60 = (s32)(((Boss03*)temp_r5)->unk60 + ((Boss03*)temp_r5)->unk78);
-                ((Boss03*)temp_r5)->unk64 = (s32)(((Boss03*)temp_r5)->unk64 + ((Boss03*)temp_r5)->unk7C);
-                ((Boss03*)temp_r5)->unk68 = (s32)(((Boss03*)temp_r5)->unk68 + ((Boss03*)temp_r5)->unk80);
-                if (func_ov003_020cba54(((Boss03*)temp_r5)->unk60, ((Boss03*)temp_r5)->unk64, ((Boss03*)temp_r5)->unk68,
-                                        ((Boss03*)temp_r5)->unk6C, ((Boss03*)temp_r5)->unk70,
-                                        ((Boss03*)temp_r5)->unk74) < 0x2000)
-                {
-                    ((Boss03*)temp_r5)->unk84 = 0;
-                    ((Boss03*)temp_r5)->unk88 = 1;
-                }
+                    ((Boss03*)temp_r5)->unk60_32 = (s32)(((Boss03*)temp_r5)->unk60_32 + ((Boss03*)temp_r5)->unk78);
+                    ((Boss03*)temp_r5)->unk64_32 = (s32)(((Boss03*)temp_r5)->unk64_32 + ((Boss03*)temp_r5)->unk7C_32);
+                    ((Boss03*)temp_r5)->unk68    = (s32)(((Boss03*)temp_r5)->unk68 + ((Boss03*)temp_r5)->unk80);
+                    if (func_ov003_020cba54(((Boss03*)temp_r5)->unk60_32, ((Boss03*)temp_r5)->unk64_32,
+                                            ((Boss03*)temp_r5)->unk68, ((Boss03*)temp_r5)->unk6C_32,
+                                            ((Boss03*)temp_r5)->unk70_32, ((Boss03*)temp_r5)->unk74_32) < 0x2000)
+                    {
+                        ((Boss03*)temp_r5)->unk84_16 = 0;
+                        ((Boss03*)temp_r5)->unk88    = 1;
+                    }
+                } break;
+                case 1:
+                    break;
             }
             BtlSprite_Update((BattleSprite*)temp_r5);
-            /* Duplicate return node #36. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 2:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
@@ -8006,75 +7857,62 @@ static s32 BtlBoss03_BlckBall_Abs_RunTask(TaskPool* pool, Task* task, void* args
             } else {
                 var_r0_3 = 0;
             }
-            BtlStage_WorldToScreen(var_r0_3, &sp1A, &sp18, ((Boss03*)temp_r5)->unk60, ((Boss03*)temp_r5)->unk64,
+            BtlStage_WorldToScreen(var_r0_3, &sp1A, &sp18, ((Boss03*)temp_r5)->unk60_32, ((Boss03*)temp_r5)->unk64_32,
                                    ((Boss03*)temp_r5)->unk68);
             BtlSprite_SetPosition((BattleSprite*)temp_r5, sp1A, sp18);
-            BtlSprite_SetSortKey((BattleSprite*)temp_r5, 0x7FFFFFFF - ((Boss03*)temp_r5)->unk64);
+            BtlSprite_SetSortKey((BattleSprite*)temp_r5, 0x7FFFFFFF - ((Boss03*)temp_r5)->unk64_32);
             BtlSprite_Render((BattleSprite*)temp_r5);
-            /* Duplicate return node #36. Try simplifying control flow for better match */
-            return 1;
+            break;
         case 3:
             BtlSprite_Release((BattleSprite*)temp_r5);
-            /* Duplicate return node #36. Try simplifying control flow for better match */
-            return 1;
+            break;
     }
+    return 1;
 }
 
 static void func_ov017_0213df24(s32 arg0) {
-    s32* temp_r1;
-    s32  temp_hi;
-    s32  temp_hi_2;
-    s32  var_r10;
-    s32  var_r3;
-    s32  var_r7;
-    u32  temp_r0;
-    u32  temp_r0_2;
-    u32  temp_r0_3;
-    u32  temp_r0_4;
-    u32  temp_r4;
-    u32  temp_r7;
-    u32  temp_r8;
-    u32  var_r5;
-    u32  var_r6;
-    u32  var_r9;
+    s32 var_r3;
+    s32 var_r5;
+    s32 var_r6;
+    s32 var_r7;
+    s32 var_r9;
+    u32 temp_r7;
+    u32 temp_r0;
+    u32 temp_r0_2;
+    u32 temp_r0_3;
+    u32 temp_r4;
+    u32 temp_r8;
+    s32 var_r10;
 
-    var_r5  = 0;
-    var_r6  = 0;
-    var_r9  = 0;
-    var_r7  = 0;
-    temp_r1 = func_ov017_0213e204(arg0);
-    do {
-        temp_r0 = func_ov003_020cb368(temp_r1[var_r7]);
-        temp_hi = temp_r0 > var_r5;
-        var_r7 += 1;
-        if (temp_hi) {
+    var_r5 = 0;
+    var_r6 = 0;
+    var_r9 = 0;
+    for (var_r7 = 0; var_r7 < 0xE; var_r7++) {
+        temp_r0 = func_ov003_020cb368(func_ov017_0213e204(arg0)[var_r7]);
+        if (temp_r0 > var_r5) {
             var_r5 = temp_r0;
         }
-    } while (var_r7 < 0xE);
-    temp_r0_2 = func_ov003_020cb368(temp_r1[14]);
-    if (temp_r0_2 > 0U) {
+    }
+    temp_r0_2 = func_ov003_020cb368(func_ov017_0213e204(arg0)[14]);
+    if (temp_r0_2 > (u32)var_r6) {
         var_r6 = temp_r0_2;
     }
-    temp_r7 = func_ov003_020cb368(temp_r1[15]);
-    temp_r8 = func_ov003_020cb368(temp_r1[16]);
-    var_r10 = 0x11;
-    do {
-        temp_r0_3 = func_ov003_020cb368(temp_r1[var_r10]);
-        temp_hi_2 = temp_r0_3 > var_r9;
-        var_r10 += 1;
-        if (temp_hi_2) {
+    temp_r7 = func_ov003_020cb368(func_ov017_0213e204(arg0)[15]);
+    temp_r8 = func_ov003_020cb368(func_ov017_0213e204(arg0)[16]);
+    for (var_r10 = 0x11; var_r10 < 0x13; var_r10++) {
+        temp_r0_3 = func_ov003_020cb368(func_ov017_0213e204(arg0)[var_r10]);
+        if (temp_r0_3 > var_r9) {
             var_r9 = temp_r0_3;
         }
-    } while (var_r10 < 0x13);
+    }
     func_ov003_020cb128((s32*)data_ov017_02143a38, 0, 0U);
     func_ov003_020cb128(&data_ov017_02143a40, 0, var_r5);
     temp_r4 = var_r5 + var_r6;
     func_ov003_020cb128(&data_ov017_02143a48, 0, temp_r4);
     func_ov003_020cb128(&data_ov017_02143a50, 0, temp_r7 + temp_r4);
     func_ov003_020cb128(&data_ov017_02143a58, 0, temp_r4);
-    temp_r0_4 = temp_r7 + temp_r8;
-    if (temp_r0_4 > var_r9) {
-        var_r3 = temp_r4 + temp_r0_4;
+    if ((u32)(temp_r7 + temp_r8) > (u32)var_r9) {
+        var_r3 = temp_r4 + (temp_r7 + temp_r8);
     } else {
         var_r3 = temp_r4 + var_r9;
     }
@@ -8087,30 +7925,20 @@ static void func_ov017_0213e074(void) {
 }
 
 static void func_ov017_0213e088(u32 arg0, s32 arg1) {
-    s32* table;
-    s32  temp_r4;
-    u16  var_r5;
+    s32 var_r5;
+    s32 temp_r4;
 
-    var_r5  = 0;
-    table   = func_ov017_0213e204(arg1);
-    temp_r4 = table[arg0];
+    temp_r4 = func_ov017_0213e204(arg1)[arg0];
     if (arg0 <= 0xDU) {
         var_r5 = 0;
-    } else {
-        switch (arg0) { /* irregular */
-            case 14:
-                var_r5 = 1;
-                break;
-            case 15:
-                var_r5 = 2;
-                break;
-            case 16:
-                var_r5 = 3;
-                break;
-            default:
-                var_r5 = 4;
-                break;
-        }
+    } else if (arg0 == 0xE) {
+        var_r5 = 1;
+    } else if (arg0 == 0xF) {
+        var_r5 = 2;
+    } else if (arg0 == 0x10) {
+        var_r5 = 3;
+    } else if ((arg0 >= 0x11) && (arg0 <= 0x12)) {
+        var_r5 = 4;
     }
     if (func_ov003_020cb32c(&data_ov017_02143a24, temp_r4) == 1) {
         return;
@@ -8123,44 +7951,34 @@ static void func_ov017_0213e088(u32 arg0, s32 arg1) {
 }
 
 static void func_ov017_0213e134(s32 arg0, s32 arg1) {
-    s32* table;
-    u16  var_r4;
+    s32 var_r4;
+    s32 temp;
 
-    table  = func_ov017_0213e204(arg1);
     var_r4 = 0;
-loop_1:
-    if (table[var_r4] == arg0) {
-        func_ov017_0213e088((u32)var_r4, arg1);
-        return;
-    }
-    var_r4 += 1;
-    if ((s32)var_r4 >= 0x13) {
-        return;
-    }
-    goto loop_1;
+    do {
+        temp = func_ov017_0213e204(arg1)[var_r4];
+        if (temp == arg0) {
+            func_ov017_0213e088((u16)var_r4, arg1);
+            return;
+        }
+        var_r4 += 1;
+    } while (var_r4 < 0x13);
 }
 
 static void func_ov017_0213e17c(u32 arg0, s32 arg1) {
-    u16 var_r4;
+    s32 var_r4;
 
-    var_r4 = 0;
+    func_ov017_0213e204(arg1);
     if (arg0 <= 0xDU) {
         var_r4 = 0;
-    } else {
-        switch (arg0) { /* irregular */
-            case 14:
-                var_r4 = 1;
-                break;
-            case 15:
-                var_r4 = 2;
-                break;
-            case 16:
-                var_r4 = 3;
-                break;
-            default:
-                var_r4 = 4;
-                break;
-        }
+    } else if (arg0 == 0xE) {
+        var_r4 = 1;
+    } else if (arg0 == 0xF) {
+        var_r4 = 2;
+    } else if (arg0 == 0x10) {
+        var_r4 = 3;
+    } else if ((arg0 >= 0x11) && (arg0 <= 0x12)) {
+        var_r4 = 4;
     }
     if (*(s32*)((char*)&data_ov017_02143a38 + (var_r4 * 8)) != *(s32*)((char*)&data_ov017_02143660 + (arg0 * 4))) {
         return;
@@ -8249,33 +8067,32 @@ static void func_ov017_0213e3b8(void) {
 
 static s32 BtlBoss03_EffSign_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
     s32    var_r3;
+    void** temp_r4;
     s32    var_r5;
     void*  temp_r0;
     void*  temp_r1;
-    void** temp_r4;
 
     temp_r4 = ((Boss03*)task)->unk18;
     var_r5  = 1;
     switch (stage) {
         default:
-            return var_r5;
+            break;
         case 0:
             MI_CpuSet(temp_r4, 0, 0x68);
-            temp_r1 = args;
-            if (((Boss03*)temp_r1)->unk7C == 0x2F) {
+            temp_r1 = *(void**)args;
+            if (((Boss03*)temp_r1)->unk7C_32 == 0x2F) {
                 var_r3 = 1;
             } else {
                 var_r3 = 0;
             }
             func_ov017_02140b14((u32)(((Boss03*)temp_r1)->unk84 << 0x1E) >> 0x1E, (BattleSprite*)temp_r4, 3, var_r3);
             BtlSprite_SetAnimFromTable((BattleSprite*)temp_r4, 3, 1);
-            temp_r0                   = args;
-            ((Boss03*)temp_r4)->unk60 = temp_r0;
+            temp_r0                       = *(void**)args;
+            ((Boss03*)temp_r4)->unk60_ptr = temp_r0;
             if (((Boss03*)temp_r0)->unk24 == 1) {
                 BtlSprite_SetFlip((BattleSprite*)temp_r4, 1);
             }
-            /* Duplicate return node #23. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 1:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
@@ -8289,22 +8106,20 @@ static s32 BtlBoss03_EffSign_RunTask(TaskPool* pool, Task* task, void* args, s32
             } else {
                 ((Boss03*)temp_r4)->unk64 = (s16)(((Boss03*)temp_r4)->unk64 + 1);
             }
-            /* Duplicate return node #23. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 2:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
             }
             BtlSprite_SetPosition((BattleSprite*)temp_r4, 0x80, 0x60);
-            BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFFFFF - ((Boss03*)((Boss03*)temp_r4)->unk60)->unk2C);
+            BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFFFFF - ((Boss03*)((Boss03*)temp_r4)->unk60_ptr)->unk2C);
             BtlSprite_Render((BattleSprite*)temp_r4);
-            /* Duplicate return node #23. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 3:
             BtlSprite_Release((BattleSprite*)temp_r4);
-            /* Duplicate return node #23. Try simplifying control flow for better match */
-            return var_r5;
+            break;
     }
+    return var_r5;
 }
 
 static s32 BtlBoss03_EffPosture_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
@@ -8312,34 +8127,33 @@ static s32 BtlBoss03_EffPosture_RunTask(TaskPool* pool, Task* task, void* args, 
     s16    sp8;
     s32    var_r0;
     s32    var_r3;
+    void** temp_r4;
     s32    var_r5;
     void*  temp_r0;
     void*  temp_r1;
     void*  temp_r6;
-    void** temp_r4;
 
     temp_r4 = ((Boss03*)task)->unk18;
     var_r5  = 1;
     switch (stage) {
         default:
-            return var_r5;
+            break;
         case 0:
             MI_CpuSet(temp_r4, 0, 0x64);
-            temp_r1 = args;
-            if (((Boss03*)temp_r1)->unk7C == 0x2F) {
+            temp_r1 = *(void**)args;
+            if (((Boss03*)temp_r1)->unk7C_32 == 0x2F) {
                 var_r3 = 1;
             } else {
                 var_r3 = 0;
             }
             func_ov017_02140b14((u32)(((Boss03*)temp_r1)->unk84 << 0x1E) >> 0x1E, (BattleSprite*)temp_r4, 3, var_r3);
             BtlSprite_SetAnimFromTable((BattleSprite*)temp_r4, 0, 1);
-            temp_r0                   = args;
-            ((Boss03*)temp_r4)->unk60 = temp_r0;
+            temp_r0                       = *(void**)args;
+            ((Boss03*)temp_r4)->unk60_ptr = temp_r0;
             if (((Boss03*)temp_r0)->unk24 == 1) {
                 BtlSprite_SetFlip((BattleSprite*)temp_r4, 1);
             }
-            /* Duplicate return node #24. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 1:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
@@ -8348,30 +8162,28 @@ static s32 BtlBoss03_EffPosture_RunTask(TaskPool* pool, Task* task, void* args, 
             if (SpriteMgr_IsAnimationFinished((Sprite*)temp_r4) != 0) {
                 var_r5 = 0;
             }
-            /* Duplicate return node #24. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 2:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
             }
-            temp_r6 = ((Boss03*)temp_r4)->unk60;
             if (BtlEnmMgr_IsSubScreen((BattleSprite*)temp_r4) != 0) {
                 var_r0 = 1;
             } else {
                 var_r0 = 0;
             }
+            temp_r6 = ((Boss03*)temp_r4)->unk60_ptr;
             BtlStage_WorldToScreen(var_r0, &spA, &sp8, ((Boss03*)temp_r6)->unk28, ((Boss03*)temp_r6)->unk2C,
                                    ((Boss03*)temp_r6)->unk30);
             BtlSprite_SetPosition((BattleSprite*)temp_r4, spA, sp8);
-            BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFFFFF - ((Boss03*)((Boss03*)temp_r4)->unk60)->unk2C);
+            BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFFFFF - ((Boss03*)((Boss03*)temp_r4)->unk60_ptr)->unk2C);
             BtlSprite_Render((BattleSprite*)temp_r4);
-            /* Duplicate return node #24. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 3:
             BtlSprite_Release((BattleSprite*)temp_r4);
-            /* Duplicate return node #24. Try simplifying control flow for better match */
-            return var_r5;
+            break;
     }
+    return var_r5;
 }
 
 static s32 BtlBoss03_EffCatch_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
@@ -8379,34 +8191,33 @@ static s32 BtlBoss03_EffCatch_RunTask(TaskPool* pool, Task* task, void* args, s3
     s16    sp8;
     s32    var_r0;
     s32    var_r3;
+    void** temp_r4;
     s32    var_r5;
     void*  temp_r0;
     void*  temp_r1;
     void*  temp_r6;
-    void** temp_r4;
 
     temp_r4 = ((Boss03*)task)->unk18;
     var_r5  = 1;
     switch (stage) {
         default:
-            return var_r5;
+            break;
         case 0:
             MI_CpuSet(temp_r4, 0, 0x64);
-            temp_r1 = args;
-            if (((Boss03*)temp_r1)->unk7C == 0x2F) {
+            temp_r1 = *(void**)args;
+            if (((Boss03*)temp_r1)->unk7C_32 == 0x2F) {
                 var_r3 = 1;
             } else {
                 var_r3 = 0;
             }
             func_ov017_02140b14((u32)(((Boss03*)temp_r1)->unk84 << 0x1E) >> 0x1E, (BattleSprite*)temp_r4, 3, var_r3);
             BtlSprite_SetAnimFromTable((BattleSprite*)temp_r4, 1, 1);
-            temp_r0                   = args;
-            ((Boss03*)temp_r4)->unk60 = temp_r0;
+            temp_r0                       = *(void**)args;
+            ((Boss03*)temp_r4)->unk60_ptr = temp_r0;
             if (((Boss03*)temp_r0)->unk24 == 1) {
                 BtlSprite_SetFlip((BattleSprite*)temp_r4, 1);
             }
-            /* Duplicate return node #24. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 1:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
@@ -8415,30 +8226,28 @@ static s32 BtlBoss03_EffCatch_RunTask(TaskPool* pool, Task* task, void* args, s3
             if (SpriteMgr_IsAnimationFinished((Sprite*)temp_r4) != 0) {
                 var_r5 = 0;
             }
-            /* Duplicate return node #24. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 2:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
             }
-            temp_r6 = ((Boss03*)temp_r4)->unk60;
             if (BtlEnmMgr_IsSubScreen((BattleSprite*)temp_r4) != 0) {
                 var_r0 = 1;
             } else {
                 var_r0 = 0;
             }
+            temp_r6 = ((Boss03*)temp_r4)->unk60_ptr;
             BtlStage_WorldToScreen(var_r0, &spA, &sp8, ((Boss03*)temp_r6)->unk28, ((Boss03*)temp_r6)->unk2C,
                                    ((Boss03*)temp_r6)->unk30);
             BtlSprite_SetPosition((BattleSprite*)temp_r4, spA, sp8);
-            BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFFFFF - ((Boss03*)((Boss03*)temp_r4)->unk60)->unk2C);
+            BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFFFFF - ((Boss03*)((Boss03*)temp_r4)->unk60_ptr)->unk2C);
             BtlSprite_Render((BattleSprite*)temp_r4);
-            /* Duplicate return node #24. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 3:
             BtlSprite_Release((BattleSprite*)temp_r4);
-            /* Duplicate return node #24. Try simplifying control flow for better match */
-            return var_r5;
+            break;
     }
+    return var_r5;
 }
 
 static s32 BtlBoss03_EffPress_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
@@ -8448,43 +8257,41 @@ static s32 BtlBoss03_EffPress_RunTask(TaskPool* pool, Task* task, void* args, s3
     s32    var_r0;
     s32    var_r0_2;
     s32    var_r3;
+    void** temp_r4;
     s32    var_r5;
     void*  temp_r0;
     void*  temp_r1;
     void*  temp_r1_2;
-    void** temp_r4;
 
     temp_r4 = ((Boss03*)task)->unk18;
     var_r5  = 1;
     switch (stage) {
         default:
-            return var_r5;
+            break;
         case 0:
             MI_CpuSet(temp_r4, 0, 0x68);
-            temp_r1 = args;
-            if (((Boss03*)temp_r1)->unk7C == 0x2F) {
+            temp_r1 = *(void**)args;
+            if (((Boss03*)temp_r1)->unk7C_32 == 0x2F) {
                 var_r3 = 1;
             } else {
                 var_r3 = 0;
             }
             func_ov017_02140b14((u32)(((Boss03*)temp_r1)->unk84 << 0x1E) >> 0x1E, (BattleSprite*)temp_r4, 3, var_r3);
             BtlSprite_SetAnimFromTable((BattleSprite*)temp_r4, 2, 1);
-            temp_r0                   = args;
-            ((Boss03*)temp_r4)->unk60 = temp_r0;
+            temp_r0                       = *(void**)args;
+            ((Boss03*)temp_r4)->unk60_ptr = temp_r0;
             if (((Boss03*)temp_r0)->unk24 == 1) {
                 BtlSprite_SetFlip((BattleSprite*)temp_r4, 1);
             }
-            /* Duplicate return node #31. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 1:
             temp_r0_2 = ((Boss03*)temp_r4)->unk64;
             if (temp_r0_2 == 0) {
                 ((Boss03*)temp_r4)->unk64 = (s16)(temp_r0_2 + 1);
-                temp_r1_2                 = ((Boss03*)temp_r4)->unk60;
-                if (BtlEnmMgr_IsSubScreen(((Boss03*)temp_r4)->unk60 + 0x84) != 0) {
-                    var_r0 = BtlStage_ToScreenX(1, ((Boss03*)temp_r1_2)->unk28);
+                if (BtlEnmMgr_IsSubScreen(((Boss03*)temp_r4)->unk60_ptr + 0x84) != 0) {
+                    var_r0 = BtlStage_ToScreenX(1, ((Boss03*)((Boss03*)temp_r4)->unk60_ptr)->unk28);
                 } else {
-                    var_r0 = BtlStage_ToScreenX(0, ((Boss03*)temp_r1_2)->unk28);
+                    var_r0 = BtlStage_ToScreenX(0, ((Boss03*)((Boss03*)temp_r4)->unk60_ptr)->unk28);
                 }
                 BtlSe_PlayPanned(SEIDX_SE_B006_TUKAMIKOUGEKI_02, var_r0);
             }
@@ -8498,8 +8305,7 @@ static s32 BtlBoss03_EffPress_RunTask(TaskPool* pool, Task* task, void* args, s3
             if (SpriteMgr_IsAnimationFinished((Sprite*)temp_r4) != 0) {
                 var_r5 = 0;
             }
-            /* Duplicate return node #31. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 2:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
@@ -8509,18 +8315,17 @@ static s32 BtlBoss03_EffPress_RunTask(TaskPool* pool, Task* task, void* args, s3
             } else {
                 var_r0_2 = 0;
             }
-            BtlStage_WorldToScreen(var_r0_2, &spA, &sp8, ((Boss03*)((Boss03*)temp_r4)->unk60)->unk28,
-                                   ((Boss03*)((Boss03*)temp_r4)->unk60)->unk2C, ((Boss03*)((Boss03*)temp_r4)->unk60)->unk30);
+            BtlStage_WorldToScreen(var_r0_2, &spA, &sp8, ((Boss03*)((Boss03*)temp_r4)->unk60_ptr)->unk28,
+                                   ((Boss03*)((Boss03*)temp_r4)->unk60_ptr)->unk2C, 0);
             BtlSprite_SetPosition((BattleSprite*)temp_r4, spA, sp8);
-            BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFFFFF - ((Boss03*)((Boss03*)temp_r4)->unk60)->unk2C);
+            BtlSprite_SetSortKey((BattleSprite*)temp_r4, 0x7FFFFFFF - ((Boss03*)((Boss03*)temp_r4)->unk60_ptr)->unk2C);
             BtlSprite_Render((BattleSprite*)temp_r4);
-            /* Duplicate return node #31. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 3:
             BtlSprite_Release((BattleSprite*)temp_r4);
-            /* Duplicate return node #31. Try simplifying control flow for better match */
-            return var_r5;
+            break;
     }
+    return var_r5;
 }
 
 static s32 BtlBoss03_EffRush_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
@@ -8545,32 +8350,32 @@ static s32 BtlBoss03_EffRush_RunTask(TaskPool* pool, Task* task, void* args, s32
     s16    sp8;
     s32    var_r0;
     s32    var_r3;
+    void** temp_r4;
     s32    var_r5;
     void*  temp_r1;
     void*  temp_r6;
-    void** temp_r4;
 
     temp_r4 = ((Boss03*)task)->unk18;
     var_r5  = 1;
     switch (stage) {
         default:
-            return var_r5;
+            break;
         case 0:
             MI_CpuSet(temp_r4, 0, 0x64);
-            temp_r1 = args;
-            if (((Boss03*)temp_r1)->unk7C == 0x2F) {
+            temp_r1 = *(void**)args;
+            if (((Boss03*)temp_r1)->unk7C_32 == 0x2F) {
                 var_r3 = 1;
             } else {
                 var_r3 = 0;
             }
-            func_ov017_02140b14((u32)(((Boss03*)temp_r1)->unk84 << 0x1E) >> 0x1E, (BattleSprite*)(temp_r4 + 4), 4, var_r3);
-            BtlSprite_SetAnimFromTable((BattleSprite*)temp_r4 + 4, 0, 0);
-            if (((Boss03*)args)->unk24 == 1) {
-                BtlSprite_SetFlip((BattleSprite*)temp_r4 + 4, 1);
+            func_ov017_02140b14((u32)(((Boss03*)temp_r1)->unk84 << 0x1E) >> 0x1E, (BattleSprite*)((u8*)temp_r4 + 4), 4,
+                                var_r3);
+            BtlSprite_SetAnimFromTable((BattleSprite*)((u8*)temp_r4 + 4), 0, 0);
+            if (((Boss03*)*(void**)args)->unk24 == 1) {
+                BtlSprite_SetFlip((BattleSprite*)((u8*)temp_r4 + 4), 1);
             }
             *temp_r4 = *(void**)args;
-            /* Duplicate return node #25. Try simplifying control flow for better match */
-            return var_r5;
+            break;
         case 1:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
@@ -8578,31 +8383,29 @@ static s32 BtlBoss03_EffRush_RunTask(TaskPool* pool, Task* task, void* args, s32
             if (Sprite_HasAnimation(*temp_r4 + 0x84) == 0) {
                 var_r5 = 0;
             }
-            BtlSprite_Update((BattleSprite*)temp_r4 + 4);
-            /* Duplicate return node #25. Try simplifying control flow for better match */
-            return var_r5;
+            BtlSprite_Update((BattleSprite*)((u8*)temp_r4 + 4));
+            break;
         case 2:
             if (BtlEnmMgr_IsSpecialActive() != 0) {
                 return 1;
             }
-            temp_r6 = *temp_r4;
-            if (BtlEnmMgr_IsSubScreen((BattleSprite*)(temp_r4 + 4)) != 0) {
+            if (BtlEnmMgr_IsSubScreen((BattleSprite*)((u8*)temp_r4 + 4)) != 0) {
                 var_r0 = 1;
             } else {
                 var_r0 = 0;
             }
+            temp_r6 = *temp_r4;
             BtlStage_WorldToScreen(var_r0, &spA, &sp8, ((Boss03*)temp_r6)->unk28, ((Boss03*)temp_r6)->unk2C,
                                    ((Boss03*)temp_r6)->unk30);
-            BtlSprite_SetPosition((BattleSprite*)temp_r4 + 4, spA, sp8);
-            BtlSprite_SetSortKey((BattleSprite*)temp_r4 + 4, 0x7FFFFFFF - ((Boss03*)*temp_r4)->unk2C);
-            BtlSprite_Render((BattleSprite*)temp_r4 + 4);
-            /* Duplicate return node #25. Try simplifying control flow for better match */
-            return var_r5;
+            BtlSprite_SetPosition((BattleSprite*)((u8*)temp_r4 + 4), spA, sp8);
+            BtlSprite_SetSortKey((BattleSprite*)((u8*)temp_r4 + 4), 0x7FFFFFFF - ((Boss03*)*temp_r4)->unk2C);
+            BtlSprite_Render((BattleSprite*)((u8*)temp_r4 + 4));
+            break;
         case 3:
-            BtlSprite_Release((BattleSprite*)temp_r4 + 4);
-            /* Duplicate return node #25. Try simplifying control flow for better match */
-            return var_r5;
+            BtlSprite_Release((BattleSprite*)((u8*)temp_r4 + 4));
+            break;
     }
+    return var_r5;
 }
 
 /// MARK: BtlBoss03_FailPly
@@ -8660,12 +8463,9 @@ static s32 BtlBoss03_FailPly_RunTask(TaskPool* pool, Task* task, void* args, s32
         case 0: {
             failPly->unk_04 = failPlyArgs->unk_4;
 
-            void* temp_r3               = failPlyArgs->unk_0;
-            failPly->args.power         = (u16)((Boss03*)temp_r3)->unk4;
-            failPly->args.comboFrames   = (u16)((Boss03*)temp_r3)->unk6;
-            failPly->args.powerPercent  = (u16)((Boss03*)temp_r3)->unk8;
-            failPly->args.effectPercent = (u16)((Boss03*)temp_r3)->unkA;
-            failPly->unk_00             = failPlyArgs->unk_0;
+            void* temp_r3   = failPlyArgs->unk_0;
+            failPly->args   = *(BattleAttackArgs*)((u8*)temp_r3 + 4);
+            failPly->unk_00 = failPlyArgs->unk_0;
 
             if (BtlEnmMgr_IsSubScreen(failPlyArgs->unk_0 + 0x84) != 0) {
                 failPly->unk_08 = 251;
@@ -8691,8 +8491,6 @@ static s32 BtlBoss03_FailPly_RunTask(TaskPool* pool, Task* task, void* args, s32
 
 static void* func_ov017_0213ece0(u32 arg0) {
     switch (arg0) {
-        default:
-            return NULL;
         case 0:
             return &data_ov009_02124610[2];
         case 1:
@@ -8703,6 +8501,8 @@ static void* func_ov017_0213ece0(u32 arg0) {
             return func_ov009_020f6f88(2);
         case 4:
             return &data_ov009_02124154[4];
+        default:
+            return NULL;
     }
 }
 
@@ -8756,23 +8556,17 @@ static void* func_ov017_0213ee48(s32 arg0, s32 arg1) {
 static s32 func_ov017_0213eeb8(void) {
     s32   var_r3;
     void* temp_r0;
-    void* temp_r2;
 
     temp_r0 = EasyTask_GetTaskData(&gBattle->commonPool, data_ov017_02143a64);
     if ((func_ov003_020cb348(temp_r0 + 0x64, 0) > 1) || (func_ov003_020cb348(temp_r0 + 0x64, 1) > 1)) {
         return 0;
     }
-    var_r3 = 0;
-loop_4:
-    temp_r2 = temp_r0 + (var_r3 * 8);
-    if ((((Boss03*)temp_r2)->unk40 == -1) && (((Boss03*)temp_r2)->unk44 == -1)) {
-        var_r3 += 1;
-        if (var_r3 >= 4) {
-            return 1;
+    for (var_r3 = 0; var_r3 < 4; var_r3++) {
+        if (((s32(*)[2])temp_r0)[var_r3 + 8][0] != -1 || ((s32(*)[2])temp_r0)[var_r3 + 8][1] != -1) {
+            return 0;
         }
-        goto loop_4;
     }
-    return 0;
+    return 1;
 }
 
 static s32 func_ov017_0213ef4c(void) {
@@ -8781,15 +8575,15 @@ static s32 func_ov017_0213ef4c(void) {
     s32   var_r3;
     s32   var_r4;
     void* temp_r0;
-    void* temp_r1;
+    s16*  base;
 
     var_r4  = 0;
     temp_r0 = EasyTask_GetTaskData(&gBattle->commonPool, data_ov017_02143a64);
+    base    = (s16*)temp_r0;
     var_r3  = 0;
     do {
-        temp_r1   = temp_r0 + (var_r3 * 2);
-        temp_r2   = ((Boss03*)temp_r1)->unk24;
-        temp_r1_2 = ((Boss03*)temp_r1)->unk2E;
+        temp_r2   = base[var_r3 + 0x12];
+        temp_r1_2 = base[var_r3 + 0x17];
         var_r3 += 1;
         var_r4 += temp_r2 - temp_r1_2;
     } while (var_r3 < 5);
@@ -8809,13 +8603,12 @@ static void func_ov017_0213efa8(s32* arg0, s32* arg1) {
     void* temp_r4;
 
     temp_r4 = EasyTask_GetTaskData(&gBattle->commonPool, data_ov017_02143a64);
-    func_ov017_0213ef4c();
-    var_r0 = RNG_Next(0);
-    var_r5 = 0;
+    var_r0  = RNG_Next(func_ov017_0213ef4c());
+    var_r5  = 0;
 loop_1:
     temp_r1 = temp_r4 + (var_r5 * 2);
     temp_r3 = var_r5 * 2;
-    var_r0 -= ((Boss03*)temp_r1)->unk24 - ((Boss03*)temp_r1)->unk2E;
+    var_r0 -= ((Boss03*)temp_r1)->unk24_16 - ((Boss03*)temp_r1)->unk2E;
     if (var_r0 < 0) {
         temp_r1_2                             = temp_r4 + 0x2E;
         ((Boss03*)(temp_r4 + temp_r3))->unk2E = (s16)(((Boss03*)(temp_r4 + temp_r3))->unk2E + 1);
@@ -8862,9 +8655,9 @@ static void func_ov017_0213f0bc(s32 arg0) {
         temp_r0 = func_ov017_0213ee48(arg0, var_r5);
         if ((temp_r0 != NULL) && !(((Boss03*)temp_r0)->unk54 & 4)) {
             if (arg0 == 1) {
-                ((Boss03*)(temp_r4 + (var_r5 * 8)))->unk40 = BtlBoss03_BlckBall_Abs_CreateTask(arg0);
+                ((Boss03*)(temp_r4 + (var_r5 * 8)))->unk40 = BtlBoss03_BlckBall_Abs_CreateTask(temp_r0);
             } else {
-                ((Boss03*)(temp_r4 + (var_r5 * 8)))->unk44 = BtlBoss03_BlckBall_Abs_CreateTask(arg0);
+                ((Boss03*)(temp_r4 + (var_r5 * 8)))->unk44 = BtlBoss03_BlckBall_Abs_CreateTask(temp_r0);
             }
         } else {
             temp_r0_2 = temp_r4 + (var_r5 * 8);
@@ -8879,7 +8672,7 @@ static void func_ov017_0213f0bc(s32 arg0) {
 }
 
 static void func_ov017_0213f15c(s32 arg0) {
-    s32   var_r6;
+    u16   var_r6;
     void* temp_r0;
     void* temp_r0_2;
     void* temp_r5;
@@ -8890,13 +8683,13 @@ static void func_ov017_0213f15c(s32 arg0) {
         if (arg0 == 1) {
             temp_r0 = EasyTask_GetTaskById(&gBattle->subPool, ((Boss03*)(temp_r5 + (var_r6 * 8)))->unk40);
             if (temp_r0 != NULL) {
-                ((Boss03*)temp_r0)->unk4 = (u16)(((Boss03*)temp_r0)->unk4 | 0x10);
+                ((Boss03*)temp_r0)->unk4_u16 |= 0x10;
             }
             ((Boss03*)(temp_r5 + (var_r6 * 8)))->unk40 = -1;
         } else {
             temp_r0_2 = EasyTask_GetTaskById(&gBattle->mainPool, ((Boss03*)(temp_r5 + (var_r6 * 8)))->unk44);
             if (temp_r0_2 != NULL) {
-                ((Boss03*)temp_r0_2)->unk4 = (u16)(((Boss03*)temp_r0_2)->unk4 | 0x10);
+                ((Boss03*)temp_r0_2)->unk4_u16 |= 0x10;
             }
             ((Boss03*)(temp_r5 + (var_r6 * 8)))->unk44 = -1;
         }
@@ -8904,15 +8697,15 @@ static void func_ov017_0213f15c(s32 arg0) {
     } while (var_r6 < 4);
 }
 
-static void func_ov017_0213f20c(u8 arg0) {
+static void func_ov017_0213f20c(s32 arg0) {
     void* temp_r0;
 
     temp_r0 = EasyTask_GetTaskData(&gBattle->commonPool, data_ov017_02143a64);
-    if (((u32)(((Boss03*)temp_r0)->unk3C << 0x1F) >> 0x1F) == arg0) {
+    if (((u32)(((Boss03*)temp_r0)->unk3C_u8 << 0x1F) >> 0x1F) == arg0) {
         return;
     }
-    ((Boss03*)temp_r0)->unk3A = 0;
-    ((Boss03*)temp_r0)->unk3C = (u8)((((Boss03*)temp_r0)->unk3C & ~1) | (arg0 & 1));
+    ((Boss03*)temp_r0)->unk3A    = 0;
+    ((Boss03*)temp_r0)->unk3C_u8 = (u8)((((Boss03*)temp_r0)->unk3C_u8 & ~1) | (((u8)arg0) & 1));
     if (func_ov017_0213eeb8() == 0) {
         return;
     }
@@ -8923,57 +8716,51 @@ static void func_ov017_0213f20c(u8 arg0) {
 }
 
 static u32 func_ov017_0213f2a8(void* arg0) {
-    void* var_r6_2;
-    s32   var_ip;
-    s32   var_lr;
-    s32   var_r10;
-    s32   var_r3;
-    u16   var_r6;
-    u16*  temp_r8;
     u32   var_r5;
-    u32   var_r9;
-    void* temp_r1;
+    s32   var_r6;
+    s32   var_r3;
+    s32   var_r9;
+    s32   var_lr;
+    s32   var_ip;
+    s32   var_r10;
+    void* table;
+    u16*  temp_r8;
 
     var_r5 = 0;
     var_r6 = 0;
     do {
-        void* iden = func_ov017_0213ece0((u32)var_r6);
-        temp_r1    = arg0 + (var_r6 * 4);
+        void* iden               = func_ov017_0213ece0((u16)var_r6);
+        ((s32*)arg0)[var_r6 + 4] = func_ov003_020cb368(iden);
         var_r6 += 1;
-        ((Boss03*)temp_r1)->unk10 = func_ov003_020cb368(iden);
-    } while ((s32)var_r6 < 5);
+    } while (var_r6 < 5);
     var_r3 = 0;
     do {
         if (var_r3 == 0) {
-            var_r6_2 = &data_ov017_02143774;
+            table = &data_ov017_02143774;
         } else {
-            var_r6_2 = &data_ov017_02143790;
+            table = &data_ov017_02143790;
         }
         var_ip = 0;
         if (7 > 0) {
             do {
-                temp_r8 = *((u16**)((u8*)var_r6_2 + (var_ip * 4)));
+                temp_r8 = ((u16**)table)[var_ip];
                 var_r9  = 0;
                 var_r10 = 0;
-            loop_8:
-                var_lr = 0;
-                if (*temp_r8 != 5) {
-                loop_9:
-                    if (var_r10 == *(temp_r8 + (var_lr * 2))) {
-                        var_r9 += ((Boss03*)(arg0 + (var_r10 * 4)))->unk10;
-                    } else {
-                        var_lr += 1;
-                        if (*(temp_r8 + (var_lr * 2)) != 5) {
-                            goto loop_9;
-                        }
+                do {
+                    var_lr = 0;
+                    if (*temp_r8 != 5) {
+                        do {
+                            if (var_r10 == temp_r8[var_lr]) {
+                                var_r9 += ((s32*)arg0)[var_r10 + 4];
+                                break;
+                            }
+                            var_lr += 1;
+                        } while (temp_r8[var_lr] != 5);
                     }
-                }
-                var_r10 += 1;
-                if (var_r10 < 5) {
-                    goto loop_8;
-                }
+                    var_r10 += 1;
+                } while (var_r10 < 5);
                 var_ip += 1;
-                if (var_r5 < var_r9) {
+                if (var_r5 < (u32)var_r9) {
                     var_r5 = var_r9;
                 }
             } while (var_ip < 7);
@@ -8989,31 +8776,31 @@ static void func_ov017_0213f394(void* arg0) {
     s32   var_r1;
     s32   var_r4_2;
     u16   temp_r1;
-    u16   var_r2;
+    s32   var_r2;
     u16*  temp_r3;
     void* temp_r0;
     void* temp_r2;
 
-    if (((u32)(((Boss03*)arg0)->unk3C << 0x1F) >> 0x1F) == 0) {
+    if (((u32)(((Boss03*)arg0)->unk3C_u8 << 0x1F) >> 0x1F) == 0) {
         var_r4 = &data_ov017_02143774;
     } else {
         var_r4 = &data_ov017_02143790;
     }
     if (((Boss03*)arg0)->unk60 == 0xFFFF) {
-        ((Boss03*)arg0)->unk60 = (u16)RNG_Next(7);
-        ((Boss03*)arg0)->unk3A = (u16)(((Boss03*)arg0)->unk3A | (1 << ((Boss03*)arg0)->unk60));
+        ((Boss03*)arg0)->unk60     = (u16)RNG_Next(7);
+        ((Boss03*)arg0)->unk3A_u16 = (u16)(((Boss03*)arg0)->unk3A_u16 | (1 << ((Boss03*)arg0)->unk60));
     } else {
-        if (func_02047e84(((Boss03*)arg0)->unk3A) == 7) {
-            ((Boss03*)arg0)->unk3A = 0U;
+        if (func_02047e84(((Boss03*)arg0)->unk3A_u16) == 7) {
+            ((Boss03*)arg0)->unk3A_u16 = 0U;
         }
-        var_r0 = RNG_Next(7 - func_02047e84(((Boss03*)arg0)->unk3A));
+        var_r0 = RNG_Next(7 - func_02047e84(((Boss03*)arg0)->unk3A_u16));
         var_r2 = 0;
         if (7 > 0) {
         loop_9:
-            if (!(((Boss03*)arg0)->unk3A & (1 << var_r2))) {
+            if (!(((Boss03*)arg0)->unk3A_u16 & (1 << var_r2))) {
                 if (var_r0 == 0) {
-                    ((Boss03*)arg0)->unk3A = (u16)(((Boss03*)arg0)->unk3A | (1 << var_r2));
-                    ((Boss03*)arg0)->unk60 = var_r2;
+                    ((Boss03*)arg0)->unk3A_u16 = (u16)(((Boss03*)arg0)->unk3A_u16 | (1 << var_r2));
+                    ((Boss03*)arg0)->unk60     = var_r2;
                 } else {
                     var_r0 = (s32)(u16)(var_r0 - 1);
                     goto block_13;
@@ -9031,20 +8818,16 @@ static void func_ov017_0213f394(void* arg0) {
     temp_r3  = ((u16**)var_r4)[((Boss03*)arg0)->unk60];
     var_r4_2 = 0;
     do {
-        temp_r0                   = arg0 + (var_r1 * 2);
-        ((Boss03*)temp_r0)->unk24 = 0;
+        temp_r0                      = arg0 + (var_r1 * 2);
+        ((Boss03*)temp_r0)->unk24_16 = 0;
         var_r1 += 1;
         ((Boss03*)temp_r0)->unk2E = 0;
     } while (var_r1 < 5);
-    if (*temp_r3 == 5) {
-        return;
+    for (var_r4_2 = 0; temp_r3[var_r4_2] != 5;) {
+        temp_r1                      = temp_r3[var_r4_2++];
+        temp_r2                      = arg0 + (temp_r1 * 2);
+        ((Boss03*)temp_r2)->unk24_16 = (s16)(((Boss03*)temp_r2)->unk24_16 + 1);
     }
-    do {
-        temp_r1 = *(temp_r3 + (var_r4_2 * 2));
-        var_r4_2 += 1;
-        temp_r2                   = arg0 + (temp_r1 * 2);
-        ((Boss03*)temp_r2)->unk24 = (s16)(((Boss03*)temp_r2)->unk24 + 1);
-    } while (*(temp_r3 + (var_r4_2 * 2)) != 5);
 }
 
 static void func_ov017_0213f4cc(void* arg0) {
@@ -9056,7 +8839,7 @@ static void func_ov017_0213f4cc(void* arg0) {
     void* var_r8;
 
     var_r7 = 0;
-    if (((u32)(((Boss03*)arg0)->unk3C << 0x1F) >> 0x1F) == 0) {
+    if (((u32)(((Boss03*)arg0)->unk3C_u8 << 0x1F) >> 0x1F) == 0) {
         var_r4 = &data_ov017_02143774;
     } else {
         var_r4 = &data_ov017_02143790;
@@ -9070,13 +8853,13 @@ static void func_ov017_0213f4cc(void* arg0) {
         var_r1 = 0;
         if (*temp_r5 != 5) {
         loop_5:
-            if (var_r6 == *(temp_r5 + (var_r1 * 2))) {
+            if (var_r6 == *(temp_r5 + var_r1)) {
                 func_ov003_020cb128(var_r8, func_ov017_0213ece0((u32)var_r6), var_r7);
                 var_r8 += 8;
                 var_r7 += ((Boss03*)(arg0 + (var_r6 * 4)))->unk10;
             } else {
                 var_r1 += 1;
-                if (*(temp_r5 + (var_r1 * 2)) != 5) {
+                if (*(temp_r5 + var_r1) != 5) {
                     goto loop_5;
                 }
             }
@@ -9087,13 +8870,13 @@ static void func_ov017_0213f4cc(void* arg0) {
 
 static s16 func_ov017_0213f59c(void* arg0) {
     s16 temp_r1;
-    s16 var_r3;
     s32 var_r2;
+    s16 var_r3;
 
     var_r3 = 0;
     var_r2 = 0;
     do {
-        temp_r1 = ((Boss03*)(arg0 + (var_r2 * 2)))->unk24;
+        temp_r1 = ((s16*)&((Boss03*)arg0)->unk24_16)[var_r2];
         var_r2 += 1;
         var_r3 += temp_r1;
     } while (var_r2 < 5);
@@ -9102,13 +8885,13 @@ static s16 func_ov017_0213f59c(void* arg0) {
 
 static s16 func_ov017_0213f5cc(void* arg0) {
     s16 temp_r1;
-    s16 var_r3;
     s32 var_r2;
+    s16 var_r3;
 
     var_r3 = 0;
     var_r2 = 0;
     do {
-        temp_r1 = ((Boss03*)(arg0 + (var_r2 * 2)))->unk2E;
+        temp_r1 = ((s16*)&((Boss03*)arg0)->unk2E)[var_r2];
         var_r2 += 1;
         var_r3 += temp_r1;
     } while (var_r2 < 5);
@@ -9132,15 +8915,16 @@ static s32 func_ov017_0213f630(s32 arg0, BattleEnemyActor* arg1, void* arg2) {
     if (*(s32*)arg2 == 0) {
         return 0;
     }
-    if ((s32)((Boss03*)arg1)->unk7C >= 0x20) {
+    if ((s32)((Boss03*)arg1)->unk7C_32 >= 0x20) {
         return 0;
     }
     temp_r0 = BtlEnmMgr_GetSpriteDesc(arg1);
-    temp_r1 = ((Boss03*)arg1)->unk7C;
+    temp_r1 = ((Boss03*)arg1)->unk7C_32;
     if ((temp_r1 != 3) && (temp_r1 != 0x10)) {
         goto block_11;
     }
-    if ((((Boss03*)arg1)->unkC8 != ((Boss03*)temp_r0)->unk8) && (BtlEnmAi_IsBusy(arg1) == 0) && (((Boss03*)arg1)->unk5C != 4))
+    if ((((Boss03*)arg1)->unkC8 != ((Boss03*)temp_r0)->unk8_u16) && (BtlEnmAi_IsBusy(arg1) == 0) &&
+        (((Boss03*)arg1)->unk5C != 4))
     {
         *(s32*)arg2 = 0;
         return 0;
@@ -9168,30 +8952,28 @@ static s32 BtlBoss03_KindanMgr_RunTask(TaskPool* pool, Task* task, void* args, s
 }
 
 static s32 BtlBoss03_KindanMgr_Init(void* arg0, s32) {
+    void* temp_r0;
     s32   var_r2;
     u32   temp_r5;
-    void* temp_r0;
 
     MI_CpuSet(arg0, 0, 0x88);
-    var_r2                 = 0;
-    ((Boss03*)arg0)->unk0  = 0;
-    ((Boss03*)arg0)->unk38 = 0;
-    ((Boss03*)arg0)->unk24 = 0;
-    ((Boss03*)arg0)->unk26 = 0;
-    ((Boss03*)arg0)->unk28 = 0;
-    ((Boss03*)arg0)->unk2A = 0;
-    ((Boss03*)arg0)->unk2C = 8;
-    ((Boss03*)arg0)->unk2E = 0;
-    ((Boss03*)arg0)->unk30 = 0;
-    ((Boss03*)arg0)->unk32 = 0;
-    ((Boss03*)arg0)->unk34 = 0;
-    ((Boss03*)arg0)->unk36 = 0;
-    do {
-        temp_r0                   = arg0 + (var_r2 * 8);
-        ((Boss03*)temp_r0)->unk40 = -1;
-        var_r2 += 1;
-        ((Boss03*)temp_r0)->unk44 = -1;
-    } while (var_r2 < 4);
+    var_r2                    = 0;
+    ((Boss03*)arg0)->unk0     = 0;
+    ((Boss03*)arg0)->unk38    = 0;
+    ((Boss03*)arg0)->unk24_16 = 0;
+    ((Boss03*)arg0)->unk26    = 0;
+    ((Boss03*)arg0)->unk28_16 = 0;
+    ((Boss03*)arg0)->unk2A    = 0;
+    ((Boss03*)arg0)->unk2C_16 = 8;
+    ((Boss03*)arg0)->unk2E    = 0;
+    ((Boss03*)arg0)->unk30_16 = 0;
+    ((Boss03*)arg0)->unk32    = 0;
+    ((Boss03*)arg0)->unk34    = 0;
+    ((Boss03*)arg0)->unk36    = 0;
+    for (var_r2 = 0; var_r2 < 4; var_r2++) {
+        ((s32(*)[2])((u8*)arg0 + 0x40))[var_r2][0] = -1;
+        ((s32(*)[2])((u8*)arg0 + 0x40))[var_r2][1] = -1;
+    }
     ((Boss03*)arg0)->unk60 = 0xFFFF;
     func_ov017_0213f394(arg0);
     temp_r5 = func_ov017_0213f2a8(arg0);
@@ -9289,7 +9071,7 @@ static s32 BtlBoss03_KindanMgr_Update(void* arg0) {
     var_r2 = 0;
     do {
         temp_r0_3 = arg0 + (var_r2 * 2);
-        temp_r1   = ((Boss03*)temp_r0_3)->unk24;
+        temp_r1   = *(s16*)((u8*)temp_r0_3 + 0x24);
         temp_r0_4 = ((Boss03*)temp_r0_3)->unk2E;
         var_r2 += 1;
         temp_r0_5 = sp4 + (temp_r1 - temp_r0_4);
@@ -9320,12 +9102,30 @@ typedef struct {
 
 typedef struct {
     /* 0x0 */ s32   unk_0;
-    /* 0x4 */ s32   unk_4;
+    /* 0x4 */ s16   unk_4;
+    /* 0x6 */ u16   pad_6;
     /* 0x8 */ void* unk_8;
     /* 0xC */ void* unk_C;
 } Appr;
 
-static Appr data_ov017_021428f8[5] = {};
+extern const TaskHandle Tsk_BtlEnm003_UG;
+extern const TaskHandle Tsk_BtlEnm003_RG;
+extern const TaskHandle data_ov009_02123b6c;
+extern const TaskHandle data_ov009_02123b30;
+extern const TaskHandle data_ov009_02122c2c;
+extern const TaskHandle data_ov009_02122bfc;
+extern const TaskHandle data_ov009_02122e14;
+extern const TaskHandle data_ov009_02122df4;
+extern const TaskHandle data_ov009_0212459c;
+extern const TaskHandle data_ov009_02124584;
+
+const Appr data_ov017_021428f8[5] = {
+    {   3, 2, 0,    (void*)&Tsk_BtlEnm003_UG,    (void*)&Tsk_BtlEnm003_RG},
+    {   8, 4, 0, (void*)&data_ov009_02123b6c, (void*)&data_ov009_02123b30},
+    {   9, 4, 0, (void*)&data_ov009_02122c2c, (void*)&data_ov009_02122bfc},
+    {0x10, 2, 0, (void*)&data_ov009_02122e14, (void*)&data_ov009_02122df4},
+    {0x1F, 4, 0, (void*)&data_ov009_0212459c, (void*)&data_ov009_02124584},
+};
 
 typedef struct {
     /* 0x00 */ u16   unk_0;
@@ -9342,6 +9142,13 @@ typedef struct {
     u16 unk_6;
     Vec unk_8;
 } ApprBlob;
+
+typedef union {
+    Appr  appr;
+    s32   word;
+    u16   half;
+    void* ptr;
+} ApprSlot;
 
 static s32 BtlBoss03_NoisAppr_Init(BtlBoss03_NoisAppr* noisAppr, void*);
 static s32 BtlBoss03_NoisAppr_Update(BtlBoss03_NoisAppr* noisAppr);
@@ -9394,19 +9201,19 @@ static s32 BtlBoss03_NoisAppr_Init(BtlBoss03_NoisAppr* noisAppr, void* arg1) {
     MI_CpuSet(noisAppr, 0, sizeof(BtlBoss03_NoisAppr));
 
     if (noisApprArgs->unk_4 != 0) {
-        blob0.unk_0 = data_ov017_021428f8[noisApprArgs->unk_0].unk_0;
-        blob0.unk_4 = data_ov017_021428f8[noisApprArgs->unk_0].unk_4;
+        var_r4      = ((ApprSlot*)&data_ov017_02142904)[noisApprArgs->unk_0].ptr;
+        blob0.unk_0 = ((ApprSlot*)&data_ov017_021428f8)[noisApprArgs->unk_0].word;
+        blob0.unk_4 = ((ApprSlot*)&data_ov017_021428fc)[noisApprArgs->unk_0].half;
         blob0.unk_6 &= ~1;
-        var_r4        = data_ov017_021428f8[noisApprArgs->unk_0].unk_C;
         blob0.unk_8.x = noisApprArgs->unk_4->x;
         blob0.unk_8.y = noisApprArgs->unk_4->y;
         blob0.unk_8.z = noisApprArgs->unk_4->z;
     }
 
     if (noisApprArgs->unk_8 != 0) {
-        blob1.unk_0 = data_ov017_021428f8[noisApprArgs->unk_0].unk_0;
-        blob1.unk_4 = data_ov017_021428f8[noisApprArgs->unk_0].unk_4;
-        var_r5      = data_ov017_021428f8[noisApprArgs->unk_0].unk_8;
+        var_r5      = ((ApprSlot*)&data_ov017_02142900)[noisApprArgs->unk_0].ptr;
+        blob1.unk_0 = ((ApprSlot*)&data_ov017_021428f8)[noisApprArgs->unk_0].word;
+        blob1.unk_4 = ((ApprSlot*)&data_ov017_021428fc)[noisApprArgs->unk_0].half;
         blob1.unk_6 &= ~1;
         blob1.unk_8.x = noisApprArgs->unk_8->x;
         blob1.unk_8.y = noisApprArgs->unk_8->y;
@@ -9431,8 +9238,8 @@ static s32 BtlBoss03_NoisAppr_Init(BtlBoss03_NoisAppr* noisAppr, void* arg1) {
         ((Boss03*)noisAppr->unk_8)->unk54 |= 0x10;
     }
 
-    noisApprArgs->unk_C  = spC;
-    noisApprArgs->unk_10 = sp8;
+    *(s32*)noisApprArgs->unk_C  = spC;
+    *(s32*)noisApprArgs->unk_10 = sp8;
     return 1;
 }
 
@@ -9510,7 +9317,7 @@ static void BtlBoss03_NoisAttk_CreateTask(s32* arg0) {
 }
 
 static s16 func_ov017_0213fec0(void* arg0, s32 arg1) {
-    return func_ov003_020cb910(arg0 + 0xF8, arg0 + 0xFC, arg0 + 0x100, ((Boss03*)arg0)->unk88, ((Boss03*)arg0)->unk8C,
+    return func_ov003_020cb910(arg0 + 0xF8, arg0 + 0xFC, arg0 + 0x100, ((Boss03*)arg0)->unk88_32, ((Boss03*)arg0)->unk8C,
                                ((Boss03*)arg0)->unk90, ((Boss03*)arg0)->unkEC, ((Boss03*)arg0)->unkF0, ((Boss03*)arg0)->unkF4,
                                arg1);
 }
@@ -9518,7 +9325,7 @@ static s16 func_ov017_0213fec0(void* arg0, s32 arg1) {
 static s32 BtlBoss03_NoisAttk_Init(TaskPool* pool, Task* task, void* args) {
     void* temp_r4;
 
-    temp_r4 = ((Boss03*)args)->unk18;
+    temp_r4 = ((Task*)task)->data;
     MI_CpuSet(temp_r4, 0, 0x10C);
     func_ov017_02140b14((u32)(((Boss03*)args)->unk84 << 0x1E) >> 0x1E, temp_r4, 0, 0);
     BtlActor_Init(temp_r4 + 0x60, ACTOR_KIND_OBJECT);
@@ -9526,6 +9333,7 @@ static s32 BtlBoss03_NoisAttk_Init(TaskPool* pool, Task* task, void* args) {
     ((Boss03*)temp_r4)->unkD2 = (s16)((Boss03*)args)->unk72;
     ((Boss03*)temp_r4)->unkDC = args;
     ((Boss03*)temp_r4)->unkE8 = 1;
+    return 1;
 }
 
 static s32 BtlBoss03_NoisAttk_Update(TaskPool* pool, Task* task, void* args) {
@@ -9544,7 +9352,7 @@ static s32 BtlBoss03_NoisAttk_Update(TaskPool* pool, Task* task, void* args) {
     s32   var_r0;
     u16   var_r0_3;
     u32   temp_r1_6;
-    u32   temp_r3_2;
+    s32   temp_r3_2;
     u32   temp_ret;
     void* temp_r0_3;
     void* temp_r0_4;
@@ -9556,14 +9364,14 @@ static s32 BtlBoss03_NoisAttk_Update(TaskPool* pool, Task* task, void* args) {
     void* temp_r3;
     void* temp_r4;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
+    temp_r4 = task->data;
     if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 0;
     }
     temp_r2 = ((Boss03*)temp_r4)->unkDC;
     temp_r1 = ((Boss03*)temp_r2)->unk54;
     if (temp_r1 & 4) {
-        ((Boss03*)temp_r2)->unk28                   = (s32)((Boss03*)temp_r4)->unk88;
+        ((Boss03*)temp_r2)->unk28                   = (s32)((Boss03*)temp_r4)->unk88_32;
         ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk2C = (s32)((Boss03*)temp_r4)->unk8C;
         ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk30 = (s32)((Boss03*)temp_r4)->unk90;
         return 0;
@@ -9590,7 +9398,7 @@ static s32 BtlBoss03_NoisAttk_Update(TaskPool* pool, Task* task, void* args) {
                 temp_r3                      = ((Boss03*)temp_r4)->unkDC;
                 ((Boss03*)temp_r3)->unk54    = (s32)(((Boss03*)temp_r3)->unk54 | 0x10);
                 ((Boss03*)temp_r4)->unk104   = 1;
-                ((Boss03*)temp_r4)->unk88    = (s32)((Boss03*)((Boss03*)temp_r4)->unkDC)->unk28;
+                ((Boss03*)temp_r4)->unk88_32 = (s32)((Boss03*)((Boss03*)temp_r4)->unkDC)->unk28;
                 ((Boss03*)temp_r4)->unk8C    = (s32)((Boss03*)((Boss03*)temp_r4)->unkDC)->unk2C;
                 ((Boss03*)temp_r4)->unk90    = 0x8000;
                 if (BtlEnmMgr_IsSubScreen(((Boss03*)temp_r4)->unkDC + 0x84) == 0) {
@@ -9609,23 +9417,17 @@ static s32 BtlBoss03_NoisAttk_Update(TaskPool* pool, Task* task, void* args) {
         case 1:
             if (((Boss03*)temp_r4)->unkE0 == 0) {
                 temp_ret = RNG_Next(0x64);
-                BtlSprite_SetAnimFromTable(temp_r4, (u16)((temp_ret >> 0x1F) + (temp_ret / 50) + 4), 0);
+                BtlSprite_SetAnimFromTable(temp_r4, (u16)(((s32)temp_ret / 50) + 4), 0);
                 ((Boss03*)temp_r4)->unkE2                    = 0x1E;
                 ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk28  = -0x80000;
                 ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk1AC = -0x80000;
             }
             temp_lr   = ((Boss03*)temp_r4)->unkE0;
-            temp_r2_2 = temp_lr - (0xF * (((u32)temp_lr >> 0x1F) + ((s32)(temp_lr + MULT_HI(0x88888889, temp_lr)) >> 3)));
+            temp_r2_2 = temp_lr % 15;
             temp_r3_2 = temp_r2_2 << 0x10;
-            temp_r2_3 = *(
-                FX_SinCosTable_ +
-                (((s32)(u16)((temp_r3_2 >> 0x1F) + ((s32)(MULT_HI(0x88888889, temp_r3_2) + (temp_r2_2 << 0x10)) >> 3)) >> 4) *
-                 4));
-            temp_r1_6 = (temp_r2_3 << 0xF) + 0x800;
+            temp_r2_3 = FX_SinCosTable_[((s32)(u16)((s32)(u16)(temp_r3_2 / 15)) >> 4) * 2];
             ((Boss03*)temp_r4)->unk90 =
-                (s32)(((Boss03*)((Boss03*)temp_r4)->unkDC)->unk30 +
-                      ((temp_r1_6 >> 0xC) |
-                       (((((temp_r2_3 >> 0x1F) << 0xF) | ((u32)temp_r2_3 >> 0x11)) + M2C_CARRY(temp_r1_6)) << 0x14)));
+                (s32)(((Boss03*)((Boss03*)temp_r4)->unkDC)->unk30 + (s32)((((s64)temp_r2_3 << 0xF) + 0x800) >> 0xC));
             temp_r2_4 = ((Boss03*)temp_r4)->unkE0;
             if ((s32)temp_r2_4 < (s32)((Boss03*)temp_r4)->unkE2) {
                 ((Boss03*)temp_r4)->unkE0 = (s16)(temp_r2_4 + 1);
@@ -9662,21 +9464,17 @@ static s32 BtlBoss03_NoisAttk_Update(TaskPool* pool, Task* task, void* args) {
                     var_r0_2 = 0;
                 }
                 temp_r0_4                 = func_ov003_020cc750(var_r0_2);
-                ((Boss03*)temp_r4)->unkEC = (s32)((((Boss03*)temp_r0_4)->unk28 * 2) - ((Boss03*)temp_r4)->unk88);
+                ((Boss03*)temp_r4)->unkEC = (s32)((((Boss03*)temp_r0_4)->unk28 * 2) - ((Boss03*)temp_r4)->unk88_32);
                 ((Boss03*)temp_r4)->unkF0 = (s32)((((Boss03*)temp_r0_4)->unk2C * 2) - ((Boss03*)temp_r4)->unk8C);
                 ((Boss03*)temp_r4)->unkF4 = -0x8000;
                 ((Boss03*)temp_r4)->unkE2 = func_ov017_0213fec0(temp_r4, 0x4000);
             }
-            ((Boss03*)temp_r4)->unk88 = (s32)(((Boss03*)temp_r4)->unk88 + ((Boss03*)temp_r4)->unkF8);
-            ((Boss03*)temp_r4)->unk8C = (s32)(((Boss03*)temp_r4)->unk8C + ((Boss03*)temp_r4)->unkFC);
-            ((Boss03*)temp_r4)->unk90 = (s32)(((Boss03*)temp_r4)->unk90 + ((Boss03*)temp_r4)->unk100);
-            if (BtlEnmMgr_IsSubScreen((BattleSprite*)temp_r4) != 0) {
-                var_r0_3 = 0xFC;
-            } else {
-                var_r0_3 = 0xF6;
-            }
-            BtlEnmAi_AttackAt(var_r0_3, ((Boss03*)temp_r4)->unkDC, ((Boss03*)temp_r4)->unk88, ((Boss03*)temp_r4)->unk8C,
-                              ((Boss03*)temp_r4)->unk90);
+            ((Boss03*)temp_r4)->unk88_32 = (s32)(((Boss03*)temp_r4)->unk88_32 + ((Boss03*)temp_r4)->unkF8_32);
+            ((Boss03*)temp_r4)->unk8C    = (s32)(((Boss03*)temp_r4)->unk8C + ((Boss03*)temp_r4)->unkFC_32);
+            ((Boss03*)temp_r4)->unk90    = (s32)(((Boss03*)temp_r4)->unk90 + ((Boss03*)temp_r4)->unk100);
+            var_r0_3                     = (BtlEnmMgr_IsSubScreen((BattleSprite*)temp_r4) != 0) ? 0xFC : 0xF6;
+            BtlEnmAi_AttackAt((u16)var_r0_3, ((Boss03*)temp_r4)->unkDC, ((Boss03*)temp_r4)->unk88_32,
+                              ((Boss03*)temp_r4)->unk8C, ((Boss03*)temp_r4)->unk90);
             temp_r1_8 = ((Boss03*)temp_r4)->unkE0;
             if ((s32)temp_r1_8 < (s32)((Boss03*)temp_r4)->unkE2) {
                 ((Boss03*)temp_r4)->unkE0 = (s16)(temp_r1_8 + 1);
@@ -9701,13 +9499,11 @@ static s32 BtlBoss03_NoisAttk_Update(TaskPool* pool, Task* task, void* args) {
             break;
     }
     BtlActor_SetPendingCommand(((Boss03*)temp_r4)->unkDC, ACTOR_CMD_FEAT);
-    temp_ip = ((Boss03*)temp_r4)->unkD0;
-    if (BtlStage_ClampToFloor(temp_r4 + 0x88, temp_r4 + 0x8C, temp_ip << 0xC,
-                              ((s32)(temp_ip + ((u32)temp_ip >> 0x1F)) >> 1) << 0xC) != 0)
-    {
-        ((Boss03*)temp_r4)->unkF8  = 0;
-        ((Boss03*)temp_r4)->unkFC  = 0;
-        ((Boss03*)temp_r4)->unk100 = 0;
+    temp_ip = ((Boss03*)temp_r4)->unkD0_16;
+    if (BtlStage_ClampToFloor(temp_r4 + 0x88, temp_r4 + 0x8C, temp_ip << 0xC, ((temp_ip / 2) << 0xC)) != 0) {
+        ((Boss03*)temp_r4)->unkF8_32 = 0;
+        ((Boss03*)temp_r4)->unkFC_32 = 0;
+        ((Boss03*)temp_r4)->unk100   = 0;
     }
     BtlSprite_Update(temp_r4);
     return ((Boss03*)temp_r4)->unkE8;
@@ -9719,7 +9515,7 @@ static s32 BtlBoss03_NoisAttk_Render(TaskPool* pool, Task* task, void* args) {
     s32   var_r0;
     void* temp_r4;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
+    temp_r4 = task->data;
     if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
@@ -9729,7 +9525,7 @@ static s32 BtlBoss03_NoisAttk_Render(TaskPool* pool, Task* task, void* args) {
         } else {
             var_r0 = 0;
         }
-        BtlStage_WorldToScreen(var_r0, &spA, &sp8, ((Boss03*)temp_r4)->unk88, ((Boss03*)temp_r4)->unk8C,
+        BtlStage_WorldToScreen(var_r0, &spA, &sp8, ((Boss03*)temp_r4)->unk88_32, ((Boss03*)temp_r4)->unk8C,
                                ((Boss03*)temp_r4)->unk90);
         BtlSprite_SetPosition(temp_r4, spA, sp8);
         BtlSprite_SetSortKey(temp_r4, 0x7FFFFFFF - ((Boss03*)temp_r4)->unk8C);
@@ -9746,18 +9542,18 @@ static s32 BtlBoss03_NoisAttk_Destroy(TaskPool* pool, Task* task, void* args) {
     void* temp_r1_4;
     void* temp_r4;
 
-    temp_r4 = ((Boss03*)task->data)->unk18;
+    temp_r4 = task->data;
     temp_r1 = ((Boss03*)temp_r4)->unkDC;
     if (!(((Boss03*)temp_r1)->unk54 & 4)) {
-        ((Boss03*)temp_r1)->unk28                    = (s32)((Boss03*)temp_r4)->unk88;
+        ((Boss03*)temp_r1)->unk28                    = (s32)((Boss03*)temp_r4)->unk88_32;
         ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk2C  = (s32)((Boss03*)temp_r4)->unk8C;
         ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk30  = 0;
-        ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk1AC = (s32)((Boss03*)temp_r4)->unk88;
+        ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk1AC = (s32)((Boss03*)temp_r4)->unk88_32;
         ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk1B0 = (s32)((Boss03*)temp_r4)->unk8C;
         ((Boss03*)((Boss03*)temp_r4)->unkDC)->unk1B4 = 0;
         temp_r0                                      = ((Boss03*)temp_r4)->unkDC;
         ((Boss03*)temp_r0)->unk18C                   = (u16)(((Boss03*)temp_r0)->unk18C & ~1);
-        if (((u32)(((Boss03*)temp_r4)->unk108 << 0x1F) >> 0x1F) == 0) {
+        if (((u32)(((Boss03*)temp_r4)->unk108_u8 << 0x1F) >> 0x1F) == 0) {
             temp_r1_2                   = ((Boss03*)temp_r4)->unkDC;
             ((Boss03*)temp_r1_2)->unk54 = (s32)(((Boss03*)temp_r1_2)->unk54 & ~0x10);
         }
@@ -9821,14 +9617,13 @@ static s32 BtlBoss03_SeqEntry_RunTask(TaskPool* pool, Task* task, void* args, s3
 
     switch (stage) {
         case 0:
-            temp_r4                  = seqArgs->unk_00;
-            ((Boss03*)temp_r5)->unk0 = seqArgs->unk_0C;
+            temp_r4                      = seqArgs->unk_00;
+            ((Boss03*)temp_r5)->unk0_u16 = seqArgs->unk_0C;
             if (func_ov003_020cb55c(temp_r4) == 1) {
                 var_r0 = 1;
             } else {
                 var_r0 = 0;
             }
-            temp_r3 = ((Boss03*)temp_r5)->unk0 + 0x2B;
             if (var_r0 != 0) {
                 var_r1   = temp_r4;
                 var_r0_2 = ((Boss03*)temp_r4)->unk184;
@@ -9836,18 +9631,19 @@ static s32 BtlBoss03_SeqEntry_RunTask(TaskPool* pool, Task* task, void* args, s3
                 var_r1   = ((Boss03*)temp_r4)->unk184;
                 var_r0_2 = temp_r4;
             }
-            ((Boss03*)temp_r5)->unk18 = temp_r3;
-            ((Boss03*)temp_r5)->unk4  = temp_r3;
-            ((Boss03*)temp_r5)->unk1C = 0;
-            ((Boss03*)temp_r5)->unk8  = 0;
-            ((Boss03*)temp_r5)->unkA  = (u16)((((Boss03*)temp_r5)->unkA & ~1) | 1);
-            ((Boss03*)temp_r5)->unkC  = (s32)((Boss03*)var_r0_2)->unk28;
-            ((Boss03*)temp_r5)->unk10 = (s32)((Boss03*)var_r0_2)->unk2C;
-            ((Boss03*)temp_r5)->unk14 = (s32)((Boss03*)var_r0_2)->unk30;
-            ((Boss03*)temp_r5)->unk1E = (u16)((((Boss03*)temp_r5)->unk1E & ~1) | 1);
-            ((Boss03*)temp_r5)->unk20 = (s32)((Boss03*)var_r1)->unk28;
-            ((Boss03*)temp_r5)->unk24 = (s32)((Boss03*)var_r1)->unk2C;
-            ((Boss03*)temp_r5)->unk28 = (s32)((Boss03*)var_r1)->unk30;
+            temp_r3                       = ((Boss03*)temp_r5)->unk0_u16 + 0x2B;
+            ((Boss03*)temp_r5)->unk18     = temp_r3;
+            ((Boss03*)temp_r5)->unk4      = temp_r3;
+            ((Boss03*)temp_r5)->unk1C_16  = 0;
+            ((Boss03*)temp_r5)->unk8_16   = 0;
+            ((Boss03*)temp_r5)->unkA      = (u16)((((Boss03*)temp_r5)->unkA & ~1) | 1);
+            ((Boss03*)temp_r5)->unkC      = (s32)((Boss03*)var_r0_2)->unk28;
+            ((Boss03*)temp_r5)->unk10     = (s32)((Boss03*)var_r0_2)->unk2C;
+            ((Boss03*)temp_r5)->unk14     = (s32)((Boss03*)var_r0_2)->unk30;
+            ((Boss03*)temp_r5)->unk1E_u16 = (u16)((((Boss03*)temp_r5)->unk1E_u16 & ~1) | 1);
+            ((Boss03*)temp_r5)->unk20     = (s32)((Boss03*)var_r1)->unk28;
+            ((Boss03*)temp_r5)->unk24     = (s32)((Boss03*)var_r1)->unk2C;
+            ((Boss03*)temp_r5)->unk28     = (s32)((Boss03*)var_r1)->unk30;
 
             if (seqArgs->unk_04 != NULL) {
                 seqArgs->unk_04();
@@ -9858,7 +9654,7 @@ static s32 BtlBoss03_SeqEntry_RunTask(TaskPool* pool, Task* task, void* args, s3
 
             BtlSprite_Release(temp_r4 + 0x84);
             BtlSprite_Release(((Boss03*)temp_r4)->unk184 + 0x84);
-            temp_r2 = ((Boss03*)temp_r5)->unk0;
+            temp_r2 = ((Boss03*)temp_r5)->unk0_u16;
             BtlEnmMgr_CreatePairTasks(*(s32*)((char*)&data_ov017_02143814 + (temp_r2 * 8)),
                                       *(s32*)((char*)&data_ov017_02143810 + (temp_r2 * 8)), temp_r5 + 0x18, temp_r5 + 4, &spC,
                                       &sp8);
@@ -9924,7 +9720,7 @@ static s32 BtlBoss03_ShotEff_Init(BtlBoss03_ShotEff* shotEff, void** arg1) {
     MI_CpuSet(shotEff, 0, 0x64);
     temp_r0          = *arg1;
     *(void**)shotEff = temp_r0;
-    if (((Boss03*)temp_r0)->unk80 == 0) {
+    if (((Boss03*)temp_r0)->unk80_16 == 0) {
         func_ov017_02140b14((u32)(((Boss03*)*arg1)->unk84 << 0x1E) >> 0x1E, &shotEff->unk_04, 1, 0);
         BtlSprite_SetAnimFromTable(&shotEff->unk_04, 3, 1);
     } else {
@@ -9961,12 +9757,12 @@ static s32 BtlBoss03_ShotEff_Render(BtlBoss03_ShotEff* shotEff) {
     if (BtlEnmMgr_IsSpecialActive() != 0) {
         return 1;
     }
-    temp_ip = *temp_r1;
     if (BtlEnmMgr_IsSubScreen(&shotEff->unk_04) != 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
     }
+    temp_ip = *temp_r1;
     BtlStage_WorldToScreen(var_r0, &spA, &sp8, ((Boss03*)temp_ip)->unk28, ((Boss03*)temp_ip)->unk2C,
                            ((Boss03*)temp_ip)->unk30);
     if (((Boss03*)*temp_r1)->unk24 == 0) {
@@ -10107,15 +9903,19 @@ static void func_ov017_02140d44(s32 arg0, void* arg1) {
     if (arg0 == 1) {
         temp_r5               = RNG_Next(65) - 32;
         ((Boss03*)arg1)->unk0 = (func_ov003_020cb764(1) + (temp_r5 << 0xC));
-        ((Boss03*)arg1)->unk0 = (RNG_Next(100) < 50) ? ((Boss03*)arg1)->unk0 - 0x40000 : ((Boss03*)arg1)->unk0 + 0x40000;
-        ((Boss03*)arg1)->unk4 = (RNG_Next((func_ov003_020cb7a4(1) >> 0xC) + 1) << 0xC);
-        ((Boss03*)arg1)->unk8 = 0;
-        ((Boss03*)arg1)->unkC = 1;
+        if (RNG_Next(100) < 50) {
+            ((Boss03*)arg1)->unk0 = (s32)(((Boss03*)arg1)->unk0 - 0x40000);
+        } else {
+            ((Boss03*)arg1)->unk0 = (s32)(((Boss03*)arg1)->unk0 + 0x40000);
+        }
+        ((Boss03*)arg1)->unk4    = (RNG_Next((func_ov003_020cb7a4(1) >> 0xC) + 1) << 0xC);
+        ((Boss03*)arg1)->unk8    = 0;
+        ((Boss03*)arg1)->unkC_16 = 1;
     } else {
-        ((Boss03*)arg1)->unk0 = (RNG_Next((func_ov003_020cb744(0) >> 0xC) + 1) << 0xC);
-        ((Boss03*)arg1)->unk4 = (RNG_Next((func_ov003_020cb7a4(0) >> 0xC) + 1) << 0xC);
-        ((Boss03*)arg1)->unk8 = 0;
-        ((Boss03*)arg1)->unkC = 0;
+        ((Boss03*)arg1)->unk0    = (RNG_Next((func_ov003_020cb744(0) >> 0xC) + 1) << 0xC);
+        ((Boss03*)arg1)->unk4    = (RNG_Next((func_ov003_020cb7a4(0) >> 0xC) + 1) << 0xC);
+        ((Boss03*)arg1)->unk8    = 0;
+        ((Boss03*)arg1)->unkC_16 = 0;
     }
 }
 
@@ -10139,17 +9939,17 @@ static s32 BtlBoss03_ThrwBdge_RunTask(TaskPool* pool, Task* task, void* args, s3
 static s32 BtlBoss03_ThrwBdge_Init(BtlBoss03_ThrwBdge* thrwBdge, BtlBoss03_ThrwBdge_Args* args) {
     MI_CpuSet(thrwBdge, 0, sizeof(BtlBoss03_ThrwBdge));
 
-    u32 temp_r0 = (*(Boss03**)args)->unk84 << 0x1E;
+    Boss03* owner = (Boss03*)args->unk_00;
     if (args->unk_04 == 3) {
-        func_ov017_02140b14(temp_r0 >> 0x1E, &thrwBdge->unk_004, 0, 0);
+        func_ov017_02140b14((u32)(owner->unk84 << 0x1E) >> 0x1E, &thrwBdge->unk_004, 0, 0);
         BtlSprite_SetAnimFromTable(&thrwBdge->unk_004, 6U, 0);
     } else {
-        func_ov017_02140b14(temp_r0 >> 0x1E, &thrwBdge->unk_004, 0, 0);
+        func_ov017_02140b14((u32)(owner->unk84 << 0x1E) >> 0x1E, &thrwBdge->unk_004, 0, 0);
         if (args->unk_04 == 0) {
             BtlSprite_SetAnimFromTable(&thrwBdge->unk_004, 2U, 0);
         } else {
-            u32 temp_ret = RNG_Next(100);
-            BtlSprite_SetAnimFromTable(&thrwBdge->unk_004, (u16)((temp_ret >> 0x1F) + (temp_ret / 50)), 0);
+            s32 temp_ret = RNG_Next(100);
+            BtlSprite_SetAnimFromTable(&thrwBdge->unk_004, (u16)(temp_ret / 50), 0);
         }
     }
     BtlActor_Init(&thrwBdge->actor, ACTOR_KIND_OBJECT);
@@ -10280,9 +10080,11 @@ static s32 BtlBoss03_ThrwBdge_Update(BtlBoss03_ThrwBdge* thrwBdge) {
 
         case 2: {
             if (thrwBdge->unk_0E0 == 0) {
-                thrwBdge->unk_0E8 = (s32)((*(Boss03**)thrwBdge)->unk28 + ((RNG_Next(0x31) - 0x18) << 0xC));
+                s32 dx            = (RNG_Next(0x31) - 0x18) << 0xC;
+                thrwBdge->unk_0E8 = (s32)((*(Boss03**)thrwBdge)->unk28 + dx);
                 thrwBdge->unk_0EC = (s32)(*(Boss03**)thrwBdge)->unk2C;
-                thrwBdge->unk_0F0 = (s32)(((*(Boss03**)thrwBdge)->unk30 - 0x20000) + ((RNG_Next(0x41) - 0x20) << 0xC));
+                s32 dz            = (RNG_Next(0x41) - 0x20) << 0xC;
+                thrwBdge->unk_0F0 = (s32)((*(Boss03**)thrwBdge)->unk30 - 0x20000 + dz);
                 func_ov003_020cba54(thrwBdge->actor.position.x, thrwBdge->actor.position.y, thrwBdge->actor.position.z,
                                     thrwBdge->unk_0E8, thrwBdge->unk_0EC, thrwBdge->unk_0F0);
                 func_ov003_020cbafc(&thrwBdge->unk_0F4, &thrwBdge->unk_0F8, &thrwBdge->unk_0FC, thrwBdge->actor.position.x,

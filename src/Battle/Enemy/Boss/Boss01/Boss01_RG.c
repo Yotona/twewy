@@ -54,7 +54,6 @@ static s32 Boss01_RG_IsInBounds(Boss01_RG* rg) {
 
     return var_r3;
 }
-
 static void func_ov016_02125bb8(Boss01_RG* rg) {
     rg->unk_1D4 = (rg->base.actor.isFlipped != 0) ? 0x4000 : -0x4000;
 }
@@ -114,9 +113,13 @@ static void func_ov016_02125c20(Boss01_RG* rg, s32 arg1) {
 }
 
 static void Boss01_MoveState_FlyAcross(Boss01_RG* rg) {
-    Boss01*      temp_r6 = (Boss01*)rg->base.partner;
-    BattleActor* temp_r4 = gBattle->partner;
-    Boss01*      temp_r5 = temp_r6->unk_188;
+    BattleActor* temp_r4;
+    Boss01*      temp_r5;
+    Boss01*      temp_r6;
+
+    temp_r4 = gBattle->partner;
+    temp_r6 = (Boss01*)rg->base.partner;
+    temp_r5 = temp_r6->unk_188;
 
     if (rg->unk_1C0 == 0) {
         if (temp_r6->unk_28 < 0) {
@@ -177,8 +180,9 @@ static void Boss01_MoveState_FlyAcross(Boss01_RG* rg) {
         func_ov016_02125bb8(rg);
     }
 
+    s32 var_r0_6 = rg->base.actor.position.x;
     s32 var_r1_2 = rg->unk_1D4;
-    s32 var_r0_6 = temp_r4->position.x - rg->base.actor.position.x;
+    var_r0_6     = temp_r4->position.x - var_r0_6;
     if (var_r0_6 < 0) {
         var_r0_6 = -var_r0_6;
     }
@@ -194,16 +198,20 @@ static void Boss01_MoveState_FlyAcross(Boss01_RG* rg) {
         if (EasyTask_ValidateTaskId(&gBattle->subPool, &rg->unk_1DC) != 0) {
             Boss01* temp_r0_5 = EasyTask_GetTaskData(&gBattle->subPool, rg->unk_1DC);
             if (temp_r0_5->unk_54 & 2) {
-                rg->base.unk_188 = NULL;
+                temp_r6->unk_188 = NULL;
             } else {
                 temp_r0_5->unk_18C |= 0x1000;
-                ((s32(*)())BtlEnmAi_DefeatSub)();
+                BtlEnmAi_DefeatSub((BattleEnemyActor*)temp_r0_5);
             }
         } else {
-            rg->base.unk_188 = NULL;
+            temp_r6->unk_188 = NULL;
         }
 
-        rg->base.actor.position.x = (rg->base.actor.position.x < 0) ? -0x80000 : (gBattle->stages[0].width + 0x80000);
+        if (rg->base.actor.position.x < 0) {
+            temp_r6->unk_28 = -0x80000;
+        } else {
+            temp_r6->unk_28 = (gBattle->stages[0].width + 0x80000);
+        }
 
         *data_ov016_021292c0 = 2;
         Boss01_RG_SetState(rg, Boss01_MoveState_WaitToFly);

@@ -80,7 +80,7 @@ static void func_ov016_021262d8(Boss01_UG* bossUG) {
     u32               temp_r0_2            = -temp_r7;
     bossUG->base.sprite.sprite.paletteData = temp_r4;
     bossUG->base.sprite.sprite.unk3C       = var_r8;
-    bossUG->base.sprite.sprite.scaleY      = (s16)((s32)(-temp_r7 + (-temp_r7 >> 0x1F)) >> 1);
+    bossUG->base.sprite.sprite.scaleY      = (s16)(-temp_r7 / 2);
     bossUG->base.sprite.sprite.unk_0A.raw  = (u16)((bossUG->base.sprite.sprite.unk_0A.raw & ~1) | 1);
     bossUG->base.sprite.sprite.unk_0A.raw &= ~2;
     bossUG->base.sprite.sprite.unk_0A.raw = (u16)((bossUG->base.sprite.sprite.unk_0A.raw & ~0xC) | 4);
@@ -95,38 +95,31 @@ static void func_ov016_021262d8(Boss01_UG* bossUG) {
     if (bossUG->base.sprite.flags & BTL_SPRITE_FLAG_FLIPPED) {
         bossUG->base.sprite.sprite.unk_0A.raw =
             (u16)((bossUG->base.sprite.sprite.unk_0A.raw & ~0x3E0) |
-                  ((u32)((u16)((bossUG->base.sprite.sprite.unk_0A.raw << 0x16 >> 0x1B) | 8) << 0x1B) >> 0x16));
+                  ((u32)((u16)((((u32)bossUG->base.sprite.sprite.unk_0A.raw << 0x16) >> 0x1B) | 8) << 0x1B) >> 0x16));
     } else {
         bossUG->base.sprite.sprite.unk_0A.raw =
             (u16)((bossUG->base.sprite.sprite.unk_0A.raw & ~0x3E0) |
-                  ((u32)((u16)((bossUG->base.sprite.sprite.unk_0A.raw << 0x16 >> 0x1B) & ~8) << 0x1B) >> 0x16));
+                  ((u32)((u16)((((u32)bossUG->base.sprite.sprite.unk_0A.raw << 0x16) >> 0x1B) & ~8) << 0x1B) >> 0x16));
     }
 }
 
 static s32 func_ov016_02126468(Boss01_UG* bossUG) {
-    s32 temp_lr;
-    s32 var_ip;
-    s32 var_ip_2;
-    s32 var_r3;
+    BOOL var_r3 = TRUE;
+    BOOL var_ip = (bossUG->base.actor.isFlipped == 0) && (bossUG->base.actor.position.x < -0x80000);
 
-    temp_lr = bossUG->base.actor.isFlipped;
-    var_r3  = 1;
-    var_ip  = 0;
-    if ((temp_lr == 0) && ((s32)bossUG->base.actor.position.x < -0x80000)) {
-        var_ip = 1;
-    }
-    if (var_ip == 0) {
-        var_ip_2 = 0;
-        if ((temp_lr != 0) && ((s32)bossUG->base.actor.position.x > (s32)(gBattle->stages[0].width + 0x80000))) {
-            var_ip_2 = 1;
-        }
-        if (var_ip_2 == 0) {
-            var_r3 = 0;
+    if (var_ip == FALSE) {
+        var_ip = FALSE;
+        if ((bossUG->base.actor.isFlipped != 0) && (bossUG->base.actor.position.x > (gBattle->stages[0].width + 0x80000))) {
+            var_ip = TRUE;
         }
     }
+
+    if (var_ip == FALSE) {
+        var_r3 = FALSE;
+    }
+
     return var_r3;
 }
-
 static void func_ov016_021264d8(void*) {
     u8 subroutine[0x14];
 
@@ -155,22 +148,29 @@ static s32 func_ov016_02126554(Boss01_UG* bossUG, BattleObsActor* arg1, s32 arg2
 }
 
 static BattleObsActor* func_ov016_021265a8(Boss01_UG* bossUG, s32 arg1) {
-    BattleObsActor* var_r4  = NULL;
-    s32             temp_r5 = RNG_Next(func_ov003_020cc5fc(0, 0x19));
-    BattleObsActor* var_r8  = BtlList_GetHead(&gBattle->obsList);
+    BattleObsActor* var_r8;
+    s32             var_r9;
+    BattleObsActor* var_r4;
+    s32             temp_r5;
 
-    for (s32 var_r9 = 0; var_r8 != NULL; var_r9++) {
+    var_r4  = NULL;
+    temp_r5 = RNG_Next(func_ov003_020cc5fc(0, 0x19));
+    var_r8  = BtlList_GetHead(&gBattle->obsList);
+
+    var_r9 = 0;
+    while (var_r8 != NULL) {
         if (func_ov016_02126554(bossUG, var_r8, arg1) != 0) {
             if (var_r9 < temp_r5) {
                 var_r4 = var_r8;
-                break;
+            } else {
+                return var_r8;
             }
         }
         var_r8 = BtlList_GetNext(&var_r8->node);
+        var_r9++;
     }
     return var_r4;
 }
-
 static BattleObsActor* func_ov016_02126638(Boss01_UG* bossUG) {
     s16             temp_r1_2;
     BattleObsActor* temp_r1;
@@ -262,11 +262,11 @@ static void func_ov016_0212682c(Boss01_UG* bossUG) {
 }
 
 static void func_ov016_02126854(Boss01_UG* bossUG) {
-    s32          sp8;
+    u32          temp_r1;
     s16          temp_r1_2;
     s32          temp_r3;
     s32          temp_r3_2;
-    u32          temp_r1;
+    s32          sp8;
     BattleActor* temp_r4 = gBattle->player;
 
     if (bossUG->unk_1C0 == 0) {
@@ -287,7 +287,7 @@ static void func_ov016_02126854(Boss01_UG* bossUG) {
             if (bossUG->unk_1EC != 0) {
                 temp_r3         = FX_Divide(0x2800, bossUG->unk_1E0->actor.linearDampingStep) >> 0xC;
                 temp_r1         = temp_r3 * (bossUG->unk_1E0->actor.linearDampingStep * temp_r3);
-                bossUG->unk_1F0 = (s32)((temp_r3 * 0x2800) - ((s32)(temp_r1 + (temp_r1 >> 0x1F)) >> 1));
+                bossUG->unk_1F0 = (s32)((temp_r3 * 0x2800) - ((s32)temp_r1 / 2));
             }
         }
     }
@@ -416,7 +416,11 @@ static void func_ov016_02126d38(Boss01_UG* bossUG) {
             bossUG->base.actor.position.z = -0x40000;
         }
 
-        bossUG->unk_1D0 = (bossUG->base.actor.isFlipped != 0) ? 0x4000 : -0x4000;
+        if (bossUG->base.actor.isFlipped != 0) {
+            bossUG->unk_1D0 = 0x4000;
+        } else {
+            bossUG->unk_1D0 = -0x4000;
+        }
 
         BtlEnmAi_PlaySe(&bossUG->base, 0x1F2);
     }
