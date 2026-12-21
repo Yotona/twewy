@@ -201,5 +201,5 @@ s32 func_ov030_020af2fc(void) {
     if ((u32)area >= 44) {
         return 25;
     }
-    return data_ov030_020da778[area];
+    return FieldAreaBattleBgs[area];
 }

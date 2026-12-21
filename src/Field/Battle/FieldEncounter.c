@@ -109,7 +109,7 @@ s32 func_ov030_020aad40(void) {
     if (gSaveData.chapter >= 44) {
         gSaveData.chapter = 0;
     }
-    return data_ov030_020da6c8[gSaveData.chapter](mgr);
+    return FieldChapterPartnerTalks[gSaveData.chapter](mgr);
 }
 
 static u16 Field_GetMailEvent(void) {
@@ -130,9 +130,9 @@ static BOOL func_ov030_020aad94(FieldEventManager* mgr, s32* outY) {
             } else if (RNG_Next(128) < 64U) {
                 mgr->unk_22E18 = 1029;
             } else if (RNG_Next(128) < 96U) {
-                mgr->unk_22E18 = data_ov030_020d98ec[group][0];
+                mgr->unk_22E18 = FieldPartnerTalkEvents[group][0];
             } else {
-                mgr->unk_22E18 = data_ov030_020d98ec[group][1];
+                mgr->unk_22E18 = FieldPartnerTalkEvents[group][1];
             }
             *outY = Fld_Partner_GetPosY(EasyTask_GetTaskById(&mgr->taskPool, mgr->taskId_Partner));
             return TRUE;
@@ -282,7 +282,7 @@ BOOL func_ov030_020ab3b8(s32 arg0) {
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        if (arg0 == data_ov030_020d95c4[i][0]) {
+        if (arg0 == FieldScriptedBattleEvents[i][0]) {
             return TRUE;
         }
     }
@@ -293,7 +293,7 @@ BOOL func_ov030_020ab3ec(s32 arg0) {
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        if (arg0 == data_ov030_020d95c4[i][1]) {
+        if (arg0 == FieldScriptedBattleEvents[i][1]) {
             return TRUE;
         }
     }
@@ -304,8 +304,8 @@ u16 func_ov030_020ab420(s32 arg0) {
     s32 i = 0;
 
     while (TRUE) {
-        if (arg0 == data_ov030_020d95c4[i][0]) {
-            return data_ov030_020d95c4[i][1];
+        if (arg0 == FieldScriptedBattleEvents[i][0]) {
+            return FieldScriptedBattleEvents[i][1];
         }
         i++;
     }
@@ -322,7 +322,7 @@ static u16 func_ov030_020ab454(void) {
     } else {
         index = 2;
     }
-    return data_ov030_020d95c4[index][0];
+    return FieldScriptedBattleEvents[index][0];
 }
 
 static BOOL func_ov030_020ab494(FieldEventManager* mgr) {
@@ -493,7 +493,7 @@ void Field_InitState(FieldEventManager* mgr) {
     mgr->blendTimer        = 0;
     mgr->unk_21AAC         = 0;
     mgr->blendEva          = 0;
-    mgr->unk_21620         = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldDownScreen, 6, FALSE);
+    mgr->unk_21620         = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldScreens[0], 6, FALSE);
     mgr->unk_22E34         = 0;
     mgr->scanActive        = 0;
     mgr->mapJumpArrowCount = 0;
@@ -1334,5 +1334,5 @@ s16 func_ov030_020adc84(void) {
     } else {
         return 0;
     }
-    return data_ov030_020d9924[offset + gSaveData.unk_2470];
+    return FieldChapterGroupStoryEvents[offset + gSaveData.unk_2470];
 }

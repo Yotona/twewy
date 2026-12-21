@@ -1,3 +1,7 @@
     .rodata     start:0x0210db40 end:0x0212ffb0 kind:rodata align:4
     .ctor       start:0x0212ffb0 end:0x0212ffb0 kind:rodata align:4
     .bss        start:0x0212ffc0 end:0x0212ffc0 kind:bss align:32
+
+src/Field/Event/EventScriptDataJoshua_usa.c:
+    complete
+    .rodata     start:0x0210db40 end:0x0212ffb0

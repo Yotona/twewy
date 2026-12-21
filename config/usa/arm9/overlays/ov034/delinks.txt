@@ -1,3 +1,7 @@
     .rodata     start:0x0210db40 end:0x0211ed84 kind:rodata align:4
     .ctor       start:0x0211ed84 end:0x0211ed84 kind:rodata align:4
     .bss        start:0x0211eda0 end:0x0211eda0 kind:bss align:32
+
+src/Field/Event/EventScriptDataPostGame_usa.c:
+    complete
+    .rodata     start:0x0210db40 end:0x0211ed84

@@ -44,7 +44,6 @@
 #include "nitro/reg.h"
 #include <nitro/types.h>
 #include <stdarg.h>
-extern s32 data_ov030_020da264;
 
 extern s32 func_ov030_020aa4bc(FieldEventManager*);
 
@@ -74,26 +73,26 @@ void FldEvent_AdvanceScript(FieldEventManager* eventMgr) {
     if (eventMgr->unk_21ADC != 0 && func_ov030_020a66e8(eventMgr) == 0 && eventMgr->unk_21AE0 != 0) {
         while (TRUE) {
             switch (gSaveData.unk_24A0[gSaveData.unk_249C]) {
-                case 0x00:
-                case 0x01:
-                case 0x02:
-                case 0x03:
-                case 0x04:
-                case 0x05:
-                case 0x06:
-                case 0x07:
-                case 0x08:
-                case 0x12:
-                case 0x27:
-                case 0x2D:
-                case 0x2E:
-                case 0x30:
-                case 0x3C:
-                case 0x3D:
-                case 0x3E:
-                case 0x3F:
-                case 0x55:
-                case 0x56:
+                case EVOP_BEGIN_SCENE_BLACK:
+                case EVOP_BEGIN_SCENE_WHITE:
+                case EVOP_BEGIN_SCENE_BLACK_2:
+                case EVOP_BEGIN_SCENE_WHITE_TIMED:
+                case EVOP_BEGIN_SCENE_BLACK_TIMED:
+                case EVOP_SET_FADE_WHITE:
+                case EVOP_SET_FADE_BLACK:
+                case EVOP_SET_FADE_WHITE_TIMED:
+                case EVOP_SET_FADE_BLACK_TIMED:
+                case EVOP_SET_GATE:
+                case EVOP_SKIP_STOP:
+                case EVOP_BATTLE:
+                case EVOP_EXIT_FIELD:
+                case EVOP_SET_UNK_24C4:
+                case EVOP_BADGE_ANIM:
+                case EVOP_SKIP_STOP_2:
+                case EVOP_PLAY_BGM:
+                case EVOP_STOP_ADX:
+                case EVOP_END:
+                case EVOP_END_SCENE:
                     return;
                 default:
                     gSaveData.unk_249C += data_ov030_020dbdd8[gSaveData.unk_249C];
@@ -620,14 +619,14 @@ void func_ov030_020a7aa0(u32 arg0, FieldEventManager* eventMgr, u32 arg2) {
         } else {
             gSaveData.unk_24AC = gSaveData.unk_249C;
             gSaveData.unk_24B0 = gSaveData.unk_24A0;
-            gSaveData.unk_24A0 = data_ov030_020d958a;
+            gSaveData.unk_24A0 = EvScript_ScrollNextPageReturn;
             gSaveData.unk_249C = 0;
         }
     } else {
         func_ov030_020a6cf8(eventMgr, 0x120);
         gSaveData.unk_24AC = gSaveData.unk_249C;
         gSaveData.unk_24B0 = gSaveData.unk_24A0;
-        gSaveData.unk_24A0 = data_ov030_020d9588;
+        gSaveData.unk_24A0 = EvScript_MsgPageReturn;
         gSaveData.unk_249C = 0;
     }
 }
@@ -635,62 +634,62 @@ void func_ov030_020a7aa0(u32 arg0, FieldEventManager* eventMgr, u32 arg2) {
 void func_ov030_020a7b50(FieldEventManager* eventMgr) {
     func_ov030_020a6ab4(eventMgr);
     switch (gSaveData.unk_24A0[gSaveData.unk_249C]) {
-        case 0x0:
-        case 0x2:
+        case EVOP_BEGIN_SCENE_BLACK:
+        case EVOP_BEGIN_SCENE_BLACK_2:
             eventMgr->targetBrightness = -0x10;
             eventMgr->unk_21D12        = 0x10;
             func_ov030_020a78d0(eventMgr);
             return;
-        case 0x4:
+        case EVOP_BEGIN_SCENE_BLACK_TIMED:
             eventMgr->targetBrightness = -0x10;
             eventMgr->unk_21D12        = gSaveData.unk_24A0[gSaveData.unk_249C];
             func_ov030_020a78d0(eventMgr);
             return;
-        case 0x1:
+        case EVOP_BEGIN_SCENE_WHITE:
             eventMgr->targetBrightness = 0x10;
             eventMgr->unk_21D12        = 0x10;
             func_ov030_020a78d0(eventMgr);
             return;
-        case 0x3:
+        case EVOP_BEGIN_SCENE_WHITE_TIMED:
             eventMgr->targetBrightness = 0x10;
             eventMgr->unk_21D12        = gSaveData.unk_24A0[gSaveData.unk_249C];
             func_ov030_020a78d0(eventMgr);
             return;
-        case 0x9:
+        case EVOP_SET_FADE_WHITE_TIMED_2:
             eventMgr->targetBrightness = 0x10;
             eventMgr->unk_21D12        = gSaveData.unk_24A0[gSaveData.unk_249C];
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0xA:
+        case EVOP_SET_FADE_BLACK_TIMED_2:
             eventMgr->targetBrightness = -0x10;
             eventMgr->unk_21D12        = gSaveData.unk_24A0[gSaveData.unk_249C];
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0xB:
+        case EVOP_BUST_ENTER_RIGHT:
             func_ov030_020a6eac(eventMgr, *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)), 0x14, -0x3F3, -0x3F1, -0x3F6,
                                 -0x3F1);
             FldEvent_AdvanceScript(eventMgr);
             func_ov030_020aac84(eventMgr);
             return;
-        case 0xC:
+        case EVOP_BUST_ENTER_LEFT:
             func_ov030_020a6eac(eventMgr, *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)), 0x14, -0x3FD, -0x3F1, -0x3FA,
                                 -0x3F1);
             FldEvent_AdvanceScript(eventMgr);
             func_ov030_020aac84(eventMgr);
             return;
-        case 0xD:
+        case EVOP_BUST_ENTER_RIGHT_TIMED:
             func_ov030_020a6eac(eventMgr, *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)),
                                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)), -0x3F3, -0x3F1, -0x3F6, -0x3F1);
             FldEvent_AdvanceScript(eventMgr);
             func_ov030_020aac84(eventMgr);
             return;
-        case 0xE:
+        case EVOP_BUST_ENTER_LEFT_TIMED:
             func_ov030_020a6eac(eventMgr, *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)),
                                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)), -0x3FD, -0x3F1, -0x3FA, -0x3F1);
             FldEvent_AdvanceScript(eventMgr);
             func_ov030_020aac84(eventMgr);
             return;
-        case 0xF:
+        case EVOP_BUST_ENTER:
             func_ov030_020a6eac(eventMgr, *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)),
                                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)),
                                 (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 3) * 2)),
@@ -700,13 +699,13 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             FldEvent_AdvanceScript(eventMgr);
             func_ov030_020aac84(eventMgr);
             return;
-        case 0x10:
+        case EVOP_WAIT_TAP:
             if (func_ov030_020a7994(eventMgr) == 0) {
                 return;
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x11:
+        case EVOP_MSG_MOVE:
             if (eventMgr->unk_21C48[eventMgr->unk_21CD4] != -1) {
                 FldMesWindow_Move(EasyTask_GetTaskById(&eventMgr->taskPool, eventMgr->unk_21C48[eventMgr->unk_21CD4]),
                                   *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)),
@@ -714,12 +713,12 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x12:
+        case EVOP_SET_GATE:
             FldGate_Set(*(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
 
-        case 0x1A: {
+        case EVOP_MSG_KIND8: {
             u32* temp_r6 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r6     = FldMesWindow_CreateMessage(
                 &eventMgr->taskPool, eventMgr->dataType, (s16)(gSaveData.unk_24A0[gSaveData.unk_249C + 1] - 0x40),
@@ -728,7 +727,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r6, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 3]);
         } break;
 
-        case 0x1B: {
+        case EVOP_MSG_KIND8_EX: {
             u32* temp_r7 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r7     = FldMesWindow_CreateMessage(
                 &eventMgr->taskPool, eventMgr->dataType, (s16)(gSaveData.unk_24A0[gSaveData.unk_249C + 1] - 0x40),
@@ -738,7 +737,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r7, eventMgr, gSaveData.unk_24A0[gSaveData.unk_249C + 3]);
         } break;
 
-        case 0x1C:
+        case EVOP_MSG_KIND2_CLEAR:
             func_ov030_020a6a1c(eventMgr);
             u32* temp_r6_2 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r6_2     = FldMesWindow_CreateMessage(
@@ -748,7 +747,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r6_2, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 3]);
             return;
 
-        case 0x1D: {
+        case EVOP_MSG_KIND12: {
             u32* temp_r7_2 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r7_2     = FldMesWindow_CreateMessage(
                 &eventMgr->taskPool, eventMgr->dataType, gSaveData.unk_24A0[gSaveData.unk_249C + 1],
@@ -757,7 +756,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r7_2, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 3]);
         } break;
 
-        case 0x1E: {
+        case EVOP_MSG_KIND12_EX: {
             u32* temp_r7_3 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r7_3     = FldMesWindow_CreateMessage(
                 &eventMgr->taskPool, eventMgr->dataType, gSaveData.unk_24A0[gSaveData.unk_249C + 1],
@@ -767,7 +766,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r7_3, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 3]);
         } break;
 
-        case 0x1F: {
+        case EVOP_MSG_KIND14: {
             u32* temp_r7_4 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r7_4     = FldMesWindow_CreateMessage(
                 &eventMgr->taskPool, eventMgr->dataType, gSaveData.unk_24A0[gSaveData.unk_249C + 1],
@@ -776,7 +775,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r7_4, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 3]);
         } break;
 
-        case 0x20: {
+        case EVOP_MSG_KIND10: {
             u32* temp_r7_5 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r7_5     = FldMesWindow_CreateMessage(
                 &eventMgr->taskPool, eventMgr->dataType, gSaveData.unk_24A0[gSaveData.unk_249C + 1],
@@ -785,7 +784,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r7_5, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 3]);
         } break;
 
-        case 0x21: {
+        case EVOP_MSG_KIND10_EX: {
             u32* temp_r7_6 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r7_6     = FldMesWindow_CreateMessage(
                 &eventMgr->taskPool, eventMgr->dataType, gSaveData.unk_24A0[gSaveData.unk_249C + 1],
@@ -795,7 +794,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r7_6, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 3]);
         } break;
 
-        case 0x22: {
+        case EVOP_MSG: {
             u32* temp_r8_3 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r8_3     = FldMesWindow_CreateMessage(
                 &eventMgr->taskPool, eventMgr->dataType, gSaveData.unk_24A0[gSaveData.unk_249C + 1],
@@ -806,7 +805,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r8_3, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 5]);
         } break;
 
-        case 0x23: {
+        case EVOP_MSG_BUBBLE: {
             u32* temp_r7_7 = (u32*)func_ov030_020a6d94(eventMgr);
             u8   var_r6    = (u8)gSaveData.unk_24A0[gSaveData.unk_249C + 6];
             s16  var_r0    = gSaveData.unk_24A0[gSaveData.unk_249C + 1];
@@ -823,7 +822,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r7_7, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 5]);
         } break;
 
-        case 0x24: {
+        case EVOP_MSG_KIND: {
             u32* temp_r7_8 = (u32*)func_ov030_020a6d80(eventMgr);
             *temp_r7_8     = FldMesWindow_CreateMessage(
                 &eventMgr->taskPool, eventMgr->dataType, gSaveData.unk_24A0[gSaveData.unk_249C + 1],
@@ -833,14 +832,15 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             func_ov030_020a7aa0(*temp_r7_8, eventMgr, (u16)gSaveData.unk_24A0[gSaveData.unk_249C + 3]);
         } break;
 
-        case 0x25:
+        case EVOP_MSG_PAGE_RETURN:
             if (func_ov030_020a6ab4(eventMgr) != 0) {
                 return;
             }
             gSaveData.unk_249C = gSaveData.unk_24AC;
             gSaveData.unk_24A0 = gSaveData.unk_24B0;
             return;
-        case 0x26:
+#ifdef REGION_USA
+        case EVOP_MSG_NEXT_PAGE_RETURN:
             if (func_ov030_020a7994(eventMgr) == 0) {
                 return;
             }
@@ -848,74 +848,75 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             gSaveData.unk_249C  = gSaveData.unk_24AC;
             gSaveData.unk_24A0  = gSaveData.unk_24B0;
             return;
-        case 0x13:
+#endif
+        case EVOP_DIALOG_SCROLL_OTHERS:
             func_ov030_020a6c24(eventMgr, 0x44);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x14:
+        case EVOP_WINDOWS_SCROLL:
             func_ov030_020a6cf8(eventMgr, 0x44);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x15:
+        case EVOP_BUBBLE_SCROLL_OTHERS:
             func_ov030_020a6c38(eventMgr, 0x44);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x16:
+        case EVOP_BUBBLE_SCROLL:
             func_ov030_020a6d0c(eventMgr, 0x44);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x17:
+        case EVOP_WINDOWS_SCROLL_OUT:
             func_ov030_020a6cf8(eventMgr, 0x120);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x18:
+        case EVOP_BUBBLE_SCROLL_OUT:
             func_ov030_020a6d0c(eventMgr, 0x120);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x19:
+        case EVOP_CLEAR_WINDOWS:
             func_ov030_020a6a1c(eventMgr);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x27:
+        case EVOP_SKIP_STOP:
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x2D:
+        case EVOP_BATTLE:
             FieldBattle_SetupScripted(*(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x2E:
+        case EVOP_EXIT_FIELD:
             eventMgr->exitRequest = 3;
             DebugOvlDisp_Pop();
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x2F:
+        case EVOP_SET_UNK_21CEC:
             eventMgr->unk_21CEC = 1;
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x30:
+        case EVOP_SET_UNK_24C4:
             gSaveData.unk_24C4 = (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x31:
+        case EVOP_SUB_FADE_WHITE:
             EasyFade_FadeSubDisplay(FADER_SMOOTH, 0x10, 0);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x32:
+        case EVOP_SUB_FADE_CLEAR:
             EasyFade_FadeSubDisplay(FADER_SMOOTH, 0, 0);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x33:
+        case EVOP_SCREEN_FADE_SETUP:
             func_ov030_020a7928(eventMgr, (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)),
                                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)),
                                 (u16) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 3) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x34:
+        case EVOP_SCREEN_FADE_SETUP_20:
             func_ov030_020a7928(eventMgr, (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)),
                                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)), 0x14U);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x35:
+        case EVOP_SCREEN_FADE_RUN:
             if (FieldEvent_IsDebugSkipHeld() != 0) {
                 eventMgr->unk_21CE8 = 1U;
             }
@@ -940,7 +941,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             FldEvent_AdvanceScript(eventMgr);
             return;
 
-        case 0x36: {
+        case EVOP_FOCUS_BUST_BEGIN: {
             u32 temp_r1_14 =
                 *(u32*)func_ov030_020a6960(eventMgr, (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)));
             if (temp_r1_14 != -1) {
@@ -951,14 +952,14 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             FldEvent_AdvanceScript(eventMgr);
         } break;
 
-        case 0x37:
+        case EVOP_FOCUS_BUST_END:
             func_ov030_020a7890(eventMgr);
             gSaveData.unk_24AC = gSaveData.unk_249C;
             gSaveData.unk_24B0 = gSaveData.unk_24A0;
-            gSaveData.unk_24A0 = data_ov030_020d9586;
+            gSaveData.unk_24A0 = EvScript_FocusReturn;
             gSaveData.unk_249C = 0;
             return;
-        case 0x38:
+        case EVOP_FOCUS_RETURN:
             gSaveData.unk_249C = gSaveData.unk_24AC;
             gSaveData.unk_24A0 = gSaveData.unk_24B0;
             u32 temp_r1_16     = *(u32*)func_ov030_020a6960(eventMgr, gSaveData.unk_24A0[gSaveData.unk_24AC]);
@@ -967,42 +968,42 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x39:
+        case EVOP_MSG_CLOSE:
             if (eventMgr->unk_21C48[eventMgr->unk_21CD4] != -1) {
                 FldMesWindow_Close(EasyTask_GetTaskById(&eventMgr->taskPool, eventMgr->unk_21C48[eventMgr->unk_21CD4]));
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x3A:
+        case EVOP_PLAY_SE:
             SndMgr_StartPlayingSE((enum SndMgrSeIdx) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x3B:
+        case EVOP_PLAY_SE_PAN:
             SndMgr_PlaySEWithPan(*(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)),
                                  *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x3C:
+        case EVOP_BADGE_ANIM:
             Fld_Badge_SetAnimation(EasyTask_GetTaskById(&eventMgr->taskPool, eventMgr->taskId_Badge),
                                    *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x3D:
+        case EVOP_SKIP_STOP_2:
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x3E:
+        case EVOP_PLAY_BGM:
             func_ov030_020c2fc0(*(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x3F:
+        case EVOP_STOP_ADX:
             CriSndMgr_Stop(ADX_TITLE);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x40:
+        case EVOP_WAIT_RESET:
             gSaveData.unk_24A8 = 0;
             FldEvent_AdvanceScript(eventMgr);
             /* fallthrough */
-        case 0x41:
+        case EVOP_WAIT_FRAMES:
             gSaveData.unk_24A8 = gSaveData.unk_24A8 + 1;
             if (gSaveData.unk_24A8 < (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2))) {
                 if (eventMgr->unk_21ADC == 0) {
@@ -1016,7 +1017,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x42:
+        case EVOP_WAIT_CLEAR:
             if (func_ov030_020a6ab4(eventMgr) != 0) {
                 return;
             }
@@ -1025,7 +1026,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x43:
+        case EVOP_SHOW_KEYWORD_GET:
             eventMgr->unk_21758 = (u16)(eventMgr->unk_21758 - 1);
             if (eventMgr->unk_21748[eventMgr->unk_21758] == 0) {
                 eventMgr->unk_21704 = Fld_GetPlate_CreateTask(&eventMgr->taskPool, eventMgr->dataType, 24014);
@@ -1055,7 +1056,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             SndMgr_StartPlayingSE(SEIDX_SE_GET_KEYWORD);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x44:
+        case EVOP_HIDE_KEYWORD_GET:
             EasyTask_DeleteTask(&eventMgr->taskPool, eventMgr->unk_21704);
             EasyTask_DeleteTask(&eventMgr->taskPool, eventMgr->taskId_Mess);
             EasyTask_DeleteTask(&eventMgr->taskPool, eventMgr->taskId_Plate);
@@ -1064,7 +1065,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             FldEvent_AdvanceScript(eventMgr);
             return;
 
-        case 0x45: {
+        case EVOP_SHOW_ITEM_GET: {
             u16 sp22;
             u16 sp20;
 
@@ -1080,14 +1081,14 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             FldEvent_AdvanceScript(eventMgr);
         } break;
 
-        case 0x46:
+        case EVOP_HIDE_ITEM_GET:
             EasyTask_DeleteTask(&eventMgr->taskPool, eventMgr->unk_21704);
             EasyTask_DeleteTask(&eventMgr->taskPool, eventMgr->taskId_Mess);
             EasyTask_DeleteTask(&eventMgr->taskPool, eventMgr->taskId_Plate);
             EasyTask_DeleteTask(&eventMgr->taskPool, eventMgr->taskId_Item);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x47:
+        case EVOP_BUST_WAIT_MOVE:
 
             if (Fld_BustShot_IsMoveDone(EasyTask_GetTaskById(
                     &eventMgr->taskPool,
@@ -1097,13 +1098,13 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x48:
+        case EVOP_BUST_FLIP:
             Fld_BustShot_ToggleFlip(EasyTask_GetTaskById(
                 &eventMgr->taskPool,
                 *(u32*)func_ov030_020a6960(eventMgr, (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)))));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x49:
+        case EVOP_BUST_NUDGE:
             Fld_BustShot_Nudge(
                 EasyTask_GetTaskById(
                     &eventMgr->taskPool,
@@ -1111,7 +1112,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x4A:
+        case EVOP_BUST_MOVE_CENTER:
             Fld_BustShot_MoveToCenter(
                 EasyTask_GetTaskById(
                     &eventMgr->taskPool,
@@ -1119,7 +1120,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x4B:
+        case EVOP_BUST_SORT:
             Fld_BustShot_SetSortKey(
                 EasyTask_GetTaskById(
                     &eventMgr->taskPool,
@@ -1127,7 +1128,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x4C:
+        case EVOP_BUST_MOVE:
             Fld_BustShot_MoveTo(
                 EasyTask_GetTaskById(
                     &eventMgr->taskPool,
@@ -1136,24 +1137,24 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 4) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x4F:
+        case EVOP_BUST_CROSSFADE:
             func_ov030_020a7284(eventMgr, *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)), 1,
                                 (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)));
             return;
-        case 0x4D:
+        case EVOP_BUST_POSE:
             func_ov030_020a72fc(eventMgr, *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)), 1);
             return;
-        case 0x4E:
+        case EVOP_BUST_POSE_EX:
             func_ov030_020a72fc(eventMgr, *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)),
                                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)));
             return;
-        case 0x50:
+        case EVOP_BUST_SHAKE:
             Fld_BustShot_StartShake(EasyTask_GetTaskById(
                 &eventMgr->taskPool,
                 *(u32*)func_ov030_020a6960(eventMgr, (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2)))));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x28:
+        case EVOP_BUST_HIDE:
             if (func_ov030_020a69ac(
                     &eventMgr->taskPool,
                     (u32*)func_ov030_020a6960(eventMgr, (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2))),
@@ -1164,14 +1165,14 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             FldEvent_AdvanceScript(eventMgr);
             func_ov030_020a7b50(eventMgr);
             return;
-        case 0x29:
+        case EVOP_BUST_HIDE_118:
             if (func_ov030_020a69ac(&eventMgr->taskPool, (u32*)func_ov030_020a6960(eventMgr, 0x118), 1) == 0) {
                 return;
             }
             FldEvent_AdvanceScript(eventMgr);
             func_ov030_020a7b50(eventMgr);
             return;
-        case 0x2A:
+        case EVOP_BUST_HIDE_MODE0:
             if (func_ov030_020a69ac(
                     &eventMgr->taskPool,
                     (u32*)func_ov030_020a6960(eventMgr, (s32) * (gSaveData.unk_24A0 + ((gSaveData.unk_249C + 1) * 2))),
@@ -1182,7 +1183,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             FldEvent_AdvanceScript(eventMgr);
             func_ov030_020a7b50(eventMgr);
             return;
-        case 0x2B:
+        case EVOP_BUST_SLIDE_OUT:
             Fld_BustShot_SlideOut(
                 EasyTask_GetTaskById(
                     &eventMgr->taskPool,
@@ -1190,7 +1191,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)), 1);
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x2C:
+        case EVOP_BUST_SWAP_SIDE:
             Fld_BustShot_SwapSide(
                 EasyTask_GetTaskById(
                     &eventMgr->taskPool,
@@ -1198,7 +1199,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
                 *(gSaveData.unk_24A0 + ((gSaveData.unk_249C + 2) * 2)));
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x51:
+        case EVOP_SHOW_PICTURE:
             eventMgr->eventPictureId = gSaveData.unk_24A0[gSaveData.unk_249C];
             if ((GXx_GetMasterBrightness(&REG_MASTER_BRIGHT) != 0x10) &&
                 (GXx_GetMasterBrightness(&REG_MASTER_BRIGHT) != -0x10))
@@ -1215,7 +1216,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x52:
+        case EVOP_CLOSE_TOUCH_EVENT:
             if (eventMgr->unk_21AC4 == 0) {
                 if ((GXx_GetMasterBrightness(&REG_MASTER_BRIGHT) != 0x10) &&
                     (GXx_GetMasterBrightness(&REG_MASTER_BRIGHT) != -0x10))
@@ -1231,36 +1232,36 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x53:
+        case EVOP_LOAD_AREA_BG:
             if (func_ov030_020a75d8(eventMgr, gSaveData.unk_24A0[gSaveData.unk_249C]) != 0) {
                 return;
             }
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x54:
+        case EVOP_NOP:
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x5:
+        case EVOP_SET_FADE_WHITE:
             eventMgr->targetBrightness = 0x10;
             eventMgr->unk_21D12        = 0x10;
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x7:
+        case EVOP_SET_FADE_WHITE_TIMED:
             eventMgr->targetBrightness = 0x10;
             eventMgr->unk_21D12        = gSaveData.unk_24A0[gSaveData.unk_249C];
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x6:
+        case EVOP_SET_FADE_BLACK:
             eventMgr->targetBrightness = -0x10;
             eventMgr->unk_21D12        = 0x10;
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x8:
+        case EVOP_SET_FADE_BLACK_TIMED:
             eventMgr->targetBrightness = -0x10;
             eventMgr->unk_21D12        = gSaveData.unk_24A0[gSaveData.unk_249C];
             FldEvent_AdvanceScript(eventMgr);
             return;
-        case 0x55:
+        case EVOP_END:
             eventMgr->unk_21AE0 = 0;
             SndMgr_StartPlayingSE(SEIDX_EV_SE_LOOP_STOP);
             if (func_ov030_020aa4bc(eventMgr) != 0) {
@@ -1282,7 +1283,7 @@ void func_ov030_020a7b50(FieldEventManager* eventMgr) {
             FldEvent_SetCurrent(3);
             return;
 
-        case 0x56: {
+        case EVOP_END_SCENE: {
             for (s32 i = 0; i < 35; i++) {
                 func_ov030_020a69ac(&eventMgr->taskPool, &eventMgr->unk_21BBC[i], 1);
             }
@@ -1447,8 +1448,6 @@ void func_ov030_020a9e48(FieldEventManager* eventMgr) {
     func_ov030_020a7890(eventMgr);
 }
 
-// Nonmatching: promoted-int load before a halfword store and loop scheduling
-// (USA 96.56%; JP unvalidated).
 s32 func_ov030_020a9f54(FieldEventManager* eventMgr, s32 (*callback)(FieldEventManager*), s32 arg2, u16 count, ...) {
     if (eventMgr->taskId_Choice == -1) {
         func_ov030_020a6a1c(eventMgr);
@@ -1459,14 +1458,13 @@ s32 func_ov030_020a9f54(FieldEventManager* eventMgr, s32 (*callback)(FieldEventM
         }
         va_start(choices, count);
         for (s32 index = 0; index < count; index++) {
-            eventMgr->unk_2176C[index] = (u16)va_arg(choices, int);
+            eventMgr->unk_2176C[index] = va_arg(choices, u16);
         }
         va_end(choices);
 
         eventMgr->unk_21784 =
             FldMesWindow_CreateMessage(&eventMgr->taskPool, eventMgr->dataType, 0x80, 0x60, 0x80, 0x60, arg2, 2, 0, 0, 0);
-        eventMgr->taskId_Choice =
-            Fld_Choice_CreateTask(&eventMgr->taskPool, eventMgr->dataType, (s16)count, eventMgr->unk_2176C);
+        eventMgr->taskId_Choice = Fld_Choice_CreateTask(&eventMgr->taskPool, eventMgr->dataType, count, eventMgr->unk_2176C);
     } else {
         eventMgr->unk_2177C =
             Fld_Choice_GetResult(&eventMgr->taskPool, EasyTask_GetTaskById(&eventMgr->taskPool, eventMgr->taskId_Choice));
@@ -1591,7 +1589,7 @@ s32 func_ov030_020aa4bc(FieldEventManager* eventMgr) {
     if (gSaveData.chapter >= 44) {
         gSaveData.chapter = 0;
     }
-    if (data_ov030_020da618[gSaveData.chapter](eventMgr) != 0) {
+    if (FieldChapterEventHandlers[gSaveData.chapter](eventMgr) != 0) {
         return 1;
     }
     if (func_ov030_020ab3b8(gSaveData.currentStoryEvent) != 0) {

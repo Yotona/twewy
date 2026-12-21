@@ -6,6 +6,102 @@
 #include "Field/Event/Events.h"
 #include "Field/FieldTypes.h"
 
+// Event script opcodes. A script is an s16 stream: each opcode is followed by its
+// operands (listed per entry) and the script ends with EVOP_END. "Dialog" windows use
+// message slots 0-15, speech "bubble" windows slots 16-31. Fades target black (-16)
+// or white (16) master brightness. Bust shots are addressed by pose id.
+typedef enum {
+    EVOP_BEGIN_SCENE_BLACK       = 0,  // fade out to black, set up the event scene, fade back in
+    EVOP_BEGIN_SCENE_WHITE       = 1,  // as above through white
+    EVOP_BEGIN_SCENE_BLACK_2     = 2,  // same as EVOP_BEGIN_SCENE_BLACK
+    EVOP_BEGIN_SCENE_WHITE_TIMED = 3,  // frames
+    EVOP_BEGIN_SCENE_BLACK_TIMED = 4,  // frames
+    EVOP_SET_FADE_WHITE          = 5,  // fade target for the next scene change
+    EVOP_SET_FADE_BLACK          = 6,
+    EVOP_SET_FADE_WHITE_TIMED    = 7,  // frames
+    EVOP_SET_FADE_BLACK_TIMED    = 8,  // frames
+    EVOP_SET_FADE_WHITE_TIMED_2  = 9,  // frames; unlike 7, skipped while fast-forwarding
+    EVOP_SET_FADE_BLACK_TIMED_2  = 10, // frames; unlike 8, skipped while fast-forwarding
+    EVOP_BUST_ENTER_RIGHT        = 11, // pose: slide a bust shot in from the right
+    EVOP_BUST_ENTER_LEFT         = 12, // pose: slide a bust shot in from the left
+    EVOP_BUST_ENTER_RIGHT_TIMED  = 13, // pose, frames
+    EVOP_BUST_ENTER_LEFT_TIMED   = 14, // pose, frames
+    EVOP_BUST_ENTER              = 15, // pose, frames, startX, startY, endX, endY
+    EVOP_WAIT_TAP                = 16, // wait for text and bust moves, then for a tap
+    EVOP_MSG_MOVE                = 17, // x, y: move the current window
+    EVOP_SET_GATE                = 18, // gate
+    EVOP_DIALOG_SCROLL_OTHERS    = 19, // scroll the dialog windows except the current one up
+    EVOP_WINDOWS_SCROLL          = 20, // scroll every window up
+    EVOP_BUBBLE_SCROLL_OTHERS    = 21, // scroll the bubble windows except the current one up
+    EVOP_BUBBLE_SCROLL           = 22, // scroll every bubble window up
+    EVOP_WINDOWS_SCROLL_OUT      = 23, // scroll every window off screen
+    EVOP_BUBBLE_SCROLL_OUT       = 24, // scroll every bubble window off screen
+    EVOP_CLEAR_WINDOWS           = 25, // delete every window
+    EVOP_MSG_KIND8               = 26, // x, y, message
+    EVOP_MSG_KIND8_EX            = 27, // x, y, message, unknown window parameter
+    EVOP_MSG_KIND2_CLEAR         = 28, // x, y, message; deletes every window first
+    EVOP_MSG_KIND12              = 29, // x, y, message
+    EVOP_MSG_KIND12_EX           = 30, // x, y, message, unknown window parameter
+    EVOP_MSG_KIND14              = 31, // x, y, message
+    EVOP_MSG_KIND10              = 32, // x, y, message
+    EVOP_MSG_KIND10_EX           = 33, // x, y, message, unknown window parameter
+    EVOP_MSG                     = 34, // tailX, tailY, x, y, message, window kind, unknown, unknown
+    EVOP_MSG_BUBBLE              = 35, // x, unused, tailX, unused, message, kind (not 2: by the speaker), unknown, unused
+    EVOP_MSG_KIND                = 36, // x, y, message, window kind
+    EVOP_MSG_PAGE_RETURN         = 37, // end of the page-turn subroutine: return to the calling script
+#ifdef REGION_USA
+    EVOP_MSG_NEXT_PAGE_RETURN,         // wait for a tap, turn the page and return to the calling script
+#endif
+    EVOP_SKIP_STOP,                    // unused operand; stops fast-forwarding
+    EVOP_BUST_HIDE,                    // pose
+    EVOP_BUST_HIDE_118,                // hides the bust in slot 0x118
+    EVOP_BUST_HIDE_MODE0,              // pose
+    EVOP_BUST_SLIDE_OUT,               // pose, direction
+    EVOP_BUST_SWAP_SIDE,               // pose, unknown
+    EVOP_BATTLE,                       // scripted battle id
+    EVOP_EXIT_FIELD,                   // leave the field and return to the previous process
+    EVOP_SET_UNK_21CEC,                // sets FieldEventManager.unk_21CEC
+    EVOP_SET_UNK_24C4,                 // value for gSaveData.unk_24C4
+    EVOP_SUB_FADE_WHITE,               // fade the sub screen to white
+    EVOP_SUB_FADE_CLEAR,               // fade the sub screen back in
+    EVOP_SCREEN_FADE_SETUP,            // screens (0 sub, 1 main, 2 both), target (0 white, 1 black, else clear), frames
+    EVOP_SCREEN_FADE_SETUP_20,         // screens, target; 20 frames
+    EVOP_SCREEN_FADE_RUN,              // run the fade set up above to completion
+    EVOP_FOCUS_BUST_BEGIN,             // pose: bring a bust in front of the sub screen background
+    EVOP_FOCUS_BUST_END,               // pose: undo EVOP_FOCUS_BUST_BEGIN through a subroutine script
+    EVOP_FOCUS_RETURN,                 // end of that subroutine: return to the calling script
+    EVOP_MSG_CLOSE,                    // close the current window
+    EVOP_PLAY_SE,                      // sound effect
+    EVOP_PLAY_SE_PAN,                  // sound effect, pan
+    EVOP_BADGE_ANIM,                   // unused, animation
+    EVOP_SKIP_STOP_2,                  // same as EVOP_SKIP_STOP
+    EVOP_PLAY_BGM,                     // track
+    EVOP_STOP_ADX,                     // stop the streamed music
+    EVOP_WAIT_RESET,                   // restart the wait counter for EVOP_WAIT_FRAMES
+    EVOP_WAIT_FRAMES,                  // frames
+    EVOP_WAIT_CLEAR,                   // wait until every window and bust shot is gone
+    EVOP_SHOW_KEYWORD_GET,
+    EVOP_HIDE_KEYWORD_GET,
+    EVOP_SHOW_ITEM_GET,
+    EVOP_HIDE_ITEM_GET,
+    EVOP_BUST_WAIT_MOVE,   // pose
+    EVOP_BUST_FLIP,        // pose
+    EVOP_BUST_NUDGE,       // pose, unknown
+    EVOP_BUST_MOVE_CENTER, // pose, unknown
+    EVOP_BUST_SORT,        // pose, sort key
+    EVOP_BUST_MOVE,        // pose, x, y, frames
+    EVOP_BUST_POSE,        // pose
+    EVOP_BUST_POSE_EX,     // pose, unknown
+    EVOP_BUST_CROSSFADE,   // pose, unknown
+    EVOP_BUST_SHAKE,       // pose
+    EVOP_SHOW_PICTURE,     // event picture
+    EVOP_CLOSE_TOUCH_EVENT,
+    EVOP_LOAD_AREA_BG,     // area (73 = the current one)
+    EVOP_NOP,
+    EVOP_END,              // end of the script
+    EVOP_END_SCENE,        // tear down the event scene and fade back to the field
+} EventScriptOp;
+
 typedef struct FieldEventManager {
     /* 0x00000 */ ResourceManager         resources;
     /* 0x11580 */ char                    unk_11580[0x11584 - 0x11580];

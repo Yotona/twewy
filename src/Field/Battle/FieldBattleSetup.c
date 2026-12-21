@@ -270,7 +270,7 @@ static BOOL func_ov030_020af9b4(void) {
         return FALSE;
     }
     for (u32 i = 0; i < 17; i++) {
-        if (gSaveData.battleEncounters[0] == data_ov030_020d9964[i]) {
+        if (gSaveData.battleEncounters[0] == FieldSingleBattleEncounters[i]) {
             return TRUE;
         }
     }

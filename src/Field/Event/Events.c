@@ -488,7 +488,7 @@ s32 func_ov030_02085cf8(FieldEventManager* arg0) {
             arg0->unk_21CF8 = 1;
             break;
         case 0x6C:
-            gSaveData.unk_310C = &data_ov030_020d9acc;
+            gSaveData.unk_310C = FldLuckEntries_Event0108;
             Fld_Luck_GenerateSymbols();
             func_ov030_020acfc4(arg0);
             FldEvent_GrantItem(arg0, ITEM_BOOK_ENEMY_ENCOUNTERS);
@@ -537,7 +537,7 @@ s32 func_ov030_02085cf8(FieldEventManager* arg0) {
             return 1;
         case 0x439:
             FieldNoise_AdvanceQuotaStep();
-            gSaveData.unk_310C = &data_ov030_020d9af4;
+            gSaveData.unk_310C = FldLuckEntries_Event1081;
             Fld_Luck_GenerateSymbols();
             func_ov030_020acfc4(arg0);
             arg0->unk_21CF8 = 1;
@@ -2470,7 +2470,7 @@ s32 func_ov030_0208aaf4(FieldEventManager* arg0) {
             gSaveData.unk_3100 = 0;
             break;
         case 0xDE:
-            gSaveData.unk_310C = &data_ov030_020d9b1c;
+            gSaveData.unk_310C = FldLuckEntries_Event0222;
             Fld_Luck_GenerateSymbols();
             func_ov030_020acfc4(arg0);
             arg0->unk_21CF8 = 1;
@@ -2648,7 +2648,7 @@ s32 func_ov030_0208aaf4(FieldEventManager* arg0) {
             arg0->unk_21CF8 = 1;
             break;
         case 0xEA:
-            gSaveData.unk_310C = &data_ov030_020d9b44;
+            gSaveData.unk_310C = FldLuckEntries_Event0234;
             FieldNoise_AdvanceQuotaStep();
             Fld_Luck_GenerateSymbols();
             func_ov030_020acfc4(arg0);
@@ -7681,7 +7681,7 @@ s32 func_ov030_02097f4c(FieldEventManager* arg0) {
         case 0x827:
             if (FldGate_Get(3) == 0) {
                 FldGate_Set(3);
-                gSaveData.unk_310C = &data_ov030_020d9c0c;
+                gSaveData.unk_310C = FldLuckEntries_Event2087;
                 Fld_Luck_GenerateSymbols();
                 func_ov030_020acfc4(arg0);
             }
@@ -7705,7 +7705,7 @@ s32 func_ov030_02097f4c(FieldEventManager* arg0) {
         case 0x82A:
             if (FldGate_Get(5) == 0) {
                 FldGate_Set(5);
-                gSaveData.unk_310C = &data_ov030_020d9b6c;
+                gSaveData.unk_310C = FldLuckEntries_Event2090;
                 Fld_Luck_GenerateSymbols();
                 func_ov030_020acfc4(arg0);
             }
@@ -9015,7 +9015,7 @@ s32 func_ov030_0209bacc(FieldEventManager* arg0) {
         case 0x292:
             gSaveData.mailEvent = 0x2BF;
             func_ov030_020aec1c(10);
-            gSaveData.unk_310C = &data_ov030_020d9b94;
+            gSaveData.unk_310C = FldLuckEntries_Event0658;
             Fld_Luck_GenerateSymbols();
             func_ov030_020acfc4(arg0);
             arg0->unk_21CF8 = 1;
@@ -9044,7 +9044,7 @@ s32 func_ov030_0209bacc(FieldEventManager* arg0) {
             break;
         case 0x29F:
             FldGate_Set(6);
-            gSaveData.unk_310C = &data_ov030_020d9bbc;
+            gSaveData.unk_310C = FldLuckEntries_Event0671;
             Fld_Luck_GenerateSymbols();
             func_ov030_020acfc4(arg0);
             arg0->unk_21CF8 = 1;
@@ -9071,7 +9071,7 @@ s32 func_ov030_0209bacc(FieldEventManager* arg0) {
             return 1;
         case 0x2A8:
             FldGate_Set(7);
-            gSaveData.unk_310C = &data_ov030_020d9d34;
+            gSaveData.unk_310C = FldLuckEntries_Event0680;
             Fld_Luck_GenerateSymbols();
             func_ov030_020acfc4(arg0);
             arg0->unk_21CF8 = 1;
@@ -12122,7 +12122,7 @@ s32 func_ov030_020a333c(FieldEventManager* arg0) {
         case 0x895:
             if (FldGate_Get(6) == 0) {
                 FldGate_Set(6);
-                gSaveData.unk_310C = &data_ov030_020d9be4;
+                gSaveData.unk_310C = FldLuckEntries_Event2197;
                 Fld_Luck_GenerateSymbols();
                 func_ov030_020acfc4(arg0);
                 FldEvent_SetCurrent(2206);

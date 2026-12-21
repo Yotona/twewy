@@ -1,13 +1,11 @@
 #include "Field/Scene/FieldSeq.h"
 #include "Engine/Overlay/OverlayDispatcher.h"
 #include "Field/Battle/FieldBattleSetup.h"
+#include "Field/Event/EventTables.h"
 #include "Field/Scene/FieldArea.h"
 #include "Save/Inventory.h"
 #include "Save/Savefile.h"
 #include <nitro/types.h>
-
-extern void func_ov030_020ae848(void*);
-extern void (*data_ov030_020d95dc[])(void*);
 
 void func_ov030_020ae92c(void* arg) {
     OverlayProcessStage stage = MainOvlDisp_GetProcessStage();
@@ -15,7 +13,7 @@ void func_ov030_020ae92c(void* arg) {
     if (stage == PROCESS_STAGE_EXIT) {
         func_ov030_020ae848(arg);
     } else {
-        data_ov030_020d95dc[stage](arg);
+        FieldSeq_ProcessStages[stage](arg);
     }
 }
 

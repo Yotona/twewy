@@ -244,7 +244,7 @@ void FieldBg_LoadScanFrameSubBg0(FieldEventManager* mgr) {
 }
 
 void FieldBg_LoadDownScreenSubBg(FieldEventManager* mgr, s32 arg1) {
-    Data* pack       = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldDownScreen, 6, FALSE);
+    Data* pack       = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldScreens[0], 6, FALSE);
     void* charData   = Data_GetPackEntryData(pack, 1);
     void* screenData = Data_GetPackEntryData(pack, 2);
     void* palData;
@@ -304,7 +304,7 @@ static s32 FieldBg_GetBrandBgIndex(u8 arg0) {
 }
 
 static void FieldBg_LoadUpBg(FieldEventManager* mgr, s32 arg1) {
-    Data* pack       = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldUpBg, 1, FALSE);
+    Data* pack       = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldScreens[1], 1, FALSE);
     void* charData   = Data_GetPackEntryData(pack, 1);
     void* screenData = Data_GetPackEntryData(pack, 2);
     void* palData    = Data_GetPackEntryData(pack, 3);
