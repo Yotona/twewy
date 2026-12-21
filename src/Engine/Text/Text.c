@@ -12,13 +12,13 @@ void func_0200fc70(u32*, u8*, u32*, s32, s32, u32, u32*, u32*);
 s32  func_02010808(TextObject* arg0, s32 arg1, s32 arg2);
 void func_020105b8(TextObject* obj);
 void func_02011994(s32* arg0);
-s32  func_02011b7c(s32* arg0, s32 arg1, s32 arg2);
-void func_02011494(s32* arg0);
-void func_02011ecc(s32* arg0);
-BOOL func_02011c04(u16* arg0);
+s32  func_02011b7c(TextObject* obj, s32 arg1, s32 arg2);
+void func_02011494(TextObject* obj);
+void func_02011ecc(TextObject* obj);
+BOOL func_02011c04(TextObject* obj);
 void func_02011e58(s32* arg0, u16* arg1);
-void func_02011c1c(s32* arg0, u16 arg1);
-void func_02011bec(s32* arg0);
+void func_02011c1c(TextObject* obj, u16 arg1);
+void func_02011bec(TextObject* arg0);
 void func_02011d4c(TextObject* arg0);
 void func_02010adc(TextObject* obj, u16 (*param_2)[16]);
 
@@ -632,13 +632,12 @@ void func_02011474(s32 arg0, u32 arg1) {
     }
 }
 
-void func_02011494(s32* arg0) {
-    if (*(u16*)(s32*)((s32)arg0 + 0x18) == 0) {
-        if (*(u16*)(s32*)((s32)arg0 + 0x1a) == 0) {
-            return;
-        }
+void func_02011494(TextObject* obj) {
+    if (obj->unk_18[0] == 0 && obj->unk_18[1] == 0) {
+        return;
     }
-    MI_CpuFill(*(u32*)((s32)arg0 + 0x34), (void*)func_02011b7c(arg0, 0, 0), *(s32*)((s32)arg0 + 0x24));
+    // NOTE: 0x30 changes to ldrh If no cast
+    MI_CpuFill(*(u32*)((u32)obj + 0x34), (void*)func_02011b7c(obj, 0, 0), obj->unk_24);
 }
 
 func_020114d4() {
@@ -662,34 +661,34 @@ func_020119b0() {
     // Not yet implemented
 }
 
-s32 func_02011b7c(s32* arg0, s32 arg1, s32 arg2) {
+s32 func_02011b7c(TextObject* obj, s32 arg1, s32 arg2) {
     s32 temp_lr  = 0;
     s32 temp_r12 = temp_lr - 0x1;
-    if ((arg1 >= 0) && (arg1 < (s32) * (u16*)((s32)arg0 + 0x20)) && (arg2 >= 0) && (arg2 < (s32) * (u16*)((s32)arg0 + 0x22))) {
-        temp_r12 = *(u16*)(*(u32*)((s32)arg0 + 0x38) + (((arg2 >> 0x3) * *(u16*)((s32)arg0 + 0x18) + (arg1 >> 0x3)) << 0x1));
+    if ((arg1 >= 0) && (arg1 < obj->unk_20) && (arg2 >= 0) && (arg2 < obj->unk_22)) {
+        temp_r12 = ((u16*)obj->unk_38)[((((arg2 >> 0x3) * obj->unk_18[0]) + (arg1 >> 0x3)))];
     }
     if (temp_r12 != 0xffff) {
-        temp_lr = *(u32*)((s32)arg0 + 0x28) + (temp_r12 & ~0x1f);
+        temp_lr = obj->unk_28 + (temp_r12 & ~0x1f);
     }
     return temp_lr;
 }
 
-void func_02011bec(s32* arg0) {
-    *(s32*)((u8*)arg0 + 0x70) = (s32)((u8*)arg0 + 0x118);
-    *(u16*)((u8*)arg0 + 0x6c) = 0;
-    *(u16*)((u8*)arg0 + 0x6e) = 0;
+void func_02011bec(TextObject* arg0) {
+    // NOTE: TextObject needs to grow?
+    arg0->unk_70 = (s32)((u8*)arg0 + 0x118);
+    // NOTE: maybe unk_6C is u16 [2]
+    arg0->unk_6C = 0;
+    arg0->unk_6E = 0;
 }
 
-BOOL func_02011c04(u16* arg0) {
-    return *(u16*)((s32)arg0 + 0x6c) == *(u16*)((s32)arg0 + 0x6e);
+BOOL func_02011c04(TextObject* obj) {
+    return obj->unk_6C == obj->unk_6E;
 }
 
-void func_02011c1c(s32* arg0, u16 arg1) {
-    u16* temp_r2      = (u16*)((u8*)arg0 + 0x6c);
-    u16* temp_r3      = *(u16**)((u8*)arg0 + 0x70);
-    temp_r3[*temp_r2] = arg1;
-    *temp_r2          = *temp_r2 + 1;
-    *temp_r2          = *temp_r2 & 0xff;
+void func_02011c1c(TextObject* obj, u16 arg1) {
+    obj->unk_70[obj->unk_6C] = arg1;
+    obj->unk_6C++;
+    obj->unk_6C &= 0xff;
 }
 
 func_02011c48() {
@@ -717,7 +716,7 @@ void func_02011d4c(TextObject* arg0) {
     arg0->unk_6E = temp_r5;
 }
 
-u8* func_02011d8c(s32* arg0, u8* arg1) {
+u8* func_02011d8c(TextObject* arg0, u8* arg1) {
 
     while (*arg1 != 0) {
         if ((*arg1 & 0x80) != 0) {
@@ -735,7 +734,7 @@ func_02011df8() {
     // Not yet implemented
 }
 
-// NOTE: maybe arg0 is TextObject, but instruction at 0x34 would change to strh bc TextObject->unk_34 is u16
+// NOTE: obj doesnt look like a TextObject struct, unless TextObject changes unk_98 unk_A0 and unk_34
 void func_02011e58(s32* obj, u16* arg1) {
 
     for (s32 i = 0; i < 0x10; i++) {
@@ -754,14 +753,16 @@ func_02011e94() {
     // Not yet implemented
 }
 
-void func_02011ecc(s32* arg0) {
+void func_02011ecc(TextObject* obj) {
 
-    func_02011494((s32)arg0);
-    if (*(s32*)((s32)arg0 + 0x4) == 0) {
+    func_02011494(obj);
+    // NOTE: Turning `*(s32*)((s32)obj + 0x4)` into obj->unk_04 will make `0x0c` into `ldrh` instead of `ldr`
+    if (*(s32*)((s32)obj + 0x4) == 0) {
 
-        *(s32*)((s32)arg0 + 0x8) = 0;
+        obj->xOffset = 0;
     } else {
-        *(s32*)((s32)arg0 + 0x8) = *(u16*)(s32*)((s32)arg0 + 0x20) - *(u16*)(s32*)((s32)arg0 + 0x54);
+        // NOTE: Turning `*(u16*)((s32)obj + 0x54)` into obj->unk_54 will make `0x1c` into `ldrne` instead of `ldrneh`
+        obj->xOffset = obj->unk_20 - *(u16*)((s32)obj + 0x54);
     }
-    *(s32*)((s32)arg0 + 0xc) = 0;
+    obj->yOffset = 0;
 }
