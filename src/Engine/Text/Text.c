@@ -10,6 +10,17 @@ void func_0200fb88(u32*, u8*, u32*, s32, s32, u32, u32*, u32*);
 void func_0200fad4(u32*, u8*, u32*, s32, s32, u32, u32*, u32*);
 void func_0200fc70(u32*, u8*, u32*, s32, s32, u32, u32*, u32*);
 s32  func_02010808(TextObject* arg0, s32 arg1, s32 arg2);
+void func_020105b8(TextObject* obj);
+void func_02011994(s32* arg0);
+s32  func_02011b7c(s32* arg0, s32 arg1, s32 arg2);
+void func_02011494(s32* arg0);
+void func_02011ecc(s32* arg0);
+BOOL func_02011c04(u16* arg0);
+void func_02011e58(s32* arg0, u16* arg1);
+void func_02011c1c(s32* arg0, u16 arg1);
+void func_02011bec(s32* arg0);
+void func_02011d4c(TextObject* arg0);
+void func_02010adc(TextObject* obj, u16 (*param_2)[16]);
 
 typedef void (*FuncPtr)(u32*, u8*, u32*, s32, s32, u32, u32*, u32*);
 const FuncPtr data_0205aea4[20] = {
@@ -402,8 +413,10 @@ void func_020104c0(TextObject* obj, UnkSmallText* param_2) {
     func_02010870(obj);
 }
 
-func_020105b8() {
+void func_020105b8(TextObject* obj) {
     // Not yet implemented
+    DatMgr_ReleaseData(obj->data);
+    obj->data = NULL;
 }
 
 func_020105d4(TextObject* obj, u32 arg1, u32 arg2) {
@@ -548,8 +561,20 @@ void func_02010a7c(TextObject* arg0) {
     }
 }
 
-func_02010adc() {
-    // Not yet implemented
+void func_02010adc(TextObject* obj, u16 (*param_2)[16]) {
+
+    for (s32 temp_r12 = 0; temp_r12 < 0x10; temp_r12++) {
+        u32 temp_r3 = (*param_2)[temp_r12];
+        /* *(u32*)((u8*)obj + (temp_r12 << 2) + 0x90) = temp_r3; */
+        /* *(u32*)((u8*)obj + (temp_r12 << 2) + 0xd0) = temp_r3; */
+        ((s32*)obj)[temp_r12 + 0x90 / 4] = temp_r3;
+        ((s32*)obj)[temp_r12 + 0xd0 / 4] = temp_r3;
+    }
+
+    u32 temp_r1 = obj->unk_90;
+    temp_r1 |= temp_r1 << 0x4;
+    temp_r1 |= temp_r1 << 0x8;
+    obj->unk_30 = temp_r1 | (temp_r1 << 0x10);
 }
 
 void Text_RenderToScreen(TextObject* obj, s32 xOffset, s32 yOffset, const char* string) {
@@ -607,8 +632,13 @@ void func_02011474(s32 arg0, u32 arg1) {
     }
 }
 
-func_02011494() {
-    // Not yet implemented
+void func_02011494(s32* arg0) {
+    if (*(u16*)(s32*)((s32)arg0 + 0x18) == 0) {
+        if (*(u16*)(s32*)((s32)arg0 + 0x1a) == 0) {
+            return;
+        }
+    }
+    MI_CpuFill(*(u32*)((s32)arg0 + 0x34), (void*)func_02011b7c(arg0, 0, 0), *(s32*)((s32)arg0 + 0x24));
 }
 
 func_020114d4() {
@@ -623,28 +653,43 @@ func_0201187c() {
     // Not yet implemented
 }
 
-func_02011994() {
-    // Not yet implemented
+void func_02011994(s32* arg0) {
+    DatMgr_ReleaseData((Data*)arg0[0x12]);
+    arg0[0x12] = NULL;
 }
 
 func_020119b0() {
     // Not yet implemented
 }
 
-func_02011b7c() {
-    // Not yet implemented
+s32 func_02011b7c(s32* arg0, s32 arg1, s32 arg2) {
+    s32 temp_lr  = 0;
+    s32 temp_r12 = temp_lr - 0x1;
+    if ((arg1 >= 0) && (arg1 < (s32) * (u16*)((s32)arg0 + 0x20)) && (arg2 >= 0) && (arg2 < (s32) * (u16*)((s32)arg0 + 0x22))) {
+        temp_r12 = *(u16*)(*(u32*)((s32)arg0 + 0x38) + (((arg2 >> 0x3) * *(u16*)((s32)arg0 + 0x18) + (arg1 >> 0x3)) << 0x1));
+    }
+    if (temp_r12 != 0xffff) {
+        temp_lr = *(u32*)((s32)arg0 + 0x28) + (temp_r12 & ~0x1f);
+    }
+    return temp_lr;
 }
 
-func_02011bec() {
-    // Not yet implemented
+void func_02011bec(s32* arg0) {
+    *(s32*)((u8*)arg0 + 0x70) = (s32)((u8*)arg0 + 0x118);
+    *(u16*)((u8*)arg0 + 0x6c) = 0;
+    *(u16*)((u8*)arg0 + 0x6e) = 0;
 }
 
-func_02011c04() {
-    // Not yet implemented
+BOOL func_02011c04(u16* arg0) {
+    return *(u16*)((s32)arg0 + 0x6c) == *(u16*)((s32)arg0 + 0x6e);
 }
 
-func_02011c1c() {
-    // Not yet implemented
+void func_02011c1c(s32* arg0, u16 arg1) {
+    u16* temp_r2      = (u16*)((u8*)arg0 + 0x6c);
+    u16* temp_r3      = *(u16**)((u8*)arg0 + 0x70);
+    temp_r3[*temp_r2] = arg1;
+    *temp_r2          = *temp_r2 + 1;
+    *temp_r2          = *temp_r2 & 0xff;
 }
 
 func_02011c48() {
@@ -655,26 +700,68 @@ func_02011d48() {
     // Not yet implemented
 }
 
-func_02011d4c() {
-    // Not yet implemented
+void func_02011d4c(TextObject* arg0) {
+
+    u16 temp_r4 = arg0->unk_6C;
+    u16 temp_r5 = arg0->unk_6E;
+    do {
+        if (func_020111f0(arg0) != 0x40) {
+
+            break;
+        }
+        func_020111f0(arg0);
+        func_020111f0(arg0);
+    } while (1);
+
+    arg0->unk_6C = temp_r4;
+    arg0->unk_6E = temp_r5;
 }
 
-func_02011d8c() {
-    // Not yet implemented
+u8* func_02011d8c(s32* arg0, u8* arg1) {
+
+    while (*arg1 != 0) {
+        if ((*arg1 & 0x80) != 0) {
+            func_02011c1c(arg0, arg1[0x1] | *arg1 << 0x8);
+            arg1 = arg1 + 2;
+        } else {
+            func_02011c1c(arg0, func_0200f94c(*arg1));
+            arg1 = arg1 + 1;
+        }
+    }
+    return arg1 + 1;
 }
 
 func_02011df8() {
     // Not yet implemented
 }
 
-func_02011e58() {
-    // Not yet implemented
+// NOTE: maybe arg0 is TextObject, but instruction at 0x34 would change to strh bc TextObject->unk_34 is u16
+void func_02011e58(s32* obj, u16* arg1) {
+
+    for (s32 i = 0; i < 0x10; i++) {
+        u32 temp_r2       = arg1[i];
+        obj[i + 0x98 / 4] = temp_r2;
+        obj[i + 0xd8 / 4] = temp_r2;
+    }
+
+    u32 temp_r1 = (u32)obj[0x98 / 4];
+    temp_r1 |= temp_r1 << 4;
+    temp_r1 |= temp_r1 << 8;
+    obj[0x34 / 4] = temp_r1 | (temp_r1 << 16);
 }
 
 func_02011e94() {
     // Not yet implemented
 }
 
-func_02011ecc() {
-    // Not yet implemented
+void func_02011ecc(s32* arg0) {
+
+    func_02011494((s32)arg0);
+    if (*(s32*)((s32)arg0 + 0x4) == 0) {
+
+        *(s32*)((s32)arg0 + 0x8) = 0;
+    } else {
+        *(s32*)((s32)arg0 + 0x8) = *(u16*)(s32*)((s32)arg0 + 0x20) - *(u16*)(s32*)((s32)arg0 + 0x54);
+    }
+    *(s32*)((s32)arg0 + 0xc) = 0;
 }
