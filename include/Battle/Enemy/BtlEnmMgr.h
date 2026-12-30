@@ -106,7 +106,7 @@ typedef struct BattleEnemyParams {
 /// A regular noise: the enemy actor plus the movement state its approach, attack and leave state machines run on.
 typedef struct BattleNoiseActor {
     /* 0x000 */ BattleEnemyActor base;
-    /* 0x1C0 */ u8               unk_1C0[0x1D0 - 0x1C0];
+    /* 0x1C0 */ BattleSpriteDesc shotLoadParams;
     /* 0x1D0 */ s32              velocityX;
     /* 0x1D4 */ s32              velocityY;
     /* 0x1D8 */ s32              velocityZ;
@@ -387,8 +387,8 @@ s32 BtlEnmMgr_IsSubScreen(BattleSprite* sprite);
  * @param loadType How the resources are loaded
  * @param packIndex Entry of the file inside its pack
  */
-void BtlEnmMgr_LoadSprite(s32 engine, BattleSprite* sprite, const BinIdentifier* iden, const u8* table, u16 index,
-                          u16 paletteEntry, u16 charTiles, s16 paletteSlots, u16 loadType, s16 packIndex);
+void BtlEnmMgr_LoadSprite(s32 engine, BattleSprite* sprite, const BinIdentifier* iden, const BattleSpriteAnim* table,
+                          u16 index, u16 paletteEntry, u16 charTiles, s16 paletteSlots, u16 loadType, s16 packIndex);
 
 /**
  * @brief Changes a sprite's animation, directly or through its table depending on how it was loaded
@@ -440,7 +440,7 @@ TaskPool* BtlEnmMgr_GetPool(u32 index);
  * @param actor The noise
  * @return The task pool
  */
-TaskPool* BtlEnmMgr_GetActorPool(BattleNoiseActor* actor);
+TaskPool* BtlEnmMgr_GetActorPool(BattleEnemyActor* actor);
 
 /**
  * @brief Looks up the stage of the noise's screen; the result is discarded

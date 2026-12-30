@@ -55,6 +55,7 @@ static s32   data_ov016_021291d8 = 1;
 
 const TaskHandle Tsk_Boss01_UG = {"Tsk_Boss01_UG", Boss01_UG_RunTask, 0x1F4};
 
+// Nonmatching
 static void func_ov016_021262d8(Boss01_UG* bossUG) {
     if (BtlHit_CanDrawSpark() == 0) {
         return;
@@ -103,6 +104,7 @@ static void func_ov016_021262d8(Boss01_UG* bossUG) {
     }
 }
 
+// Nonmatching
 static s32 func_ov016_02126468(Boss01_UG* bossUG) {
     BOOL var_r3 = TRUE;
     BOOL var_ip = (bossUG->base.actor.isFlipped == 0) && (bossUG->base.actor.position.x < -0x80000);
@@ -120,6 +122,7 @@ static s32 func_ov016_02126468(Boss01_UG* bossUG) {
 
     return var_r3;
 }
+
 static void func_ov016_021264d8(void*) {
     u8 subroutine[0x14];
 
@@ -171,6 +174,7 @@ static BattleObsActor* func_ov016_021265a8(Boss01_UG* bossUG, s32 arg1) {
     }
     return var_r4;
 }
+
 static BattleObsActor* func_ov016_02126638(Boss01_UG* bossUG) {
     s16             temp_r1_2;
     BattleObsActor* temp_r1;

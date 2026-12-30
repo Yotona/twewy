@@ -1,295 +1,237 @@
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlSe.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/Boss/Boss00.h"
+#include "Battle/Enemy/BtlEnmAi.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Engine/EasyTask.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
+#include "FixedPoint.h"
+#include "SpriteMgr.h"
+#include <nitro/mi/cpumem.h>
 
-const TaskHandle data_ov018_020ff104 = {data_ov018_020ff4b8, func_ov018_020fb0b0, 0x274};
+typedef struct Boss00DarkEye {
+    /* 0x00 */ BattleSprite      sprite;
+    /* 0x60 */ BattleEnemyActor* owner;
+    /* 0x64 */ BattleAttackArgs  attackArgs;
+    /* 0x6C */ Boss00AttackSpawn spawn;
+    /* 0x7C */ u16               unk_7C;
+    /* 0x7E */ u8                unk_7E[6];
+    /* 0x84 */ s32               unk_84;
+    /* 0x88 */ s32               unk_88;
+    /* 0x8C */ s32               unk_8C;
+    /* 0x90 */ s32               unk_90;
+    /* 0x94 */ s32               unk_94;
+} Boss00DarkEye; // Size: 0x98
 
-const TaskHandle data_ov018_020ff110 = {data_ov018_020ff52c, func_ov018_020fb674, 0x98};
+typedef struct Boss00Darkness {
+    /* 0x00 */ BattleSprite      sprite;
+    /* 0x60 */ BattleEnemyActor* owner;
+    /* 0x64 */ BattleAttackArgs  attackArgs;
+    /* 0x6C */ Boss00AttackSpawn spawn;
+    /* 0x7C */ u8                unk_7C[4];
+    /* 0x80 */ s32               unk_80;
+    /* 0x84 */ s32               unk_84;
+    /* 0x88 */ s32               unk_88;
+    /* 0x8C */ s32               unk_8C;
+    /* 0x90 */ s32               unk_90;
+    /* 0x94 */ s32               unk_94;
+} Boss00Darkness; // Size: 0x98
 
-const TaskHandle data_ov018_020ff11c = {data_ov018_020ff518, func_ov018_020fb6bc, 0x98};
+static s32                    TaskBoss00_Darkness_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
+static s32                    TaskBoss00_DarkEye_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
+static const BattleSpriteAnim data_ov018_020ff148[2];
 
-const TaskStages data_ov018_020ff128 = {
-    func_ov018_020fb0f8,
-    func_ov018_020fb2ac,
-    func_ov018_020fb5cc,
-    func_ov018_020fb660,
-};
+static s32 TaskBoss00_Darkness_Init(TaskPool* pool, Task* task, void* args) {
+    Boss00AttackArgs* taskArgs = args;
+    u16               a, b;
+    Boss00Darkness*   boss = task->data;
 
-const TaskStages data_ov018_020ff138 = {
-    func_ov018_020fb1c8,
-    func_ov018_020fb548,
-    func_ov018_020fb5cc,
-    func_ov018_020fb660,
-};
-
-const BattleSpriteAnim data_ov018_020ff148[2] = {
-    {1, 3, 2, 0},
-    {1, 3, 2, 0},
-};
-
-char data_ov018_020ff518[20] = "TaskBoss00_DarkEye";
-
-char data_ov018_020ff52c[20] = "TaskBoss00_Darkness";
-
-s32 func_ov018_020fb0f8(TaskPool* pool, Task* task, void* args) {
-    BattleActor*    temp_r2;
-    Boss00Darkness* boss;
-    u16             a, b;
-
-    boss = task->data;
-    MI_CpuSet((void*)boss, 0U, 0x98U);
-    boss->unk_60                      = (BattleEnemyActor*)((Boss00AttackArgs*)args)->owner;
-    temp_r2                           = ((Boss00AttackArgs*)args)->owner;
-    *(BattleAttackArgs*)&boss->unk_64 = temp_r2->baseArgs;
-    boss->spawn                       = *((Boss00AttackArgs*)args)->spawn;
-    boss->unk_84                      = (s32)(boss->spawn.position.x);
-    boss->unk_88                      = (s32)(boss->spawn.position.y);
-    boss->unk_8C                      = (s32)(boss->spawn.position.z);
-    boss->unk_90                      = 0x2000;
-    BtlEnmMgr_LoadSprite(0, (void*)boss, &data_ov018_020fee00, (const u8*)data_ov018_020ff148, 0U, 4U, 0U, 1, 2U, 1);
-    BtlSprite_SetFlip((void*)&boss->sprite, (s32)boss->spawn.direction);
+    MI_CpuSet(boss, 0, sizeof(*boss));
+    boss->owner      = (BattleEnemyActor*)taskArgs->owner;
+    boss->attackArgs = (taskArgs->owner)->baseArgs;
+    boss->spawn      = *taskArgs->spawn;
+    boss->unk_84     = boss->spawn.position.x;
+    boss->unk_88     = boss->spawn.position.y;
+    boss->unk_8C     = boss->spawn.position.z;
+    boss->unk_90     = 0x2000;
+    BtlEnmMgr_LoadSprite(0, &boss->sprite, &Boss00Lrg_Idens[2], data_ov018_020ff148, 0, 4, 0, 1, 2, 1);
+    BtlSprite_SetFlip(&boss->sprite, boss->spawn.direction);
     return 1;
 }
 
-s32 func_ov018_020fb1c8(TaskPool* pool, Task* task, void* args) {
-    BattleActor*   temp_r2;
-    Boss00DarkEye* boss;
-    u16            a, b;
+static s32 TaskBoss00_DarkEye_Init(TaskPool* pool, Task* task, void* args) {
+    Boss00AttackArgs* taskArgs = args;
+    u16               a, b;
+    Boss00DarkEye*    boss = task->data;
 
-    boss = task->data;
-    MI_CpuSet((void*)boss, 0U, 0x98U);
-    boss->unk_60                      = (BattleEnemyActor*)((Boss00AttackArgs*)args)->owner;
-    temp_r2                           = ((Boss00AttackArgs*)args)->owner;
-    *(BattleAttackArgs*)&boss->unk_64 = temp_r2->baseArgs;
-    boss->spawn                       = *((Boss00AttackArgs*)args)->spawn;
-    boss->unk_84                      = (s32)(boss->spawn.position.x);
-    boss->unk_88                      = (s32)(boss->spawn.position.y);
-    boss->unk_8C                      = (s32)(boss->spawn.position.z);
-    boss->unk_90                      = 0x3000;
-    BtlEnmMgr_LoadSprite(0, (void*)boss, &data_ov018_020fee00, (const u8*)data_ov018_020ff148, 1U,
-                         (u16)(boss->unk_60->spriteIndex + 4), 0U, 1, 2U, 2);
-    BtlSprite_SetFlip((void*)&boss->sprite, (s32)boss->spawn.direction);
+    MI_CpuSet(boss, 0, sizeof(*boss));
+    boss->owner      = (BattleEnemyActor*)taskArgs->owner;
+    boss->attackArgs = (taskArgs->owner)->baseArgs;
+    boss->spawn      = *taskArgs->spawn;
+    boss->unk_84     = boss->spawn.position.x;
+    boss->unk_88     = boss->spawn.position.y;
+    boss->unk_8C     = boss->spawn.position.z;
+    boss->unk_90     = 0x3000;
+    BtlEnmMgr_LoadSprite(0, &boss->sprite, &Boss00Lrg_Idens[2], data_ov018_020ff148, 1, (boss->owner->spriteIndex + 4), 0, 1,
+                         2, 2);
+    BtlSprite_SetFlip(&boss->sprite, boss->spawn.direction);
     return 1;
 }
 
-s32 func_ov018_020fb2ac(TaskPool* pool, Task* task, void* args) {
-    f32             var_r0_2;
-    f32             var_r0_5;
-    f32             var_r0_8;
-    s32             temp_r0;
-    s32             temp_r0_2;
-    s32             temp_r0_3;
-    s32             temp_r0_4;
-    s32             temp_r0_5;
-    s32             temp_r0_6;
-    s32             temp_r0_7;
-    s32             temp_r0_8;
-    s32             temp_r0_9;
-    s32             var_r0;
-    s32             var_r0_3;
-    s32             var_r0_4;
-    s32             var_r0_6;
-    s32             var_r0_7;
-    s32             var_r0_9;
-    s32             var_r1;
-    s32             var_r1_2;
-    s32             var_r1_3;
-    Boss00Darkness* boss;
+static s32 TaskBoss00_Darkness_Update(TaskPool* pool, Task* task, void* args) {
+    Boss00Darkness* boss = task->data;
 
-    boss = task->data;
-    if (BtlEnmMgr_IsSpecialActive() != 0) {
+    if (BtlEnmMgr_IsSpecialActive()) {
         return 1;
     }
     if (boss->unk_94 == 0) {
-        BtlSe_PlayAtMainX(0x1B5, boss->unk_84);
-        BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0U, 1);
+        BtlSe_PlayAtMainX(SEIDX_SE_LBAT_FLAP_LARGE_HIT, boss->unk_84);
+        BtlSprite_SetAnimFromTable(&boss->sprite, 0, 1);
     }
     if (boss->unk_80 == 0) {
-        temp_r0 = boss->unk_94;
-        if (temp_r0 >= 4) {
-            if (temp_r0 < 0xC) {
-                temp_r0_2 = boss->sprite.flags & 1;
-                if (temp_r0_2 != 0) {
-                    var_r1 = 0x68;
-                } else {
-                    var_r1 = -0x68;
+        if (boss->unk_94 >= 4) {
+            if (boss->unk_94 < 12) {
+                s32 hit      = BtlEnmAi_AttackAtWithArgs(222, &boss->attackArgs,
+                                                         boss->unk_84 + (s32)I2F_RND((boss->sprite.flags & 1) ? 104 : -104),
+                                                         boss->unk_88, boss->unk_8C + 0x14000);
+                boss->unk_80 = hit;
+                if (hit == 1) {
+                    BtlSe_PlayAtMainX(SEIDX_SE_LBAT_HIT, boss->unk_84);
                 }
-                if (var_r1 > 0) {
-                    if (temp_r0_2 != 0) {
-                        var_r0 = 0x68;
-                    } else {
-                        var_r0 = -0x68;
-                    }
-                    var_r0_2 = 0.5f + (f32)(var_r0 << 0xC);
-                } else {
-                    if (temp_r0_2 != 0) {
-                        var_r0_3 = 0x68;
-                    } else {
-                        var_r0_3 = -0x68;
-                    }
-                    var_r0_2 = (f32)(var_r0_3 << 0xC) - 0.5f;
+            } else if (boss->unk_94 < 20) {
+                s32 hit2     = BtlEnmAi_AttackAtWithArgs(222, &boss->attackArgs,
+                                                         boss->unk_84 + (s32)I2F_RND((boss->sprite.flags & 1) ? 136 : -136),
+                                                         boss->unk_88, boss->unk_8C + 0x14000);
+                boss->unk_80 = hit2;
+                if (hit2 == 1) {
+                    BtlSe_PlayAtMainX(SEIDX_SE_LBAT_HIT, boss->unk_84);
                 }
-                temp_r0_3 = BtlEnmAi_AttackAtWithArgs(0xDEU, (void*)&boss->unk_64, boss->unk_84 + (s32)var_r0_2, boss->unk_88,
-                                                      boss->unk_8C + 0x14000);
-                boss->unk_80 = temp_r0_3;
-                if (temp_r0_3 == 1) {
-                    BtlSe_PlayAtMainX(0x1B7, boss->unk_84);
-                }
-            } else if (temp_r0 < 0x14) {
-                temp_r0_4 = boss->sprite.flags & 1;
-                if (temp_r0_4 != 0) {
-                    var_r1_2 = 0x88;
-                } else {
-                    var_r1_2 = -0x88;
-                }
-                if (var_r1_2 > 0) {
-                    if (temp_r0_4 != 0) {
-                        var_r0_4 = 0x88;
-                    } else {
-                        var_r0_4 = -0x88;
-                    }
-                    var_r0_5 = 0.5f + (f32)(var_r0_4 << 0xC);
-                } else {
-                    if (temp_r0_4 != 0) {
-                        var_r0_6 = 0x88;
-                    } else {
-                        var_r0_6 = -0x88;
-                    }
-                    var_r0_5 = (f32)(var_r0_6 << 0xC) - 0.5f;
-                }
-                temp_r0_5 = BtlEnmAi_AttackAtWithArgs(0xDEU, (void*)&boss->unk_64, boss->unk_84 + (s32)var_r0_5, boss->unk_88,
-                                                      boss->unk_8C + 0x14000);
-                boss->unk_80 = temp_r0_5;
-                if (temp_r0_5 == 1) {
-                    BtlSe_PlayAtMainX(0x1B7, boss->unk_84);
-                }
-            } else if (temp_r0 < 0x1C) {
-                temp_r0_6 = boss->sprite.flags & 1;
-                if (temp_r0_6 != 0) {
-                    var_r1_3 = 0xA8;
-                } else {
-                    var_r1_3 = -0xA8;
-                }
-                if (var_r1_3 > 0) {
-                    if (temp_r0_6 != 0) {
-                        var_r0_7 = 0xA8;
-                    } else {
-                        var_r0_7 = -0xA8;
-                    }
-                    var_r0_8 = 0.5f + (f32)(var_r0_7 << 0xC);
-                } else {
-                    if (temp_r0_6 != 0) {
-                        var_r0_9 = 0xA8;
-                    } else {
-                        var_r0_9 = -0xA8;
-                    }
-                    var_r0_8 = (f32)(var_r0_9 << 0xC) - 0.5f;
-                }
-                temp_r0_7 = BtlEnmAi_AttackAtWithArgs(0xDEU, (void*)&boss->unk_64, boss->unk_84 + (s32)var_r0_8, boss->unk_88,
-                                                      boss->unk_8C + 0x14000);
-                boss->unk_80 = temp_r0_7;
-                if (temp_r0_7 == 1) {
-                    BtlSe_PlayAtMainX(0x1B7, boss->unk_84);
+            } else if (boss->unk_94 < 28) {
+                s32 hit3     = BtlEnmAi_AttackAtWithArgs(222, &boss->attackArgs,
+                                                         boss->unk_84 + (s32)I2F_RND((boss->sprite.flags & 1) ? 168 : -168),
+                                                         boss->unk_88, boss->unk_8C + 0x14000);
+                boss->unk_80 = hit3;
+                if (hit3 == 1) {
+                    BtlSe_PlayAtMainX(SEIDX_SE_LBAT_HIT, boss->unk_84);
                 }
             }
         }
     }
-    temp_r0_8 = boss->unk_94;
-    if ((temp_r0_8 != 4) && (temp_r0_8 != 0xC) && (temp_r0_8 != 0x14) && (temp_r0_8 != 0x1C)) {
-
-    } else {
-        BtlSe_PlayAtMainX(0x1BC, boss->unk_84);
+    if ((boss->unk_94 == 4) || (boss->unk_94 == 12) || (boss->unk_94 == 20) || (boss->unk_94 == 28)) {
+        BtlSe_PlayAtMainX(SEIDX_SE_LBAT_STRECHFX, boss->unk_84);
     }
-    BtlSprite_Update((void*)&boss->sprite);
-    temp_r0_9 = boss->unk_94;
-    if (temp_r0_9 >= 0x28) {
+    BtlSprite_Update(&boss->sprite);
+    if (boss->unk_94 >= 40) {
         return 0;
     }
-    boss->unk_94 = (s32)(temp_r0_9 + 1);
+    boss->unk_94++;
     return 1;
 }
 
-s32 func_ov018_020fb548(TaskPool* pool, Task* task, void* args) {
-    Boss00DarkEye* boss;
+static s32 TaskBoss00_DarkEye_Update(TaskPool* pool, Task* task, void* args) {
+    Boss00DarkEye* boss = task->data;
 
-    boss = task->data;
-    if (BtlEnmMgr_IsSpecialActive() != 0) {
+    if (BtlEnmMgr_IsSpecialActive()) {
         return 1;
     }
     if (boss->unk_94 == 0) {
-        BtlSprite_SetAnimFromTable((void*)((BattleSprite*)boss), 1U, 1);
+        BtlSprite_SetAnimFromTable(&boss->sprite, 1, 1);
     }
     if (data_ov018_020ff646 & 0x13) {
         boss->unk_7C |= 1;
     } else {
         boss->unk_7C &= ~1;
     }
-    BtlSprite_Update((void*)((BattleSprite*)boss));
-    if (SpriteMgr_IsAnimationFinished((void*)((Sprite*)boss)) != 0) {
+    BtlSprite_Update(&boss->sprite);
+    if (SpriteMgr_IsAnimationFinished(&boss->sprite.sprite)) {
         return 0;
     }
-    boss->unk_94 = (s32)(boss->unk_94 + 1);
+    boss->unk_94++;
     return 1;
 }
 
-s32 func_ov018_020fb5cc(TaskPool* pool, Task* task, void* args) {
-    Boss00DarkEye* boss;
-    s32            temp_r1;
-    s32            temp_r2;
-    s32            temp_r5;
-    s32            var_r3;
-    s32            var_r6;
+static const BattleSpriteAnim data_ov018_020ff148[2] = {
+    {1, 3, 2, 0},
+    {1, 3, 2, 0},
+};
 
-    boss = task->data;
-    if (BtlEnmMgr_IsSpecialActive() != 0) {
+static s32 TaskBoss00_Darkness_Render(TaskPool* pool, Task* task, void* args) {
+    s32            isBackmost;
+    s32            sortKey;
+    Boss00DarkEye* boss = task->data;
+
+    if (BtlEnmMgr_IsSpecialActive()) {
         return 1;
     }
     if (!(boss->unk_7C & 1)) {
-        temp_r5 = BtlStage_ToScreenX(0, boss->unk_84);
-        temp_r2 = BtlStage_ToScreenY(0, boss->unk_88, boss->unk_8C);
-        temp_r1 = boss->unk_90;
-        if (temp_r1 == 0x80000001) {
-            var_r3 = 1;
+        s32 screenX = BtlStage_ToScreenX(0, boss->unk_84);
+        s32 screenY = BtlStage_ToScreenY(0, boss->unk_88, boss->unk_8C);
+        if (boss->unk_90 == 0x80000001) {
+            isBackmost = 1;
         } else {
-            var_r3 = 0;
+            isBackmost = 0;
         }
-        if ((0x7FFFFFFF - var_r3) != 0) {
-            var_r6 = 0;
+        if ((0x7FFFFFFF - isBackmost)) {
+            sortKey = 0;
         } else {
-            var_r6 = boss->unk_88 + temp_r1;
+            sortKey = boss->unk_88 + boss->unk_90;
         }
-        BtlSprite_SetPosition((void*)&boss->sprite, temp_r5, temp_r2);
-        BtlSprite_SetSortKey((void*)&boss->sprite, var_r6);
-        BtlSprite_Render((void*)&boss->sprite);
+        BtlSprite_SetPosition(&boss->sprite, screenX, screenY);
+        BtlSprite_SetSortKey(&boss->sprite, sortKey);
+        BtlSprite_Render(&boss->sprite);
     }
     return 1;
 }
 
-s32 func_ov018_020fb660(TaskPool* pool, Task* task, void* args) {
-    BtlSprite_Release((void*)((BattleSprite*)task->data));
+static s32 TaskBoss00_Darkness_Destroy(TaskPool* pool, Task* task, void* args) {
+    BtlSprite_Release(task->data);
     return 1;
 }
 
-s32 func_ov018_020fb674(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov018_020ff128;
-    return stages.iter[arg3](pool, task, arg2);
+static s32 TaskBoss00_Darkness_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = TaskBoss00_Darkness_Init,
+        .update     = TaskBoss00_Darkness_Update,
+        .render     = TaskBoss00_Darkness_Render,
+        .cleanup    = TaskBoss00_Darkness_Destroy,
+    };
+
+    return stages.iter[stage](pool, task, args);
 }
 
-s32 func_ov018_020fb6bc(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov018_020ff138;
-    return stages.iter[arg3](pool, task, arg2);
+static s32 TaskBoss00_DarkEye_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = TaskBoss00_DarkEye_Init,
+        .update     = TaskBoss00_DarkEye_Update,
+        .render     = TaskBoss00_Darkness_Render,
+        .cleanup    = TaskBoss00_Darkness_Destroy,
+    };
+
+    return stages.iter[stage](pool, task, args);
 }
 
-void func_ov018_020fb704(Boss00Lrg* boss, Boss00AttackSpawn* spawn) {
+static const TaskHandle Tsk_TaskBoss00_Darkness;
+
+void TaskBoss00_Darkness_CreateTask(Boss00Lrg* boss, Boss00AttackSpawn* spawn) {
     Boss00AttackArgs args;
 
-    args.owner = &boss->actor;
+    args.owner = &boss->base.actor;
     args.spawn = spawn;
-    EasyTask_CreateTask(BtlEnmMgr_GetActorPool((void*)boss), &data_ov018_020ff110, NULL, 0, NULL, &args);
+    EasyTask_CreateTask(BtlEnmMgr_GetActorPool(&boss->base), &Tsk_TaskBoss00_Darkness, NULL, 0, NULL, &args);
 }
 
-void func_ov018_020fb73c(Boss00Lrg* boss, Boss00AttackSpawn* spawn) {
+static const TaskHandle Tsk_TaskBoss00_DarkEye;
+
+void TaskBoss00_DarkEye_CreateTask(Boss00Lrg* boss, Boss00AttackSpawn* spawn) {
     Boss00AttackArgs args;
 
-    args.owner = &boss->actor;
+    args.owner = &boss->base.actor;
     args.spawn = spawn;
-    EasyTask_CreateTask(BtlEnmMgr_GetActorPool((void*)boss), &data_ov018_020ff11c, NULL, 0, NULL, &args);
+    EasyTask_CreateTask(BtlEnmMgr_GetActorPool(&boss->base), &Tsk_TaskBoss00_DarkEye, NULL, 0, NULL, &args);
 }
+
+static const TaskHandle Tsk_TaskBoss00_Darkness = {"TaskBoss00_Darkness", TaskBoss00_Darkness_RunTask, sizeof(Boss00Darkness)};
+
+static const TaskHandle Tsk_TaskBoss00_DarkEye = {"TaskBoss00_DarkEye", TaskBoss00_DarkEye_RunTask, sizeof(Boss00DarkEye)};

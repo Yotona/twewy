@@ -4,8 +4,54 @@
     .data       start:0x020f7d40 end:0x020f8440 kind:data align:32
     .bss        start:0x020f8440 end:0x020f86c0 kind:bss align:32
 
-src/Battle/Enemy/Boss/Overlay021.c:
-    .text       start:0x020f1520 end:0x020f76e8
-    .rodata     start:0x020f76e8 end:0x020f7d24
-    .data       start:0x020f7d40 end:0x020f8440
-    .bss        start:0x020f8440 end:0x020f86c0
+src/Battle/Enemy/Boss/Boss06/BtlBoss06.c:
+    complete
+    .rodata     start:0x020f76e8 end:0x020f7a30
+    .data       start:0x020f7d40 end:0x020f80e8
+    .bss        start:0x020f8440 end:0x020f8448
+
+src/Battle/Enemy/Boss/Boss06/BtlBoss06_RG.c:
+    .text       start:0x020f1520 end:0x020f27f0
+    .rodata     start:0x020f7a30 end:0x020f7a70
+    .data       start:0x020f80e8 end:0x020f8260
+    .bss        start:0x020f8448 end:0x020f8450
+
+src/Battle/Enemy/Boss/Boss06/BtlBoss06_UG.c:
+    .text       start:0x020f27f0 end:0x020f48c8
+    .rodata     start:0x020f7a70 end:0x020f7c28
+    .data       start:0x020f8260 end:0x020f8394
+    .bss        start:0x020f8450 end:0x020f8464
+
+src/Battle/Enemy/Boss/Boss06/BtlFieldBoss06_RG.c:
+    .text       start:0x020f48c8 end:0x020f5198
+    .rodata     start:0x020f7c28 end:0x020f7c84
+    .data       start:0x020f8394 end:0x020f83ac
+
+src/Battle/Enemy/Boss/Boss06/BtlFieldBoss06_UG.c:
+    .text       start:0x020f5198 end:0x020f60b8
+    .rodata     start:0x020f7c84 end:0x020f7ca0
+    .data       start:0x020f83ac end:0x020f83c4
+    .bss        start:0x020f8464 end:0x020f8468
+
+src/Battle/Enemy/Boss/Boss06/BtlBoss06_ShotUG.c:
+    complete
+    .text       start:0x020f60b8 end:0x020f64f8
+    .rodata     start:0x020f7ca0 end:0x020f7cbc
+    .data       start:0x020f83c4 end:0x020f83dc
+
+src/Battle/Enemy/Boss/Boss06/BtlBoss06_SwordBom.c:
+    complete
+    .text       start:0x020f64f8 end:0x020f6a28
+    .rodata     start:0x020f7cbc end:0x020f7cd8
+    .data       start:0x020f83dc end:0x020f83f4
+
+src/Battle/Enemy/Boss/Boss06/BtlBoss06_BindShot.c:
+    .text       start:0x020f6a28 end:0x020f721c
+    .rodata     start:0x020f7cd8 end:0x020f7cfc
+    .data       start:0x020f83f4 end:0x020f840c
+
+src/Battle/Enemy/Boss/Boss06/BtlBoss06_Backdrop.c:
+    .text       start:0x020f721c end:0x020f76e8
+    .rodata     start:0x020f7cfc end:0x020f7d24
+    .data       start:0x020f840c end:0x020f8440
+    .bss        start:0x020f8468 end:0x020f86c0

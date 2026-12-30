@@ -199,33 +199,38 @@ TODO: Document
 
 ## Overlay 19 - Boss04
 
-**Files:** N/A (Not yet delinked)
+**Files:**
+[Boss04](../src/Battle/Enemy/Boss/Boss04/)
 
-TODO: Delink and document
+TODO: Document
 
 ## Overlay 20 - Boss05
 
-**Files:** N/A (Not yet delinked)
+**Files:**
+[Boss05](../src/Battle/Enemy/Boss/Boss05/)
 
-TODO: Delink and document
+TODO: Document
 
 ## Overlay 21 - Boss06
 
-**Files:** N/A (Not yet delinked)
+**Files:**
+[Boss06](../src/Battle/Enemy/Boss/Boss06/)
 
-TODO: Delink and document
+TODO: Document
 
 ## Overlay 22 - Boss10
 
-**Files:** N/A (Not yet delinked)
+**Files:**
+[Boss10](../src/Battle/Enemy/Boss/Boss10/)
 
-TODO: Delink and document
+TODO: Document
 
 ## Overlay 23 - Boss11
 
-**Files:** N/A (Not yet delinked)
+**Files:**
+[Boss11](../src/Battle/Enemy/Boss/Boss11/)
 
-TODO: Delink and document
+TODO: Document
 
 ## Overlay 24 - Boss15 and Boss16
 

@@ -1,15 +1,36 @@
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlHit.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlSprite.h"
 #include "Battle/Enemy/Boss/Boss00.h"
+#include "Battle/Enemy/BtlEnmAi.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Engine/EasyTask.h"
+#include "FixedPoint.h"
+#include <nitro/fx.h>
+#include <nitro/mi/cpumem.h>
 
-const TaskHandle data_ov018_020ff1f8 = {data_ov018_020ff57c, func_ov018_020fd22c, 0x3B0};
+struct Boss00f_RG;
 
-const TaskStages data_ov018_020ff204 = {
-    func_ov018_020fd024,
-    func_ov018_020fd124,
-    func_ov018_020fd1a0,
-    func_ov018_020fd1ec,
-};
+typedef void (*Boss00fRGCallback)(struct Boss00f_RG*);
 
-const s16 data_ov018_020ff214[10][3] = {
+typedef struct Boss00f_RG {
+    /* 0x000 */ BattleEnemyActor  base;
+    /* 0x1C0 */ BattleSprite      sprite_1C0[5];
+    /* 0x3A0 */ s16               unk_3A0;
+    /* 0x3A2 */ u8                unk_3A2[2];
+    /* 0x3A4 */ s16               unk_3A4;
+    /* 0x3A6 */ u8                unk_3A6[2];
+    /* 0x3A8 */ Boss00fRGCallback unk_3A8;
+    /* 0x3AC */ s32               unk_3AC;
+} Boss00f_RG; // Size: 0x3B0
+
+static void func_ov018_020fce78(Boss00f_RG* boss);
+static s32  Boss00f_RG_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
+
+const TaskHandle Tsk_Boss00f_RG = {"Task_Boss00f_RG", Boss00f_RG_RunTask, sizeof(Boss00f_RG)};
+
+static const s16 data_ov018_020ff214[10][3] = {
     {  70, 0, -96},
     { -70, 0, -96},
     {  85, 0, -36},
@@ -22,18 +43,15 @@ const s16 data_ov018_020ff214[10][3] = {
     { 100, 0, -96},
 };
 
-char data_ov018_020ff57c[16] = "Task_Boss00f_RG";
-
-void func_ov018_020fcc5c(Boss00fRG* boss) {
-    BtlSprite_LoadDirect(1, (void*)&boss->sprite_1C0[0], &data_ov018_020fec90[boss->spriteIndex], 1, 3U, 2U, 0x13U, 0U);
-    BtlSprite_LoadDirect(1, (void*)&boss->sprite_1C0[1], &data_ov018_020fec90[boss->spriteIndex], 7, 9U, 8U, 0x13U, 0U);
-    BtlSprite_LoadDirect(1, (void*)&boss->sprite_1C0[2], &data_ov018_020fec90[boss->spriteIndex], 0xA, 0xCU, 0xBU, 0x13U, 0U);
-    BtlSprite_LoadDirect(1, (void*)&boss->sprite_1C0[3], &data_ov018_020fec90[boss->spriteIndex], 0xD, 0xFU, 0xEU, 0x13U, 0U);
-    BtlSprite_LoadDirect(1, (void*)&boss->sprite_1C0[4], &data_ov018_020fec90[boss->spriteIndex], 0x10, 0x12U, 0x11U, 0x13U,
-                         0U);
+static void func_ov018_020fcc5c(Boss00f_RG* boss) {
+    BtlSprite_LoadDirect(1, &boss->sprite_1C0[0], &data_ov018_020fec90[boss->base.spriteIndex], 1, 3, 2, 19, 0);
+    BtlSprite_LoadDirect(1, &boss->sprite_1C0[1], &data_ov018_020fec90[boss->base.spriteIndex], 7, 9, 8, 19, 0);
+    BtlSprite_LoadDirect(1, &boss->sprite_1C0[2], &data_ov018_020fec90[boss->base.spriteIndex], 10, 12, 11, 19, 0);
+    BtlSprite_LoadDirect(1, &boss->sprite_1C0[3], &data_ov018_020fec90[boss->base.spriteIndex], 13, 15, 14, 19, 0);
+    BtlSprite_LoadDirect(1, &boss->sprite_1C0[4], &data_ov018_020fec90[boss->base.spriteIndex], 16, 18, 17, 19, 0);
 }
 
-void func_ov018_020fcda0(Boss00fRG* boss) {
+static void func_ov018_020fcda0(Boss00f_RG* boss) {
     u32 i;
 
     for (i = 0; i < 5; i++) {
@@ -41,138 +59,135 @@ void func_ov018_020fcda0(Boss00fRG* boss) {
     }
 }
 
-void func_ov018_020fcdc8(Boss00fRG* boss, void (*arg1)(Boss00fRG*)) {
-    BtlEnmAi_ResetState((void*)boss);
-    boss->unk_3A8 = arg1;
+static void func_ov018_020fcdc8(Boss00f_RG* boss, void (*callback)(Boss00f_RG*)) {
+    BtlEnmAi_ResetState(&boss->base);
+    boss->unk_3A8 = callback;
     boss->unk_3A4 = 0;
     boss->unk_3A0 = 0;
 }
 
-void func_ov018_020fcdf0(Boss00fRG* boss) {
-    if (boss->unk_3A4 != 0) {
-        return;
+static void func_ov018_020fcdf0(Boss00f_RG* boss) {
+    if (boss->unk_3A4 == 0) {
+        if (boss->unk_3A0 == 0) {
+            boss->base.flags18C |= 1;
+            boss->base.actor.flags |= 0x80000030;
+            BtlEnmAi_RemoveFromSubList(&boss->base);
+        }
+        if (gBattle->state == 2) {
+            func_ov018_020fcdc8(boss, func_ov018_020fce78);
+        } else {
+            boss->unk_3A0++;
+        }
     }
-    if (boss->unk_3A0 == 0) {
-        boss->flags18C = (u16)(boss->flags18C | 1);
-        boss->actor.flags |= 0x80000030;
-        BtlEnmAi_RemoveFromSubList((void*)boss);
-    }
-    if (gBattle->state == 2) {
-        func_ov018_020fcdc8((void*)boss, func_ov018_020fce78);
-        return;
-    }
-    boss->unk_3A0 = (s16)(boss->unk_3A0 + 1);
 }
 
-void func_ov018_020fce78(Boss00fRG* boss) {
+static void func_ov018_020fce78(Boss00f_RG* boss) {
     if (data_ov018_020ff646 & 0x100) {
-        boss->flags18C &= ~1;
-        boss->actor.flags &= ~0x10;
-        BtlEnmAi_AddToSubList((void*)boss);
-        return;
+        boss->base.flags18C &= ~1;
+        boss->base.actor.flags &= ~0x10;
+        BtlEnmAi_AddToSubList(&boss->base);
+    } else {
+        boss->base.flags18C |= 1;
+        boss->base.actor.flags |= 0x10;
+        BtlEnmAi_RemoveFromSubList(&boss->base);
     }
-    boss->flags18C |= 1;
-    boss->actor.flags |= 0x10;
-    BtlEnmAi_RemoveFromSubList((void*)boss);
 }
 
-void func_ov018_020fced0(Boss00fRG* boss) {
-    boss->unk_3AC = BtlEnmAi_UpdateSubDeath((void*)boss);
+static void func_ov018_020fced0(Boss00f_RG* boss) {
+    boss->unk_3AC = BtlEnmAi_UpdateSubDeath(&boss->base);
 }
 
-void func_ov018_020fcee4(Boss00fRG* boss) {
+static void func_ov018_020fcee4(Boss00f_RG* boss) {
     BattleEnemySpawn spawn;
     u32              i;
 
     for (i = 0; i < 10; i++) {
-        spawn.group  = 0x20;
-        spawn.sprite = boss->spriteIndex;
+        spawn.group  = 32;
+        spawn.sprite = boss->base.spriteIndex;
         spawn.flags &= ~1;
         spawn.x = FX32_CONVERT(data_ov018_020ff214[i][0]) + gBattle->stages[1].width / 2;
         spawn.y = FX32_CONVERT(data_ov018_020ff214[i][1]) + gBattle->stages[1].height / 2;
         spawn.z = FX32_CONVERT(data_ov018_020ff214[i][2]);
-        BtlEnmMgr_SpawnPair(NULL, &data_ov018_020fed68, NULL, &spawn);
+        BtlEnmMgr_SpawnPair(NULL, &Tsk_Boss00Sml_RG, NULL, &spawn);
     }
 }
 
-s32 func_ov018_020fd024(TaskPool* pool, Task* task, void* args) {
-    Boss00fRG* boss;
+static s32 Boss00f_RG_Init(TaskPool* pool, Task* task, void* args) {
+    Boss00f_RG* boss = task->data;
 
-    boss = task->data;
-    MI_CpuSet((void*)boss, 0U, 0x3B0U);
-    BtlEnmMgr_InitActor((void*)boss, (void*)args);
-    boss->actor.position.x    = 0x28000;
-    boss->actor.position.y    = 0;
-    boss->actor.position.z    = -0x200000;
-    boss->homeX               = (s32)(boss->actor.position.x);
-    boss->homeY               = (s32)(boss->actor.position.y);
-    boss->homeZ               = (s32)(boss->actor.position.z);
-    boss->actor.centerOffsetX = 0;
-    boss->actor.centerHeight  = 8;
-    boss->unk_3AC             = 1;
-    BtlEnmMgr_LoadSprite(1, (void*)&boss->sprite, &data_ov018_020fedf8, (const u8*)data_ov018_020fede0.table,
-                         (u16)(s32)data_ov018_020fede0.entry, (u16)(s32)data_ov018_020fede0.paletteEntry,
-                         (u16)(s32)data_ov018_020fede0.charTiles, 2, 0U, 0);
-    BtlHit_LoadSparkForActor(1, (void*)&boss->subSprite, (void*)boss);
-    BtlEnmAi_AddToSubList((void*)boss);
-    func_ov003_020c3e64((void*)boss);
-    func_ov018_020fcc5c((void*)((BattleActor*)boss));
-    func_ov018_020fcee4((void*)((BattleActor*)boss));
-    func_ov018_020fcdc8((void*)((BattleActor*)boss), func_ov018_020fcdf0);
+    MI_CpuSet(boss, 0, sizeof(*boss));
+    BtlEnmMgr_InitActor(&boss->base, args);
+    boss->base.actor.position.x    = I2F(40);
+    boss->base.actor.position.y    = 0;
+    boss->base.actor.position.z    = -I2F(512);
+    boss->base.homeX               = boss->base.actor.position.x;
+    boss->base.homeY               = boss->base.actor.position.y;
+    boss->base.homeZ               = boss->base.actor.position.z;
+    boss->base.actor.centerOffsetX = 0;
+    boss->base.actor.centerHeight  = 8;
+    boss->unk_3AC                  = 1;
+    BtlEnmMgr_LoadSprite(1, &boss->base.sprite, &Boss00Lrg_Idens[1], data_ov018_020fede0.table, data_ov018_020fede0.entry,
+                         data_ov018_020fede0.paletteEntry, data_ov018_020fede0.charTiles, 2, 0, 0);
+    BtlHit_LoadSparkForActor(1, &boss->base.subSprite, &boss->base.actor);
+    BtlEnmAi_AddToSubList(&boss->base);
+    func_ov003_020c3e64(&boss->base);
+    func_ov018_020fcc5c(boss);
+    func_ov018_020fcee4(boss);
+    func_ov018_020fcdc8(boss, func_ov018_020fcdf0);
     return 1;
 }
 
-s32 func_ov018_020fd124(TaskPool* pool, Task* task, void* args) {
-    s32 (*temp_r1)(void*);
-    s32        temp_r0;
-    Boss00fRG* boss;
+static s32 Boss00f_RG_Update(TaskPool* pool, Task* task, void* args) {
+    Boss00f_RG* boss = task->data;
 
-    boss = task->data;
-    if (BtlEnmMgr_IsPausedForSpecial((void*)boss) != 0) {
+    if (BtlEnmMgr_IsPausedForSpecial(boss)) {
         return 1;
     }
-    temp_r0 = BtlActor_PopPendingCommand((void*)&boss->actor);
-    if ((temp_r0 != 1) && (temp_r0 == 3)) {
-        func_ov018_020fcdc8((void*)&boss->actor, func_ov018_020fced0);
+    s32 command = BtlActor_PopPendingCommand(&boss->base.actor);
+    if ((command != 1) && (command == 3)) {
+        func_ov018_020fcdc8(boss, func_ov018_020fced0);
     }
-    temp_r1 = ((s32(*)(void*))boss->unk_3A8);
-    if (temp_r1 != NULL) {
-        temp_r1(boss);
+    if (boss->unk_3A8 != NULL) {
+        boss->unk_3A8(boss);
     }
-    BtlActor_UpdateEffects(1, (void*)&boss->actor);
-    BtlSprite_Update((void*)&boss->sprite);
-    BtlSprite_Update((void*)&boss->subSprite);
-    return (boss->unk_3AC);
+    BtlActor_UpdateEffects(1, &boss->base.actor);
+    BtlSprite_Update(&boss->base.sprite);
+    BtlSprite_Update(&boss->base.subSprite);
+    return boss->unk_3AC;
 }
 
-s32 func_ov018_020fd1a0(TaskPool* pool, Task* task, void* args) {
-    Boss00fRG* boss;
+static s32 Boss00f_RG_Render(TaskPool* pool, Task* task, void* args) {
+    Boss00f_RG* boss = task->data;
 
-    boss = task->data;
-    if (BtlEnmMgr_IsPausedForSpecial((void*)boss) != 0) {
+    if (BtlEnmMgr_IsPausedForSpecial(boss)) {
         return 1;
     }
-    if (!(boss->flags18C & 1)) {
-        BtlActor_Render((void*)&boss->actor, (void*)&boss->sprite);
-        BtlHit_DrawSparkOnActor((void*)&boss->subSprite, (void*)boss);
+    if (!(boss->base.flags18C & 1)) {
+        BtlActor_Render(&boss->base.actor, &boss->base.sprite);
+        BtlHit_DrawSparkOnActor(&boss->base.subSprite, &boss->base.actor);
     }
     return 1;
 }
 
-s32 func_ov018_020fd1ec(TaskPool* pool, Task* task, void* args) {
-    Boss00fRG* boss;
+static s32 Boss00f_RG_Destroy(TaskPool* pool, Task* task, void* args) {
+    Boss00f_RG* boss = task->data;
 
-    boss = task->data;
-    if (!(boss->flags18C & 0x40)) {
-        func_ov018_020fcda0((void*)boss);
+    if (!(boss->base.flags18C & 0x40)) {
+        func_ov018_020fcda0(boss);
     }
-    BtlEnmAi_RemoveFromSubList((void*)boss);
-    BtlSprite_Release((void*)&boss->sprite);
-    BtlSprite_Release((void*)&boss->subSprite);
+    BtlEnmAi_RemoveFromSubList(&boss->base);
+    BtlSprite_Release(&boss->base.sprite);
+    BtlSprite_Release(&boss->base.subSprite);
     return 1;
 }
 
-s32 func_ov018_020fd22c(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov018_020ff204;
-    return stages.iter[arg3](pool, task, arg2);
+static s32 Boss00f_RG_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = Boss00f_RG_Init,
+        .update     = Boss00f_RG_Update,
+        .render     = Boss00f_RG_Render,
+        .cleanup    = Boss00f_RG_Destroy,
+    };
+
+    return stages.iter[stage](pool, task, args);
 }

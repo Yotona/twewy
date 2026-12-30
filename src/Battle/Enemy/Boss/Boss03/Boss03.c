@@ -705,6 +705,7 @@ static void func_ov017_02130a90(void) {
     return;
 }
 
+// Nonmatching
 static s32 BtlBoss03_00_RG_Init(TaskPool* pool, Task* task, void* args) {
     BtlBoss03_00_RG* rg = task->data;
 
@@ -2137,6 +2138,7 @@ static s32 BtlBoss03_01_RG_Destroy(BtlBoss03_01_RG* rg) {
     return 1;
 }
 
+// Nonmatching
 static void BtlBoss03_01_RG_ResetCooldownRandom(BtlBoss03_01_RG* rg, s32 cdSlot) {
     s32 var_r4 = (rg->base.spriteIndex != 0) ? 1 : 0;
     s32 extra  = data_ov017_0214265c[var_r4][cdSlot].unk_2;
@@ -2769,6 +2771,7 @@ static void func_ov017_02134600(void* arg0) {
     }
 }
 
+// Nonmatching
 static void func_ov017_021348c0(void* arg0) {
     BattleEnemyShotSource          shotA1;
     BattleEnemyShotSource          shotA2;
@@ -3496,6 +3499,7 @@ static s16 func_ov017_02135dac(void* arg0, s32 arg1) {
                                ((Boss03*)arg0)->unk1D8, arg1);
 }
 
+// Nonmatching
 static void func_ov017_02135e08(void* arg0, s32 arg1) {
     s16 temp_r7;
     s32 temp_r4;
@@ -4045,6 +4049,7 @@ static void func_ov017_021364b8(void* arg0) {
     }
 }
 
+// Nonmatching
 static void func_ov017_02136d90(void* arg0) {
     s16   temp_r0;
     s16   temp_r2;
@@ -4277,6 +4282,7 @@ static s32 func_ov017_021373d8(void* arg0, s32 arg1) {
     return 1;
 }
 
+// Nonmatching
 static s32 func_ov017_02137494(void* arg0, s32 arg1) {
     f32 var_r0;
     s16 temp_r0;
@@ -5161,7 +5167,6 @@ static s32 func_ov017_02138eb4(void* arg0, s32 arg1, s16 arg2) {
     ((Boss03*)arg0)->unk30 = (s32)(((Boss03*)arg0)->unk30 + ((Boss03*)arg0)->unk1E4);
     temp_r0                = ((Boss03*)arg0)->unk9A;
     if ((temp_r0 != 3) && (temp_r0 != 6)) {
-
     } else {
         BtlSe_PlayPanned(SEIDX_SE_B006_FOOTSTEP, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
     }
@@ -6037,6 +6042,7 @@ static s32 func_ov017_0213a8e0(void* arg0, s16 arg1) {
     return 1;
 }
 
+// Nonmatching
 static s32 func_ov017_0213a9cc(void* arg0, s16 arg1) {
     f32 var_r0;
     s16 temp_r0;
@@ -6255,7 +6261,6 @@ static s32 BtlBoss03_03_RG_Update(TaskPool* pool, Task* task, void* args) {
     }
     if (((Boss03*)temp_r4)->unk1EA != 2) {
         if ((((Boss03*)temp_r4)->unk1FA_1 != 1) && (((Boss03*)temp_r4)->unk1FA_2 != 1)) {
-
         } else {
             ((Boss03*)temp_r4)->unk1EA = 1;
             func_ov017_0213ad68(temp_r4, 2);
@@ -7188,7 +7193,6 @@ static s32 func_ov017_0213cbcc(void* arg0, s32 arg1, s16 arg2) {
     ((Boss03*)arg0)->unk30 = (s32)(((Boss03*)arg0)->unk30 + ((Boss03*)arg0)->unk1E4);
     temp_r0                = ((Boss03*)arg0)->unk9A;
     if ((temp_r0 != 3) && (temp_r0 != 6)) {
-
     } else {
         BtlSe_PlayPanned(SEIDX_SE_B006_FOOTSTEP, BtlStage_ToScreenX(0, ((Boss03*)arg0)->unk28));
     }
@@ -7392,6 +7396,7 @@ static s32 func_ov017_0213d298(void* arg0) {
                                ((Boss03*)arg0)->unk30, 0x10000, 0x20000, 0x10000);
 }
 
+// Nonmatching
 static s32 func_ov017_0213d2f4(void* arg0) {
     void* temp_r4;
     s32   value;
@@ -7513,7 +7518,6 @@ static s32 BtlBoss03_04_UG_RunTask(TaskPool* pool, Task* task, void* args, s32 s
 /// MARK: Boss03_AppearBlackBall
 
 typedef struct {
-
 } Boss03_AppearBlackBall; // Size: 0xE4
 
 typedef struct {
@@ -7870,6 +7874,7 @@ static s32 BtlBoss03_BlckBall_Abs_RunTask(TaskPool* pool, Task* task, void* args
     return 1;
 }
 
+// Nonmatching
 static void func_ov017_0213df24(s32 arg0) {
     s32 var_r3;
     s32 var_r5;
@@ -7924,6 +7929,7 @@ static void func_ov017_0213e074(void) {
     func_ov003_020cb194(&data_ov017_02143a24);
 }
 
+// Nonmatching
 static void func_ov017_0213e088(u32 arg0, s32 arg1) {
     s32 var_r5;
     s32 temp_r4;
@@ -8590,6 +8596,7 @@ static s32 func_ov017_0213ef4c(void) {
     return var_r4 - ((Boss03*)temp_r0)->unk38;
 }
 
+// Nonmatching
 static void func_ov017_0213efa8(s32* arg0, s32* arg1) {
     void* temp_r0;
     s32   temp_r3;
@@ -8626,7 +8633,6 @@ loop_1:
 loop_7:
     temp_r2 = temp_r4 + (var_r6 * 8);
     if ((((Boss03*)temp_r2)->unk40 == -1) && (((Boss03*)temp_r2)->unk44 == -1)) {
-
     } else {
         var_r6 += 1;
         if (var_r6 < 4) {
@@ -8643,6 +8649,7 @@ loop_7:
     BtlBoss03_NoisAppr_CreateTask(temp_r5, arg0, arg1, temp_r4 + 0x40 + (var_r6 * 8), temp_r4 + 0x44 + (var_r6 * 8));
 }
 
+// Nonmatching
 static void func_ov017_0213f0bc(s32 arg0) {
     s32   var_r5;
     void* temp_r0;
@@ -8671,6 +8678,7 @@ static void func_ov017_0213f0bc(s32 arg0) {
     } while (var_r5 < 4);
 }
 
+// Nonmatching
 static void func_ov017_0213f15c(s32 arg0) {
     u16   var_r6;
     void* temp_r0;
@@ -8715,6 +8723,7 @@ static void func_ov017_0213f20c(s32 arg0) {
     func_ov017_0213f4cc(temp_r0);
 }
 
+// Nonmatching
 static u32 func_ov017_0213f2a8(void* arg0) {
     u32   var_r5;
     s32   var_r6;
@@ -8770,6 +8779,7 @@ static u32 func_ov017_0213f2a8(void* arg0) {
     return var_r5;
 }
 
+// Nonmatching
 static void func_ov017_0213f394(void* arg0) {
     void* var_r4;
     s32   var_r0;
@@ -8830,6 +8840,7 @@ static void func_ov017_0213f394(void* arg0) {
     }
 }
 
+// Nonmatching
 static void func_ov017_0213f4cc(void* arg0) {
     void* var_r4;
     s32   var_r1;
@@ -8983,6 +8994,7 @@ static s32 BtlBoss03_KindanMgr_Init(void* arg0, s32) {
     return 1;
 }
 
+// Nonmatching
 static s32 BtlBoss03_KindanMgr_Update(void* arg0) {
     s32 sp4;
     s32 sp0;
@@ -9039,7 +9051,6 @@ static s32 BtlBoss03_KindanMgr_Update(void* arg0) {
         var_r8 += 8;
     } while (var_r9 < 4);
     if ((var_r5 == 0) && (var_r6 == 0)) {
-
     } else {
         temp_r3 = ((Boss03*)arg0)->unk8;
         if (temp_r3 != NULL) {
@@ -9780,6 +9791,7 @@ static s32 BtlBoss03_ShotEff_Destroy(s32 arg0) {
     return 1;
 }
 
+// Nonmatching
 static void func_ov017_02140a8c(s32 arg0, void* arg1, s32 arg2, s32 arg3) {
     void*  temp_r4;
     void** var_r0;
@@ -9795,6 +9807,7 @@ static void func_ov017_02140a8c(s32 arg0, void* arg1, s32 arg2, s32 arg3) {
                             (s32)data_ov017_02142a68[arg2]);
 }
 
+// Nonmatching
 static void func_ov017_02140b14(u32 arg0, BattleSprite* arg1, s32 arg2, s32 arg3) {
     void*  temp_r4;
     void** var_r0;

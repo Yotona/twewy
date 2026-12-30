@@ -2,6 +2,7 @@
 #include "Battle/Core/BtlMgr.h"
 #include "Battle/Core/BtlObsMgr.h"
 #include "Battle/Core/BtlStage.h"
+#include "Battle/Enemy/Boss/Boss06.h"
 #include "Battle/Partner/Last.h"
 #include "Engine/EasyTask.h"
 #include "Engine/IO/Input.h"

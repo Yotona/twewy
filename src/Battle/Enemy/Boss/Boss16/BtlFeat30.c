@@ -1,36 +1,39 @@
+#include "Battle/BattleRegion.h"
+#include "Battle/Core/BtlActor.h"
 #include "Battle/Core/BtlList.h"
-#include "Battle/Enemy/Boss/Boss1516.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Battle/Enemy/Boss/Boss16.h"
+#include "Battle/Tasks/BtlCutIn.h"
+#include "Battle/Tasks/BtlFeat.h"
 #include "Display.h"
+#include "Engine/EasyTask.h"
+#include "Engine/File/DatMgr.h"
+#include "Engine/IO/EasyFade.h"
+#include "Engine/Resources/BgResMgr.h"
+#include "Engine/Resources/PaletteMgr.h"
+#include "Engine/Resources/ScreenMapper.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
+#include <nitro/mi/cpumem.h>
 
-const BtlFeat30VariantIndices data_ov024_020f68e4 = {
-    .palettes = {0x22, 0x2B, 0x1F},
-    .bins     = {   1,    2,    3},
-};
+struct BtlFeat30;
 
-const BtlFeat30AnimTables data_ov024_020f68f0 = {
-    .tables = {data_ov024_020f696c, data_ov024_020f699c, data_ov024_020f69cc},
-};
+typedef s32 (*Boss16EffectStep)(struct BtlFeat30*);
 
-const TaskStages data_ov024_020f68fc = {
-    func_ov024_020f620c,
-    func_ov024_020f62d8,
-    func_ov024_020f63b8,
-    func_ov024_020f64d8,
-};
-
-const BattleSpriteAnim data_ov024_020f690c[3] = {
+static const BattleSpriteAnim data_ov024_020f690c[3] = {
     {1, 3, 2, 0},
     {1, 3, 2, 0},
     {1, 3, 2, 0},
 };
 
-const BattleSpriteAnim data_ov024_020f6924[3] = {
-    {5, 7, 6, 0},
-    {5, 7, 6, 0},
-    {5, 7, 6, 0},
-};
+typedef struct Boss1516TimelineRow {
+    u16 packIndex;
+    u16 duration;
+    u16 animation;
+} Boss1516TimelineRow;
 
-const BattleSpriteAnim data_ov024_020f693c[6] = {
+static const BattleSpriteAnim data_ov024_020f693c[6] = {
     {1, 3, 2, 0},
     {7, 9, 8, 1},
     {7, 9, 8, 2},
@@ -39,7 +42,64 @@ const BattleSpriteAnim data_ov024_020f693c[6] = {
     {7, 9, 8, 5},
 };
 
-const BattleSpriteAnim data_ov024_020f696c[6] = {
+typedef struct BtlFeat30 {
+    /* 0x00 */ Boss16EffectStep* steps;
+    /* 0x04 */ u8                unk_04[4];
+    /* 0x08 */ const char*       stepName;
+    /* 0x0C */ s16               unk_0C;
+    /* 0x0E */ u8                unk_0E[2];
+    /* 0x10 */ BattleSprite      sprite_10;
+    /* 0x70 */ u8                unk_70[4];
+    /* 0x74 */ s32               unk_74;
+    /* 0x78 */ BattleSprite      sprite_78;
+    /* 0xD8 */ u8                unk_D8[4];
+    /* 0xDC */ s32               unk_DC;
+    /* 0xE0 */ BattleSprite      sprite_E0;
+    /* 0x140 */ s32              unk_140;
+    /* 0x144 */ s32              unk_144;
+    /* 0x148 */ BattleSprite     sprite_148;
+    /* 0x1A8 */ s32              unk_1A8;
+    /* 0x1AC */ s32              unk_1AC;
+    /* 0x1B0 */ BattleSprite     sprite_1B0;
+    /* 0x210 */ s32              unk_210;
+    /* 0x214 */ s32              unk_214;
+    /* 0x218 */ BattleSprite     sprite_218;
+    /* 0x278 */ s32              unk_278;
+    /* 0x27C */ s32              unk_27C;
+    /* 0x280 */ s32              unk_280;
+    /* 0x284 */ Data*            unk_284;
+    /* 0x288 */ Data*            unk_288;
+    /* 0x28C */ Data*            unk_28C;
+    /* 0x290 */ Data*            unk_290;
+    /* 0x294 */ BgResource*      unk_294;
+    /* 0x298 */ BgResource*      unk_298;
+    /* 0x29C */ BgResource*      unk_29C;
+    /* 0x2A0 */ BgResource*      unk_2A0;
+    /* 0x2A4 */ PaletteResource* unk_2A4;
+    /* 0x2A8 */ PaletteResource* unk_2A8;
+    /* 0x2AC */ s32              unk_2AC;
+    /* 0x2B0 */ u8               unk_2B0[14];
+    /* 0x2BE */ s16              unk_2BE;
+    /* 0x2C0 */ s16              unk_2C0;
+    /* 0x2C2 */ u8               unk_2C2[2];
+    /* 0x2C4 */ void*            unk_2C4;
+    /* 0x2C8 */ void*            unk_2C8;
+    /* 0x2CC */ ScreenMapEntry   screenMapEntrys[2];
+    /* 0x31C */ void*            unk_31C;
+    /* 0x320 */ void*            unk_320;
+    /* 0x324 */ u16              unk_324;
+    /* 0x326 */ u16              unk_326;
+    /* 0x328 */ u8               unk_328[4];
+    /* 0x32C */ s32              unk_32C;
+    /* 0x330 */ s32              unk_330;
+    /* 0x334 */ s32              unk_334;
+    /* 0x338 */ s16              unk_338;
+    /* 0x33A */ s16              unk_33A;
+    /* 0x33C */ s16              unk_33C;
+    /* 0x33E */ u8               unk_33E[2];
+} BtlFeat30; // Size: 0x340
+
+static const BattleSpriteAnim data_ov024_020f696c[6] = {
     {1, 3, 2,  0},
     {4, 6, 5,  6},
     {4, 6, 5,  7},
@@ -48,25 +108,9 @@ const BattleSpriteAnim data_ov024_020f696c[6] = {
     {4, 6, 5, 10},
 };
 
-const BattleSpriteAnim data_ov024_020f699c[6] = {
-    {1, 3, 2,  0},
-    {4, 6, 5,  6},
-    {4, 6, 5,  7},
-    {4, 6, 5,  8},
-    {4, 6, 5,  9},
-    {4, 6, 5, 10},
-};
+static s32 func_ov024_020f5984(BtlFeat30* feat);
 
-const BattleSpriteAnim data_ov024_020f69cc[6] = {
-    {1, 3, 2,  0},
-    {4, 6, 5,  6},
-    {4, 6, 5,  7},
-    {4, 6, 5,  8},
-    {4, 6, 5,  9},
-    {4, 6, 5, 10},
-};
-
-const Boss1516TimelineRow data_ov024_020f69fc[32] = {
+static const Boss1516TimelineRow data_ov024_020f69fc[32] = {
     {23, 36, 0},
     {24,  4, 1},
     {23,  2, 0},
@@ -100,65 +144,100 @@ const Boss1516TimelineRow data_ov024_020f69fc[32] = {
     {36,  2, 1},
     {23,  1, 2},
 };
-// Interior labels split the first row from the remaining timeline entries.
-const u16 data_ov024_020f6abc[1]  = {0x0009};
-const u16 data_ov024_020f6abe[1]  = {0x0024};
-const u16 data_ov024_020f6ac0[94] = {
-    0, 10, 4, 1,  9, 2,  0,  11, 6,  1,  12, 4,  1, 12, 2,  1,  13, 4, 1,  9, 2,  0,  14, 6,  1,  15, 4,  1, 15, 2,  1, 16,
-    4, 1,  9, 2,  0, 17, 6,  1,  18, 4,  1,  18, 2, 1,  13, 4,  1,  9, 2,  0, 14, 6,  1,  15, 4,  1,  15, 2, 1,  10, 4, 1,
-    9, 2,  0, 11, 6, 1,  12, 4,  1,  12, 2,  1,  9, 35, 0,  19, 6,  1, 20, 4, 1,  21, 2,  1,  22, 2,  1,  9, 1,  2,
+
+static const Boss1516TimelineRow data_ov024_020f6abc[32] = {
+    { 9, 36, 0},
+    {10,  4, 1},
+    { 9,  2, 0},
+    {11,  6, 1},
+    {12,  4, 1},
+    {12,  2, 1},
+    {13,  4, 1},
+    { 9,  2, 0},
+    {14,  6, 1},
+    {15,  4, 1},
+    {15,  2, 1},
+    {16,  4, 1},
+    { 9,  2, 0},
+    {17,  6, 1},
+    {18,  4, 1},
+    {18,  2, 1},
+    {13,  4, 1},
+    { 9,  2, 0},
+    {14,  6, 1},
+    {15,  4, 1},
+    {15,  2, 1},
+    {10,  4, 1},
+    { 9,  2, 0},
+    {11,  6, 1},
+    {12,  4, 1},
+    {12,  2, 1},
+    { 9, 35, 0},
+    {19,  6, 1},
+    {20,  4, 1},
+    {21,  2, 1},
+    {22,  2, 1},
+    { 9,  1, 2},
 };
 
-const TaskHandle Tsk_BtlFeat30 = {data_ov024_020f6c24, func_ov024_020f6528, 0x340};
+static s32 func_ov024_020f59a0(BtlFeat30* feat);
+static s32 func_ov024_020f59dc(BtlFeat30* feat);
+static s32 func_ov024_020f5a2c(BtlFeat30* feat);
+static s32 func_ov024_020f5a3c(BtlFeat30* feat);
 
-char data_ov024_020f6c24[16] = "Tsk_BtlFeat30";
-
-Boss16EffectStep data_ov024_020f6c34[11] = {
-    func_ov024_020f59a0, func_ov024_020f5a2c, func_ov024_020f5a3c, func_ov024_020f5b9c,
-    func_ov024_020f5d30, func_ov024_020f5d5c, func_ov024_020f5dd0, func_ov024_020f5e20,
-    func_ov024_020f64b4, func_ov024_020f59dc, func_ov024_020f5984,
+static const BattleSpriteAnim data_ov024_020f699c[6] = {
+    {1, 3, 2,  0},
+    {4, 6, 5,  6},
+    {4, 6, 5,  7},
+    {4, 6, 5,  8},
+    {4, 6, 5,  9},
+    {4, 6, 5, 10},
 };
 
-char data_ov024_020f6c60[32] = "prcset_BtlFeat30A";
+static const BattleSpriteAnim data_ov024_020f6924[3] = {
+    {5, 7, 6, 0},
+    {5, 7, 6, 0},
+    {5, 7, 6, 0},
+};
 
-void func_ov024_020f5790(BtlFeat30* feat) {
-    feat->unk_2C0 = (s16)(feat->unk_2C0 + 1);
+static s32 func_ov024_020f5b9c(BtlFeat30* feat);
+static s32 func_ov024_020f5d30(BtlFeat30* feat);
+static s32 func_ov024_020f5d5c(BtlFeat30* feat);
+static s32 func_ov024_020f5dd0(BtlFeat30* feat);
+static s32 func_ov024_020f5e20(BtlFeat30* feat);
+static s32 func_ov024_020f64b4(BtlFeat30* feat);
+static s32 BtlFeat30_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
+
+static void func_ov024_020f5790(BtlFeat30* feat) {
+    feat->unk_2C0++;
     feat->unk_2BE = 0;
     feat->unk_338 = 0;
     feat->unk_33A = 0;
     feat->unk_33C = 0;
 }
 
-void func_ov024_020f57bc(BtlFeat30* feat, Boss16EffectStep* steps, const char* name) {
+static void func_ov024_020f57bc(BtlFeat30* feat, Boss16EffectStep* steps, const char* name) {
     feat->steps    = steps;
     feat->stepName = name;
 }
 
-void func_ov024_020f57c8(BtlFeat30* feat, u16 arg1) {
-    Data* temp_r0;
-    Data* temp_r0_2;
-    s32   temp_r4;
-    u16   temp_r4_2;
-
-    temp_r0 = feat->unk_28C;
-    if (temp_r0 != NULL) {
-        DatMgr_ReleaseData((void*)temp_r0);
+// Nonmatching
+static void func_ov024_020f57c8(BtlFeat30* feat, u16 index) {
+    if (feat->unk_28C != NULL) {
+        DatMgr_ReleaseData(feat->unk_28C);
     }
-    temp_r0_2 = feat->unk_290;
-    if (temp_r0_2 != NULL) {
-        DatMgr_ReleaseData((void*)temp_r0_2);
+    if (feat->unk_290 != NULL) {
+        DatMgr_ReleaseData(feat->unk_290);
     }
-    temp_r4       = ((const Boss1516TimelineRow*)data_ov024_020f6abc)[arg1].packIndex;
-    feat->unk_28C = DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2_Sini, (s32)temp_r4, 0);
-    feat->unk_290 =
-        DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2_Sini, (s32)data_ov024_020f69fc[arg1].packIndex, 0);
+    feat->unk_28C = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Sini, data_ov024_020f6abc[index].packIndex, 0);
+    feat->unk_290 = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2_Sini, data_ov024_020f69fc[index].packIndex, 0);
     feat->unk_31C = ((BgResourceData*)feat->unk_28C->buffer)->payload;
     feat->unk_320 = ((BgResourceData*)feat->unk_290->buffer)->payload;
-    func_0200d1d8((void*)&feat->screenMapEntrys[1], 1, 1, NULL, (void*)&feat->unk_31C, 1, 1);
-    func_0200d1d8((void*)&feat->screenMapEntrys[0], 0, 1, NULL, (void*)&feat->unk_320, 1, 1);
-    func_0200d858((void*)&feat->screenMapEntrys[1], 0, 0, 0);
-    func_0200d858((void*)&feat->screenMapEntrys[0], 0, 0, 0);
-    switch ((temp_r4 - 0xA)) {
+    func_0200d1d8(&feat->screenMapEntrys[1], 1, 1, NULL, &feat->unk_31C, 1, 1);
+    func_0200d1d8(&feat->screenMapEntrys[0], 0, 1, NULL, &feat->unk_320, 1, 1);
+    func_0200d858(&feat->screenMapEntrys[1], 0, 0, 0);
+    func_0200d858(&feat->screenMapEntrys[0], 0, 0, 0);
+    switch (data_ov024_020f6abc[index].packIndex - 10) {
         default:
             break;
         case 0:
@@ -170,163 +249,152 @@ void func_ov024_020f57c8(BtlFeat30* feat, u16 arg1) {
             SndMgr_StartPlayingSE(SEIDX_SE_B001_SP02);
             break;
     }
-    temp_r4_2 = ((const Boss1516TimelineRow*)data_ov024_020f6ac0)[arg1].packIndex;
-    if (feat->sprite_10.sprite.animIndex == (temp_r4_2 + 1)) {
-        return;
+    if (feat->sprite_10.sprite.animIndex != data_ov024_020f6abc[index].animation + 1) {
+        BtlSprite_SetAnimFromTable(&feat->sprite_10, data_ov024_020f6abc[index].animation, 0);
+        BtlSprite_SetAnimFromTable(&feat->sprite_78, data_ov024_020f6abc[index].animation, 0);
     }
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_10, temp_r4_2, 0);
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_78, temp_r4_2, 0);
 }
 
-s32 func_ov024_020f5984(BtlFeat30* feat) {
-    EasyFade_FadeBothDisplays(FADER_SMOOTH, 0x10, 0x1000);
+static s32 func_ov024_020f5984(BtlFeat30* feat) {
+    EasyFade_FadeBothDisplays(FADER_SMOOTH, 16, 0x1000);
     return 1;
 }
 
-s32 func_ov024_020f59a0(BtlFeat30* feat) {
+static s32 func_ov024_020f59a0(BtlFeat30* feat) {
     g_DisplaySettings.engineState[0].blendMode = 1;
-    Display_SetBlendLayers(0, 0, 0x2F);
+    Display_SetBlendLayers(0, 0, 47);
     g_DisplaySettings.engineState[1].blendMode = 1;
-    Display_SetBlendLayers(1, 0, 0x2F);
-    func_ov024_020f5790((void*)feat);
+    Display_SetBlendLayers(1, 0, 47);
+    func_ov024_020f5790(feat);
     return 2;
 }
 
-s32 func_ov024_020f59dc(BtlFeat30* feat) {
+static s32 func_ov024_020f59dc(BtlFeat30* feat) {
     g_DisplaySettings.engineState[0].blendMode = 1;
-    Display_SetBlendLayers(0, 1, 0x3E);
-    Display_SetBlendCoeffs(0, 6, 0xA);
+    Display_SetBlendLayers(0, 1, 62);
+    Display_SetBlendCoeffs(0, 6, 10);
     g_DisplaySettings.engineState[1].blendMode = 1;
-    Display_SetBlendLayers(1, 1, 0x3E);
-    Display_SetBlendCoeffs(1, 6, 0xA);
-    func_ov024_020f5790((void*)feat);
+    Display_SetBlendLayers(1, 1, 62);
+    Display_SetBlendCoeffs(1, 6, 10);
+    func_ov024_020f5790(feat);
     return 0;
 }
 
-s32 func_ov024_020f5a2c(BtlFeat30* feat) {
-    func_ov024_020f5790((void*)feat);
+static s32 func_ov024_020f5a2c(BtlFeat30* feat) {
+    func_ov024_020f5790(feat);
     return 2;
 }
 
-s32 func_ov024_020f5a3c(BtlFeat30* feat) {
+const TaskHandle Tsk_BtlFeat30 = {"Tsk_BtlFeat30", BtlFeat30_RunTask, sizeof(BtlFeat30)};
 
-    BtlFeat30AnimTables     anims   = data_ov024_020f68f0;
-    BtlFeat30VariantIndices indices = data_ov024_020f68e4;
-    u16                     variant = *(u16*)&feat->unk_0C;
+static Boss16EffectStep data_ov024_020f6c34[11] = {
+    func_ov024_020f59a0, func_ov024_020f5a2c, func_ov024_020f5a3c, func_ov024_020f5b9c,
+    func_ov024_020f5d30, func_ov024_020f5d5c, func_ov024_020f5dd0, func_ov024_020f5e20,
+    func_ov024_020f64b4, func_ov024_020f59dc, func_ov024_020f5984,
+};
 
-    BtlSprite_LoadFromTable(1, &feat->sprite_10, &(&Iden_BtlPly00)[indices.bins[variant]], anims.tables[variant], 0U,
-                            indices.palettes[variant], 0x50U);
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_10, 0U, 0);
-    BtlSprite_LoadFromTable(0, (void*)&feat->sprite_78, &(&Iden_BtlPly00)[0], data_ov024_020f693c, 0U, 0x3AU, 0x50U);
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_78, 0U, 0);
+static const BattleSpriteAnim data_ov024_020f69cc[6];
+
+// Nonmatching
+static s32 func_ov024_020f5a3c(BtlFeat30* feat) {
+    const BattleSpriteAnim* tables[3]   = {data_ov024_020f696c, data_ov024_020f699c, data_ov024_020f69cc};
+    u16                     palettes[3] = {34, 43, 31};
+    u16                     bins[3]     = {1, 2, 3};
+    u16                     variant     = feat->unk_0C;
+
+    BtlSprite_LoadFromTable(1, &feat->sprite_10, &(&Iden_BtlPly00)[bins[variant]], tables[variant], 0, palettes[variant], 80);
+    BtlSprite_SetAnimFromTable(&feat->sprite_10, 0, 0);
+    BtlSprite_LoadFromTable(0, &feat->sprite_78, &(&Iden_BtlPly00)[0], data_ov024_020f693c, 0, 58, 80);
+    BtlSprite_SetAnimFromTable(&feat->sprite_78, 0, 0);
     feat->unk_74 = 0x9C000;
     feat->unk_DC = 0x9C000;
-    func_ov024_020f5790((void*)feat);
+    func_ov024_020f5790(feat);
     return 2;
 }
 
-void func_ov024_020f5b48(s32 arg0, BattleActor** arg1) {
-    BtlCutIn_GetSnapshotScreenX(arg0, (void*)arg1);
-    BtlCutIn_GetSnapshotScreenY(arg0, (void*)arg1);
-    BtlCutIn_SetSpecialKind((void*)((void*)2));
-    BtlActor_SetPendingCommand((void*)(*arg1), 6);
-    BtlCutIn_SetSnapshotScreenX(arg0, (void*)arg1, -0x14);
-    BtlCutIn_SetSnapshotScreenY(arg0, (void*)arg1, -0x14);
+static void func_ov024_020f5b48(s32 screen, BtlFeatEnmSnapshot* snapshot) {
+    BtlCutIn_GetSnapshotScreenX(screen, snapshot);
+    BtlCutIn_GetSnapshotScreenY(screen, snapshot);
+    BtlCutIn_SetSpecialKind(2);
+    BtlActor_SetPendingCommand(&snapshot->unit->actor, 6);
+    BtlCutIn_SetSnapshotScreenX(screen, snapshot, -20);
+    BtlCutIn_SetSnapshotScreenY(screen, snapshot, -20);
 }
 
-s32 func_ov024_020f5b9c(BtlFeat30* feat) {
-    BtlSprite_LoadFromTable(1, (void*)&feat->sprite_E0, (void*)&Iden_BtlSpecial2_Sini, data_ov024_020f690c, 0U, 4U, 0x78U);
-    BtlSprite_LoadFromTable(1, (void*)&feat->sprite_1B0, (void*)&Iden_BtlSpecial2_Sini, data_ov024_020f6924, 0U, 8U, 0x78U);
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_E0, 0U, 1);
-    BtlSprite_SetFlip((void*)&feat->sprite_E0, 0);
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_1B0, 0U, 1);
-    BtlSprite_SetFlip((void*)&feat->sprite_1B0, 0);
+static s32 func_ov024_020f5b9c(BtlFeat30* feat) {
+    BtlSprite_LoadFromTable(1, &feat->sprite_E0, &Iden_BtlSpecial2_Sini, data_ov024_020f690c, 0, 4, 120);
+    BtlSprite_LoadFromTable(1, &feat->sprite_1B0, &Iden_BtlSpecial2_Sini, data_ov024_020f6924, 0, 8, 120);
+    BtlSprite_SetAnimFromTable(&feat->sprite_E0, 0, 1);
+    BtlSprite_SetFlip(&feat->sprite_E0, 0);
+    BtlSprite_SetAnimFromTable(&feat->sprite_1B0, 0, 1);
+    BtlSprite_SetFlip(&feat->sprite_1B0, 0);
     feat->unk_140 = 0xE4000;
     feat->unk_144 = 0x9C000;
     feat->unk_210 = 0x1C000;
     feat->unk_214 = 0x9C000;
-    BtlSprite_LoadFromTable(0, (void*)&feat->sprite_218, (void*)&Iden_BtlSpecial2_Sini, data_ov024_020f6924, 0U, 8U, 0x78U);
-    BtlSprite_LoadFromTable(0, (void*)&feat->sprite_148, (void*)&Iden_BtlSpecial2_Sini, data_ov024_020f690c, 0U, 4U, 0x78U);
+    BtlSprite_LoadFromTable(0, &feat->sprite_218, &Iden_BtlSpecial2_Sini, data_ov024_020f6924, 0, 8, 120);
+    BtlSprite_LoadFromTable(0, &feat->sprite_148, &Iden_BtlSpecial2_Sini, data_ov024_020f690c, 0, 4, 120);
     feat->unk_1A8 = 0x1C000;
     feat->unk_1AC = 0x9C000;
     feat->unk_278 = 0xE4000;
     feat->unk_27C = 0x9C000;
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_148, 0U, 1);
-    BtlSprite_SetFlip((void*)&feat->sprite_148, 1);
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_218, 0U, 1);
-    BtlSprite_SetFlip((void*)&feat->sprite_218, 1);
+    BtlSprite_SetAnimFromTable(&feat->sprite_148, 0, 1);
+    BtlSprite_SetFlip(&feat->sprite_148, 1);
+    BtlSprite_SetAnimFromTable(&feat->sprite_218, 0, 1);
+    BtlSprite_SetFlip(&feat->sprite_218, 1);
     SndMgr_StartPlayingSE(SEIDX_YASHIRO_B_BTL_ATCS04);
     SndMgr_StartPlayingSE(SEIDX_KARIYA_B_BTL_ATCM04);
-    func_ov024_020f5790((void*)feat);
+    func_ov024_020f5790(feat);
     return 2;
 }
 
-s32 func_ov024_020f5d30(BtlFeat30* feat) {
-    *(s16*)&feat->unk_324 = 0;
-    *(s16*)&feat->unk_326 = 0;
-    func_ov024_020f57c8((void*)feat, 0);
-    func_ov024_020f5790((void*)feat);
+static s32 func_ov024_020f5d30(BtlFeat30* feat) {
+    feat->unk_324 = 0;
+    feat->unk_326 = 0;
+    func_ov024_020f57c8(feat, 0);
+    func_ov024_020f5790(feat);
     return 0;
 }
 
-s32 func_ov024_020f5d5c(BtlFeat30* feat) {
-    u16 temp_ip;
-    u16 temp_lr;
-    u16 temp_r1;
-
-    temp_lr       = feat->unk_326;
-    feat->unk_326 = (u16)(temp_lr + 1);
-    temp_ip       = feat->unk_324;
-    if (temp_lr == ((const Boss1516TimelineRow*)data_ov024_020f6abe)[temp_ip].packIndex) {
-        feat->unk_324 = (u16)(temp_ip + 1);
-        feat->unk_326 = 0U;
+static s32 func_ov024_020f5d5c(BtlFeat30* feat) {
+    if (feat->unk_326++ == data_ov024_020f6abc[feat->unk_324].duration) {
+        feat->unk_324++;
+        feat->unk_326 = 0;
     } else {
         return 0;
     }
-    temp_r1 = feat->unk_324;
-    if (temp_r1 == 0x20) {
-        func_ov024_020f5790((void*)feat);
+    if (feat->unk_324 == 32) {
+        func_ov024_020f5790(feat);
         return 0;
     }
-    func_ov024_020f57c8((void*)feat, temp_r1);
+    func_ov024_020f57c8(feat, feat->unk_324);
     return 0;
 }
 
-s32 func_ov024_020f5dd0(BtlFeat30* feat) {
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_10, 2U, 1);
-    BtlSprite_SetAnimFromTable((void*)&feat->sprite_78, 2U, 1);
-    feat->unk_280         = 0;
-    *(s16*)&feat->unk_324 = 0;
-    feat->unk_334         = -0x2000;
-    func_ov024_020f5790((void*)feat);
+static s32 func_ov024_020f5dd0(BtlFeat30* feat) {
+    BtlSprite_SetAnimFromTable(&feat->sprite_10, 2, 1);
+    BtlSprite_SetAnimFromTable(&feat->sprite_78, 2, 1);
+    feat->unk_280 = 0;
+    feat->unk_324 = 0;
+    feat->unk_334 = -0x2000;
+    func_ov024_020f5790(feat);
     return 0;
 }
 
-s32 func_ov024_020f5e20(BtlFeat30* feat) {
-    feat->unk_324 = (u16)(feat->unk_324 + 1);
-    feat->unk_74  = (s32)(feat->unk_74 + feat->unk_334);
-    feat->unk_DC  = (s32)(feat->unk_DC + feat->unk_334);
-    feat->unk_334 = (s32)(feat->unk_334 + 0xCD);
-    BtlSprite_SetPosition((void*)&feat->sprite_10, 0x80, (s32)(feat->unk_32C * 0x10) >> 0x10);
-    BtlSprite_SetPosition((void*)&feat->sprite_78, 0x80, (s32)(feat->unk_330 * 0x10) >> 0x10);
+static s32 func_ov024_020f5e20(BtlFeat30* feat) {
+    feat->unk_324++;
+    feat->unk_74 += feat->unk_334;
+    feat->unk_DC += feat->unk_334;
+    feat->unk_334 += 205;
+    BtlSprite_SetPosition(&feat->sprite_10, 128, (feat->unk_32C * 16) >> 0x10);
+    BtlSprite_SetPosition(&feat->sprite_78, 128, (feat->unk_330 * 16) >> 0x10);
     if (feat->unk_324 == 2) {
-        func_ov024_020f5790((void*)feat);
+        func_ov024_020f5790(feat);
     }
     return 0;
 }
 
-void func_ov024_020f5eb4(BtlFeat30* feat) {
-    Data* temp_r0;
-    Data* temp_r2_3;
-    void* temp_r1;
-    void* temp_r2;
-    void* temp_r2_2;
-    void* temp_r2_4;
-    void* var_r1;
-    void* var_r1_2;
-    void* var_r5;
-    void* var_r5_2;
-
+static void func_ov024_020f5eb4(BtlFeat30* feat) {
     g_DisplaySettings.engineState[0].bgSettings[1].priority = 2;
     g_DisplaySettings.controls[0].layers &= ~LAYER_BG2;
     g_DisplaySettings.controls[0].layers &= ~LAYER_BG3;
@@ -335,84 +403,63 @@ void func_ov024_020f5eb4(BtlFeat30* feat) {
     g_DisplaySettings.controls[1].layers &= ~LAYER_BG2;
     g_DisplaySettings.controls[1].layers &= ~LAYER_BG3;
     Display_SetBGOffset(DISPLAY_SUB, DISPLAY_BG1, 0, 0);
-    feat->unk_288 = DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2, 1, 0);
-    feat->unk_284 = DatMgr_LoadPackEntry(1, NULL, 0, (void*)&Iden_BtlSpecial2, 4, 0);
-    temp_r0       = feat->unk_284;
-    var_r1        = Data_GetPackEntryData(temp_r0, 4);
-    var_r5        = Data_GetPackEntryData(temp_r0, 3);
-    feat->unk_294 = BgResMgr_AllocChar32((void*)(g_BgResourceManagers[0]), (void*)var_r1,
-                                         g_DisplaySettings.engineState[0].bgSettings[1].charBase, 0, 0x8000);
-    feat->unk_2A4 = PaletteMgr_AllocPalette((void*)(g_PaletteManagers[0]), (void*)var_r5, 0U, 0, 0xAU);
-    PaletteMgr_Flush((void*)(g_PaletteManagers[0]), (void*)feat->unk_2A4);
-    temp_r2_3     = feat->unk_284;
-    var_r1_2      = Data_GetPackEntryData(temp_r2_3, 2);
-    var_r5_2      = Data_GetPackEntryData(temp_r2_3, 1);
-    feat->unk_298 = BgResMgr_AllocChar32((void*)g_BgResourceManagers[1], (void*)var_r1_2,
-                                         g_DisplaySettings.engineState[1].bgSettings[1].charBase, 0, 0x8000);
-    feat->unk_2A8 = PaletteMgr_AllocPalette((void*)g_PaletteManagers[1], (void*)var_r5_2, 0U, 0, 0xAU);
-    PaletteMgr_Flush((void*)g_PaletteManagers[1], (void*)feat->unk_2A8);
+    feat->unk_288   = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 1, 0);
+    feat->unk_284   = DatMgr_LoadPackEntry(1, NULL, 0, &Iden_BtlSpecial2, 4, 0);
+    void* resource  = Data_GetPackEntryData(feat->unk_284, 4);
+    void* resource2 = Data_GetPackEntryData(feat->unk_284, 3);
+    feat->unk_294   = BgResMgr_AllocChar32(g_BgResourceManagers[0], resource,
+                                           g_DisplaySettings.engineState[0].bgSettings[1].charBase, 0, 0x8000);
+    feat->unk_2A4   = PaletteMgr_AllocPalette(g_PaletteManagers[0], resource2, 0, 0, 10);
+    PaletteMgr_Flush(g_PaletteManagers[0], feat->unk_2A4);
+    void* resource3 = Data_GetPackEntryData(feat->unk_284, 2);
+    void* resource4 = Data_GetPackEntryData(feat->unk_284, 1);
+    feat->unk_298   = BgResMgr_AllocChar32(g_BgResourceManagers[1], resource3,
+                                           g_DisplaySettings.engineState[1].bgSettings[1].charBase, 0, 0x8000);
+    feat->unk_2A8   = PaletteMgr_AllocPalette(g_PaletteManagers[1], resource4, 0, 0, 10);
+    PaletteMgr_Flush(g_PaletteManagers[1], feat->unk_2A8);
     feat->unk_2AC = 0;
-    func_ov024_020f57c8((void*)feat, 0);
+    func_ov024_020f57c8(feat, 0);
 }
 
-void func_ov024_020f6108(BtlFeat30* feat) {
-    BgResource*      resource;
-    BgResource*      temp_r1_3;
-    BgResource*      temp_r1_4;
-    BgResource*      temp_r1_6;
-    Data*            temp_r0;
-    Data*            temp_r0_2;
-    PaletteResource* temp_r1_2;
-    PaletteResource* temp_r1_5;
-
-    resource = feat->unk_29C;
-    if (resource != NULL) {
-        BgResMgr_ReleaseScreen((void*)(g_BgResourceManagers[0]), (void*)resource);
+static void func_ov024_020f6108(BtlFeat30* feat) {
+    if (feat->unk_29C != NULL) {
+        BgResMgr_ReleaseScreen(g_BgResourceManagers[0], feat->unk_29C);
         feat->unk_29C = NULL;
     }
-    temp_r1_2 = feat->unk_2A4;
-    if (temp_r1_2 != NULL) {
-        PaletteMgr_ReleaseResource((void*)(g_PaletteManagers[0]), (void*)temp_r1_2);
+    if (feat->unk_2A4 != NULL) {
+        PaletteMgr_ReleaseResource(g_PaletteManagers[0], feat->unk_2A4);
         feat->unk_2A4 = NULL;
     }
-    temp_r1_3 = feat->unk_294;
-    if (temp_r1_3 != NULL) {
-        BgResMgr_ReleaseChar((void*)(g_BgResourceManagers[0]), (void*)temp_r1_3);
+    if (feat->unk_294 != NULL) {
+        BgResMgr_ReleaseChar(g_BgResourceManagers[0], feat->unk_294);
         feat->unk_294 = NULL;
     }
-    temp_r1_4 = feat->unk_2A0;
-    if (temp_r1_4 != NULL) {
-        BgResMgr_ReleaseScreen((void*)g_BgResourceManagers[1], (void*)temp_r1_4);
+    if (feat->unk_2A0 != NULL) {
+        BgResMgr_ReleaseScreen(g_BgResourceManagers[1], feat->unk_2A0);
         feat->unk_2A0 = NULL;
     }
-    temp_r1_5 = feat->unk_2A8;
-    if (temp_r1_5 != NULL) {
-        PaletteMgr_ReleaseResource((void*)g_PaletteManagers[1], (void*)temp_r1_5);
+    if (feat->unk_2A8 != NULL) {
+        PaletteMgr_ReleaseResource(g_PaletteManagers[1], feat->unk_2A8);
         feat->unk_2A8 = NULL;
     }
-    temp_r1_6 = feat->unk_298;
-    if (temp_r1_6 != NULL) {
-        BgResMgr_ReleaseChar((void*)g_BgResourceManagers[1], (void*)temp_r1_6);
+    if (feat->unk_298 != NULL) {
+        BgResMgr_ReleaseChar(g_BgResourceManagers[1], feat->unk_298);
         feat->unk_298 = NULL;
     }
-    temp_r0 = feat->unk_284;
-    if (temp_r0 != NULL) {
-        DatMgr_ReleaseData((void*)temp_r0);
+    if (feat->unk_284 != NULL) {
+        DatMgr_ReleaseData(feat->unk_284);
         feat->unk_284 = NULL;
     }
-    temp_r0_2 = feat->unk_288;
-    if (temp_r0_2 == NULL) {
-        return;
+    if (feat->unk_288 != NULL) {
+        DatMgr_ReleaseData(feat->unk_288);
+        feat->unk_288 = NULL;
     }
-    DatMgr_ReleaseData((void*)temp_r0_2);
-    feat->unk_288 = NULL;
 }
 
-s32 func_ov024_020f620c(TaskPool* pool, Task* task, void* args) {
-    BtlFeat30* feat;
+static s32 BtlFeat30_Init(TaskPool* pool, Task* task, void* args) {
+    BtlFeat30* feat = task->data;
 
-    feat = task->data;
-    MI_CpuSet((void*)feat, 0U, 0x340U);
+    MI_CpuSet(feat, 0, sizeof(*feat));
     switch (gBattle->partnerId) {
         case 2:
             feat->unk_0C = 2;
@@ -427,95 +474,103 @@ s32 func_ov024_020f620c(TaskPool* pool, Task* task, void* args) {
     }
     feat->unk_2C4 = BtlList_GetHead(&gBattle->enemiesMain);
     feat->unk_2C8 = BtlList_GetHead(&gBattle->enemiesSub);
-    func_ov024_020f5eb4((void*)feat);
+    func_ov024_020f5eb4(feat);
     EasyFade_FadeBothDisplays(FADER_LINEAR, 0, 0x800);
-    func_ov024_020f57bc(feat, data_ov024_020f6c34, data_ov024_020f6c60);
+    func_ov024_020f57bc(feat, data_ov024_020f6c34, "prcset_BtlFeat30A");
     return 1;
 }
 
-s32 func_ov024_020f62d8(TaskPool* pool, Task* task, void* args) {
-    s32        temp_r0;
-    BtlFeat30* feat;
+static s32 BtlFeat30_Update(TaskPool* pool, Task* task, void* args) {
+    s32        steps;
+    BtlFeat30* feat = task->data;
 
-    feat = task->data;
     if (feat->steps[feat->unk_2C0] == 0) {
         return 0;
     }
     do {
-        temp_r0 = feat->steps[feat->unk_2C0](feat);
-    } while (temp_r0 == 2);
-    if (temp_r0 == 1) {
+        steps = feat->steps[feat->unk_2C0](feat);
+    } while (steps == 2);
+    if (steps == 1) {
         return 0;
     }
-    BtlSprite_Update((void*)&feat->sprite_10);
-    BtlSprite_Update((void*)&feat->sprite_78);
-    BtlSprite_Update((void*)&feat->sprite_E0);
-    BtlSprite_Update((void*)&feat->sprite_148);
-    BtlSprite_Update((void*)&feat->sprite_1B0);
-    BtlSprite_Update((void*)&feat->sprite_218);
-    feat->unk_2AC = (s32)(feat->unk_2AC - 0x6000);
-    BtlFeat_ForEachEnmSnapshot(0, (BtlFeatEnmSnapshotCallback)func_ov024_020f5b48, (void*)feat);
-    BtlFeat_ForEachEnmSnapshot(1, (BtlFeatEnmSnapshotCallback)func_ov024_020f5b48, (void*)feat);
+    BtlSprite_Update(&feat->sprite_10);
+    BtlSprite_Update(&feat->sprite_78);
+    BtlSprite_Update(&feat->sprite_E0);
+    BtlSprite_Update(&feat->sprite_148);
+    BtlSprite_Update(&feat->sprite_1B0);
+    BtlSprite_Update(&feat->sprite_218);
+    feat->unk_2AC -= 0x6000;
+    BtlFeat_ForEachEnmSnapshot(0, (BtlFeatEnmSnapshotCallback)func_ov024_020f5b48, feat);
+    BtlFeat_ForEachEnmSnapshot(1, (BtlFeatEnmSnapshotCallback)func_ov024_020f5b48, feat);
     return 1;
 }
 
-void func_ov024_020f638c(BattleSprite* sprite, s32 arg1, s32 arg2) {
-    BtlSprite_SetPosition((void*)sprite, arg1, arg2);
-    BtlSprite_SetSortKey((void*)sprite, 0x7FFFFFFF - arg2);
-    BtlSprite_Render((void*)sprite);
+static void func_ov024_020f638c(BattleSprite* sprite, s32 posX, s32 posY) {
+    BtlSprite_SetPosition(sprite, posX, posY);
+    BtlSprite_SetSortKey(sprite, 0x7FFFFFFF - posY);
+    BtlSprite_Render(sprite);
 }
 
-s32 func_ov024_020f63b8(TaskPool* pool, Task* task, void* args) {
-    BtlFeat30* feat;
+static s32 BtlFeat30_Render(TaskPool* pool, Task* task, void* args) {
+    BtlFeat30* feat = task->data;
 
-    feat = task->data;
-    func_ov024_020f638c((void*)&feat->sprite_10, 0x80, (s32)(feat->unk_74 * 0x10) >> 0x10);
-    func_ov024_020f638c((void*)&feat->sprite_E0, (s32)(feat->unk_140 * 0x10) >> 0x10, (s32)(feat->unk_144 * 0x10) >> 0x10);
-    func_ov024_020f638c((void*)&feat->sprite_1B0, (s32)(feat->unk_210 * 0x10) >> 0x10, (s32)(feat->unk_214 * 0x10) >> 0x10);
-    func_ov024_020f638c((void*)&feat->sprite_148, (s32)(feat->unk_1A8 * 0x10) >> 0x10, (s32)(feat->unk_1AC * 0x10) >> 0x10);
-    func_ov024_020f638c((void*)&feat->sprite_218, (s32)(feat->unk_278 * 0x10) >> 0x10, (s32)(feat->unk_27C * 0x10) >> 0x10);
-    func_ov024_020f638c((void*)&feat->sprite_78, 0x80, (s32)(feat->unk_DC * 0x10) >> 0x10);
+    func_ov024_020f638c(&feat->sprite_10, 128, (feat->unk_74 * 16) >> 0x10);
+    func_ov024_020f638c(&feat->sprite_E0, (feat->unk_140 * 16) >> 0x10, (feat->unk_144 * 16) >> 0x10);
+    func_ov024_020f638c(&feat->sprite_1B0, (feat->unk_210 * 16) >> 0x10, (feat->unk_214 * 16) >> 0x10);
+    func_ov024_020f638c(&feat->sprite_148, (feat->unk_1A8 * 16) >> 0x10, (feat->unk_1AC * 16) >> 0x10);
+    func_ov024_020f638c(&feat->sprite_218, (feat->unk_278 * 16) >> 0x10, (feat->unk_27C * 16) >> 0x10);
+    func_ov024_020f638c(&feat->sprite_78, 128, (feat->unk_DC * 16) >> 0x10);
     return 1;
 }
 
-void func_ov024_020f6478(BtlFeat30* feat) {
-    BtlSprite_Release((void*)&feat->sprite_10);
-    BtlSprite_Release((void*)&feat->sprite_78);
-    BtlSprite_Release((void*)&feat->sprite_E0);
-    BtlSprite_Release((void*)&feat->sprite_148);
-    BtlSprite_Release((void*)&feat->sprite_1B0);
-    BtlSprite_Release((void*)&feat->sprite_218);
+static void func_ov024_020f6478(BtlFeat30* feat) {
+    BtlSprite_Release(&feat->sprite_10);
+    BtlSprite_Release(&feat->sprite_78);
+    BtlSprite_Release(&feat->sprite_E0);
+    BtlSprite_Release(&feat->sprite_148);
+    BtlSprite_Release(&feat->sprite_1B0);
+    BtlSprite_Release(&feat->sprite_218);
 }
 
-s32 func_ov024_020f64b4(BtlFeat30* feat) {
-    func_ov024_020f6478((void*)feat);
-    func_ov024_020f6108((void*)feat);
-    func_ov024_020f5790((void*)feat);
+static s32 func_ov024_020f64b4(BtlFeat30* feat) {
+    func_ov024_020f6478(feat);
+    func_ov024_020f6108(feat);
+    func_ov024_020f5790(feat);
     return 0;
 }
 
-s32 func_ov024_020f64d8(TaskPool* pool, Task* task, void* args) {
-    Data*      temp_r0;
-    Data*      temp_r0_2;
-    BtlFeat30* feat;
+static s32 BtlFeat30_Destroy(TaskPool* pool, Task* task, void* args) {
+    BtlFeat30* feat = task->data;
 
-    feat = task->data;
-    func_ov024_020f6478((void*)feat);
-    func_ov024_020f6108((void*)feat);
-    temp_r0 = feat->unk_28C;
-    if (temp_r0 != NULL) {
-        DatMgr_ReleaseData((void*)temp_r0);
+    func_ov024_020f6478(feat);
+    func_ov024_020f6108(feat);
+    if (feat->unk_28C != NULL) {
+        DatMgr_ReleaseData(feat->unk_28C);
         feat->unk_28C = NULL;
     }
-    temp_r0_2 = feat->unk_290;
-    if (temp_r0_2 != NULL) {
-        DatMgr_ReleaseData((void*)temp_r0_2);
+    if (feat->unk_290 != NULL) {
+        DatMgr_ReleaseData(feat->unk_290);
         feat->unk_290 = NULL;
     }
     return 0;
 }
 
-s32 func_ov024_020f6528(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov024_020f68fc;
-    return stages.iter[arg3](pool, task, arg2);
+static s32 BtlFeat30_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = BtlFeat30_Init,
+        .update     = BtlFeat30_Update,
+        .render     = BtlFeat30_Render,
+        .cleanup    = BtlFeat30_Destroy,
+    };
+
+    return stages.iter[stage](pool, task, args);
 }
+
+static const BattleSpriteAnim data_ov024_020f69cc[6] = {
+    {1, 3, 2,  0},
+    {4, 6, 5,  6},
+    {4, 6, 5,  7},
+    {4, 6, 5,  8},
+    {4, 6, 5,  9},
+    {4, 6, 5, 10},
+};

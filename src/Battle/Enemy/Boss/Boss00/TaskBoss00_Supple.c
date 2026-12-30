@@ -1,228 +1,218 @@
+#include "Battle/BattleRegion.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/Boss/Boss00.h"
+#include "Battle/Enemy/Tasks/BtlEnmShot.h"
+#include "Engine/EasyTask.h"
+#include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
+#include "FixedPoint.h"
+#include <nitro/fx.h>
+#include <nitro/mi/cpumem.h>
 
-const TaskHandle data_ov018_020fed80 = {data_ov018_020ff498, func_ov018_020f56a4, 0xA8};
+struct TaskBoss00_Supple;
 
-// Unreferenced retail words after the four task-stage callbacks.
-const Boss00SuppleTaskStages data_ov018_020fed8c = {
-    {
-     func_ov018_020f53d8, func_ov018_020f55c4,
-     func_ov018_020f5610, func_ov018_020f5690,
-     },
-    {0x46, 3, 0x33, 0x1A, 3},
-};
+typedef void (*Boss00SuppleCallback)(struct TaskBoss00_Supple*);
 
-char data_ov018_020ff498[20] = "TaskBoss00_Supple";
+typedef struct TaskBoss00_Supple {
+    /* 0x00 */ BattleSprite         sprite;
+    /* 0x60 */ Boss00AttackSpawn    spawn;
+    /* 0x70 */ Boss00SuppleCallback unk_70;
+    /* 0x74 */ s32                  unk_74;
+    /* 0x78 */ s32                  unk_78;
+    /* 0x7C */ Vec                  vec_7C;
+    /* 0x88 */ s32                  unk_88;
+    /* 0x8C */ s32                  unk_8C;
+    /* 0x90 */ s32                  unk_90;
+    /* 0x94 */ u8                   unk_94[4];
+    /* 0x98 */ s32                  unk_98;
+    /* 0x9C */ s32                  unk_9C;
+    /* 0xA0 */ s32                  unk_A0;
+    /* 0xA4 */ s32                  unk_A4;
+} TaskBoss00_Supple; // Size: 0xA8
 
-void func_ov018_020f4f64(Boss00Supple* boss) {
+static s32 TaskBoss00_Supple_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
+
+const TaskHandle Tsk_TaskBoss00_Supple = {"TaskBoss00_Supple", TaskBoss00_Supple_RunTask, sizeof(TaskBoss00_Supple)};
+
+static void func_ov018_020f4f64(TaskBoss00_Supple* boss) {
     if (boss->sprite.flags & 1) {
-        boss->vec_7C.z = 0x10000;
+        boss->vec_7C.z = I2F(16);
     } else {
-        boss->vec_7C.z = -0x60000;
+        boss->vec_7C.z = -I2F(96);
     }
     boss->unk_88 = 0;
     boss->unk_8C = -0x70000;
 }
 
-void func_ov018_020f4f90(Boss00Supple* boss, void (*arg1)(Boss00Supple*)) {
-    boss->unk_70 = arg1;
+static void func_ov018_020f4f90(TaskBoss00_Supple* boss, void (*callback)(TaskBoss00_Supple*)) {
+    boss->unk_70 = callback;
     boss->unk_A4 = 0;
     boss->unk_9C = 0;
 }
 
-void func_ov018_020f4fa4(Boss00Supple* boss) {
-    s32          temp_r1;
-    BattleStage* camera;
+static void func_ov018_020f4fa4(TaskBoss00_Supple* boss) {
+    BattleStage* camera = &gBattle->stages[0];
 
-    camera = &gBattle->stages[0];
     if (boss->unk_9C == 0) {
-        func_ov018_020f4f64((void*)boss);
-        boss->spawn.position.x = (s32)(boss->unk_78 - camera->viewX);
+        func_ov018_020f4f64(boss);
+        boss->spawn.position.x = boss->unk_78 - camera->viewX;
     }
     func_020265d4(&boss->spawn.position.x, boss->vec_7C.z, (u16)(boss->unk_A0 - boss->unk_9C));
     func_020265d4(&boss->vec_7C.x, boss->unk_88, (u16)(boss->unk_A0 - boss->unk_9C));
-    func_02026590((void*)&boss->vec_7C.y, boss->unk_8C, (u16)(boss->unk_A0 - boss->unk_9C));
-    boss->unk_78 = (s32)(boss->spawn.position.x + camera->viewX);
-    temp_r1      = boss->unk_9C;
-    if (temp_r1 > (s32)(boss->unk_A0)) {
+    func_02026590(&boss->vec_7C.y, boss->unk_8C, (u16)(boss->unk_A0 - boss->unk_9C));
+    boss->unk_78 = boss->spawn.position.x + camera->viewX;
+    if (boss->unk_9C > boss->unk_A0) {
         boss->unk_74 = 0;
-        return;
+    } else {
+        boss->unk_9C++;
     }
-    boss->unk_9C = (s32)(temp_r1 + 1);
 }
 
-void func_ov018_020f5070(Boss00Supple* boss) {
-    f32          var_r0;
-    f32          var_r0_2;
-    s32          temp_r0;
-    s32          temp_r1_2;
-    s32          temp_r1_3;
-    s32          temp_r2;
-    s32          temp_r4_2;
-    s32          var_r0_3;
-    s32          var_r0_4;
-    u32          temp_r1;
-    BattleStage* camera;
+static void func_ov018_020f5070(TaskBoss00_Supple* boss) {
+    f32          offsetZ;
+    f32          rounded;
+    s32          offsetZ2;
+    s32          offsetY;
+    BattleStage* camera = &gBattle->stages[0];
 
-    temp_r2 = boss->unk_A4;
-    camera  = &gBattle->stages[0];
-    switch (temp_r2) {
+    switch (boss->unk_A4) {
         case 0:
             if (boss->unk_9C == 0) {
-                temp_r4_2 = RNG_Next(7U) - 3;
-                if ((4.0f + (0.8f * (f32)temp_r4_2)) > 0.0f) {
-                    var_r0 = 0.5f + (4096.0f * (4.0f + (0.8f * (f32)temp_r4_2)));
+                s32 roll = RNG_Next(7) - 3;
+                if ((4.0f + (0.8f * roll)) > 0.0f) {
+                    offsetZ = 0.5f + (4096.0f * (4.0f + (0.8f * roll)));
                 } else {
-                    var_r0 = (4096.0f * (4.0f + (0.8f * (f32)temp_r4_2))) - 0.5f;
+                    offsetZ = (4096.0f * (4.0f + (0.8f * roll))) - 0.5f;
                 }
-                boss->vec_7C.z = (s32)var_r0;
-                if ((-3.0f + (0.6f * (f32)temp_r4_2)) > 0.0f) {
-                    var_r0_2 = 0.5f + (4096.0f * (-3.0f + (0.6f * (f32)temp_r4_2)));
+                boss->vec_7C.z = offsetZ;
+                if ((-3.0f + (0.6f * roll)) > 0.0f) {
+                    rounded = 0.5f + (4096.0f * (-3.0f + (0.6f * roll)));
                 } else {
-                    var_r0_2 = (4096.0f * (-3.0f + (0.6f * (f32)temp_r4_2))) - 0.5f;
+                    rounded = (4096.0f * (-3.0f + (0.6f * roll))) - 0.5f;
                 }
-                boss->unk_8C = (s32)var_r0_2;
+                boss->unk_8C = rounded;
                 boss->unk_90 = 0x666;
-                boss->unk_98 = 0x4CD;
-                temp_r0      = boss->unk_A0;
-                temp_r1      = (u32)temp_r0 >> 0x1F;
-                if ((((s32)temp_r0 % 2)) != 0) {
+                boss->unk_98 = 1229;
+                if ((boss->unk_A0 % 2)) {
                     boss->vec_7C.z *= -1;
                     boss->unk_90 *= -1;
                 }
-                boss->unk_A0 = 0x3C;
+                boss->unk_A0 = 60;
             }
-            boss->vec_7C.z = (s32)(boss->vec_7C.z + boss->unk_90);
-            boss->unk_8C   = (s32)(boss->unk_8C + boss->unk_98);
-            var_r0_3       = boss->vec_7C.z;
-            if (var_r0_3 < 0) {
-                var_r0_3 = 0 - var_r0_3;
+            boss->vec_7C.z += boss->unk_90;
+            boss->unk_8C += boss->unk_98;
+            offsetZ2 = boss->vec_7C.z;
+            if (offsetZ2 < 0) {
+                offsetZ2 = -offsetZ2;
             }
-            if (var_r0_3 > 0x8000) {
+            if (offsetZ2 > 0x8000) {
                 boss->unk_90 *= -1;
             }
-            var_r0_4 = boss->unk_8C;
-            if (var_r0_4 < 0) {
-                var_r0_4 = 0 - var_r0_4;
+            offsetY = boss->unk_8C;
+            if (offsetY < 0) {
+                offsetY = -offsetY;
             }
-            if (var_r0_4 > 0x6000) {
+            if (offsetY > 0x6000) {
                 boss->unk_98 *= -1;
             }
-            boss->unk_78   = (s32)(boss->unk_78 + boss->vec_7C.z);
-            boss->vec_7C.y = (s32)(boss->vec_7C.y + boss->unk_8C);
-            temp_r1_2      = boss->unk_9C;
-            if (temp_r1_2 <= (s32)(boss->unk_A0)) {
-                boss->unk_9C = (s32)(temp_r1_2 + 1);
-                return;
+            boss->unk_78 += boss->vec_7C.z;
+            boss->vec_7C.y += boss->unk_8C;
+            if (boss->unk_9C <= boss->unk_A0) {
+                boss->unk_9C++;
+            } else {
+                boss->unk_9C = 0;
+                boss->unk_A4++;
             }
-            boss->unk_9C = 0;
-            boss->unk_A4 = (s32)(boss->unk_A4 + 1);
-            return;
+            break;
         case 1:
             if (boss->unk_9C == 0) {
-                boss->unk_A0 = 0x1E;
-                func_ov018_020f4f64((void*)boss);
-                boss->spawn.position.x = (s32)(boss->unk_78 - camera->viewX);
+                boss->unk_A0 = 30;
+                func_ov018_020f4f64(boss);
+                boss->spawn.position.x = boss->unk_78 - camera->viewX;
             }
             func_02026590(&boss->spawn.position.x, boss->vec_7C.z, (u16)(boss->unk_A0 - boss->unk_9C));
             func_02026590(&boss->vec_7C.x, boss->unk_88, (u16)(boss->unk_A0 - boss->unk_9C));
-            func_02026590((void*)&boss->vec_7C.y, boss->unk_8C, (u16)(boss->unk_A0 - boss->unk_9C));
-            boss->unk_78 = (s32)(boss->spawn.position.x + camera->viewX);
-            temp_r1_3    = boss->unk_9C;
-            if (temp_r1_3 > (s32)(boss->unk_A0)) {
+            func_02026590(&boss->vec_7C.y, boss->unk_8C, (u16)(boss->unk_A0 - boss->unk_9C));
+            boss->unk_78 = boss->spawn.position.x + camera->viewX;
+            if (boss->unk_9C > boss->unk_A0) {
                 boss->unk_74 = 0;
-                return;
+            } else {
+                boss->unk_9C++;
             }
-            boss->unk_9C = (s32)(temp_r1_3 + 1);
-            return;
+            break;
     }
 }
 
-s32 func_ov018_020f53d8(TaskPool* pool, Task* task, void* args) {
-    Boss00Supple*     boss;
-    BattleEnemyActor* owner;
-    f32               var_r0;
-    f32               var_r0_2;
-    s32               temp_r1;
-    s32               var_r5;
-    u32               temp_r2;
+static s32 TaskBoss00_Supple_Init(TaskPool* pool, Task* task, void* args) {
+    const Boss00AttackSpawn* taskArgs = args;
+    TaskBoss00_Supple*       boss     = task->data;
 
-    boss = task->data;
-    MI_CpuSet((void*)boss, 0U, 0xA8U);
-    boss->spawn    = *(const Boss00AttackSpawn*)args;
-    boss->unk_78   = (s32)(boss->spawn.position.x);
-    boss->vec_7C.x = (s32)(boss->spawn.position.y);
-    boss->vec_7C.y = (s32)(boss->spawn.position.z);
-    boss->unk_A0   = (s32)boss->spawn.unk_0E;
+    MI_CpuSet(boss, 0, sizeof(*boss));
+    boss->spawn    = *taskArgs;
+    boss->unk_78   = boss->spawn.position.x;
+    boss->vec_7C.x = boss->spawn.position.y;
+    boss->vec_7C.y = boss->spawn.position.z;
+    boss->unk_A0   = boss->spawn.unk_0E;
     boss->unk_74   = 1;
-    if ((s32)(boss->unk_A0) > 0x78) {
-        if ((s32)(RNG_Next(0x30U) - 0x18) > 0) {
-            var_r0 = 0.5f + (f32)((RNG_Next(0x30U) - 0x18) << 0xC);
-        } else {
-            var_r0 = (f32)((RNG_Next(0x30U) - 0x18) << 0xC) - 0.5f;
-        }
-        var_r5         = ((((s32)boss->unk_A0 % 2)) == 0) ? -0x38000 : 0x38000;
-        boss->unk_78   = (s32)(var_r5 + (boss->spawn.position.x + (s32)var_r0));
-        boss->vec_7C.x = (s32)(boss->spawn.position.y);
-        if ((s32)(RNG_Next(0x20U) - 0x10) > 0) {
-            var_r0_2 = 0.5f + (f32)((RNG_Next(0x20U) - 0x10) << 0xC);
-        } else {
-            var_r0_2 = (f32)((RNG_Next(0x20U) - 0x10) << 0xC) - 0.5f;
-        }
-        boss->vec_7C.y = (s32)((boss->spawn.position.z + (s32)var_r0_2) - 0x60000);
-        func_ov018_020f4f90((void*)&boss->sprite, func_ov018_020f5070);
+    if (boss->unk_A0 > 120) {
+        boss->unk_78 =
+            (((boss->unk_A0 % 2) == 0) ? -I2F(56) : I2F(56)) + (boss->spawn.position.x + (s32)I2F_RND(RNG_Next(48) - 24));
+        boss->vec_7C.x = boss->spawn.position.y;
+        boss->vec_7C.y = (boss->spawn.position.z + (s32)I2F_RND(RNG_Next(32) - 16)) - I2F(96);
+        func_ov018_020f4f90(boss, func_ov018_020f5070);
     } else {
-        boss->unk_78   = (s32)(boss->spawn.position.x);
-        boss->vec_7C.x = (s32)(boss->spawn.position.y);
-        boss->vec_7C.y = (s32)(boss->spawn.position.z);
-        func_ov018_020f4f90((void*)&boss->sprite, func_ov018_020f4fa4);
+        boss->unk_78   = boss->spawn.position.x;
+        boss->vec_7C.x = boss->spawn.position.y;
+        boss->vec_7C.y = boss->spawn.position.z;
+        func_ov018_020f4f90(boss, func_ov018_020f4fa4);
     }
-    owner = func_ov003_020cb42c(0, 0x21, 0);
-    BtlSprite_LoadDirect(0, (void*)&boss->sprite, &data_ov018_020fec90[owner->spriteIndex], 7, 9U, 8U, 0x13U, 1U);
-    BtlSprite_SetFlip((void*)&boss->sprite, (s32)boss->spawn.direction);
+    BtlSprite_LoadDirect(0, &boss->sprite, &data_ov018_020fec90[func_ov003_020cb42c(0, 33, 0)->spriteIndex], 7, 9, 8, 19, 1);
+    BtlSprite_SetFlip(&boss->sprite, boss->spawn.direction);
     return 1;
 }
 
-s32 func_ov018_020f55c4(TaskPool* pool, Task* task, void* args) {
-    s32 (*temp_r1)(void*);
-    Boss00Supple* boss;
+static s32 TaskBoss00_Supple_Update(TaskPool* pool, Task* task, void* args) {
+    TaskBoss00_Supple* boss = task->data;
 
-    boss = task->data;
-    if (gBattle->flags & 2) {
+    if (gBattle->flags & BATTLE_FLAG_SPECIAL) {
         return 1;
     }
-    temp_r1 = ((s32(*)(void*))boss->unk_70);
-    if (temp_r1 != NULL) {
-        temp_r1(boss);
+    if (boss->unk_70 != NULL) {
+        boss->unk_70(boss);
     }
-    BtlSprite_Update((void*)&boss->sprite);
-    return (boss->unk_74);
+    BtlSprite_Update(&boss->sprite);
+    return boss->unk_74;
 }
 
-s32 func_ov018_020f5610(TaskPool* pool, Task* task, void* args) {
-    s32           temp_r5;
-    s32           temp_r5_2;
-    s32           temp_r0;
-    Boss00Supple* boss;
+static s32 TaskBoss00_Supple_Render(TaskPool* pool, Task* task, void* args) {
+    TaskBoss00_Supple* boss = task->data;
 
-    boss = task->data;
-    if (gBattle->flags & 2) {
+    if (gBattle->flags & BATTLE_FLAG_SPECIAL) {
         return 1;
     }
-    temp_r5   = BtlStage_ToScreenX(0, boss->unk_78);
-    temp_r0   = BtlStage_ToScreenY(0, boss->vec_7C.x, boss->vec_7C.y);
-    temp_r5_2 = 0x7FFFFFFF - boss->vec_7C.x;
-    BtlSprite_SetPosition((void*)&boss->sprite, temp_r5, temp_r0);
-    BtlSprite_SetSortKey((void*)&boss->sprite, temp_r5_2);
-    BtlSprite_Render((void*)&boss->sprite);
+    s32 screenX = BtlStage_ToScreenX(0, boss->unk_78);
+    s32 screenY = BtlStage_ToScreenY(0, boss->vec_7C.x, boss->vec_7C.y);
+    s32 sortKey = 0x7FFFFFFF - boss->vec_7C.x;
+    BtlSprite_SetPosition(&boss->sprite, screenX, screenY);
+    BtlSprite_SetSortKey(&boss->sprite, sortKey);
+    BtlSprite_Render(&boss->sprite);
     return 1;
 }
 
-s32 func_ov018_020f5690(TaskPool* pool, Task* task, void* args) {
-    BtlSprite_Release((void*)((BattleSprite*)task->data));
+static s32 TaskBoss00_Supple_Destroy(TaskPool* pool, Task* task, void* args) {
+    BtlSprite_Release(task->data);
     return 1;
 }
 
-s32 func_ov018_020f56a4(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov018_020fed8c.stages;
-    return stages.iter[arg3](pool, task, arg2);
+static s32 TaskBoss00_Supple_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = TaskBoss00_Supple_Init,
+        .update     = TaskBoss00_Supple_Update,
+        .render     = TaskBoss00_Supple_Render,
+        .cleanup    = TaskBoss00_Supple_Destroy,
+    };
+
+    return stages.iter[stage](pool, task, args);
 }

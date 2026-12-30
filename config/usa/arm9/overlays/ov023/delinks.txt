@@ -5,8 +5,55 @@
     .data       start:0x020f79a0 end:0x020f7c60 kind:data align:32
     .bss        start:0x020f7c60 end:0x020f7ce0 kind:bss align:32
 
-src/Battle/Enemy/Boss/Overlay023.c:
-    .text       start:0x020f1080 end:0x020f74a0
-    .rodata     start:0x020f74a0 end:0x020f7998
-    .data       start:0x020f79a0 end:0x020f7c60
-    .bss        start:0x020f7c60 end:0x020f7ce0
+src/Battle/Enemy/Boss/Boss11/BtlBoss11.c:
+    complete
+    .rodata     start:0x020f74a0 end:0x020f7628
+    .data       start:0x020f79a0 end:0x020f79d0
+    .bss        start:0x020f7c60 end:0x020f7c64
+
+src/Battle/Enemy/Boss/Boss11/BtlBoss11_UG.c:
+    complete
+    .text       start:0x020f1080 end:0x020f32e4
+    .rodata     start:0x020f7628 end:0x020f7650
+    .data       start:0x020f79d0 end:0x020f79e4
+
+src/Battle/Enemy/Boss/Boss11/BtlBossDoll_Eff.c:
+    complete
+    .text       start:0x020f32e4 end:0x020f34f0
+    .rodata     start:0x020f7650 end:0x020f7694
+    .data       start:0x020f79e4 end:0x020f79f8
+
+src/Battle/Enemy/Boss/Boss11/BtlBossDoll_RG.c:
+    complete
+    .text       start:0x020f34f0 end:0x020f45c4
+    .rodata     start:0x020f7694 end:0x020f7738
+    .data       start:0x020f79f8 end:0x020f7a0c
+
+src/Battle/Enemy/Boss/Boss11/BtlBossPly01_Eff.c:
+    complete
+    .text       start:0x020f45c4 end:0x020f4998
+    .rodata     start:0x020f7738 end:0x020f776c
+    .data       start:0x020f7a0c end:0x020f7a24
+
+src/Battle/Enemy/Boss/Boss11/BtlBossPlayer01_RG.c:
+    .text       start:0x020f4998 end:0x020f557c
+    .rodata     start:0x020f776c end:0x020f7868
+    .data       start:0x020f7a24 end:0x020f7a60
+
+src/Battle/Enemy/Boss/Boss11/BtlPiranha.c:
+    complete
+    .text       start:0x020f557c end:0x020f5ae8
+    .rodata     start:0x020f7868 end:0x020f788c
+    .data       start:0x020f7a60 end:0x020f7a8c
+    .bss        start:0x020f7c64 end:0x020f7ce0
+
+src/Battle/Enemy/Boss/Boss11/BtlFldBoss11_RG.c:
+    complete
+    .text       start:0x020f5ae8 end:0x020f6434
+    .rodata     start:0x020f788c end:0x020f78c0
+    .data       start:0x020f7a8c end:0x020f7af0
+
+src/Battle/Enemy/Boss/Boss11/BtlFldBoss11_UG.c:
+    .text       start:0x020f6434 end:0x020f74a0
+    .rodata     start:0x020f78c0 end:0x020f7998
+    .data       start:0x020f7af0 end:0x020f7c60

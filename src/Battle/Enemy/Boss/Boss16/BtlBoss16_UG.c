@@ -1,234 +1,233 @@
-#include "Battle/Enemy/Boss/Boss1516.h"
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlCollision.h"
+#include "Battle/Core/BtlHit.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Battle/Enemy/Boss/Boss15.h"
+#include "Battle/Enemy/Boss/Boss16.h"
+#include "Battle/Enemy/BtlEnmAi.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Battle/Enemy/Tasks/BtlEnmAura.h"
+#include "Battle/Tasks/BtlPop.h"
+#include "Engine/EasyTask.h"
+#include "Engine/Math/Random.h"
+#include "Engine/Sound/SndMgr.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
+#include "FixedPoint.h"
+#include "SpriteMgr.h"
+#include <nitro/fx.h>
+#include <nitro/mi/cpumem.h>
 
-const Boss16StatePair data_ov024_020f68b4 = {
-    .steps = {func_ov024_020f4f70, func_ov024_020f4fd8},
-};
+struct BtlBoss16_UG;
 
-const Boss16StateTriple data_ov024_020f68bc = {
-    .steps = {func_ov024_020f51a0, func_ov024_020f51fc, func_ov024_020f5244},
-};
+typedef void (*BtlBoss16UGCallback)(struct BtlBoss16_UG*);
 
-const TaskStages data_ov024_020f68c8 = {
-    func_ov024_020f5408,
-    func_ov024_020f54a8,
-    func_ov024_020f5720,
-    func_ov024_020f5734,
-};
+typedef struct BtlBoss16_UG {
+    /* 0x000 */ BattleNoiseActor    base;
+    /* 0x1F8 */ s32                 shotTaskIds[5];
+    /* 0x20C */ s16                 unk_20C;
+    /* 0x20E */ s16                 unk_20E;
+    /* 0x210 */ s16                 stateTimer;
+    /* 0x212 */ u8                  unk_212[2];
+    /* 0x214 */ BtlBoss16UGCallback unk_214;
+    /* 0x218 */ s32                 unk_218;
+    /* 0x21C */ u8                  unk_21C[12];
+    /* 0x228 */ s32                 unk_228;
+} BtlBoss16_UG; // Size: 0x22C
 
-const TaskHandle data_ov024_020f68d8 = {data_ov024_020f6c10, func_ov024_020f5748, 0x22C};
+static void func_ov024_020f4e0c(BtlBoss16_UG* boss);
+static void func_ov024_020f4f70(BtlBoss16_UG* boss);
+static void func_ov024_020f4fd8(BtlBoss16_UG* boss);
+static void func_ov024_020f51a0(BtlBoss16_UG* boss);
+static void func_ov024_020f51fc(BtlBoss16_UG* boss);
+static void func_ov024_020f5244(BtlBoss16_UG* boss);
+static void func_ov024_020f52a8(BtlBoss16_UG* boss);
+static s32  BtlBoss16_UG_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-char data_ov024_020f6c10[20] = "Tsk_BtlBoss16_UG";
+const TaskHandle Tsk_BtlBoss16_UG = {"Tsk_BtlBoss16_UG", BtlBoss16_UG_RunTask, sizeof(BtlBoss16_UG)};
 
-void func_ov024_020f4d3c(BtlBoss16* boss) {
-    s32 temp_r2;
-
-    if (boss->unk_228 != 0) {
-        return;
+static void func_ov024_020f4d3c(BtlBoss16_UG* boss) {
+    if (boss->unk_228 == 0) {
+        if ((gBattle->bossDamageByPartner + gBattle->bossDamageByPlayer) >= (gBattle->bossMaxHp * 3) / 4) {
+            boss->unk_228 = 1;
+            if (boss->base.base.spriteIndex < 2) {
+                BtlEnmAi_PlaySe(&boss->base.base, SEIDX_YASHIRO_BTL_PNC01);
+            }
+        }
     }
-    temp_r2 = gBattle->bossMaxHp * 3;
-    if ((s32)(gBattle->bossDamageByPartner + gBattle->bossDamageByPlayer) < (s32)(temp_r2 / 4)) {
-        return;
-    }
-    boss->unk_228 = 1;
-    if ((u32)(boss->spriteIndex) >= 2U) {
-        return;
-    }
-    BtlEnmAi_PlaySe((void*)boss, 0x53A);
 }
 
-void func_ov024_020f4da4(BtlBoss16* boss, void (*arg1)(BtlBoss16*)) {
-    BtlEnmMgr_ResetNoise((void*)boss);
-    boss->unk_214    = arg1;
+static void func_ov024_020f4da4(BtlBoss16_UG* boss, void (*callback)(BtlBoss16_UG*)) {
+    BtlEnmMgr_ResetNoise(&boss->base);
+    boss->unk_214    = callback;
     boss->stateTimer = 0;
     boss->unk_20C    = 0;
 }
 
-void func_ov024_020f4dcc(BtlBoss16* boss) {
-    if (BtlEnmAi_UpdateEntrance((void*)boss) != 0) {
-        return;
+static void func_ov024_020f4dcc(BtlBoss16_UG* boss) {
+    if (BtlEnmAi_UpdateEntrance(&boss->base.base) == 0) {
+        func_ov024_020f4da4(boss, func_ov024_020f4e0c);
+        if (boss->base.base.spriteIndex < 2) {
+            BtlEnmAi_PlaySe(&boss->base.base, SEIDX_YASHIRO_BTL_OTHER03);
+        }
     }
-    func_ov024_020f4da4((void*)boss, func_ov024_020f4e0c);
-    if ((u32)(boss->spriteIndex) >= 2U) {
-        return;
-    }
-    BtlEnmAi_PlaySe((void*)boss, 0x540);
 }
 
-void func_ov024_020f4e0c(BtlBoss16* boss) {
-    s16 timer;
-    u16 step;
-
+static void func_ov024_020f4e0c(BtlBoss16_UG* boss) {
     if (boss->unk_20C == 0) {
-        BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0U, 0);
-        boss->unk_20E = BtlEnmAura_GetAttack((void*)boss);
+        BtlSprite_SetAnimFromTable(&boss->base.base.sprite, 0, 0);
+        boss->unk_20E = BtlEnmAura_GetAttack(&boss->base);
     }
-    timer = boss->unk_20C;
-    if ((s32)timer > (s32)(boss->unk_20E)) {
-        if ((boss->spriteIndex != 1) && (data_ov024_020f6c80.timer <= 0)) {
-            func_ov024_020f4da4((void*)boss, func_ov024_020f52a8);
-        } else if (func_ov003_020c2bbc((void*)boss) != 0) {
-            Boss16StatePair steps = data_ov024_020f68b4;
-            step                  = RNG_Next(2U);
-            if (func_ov024_020f1080((void*)boss) != 0) {
-                step = RNG_Next(1U);
+    if (boss->unk_20C > boss->unk_20E) {
+        if ((boss->base.base.spriteIndex != 1) && (gBoss16RecoveryTimer <= 0)) {
+            func_ov024_020f4da4(boss, func_ov024_020f52a8);
+        } else if (func_ov003_020c2bbc(&boss->base)) {
+            BtlBoss16UGCallback states[2] = {func_ov024_020f4f70, func_ov024_020f4fd8};
+            u16                 step      = RNG_Next(2);
+            if (func_ov024_020f1080(&boss->base.base)) {
+                step = RNG_Next(1);
             }
-            func_ov024_020f4da4((void*)boss, steps.steps[step]);
-        } else if (BtlEnmAi_ClaimMainAttackSlot((s32)boss) != 0) {
-            Boss16StateTriple steps = data_ov024_020f68bc;
-            func_ov024_020f4da4((void*)boss, steps.steps[RNG_Next(3U)]);
+            func_ov024_020f4da4(boss, states[step]);
+        } else if (BtlEnmAi_ClaimMainAttackSlot(boss)) {
+            BtlBoss16UGCallback steps[3] = {func_ov024_020f51a0, func_ov024_020f51fc, func_ov024_020f5244};
+            func_ov024_020f4da4(boss, steps[RNG_Next(3)]);
         }
     } else {
-        boss->unk_20C = (s16)(timer + 1);
+        boss->unk_20C++;
     }
-    if (!(boss->partner->flags18C & 0x80)) {
+    if (!(boss->base.base.partner->flags18C & 0x80)) {
         return;
     }
-    func_ov024_020f4da4((void*)boss, func_ov024_020f4fd8);
+    func_ov024_020f4da4(boss, func_ov024_020f4fd8);
 }
 
-void func_ov024_020f4f70(BtlBoss16* boss) {
+static void func_ov024_020f4f70(BtlBoss16_UG* boss) {
     if (boss->unk_20C == 0) {
-        BtlEnmAi_PlaySe((void*)boss, 0x2B6);
+        BtlEnmAi_PlaySe(&boss->base.base, SEIDX_SE_B002_MOVE);
     }
-    if (BtlEnmMgr_UpdateDash((void*)boss, 1, 0x3000, 0x800) == 0) {
-        func_ov024_020f4da4((void*)boss, func_ov024_020f4e0c);
-        return;
+    if (BtlEnmMgr_UpdateDash(&boss->base, 1, 0x3000, 0x800) == 0) {
+        func_ov024_020f4da4(boss, func_ov024_020f4e0c);
+    } else {
+        boss->unk_20C++;
     }
-    boss->unk_20C = (s16)(boss->unk_20C + 1);
 }
 
-void func_ov024_020f4fd8(BtlBoss16* boss) {
-    s32 temp_r4;
-    s32 temp_r0;
-    s32 temp_r0_2;
-
+static void func_ov024_020f4fd8(BtlBoss16_UG* boss) {
     if (boss->unk_20C == 0) {
-        BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0U, 0);
+        BtlSprite_SetAnimFromTable(&boss->base.base.sprite, 0, 0);
     }
-    temp_r4 = BtlEnmMgr_UpdateSwap((void*)boss, 7U);
-    if ((boss->unk_1F4 == 1) && (boss->unk_1EC == 0)) {
-        BtlEnmAi_PlaySe((void*)boss, 0x2B4);
+    s32 swapState = BtlEnmMgr_UpdateSwap(&boss->base, 7);
+    if ((boss->base.state == 1) && (boss->base.timer == 0)) {
+        BtlEnmAi_PlaySe(&boss->base.base, SEIDX_SE_B002_KUUKANN_TENNI_DISAPPEAR);
     }
-    if ((boss->unk_1F4 == 2) && (boss->unk_1EC == 0)) {
+    if ((boss->base.state == 2) && (boss->base.timer == 0)) {
         // The SDK macro evaluates RNG_Next twice per coordinate, as retail does.
-        temp_r0                = FX32_CONVERT(RNG_Next((u32)((s32)gBattle->stages[0].width >> 0xC)));
-        temp_r0_2              = FX32_CONVERT(RNG_Next((u32)((s32)gBattle->stages[0].height >> 0xC)));
-        boss->actor.position.x = boss->homeX = temp_r0;
-
-        boss->actor.position.y = boss->homeY = temp_r0_2;
-
-        BtlEnmAi_FacePlayer((void*)boss);
-        BtlEnmAi_PlaySe((void*)boss, 0x2B5);
+        s32 roll                         = FX32_CONVERT(RNG_Next(F2I(gBattle->stages[0].width)));
+        s32 roll2                        = FX32_CONVERT(RNG_Next(F2I(gBattle->stages[0].height)));
+        boss->base.base.actor.position.x = boss->base.base.homeX = roll;
+        boss->base.base.actor.position.y = boss->base.base.homeY = roll2;
+        BtlEnmAi_FacePlayer(&boss->base.base);
+        BtlEnmAi_PlaySe(&boss->base.base, SEIDX_SE_B002_KUUKANN_TENNI_APPEAR);
     }
-    if (temp_r4 == 0) {
-        func_ov024_020f4da4((void*)boss, func_ov024_020f4e0c);
-        return;
+    if (swapState == 0) {
+        func_ov024_020f4da4(boss, func_ov024_020f4e0c);
+    } else {
+        boss->unk_20C++;
     }
-    boss->unk_20C = (s16)(boss->unk_20C + 1);
 }
 
-void func_ov024_020f51a0(BtlBoss16* boss) {
-    if (func_ov024_020f3634((void*)boss, 0x125, 0x4800, 4, 0x19U) == 0) {
-        func_ov024_020f4da4((void*)boss, func_ov024_020f4e0c);
-        return;
+static void func_ov024_020f51a0(BtlBoss16_UG* boss) {
+    if (func_ov024_020f3634(&boss->base, 293, 0x4800, 4, 25) == 0) {
+        func_ov024_020f4da4(boss, func_ov024_020f4e0c);
+    } else {
+        boss->unk_20C++;
     }
-    boss->unk_20C = (s16)(boss->unk_20C + 1);
 }
 
-void func_ov024_020f51fc(BtlBoss16* boss) {
-    if (func_ov024_020f38e4((void*)boss, boss->shotTaskIds, 0x126) == 0) {
-        func_ov024_020f4da4((void*)boss, func_ov024_020f4e0c);
-        return;
+static void func_ov024_020f51fc(BtlBoss16_UG* boss) {
+    if (func_ov024_020f38e4(&boss->base, boss->shotTaskIds, 294) == 0) {
+        func_ov024_020f4da4(boss, func_ov024_020f4e0c);
+    } else {
+        boss->unk_20C++;
     }
-    boss->unk_20C = (s16)(boss->unk_20C + 1);
 }
 
-void func_ov024_020f5244(BtlBoss16* boss) {
-    if (func_ov024_020f3b3c((void*)boss, 0x127, 0x5000, 0x7000, 0x2DU, 0x12C) == 0) {
-        func_ov024_020f4da4((void*)boss, func_ov024_020f4e0c);
-        return;
+static void func_ov024_020f5244(BtlBoss16_UG* boss) {
+    if (func_ov024_020f3b3c(&boss->base, 295, 0x5000, 0x7000, 45, 300) == 0) {
+        func_ov024_020f4da4(boss, func_ov024_020f4e0c);
+    } else {
+        boss->unk_20C++;
     }
-    boss->unk_20C = (s16)(boss->unk_20C + 1);
 }
 
-void func_ov024_020f52a8(BtlBoss16* boss) {
-    s16 temp_r5;
-    s32 var_r0;
-
+static void func_ov024_020f52a8(BtlBoss16_UG* boss) {
     if (boss->unk_20C == 0) {
-        BtlSprite_SetAnimFromTable((void*)&boss->sprite, 0x17U, 1);
-        func_ov024_020f406c((void*)boss);
-        data_ov024_020f6c80.timer = (s32)func_ov024_020f3e68((void*)boss);
-        if ((u32)(boss->spriteIndex) < 2U) {
-            BtlEnmAi_PlaySe((void*)boss, 0x53F);
+        BtlSprite_SetAnimFromTable(&boss->base.base.sprite, 23, 1);
+        BtlBoss16_EffRecover_CreateTask(&boss->base);
+        gBoss16RecoveryTimer = func_ov024_020f3e68(&boss->base);
+        if (boss->base.base.spriteIndex < 2) {
+            BtlEnmAi_PlaySe(&boss->base.base, SEIDX_YASHIRO_BTL_FB04);
         }
     }
-    if (boss->unk_20C == 0x14) {
-        var_r0 = BtlHit_GetAttackInfo(0x128U)->power;
-        if ((s32)var_r0 < 0) {
-            var_r0 = 0 - var_r0;
+    if (boss->unk_20C == 20) {
+        s32 delta2 = BtlHit_GetAttackInfo(296)->power;
+        if (delta2 < 0) {
+            delta2 = -delta2;
         }
-        temp_r5 = var_r0;
-        BtlMgr_AddUnitHp(0, (void*)boss, temp_r5);
-        BtlPop_Num_Spawn(0, (s32)temp_r5, (void*)boss, 1);
+        s16 delta = delta2;
+        BtlMgr_AddUnitHp(0, &boss->base.base.actor, delta);
+        BtlPop_Num_Spawn(0, delta, &boss->base.base.actor, 1);
     }
-    if (SpriteMgr_IsAnimationFinished((void*)&boss->sprite) != 0) {
-        func_ov024_020f4da4((void*)boss, func_ov024_020f4e0c);
-        return;
+    if (SpriteMgr_IsAnimationFinished(&boss->base.base.sprite.sprite)) {
+        func_ov024_020f4da4(boss, func_ov024_020f4e0c);
+    } else {
+        boss->unk_20C++;
     }
-    boss->unk_20C = (s16)(boss->unk_20C + 1);
 }
 
-void func_ov024_020f5390(BtlBoss16* boss) {
-    if (BtlEnmAi_UpdateLaunchLong((void*)boss, 9U) != 0) {
-        return;
+static void func_ov024_020f5390(BtlBoss16_UG* boss) {
+    if (BtlEnmAi_UpdateLaunchLong(&boss->base.base, 9) == 0) {
+        func_ov024_020f4da4(boss, func_ov024_020f4e0c);
     }
-    func_ov024_020f4da4((void*)boss, func_ov024_020f4e0c);
 }
 
-void func_ov024_020f53bc(BtlBoss16* boss) {
-    if (BtlEnmAi_UpdateMainDefeat((void*)boss) == 0) {
+static void func_ov024_020f53bc(BtlBoss16_UG* boss) {
+    if (BtlEnmAi_UpdateMainDefeat(&boss->base.base) == 0) {
         boss->unk_218 = 0;
     }
 }
 
-void func_ov024_020f53d8(BtlBoss16* boss) {
-    if (BtlEnmAi_UpdateSpecialWait((void*)boss, 0, 0) != 0) {
-        return;
+static void func_ov024_020f53d8(BtlBoss16_UG* boss) {
+    if (BtlEnmAi_UpdateSpecialWait(&boss->base.base, 0, 0) == 0) {
+        func_ov024_020f4da4(boss, func_ov024_020f4e0c);
     }
-    func_ov024_020f4da4((void*)boss, func_ov024_020f4e0c);
 }
 
-s32 func_ov024_020f5408(TaskPool* pool, Task* task, void* args) {
-    u32        var_r2;
-    BtlBoss16* boss;
+static s32 BtlBoss16_UG_Init(TaskPool* pool, Task* task, void* args) {
+    u32           i;
+    BtlBoss16_UG* boss = task->data;
 
-    boss = task->data;
-    MI_CpuSet((void*)boss, 0U, 0x22CU);
-    BtlEnmMgr_InitActor((void*)boss, (void*)args);
-    BtlEnmAi_LoadMainSprite((void*)boss);
-    BtlEnmAi_FacePlayer((void*)boss);
-    BtlEnmMgr_LinkWithGroup((void*)boss, 0x38);
-    BtlEnmMgr_LinkWithGroup((void*)boss, 0x3A);
-    if (boss->partner != NULL) {
-        btlEnmAura_Spawn((void*)boss);
+    MI_CpuSet(boss, 0, sizeof(*boss));
+    BtlEnmMgr_InitActor(&boss->base.base, args);
+    BtlEnmAi_LoadMainSprite(&boss->base.base);
+    BtlEnmAi_FacePlayer(&boss->base.base);
+    BtlEnmMgr_LinkWithGroup(&boss->base, 56);
+    BtlEnmMgr_LinkWithGroup(&boss->base, 58);
+    if (boss->base.base.partner != NULL) {
+        btlEnmAura_Spawn(&boss->base);
     }
-    var_r2 = 0;
-    do {
-        boss->shotTaskIds[var_r2] = -1;
-        var_r2 += 1;
-    } while (var_r2 < 5U);
+    for (i = 0; i < 5; i++) {
+        boss->shotTaskIds[i] = -1;
+    }
     boss->unk_218 = 1;
-    func_ov024_020f4da4((void*)((BattleActor*)boss), func_ov024_020f4dcc);
+    func_ov024_020f4da4(boss, func_ov024_020f4dcc);
     return 1;
 }
 
-s32 func_ov024_020f54a8(TaskPool* pool, Task* task, void* args) {
-    BtlBoss16Callback temp_r1;
-    BtlBoss16*        boss;
+static s32 BtlBoss16_UG_Update(TaskPool* pool, Task* task, void* args) {
+    BtlBoss16_UG* boss = task->data;
 
-    boss = task->data;
-    switch ((u32)BtlActor_PopPendingCommand((void*)&boss->actor)) {
+    switch (BtlActor_PopPendingCommand(&boss->base.base.actor)) {
         default:
             break;
         case 1:
@@ -236,20 +235,20 @@ s32 func_ov024_020f54a8(TaskPool* pool, Task* task, void* args) {
                 (SndMgr_IsSEPlaying(SEIDX_YASHIRO_BTL_DMG_L02) == 0) && (SndMgr_IsSEPlaying(SEIDX_YASHIRO_B_BTL_DMG01) == 0) &&
                 (SndMgr_IsSEPlaying(SEIDX_YASHIRO_B_BTL_DMG02) == 0) && (SndMgr_IsSEPlaying(SEIDX_YASHIRO_B_BTL_DMG_L02) == 0))
             {
-                if ((u32)(boss->spriteIndex) < 2U) {
-                    if (RNG_Next(2U) != 0) {
-                        BtlEnmAi_PlaySe((void*)boss, 0x537);
+                if (boss->base.base.spriteIndex < 2) {
+                    if (RNG_Next(2)) {
+                        BtlEnmAi_PlaySe(&boss->base.base, SEIDX_YASHIRO_BTL_DMG01);
                     } else {
-                        BtlEnmAi_PlaySe((void*)boss, 0x538);
+                        BtlEnmAi_PlaySe(&boss->base.base, SEIDX_YASHIRO_BTL_DMG02);
                     }
-                } else if (RNG_Next(2U) != 0) {
-                    BtlEnmAi_PlaySe((void*)boss, 0x545);
+                } else if (RNG_Next(2)) {
+                    BtlEnmAi_PlaySe(&boss->base.base, SEIDX_YASHIRO_B_BTL_DMG01);
                 } else {
-                    BtlEnmAi_PlaySe((void*)boss, 0x546);
+                    BtlEnmAi_PlaySe(&boss->base.base, SEIDX_YASHIRO_B_BTL_DMG02);
                 }
             }
-            if ((boss->unk_214 == func_ov024_020f4e0c) && (RNG_Next(3U) == 0)) {
-                func_ov024_020f4da4((void*)boss, func_ov024_020f4fd8);
+            if ((boss->unk_214 == func_ov024_020f4e0c) && (RNG_Next(3) == 0)) {
+                func_ov024_020f4da4(boss, func_ov024_020f4fd8);
             }
             break;
         case 2:
@@ -257,48 +256,53 @@ s32 func_ov024_020f54a8(TaskPool* pool, Task* task, void* args) {
                 (SndMgr_IsSEPlaying(SEIDX_YASHIRO_BTL_DMG_L02) == 0) && (SndMgr_IsSEPlaying(SEIDX_YASHIRO_B_BTL_DMG01) == 0) &&
                 (SndMgr_IsSEPlaying(SEIDX_YASHIRO_B_BTL_DMG02) == 0) && (SndMgr_IsSEPlaying(SEIDX_YASHIRO_B_BTL_DMG_L02) == 0))
             {
-                if ((u32)(boss->spriteIndex) < 2U) {
-                    BtlEnmAi_PlaySe((void*)boss, 0x539);
+                if (boss->base.base.spriteIndex < 2) {
+                    BtlEnmAi_PlaySe(&boss->base.base, SEIDX_YASHIRO_BTL_DMG_L02);
                 } else {
-                    BtlEnmAi_PlaySe((void*)boss, 0x547);
+                    BtlEnmAi_PlaySe(&boss->base.base, SEIDX_YASHIRO_B_BTL_DMG_L02);
                 }
             }
             if (boss->unk_214 == func_ov024_020f52a8) {
-                if (boss->actor.hit.finisher != 0) {
-                    func_ov024_020f4da4((void*)boss, func_ov024_020f5390);
+                if (boss->base.base.actor.hit.finisher) {
+                    func_ov024_020f4da4(boss, func_ov024_020f5390);
                 }
             } else {
-                func_ov024_020f4da4((void*)boss, func_ov024_020f5390);
+                func_ov024_020f4da4(boss, func_ov024_020f5390);
             }
             break;
         case 3:
-            BtlCollision_SetDisabled((void*)&boss->collider, 1);
-            func_ov024_020f4da4((void*)boss, func_ov024_020f53bc);
+            BtlCollision_SetDisabled(&boss->base.base.collider, 1);
+            func_ov024_020f4da4(boss, func_ov024_020f53bc);
             break;
         case 6:
-            func_ov024_020f4da4((void*)boss, func_ov024_020f53d8);
+            func_ov024_020f4da4(boss, func_ov024_020f53d8);
             break;
     }
-    temp_r1 = boss->unk_214;
-    if (temp_r1 != NULL) {
-        temp_r1(boss);
+    if (boss->unk_214 != NULL) {
+        boss->unk_214(boss);
     }
-    func_ov024_020f4d3c((void*)&boss->actor);
-    BtlEnmAi_UpdateMain((void*)boss);
-    return (boss->unk_218);
+    func_ov024_020f4d3c(boss);
+    BtlEnmAi_UpdateMain(&boss->base.base);
+    return boss->unk_218;
 }
 
-s32 func_ov024_020f5720(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_Render((void*)task->data);
+static s32 BtlBoss16_UG_Render(TaskPool* pool, Task* task, void* args) {
+    BtlEnmAi_Render(task->data);
     return 1;
 }
 
-s32 func_ov024_020f5734(TaskPool* pool, Task* task, void* args) {
-    BtlEnmAi_ReleaseMain((void*)task->data);
+static s32 BtlBoss16_UG_Destroy(TaskPool* pool, Task* task, void* args) {
+    BtlEnmAi_ReleaseMain(task->data);
     return 1;
 }
 
-s32 func_ov024_020f5748(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov024_020f68c8;
-    return stages.iter[arg3](pool, task, arg2);
+static s32 BtlBoss16_UG_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = BtlBoss16_UG_Init,
+        .update     = BtlBoss16_UG_Update,
+        .render     = BtlBoss16_UG_Render,
+        .cleanup    = BtlBoss16_UG_Destroy,
+    };
+
+    return stages.iter[stage](pool, task, args);
 }

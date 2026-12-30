@@ -48,7 +48,6 @@ s32 Boss01_Eff_Init(TaskPool* pool, Task* task, void* args) {
     return 1;
 }
 
-// Nonmatching: eff->unk_70 access differs
 s32 Boss01_Eff_Update(TaskPool* pool, Task* task, void* args) {
     Boss01_Eff* eff = task->data;
     if (BtlEnmMgr_IsSpecialActive() != 0) {
@@ -130,7 +129,7 @@ void Boss01_Eff_CreateTask(Boss01* boss) {
         args.unk_0.z = boss->unk_30 + ((RNG_Next(129) - 64) << 0xC);
         args.unk_C   = temp_r4;
         args.unk_E   = boss->unk_CA & 1;
-        EasyTask_CreateTask(BtlEnmMgr_GetActorPool((BattleNoiseActor*)boss), &Tsk_Boss01_Eff, 0, 0, 0, &args);
+        EasyTask_CreateTask(BtlEnmMgr_GetActorPool((BattleEnemyActor*)boss), &Tsk_Boss01_Eff, 0, 0, 0, &args);
         boss->unk_1A4 = 0;
         boss->unk_1A6 = (RNG_Next(11) + 10);
     }

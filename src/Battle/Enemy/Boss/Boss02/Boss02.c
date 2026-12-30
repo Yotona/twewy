@@ -140,6 +140,7 @@ typedef struct {
     void** unk8;
     s32    unkC;
 } Boss03_AnimState;
+
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -147,6 +148,7 @@ typedef struct {
     s16 unkC;
     s32 unk10;
 } Boss02SpawnArgs;
+
 typedef struct {
     void* unk0;
     s16   unk4;
@@ -154,6 +156,7 @@ typedef struct {
     s32   y;
     s32   z;
 } Boss02BadgeSpawnArgs1;
+
 typedef struct {
     s16 unk0;
     u16 unk2;
@@ -578,6 +581,7 @@ static s32 func_ov017_02126f30(s16 arg0, void* arg1) {
     return var_r2;
 }
 
+// Nonmatching
 static void func_ov017_02126f54(void* arg0) {
     s32   var_ip;
     void* var_lr;
@@ -683,6 +687,7 @@ static void func_ov017_0212713c(void) {
     data_ov017_02143988.unk0  = 0x14;
 }
 
+// Nonmatching
 static void func_ov017_02127194(void* arg0) {
     s32 sp8;
     s32 sp4;
@@ -1423,6 +1428,7 @@ static void func_ov017_02128754(void* arg0) {
     ((Boss03*)arg0)->unk298 = 1;
 }
 
+// Nonmatching
 static void func_ov017_02128760(void* arg0) {
     if (data_ov017_021439d4.unk0 != 0) {
         ((Boss03*)arg0)->unk54 = (s32)(((Boss03*)arg0)->unk54 | 0x10);
@@ -1434,6 +1440,8 @@ static void func_ov017_02128760(void* arg0) {
         func_ov017_02128340(arg0, func_ov017_02128568);
     }
 }
+
+// Nonmatching
 s32 func_ov017_021287b8(void* arg0, void* arg1, s32 arg2) {
     s32   temp_r0;
     s32   temp_r0_2;
@@ -2217,7 +2225,6 @@ static void func_ov017_02129ea4(void* arg0, void (*arg1)(void*)) {
 
 static s16 func_ov017_02129ec8(void* arg0) {
     do {
-
     } while (((Boss03*)arg0)->unk290 == RNG_Next(4));
     ((Boss03*)arg0)->unk298 = 1;
 }
@@ -2238,6 +2245,7 @@ static void func_ov017_02129ef8(void* arg0) {
     ((Boss03*)arg0)->unk1B4 = temp_r1_3;
 }
 
+// Nonmatching
 static void func_ov017_02129f84(void* arg0) {
     Boss02BadgeSpawnArgs1 args;
     s32                   temp_r0;
@@ -2884,6 +2892,7 @@ void func_ov017_0212b270(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((void (*)(s32, s32, s32))((s32*)&subroutine_arg0)[arg3])(arg0, arg1, arg2);
 }
 
+// Nonmatching
 static s32 func_ov017_0212b2b8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_ip;
     s32 temp_r3;
@@ -2917,6 +2926,7 @@ static s32 func_ov017_0212b2b8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     return var_r4;
 }
 
+// Nonmatching
 static u16 func_ov017_0212b340(void* arg0) {
     s32    temp_r4;
     s32    temp_r6;
@@ -3062,6 +3072,7 @@ s32 func_ov017_0212b6a4(void* arg0, void* arg1, void* arg2) {
     return 1;
 }
 
+// Nonmatching
 s32 func_ov017_0212b770(void* arg0, void* arg1) {
     s32   sp10;
     s32   spC;
@@ -3155,6 +3166,7 @@ s32 func_ov017_0212b770(void* arg0, void* arg1) {
     return 1;
 }
 
+// Nonmatching
 s32 func_ov017_0212b9d0(void* arg0, void* arg1) {
     s32   sp0;
     Vec   sp4[3];
@@ -3782,6 +3794,7 @@ s32 func_ov017_0212cb10(void* arg0, void* arg1) {
     return 1;
 }
 
+// Nonmatching
 s32 func_ov017_0212cb50(void* arg0, void* arg1) {
     s32   temp_r2;
     s32   temp_r4;
@@ -3884,6 +3897,7 @@ s32 func_ov017_0212cd2c(void* arg0, void* arg1) {
     return 1;
 }
 
+// Nonmatching
 s32 func_ov017_0212cd6c(void* arg0, void* arg1) {
     s32   temp_r2;
     s32   temp_r4;
@@ -4226,6 +4240,7 @@ void func_ov017_0212d6e8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((void (*)(s32, s32, s32))((s32*)&subroutine_arg0)[arg3])(arg0, arg1, arg2);
 }
 
+// Nonmatching
 static void func_ov017_0212d730(void) {
     s16   temp_r1;
     s32   temp_r1_3;
@@ -5125,6 +5140,7 @@ static void func_ov017_0212eff8(void* arg0) {
         var_r7 += 4;
     } while (var_r6 < 2);
 }
+
 static void func_ov017_0212f064(void* arg0) {
     if (BtlEnmAi_UpdateEntrance(arg0) != 0) {
         return;
@@ -5537,6 +5553,7 @@ static void func_ov017_0212fc70(void) {
     g_DisplaySettings.controls[0].layers                    = (s32)((g_DisplaySettings.controls[0].layers | 6) & ~8);
 }
 
+// Nonmatching
 static void func_ov017_0212fd18(void* arg0) {
     s32 temp_r1;
     s32 temp_r1_2;
@@ -5590,6 +5607,7 @@ static void func_ov017_0212fd18(void* arg0) {
     }
 }
 
+// Nonmatching
 static void func_ov017_0212fe1c(void* arg0) {
     s32 temp_ip;
     s32 temp_r1;
@@ -5667,6 +5685,7 @@ static void func_ov017_0212ffcc(s32 arg0, s32 arg1) {
     BtlSprite_Update(arg1);
 }
 
+// Nonmatching
 static void func_ov017_0212ffe4(s32 arg0, s32 arg1, s32 arg2) {
     s16  sp0[4][2];
     u16* var_r3;

@@ -46,7 +46,6 @@ static s32 BtlEff_Fall_RunTask(TaskPool* pool, Task* task, void* args, s32 stage
 
 static const TaskHandle Task_BtlEff_Fall = {"Task_BtlEff_Fall", BtlEff_Fall_RunTask, 0x78};
 
-// Nonmatching
 static s32 BtlEff_Fall_Init(TaskPool* pool, Task* task, void* args) {
     BtlEff_Fall_Args* spawn_args = args;
     BtlEff_Fall*      temp_r4    = task->data;

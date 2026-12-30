@@ -3,7 +3,9 @@
 
 #include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/BtlEnmAnim.h"
+#include "Engine/File/DatMgr.h"
 #include "Engine/Resources/BgResMgr.h"
+#include "Engine/Resources/PaletteMgr.h"
 #include "Engine/Resources/ScreenMapper.h"
 
 // Shared sub-screen field task used by Boss05 and Boss06.

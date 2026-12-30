@@ -1,98 +1,106 @@
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlSe.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/Boss/Boss00.h"
+#include "Battle/Enemy/BtlEnmAi.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Engine/EasyTask.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
+#include <nitro/mi/cpumem.h>
 
-const BattleSpriteAnim data_ov018_020ff1a4[1] = {
+typedef struct TaskBoss00_Glide {
+    /* 0x00 */ BattleSprite      sprite;
+    /* 0x60 */ BattleEnemyActor* owner;
+    /* 0x64 */ BattleAttackArgs  attackArgs;
+    /* 0x6C */ u8                unk_6C[4];
+    /* 0x70 */ s32               unk_70;
+    /* 0x74 */ s32               unk_74;
+    /* 0x78 */ s32               unk_78;
+    /* 0x7C */ s32               unk_7C;
+    /* 0x80 */ u8                unk_80[12];
+    /* 0x8C */ s32               unk_8C;
+    /* 0x90 */ s32               unk_90;
+} TaskBoss00_Glide; // Size: 0x94
+
+static s32 TaskBoss00_Glide_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
+
+static const BattleSpriteAnim data_ov018_020ff1a4[1] = {
     {1, 3, 2, 0},
 };
 
-const TaskHandle data_ov018_020ff1ac = {data_ov018_020ff554, func_ov018_020fc330, 0x94};
+static const TaskHandle Tsk_TaskBoss00_Glide = {"TaskBoss00_Glide", TaskBoss00_Glide_RunTask, sizeof(TaskBoss00_Glide)};
 
-const Boss00GlideTaskStages data_ov018_020ff1b8 = {
-    {
-     func_ov018_020fc11c, func_ov018_020fc1c0,
-     func_ov018_020fc2ac, func_ov018_020fc31c,
-     },
-    {0x6000},
-};
+static s32 TaskBoss00_Glide_Init(TaskPool* pool, Task* task, void* args) {
+    TaskBoss00_Glide* boss = task->data;
 
-char data_ov018_020ff554[20] = "TaskBoss00_Glide";
-
-s32 func_ov018_020fc11c(TaskPool* pool, Task* task, void* args) {
-    Boss00Glide*      boss;
-    BattleEnemyActor* temp_r5;
-
-    boss = task->data;
-    MI_CpuSet((void*)boss, 0U, 0x94U);
-    boss->unk_60                      = *(BattleEnemyActor**)args;
-    temp_r5                           = *(BattleEnemyActor**)args;
-    *(BattleAttackArgs*)&boss->unk_64 = temp_r5->actor.baseArgs;
-    BtlEnmMgr_LoadSprite(0, (void*)boss, &data_ov018_020fee00, (const u8*)data_ov018_020ff1a4, 0U, 4U, 0U, 2, 2U, 4);
-    BtlSprite_SetFlip((void*)&boss->sprite, boss->unk_60->sprite.flags & 1);
+    MI_CpuSet(boss, 0, sizeof(*boss));
+    boss->owner      = *(BattleEnemyActor**)args;
+    boss->attackArgs = (*(BattleEnemyActor**)args)->actor.baseArgs;
+    BtlEnmMgr_LoadSprite(0, &boss->sprite, &Boss00Lrg_Idens[2], data_ov018_020ff1a4, 0, 4, 0, 2, 2, 4);
+    BtlSprite_SetFlip(&boss->sprite, boss->owner->sprite.flags & 1);
     return 1;
 }
 
-s32 func_ov018_020fc1c0(TaskPool* pool, Task* task, void* args) {
-    s32          temp_r0;
-    s32          temp_r1;
-    Boss00Glide* boss;
+static s32 TaskBoss00_Glide_Update(TaskPool* pool, Task* task, void* args) {
+    TaskBoss00_Glide* boss = task->data;
 
-    boss = task->data;
-    if (BtlEnmMgr_IsSpecialActive() != 0) {
+    if (BtlEnmMgr_IsSpecialActive()) {
         return 1;
     }
     if (boss->unk_8C == 0) {
-        boss->unk_90 = 0x28;
+        boss->unk_90 = 40;
     }
-    boss->unk_74 = (s32)boss->unk_60->actor.position.x;
-    boss->unk_78 = (s32)boss->unk_60->actor.position.y;
-    boss->unk_7C = (s32)boss->unk_60->actor.position.z;
+    boss->unk_74 = boss->owner->actor.position.x;
+    boss->unk_78 = boss->owner->actor.position.y;
+    boss->unk_7C = boss->owner->actor.position.z;
     if (boss->unk_70 == 0) {
-        temp_r0 = BtlEnmAi_AttackAtWithArgs(0xE0U, (void*)&boss->unk_64, boss->unk_74, boss->unk_78, boss->unk_7C - 0x10000);
-        boss->unk_70 = temp_r0;
-        if (temp_r0 == 1) {
-            BtlSe_PlayAtMainX(0x1B7, boss->unk_74);
+        boss->unk_70 = BtlEnmAi_AttackAtWithArgs(224, &boss->attackArgs, boss->unk_74, boss->unk_78, boss->unk_7C - 0x10000);
+        if (boss->unk_70 == 1) {
+            BtlSe_PlayAtMainX(SEIDX_SE_LBAT_HIT, boss->unk_74);
         }
     }
-    BtlSprite_Update((void*)&boss->sprite);
-    temp_r1 = boss->unk_8C;
-    if ((temp_r1 > (s32)(boss->unk_90)) || ((data_ov018_020ff646 & 0x13) == 3)) {
+    BtlSprite_Update(&boss->sprite);
+    if ((boss->unk_8C > boss->unk_90) || ((data_ov018_020ff646 & 0x13) == 3)) {
         return 0;
     }
-    boss->unk_8C = (s32)(temp_r1 + 1);
+    boss->unk_8C++;
     return 1;
 }
 
-s32 func_ov018_020fc2ac(TaskPool* pool, Task* task, void* args) {
-    s32          temp_r4;
-    s32          temp_r4_2;
-    s32          temp_r5;
-    Boss00Glide* boss;
+static s32 TaskBoss00_Glide_Render(TaskPool* pool, Task* task, void* args) {
+    TaskBoss00_Glide* boss = task->data;
 
-    boss = task->data;
-    if (BtlEnmMgr_IsSpecialActive() != 0) {
+    if (BtlEnmMgr_IsSpecialActive()) {
         return 1;
     }
-    temp_r4   = BtlStage_ToScreenX(0, boss->unk_74);
-    temp_r5   = BtlStage_ToScreenY(0, boss->unk_78, boss->unk_7C);
-    temp_r4_2 = 0x7FFFFFFF - boss->unk_78;
-    BtlSprite_SetPosition((void*)&boss->sprite, temp_r4, temp_r5);
-    BtlSprite_SetSortKey((void*)&boss->sprite, temp_r4_2);
-    BtlSprite_Render((void*)&boss->sprite);
+    s32 screenX = BtlStage_ToScreenX(0, boss->unk_74);
+    s32 screenY = BtlStage_ToScreenY(0, boss->unk_78, boss->unk_7C);
+    s32 sortKey = 0x7FFFFFFF - boss->unk_78;
+    BtlSprite_SetPosition(&boss->sprite, screenX, screenY);
+    BtlSprite_SetSortKey(&boss->sprite, sortKey);
+    BtlSprite_Render(&boss->sprite);
     return 1;
 }
 
-s32 func_ov018_020fc31c(TaskPool* pool, Task* task, void* args) {
-    BtlSprite_Release((void*)((BattleSprite*)task->data));
+static s32 TaskBoss00_Glide_Destroy(TaskPool* pool, Task* task, void* args) {
+    BtlSprite_Release(task->data);
     return 1;
 }
 
-s32 func_ov018_020fc330(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov018_020ff1b8.stages;
-    return stages.iter[arg3](pool, task, arg2);
+static s32 TaskBoss00_Glide_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = TaskBoss00_Glide_Init,
+        .update     = TaskBoss00_Glide_Update,
+        .render     = TaskBoss00_Glide_Render,
+        .cleanup    = TaskBoss00_Glide_Destroy,
+    };
+
+    return stages.iter[stage](pool, task, args);
 }
 
-void func_ov018_020fc378(Boss00Lrg* boss) {
-    BattleEnemyActor* params;
+void TaskBoss00_Glide_CreateTask(Boss00Lrg* boss) {
+    BattleEnemyActor* params = &boss->base;
 
-    params = (BattleEnemyActor*)boss;
-    EasyTask_CreateTask((void*)(BtlEnmMgr_GetActorPool((void*)boss)), &data_ov018_020ff1ac, NULL, 0, NULL, (void*)&params);
+    EasyTask_CreateTask(BtlEnmMgr_GetActorPool(&boss->base), &Tsk_TaskBoss00_Glide, NULL, 0, NULL, &params);
 }

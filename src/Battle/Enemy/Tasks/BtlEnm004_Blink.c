@@ -154,6 +154,6 @@ void func_ov003_020cb0b4(BattleNoiseActor* owner, Vec* dir, s32 reverse) {
     args.reverse = reverse;
     for (i = 0; i < 5; i++) {
         args.count = i + 2;
-        EasyTask_CreateTask(BtlEnmMgr_GetActorPool(owner), &Task_BtlEnm004_Blink, NULL, 0, NULL, &args);
+        EasyTask_CreateTask(BtlEnmMgr_GetActorPool(&owner->base), &Task_BtlEnm004_Blink, NULL, 0, NULL, &args);
     }
 }

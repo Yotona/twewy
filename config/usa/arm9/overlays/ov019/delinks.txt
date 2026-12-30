@@ -5,8 +5,86 @@
     .data       start:0x020fa7a0 end:0x020faa40 kind:data align:32
     .bss        start:0x020faa40 end:0x020faa80 kind:bss align:32
 
-src/Battle/Enemy/Boss/Overlay019.c:
-    .text       start:0x020f1080 end:0x020fa138
-    .rodata     start:0x020fa138 end:0x020fa79c
-    .data       start:0x020fa7a0 end:0x020faa40
-    .bss        start:0x020faa40 end:0x020faa80
+src/Battle/Enemy/Boss/Boss04/BtlBoss04.c:
+    complete
+    .rodata     start:0x020fa138 end:0x020fa2a8
+    .data       start:0x020fa7a0 end:0x020fa8e4
+    .bss        start:0x020faa40 end:0x020faa50
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_EffPunch.c:
+    complete
+    .text       start:0x020f1080 end:0x020f12c8
+    .rodata     start:0x020fa2a8 end:0x020fa2cc
+    .data       start:0x020fa8e4 end:0x020fa8fc
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_EffLightBallLrg.c:
+    .text       start:0x020f12c8 end:0x020f1658
+    .rodata     start:0x020fa2cc end:0x020fa308
+    .data       start:0x020fa8fc end:0x020fa91c
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_EffLightBallSml_RG.c:
+    complete
+    .text       start:0x020f1658 end:0x020f1a00
+    .rodata     start:0x020fa308 end:0x020fa364
+    .data       start:0x020fa91c end:0x020fa940
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_EffLightBallSml_UG.c:
+    complete
+    .text       start:0x020f1a00 end:0x020f1db8
+    .rodata     start:0x020fa364 end:0x020fa3c0
+    .data       start:0x020fa940 end:0x020fa964
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_EffLightning.c:
+    complete
+    .text       start:0x020f1db8 end:0x020f1fe8
+    .rodata     start:0x020fa3c0 end:0x020fa3e8
+    .data       start:0x020fa964 end:0x020fa980
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_EffAbsorb.c:
+    complete
+    .text       start:0x020f1fe8 end:0x020f2284
+    .rodata     start:0x020fa3e8 end:0x020fa414
+    .data       start:0x020fa980 end:0x020fa998
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_EffParticle.c:
+    complete
+    .text       start:0x020f2284 end:0x020f27c0
+    .rodata     start:0x020fa414 end:0x020fa450
+    .data       start:0x020fa998 end:0x020fa9b4
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_Lightning.c:
+    complete
+    .text       start:0x020f27c0 end:0x020f29e4
+    .rodata     start:0x020fa450 end:0x020fa470
+    .data       start:0x020fa9b4 end:0x020fa9cc
+    .bss        start:0x020faa50 end:0x020faa54
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_Rain.c:
+    .text       start:0x020f29e4 end:0x020f31c4
+    .rodata     start:0x020fa470 end:0x020fa4a4
+    .data       start:0x020fa9cc end:0x020fa9e0
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_RG.c:
+    .text       start:0x020f31c4 end:0x020f5a04
+    .rodata     start:0x020fa4a4 end:0x020fa5bc
+    .data       start:0x020fa9e0 end:0x020fa9f4
+    .bss        start:0x020faa54 end:0x020faa58
+
+src/Battle/Enemy/Boss/Boss04/BtlBoss04_UG.c:
+    .text       start:0x020f5a04 end:0x020f9284
+    .rodata     start:0x020fa5bc end:0x020fa764
+    .data       start:0x020fa9f4 end:0x020faa0c
+    .bss        start:0x020faa58 end:0x020faa5c
+
+src/Battle/Enemy/Boss/Boss04/BtlFldBoss04_RG.c:
+    complete
+    .text       start:0x020f9284 end:0x020f98fc
+    .rodata     start:0x020fa764 end:0x020fa780
+    .data       start:0x020faa0c end:0x020faa20
+    .bss        start:0x020faa5c end:0x020faa60
+
+src/Battle/Enemy/Boss/Boss04/BtlFldBoss04_UG.c:
+    .text       start:0x020f98fc end:0x020fa138
+    .rodata     start:0x020fa780 end:0x020fa79c
+    .data       start:0x020faa20 end:0x020faa40
+    .bss        start:0x020faa60 end:0x020faa80

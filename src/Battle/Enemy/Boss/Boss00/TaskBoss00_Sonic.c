@@ -1,15 +1,42 @@
+#include "Battle/BattleRegion.h"
+#include "Battle/Core/BtlActor.h"
+#include "Battle/Core/BtlMgr.h"
+#include "Battle/Core/BtlSe.h"
+#include "Battle/Core/BtlSprite.h"
+#include "Battle/Core/BtlStage.h"
 #include "Battle/Enemy/Boss/Boss00.h"
+#include "Battle/Enemy/BtlEnmAi.h"
+#include "Battle/Enemy/BtlEnmMgr.h"
+#include "Engine/EasyTask.h"
+#include "Engine/Math/Random.h"
+#include "Engine/Resources/TexVram.h"
+#include "Engine/Sound/SndMgrSeIdx.h"
+#include "FixedPoint.h"
+#include "SpriteMgr.h"
+#include <nitro/mi/cpumem.h>
 
-const TaskHandle data_ov018_020ff158 = {data_ov018_020ff540, func_ov018_020fc09c, 0xA4};
+typedef struct TaskBoss00_Sonic {
+    /* 0x00 */ BattleSprite      sprite;
+    /* 0x60 */ BattleEnemyActor* owner;
+    /* 0x64 */ BattleAttackArgs  attackArgs;
+    /* 0x6C */ Boss00AttackSpawn spawn;
+    /* 0x7C */ u8                unk_7C[4];
+    /* 0x80 */ s32               unk_80;
+    /* 0x84 */ s32               unk_84;
+    /* 0x88 */ s32               unk_88;
+    /* 0x8C */ s32               unk_8C;
+    /* 0x90 */ s32               unk_90;
+    /* 0x94 */ s32               unk_94;
+    /* 0x98 */ s32               unk_98;
+    /* 0x9C */ s32               unk_9C;
+    /* 0xA0 */ s32               unk_A0;
+} TaskBoss00_Sonic; // Size: 0xA4
 
-const TaskStages data_ov018_020ff164 = {
-    func_ov018_020fb774,
-    func_ov018_020fb844,
-    func_ov018_020fc028,
-    func_ov018_020fc088,
-};
+static s32 TaskBoss00_Sonic_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 
-const BattleSpriteAnim data_ov018_020ff174[6] = {
+static const TaskHandle Tsk_TaskBoss00_Sonic = {"TaskBoss00_Sonic", TaskBoss00_Sonic_RunTask, sizeof(TaskBoss00_Sonic)};
+
+static const BattleSpriteAnim data_ov018_020ff174[6] = {
     {1, 3, 2, 0},
     {1, 3, 2, 1},
     {1, 3, 2, 2},
@@ -18,209 +45,158 @@ const BattleSpriteAnim data_ov018_020ff174[6] = {
     {1, 3, 2, 5},
 };
 
-char data_ov018_020ff540[20] = "TaskBoss00_Sonic";
+static s32 TaskBoss00_Sonic_Init(TaskPool* pool, Task* task, void* args) {
+    Boss00AttackArgs* taskArgs = args;
+    TaskBoss00_Sonic* boss     = task->data;
 
-s32 func_ov018_020fb774(TaskPool* pool, Task* task, void* args) {
-    BattleActor* temp_r2;
-    Boss00Sonic* boss;
-
-    boss = task->data;
-    MI_CpuSet((void*)boss, 0U, 0xA4U);
-    boss->unk_60                      = (BattleEnemyActor*)((Boss00AttackArgs*)args)->owner;
-    temp_r2                           = ((Boss00AttackArgs*)args)->owner;
-    *(BattleAttackArgs*)&boss->unk_64 = temp_r2->baseArgs;
-    boss->spawn                       = *((Boss00AttackArgs*)args)->spawn;
-    boss->unk_84                      = (s32)(boss->spawn.position.x);
-    boss->unk_88                      = (s32)(boss->spawn.position.y);
-    boss->unk_8C                      = (s32)(boss->spawn.position.z);
-    BtlEnmMgr_LoadSprite(0, (void*)boss, &data_ov018_020fee00, (const u8*)data_ov018_020ff174, 0U, 4U, 0x50U, 1, 2U, 3);
-    BtlSprite_SetFlip((void*)&boss->sprite, (s32)(boss->spawn.direction));
+    MI_CpuSet(boss, 0, sizeof(*boss));
+    boss->owner      = (BattleEnemyActor*)taskArgs->owner;
+    boss->attackArgs = (taskArgs->owner)->baseArgs;
+    boss->spawn      = *taskArgs->spawn;
+    boss->unk_84     = boss->spawn.position.x;
+    boss->unk_88     = boss->spawn.position.y;
+    boss->unk_8C     = boss->spawn.position.z;
+    BtlEnmMgr_LoadSprite(0, &boss->sprite, &Boss00Lrg_Idens[2], data_ov018_020ff174, 0, 4, 80, 1, 2, 3);
+    BtlSprite_SetFlip(&boss->sprite, boss->spawn.direction);
     return 1;
 }
 
-s32 func_ov018_020fb844(TaskPool* pool, Task* task, void* args) {
-    f32          var_r0;
-    f32          var_r0_2;
-    f32          var_r0_3;
-    f32          var_r0_4;
-    f32          var_r0_5;
-    f32          var_r0_6;
-    s32          var_r0_7;
-    s32          temp_r0_2;
-    s32          temp_r0_5;
-    s32          temp_r1;
-    s32          temp_r1_2;
-    s32          temp_r1_3;
-    s32          temp_r1_4;
-    s32          var_r1;
-    s32          var_r2;
-    s32          var_r3;
-    Boss00Sonic* boss;
-    BattleActor* mainActor;
+static s32 TaskBoss00_Sonic_Update(TaskPool* pool, Task* task, void* args) {
+    TaskBoss00_Sonic* boss      = task->data;
+    BattleActor*      mainActor = gBattle->player;
 
-    boss      = task->data;
-    mainActor = gBattle->player;
-    if (BtlEnmMgr_IsSpecialActive() != 0) {
+    if (BtlEnmMgr_IsSpecialActive()) {
         return 0;
     }
     if (boss->unk_9C == 0) {
-        BtlSe_PlayAtMainX(0x1B6, boss->unk_84);
-        switch ((s32)boss->spawn.unk_0E) {
+        BtlSe_PlayAtMainX(SEIDX_SE_LBAT_BEAM, boss->unk_84);
+        switch (boss->spawn.unk_0E) {
             case 0:
-                temp_r1 = boss->unk_84;
-                if (boss->spawn.direction != 0) {
-                    boss->unk_84 = (s32)(temp_r1 + 0xC000);
-                    if (RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) != 0) {
-                        var_r0 = 0.5f + (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC);
-                    } else {
-                        var_r0 = (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC) - 0.5f;
-                    }
-                    boss->unk_90 = (s32)((gBattle->stages[0].width / 5) + (s32)var_r0);
+                if (boss->spawn.direction) {
+                    boss->unk_84 += 0xC000;
+                    boss->unk_90 = (gBattle->stages[0].width / 5) + (s32)I2F_RND(RNG_Next(F2I(gBattle->stages[0].width / 5)));
                 } else {
-                    boss->unk_84 = (s32)(temp_r1 - 0xC000);
-                    if (RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) != 0) {
-                        var_r0_2 = 0.5f + (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC);
-                    } else {
-                        var_r0_2 = (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC) - 0.5f;
-                    }
+                    boss->unk_84 -= 0xC000;
+                    f32 roll = I2F_RND(RNG_Next(F2I(gBattle->stages[0].width / 5)));
                     {
                         s32 off      = (gBattle->stages[0].width / 5) * 3;
-                        boss->unk_90 = off + (s32)var_r0_2;
+                        boss->unk_90 = off + (s32)roll;
                     }
                 }
-                boss->unk_8C = (s32)(boss->unk_8C - 0x20000);
+                boss->unk_8C -= 0x20000;
                 break;
             case 1:
-                temp_r1_2 = boss->unk_84;
-                if (boss->spawn.direction != 0) {
-                    boss->unk_84 = (s32)(temp_r1_2 + 0x10000);
-                    if (RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) != 0) {
-                        var_r0_3 = 0.5f + (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC);
-                    } else {
-                        var_r0_3 = (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC) - 0.5f;
-                    }
-                    boss->unk_90 = (s32)((s32)var_r0_3 + (((gBattle->stages[0].width / 5)) * 2));
+                if (boss->spawn.direction) {
+                    boss->unk_84 += 0x10000;
+                    boss->unk_90 =
+                        (s32)I2F_RND(RNG_Next(F2I(gBattle->stages[0].width / 5))) + ((gBattle->stages[0].width / 5) * 2);
                 } else {
-                    boss->unk_84 = (s32)(temp_r1_2 - 0x10000);
-                    if (RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) != 0) {
-                        var_r0_4 = 0.5f + (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC);
-                    } else {
-                        var_r0_4 = (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC) - 0.5f;
-                    }
-                    boss->unk_90 = (s32)((s32)var_r0_4 + (((gBattle->stages[0].width / 5)) * 2));
+                    boss->unk_84 -= 0x10000;
+                    boss->unk_90 =
+                        (s32)I2F_RND(RNG_Next(F2I(gBattle->stages[0].width / 5))) + ((gBattle->stages[0].width / 5) * 2);
                 }
-                boss->unk_8C = (s32)(boss->unk_8C - 0x24000);
+                boss->unk_8C -= 0x24000;
                 break;
             case 2:
-                temp_r1_3 = boss->unk_84;
-                if (boss->spawn.direction != 0) {
-                    boss->unk_84 = (s32)(temp_r1_3 + 0x14000);
-                    if (RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) != 0) {
-                        var_r0_5 = 0.5f + (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC);
-                    } else {
-                        var_r0_5 = (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC) - 0.5f;
-                    }
-                    boss->unk_90 = (s32)((s32)var_r0_5 + (((gBattle->stages[0].width / 5)) * 4));
+                if (boss->spawn.direction) {
+                    boss->unk_84 += 0x14000;
+                    boss->unk_90 =
+                        (s32)I2F_RND(RNG_Next(F2I(gBattle->stages[0].width / 5))) + ((gBattle->stages[0].width / 5) * 4);
                 } else {
-                    boss->unk_84 = (s32)(temp_r1_3 - 0x14000);
-                    if (RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) != 0) {
-                        var_r0_6 = 0.5f + (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC);
-                    } else {
-                        var_r0_6 = (f32)(RNG_Next((u32)((s32)((gBattle->stages[0].width / 5)) >> 0xC)) << 0xC) - 0.5f;
-                    }
-                    boss->unk_90 = (s32)var_r0_6;
+                    boss->unk_84 -= 0x14000;
+                    boss->unk_90 = I2F_RND(RNG_Next(F2I(gBattle->stages[0].width / 5)));
                 }
-                boss->unk_8C = (s32)(boss->unk_8C - 0x28000);
+                boss->unk_8C -= 0x28000;
                 break;
         }
-        boss->unk_94 = (s32)(mainActor->position.y);
-        boss->unk_98 = -0x28000;
-        var_r2       = boss->unk_94 - boss->unk_88;
-        if (var_r2 < 0) {
-            var_r2 = 0 - var_r2;
+        boss->unk_94  = mainActor->position.y;
+        boss->unk_98  = -0x28000;
+        s32 distanceY = boss->unk_94 - boss->unk_88;
+        if (distanceY < 0) {
+            distanceY = -distanceY;
         }
-        var_r3 = boss->unk_90 - boss->unk_84;
-        if (var_r3 < 0) {
-            var_r3 = 0 - var_r3;
+        s32 distanceX = boss->unk_90 - boss->unk_84;
+        if (distanceX < 0) {
+            distanceX = -distanceX;
         }
-        var_r1 = boss->unk_98 - boss->unk_8C;
-        if (var_r1 < 0) {
-            var_r1 = 0 - var_r1;
+        s32 distanceZ = boss->unk_98 - boss->unk_8C;
+        if (distanceZ < 0) {
+            distanceZ = -distanceZ;
         }
-        temp_r0_2    = var_r3 + var_r2;
-        boss->unk_A0 = (s32)(s16)(((var_r1 + temp_r0_2) >> 0xC) / 0x18 * 0x18);
-        if (boss->spawn.unk_0E != 0) {
-            if ((s32)(boss->unk_94) < (s32)((gBattle->stages[0].height / 2))) {
-                BtlSprite_SetAnimFromTable((void*)((BattleSprite*)boss), 4U, 1);
+        boss->unk_A0 = (s16)(F2I(distanceZ + (distanceX + distanceY)) / 24 * 24);
+        if (boss->spawn.unk_0E) {
+            if (boss->unk_94 < (gBattle->stages[0].height / 2)) {
+                BtlSprite_SetAnimFromTable(&boss->sprite, 4, 1);
             } else {
-                BtlSprite_SetAnimFromTable((void*)((BattleSprite*)boss), 2U, 1);
+                BtlSprite_SetAnimFromTable(&boss->sprite, 2, 1);
             }
         } else {
-            BtlSprite_SetAnimFromTable((void*)((BattleSprite*)boss), 0U, 1);
+            BtlSprite_SetAnimFromTable(&boss->sprite, 0, 1);
         }
     }
-    if (SpriteMgr_IsAnimationFinished((void*)((Sprite*)boss)) != 0) {
-        if (boss->spawn.unk_0E != 0) {
-            if ((s32)(boss->unk_94) < (s32)((gBattle->stages[0].height / 2))) {
-                BtlSprite_SetAnimFromTable((void*)((BattleSprite*)boss), 5U, 0);
+    if (SpriteMgr_IsAnimationFinished(&boss->sprite.sprite)) {
+        if (boss->spawn.unk_0E) {
+            if (boss->unk_94 < (gBattle->stages[0].height / 2)) {
+                BtlSprite_SetAnimFromTable(&boss->sprite, 5, 0);
             } else {
-                BtlSprite_SetAnimFromTable((void*)((BattleSprite*)boss), 3U, 0);
+                BtlSprite_SetAnimFromTable(&boss->sprite, 3, 0);
             }
         } else {
-            BtlSprite_SetAnimFromTable((void*)((BattleSprite*)boss), 1U, 0);
+            BtlSprite_SetAnimFromTable(&boss->sprite, 1, 0);
         }
     }
-    func_02026590((void*)&boss->unk_84, boss->unk_90, (u16)(boss->unk_A0 - boss->unk_9C));
-    func_02026590((void*)&boss->unk_88, boss->unk_94, (u16)(boss->unk_A0 - boss->unk_9C));
-    func_02026590((void*)&boss->unk_8C, boss->unk_98, (u16)(boss->unk_A0 - boss->unk_9C));
+    func_02026590(&boss->unk_84, boss->unk_90, (u16)(boss->unk_A0 - boss->unk_9C));
+    func_02026590(&boss->unk_88, boss->unk_94, (u16)(boss->unk_A0 - boss->unk_9C));
+    func_02026590(&boss->unk_8C, boss->unk_98, (u16)(boss->unk_A0 - boss->unk_9C));
     if (boss->unk_80 == 0) {
-        var_r0_7     = (boss->spawn.direction == 0) ? ((0 - boss->spawn.unk_0E) << 3) : (boss->spawn.unk_0E << 3);
-        temp_r0_5    = BtlEnmAi_AttackAtWithArgs(0xDFU, (void*)&boss->unk_64, boss->unk_84 + var_r0_7, boss->unk_88,
-                                                 boss->unk_8C + 0x28000);
-        boss->unk_80 = temp_r0_5;
-        if (temp_r0_5 == 1) {
-            BtlSe_PlayAtMainX(0x1B7, boss->unk_84);
+        boss->unk_80 = BtlEnmAi_AttackAtWithArgs(
+            223, &boss->attackArgs,
+            boss->unk_84 + ((boss->spawn.direction == 0) ? ((0 - boss->spawn.unk_0E) << 3) : (boss->spawn.unk_0E << 3)),
+            boss->unk_88, boss->unk_8C + 0x28000);
+        if (boss->unk_80 == 1) {
+            BtlSe_PlayAtMainX(SEIDX_SE_LBAT_HIT, boss->unk_84);
         }
     }
-    BtlSprite_Update((void*)((BattleSprite*)boss));
-    temp_r1_4 = boss->unk_9C;
-    if (temp_r1_4 > (s32)(boss->unk_A0)) {
+    BtlSprite_Update(&boss->sprite);
+    if (boss->unk_9C > boss->unk_A0) {
         return 0;
     }
-    boss->unk_9C = (s32)(temp_r1_4 + 1);
+    boss->unk_9C++;
     return 1;
 }
 
-s32 func_ov018_020fc028(TaskPool* pool, Task* task, void* args) {
-    s32          temp_r4;
-    s32          temp_r4_2;
-    s32          temp_r5;
-    Boss00Sonic* boss;
+static s32 TaskBoss00_Sonic_Render(TaskPool* pool, Task* task, void* args) {
+    TaskBoss00_Sonic* boss    = task->data;
+    s32               screenX = BtlStage_ToScreenX(0, boss->unk_84);
+    s32               screenY = BtlStage_ToScreenY(0, boss->unk_88, boss->unk_8C);
+    s32               sortKey = 0x7FFFFFFF - boss->unk_88;
 
-    boss      = task->data;
-    temp_r4   = BtlStage_ToScreenX(0, boss->unk_84);
-    temp_r5   = BtlStage_ToScreenY(0, boss->unk_88, boss->unk_8C);
-    temp_r4_2 = 0x7FFFFFFF - boss->unk_88;
-    BtlSprite_SetPosition((void*)&boss->sprite, temp_r4, temp_r5);
-    BtlSprite_SetSortKey((void*)&boss->sprite, temp_r4_2);
-    BtlSprite_Render((void*)&boss->sprite);
+    BtlSprite_SetPosition(&boss->sprite, screenX, screenY);
+    BtlSprite_SetSortKey(&boss->sprite, sortKey);
+    BtlSprite_Render(&boss->sprite);
     return 1;
 }
 
-s32 func_ov018_020fc088(TaskPool* pool, Task* task, void* args) {
-    BtlSprite_Release((void*)((BattleSprite*)task->data));
+static s32 TaskBoss00_Sonic_Destroy(TaskPool* pool, Task* task, void* args) {
+    BtlSprite_Release(task->data);
     return 1;
 }
 
-s32 func_ov018_020fc09c(TaskPool* pool, Task* task, void* arg2, s32 arg3) {
-    TaskStages stages = data_ov018_020ff164;
-    return stages.iter[arg3](pool, task, arg2);
+static s32 TaskBoss00_Sonic_RunTask(TaskPool* pool, Task* task, void* args, s32 stage) {
+    TaskStages stages = {
+        .initialize = TaskBoss00_Sonic_Init,
+        .update     = TaskBoss00_Sonic_Update,
+        .render     = TaskBoss00_Sonic_Render,
+        .cleanup    = TaskBoss00_Sonic_Destroy,
+    };
+
+    return stages.iter[stage](pool, task, args);
 }
 
-void func_ov018_020fc0e4(Boss00Lrg* boss, Boss00AttackSpawn* spawn) {
+void TaskBoss00_Sonic_CreateTask(Boss00Lrg* boss, Boss00AttackSpawn* spawn) {
     Boss00AttackArgs args;
 
-    args.owner = &boss->actor;
+    args.owner = &boss->base.actor;
     args.spawn = spawn;
-    EasyTask_CreateTask(BtlEnmMgr_GetActorPool((void*)boss), &data_ov018_020ff158, NULL, 0, NULL, &args);
+    EasyTask_CreateTask(BtlEnmMgr_GetActorPool(&boss->base), &Tsk_TaskBoss00_Sonic, NULL, 0, NULL, &args);
 }

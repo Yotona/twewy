@@ -54,6 +54,7 @@ static s32 Boss01_RG_IsInBounds(Boss01_RG* rg) {
 
     return var_r3;
 }
+
 static void func_ov016_02125bb8(Boss01_RG* rg) {
     rg->unk_1D4 = (rg->base.actor.isFlipped != 0) ? 0x4000 : -0x4000;
 }
@@ -112,6 +113,7 @@ static void func_ov016_02125c20(Boss01_RG* rg, s32 arg1) {
     }
 }
 
+// Nonmatching
 static void Boss01_MoveState_FlyAcross(Boss01_RG* rg) {
     BattleActor* temp_r4;
     Boss01*      temp_r5;
