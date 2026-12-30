@@ -9,76 +9,86 @@ src/Battle/Enemy/Boss/Boss00/BtlFldBoss00_RG.c:
     .text       start:0x020f1520 end:0x020f2378
     .rodata     start:0x020feeec end:0x020ff010
     .data       start:0x020ff860 end:0x020ff898
-    .bss        start:0x020ffae0 end:0x020ffaec
+    .bss        start:0x020ffae0 end:0x020ffae8
 
 src/Battle/Enemy/Boss/Boss00/BtlFldBoss00_UG.c:
     .text       start:0x020f2378 end:0x020f3180
     .rodata     start:0x020ff010 end:0x020ff0f4
     .data       start:0x020ff898 end:0x020ff8cc
-    .bss        start:0x020ffaec end:0x020ffaf8
 
 src/Battle/Enemy/Boss/Boss00/Boss00Sml_RG.c:
+    complete
     .text       start:0x020f3180 end:0x020f53f8
     .rodata     start:0x020ff0f4 end:0x020ff214
     .data       start:0x020ff8cc end:0x020ff938
 
 src/Battle/Enemy/Boss/Boss00/TaskBoss00_Supple.c:
+    complete
     .text       start:0x020f53f8 end:0x020f5b80
-    .rodata     start:0x020ff214 end:0x020ff244
+    .rodata     start:0x020ff214 end:0x020ff230
     .data       start:0x020ff938 end:0x020ff94c
 
 src/Battle/Enemy/Boss/Boss00/Boss00Lrg.c:
     .text       start:0x020f5b80 end:0x020fb58c
-    .rodata     start:0x020ff244 end:0x020ff5a4
+    .rodata     start:0x020ff230 end:0x020ff5a4
     .data       start:0x020ff94c end:0x020ff9b8
+    .bss        start:0x020ffae8 end:0x020ffaf8
 
 src/Battle/Enemy/Boss/Boss00/TaskBoss00_Darkness.c:
+    complete
     .text       start:0x020fb58c end:0x020fbc08
     .rodata     start:0x020ff5a4 end:0x020ff5ec
     .data       start:0x020ff9b8 end:0x020ff9e0
 
 src/Battle/Enemy/Boss/Boss00/TaskBoss00_Sonic.c:
+    complete
     .text       start:0x020fbc08 end:0x020fc5b0
     .rodata     start:0x020ff5ec end:0x020ff638
     .data       start:0x020ff9e0 end:0x020ff9f4
 
 src/Battle/Enemy/Boss/Boss00/TaskBoss00_Glide.c:
+    complete
     .text       start:0x020fc5b0 end:0x020fc840
-    .rodata     start:0x020ff638 end:0x020ff660
+    .rodata     start:0x020ff638 end:0x020ff65c
     .data       start:0x020ff9f4 end:0x020ffa08
 
 src/Battle/Enemy/Boss/Boss00/TaskBoss00_Cross.c:
+    complete
     .text       start:0x020fc840 end:0x020fd0f0
-    .rodata     start:0x020ff660 end:0x020ff68c
+    .rodata     start:0x020ff65c end:0x020ff68c
     .data       start:0x020ffa08 end:0x020ffa1c
 
 src/Battle/Enemy/Boss/Boss00/Boss00f_RG.c:
+    complete
     .text       start:0x020fd0f0 end:0x020fd708
     .rodata     start:0x020ff68c end:0x020ff6e4
     .data       start:0x020ffa1c end:0x020ffa2c
 
-src/Battle/Enemy/Boss/Boss00/TaskBoss00_BlinkUG.c:
+src/Battle/Enemy/Boss/Boss00/TaskBoss00_Blink.c:
     .text       start:0x020fd708 end:0x020fde34
     .rodata     start:0x020ff6e4 end:0x020ff72c
     .data       start:0x020ffa2c end:0x020ffa54
 
 src/Battle/Enemy/Boss/Boss00/TaskBoss00_Spark.c:
+    complete
     .text       start:0x020fde34 end:0x020fe08c
     .rodata     start:0x020ff72c end:0x020ff760
     .data       start:0x020ffa54 end:0x020ffa68
     .bss        start:0x020ffaf8 end:0x020ffb00
 
 src/Battle/Enemy/Boss/Boss00/Boss00Light_RG.c:
+    complete
     .text       start:0x020fe08c end:0x020fe34c
-    .rodata     start:0x020ff760 end:0x020ff784
+    .rodata     start:0x020ff760 end:0x020ff77c
     .data       start:0x020ffa68 end:0x020ffa7c
 
-src/Battle/Enemy/Boss/Boss00/Boss00OBJ.c:
+src/Battle/Enemy/Boss/Boss00/TaskBoss00OBJ_UG.c:
     .text       start:0x020fe34c end:0x020fea6c
-    .rodata     start:0x020ff784 end:0x020ff7fc
+    .rodata     start:0x020ff77c end:0x020ff7fc
     .data       start:0x020ffa7c end:0x020ffab4
 
 src/Battle/Enemy/Boss/Boss00/BtlObsBoss00.c:
+    complete
     .text       start:0x020fea6c end:0x020feeec
     .rodata     start:0x020ff7fc end:0x020ff840
     .data       start:0x020ffab4 end:0x020ffae0

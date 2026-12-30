@@ -9,104 +9,104 @@ func_ov024_020f1168 kind:function(arm,size=0x484) addr:0x020f1168
 func_ov024_020f15ec kind:function(arm,size=0x20c) addr:0x020f15ec
 func_ov024_020f17f8 kind:function(arm,size=0x3b4) addr:0x020f17f8
 func_ov024_020f1bac kind:function(arm,size=0x474) addr:0x020f1bac
-func_ov024_020f2020 kind:function(arm,size=0x28) addr:0x020f2020
-func_ov024_020f2048 kind:function(arm,size=0x28) addr:0x020f2048
-func_ov024_020f2070 kind:function(arm,size=0x118) addr:0x020f2070
-func_ov024_020f2188 kind:function(arm,size=0x114) addr:0x020f2188
-func_ov024_020f229c kind:function(arm,size=0x88) addr:0x020f229c
-func_ov024_020f2324 kind:function(arm,size=0x6c) addr:0x020f2324
-func_ov024_020f2390 kind:function(arm,size=0x5c) addr:0x020f2390
-func_ov024_020f23ec kind:function(arm,size=0x64) addr:0x020f23ec
-func_ov024_020f2450 kind:function(arm,size=0x60) addr:0x020f2450
-func_ov024_020f24b0 kind:function(arm,size=0x1c) addr:0x020f24b0
-func_ov024_020f24cc kind:function(arm,size=0x30) addr:0x020f24cc
-func_ov024_020f24fc kind:function(arm,size=0xb0) addr:0x020f24fc
-func_ov024_020f25ac kind:function(arm,size=0x270) addr:0x020f25ac
-func_ov024_020f281c kind:function(arm,size=0x14) addr:0x020f281c
-func_ov024_020f2830 kind:function(arm,size=0x14) addr:0x020f2830
-func_ov024_020f2844 kind:function(arm,size=0x48) addr:0x020f2844
+func_ov024_020f2020 kind:function(arm,size=0x28) addr:0x020f2020 local
+func_ov024_020f2048 kind:function(arm,size=0x28) addr:0x020f2048 local
+func_ov024_020f2070 kind:function(arm,size=0x118) addr:0x020f2070 local
+func_ov024_020f2188 kind:function(arm,size=0x114) addr:0x020f2188 local
+func_ov024_020f229c kind:function(arm,size=0x88) addr:0x020f229c local
+func_ov024_020f2324 kind:function(arm,size=0x6c) addr:0x020f2324 local
+func_ov024_020f2390 kind:function(arm,size=0x5c) addr:0x020f2390 local
+func_ov024_020f23ec kind:function(arm,size=0x64) addr:0x020f23ec local
+func_ov024_020f2450 kind:function(arm,size=0x60) addr:0x020f2450 local
+func_ov024_020f24b0 kind:function(arm,size=0x1c) addr:0x020f24b0 local
+func_ov024_020f24cc kind:function(arm,size=0x30) addr:0x020f24cc local
+BtlBoss15_RG_Init kind:function(arm,size=0xb0) addr:0x020f24fc local
+BtlBoss15_RG_Update kind:function(arm,size=0x270) addr:0x020f25ac local
+BtlBoss15_RG_Render kind:function(arm,size=0x14) addr:0x020f281c local
+BtlBoss15_RG_Destroy kind:function(arm,size=0x14) addr:0x020f2830 local
+BtlBoss15_RG_RunTask kind:function(arm,size=0x48) addr:0x020f2844 local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss15/BtlBoss15_UG.c
 //////////////////////////////////////////////////////////////////////
-func_ov024_020f288c kind:function(arm,size=0x68) addr:0x020f288c
-func_ov024_020f28f4 kind:function(arm,size=0x28) addr:0x020f28f4
-func_ov024_020f291c kind:function(arm,size=0x84) addr:0x020f291c
-func_ov024_020f29a0 kind:function(arm,size=0x168) addr:0x020f29a0
-func_ov024_020f2b08 kind:function(arm,size=0x68) addr:0x020f2b08
-func_ov024_020f2b70 kind:function(arm,size=0x37c) addr:0x020f2b70
-func_ov024_020f2eec kind:function(arm,size=0x88) addr:0x020f2eec
-func_ov024_020f2f74 kind:function(arm,size=0x60) addr:0x020f2f74
-func_ov024_020f2fd4 kind:function(arm,size=0x60) addr:0x020f2fd4
-func_ov024_020f3034 kind:function(arm,size=0x68) addr:0x020f3034
-func_ov024_020f309c kind:function(arm,size=0x60) addr:0x020f309c
-func_ov024_020f30fc kind:function(arm,size=0x50) addr:0x020f30fc
-func_ov024_020f314c kind:function(arm,size=0x2c) addr:0x020f314c
-func_ov024_020f3178 kind:function(arm,size=0x1c) addr:0x020f3178
-func_ov024_020f3194 kind:function(arm,size=0xa0) addr:0x020f3194
-func_ov024_020f3234 kind:function(arm,size=0xa8) addr:0x020f3234
-func_ov024_020f32dc kind:function(arm,size=0x2ac) addr:0x020f32dc
-func_ov024_020f3588 kind:function(arm,size=0x14) addr:0x020f3588
-func_ov024_020f359c kind:function(arm,size=0x14) addr:0x020f359c
-func_ov024_020f35b0 kind:function(arm,size=0x48) addr:0x020f35b0
+func_ov024_020f288c kind:function(arm,size=0x68) addr:0x020f288c local
+func_ov024_020f28f4 kind:function(arm,size=0x28) addr:0x020f28f4 local
+func_ov024_020f291c kind:function(arm,size=0x84) addr:0x020f291c local
+func_ov024_020f29a0 kind:function(arm,size=0x168) addr:0x020f29a0 local
+func_ov024_020f2b08 kind:function(arm,size=0x68) addr:0x020f2b08 local
+func_ov024_020f2b70 kind:function(arm,size=0x37c) addr:0x020f2b70 local
+func_ov024_020f2eec kind:function(arm,size=0x88) addr:0x020f2eec local
+func_ov024_020f2f74 kind:function(arm,size=0x60) addr:0x020f2f74 local
+func_ov024_020f2fd4 kind:function(arm,size=0x60) addr:0x020f2fd4 local
+func_ov024_020f3034 kind:function(arm,size=0x68) addr:0x020f3034 local
+func_ov024_020f309c kind:function(arm,size=0x60) addr:0x020f309c local
+func_ov024_020f30fc kind:function(arm,size=0x50) addr:0x020f30fc local
+func_ov024_020f314c kind:function(arm,size=0x2c) addr:0x020f314c local
+func_ov024_020f3178 kind:function(arm,size=0x1c) addr:0x020f3178 local
+func_ov024_020f3194 kind:function(arm,size=0xa0) addr:0x020f3194 local
+BtlBoss15_UG_Init kind:function(arm,size=0xa8) addr:0x020f3234 local
+BtlBoss15_UG_Update kind:function(arm,size=0x2ac) addr:0x020f32dc local
+BtlBoss15_UG_Render kind:function(arm,size=0x14) addr:0x020f3588 local
+BtlBoss15_UG_Destroy kind:function(arm,size=0x14) addr:0x020f359c local
+BtlBoss15_UG_RunTask kind:function(arm,size=0x48) addr:0x020f35b0 local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_EffRecover.c
 //////////////////////////////////////////////////////////////////////
-func_ov024_020f35f8 kind:function(arm,size=0x3c) addr:0x020f35f8
+func_ov024_020f35f8 kind:function(arm,size=0x3c) addr:0x020f35f8 local
 func_ov024_020f3634 kind:function(arm,size=0x2b0) addr:0x020f3634
 func_ov024_020f38e4 kind:function(arm,size=0x258) addr:0x020f38e4
 func_ov024_020f3b3c kind:function(arm,size=0x32c) addr:0x020f3b3c
 func_ov024_020f3e68 kind:function(arm,size=0x2c) addr:0x020f3e68
-func_ov024_020f3e94 kind:function(arm,size=0xa4) addr:0x020f3e94
-func_ov024_020f3f38 kind:function(arm,size=0x60) addr:0x020f3f38
-func_ov024_020f3f98 kind:function(arm,size=0x78) addr:0x020f3f98
-func_ov024_020f4010 kind:function(arm,size=0x14) addr:0x020f4010
-func_ov024_020f4024 kind:function(arm,size=0x48) addr:0x020f4024
-func_ov024_020f406c kind:function(arm,size=0x34) addr:0x020f406c
+BtlBoss16_EffRecover_Init kind:function(arm,size=0xa4) addr:0x020f3e94 local
+BtlBoss16_EffRecover_Update kind:function(arm,size=0x60) addr:0x020f3f38 local
+BtlBoss16_EffRecover_Render kind:function(arm,size=0x78) addr:0x020f3f98 local
+BtlBoss16_EffRecover_Destroy kind:function(arm,size=0x14) addr:0x020f4010 local
+BtlBoss16_EffRecover_RunTask kind:function(arm,size=0x48) addr:0x020f4024 local
+BtlBoss16_EffRecover_CreateTask kind:function(arm,size=0x34) addr:0x020f406c
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_RG.c
 //////////////////////////////////////////////////////////////////////
-func_ov024_020f40a0 kind:function(arm,size=0x28) addr:0x020f40a0
-func_ov024_020f40c8 kind:function(arm,size=0x28) addr:0x020f40c8
-func_ov024_020f40f0 kind:function(arm,size=0x174) addr:0x020f40f0
-func_ov024_020f4264 kind:function(arm,size=0x114) addr:0x020f4264
-func_ov024_020f4378 kind:function(arm,size=0xe4) addr:0x020f4378
-func_ov024_020f445c kind:function(arm,size=0x68) addr:0x020f445c
-func_ov024_020f44c4 kind:function(arm,size=0x60) addr:0x020f44c4
-func_ov024_020f4524 kind:function(arm,size=0x1a8) addr:0x020f4524
-func_ov024_020f46cc kind:function(arm,size=0x64) addr:0x020f46cc
-func_ov024_020f4730 kind:function(arm,size=0x124) addr:0x020f4730
-func_ov024_020f4854 kind:function(arm,size=0x1c) addr:0x020f4854
-func_ov024_020f4870 kind:function(arm,size=0x30) addr:0x020f4870
-func_ov024_020f48a0 kind:function(arm,size=0xbc) addr:0x020f48a0
-func_ov024_020f495c kind:function(arm,size=0x370) addr:0x020f495c
-func_ov024_020f4ccc kind:function(arm,size=0x14) addr:0x020f4ccc
-func_ov024_020f4ce0 kind:function(arm,size=0x14) addr:0x020f4ce0
-func_ov024_020f4cf4 kind:function(arm,size=0x48) addr:0x020f4cf4
+func_ov024_020f40a0 kind:function(arm,size=0x28) addr:0x020f40a0 local
+func_ov024_020f40c8 kind:function(arm,size=0x28) addr:0x020f40c8 local
+func_ov024_020f40f0 kind:function(arm,size=0x174) addr:0x020f40f0 local
+func_ov024_020f4264 kind:function(arm,size=0x114) addr:0x020f4264 local
+func_ov024_020f4378 kind:function(arm,size=0xe4) addr:0x020f4378 local
+func_ov024_020f445c kind:function(arm,size=0x68) addr:0x020f445c local
+func_ov024_020f44c4 kind:function(arm,size=0x60) addr:0x020f44c4 local
+func_ov024_020f4524 kind:function(arm,size=0x1a8) addr:0x020f4524 local
+func_ov024_020f46cc kind:function(arm,size=0x64) addr:0x020f46cc local
+func_ov024_020f4730 kind:function(arm,size=0x124) addr:0x020f4730 local
+func_ov024_020f4854 kind:function(arm,size=0x1c) addr:0x020f4854 local
+func_ov024_020f4870 kind:function(arm,size=0x30) addr:0x020f4870 local
+BtlBoss16_RG_Init kind:function(arm,size=0xbc) addr:0x020f48a0 local
+BtlBoss16_RG_Update kind:function(arm,size=0x370) addr:0x020f495c local
+BtlBoss16_RG_Render kind:function(arm,size=0x14) addr:0x020f4ccc local
+BtlBoss16_RG_Destroy kind:function(arm,size=0x14) addr:0x020f4ce0 local
+BtlBoss16_RG_RunTask kind:function(arm,size=0x48) addr:0x020f4cf4 local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_UG.c
 //////////////////////////////////////////////////////////////////////
-func_ov024_020f4d3c kind:function(arm,size=0x68) addr:0x020f4d3c
-func_ov024_020f4da4 kind:function(arm,size=0x28) addr:0x020f4da4
-func_ov024_020f4dcc kind:function(arm,size=0x40) addr:0x020f4dcc
-func_ov024_020f4e0c kind:function(arm,size=0x164) addr:0x020f4e0c
-func_ov024_020f4f70 kind:function(arm,size=0x68) addr:0x020f4f70
-func_ov024_020f4fd8 kind:function(arm,size=0x1c8) addr:0x020f4fd8
-func_ov024_020f51a0 kind:function(arm,size=0x5c) addr:0x020f51a0
-func_ov024_020f51fc kind:function(arm,size=0x48) addr:0x020f51fc
-func_ov024_020f5244 kind:function(arm,size=0x64) addr:0x020f5244
-func_ov024_020f52a8 kind:function(arm,size=0xe8) addr:0x020f52a8
-func_ov024_020f5390 kind:function(arm,size=0x2c) addr:0x020f5390
-func_ov024_020f53bc kind:function(arm,size=0x1c) addr:0x020f53bc
-func_ov024_020f53d8 kind:function(arm,size=0x30) addr:0x020f53d8
-func_ov024_020f5408 kind:function(arm,size=0xa0) addr:0x020f5408
-func_ov024_020f54a8 kind:function(arm,size=0x278) addr:0x020f54a8
-func_ov024_020f5720 kind:function(arm,size=0x14) addr:0x020f5720
-func_ov024_020f5734 kind:function(arm,size=0x14) addr:0x020f5734
-func_ov024_020f5748 kind:function(arm,size=0x48) addr:0x020f5748
+func_ov024_020f4d3c kind:function(arm,size=0x68) addr:0x020f4d3c local
+func_ov024_020f4da4 kind:function(arm,size=0x28) addr:0x020f4da4 local
+func_ov024_020f4dcc kind:function(arm,size=0x40) addr:0x020f4dcc local
+func_ov024_020f4e0c kind:function(arm,size=0x164) addr:0x020f4e0c local
+func_ov024_020f4f70 kind:function(arm,size=0x68) addr:0x020f4f70 local
+func_ov024_020f4fd8 kind:function(arm,size=0x1c8) addr:0x020f4fd8 local
+func_ov024_020f51a0 kind:function(arm,size=0x5c) addr:0x020f51a0 local
+func_ov024_020f51fc kind:function(arm,size=0x48) addr:0x020f51fc local
+func_ov024_020f5244 kind:function(arm,size=0x64) addr:0x020f5244 local
+func_ov024_020f52a8 kind:function(arm,size=0xe8) addr:0x020f52a8 local
+func_ov024_020f5390 kind:function(arm,size=0x2c) addr:0x020f5390 local
+func_ov024_020f53bc kind:function(arm,size=0x1c) addr:0x020f53bc local
+func_ov024_020f53d8 kind:function(arm,size=0x30) addr:0x020f53d8 local
+BtlBoss16_UG_Init kind:function(arm,size=0xa0) addr:0x020f5408 local
+BtlBoss16_UG_Update kind:function(arm,size=0x278) addr:0x020f54a8 local
+BtlBoss16_UG_Render kind:function(arm,size=0x14) addr:0x020f5720 local
+BtlBoss16_UG_Destroy kind:function(arm,size=0x14) addr:0x020f5734 local
+BtlBoss16_UG_RunTask kind:function(arm,size=0x48) addr:0x020f5748 local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlFeat30.c
@@ -127,14 +127,14 @@ func_ov024_020f5dd0 kind:function(arm,size=0x50) addr:0x020f5dd0
 func_ov024_020f5e20 kind:function(arm,size=0x94) addr:0x020f5e20
 func_ov024_020f5eb4 kind:function(arm,size=0x254) addr:0x020f5eb4
 func_ov024_020f6108 kind:function(arm,size=0x104) addr:0x020f6108
-func_ov024_020f620c kind:function(arm,size=0xcc) addr:0x020f620c
-func_ov024_020f62d8 kind:function(arm,size=0xb4) addr:0x020f62d8
+BtlFeat30_Init kind:function(arm,size=0xcc) addr:0x020f620c
+BtlFeat30_Update kind:function(arm,size=0xb4) addr:0x020f62d8
 func_ov024_020f638c kind:function(arm,size=0x2c) addr:0x020f638c
-func_ov024_020f63b8 kind:function(arm,size=0xc0) addr:0x020f63b8
+BtlFeat30_Render kind:function(arm,size=0xc0) addr:0x020f63b8
 func_ov024_020f6478 kind:function(arm,size=0x3c) addr:0x020f6478
 func_ov024_020f64b4 kind:function(arm,size=0x24) addr:0x020f64b4
-func_ov024_020f64d8 kind:function(arm,size=0x50) addr:0x020f64d8
-func_ov024_020f6528 kind:function(arm,size=0x48) addr:0x020f6528
+BtlFeat30_Destroy kind:function(arm,size=0x50) addr:0x020f64d8
+BtlFeat30_RunTask kind:function(arm,size=0x48) addr:0x020f6528
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss15/BtlBoss15_RG.c
@@ -142,56 +142,60 @@ func_ov024_020f6528 kind:function(arm,size=0x48) addr:0x020f6528
 data_ov024_020f6570 kind:data(any) addr:0x020f6570
 data_ov024_020f6574 kind:data(any) addr:0x020f6574
 data_ov024_020f657a kind:data(any) addr:0x020f657a
+data_ov024_020f6582 kind:data(any) addr:0x020f6582
+data_ov024_020f658e kind:data(any) addr:0x020f658e
 data_ov024_020f659c kind:data(any) addr:0x020f659c
 data_ov024_020f65ac kind:data(any) addr:0x020f65ac
 data_ov024_020f65bc kind:data(any) addr:0x020f65bc
 data_ov024_020f65cc kind:data(any) addr:0x020f65cc
 data_ov024_020f65f4 kind:data(any) addr:0x020f65f4
-data_ov024_020f66ec kind:data(any) addr:0x020f66ec
-data_ov024_020f66f4 kind:data(any) addr:0x020f66f4
-data_ov024_020f6700 kind:data(any) addr:0x020f6700
-data_ov024_020f6710 kind:data(any) addr:0x020f6710
+@2533 kind:data(any) addr:0x020f66ec local
+@2576 kind:data(any) addr:0x020f66f4 local
+@2698 kind:data(any) addr:0x020f6700 local
+Tsk_BtlBoss15_RG kind:data(any) addr:0x020f6710
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss15/BtlBoss15_UG.c
 //////////////////////////////////////////////////////////////////////
-data_ov024_020f6720 kind:data(any) addr:0x020f6720
-data_ov024_020f672c kind:data(any) addr:0x020f672c
-data_ov024_020f673c kind:data(any) addr:0x020f673c
-data_ov024_020f674c kind:data(any) addr:0x020f674c
+evadeTime$2577 kind:data(any) addr:0x020f671c local
+@2549 kind:data(any) addr:0x020f6720 local
+@2558 kind:data(any) addr:0x020f672c local
+@2790 kind:data(any) addr:0x020f673c local
+Tsk_BtlBoss15_UG kind:data(any) addr:0x020f674c
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_EffRecover.c
 //////////////////////////////////////////////////////////////////////
-data_ov024_020f6758 kind:data(any) addr:0x020f6758
-data_ov024_020f6768 kind:data(any) addr:0x020f6768
-data_ov024_020f6778 kind:data(any) addr:0x020f6778
-data_ov024_020f6788 kind:data(any) addr:0x020f6788
-data_ov024_020f67a0 kind:data(any) addr:0x020f67a0
-data_ov024_020f6860 kind:data(any) addr:0x020f6860
-data_ov024_020f6868 kind:data(any) addr:0x020f6868
-data_ov024_020f6874 kind:data(any) addr:0x020f6874
+data_ov024_020f6758 kind:data(any) addr:0x020f6758 local
+data_ov024_020f6768 kind:data(any) addr:0x020f6768 local
+data_ov024_020f6778 kind:data(any) addr:0x020f6778 local
+data_ov024_020f6788 kind:data(any) addr:0x020f6788 local
+data_ov024_020f67a0 kind:data(any) addr:0x020f67a0 local
+data_ov024_020f6860 kind:data(any) addr:0x020f6860 local
+Tsk_BtlBoss16_EffRecover kind:data(any) addr:0x020f6868 local
+@2548 kind:data(any) addr:0x020f6874 local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_RG.c
 //////////////////////////////////////////////////////////////////////
-data_ov024_020f6884 kind:data(any) addr:0x020f6884
-data_ov024_020f688c kind:data(any) addr:0x020f688c
-data_ov024_020f6898 kind:data(any) addr:0x020f6898
-data_ov024_020f68a8 kind:data(any) addr:0x020f68a8
+@2538 kind:data(any) addr:0x020f6884 local
+@2586 kind:data(any) addr:0x020f688c local
+@2762 kind:data(any) addr:0x020f6898 local
+Tsk_BtlBoss16_RG kind:data(any) addr:0x020f68a8
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_UG.c
 //////////////////////////////////////////////////////////////////////
-data_ov024_020f68b4 kind:data(any) addr:0x020f68b4
-data_ov024_020f68bc kind:data(any) addr:0x020f68bc
-data_ov024_020f68c8 kind:data(any) addr:0x020f68c8
-data_ov024_020f68d8 kind:data(any) addr:0x020f68d8
+@2545 kind:data(any) addr:0x020f68b4 local
+@2552 kind:data(any) addr:0x020f68bc local
+@2717 kind:data(any) addr:0x020f68c8 local
+Tsk_BtlBoss16_UG kind:data(any) addr:0x020f68d8
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlFeat30.c
 //////////////////////////////////////////////////////////////////////
 data_ov024_020f68e4 kind:data(any) addr:0x020f68e4
+data_ov024_020f68ea kind:data(any) addr:0x020f68ea
 data_ov024_020f68f0 kind:data(any) addr:0x020f68f0
 data_ov024_020f68fc kind:data(any) addr:0x020f68fc
 data_ov024_020f690c kind:data(any) addr:0x020f690c
@@ -202,36 +206,34 @@ data_ov024_020f699c kind:data(any) addr:0x020f699c
 data_ov024_020f69cc kind:data(any) addr:0x020f69cc
 data_ov024_020f69fc kind:data(any) addr:0x020f69fc
 data_ov024_020f6abc kind:data(any) addr:0x020f6abc
-data_ov024_020f6abe kind:data(any) addr:0x020f6abe
-data_ov024_020f6ac0 kind:data(any) addr:0x020f6ac0
 Tsk_BtlFeat30 kind:data(any) addr:0x020f6b7c
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss15/BtlBoss15_RG.c
 //////////////////////////////////////////////////////////////////////
 data_ov024_020f6ba0 kind:data(any) addr:0x020f6ba0
-data_ov024_020f6bac kind:data(any) addr:0x020f6bac
+@2505 kind:data(any) addr:0x020f6bac local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss15/BtlBoss15_UG.c
 //////////////////////////////////////////////////////////////////////
-data_ov024_020f6bc0 kind:data(any) addr:0x020f6bc0
+@2506 kind:data(any) addr:0x020f6bc0 local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_EffRecover.c
 //////////////////////////////////////////////////////////////////////
 data_ov024_020f6bd4 kind:data(any) addr:0x020f6bd4
-data_ov024_020f6be0 kind:data(any) addr:0x020f6be0
+@2496 kind:data(any) addr:0x020f6be0 local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_RG.c
 //////////////////////////////////////////////////////////////////////
-data_ov024_020f6bfc kind:data(any) addr:0x020f6bfc
+@2504 kind:data(any) addr:0x020f6bfc local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_UG.c
 //////////////////////////////////////////////////////////////////////
-data_ov024_020f6c10 kind:data(any) addr:0x020f6c10
+@2503 kind:data(any) addr:0x020f6c10 local
 
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlFeat30.c
@@ -243,4 +245,4 @@ data_ov024_020f6c60 kind:data(any) addr:0x020f6c60
 //////////////////////////////////////////////////////////////////////
 // src/Battle/Enemy/Boss/Boss16/BtlBoss16_RG.c
 //////////////////////////////////////////////////////////////////////
-data_ov024_020f6c80 kind:bss addr:0x020f6c80
+gBoss16RecoveryTimer kind:bss addr:0x020f6c80

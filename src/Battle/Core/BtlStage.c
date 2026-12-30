@@ -11,21 +11,21 @@
 #include "Save/Savefile.h"
 #include <nitro/fx.h>
 
-extern const TaskHandle data_ov018_020feb70;
-extern const TaskHandle data_ov018_020fec54;
+extern const TaskHandle Tsk_BtlFldBoss00_RG;
+extern const TaskHandle Tsk_BtlFldBoss00_UG;
 extern const TaskHandle data_ov017_021416f4;
 extern const TaskHandle data_ov017_02141700;
 extern const TaskHandle data_ov017_02141da8;
 extern const TaskHandle data_ov017_02141ed4;
 extern const TaskHandle data_ov017_02141ef8;
-extern const TaskHandle data_ov019_020fa764;
-extern const TaskHandle data_ov019_020fa780;
-extern const TaskHandle data_ov020_020f6fc0;
-extern const TaskHandle data_ov020_020f701c;
-extern const TaskHandle data_ov021_020f7824;
-extern const TaskHandle data_ov021_020f7880;
-extern const TaskHandle data_ov021_020f78b4;
-extern const TaskHandle data_ov021_020f798c;
+extern const TaskHandle Tsk_BtlFldBoss04_RG;
+extern const TaskHandle Tsk_BtlFldBoss04_UG;
+extern const TaskHandle Tsk_BtlFieldBoss05_RG;
+extern const TaskHandle Tsk_BtlFieldBoss05_UG;
+extern const TaskHandle Tsk_BtlFieldBoss06_RG;
+extern const TaskHandle Tsk_BtlFieldBoss06_UG;
+extern const TaskHandle Tsk_BtlFldBoss11_RG;
+extern const TaskHandle Tsk_BtlFldBoss11_UG;
 
 void BtlStage_InitMain(void) {
     const BtlFieldRectUG* rect  = BtlField_UG_Defs[gBattle->stages[0].fieldId].rect;
@@ -245,8 +245,8 @@ void BtlStage_StartFieldTasks(s32 flag) {
     switch (gBattle->encounterId) {
         case 7:
         case 8:
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov018_020feb70, NULL, 0, NULL, &args);
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov018_020fec54, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFldBoss00_RG, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFldBoss00_UG, NULL, 0, NULL, &args);
             break;
         case 10:
             EasyTask_CreateTask(&gBattle->commonPool, &data_ov017_021416f4, NULL, 0, NULL, &args);
@@ -265,21 +265,21 @@ void BtlStage_StartFieldTasks(s32 flag) {
             EasyTask_CreateTask(&gBattle->commonPool, &data_ov017_02141ef8, NULL, 0, NULL, &args);
             break;
         case 19:
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov019_020fa764, NULL, 0, NULL, &args);
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov019_020fa780, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFldBoss04_RG, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFldBoss04_UG, NULL, 0, NULL, &args);
             break;
         case 20:
         case 21:
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov020_020f6fc0, NULL, 0, NULL, &args);
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov020_020f701c, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFieldBoss05_RG, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFieldBoss05_UG, NULL, 0, NULL, &args);
             break;
         case 22:
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov021_020f7824, NULL, 0, NULL, &args);
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov021_020f7880, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFieldBoss06_RG, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFieldBoss06_UG, NULL, 0, NULL, &args);
             break;
         case 27:
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov021_020f78b4, NULL, 0, NULL, &args);
-            EasyTask_CreateTask(&gBattle->commonPool, &data_ov021_020f798c, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFldBoss11_RG, NULL, 0, NULL, &args);
+            EasyTask_CreateTask(&gBattle->commonPool, &Tsk_BtlFldBoss11_UG, NULL, 0, NULL, &args);
             break;
         default:
             if (gBattle->partnerId != 3) {

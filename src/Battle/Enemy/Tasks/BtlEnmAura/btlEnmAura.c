@@ -545,5 +545,5 @@ static void btlEnmAura_SetOwners(BattleNoiseActor* owner) {
 
 void btlEnmAura_Spawn(BattleNoiseActor* owner) {
     btlEnmAura_SetOwners(owner);
-    EasyTask_CreateTask(BtlEnmMgr_GetActorPool(owner), &Tsk_btlEnmAura, NULL, 0, NULL, NULL);
+    EasyTask_CreateTask(BtlEnmMgr_GetActorPool(&owner->base), &Tsk_btlEnmAura, NULL, 0, NULL, NULL);
 }

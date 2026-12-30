@@ -3,3 +3,56 @@
     .ctor       start:0x020f7e38 end:0x020f7e38 kind:rodata align:4
     .data       start:0x020f7e40 end:0x020f8100 kind:data align:32
     .bss        start:0x020f8100 end:0x020f8180 kind:bss align:32
+
+src/Battle/Enemy/Boss/Boss11/BtlBoss11.c:
+    complete
+    .rodata     start:0x020f7940 end:0x020f7ac8
+    .data       start:0x020f7e40 end:0x020f7e70
+    .bss        start:0x020f8100 end:0x020f8104
+
+src/Battle/Enemy/Boss/Boss11/BtlBoss11_UG.c:
+    complete
+    .text       start:0x020f1520 end:0x020f3784
+    .rodata     start:0x020f7ac8 end:0x020f7af0
+    .data       start:0x020f7e70 end:0x020f7e84
+
+src/Battle/Enemy/Boss/Boss11/BtlBossDoll_Eff.c:
+    complete
+    .text       start:0x020f3784 end:0x020f3990
+    .rodata     start:0x020f7af0 end:0x020f7b34
+    .data       start:0x020f7e84 end:0x020f7e98
+
+src/Battle/Enemy/Boss/Boss11/BtlBossDoll_RG.c:
+    complete
+    .text       start:0x020f3990 end:0x020f4a64
+    .rodata     start:0x020f7b34 end:0x020f7bd8
+    .data       start:0x020f7e98 end:0x020f7eac
+
+src/Battle/Enemy/Boss/Boss11/BtlBossPly01_Eff.c:
+    complete
+    .text       start:0x020f4a64 end:0x020f4e38
+    .rodata     start:0x020f7bd8 end:0x020f7c0c
+    .data       start:0x020f7eac end:0x020f7ec4
+
+src/Battle/Enemy/Boss/Boss11/BtlBossPlayer01_RG.c:
+    .text       start:0x020f4e38 end:0x020f5a1c
+    .rodata     start:0x020f7c0c end:0x020f7d08
+    .data       start:0x020f7ec4 end:0x020f7f00
+
+src/Battle/Enemy/Boss/Boss11/BtlPiranha.c:
+    complete
+    .text       start:0x020f5a1c end:0x020f5f88
+    .rodata     start:0x020f7d08 end:0x020f7d2c
+    .data       start:0x020f7f00 end:0x020f7f2c
+    .bss        start:0x020f8104 end:0x020f8180
+
+src/Battle/Enemy/Boss/Boss11/BtlFldBoss11_RG.c:
+    complete
+    .text       start:0x020f5f88 end:0x020f68d4
+    .rodata     start:0x020f7d2c end:0x020f7d60
+    .data       start:0x020f7f2c end:0x020f7f90
+
+src/Battle/Enemy/Boss/Boss11/BtlFldBoss11_UG.c:
+    .text       start:0x020f68d4 end:0x020f7940
+    .rodata     start:0x020f7d60 end:0x020f7e38
+    .data       start:0x020f7f90 end:0x020f8100

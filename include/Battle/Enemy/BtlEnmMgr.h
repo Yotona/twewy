@@ -106,7 +106,7 @@ typedef struct BattleEnemyParams {
 /// A regular noise: the enemy actor plus the movement state its approach, attack and leave state machines run on.
 typedef struct BattleNoiseActor {
     /* 0x000 */ BattleEnemyActor base;
-    /* 0x1C0 */ u8               unk_1C0[0x1D0 - 0x1C0];
+    /* 0x1C0 */ BattleSpriteDesc shotLoadParams;
     /* 0x1D0 */ s32              velocityX;
     /* 0x1D4 */ s32              velocityY;
     /* 0x1D8 */ s32              velocityZ;
@@ -387,8 +387,8 @@ s32 BtlEnmMgr_IsSubScreen(BattleSprite* sprite);
  * @param loadType How the resources are loaded
  * @param packIndex Entry of the file inside its pack
  */
-void BtlEnmMgr_LoadSprite(s32 engine, BattleSprite* sprite, const BinIdentifier* iden, const u8* table, u16 index,
-                          u16 paletteEntry, u16 charTiles, s16 paletteSlots, u16 loadType, s16 packIndex);
+void BtlEnmMgr_LoadSprite(s32 engine, BattleSprite* sprite, const BinIdentifier* iden, const BattleSpriteAnim* table,
+                          u16 index, u16 paletteEntry, u16 charTiles, s16 paletteSlots, u16 loadType, s16 packIndex);
 
 /**
  * @brief Changes a sprite's animation, directly or through its table depending on how it was loaded
@@ -423,7 +423,8 @@ s32 BtlEnmMgr_GetSpriteStageIndex(BattleSprite* sprite);
  * @param sprite The sprite
  * @return Nothing meaningful
  */
-s32 BtlEnmMgr_GetSpriteStage(BattleSprite* sprite);
+struct BattleStage;
+struct BattleStage* BtlEnmMgr_GetSpriteStage(BattleSprite* sprite);
 
 /**
  * @brief Refreshes the per-screen task pool table and looks up a screen's pool
@@ -439,21 +440,21 @@ TaskPool* BtlEnmMgr_GetPool(u32 index);
  * @param actor The noise
  * @return The task pool
  */
-TaskPool* BtlEnmMgr_GetActorPool(BattleNoiseActor* actor);
+TaskPool* BtlEnmMgr_GetActorPool(BattleEnemyActor* actor);
 
 /**
  * @brief Looks up the stage of the noise's screen; the result is discarded
  *
  * @param actor The noise
  */
-void BtlEnmMgr_GetActorStage(BattleNoiseActor* actor);
+struct BattleStage* BtlEnmMgr_GetActorStage(BattleNoiseActor* actor);
 
 /**
  * @brief Refreshes the per-screen target table; the looked up target is discarded
  *
  * @param actor The noise
  */
-void BtlEnmMgr_GetActorTarget(BattleNoiseActor* actor);
+BattleActor* BtlEnmMgr_GetActorTarget(BattleNoiseActor* actor);
 
 /**
  * @brief Looks up which screen an attack hits

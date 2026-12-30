@@ -14,7 +14,7 @@
 #include "Engine/Sound/SndMgrSeIdx.h"
 
 /// The special effect task, owned by overlay 18.
-extern const TaskHandle data_ov018_020ff3a0;
+extern const TaskHandle Tsk_BtlObsBoss00;
 
 Battle* gBattle;
 
@@ -388,7 +388,7 @@ BattleObsActor* BtlObsMgr_SpawnTask(u16 configId, s32 x, s32 y, s32* taskId) {
 
     switch (spawn.kind) {
         case 3:
-            handle = &data_ov018_020ff3a0;
+            handle = &Tsk_BtlObsBoss00;
             break;
         case 0:
             handle = &Tsk_BtlObs;

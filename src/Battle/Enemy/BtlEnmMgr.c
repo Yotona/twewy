@@ -719,21 +719,21 @@ s32 BtlEnmMgr_IsSubScreen(BattleSprite* sprite) {
 }
 
 /// Fills an animation descriptor from a noise parameter table and loads it into a sprite.
-void BtlEnmMgr_LoadSprite(s32 engine, BattleSprite* sprite, const BinIdentifier* iden, const u8* table, u16 index,
-                          u16 paletteEntry, u16 charTiles, s16 paletteSlots, u16 loadType, s16 packIndex) {
+void BtlEnmMgr_LoadSprite(s32 engine, BattleSprite* sprite, const BinIdentifier* iden, const BattleSpriteAnim* table,
+                          u16 index, u16 paletteEntry, u16 charTiles, s16 paletteSlots, u16 loadType, s16 packIndex) {
     BattleSpriteAnimation   out;
     const BattleSpriteAnim* entry;
 
     BtlSprite_InitAnim(&out.anim, engine, iden);
     out.anim.bits_10_11 = 1;
-    entry               = &((const BattleSpriteAnim*)table)[index];
+    entry               = &table[index];
     out.anim.unk_1C     = entry->charDataIndex;
     out.anim.unk_1E     = charTiles << 5;
     out.anim.unk_26     = entry->cellDataIndex;
     out.anim.unk_28     = entry->animDataIndex;
     out.anim.unk_20     = paletteEntry;
     out.anim.animIndex  = entry->animIndex + 1;
-    out.animTable       = (const BattleSpriteAnim*)table;
+    out.animTable       = table;
     out.anim.unk_18     = loadType;
     out.anim.packIndex  = packIndex;
     out.anim.unk_22     = paletteSlots;
@@ -762,12 +762,12 @@ s32 BtlEnmMgr_GetSpriteStageIndex(BattleSprite* sprite) {
     return BtlEnmMgr_GetStageIndex(sprite->sprite.bits_0_1);
 }
 
-s32 BtlEnmMgr_GetSpriteStage(BattleSprite* sprite) {
-    BtlEnmMgr_GetStage(sprite->sprite.bits_0_1);
+BattleStage* BtlEnmMgr_GetSpriteStage(BattleSprite* sprite) {
+    return BtlEnmMgr_GetStage(sprite->sprite.bits_0_1);
 }
 
-static s32 BtlEnmMgr_GetSpriteTarget(BattleSprite* sprite) {
-    BtlEnmMgr_GetTarget(sprite->sprite.bits_0_1);
+static BattleActor* BtlEnmMgr_GetSpriteTarget(BattleSprite* sprite) {
+    return (BattleActor*)BtlEnmMgr_GetTarget(sprite->sprite.bits_0_1);
 }
 
 static s32 BtlEnmMgr_GetStageIndex(u32 index) {
@@ -922,20 +922,20 @@ BattleEnemyParams* BtlEnmMgr_GetParams(BattleEnemyActor* actor) {
     return (BattleEnemyParams*)BtlEnmParam_Table[actor->group][actor->spriteIndex];
 }
 
-TaskPool* BtlEnmMgr_GetActorPool(BattleNoiseActor* actor) {
-    return BtlEnmMgr_GetPool(actor->base.sprite.sprite.bits_0_1);
+TaskPool* BtlEnmMgr_GetActorPool(BattleEnemyActor* actor) {
+    return BtlEnmMgr_GetPool(actor->sprite.sprite.bits_0_1);
 }
 
 static s32 BtlEnmMgr_GetActorStageIndex(BattleNoiseActor* actor) {
     return BtlEnmMgr_GetSpriteStageIndex(&actor->base.sprite);
 }
 
-void BtlEnmMgr_GetActorStage(BattleNoiseActor* actor) {
-    BtlEnmMgr_GetSpriteStage(&actor->base.sprite);
+BattleStage* BtlEnmMgr_GetActorStage(BattleNoiseActor* actor) {
+    return BtlEnmMgr_GetSpriteStage(&actor->base.sprite);
 }
 
-void BtlEnmMgr_GetActorTarget(BattleNoiseActor* actor) {
-    BtlEnmMgr_GetSpriteTarget(&actor->base.sprite);
+BattleActor* BtlEnmMgr_GetActorTarget(BattleNoiseActor* actor) {
+    return BtlEnmMgr_GetSpriteTarget(&actor->base.sprite);
 }
 
 void BtlEnmMgr_SpawnPair(const TaskHandle* mainHandle, const TaskHandle* subHandle, void* mainData, void* subData) {
@@ -1128,25 +1128,25 @@ extern const TaskHandle data_ov017_02142748;
 extern const TaskHandle data_ov017_02142764;
 extern const TaskHandle data_ov017_02142790;
 extern const TaskHandle data_ov017_021427ac;
-extern const TaskHandle data_ov018_020fed68;
-extern const TaskHandle data_ov018_020ff104;
-extern const TaskHandle data_ov018_020ff1f8;
-extern const TaskHandle data_ov019_020fa4a8;
-extern const TaskHandle data_ov019_020fa734;
-extern const TaskHandle data_ov020_020f6f5c;
-extern const TaskHandle data_ov020_020f6f90;
-extern const TaskHandle data_ov020_020f7070;
-extern const TaskHandle data_ov020_020f762c;
-extern const TaskHandle data_ov020_020f7644;
-extern const TaskHandle data_ov021_020f769c;
-extern const TaskHandle data_ov021_020f785c;
-extern const TaskHandle data_ov021_020f78ec;
-extern const TaskHandle data_ov022_020f59b4;
-extern const TaskHandle data_ov022_020f5a48;
-extern const TaskHandle data_ov024_020f6710;
-extern const TaskHandle data_ov024_020f674c;
-extern const TaskHandle data_ov024_020f68a8;
-extern const TaskHandle data_ov024_020f68d8;
+extern const TaskHandle Tsk_Boss00Sml_RG;
+extern const TaskHandle Tsk_Boss00Lrg;
+extern const TaskHandle Tsk_Boss00f_RG;
+extern const TaskHandle Tsk_BtlBoss04_RG;
+extern const TaskHandle Tsk_BtlBoss04_UG;
+extern const TaskHandle Tsk_BtlBoss05_RG;
+extern const TaskHandle Tsk_BtlBoss05_UG;
+extern const TaskHandle Tsk_BtlBoss05_BindShot;
+extern const TaskHandle Tsk_BtlBoss06_RG;
+extern const TaskHandle Tsk_BtlBoss11_UG;
+extern const TaskHandle Tsk_BtlBoss06_UG;
+extern const TaskHandle Tsk_BtlBossPlayer01_RG;
+extern const TaskHandle Tsk_BtlBoss06_BindShot;
+extern const TaskHandle Tsk_BtlBoss10_RG;
+extern const TaskHandle Tsk_BtlBoss10_UG;
+extern const TaskHandle Tsk_BtlBoss15_RG;
+extern const TaskHandle Tsk_BtlBoss15_UG;
+extern const TaskHandle Tsk_BtlBoss16_RG;
+extern const TaskHandle Tsk_BtlBoss16_UG;
 
 static const u8 BtlEnmMgr_Formation0135[4] = {48, 128, 124, 4};
 static const u8 BtlEnmMgr_Formation0007[4] = {33, 128, 124, 21};
@@ -2792,8 +2792,8 @@ static const TaskHandle* BtlEnmMgr_SubTasks[60] = {
     &Tsk_BtlEnm026_RG,
     &data_ov009_021240b8,
     &data_ov009_02124584,
-    &data_ov018_020fed68,
-    &data_ov018_020ff1f8,
+    &Tsk_Boss00Sml_RG,
+    &Tsk_Boss00f_RG,
     &Tsk_Boss01_RG,
     &data_ov017_02141650,
     &data_ov017_02141c2c,
@@ -2808,18 +2808,18 @@ static const TaskHandle* BtlEnmMgr_SubTasks[60] = {
     &data_ov017_0214273c,
     &data_ov017_02142764,
     NULL,
-    &data_ov019_020fa4a8,
-    &data_ov020_020f6f5c,
+    &Tsk_BtlBoss04_RG,
+    &Tsk_BtlBoss05_RG,
     NULL,
-    &data_ov020_020f762c,
+    &Tsk_BtlBoss06_RG,
     NULL,
-    &data_ov022_020f59b4,
+    &Tsk_BtlBoss10_RG,
     NULL,
     NULL,
-    &data_ov024_020f6710,
+    &Tsk_BtlBoss15_RG,
     NULL,
-    &data_ov024_020f68a8,
-    &data_ov021_020f785c,
+    &Tsk_BtlBoss16_RG,
+    &Tsk_BtlBossPlayer01_RG,
 };
 const TaskHandle* BtlEnmMgr_MainTasks[60] = {
     &data_ov009_02122e20,
@@ -2855,7 +2855,7 @@ const TaskHandle* BtlEnmMgr_MainTasks[60] = {
     &data_ov009_021240f8,
     &data_ov009_0212459c,
     NULL,
-    &data_ov018_020ff104,
+    &Tsk_Boss00Lrg,
     &Tsk_Boss01_UG,
     NULL,
     &data_ov017_02141c48,
@@ -2870,16 +2870,16 @@ const TaskHandle* BtlEnmMgr_MainTasks[60] = {
     &data_ov017_02142748,
     &data_ov017_02142790,
     &data_ov017_021427ac,
-    &data_ov019_020fa734,
-    &data_ov020_020f6f90,
-    &data_ov020_020f7070,
-    &data_ov021_020f769c,
-    &data_ov021_020f78ec,
-    &data_ov022_020f5a48,
-    &data_ov020_020f7644,
-    &data_ov024_020f674c,
+    &Tsk_BtlBoss04_UG,
+    &Tsk_BtlBoss05_UG,
+    &Tsk_BtlBoss05_BindShot,
+    &Tsk_BtlBoss06_UG,
+    &Tsk_BtlBoss06_BindShot,
+    &Tsk_BtlBoss10_UG,
+    &Tsk_BtlBoss11_UG,
+    &Tsk_BtlBoss15_UG,
     NULL,
-    &data_ov024_020f68d8,
+    &Tsk_BtlBoss16_UG,
     NULL,
     NULL,
 };

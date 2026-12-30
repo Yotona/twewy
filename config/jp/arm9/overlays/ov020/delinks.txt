@@ -3,3 +3,47 @@
     .ctor       start:0x020f752c end:0x020f752c kind:rodata align:4
     .data       start:0x020f7540 end:0x020f7ae0 kind:data align:32
     .bss        start:0x020f7ae0 end:0x020f7b00 kind:bss align:32
+
+src/Battle/Enemy/Boss/Boss05/BtlBoss05.c:
+    complete
+    .rodata     start:0x020f7224 end:0x020f73fc
+    .data       start:0x020f7540 end:0x020f761c
+    .bss        start:0x020f7ae0 end:0x020f7ae4
+
+src/Battle/Enemy/Boss/Boss05/BtlBoss05_RG.c:
+    .text       start:0x020f1520 end:0x020f2454
+    .rodata     start:0x020f73fc end:0x020f7418
+    .data       start:0x020f761c end:0x020f7630
+    .bss        start:0x020f7ae4 end:0x020f7af0
+
+src/Battle/Enemy/Boss/Boss05/BtlBoss05_UG.c:
+    .text       start:0x020f2454 end:0x020f4eec
+    .rodata     start:0x020f7418 end:0x020f7460
+    .data       start:0x020f7630 end:0x020f7a54
+    .bss        start:0x020f7af0 end:0x020f7b00
+
+src/Battle/Enemy/Boss/Boss05/BtlFieldBoss05_RG.c:
+    .text       start:0x020f4eec end:0x020f5960
+    .rodata     start:0x020f7460 end:0x020f74bc
+    .data       start:0x020f7a54 end:0x020f7a6c
+
+src/Battle/Enemy/Boss/Boss05/BtlFieldBoss05_UG.c:
+    .text       start:0x020f5960 end:0x020f62f8
+    .rodata     start:0x020f74bc end:0x020f74d8
+    .data       start:0x020f7a6c end:0x020f7a84
+
+src/Battle/Enemy/Boss/Boss05/BtlBoss05_ShotRG.c:
+    complete
+    .text       start:0x020f62f8 end:0x020f65f4
+    .rodata     start:0x020f74d8 end:0x020f74f4
+    .data       start:0x020f7a84 end:0x020f7a9c
+
+src/Battle/Enemy/Boss/Boss05/BtlBoss05_ShotUG.c:
+    .text       start:0x020f65f4 end:0x020f6a64
+    .rodata     start:0x020f74f4 end:0x020f7510
+    .data       start:0x020f7a9c end:0x020f7ab4
+
+src/Battle/Enemy/Boss/Boss05/BtlBoss05_BindShot.c:
+    .text       start:0x020f6a64 end:0x020f7224
+    .rodata     start:0x020f7510 end:0x020f752c
+    .data       start:0x020f7ab4 end:0x020f7ae0
