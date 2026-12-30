@@ -146,7 +146,7 @@ static s32 Fld_MapJumpArrow_Init(TaskPool* pool, Task* task, void* args) {
 static s32 Fld_MapJumpArrow_Update(TaskPool* pool, Task* task, void* args) {
     MapJumpData* data = task->data;
 
-    if ((data->timer & 3) == 0 && gSaveData.unk_2498 == 0) {
+    if ((data->timer & 3) == 0 && gSaveData.isEventActive == FALSE) {
         Sprite_Update(&data->sprite);
     }
     data->timer = data->timer + 1;

@@ -4,6 +4,57 @@
 #include <nitro/types.h>
 
 typedef enum {
+    // Shared scripts
+    EVENT_BEGIN_SCENE = 0,
+    EVENT_KEYWORD_GET = 1, // show a new keyword
+    EVENT_ITEM_GET    = 2, // show a new item
+    EVENT_END_SCENE   = 3, // return to the field
+    EVENT_TOUCH_QUIT  = 4, // touch event closed by the player
+
+    // Touch events on the Hachiko statue
+    EVENT_TOUCH_STROKE_SELECT     = 5, // pat tool selected
+    EVENT_TOUCH_STROKE_HEAD_1     = 6, // rubbed an area; _2 and _3 follow on repeats
+    EVENT_TOUCH_STROKE_HEAD_2     = 7,
+    EVENT_TOUCH_STROKE_HEAD_3     = 8,
+    EVENT_TOUCH_STROKE_NECK_1     = 9,
+    EVENT_TOUCH_STROKE_NECK_2     = 10,
+    EVENT_TOUCH_STROKE_NECK_3     = 11, // same script as EVENT_TOUCH_STROKE_HEAD_3
+    EVENT_TOUCH_STROKE_HAND_1     = 12,
+    EVENT_TOUCH_STROKE_HAND_2     = 13,
+    EVENT_TOUCH_STROKE_HAND_3     = 14, // same script as EVENT_TOUCH_STROKE_HEAD_3
+    EVENT_TOUCH_STROKE_LEG_1      = 15,
+    EVENT_TOUCH_STROKE_LEG_2      = 16,
+    EVENT_TOUCH_STROKE_LEG_3      = 17, // same script as EVENT_TOUCH_STROKE_HEAD_3
+    EVENT_TOUCH_STROKE_TAIL_1     = 18,
+    EVENT_TOUCH_STROKE_TAIL_2     = 19,
+    EVENT_TOUCH_STROKE_TAIL_3     = 20, // same script as EVENT_TOUCH_STROKE_HEAD_3
+    EVENT_TOUCH_STROKE_BASE_1     = 21,
+    EVENT_TOUCH_STROKE_BASE_2     = 22, // the correct area
+    EVENT_TOUCH_STROKE_OTHER      = 23, // rubbed outside the statue
+    EVENT_TOUCH_STROKE_NOTOUCH    = 24, // left alone for a while
+    EVENT_TOUCH_SEARCH_SELECT     = 25, // examine tool selected
+    EVENT_TOUCH_SEARCH_HEAD       = 26,
+    EVENT_TOUCH_SEARCH_NECK       = 27,
+    EVENT_TOUCH_SEARCH_HAND       = 28,
+    EVENT_TOUCH_SEARCH_LEG        = 29,
+    EVENT_TOUCH_SEARCH_TAIL       = 30,
+    EVENT_TOUCH_SEARCH_BASE       = 31,
+    EVENT_TOUCH_SEARCH_OTHER      = 32,
+    EVENT_TOUCH_SEARCH_NOTOUCH    = 33,
+    EVENT_TOUCH_STROKE_BEGIN_HEAD = 34, // first touch of an area with the pat tool
+    EVENT_TOUCH_STROKE_BEGIN_NECK = 35,
+    EVENT_TOUCH_STROKE_BEGIN_HAND = 36,
+    EVENT_TOUCH_STROKE_BEGIN_LEG  = 37,
+    EVENT_TOUCH_STROKE_BEGIN_TAIL = 38,
+    EVENT_TOUCH_STROKE_BEGIN_BASE = 39,
+
+    // Bust shot tests, some of which open a touch event
+    EVENT_BUST_TEST_2  = 41,
+    EVENT_BUST_TEST_10 = 50,
+    EVENT_BUST_TEST_11 = 51,
+    EVENT_BUST_TEST_12 = 52,
+    EVENT_BUST_TEST_13 = 53,
+    EVENT_BUST_TEST_14 = 54,
 
     // Shiki, Day 1
     EVENT_SHIKI1_BEGIN_GAME          = 86,  // Shiki, Day 1, Begin the game
@@ -25,6 +76,8 @@ typedef enum {
     EVENT_SHIKI1_SECRET_BOX_HACHIKO  = 102, // Shiki, Day 1, Secret Box at Statue of Hachiko
 
     // Shiki, Day 2
+
+    EVENT_SHIKI2_POLISH_DONE = 131, // Shiki, Day 2, After the polishing touch event
 
     // Shiki, Day 3
 
@@ -103,6 +156,8 @@ typedef enum {
     // Beat, Day 7
 
     EVENT_BEAT7_TRAIL_OF_THE_BYGONE = 762,  // Beat, Day 7, Trail of the Bygone, Inspect the trash heap
+
+    EVENT_BEAT7_KITANIJI_LAST_STAND = 778,  // Beat, Day 7, Kitaniji refuses to give up
 
     EVENT_BEAT7_SECRET_BOX_DOGENZAKA = 785, // Beat, Day 7, Secret Box at Dogenzaka
 

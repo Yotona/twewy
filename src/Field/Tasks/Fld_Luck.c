@@ -255,7 +255,7 @@ static void Fld_Luck_RollRandomSymbols(s32 arg0) {
     s32 count;
 
     count = gSaveData.scanSymbolCount;
-    if (gSaveData.unk_2488 != 0) {
+    if (gSaveData.isNormalPlay != 0) {
         limit = gSaveData.scanSymbolCount + FieldNoise_GetQuota(arg0);
     } else {
         limit = count + gSaveData.noiseSymbolCount;
@@ -274,7 +274,7 @@ static void Fld_Luck_RollRandomSymbols(s32 arg0) {
     for (; count < limit; count++) {
         gSaveData.scanSymbols[count].encounter = FieldNoise_RollEncounter(arg0);
         if (gSaveData.scanSymbols[count].encounter == -1) {
-            if (gSaveData.unk_2488 != 0) {
+            if (gSaveData.isNormalPlay != 0) {
                 break;
             }
             gSaveData.scanSymbols[count].encounter = 1;
@@ -417,7 +417,7 @@ static void Fld_Luck_AddPlacedSymbols(void) {
         if (encounter == -1) {
             gSaveData.scanSymbols[i].encounter = FieldNoise_RollEncounter(0);
             if (gSaveData.scanSymbols[i].encounter == -1) {
-                if (gSaveData.unk_2488 != 0) {
+                if (gSaveData.isNormalPlay != 0) {
                     break;
                 }
                 gSaveData.scanSymbols[i].encounter = 1;

@@ -73,7 +73,7 @@ static s32 Fld_TalkIcon_Init(TaskPool* pool, Task* task, void* args) {
     sprite->scale  = params->scale;
     sprite->height = params->height;
     Fld_TalkIcon_Load(&sprite->sprite, params);
-    if (SndMgr_IsSEPlaying((SndMgrSeIdx)0xC3) == 0 && gSaveData.unk_2498 == 0) {
+    if (SndMgr_IsSEPlaying((SndMgrSeIdx)0xC3) == 0 && gSaveData.isEventActive == FALSE) {
         SndMgr_StartPlayingSE((SndMgrSeIdx)0xC3);
     }
     return 1;

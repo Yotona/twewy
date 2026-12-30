@@ -53,18 +53,18 @@ typedef enum {
     EVOP_MSG_NEXT_PAGE_RETURN,         // wait for a tap, turn the page and return to the calling script
 #endif
     EVOP_SKIP_STOP,                    // unused operand; stops fast-forwarding
-    EVOP_BUST_HIDE,                    // pose
-    EVOP_BUST_HIDE_118,                // hides the bust in slot 0x118
-    EVOP_BUST_HIDE_MODE0,              // pose
+    EVOP_BUST_HIDE,                    // pose: slide a bust shot out past the edge nearest to it
+    EVOP_BUST_HIDE_LAST,               // as EVOP_BUST_HIDE, for the bust shot used last
+    EVOP_BUST_HIDE_MODE0,              // pose: slide a bust shot out past the opposite edge
     EVOP_BUST_SLIDE_OUT,               // pose, direction
-    EVOP_BUST_SWAP_SIDE,               // pose, unknown
+    EVOP_BUST_SWAP_SIDE,               // pose, frames
     EVOP_BATTLE,                       // scripted battle id
     EVOP_EXIT_FIELD,                   // leave the field and return to the previous process
-    EVOP_SET_UNK_21CEC,                // sets FieldEventManager.unk_21CEC
-    EVOP_SET_UNK_24C4,                 // value for gSaveData.unk_24C4
+    EVOP_SHIFT_WINDOWS_LEFT,           // move the windows of speakers on the right further left
+    EVOP_SET_KEYWORD,                  // value for gSaveData.selectedKeyword
     EVOP_SUB_FADE_WHITE,               // fade the sub screen to white
     EVOP_SUB_FADE_CLEAR,               // fade the sub screen back in
-    EVOP_SCREEN_FADE_SETUP,            // screens (0 sub, 1 main, 2 both), target (0 white, 1 black, else clear), frames
+    EVOP_SCREEN_FADE_SETUP,            // ScreenFadeScreens, ScreenFadeTarget, frames
     EVOP_SCREEN_FADE_SETUP_20,         // screens, target; 20 frames
     EVOP_SCREEN_FADE_RUN,              // run the fade set up above to completion
     EVOP_FOCUS_BUST_BEGIN,             // pose: bring a bust in front of the sub screen background
@@ -102,78 +102,157 @@ typedef enum {
     EVOP_END_SCENE,        // tear down the event scene and fade back to the field
 } EventScriptOp;
 
+// Touch-screen minigames opened from the event scripts. PAT and POLISH each have a variant
+// that opens with fewer of the tool seals available.
+typedef enum {
+    TOUCH_KIND_NONE             = 0,
+    TOUCH_KIND_PAT              = 1, // pat or examine the areas of an object
+    TOUCH_KIND_PAT_EXAMINE_ONLY = 2, // as above without the pat seal
+    TOUCH_KIND_COIN             = 3, // slide the coin over the Reaper divination board
+    TOUCH_KIND_POLISH           = 4, // polish the marks off, without the examine seal
+    TOUCH_KIND_POLISH_NO_TOOLS  = 5, // as above without the polish seal either
+} TouchEventKind;
+
+// What the running touch event reported to the event manager.
+typedef enum {
+    TOUCH_RESULT_NONE         = 0, // nothing pending
+    TOUCH_RESULT_COMPLETE     = 1, // finished: continue with touchEventCompleteEvent
+    TOUCH_RESULT_COMPLETE_ALT = 2, // finished another way: continue with touchEventCompleteAltEvent
+    TOUCH_RESULT_QUIT         = 3, // the player closed it
+    TOUCH_RESULT_SCRIPT       = 4, // run the script touchEventTarget (FieldEvent)
+    TOUCH_RESULT_COIN         = 5, // pass touchEventTarget (CoinCue) to touchEventCallback
+} TouchEventResult;
+
+// Coin movements that TOUCH_KIND_COIN reports. The board has a White, a Black and a Gate region.
+typedef enum {
+    COIN_CUE_MOVE         = 0, // started moving
+    COIN_CUE_FLICK        = 1, // moved fast
+    COIN_CUE_IDLE         = 2, // left alone for a while
+    COIN_CUE_ENTER_WHITE  = 3, // held on a region
+    COIN_CUE_ENTER_BLACK  = 4,
+    COIN_CUE_ENTER_GATE   = 5,
+    COIN_CUE_LEAVE_WHITE  = 6, // taken off a region before it was chosen
+    COIN_CUE_LEAVE_BLACK  = 7,
+    COIN_CUE_LEAVE_GATE   = 8,
+    COIN_CUE_CHOOSE_WHITE = 9, // held on a region long enough to choose it
+    COIN_CUE_CHOOSE_BLACK = 10,
+    COIN_CUE_CHOOSE_GATE  = 11,
+    COIN_CUE_FLICK_END    = 12, // the delay after COIN_CUE_FLICK ran out
+    COIN_CUE_EXAMINE      = 13, // the examine seal was selected
+} CoinCue;
+
+// Screens and target of EVOP_SCREEN_FADE_SETUP.
+typedef enum {
+    SCREEN_FADE_SUB  = 0,
+    SCREEN_FADE_MAIN = 1,
+    SCREEN_FADE_BOTH = 2,
+} ScreenFadeScreens;
+
+typedef enum {
+    SCREEN_FADE_TO_WHITE  = 0,
+    SCREEN_FADE_TO_BLACK  = 1,
+    SCREEN_FADE_TO_NORMAL = 2,
+} ScreenFadeTarget;
+
+// Kind of an entry the player collects for conversations.
+typedef enum {
+    KEYWORD_MEME  = 0,
+    KEYWORD_PHOTO = 1,
+    KEYWORD_MAIL  = 2,
+} KeywordCategory;
+
+// Why the field is being left.
+typedef enum {
+    FIELD_EXIT_NONE       = 0,
+    FIELD_EXIT_PHONE_MENU = 1,
+    FIELD_EXIT_BATTLE     = 2,
+    FIELD_EXIT_RETURN     = 3, // back to the previous process
+    FIELD_EXIT_FLASH      = 4, // play gSaveData.flashSequence
+    FIELD_EXIT_SHOP       = 5,
+} FieldExitRequest;
+
+// Bust shot poses are grouped by character; each character has one slot.
+enum {
+    BUST_POSE_AUTO  = -1,  // the next pose in turn
+    BUST_POSE_COUNT = 280,
+    BUST_POSE_LAST  = 280, // stands for the slot used last
+    BUST_SLOT_COUNT = 35,
+};
+
+// Message window slots: dialog windows first, then speech bubbles.
+enum {
+    MES_SLOT_DIALOG = 0,
+    MES_SLOT_BUBBLE = 16,
+    MES_SLOT_COUNT  = 32,
+};
+
 typedef struct FieldEventManager {
-    /* 0x00000 */ ResourceManager         resources;
-    /* 0x11580 */ char                    unk_11580[0x11584 - 0x11580];
-    /* 0x11584 */ TaskPool                taskPool;
-    /* 0x11604 */ char                    unk_11604[0x21610 - 0x11604];
-    /* 0x21610 */ s32                     unk_21610;
-    /* 0x21614 */ s32                     dataType;
-    /* 0x21618 */ s32                     unk_21618;
-    /* 0x2161C */ char                    unk_2161C[0x21620 - 0x2161C];
-    /* 0x21620 */ struct Data*            unk_21620;
-    /* 0x21624 */ FieldPos                origin; // camera origin on the field map
-    /* 0x2162C */ s32                     unk_2162C;
-    /* 0x21630 */ s32                     exitRequest;
-    /* 0x21634 */ char                    unk_21634[0x216B0 - 0x21634];
-    /* 0x216B0 */ s32                     taskId_Badge;
-    /* 0x216B4 */ s32                     taskId_ScanArea;
-    /* 0x216B8 */ s32                     taskId_KeywordMenu;
-    /* 0x216BC */ s32                     unk_216BC;
-    /* 0x216C0 */ u32                     unk_216C0;
-    /* 0x216C4 */ s32                     unk_216C4;
-    /* 0x216C8 */ s32                     unk_216C8;
-    /* 0x216CC */ u32                     unk_216CC;
-    /* 0x216D0 */ s32                     unk_216D0;
-    /* 0x216D4 */ s32                     taskId_Player;
-    /* 0x216D8 */ s32                     taskId_Partner;
-    /* 0x216DC */ s32                     taskId_UGFade;
-    /* 0x216E0 */ s32                     unk_216E0;
-    /* 0x216E4 */ s32                     unk_216E4;
-    /* 0x216E8 */ s32                     unk_216E8;
-    /* 0x216EC */ s32                     unk_216EC;
-    /* 0x216F0 */ s32                     taskId_Watch;
-    /* 0x216F4 */ s32                     taskId_Phone;
-    /* 0x216F8 */ s32                     unk_216F8;
-    /* 0x216FC */ s32                     taskId_EventMail;
-    /* 0x21700 */ s32                     unk_21700;
-    /* 0x21704 */ s32                     unk_21704;
-    /* 0x21708 */ s32                     taskId_Mess;  // Task ID for message
-    /* 0x2170C */ s32                     taskId_Plate; // Task ID for string plate
-    /* 0x21710 */ s32                     taskId_Item;  // Task ID for items
-    /* 0x21714 */ s32                     taskId_Arrow; // Task ID for which arrow
-    /* 0x21718 */ s16*                    unk_21718;
-    /* 0x2171C */ char                    unk_2171C[0x21728 - 0x2171C];
-    /* 0x21728 */ s16*                    unk_21728;
-    /* 0x2172C */ char                    unk_2172C[0x21738 - 0x2172C];
-    /* 0x21738 */ s16*                    unk_21738;
-    /* 0x2173C */ char                    unk_2173C[0x21748 - 0x2173C];
-    /* 0x21748 */ u16*                    unk_21748;
-    /* 0x2174C */ char                    unk_2174C[0x21758 - 0x2174C];
-    /* 0x21758 */ u16                     unk_21758;
-    /* 0x2175A */ u16                     unk_2175A[2];
-    /* 0x2175E */ char                    unk_2175E[0x2176A - 0x2175E];
-    /* 0x2176A */ u16                     unk_2176A;
-    /* 0x2176C */ u16                     unk_2176C[8];
-    /* 0x2177C */ s16                     unk_2177C;
-    /* 0x2177E */ char                    unk_2177E[0x21780 - 0x2177E];
-    /* 0x21780 */ u32                     taskId_Choice;
-    /* 0x21784 */ s32                     unk_21784;
-    /* 0x21788 */ u32                     taskId_Humans[2];
-    /* 0x21790 */ char                    unk_21790[0x21918 - 0x21790];
-    /* 0x21918 */ s32                     humanCount;
-    /* 0x2191C */ s32                     unk_2191C;
-    /* 0x21920 */ u16                     unk_21920;
-    /* 0x21922 */ u16                     unk_21922;
-    /* 0x21924 */ u32                     unk_21924[64];
-    /* 0x21A24 */ s32                     unk_21A24;
-    /* 0x21A28 */ struct Data*            unk_21A28;
-    /* 0x21A2C */ void*                   unk_21A2C;
+    /* 0x00000 */ ResourceManager resources;
+    /* 0x11580 */ char            unk_11580[0x11584 - 0x11580];
+    /* 0x11584 */ TaskPool        taskPool;
+    /* 0x11604 */ char            unk_11604[0x21610 - 0x11604];
+    /* 0x21610 */ s32             unk_21610;
+    /* 0x21614 */ s32             dataType;
+    /* 0x21618 */ s32             unk_21618;
+    /* 0x2161C */ char            unk_2161C[0x21620 - 0x2161C];
+    /* 0x21620 */ struct Data*    unk_21620;
+    /* 0x21624 */ FieldPos        origin;      // camera origin on the field map
+    /* 0x2162C */ s32             unk_2162C;
+    /* 0x21630 */ s32             exitRequest; // FieldExitRequest
+    /* 0x21634 */ char            unk_21634[0x216B0 - 0x21634];
+    /* 0x216B0 */ s32             taskId_Badge;
+    /* 0x216B4 */ s32             taskId_ScanArea;
+    /* 0x216B8 */ s32             taskId_KeywordMenu;
+    /* 0x216BC */ s32             taskId_TalkBadge;     // scan badge shown on the speaker
+    /* 0x216C0 */ u32             taskId_KeywordDecide; // animation played on the chosen keyword
+    /* 0x216C4 */ s32          taskId_TalkMarker; // touch prompt around taskId_TalkBadge, or the badge of the chosen keyword
+    /* 0x216C8 */ s32          taskId_TalkTitle;
+    /* 0x216CC */ u32          taskId_SpeakerDecide; // animation played on the speaker before the badge appears
+    /* 0x216D0 */ s32          unk_216D0;
+    /* 0x216D4 */ s32          taskId_Player;
+    /* 0x216D8 */ s32          taskId_Partner;
+    /* 0x216DC */ s32          taskId_UGFade;
+    /* 0x216E0 */ s32          unk_216E0;
+    /* 0x216E4 */ s32          unk_216E4;
+    /* 0x216E8 */ s32          unk_216E8;
+    /* 0x216EC */ s32          unk_216EC;
+    /* 0x216F0 */ s32          taskId_Watch;
+    /* 0x216F4 */ s32          taskId_Phone;
+    /* 0x216F8 */ s32          unk_216F8;
+    /* 0x216FC */ s32          taskId_EventMail;
+    /* 0x21700 */ s32          unk_21700;
+    /* 0x21704 */ s32          taskId_GetPlate;
+    /* 0x21708 */ s32          taskId_Mess;  // Task ID for message
+    /* 0x2170C */ s32          taskId_Plate; // Task ID for string plate
+    /* 0x21710 */ s32          taskId_Item;  // Task ID for items
+    /* 0x21714 */ s32          taskId_Arrow; // Task ID for which arrow
+    /* 0x21718 */ u16          newKeywords[8];
+    /* 0x21728 */ u16          newKeywordDescs[8];
+    /* 0x21738 */ u16          newKeywordNames[8];
+    /* 0x21748 */ u16          newKeywordCategories[8];
+    /* 0x21758 */ u16          newKeywordCount;
+    /* 0x2175A */ u16          newItems[8];
+    /* 0x2176A */ u16          newItemCount;
+    /* 0x2176C */ u16          choiceMessages[8]; // message of each option
+    /* 0x2177C */ s16          choiceResult;      // index into choiceMessages, negative while undecided
+    /* 0x2177E */ char         unk_2177E[0x21780 - 0x2177E];
+    /* 0x21780 */ u32          taskId_Choice;
+    /* 0x21784 */ s32          taskId_ChoiceWindow; // window with the question
+    /* 0x21788 */ u32          taskId_Humans[2];
+    /* 0x21790 */ char         unk_21790[0x21918 - 0x21790];
+    /* 0x21918 */ s32          humanCount;
+    /* 0x2191C */ s32          unk_2191C;
+    /* 0x21920 */ u16          unk_21920;
+    /* 0x21922 */ u16          unk_21922;
+    /* 0x21924 */ u32          unk_21924[64];
+    /* 0x21A24 */ s32          taskId_TouchNext; // "touch to continue" prompt
+    /* 0x21A28 */ struct Data* unk_21A28;
+    /* 0x21A2C */ void*        unk_21A2C;
     /* 0x21A30 */ struct PaletteResource* humanPalette;
     /* 0x21A34 */ s32                     taskId_MapJumpArrows[8];
     /* 0x21A54 */ s32                     mapJumpArrowCount;
     /* 0x21A58 */ FieldExit*              activeExit;
-    /* 0x21A5C */ s32                     unk_21A5C;
+    /* 0x21A5C */ s32                     topBgMode; // FieldTopBgMode
     /* 0x21A60 */ struct BgResource*      unk_21A60;
     /* 0x21A64 */ struct BgResource*      unk_21A64;
     /* 0x21A68 */ struct PaletteResource* unk_21A68;
@@ -200,14 +279,14 @@ typedef struct FieldEventManager {
     /* 0x21AB8 */ s32                     canSpawnHumans;
     /* 0x21ABC */ s32                     unk_21ABC;
     /* 0x21AC0 */ s32                     unk_21AC0;
-    /* 0x21AC4 */ s32                     unk_21AC4;
+    /* 0x21AC4 */ s32                     fieldObjectsLoaded; // player, NPCs and HUD exist
     /* 0x21AC8 */ s32                     unk_21AC8;
     /* 0x21ACC */ s32                     unk_21ACC;
     /* 0x21AD0 */ s32                     unk_21AD0;
     /* 0x21AD4 */ s32                     unk_21AD4;
-    /* 0x21AD8 */ s32                     unk_21AD8;
-    /* 0x21ADC */ s32                     unk_21ADC;
-    /* 0x21AE0 */ s32                     unk_21AE0;
+    /* 0x21AD8 */ s32                     talkPromptOpen;   // the speaker can be scanned
+    /* 0x21ADC */ s32                     canFastForward;
+    /* 0x21AE0 */ s32                     isFastForwarding; // skip every opcode without a lasting effect
     /* 0x21AE4 */ s32                     unk_21AE4;
     /* 0x21AE8 */ s32                     unk_21AE8;
     /* 0x21AEC */ u16                     unk_21AEC;
@@ -231,40 +310,40 @@ typedef struct FieldEventManager {
     /* 0x21B36 */ char                    unk_21B36[2];
     /* 0x21B38 */ s32                     scanSlideY;
     /* 0x21B3C */ s32                     scanSeenIds[32];
-    /* 0x21BBC */ u32                     unk_21BBC[35];
-    /* 0x21C48 */ u32                     unk_21C48[32];
+    /* 0x21BBC */ u32                     taskId_BustShots[35];      // by character
+    /* 0x21C48 */ u32                     taskId_MesWindows[32];     // dialogs 0-15, bubbles 16-31
     /* 0x21CC8 */ char                    unk_21CC8[0x21CD0 - 0x21CC8];
-    /* 0x21CD0 */ u32*                    unk_21CD0;
-    /* 0x21CD4 */ s32                     unk_21CD4;
-    /* 0x21CD8 */ s32                     unk_21CD8;
-    /* 0x21CDC */ s32                     unk_21CDC;
-    /* 0x21CE0 */ s32                     unk_21CE0;
-    /* 0x21CE4 */ s32                     unk_21CE4;
-    /* 0x21CE8 */ u16                     unk_21CE8;
-    /* 0x21CEA */ u16                     unk_21CEA;
-    /* 0x21CEC */ s32                     unk_21CEC;
-    /* 0x21CF0 */ s32                     unk_21CF0;
+    /* 0x21CD0 */ u32*                    lastBustSlot;              // entry of taskId_BustShots used last
+    /* 0x21CD4 */ s32                     currentWindow;             // index into taskId_MesWindows
+    /* 0x21CD8 */ s32                     screenFadeTarget;          // brightness
+    /* 0x21CDC */ s32                     screenFadeMain;            // current brightness, fx32
+    /* 0x21CE0 */ s32                     screenFadeSub;             // current brightness, fx32
+    /* 0x21CE4 */ s32                     screenFadeScreens;         // ScreenFadeScreens
+    /* 0x21CE8 */ u16                     screenFadeFrames;          // frames left
+    /* 0x21CEA */ u16                     messagePage;               // page of a multi-page message
+    /* 0x21CEC */ s32                     shiftWindowsLeft;
+    /* 0x21CF0 */ s32                     sceneSoundPending;         // play the opening sound with the next scene
     /* 0x21CF4 */ s32                     talkEventActive;
-    /* 0x21CF8 */ s32                     unk_21CF8;
-    /* 0x21CFC */ s32                     unk_21CFC;
-    /* 0x21D00 */ s32                     unk_21D00;
-    /* 0x21D04 */ s16                     unk_21D04;
-    /* 0x21D06 */ s16                     unk_21D06;
-    /* 0x21D08 */ s32 (*unk_21D08)(struct FieldEventManager*);
-    /* 0x21D0C */ s32 unk_21D0C;
-    /* 0x21D10 */ s16 targetBrightness; // Target fade brightness
-    /* 0x21D12 */ s16 unk_21D12;
-    /* 0x21D14 */ s32 eventPictureId;
-    /* 0x21D18 */ s32 touchEventResult;
-    /* 0x21D1C */ s16 touchEventTarget;
-    /* 0x21D1E */ s16 unk_21D1E;
-    /* 0x21D20 */ s16 unk_21D20;
-    /* 0x21D22 */ s16 touchEventKind;
-    /* 0x21D24 */ s32 (*unk_21D24)(struct FieldEventManager*);
-    /* 0x21D28 */ s16          unk_21D28;
-    /* 0x21D2A */ s16          unk_21D2A;
+    /* 0x21CF8 */ s32                     respawnHumans;             // replace the NPCs when the scene ends
+    /* 0x21CFC */ s32                     humansRespawned;
+    /* 0x21D00 */ s32                     speakerPose;               // pose of the character being talked to
+    /* 0x21D04 */ s16                     talkBadgeEvent;            // event to run when the badge is touched
+    /* 0x21D06 */ s16                     talkSkipEvent;             // event to run when the player moves on instead
+    /* 0x21D08 */ s32 (*keywordCallback)(struct FieldEventManager*); // runs once a keyword was chosen
+    /* 0x21D0C */ BOOL             shopEventActive;                  // Enabled when active event script ors `EVENTFLAG_SHOP`
+    /* 0x21D10 */ s16              targetBrightness;                 // Target fade brightness
+    /* 0x21D12 */ s16              fadeFrames;                       // duration of the fade to targetBrightness
+    /* 0x21D14 */ s32              eventPictureId;
+    /* 0x21D18 */ TouchEventResult touchEventResult;
+    /* 0x21D1C */ s16              touchEventTarget;           // FieldEvent or CoinCue, depending on touchEventResult
+    /* 0x21D1E */ s16              touchEventCompleteEvent;    // event to run on TOUCH_RESULT_COMPLETE
+    /* 0x21D20 */ s16              touchEventCompleteAltEvent; // event to run on TOUCH_RESULT_COMPLETE_ALT
+    /* 0x21D22 */ s16              touchEventKind;             // TouchEventKind
+    /* 0x21D24 */ s32 (*touchEventCallback)(struct FieldEventManager*);
+    /* 0x21D28 */ s16          touchEventMessage;
+    /* 0x21D2A */ s16          highlightedKeyword;
     /* 0x21D2C */ struct Data* unk_21D2C;
-    /* 0x21D30 */ s32          unk_21D30;
+    /* 0x21D30 */ s32          humanSpriteCache; // start of the NPC sprite cache
     /* 0x21D34 */ char         unk_21D34[0x22E14 - 0x21D34];
     /* 0x22E14 */ s16          unk_22E14;
     /* 0x22E16 */ char         unk_22E16[2];
@@ -273,7 +352,7 @@ typedef struct FieldEventManager {
     /* 0x22E1E */ char         unk_22E1E[2];
     /* 0x22E20 */ s32          taskId_DebugText;
     /* 0x22E24 */ char         debugAreaName[0x22E2C - 0x22E24];
-    /* 0x22E2C */ s32          unk_22E2C;
+    /* 0x22E2C */ s32          nextAutoPose; // pose used for the next BUST_POSE_AUTO
     /* 0x22E30 */ char         unk_22E30[4];
     /* 0x22E34 */ s32          unk_22E34;
     /* 0x22E38 */ s32          drawnHumanCount;
@@ -282,20 +361,21 @@ typedef struct FieldEventManager {
 
 void FldEvent_SetCurrent(FieldEvent event);
 void FldEvent_AdvanceScript(FieldEventManager* eventMgr);
-void func_ov030_020a6a68(FieldEventManager* eventMgr);
+void FldEvent_DeleteBubbles(FieldEventManager* eventMgr);
 void FldEvent_InitState(FieldEventManager* eventMgr);
-s32  func_ov030_020a75c0(FieldEventManager* eventMgr);
-void func_ov030_020a7b50(FieldEventManager* eventMgr);
-void FldEvent_BeginScript(FieldEventManager* eventMgr, FieldEvent event, s32 arg2);
-s32  func_ov030_020a9d00(FieldEventManager* eventMgr, FieldEvent event);
-void func_ov030_020a9db8(FieldEventManager* eventMgr, FieldEvent event);
+BOOL FldEvent_ClearScene(FieldEventManager* eventMgr);
+void FldEvent_RunScript(FieldEventManager* eventMgr);
+void FldEvent_BeginScript(FieldEventManager* eventMgr, FieldEvent event, s32 humanIndex);
+BOOL FldEvent_FadeToEvent(FieldEventManager* eventMgr, FieldEvent event);
+void FldEvent_FinishTouchEvent(FieldEventManager* eventMgr, FieldEvent event);
 // Creates a choice window from count promoted integer message IDs.
-s32  func_ov030_020a9f54(FieldEventManager* eventMgr, s32 (*callback)(FieldEventManager*), s32 arg2, u16 count, ...);
-s32  func_ov030_020aa0c8(FieldEventManager* eventMgr, s32 arg1, s16 arg2, s16 arg3, s32 (*arg4)(FieldEventManager*));
-void func_ov030_020aa9f4(FieldEventManager* eventMgr, s16 arg1, s16 arg2, s16 arg3);
-u8   func_ov030_020aaad8(void);
+s32  FldEvent_RunChoice(FieldEventManager* eventMgr, s32 (*callback)(FieldEventManager*), s32 question, u16 count, ...);
+s32  FldEvent_RunTalkPrompt(FieldEventManager* eventMgr, s32 speakerPose, s16 badgeEvent, s16 skipEvent,
+                            s32 (*keywordCallback)(FieldEventManager*));
+void FldEvent_AddKeyword(FieldEventManager* eventMgr, s16 keyword, s16 desc, s16 category);
+u8   Field_GetTopBrand(void);
 void FldEvent_GrantItem(FieldEventManager* eventMgr, u16 itemID);
-void FldEvent_GrantPin(FieldEventManager* eventMgr, u16 itemID);
-void func_ov030_020aac28(FieldEventManager* eventMgr, u16 itemID);
+void FldEvent_GrantMasteredPin(FieldEventManager* eventMgr, u16 itemID);
+void FldEvent_GrantStockpiledPin(FieldEventManager* eventMgr, u16 itemID);
 
 #endif // FIELD_EVENT_EVENTMANAGER_H

@@ -5,7 +5,7 @@
 
 extern const BinIdentifier Iden_NpcCeparateRG;
 extern const u8            FieldAreaZones[44];
-extern const u8            data_ov030_020dbdd8[88];
+extern const u8            FldEvent_OpLengths[88];
 extern void (*const data_ov030_020dbe30[44])(void);
 extern char Field_SequenceNameStr[];
 extern char Field_ShopDataPath[];

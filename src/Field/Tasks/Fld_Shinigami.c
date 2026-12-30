@@ -690,7 +690,7 @@ static s32 Fld_Shinigami_UpdateSeals(TaskPool* pool, Fld_Shinigami* shini) {
         sel = Fld_Shinigami_FindTouchedSeal(pool, shini);
         if (sel == 0) {
             Fld_Shinigami_SelectSeal(pool, shini, sel);
-            Field_SetTouchEventResult(3);
+            Field_SetTouchEventResult(TOUCH_RESULT_QUIT);
             SndMgr_PlaySEWithPan(SEIDX_SE_KEYWORD_SWITCH, 0xE2);
             shini->unk_28 = 1;
             Fld_ShinigamiCoin_Suppress(EasyTask_GetTaskById(pool, shini->taskId[5]));
@@ -723,8 +723,8 @@ static void Fld_Shinigami_SelectSeal(TaskPool* pool, Fld_Shinigami* shini, s32 s
 static s32 Fld_Shinigami_ApplySelection(TaskPool* pool, Fld_Shinigami* shini) {
     if (shini->unk_24 == 1) {
         Fld_TouchCommand_SetCommand(EasyTask_GetTaskById(pool, shini->taskId[3]), 2);
-        Field_SetTouchEventResult(5);
-        Field_SetTouchEventTarget(0xD);
+        Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+        Field_SetTouchEventTarget(COIN_CUE_EXAMINE);
         SndMgr_PlaySEWithPan(SEIDX_SE_KEYWORD_SWITCH, 0x23);
         Fld_ShinigamiCoin_Suppress(EasyTask_GetTaskById(pool, shini->taskId[5]));
     }

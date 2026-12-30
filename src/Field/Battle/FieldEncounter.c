@@ -72,8 +72,8 @@ static void Field_SpawnHuman(FieldEventManager* mgr, FieldPos pos, s32 level, Fl
 static void Field_SpawnStandingHuman(FieldEventManager* mgr, FieldPos pos, s32 level, FldSpawnTemplate tmpl, s32 angle);
 
 void func_ov030_020aac84(FieldEventManager* mgr) {
-    if (gSaveData.unk_24A0[gSaveData.unk_249C] == 72) {
-        func_ov030_020a7b50(mgr);
+    if (gSaveData.eventScript[gSaveData.eventScriptPos] == 72) {
+        FldEvent_RunScript(mgr);
     }
 }
 
@@ -85,8 +85,8 @@ BOOL Field_HasBustShotsOnBothSides(void) {
     s32                i;
 
     for (i = 0; i < 35; i++) {
-        if (mgr->unk_21BBC[i] != -1) {
-            if (Fld_BustShot_GetPosX(EasyTask_GetTaskById(&mgr->taskPool, mgr->unk_21BBC[i])) < 128) {
+        if (mgr->taskId_BustShots[i] != -1) {
+            if (Fld_BustShot_GetPosX(EasyTask_GetTaskById(&mgr->taskPool, mgr->taskId_BustShots[i])) < 128) {
                 foundLo = TRUE;
             } else {
                 foundHi = TRUE;
@@ -100,7 +100,7 @@ BOOL Field_HasBustShotsOnBothSides(void) {
 }
 
 s32 func_ov030_020aad28(void) {
-    return data_ov030_02109d60->unk_21CEC;
+    return data_ov030_02109d60->shiftWindowsLeft;
 }
 
 s32 func_ov030_020aad40(void) {
@@ -182,8 +182,8 @@ static BOOL Field_CheckEventTriggers(FieldEventManager* mgr) {
         if (wantHook && func_ov030_020b5d4c(EasyTask_GetTaskById(&mgr->taskPool, mgr->taskId_Humans[npcIndex])) < hookY) {
             return TRUE;
         }
-        mgr->unk_22E14     = 0;
-        gSaveData.unk_2498 = 0;
+        mgr->unk_22E14          = 0;
+        gSaveData.isEventActive = FALSE;
         FldEvent_BeginScript(mgr, func_ov030_020b5cd8(EasyTask_GetTaskById(&mgr->taskPool, mgr->taskId_Humans[npcIndex])),
                              npcIndex);
         return TRUE;
@@ -351,7 +351,7 @@ static BOOL func_ov030_020ab494(FieldEventManager* mgr) {
         return FALSE;
     }
     func_ov030_020aec1c(7);
-    gSaveData.unk_2498 = 0;
+    gSaveData.isEventActive = FALSE;
     FldEvent_BeginScript(mgr, func_ov030_020ab454(), 0);
     return TRUE;
 }
@@ -429,12 +429,12 @@ void Field_MainUpdate(FieldEventManager* mgr) {
 }
 
 void Field_ScriptUpdate(FieldEventManager* mgr) {
-    func_ov030_020a7b50(mgr);
+    FldEvent_RunScript(mgr);
     if (mgr->unk_21ABC != 0) {
         mgr->exitRequest = 2;
         SndMgr_StartPlayingSE(SEIDX_SE_BATTLE_IN);
         DebugOvlDisp_Pop();
-    } else if (gSaveData.unk_2498 == 0) {
+    } else if (gSaveData.isEventActive == FALSE) {
         if (mgr->unk_21AD0 != 0) {
             mgr->unk_21AD0  = 0;
             mgr->activeExit = &mgr->unk_21AF8;
@@ -467,11 +467,11 @@ void Field_InitState(FieldEventManager* mgr) {
     gSaveData.unk_245A    = 1;
     mgr->scanPhase        = 5;
     mgr->unk_21AC8        = 1;
-    mgr->unk_21A5C        = 0;
+    mgr->topBgMode        = 0;
     mgr->talkEventActive  = 0;
     mgr->unk_21AD0        = 0;
     mgr->unk_21ACC        = 1;
-    mgr->unk_216C8        = -1;
+    mgr->taskId_TalkTitle = -1;
     mgr->unk_21A90        = -1;
     mgr->unk_21A94        = -1;
     mgr->unk_21A6C        = 0;
@@ -483,13 +483,13 @@ void Field_InitState(FieldEventManager* mgr) {
     mgr->unk_216E8        = -1;
     mgr->taskId_Raster    = -1;
     mgr->taskId_EventMail = -1;
-    mgr->unk_21A24        = -1;
+    mgr->taskId_TouchNext = -1;
     mgr->taskId_Choice    = -1;
     Fld_TouchShine_SetActiveCount(0);
     mgr->unk_21AF0         = 0;
     mgr->unk_21AF4         = 0;
     mgr->exitRequest       = 0;
-    mgr->touchEventKind    = 0;
+    mgr->touchEventKind    = TOUCH_KIND_NONE;
     mgr->blendTimer        = 0;
     mgr->unk_21AAC         = 0;
     mgr->blendEva          = 0;
@@ -499,14 +499,14 @@ void Field_InitState(FieldEventManager* mgr) {
     mgr->mapJumpArrowCount = 0;
     mgr->eventPictureId    = 0;
     mgr->unk_22E14         = 0;
-    mgr->touchEventResult  = 0;
+    mgr->touchEventResult  = TOUCH_RESULT_NONE;
     mgr->unk_21ABC         = 0;
     mgr->drawnHumanCount   = 0;
-    mgr->unk_22E2C         = 3;
+    mgr->nextAutoPose      = 3;
     mgr->lightLevel        = 31;
     FldEvent_InitState(mgr);
-    mgr->unk_21AC4 = 0;
-    mgr->unk_21A28 = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_NpcCeparate, 74, FALSE);
+    mgr->fieldObjectsLoaded = 0;
+    mgr->unk_21A28          = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_NpcCeparate, 74, FALSE);
     FieldBg_ResetScanSeen(mgr);
     func_ov030_020aec1c(3);
     func_ov030_020aec1c(2);
@@ -518,10 +518,10 @@ void Field_ReleasePacks(FieldEventManager* mgr) {
 }
 
 static void func_ov030_020abbcc(FieldEventManager* mgr) {
-    if (mgr->unk_21AC4 != 0) {
+    if (mgr->fieldObjectsLoaded != 0) {
         func_ov030_020b7aac(&mgr->unk_2191C);
         ObjResMgr_ReleaseResource(g_ObjResourceManagers[2], mgr->unk_21A9C);
-        mgr->unk_21AC4 = 0;
+        mgr->fieldObjectsLoaded = 0;
     }
 }
 
@@ -1018,11 +1018,11 @@ static void Field_InitHumans(FieldEventManager* mgr) {
     func_ov030_020b7744(&mgr->unk_2191C, mgr->unk_21610);
     offset = (u32)(data_02065fd4(2048, 0, 1) << 16) >> 13;
     func_ov030_020acd98(mgr, &offset);
-    mgr->canSpawnHumans = 1;
-    mgr->unk_21AC4      = 1;
-    mgr->unk_21AE8      = 0;
-    mgr->unk_21AE4      = 0;
-    mgr->unk_21AEC      = 0;
+    mgr->canSpawnHumans     = 1;
+    mgr->fieldObjectsLoaded = 1;
+    mgr->unk_21AE8          = 0;
+    mgr->unk_21AE4          = 0;
+    mgr->unk_21AEC          = 0;
     mgr->taskId_ScanArea =
         Fld_ScanArea_CreateTask(&mgr->taskPool, &mgr->origin, &gSaveData.fieldPos, mgr->unk_21AA0, mgr->unk_21AA4);
     if (gSaveData.fieldArea == 41) {
@@ -1031,7 +1031,7 @@ static void Field_InitHumans(FieldEventManager* mgr) {
         }
     }
     gSaveData.unk_311E = 0;
-    func_ov030_020c6150(&mgr->unk_21D30);
+    func_ov030_020c6150(&mgr->humanSpriteCache);
     mgr->humanCount = 0;
     Field_SpawnHumans(mgr);
 }
@@ -1112,13 +1112,13 @@ void Field_CreateObjects(FieldEventManager* mgr) {
     mgr->unk_21A2C    = Data_GetPackEntryData(mgr->unk_21A28, 1);
     mgr->humanPalette = PaletteMgr_AcquireContiguous(g_PaletteManagers[2], mgr->unk_21A2C, 5, 1);
     Field_CreateHud(mgr);
-    mgr->taskId_Badge       = Fld_Badge_CreateTask(&mgr->taskPool, mgr->dataType, 240, 176, 0, 0);
-    mgr->taskId_KeywordMenu = -1;
-    mgr->unk_216BC          = -1;
-    mgr->unk_216C0          = -1;
-    mgr->unk_216CC          = -1;
-    if (mgr->unk_216C8 == -1 && mgr->talkEventActive != 0) {
-        mgr->unk_216C8 = Fld_TalkEventTitle_CreateTask(&mgr->taskPool, mgr->dataType);
+    mgr->taskId_Badge         = Fld_Badge_CreateTask(&mgr->taskPool, mgr->dataType, 240, 176, 0, 0);
+    mgr->taskId_KeywordMenu   = -1;
+    mgr->taskId_TalkBadge     = -1;
+    mgr->taskId_KeywordDecide = -1;
+    mgr->taskId_SpeakerDecide = -1;
+    if (mgr->taskId_TalkTitle == -1 && mgr->talkEventActive != 0) {
+        mgr->taskId_TalkTitle = Fld_TalkEventTitle_CreateTask(&mgr->taskPool, mgr->dataType);
     }
     Field_InitHumans(mgr);
 }
@@ -1217,9 +1217,9 @@ void Field_LoadEventPicture(FieldEventManager* mgr) {
 
 void Field_LoadTouchEventBg(FieldEventManager* mgr) {
     s32 entryIndex = 8;
-    if (mgr->touchEventKind == 3) {
+    if (mgr->touchEventKind == TOUCH_KIND_COIN) {
         entryIndex = 9;
-    } else if ((u16)(s16)(mgr->touchEventKind - 4) <= 1) {
+    } else if (mgr->touchEventKind == TOUCH_KIND_POLISH || mgr->touchEventKind == TOUCH_KIND_POLISH_NO_TOOLS) {
         entryIndex = 10;
     }
 
@@ -1242,10 +1242,10 @@ void Field_LoadTouchEventBg(FieldEventManager* mgr) {
     DatMgr_ReleaseData(pack);
     Fld_TouchShine_SetActiveCount(0);
 
-    if (mgr->touchEventKind == 3) {
+    if (mgr->touchEventKind == TOUCH_KIND_COIN) {
         mgr->unk_21A90 = Fld_Shinigami_CreateTask(&mgr->taskPool, mgr->dataType);
-        mgr->unk_21A94 = Fld_TouchCommand_CreateTaskWithMsg(&mgr->taskPool, mgr->dataType, mgr->unk_21D28, 0);
-    } else if ((u16)(s16)(mgr->touchEventKind - 4) <= 1) {
+        mgr->unk_21A94 = Fld_TouchCommand_CreateTaskWithMsg(&mgr->taskPool, mgr->dataType, mgr->touchEventMessage, 0);
+    } else if (mgr->touchEventKind == TOUCH_KIND_POLISH || mgr->touchEventKind == TOUCH_KIND_POLISH_NO_TOOLS) {
         mgr->unk_21A90 = Fld_Brush_CreateTask(&mgr->taskPool, mgr->dataType);
     } else {
         mgr->unk_21A90 = Fld_Touch_CreateTask(&mgr->taskPool, mgr->dataType);

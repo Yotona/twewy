@@ -100,8 +100,8 @@ static void Fld_TalkEventKeywordMenu_StateOpen(TaskPool* pool, Task* task) {
     menu->unk_00 = Fld_TalkEventPlate_CreateTask(pool, menu->unk_48, var_r8, var_r9, var_r5);
 
     for (s16 i = 0; i < menu->unk_3C; i++) {
-        menu->unk_08[i] = Fld_TalkEventStringPlate_CreateTask(pool, menu->unk_48, var_r8, var_r9, gSaveData.unk_2508[i],
-                                                              gSaveData.unk_24C8[i], 1);
+        menu->unk_08[i] = Fld_TalkEventStringPlate_CreateTask(pool, menu->unk_48, var_r8, var_r9,
+                                                              gSaveData.keywordCategories[i], gSaveData.keywords[i], 1);
         var_r9 += 20;
     }
     menu->unk_04 = Fld_TalkEventPlate_CreateTask(pool, menu->unk_48, var_r8, (s16)(var_r9 - 0x14), 3);

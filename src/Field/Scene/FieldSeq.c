@@ -46,9 +46,9 @@ void func_ov030_020ae96c(s32 area) {
         gSaveData.fieldPos.y = 0x11B000;
     }
 
-    gSaveData.unk_2498 = 0;
-    gSaveData.unk_24B8 = 0;
-    gSaveData.unk_24B4 = 0;
+    gSaveData.isEventActive    = FALSE;
+    gSaveData.isEventPending   = 0;
+    gSaveData.fieldEntryReason = 0;
 }
 
 void func_ov030_020aeaa0(s32 area, s32 flags) {

@@ -648,13 +648,13 @@ const s16 EvScript_BustUpTest14[] = {
     EVOP_END,
 };
 
-const s32 FieldBustShotPoseBounds[35] = {
+const FieldBustShotPoseTable FieldBustShotPoseBounds = {{
     17, 35, 49, 65, 78, 83, 91, 99,
     108, 120, 130, 136, 146, 154, 162, 169,
     176, 183, 190, 196, 202, 208, 215, 222,
     223, 224, 230, 234, 241, 248, 251, 254,
     257, 260, 280,
-};
+}};
 
 const FldHumanSpawnEntry FieldArea22Routes[7] = {
     {31, 315, 0, 12, 724, 315, 0, 33, 0},

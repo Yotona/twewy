@@ -14,6 +14,12 @@ typedef enum {
     GATE_UNKNOWN51 = 51,
 } EventGate;
 
+// Bits of gSaveData.unk_246C
+typedef enum {
+    FIELD_FLAG_EXAMINE_SEAL = 2, // the examine tool is offered in touch events
+    FIELD_FLAG_PAT_SEAL     = 3, // the pat tool is offered in touch events
+} FieldFlag;
+
 void FldGate_Set(EventGate gate);
 void FldGate_Clear(EventGate gate);
 BOOL FldGate_Get(EventGate gate);

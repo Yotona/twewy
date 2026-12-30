@@ -577,8 +577,8 @@ void Result_StageBattleWaitExit(ResultState* state) {
 
     if (TouchInput_WasTouchPressed() || (InputStatus.buttonState.pressedButtons & 1)) {
         SndMgr_StartPlayingSE(SEIDX_SE_BATTLE_OUT);
-        gSaveData.unk_24B4 = 2;
-        result->exitTarget = 0;
+        gSaveData.fieldEntryReason = 2;
+        result->exitTarget         = 0;
         DebugOvlDisp_ReplaceTop((OverlayCB)Result_StageFadeOut, state, PROCESS_STAGE_INIT);
     }
 }

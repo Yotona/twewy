@@ -456,7 +456,7 @@ void MenuTop_Init(MenuTopState* state) {
         CriSndMgr_PlayFile(gSaveData.bgmFile);
         gSaveData.unk_1AB4 &= ~1;
     }
-    gSaveData.unk_24B4 = 1;
+    gSaveData.fieldEntryReason = 1;
 }
 
 void MenuTop_Update(MenuTopState* state) {

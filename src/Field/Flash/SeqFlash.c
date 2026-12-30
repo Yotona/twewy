@@ -1019,9 +1019,9 @@ void SeqFlash_Update(SeqFlashState* state) {
 
     if (gSaveData.flashSequence == 47) {
         OverlayTag tag;
-        gSaveData.unk_24B4          = 0;
-        gSaveData.unk_24B8          = 1;
-        gSaveData.currentStoryEvent = 778;
+        gSaveData.fieldEntryReason = 0;
+        gSaveData.isEventPending   = 1;
+        gSaveData.currentEvent     = 778;
         SeqFlash_SetupBattle(46);
         MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_3_ID, ProcessOverlay_Battle, NULL, PROCESS_STAGE_INIT);
     } else if (gSaveData.flashSequence == 48) {
@@ -1030,8 +1030,8 @@ void SeqFlash_Update(SeqFlashState* state) {
         MainOvlDisp_ReplaceTop(&tag, (s32)&OVERLAY_3_ID, ProcessOverlay_Battle, NULL, PROCESS_STAGE_INIT);
     } else if (gSaveData.flashSequence == 49) {
         OverlayTag tag;
-        gSaveData.unk_24B8          = 1;
-        gSaveData.currentStoryEvent = 779;
+        gSaveData.isEventPending = 1;
+        gSaveData.currentEvent   = 779;
         MainOvlDisp_ReplaceTop(&tag, (s32)&SEQFLASH_OVL_RESULT, ProcessOverlay_Result, NULL, PROCESS_STAGE_INIT);
     } else if (gSaveData.flashSequence == 51) {
         OverlayTag tag;

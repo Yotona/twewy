@@ -21,6 +21,11 @@ typedef struct {
     /* 0x6 */ u16 hi2;
 } FldEncounterRanges;
 
+// Exclusive upper pose id of each character's bust shots.
+typedef struct {
+    /* 0x00 */ s32 bounds[35];
+} FieldBustShotPoseTable; // Size: 0x8C
+
 typedef s32 (*FieldEventRewardFunc)(FieldEventManager*);
 
 extern const s16           EvScript_FocusReturn[1];
@@ -57,9 +62,9 @@ extern const FldLuckEntry  FldLuckEntries_Event0680[3];
 extern const s16                FieldHumanSpawnPercents[24][2];
 extern const FldEncounterRanges FieldEncounterRangesByRank[13]; // by brand group
 // Fixed NPC placements of area 5: x, y (pixels), unk_08 (-1 = by brand ranking), unk_0A.
-extern const s16 FieldArea5HumanPlacements[14][4];
-extern const s32 FieldBustShotPoseBounds[35];
-extern const s32 Field_AreaTitleKinds[44];
+extern const s16                    FieldArea5HumanPlacements[14][4];
+extern const FieldBustShotPoseTable FieldBustShotPoseBounds;
+extern const s32                    Field_AreaTitleKinds[44];
 extern s32 (*const FieldChapterEventChecks[44])(FieldEventManager*);
 extern const FieldEventRewardFunc FieldChapterEventHandlers[44];
 extern const FieldEventRewardFunc FieldChapterPartnerTalks[44];

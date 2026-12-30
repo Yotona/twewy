@@ -3,6 +3,24 @@
 
 #include "Field/Event/EventManager.h"
 
+// What the sub screen background shows.
+typedef enum {
+    TOP_BG_NONE         = 0,
+    TOP_BG_AREA         = 1, // the area being explored, with its name
+    TOP_BG_EVENT        = 2, // the area as an event backdrop, or a shop
+    TOP_BG_EVENT_LOADED = 3, // backdrop loaded by EVOP_LOAD_AREA_BG in this step
+    TOP_BG_SCAN         = 4,
+    TOP_BG_SCAN_ALT     = 5,
+    TOP_BG_TOUCH_EVENT  = 7,
+    TOP_BG_SCAN_LEVEL   = 8,  // scan background coloured by the Noise level
+    TOP_BG_EVENT_OTHER  = 9,  // backdrop of an area other than the current one
+    TOP_BG_RELOAD       = 10, // forces the next FieldBg_SetTopBgMode to load
+} FieldTopBgMode;
+
+enum {
+    AREA_BG_CURRENT = 73, // EVOP_LOAD_AREA_BG operand for the current area
+};
+
 s32  FieldBg_IsAreaTitleDone(FieldEventManager* mgr);
 void FieldBg_UpdateWalkSpeed(FieldEventManager* mgr);
 void FieldBg_ResetScanSeen(FieldEventManager* mgr);

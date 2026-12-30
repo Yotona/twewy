@@ -251,7 +251,7 @@ static s32 Fld_GetItem_RunTask(TaskPool* pool, Task* task, void* args, s32 stage
     return stages.iter[stage](pool, task, args);
 }
 
-s32 Fld_GetItem_CreateTask(TaskPool* pool, s32 arg1, s16 arg2) {
+s32 Fld_GetItem_CreateTask(TaskPool* pool, s32 arg1, u16 arg2) {
     Fld_GetItem_Args args;
     args.unk_0 = arg1;
     args.unk_4 = arg2;

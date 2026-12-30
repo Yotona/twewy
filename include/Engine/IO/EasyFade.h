@@ -23,6 +23,15 @@ typedef enum {
 } FaderMode;
 
 /**
+ * @brief Brightness levels at the ends and the middle of the fade range.
+ */
+enum {
+    BRIGHTNESS_BLACK  = -16, ///< Fully black
+    BRIGHTNESS_NORMAL = 0,   ///< Unmodified picture
+    BRIGHTNESS_WHITE  = 16,  ///< Fully white
+};
+
+/**
  * @struct Fader
  * @brief Manages the state and parameters of a single display's fade operation.
  */

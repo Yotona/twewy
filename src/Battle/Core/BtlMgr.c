@@ -2045,11 +2045,11 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
             }
 
             if (gSaveData.unk_3140 & 2) {
-                gSaveData.unk_24B4 = 5;
+                gSaveData.fieldEntryReason = 5;
             } else if (gSaveData.playerStats.activePartner != 0xFF) {
-                gSaveData.unk_24B4 = 3;
+                gSaveData.fieldEntryReason = 3;
             } else {
-                gSaveData.unk_24B4 = 4;
+                gSaveData.fieldEntryReason = 4;
             }
             MainOvlDisp_ReplaceTop(&tag2, &OVERLAY_30_ID, func_ov030_020ae92c, NULL, 0);
             return;
@@ -2085,7 +2085,7 @@ static void BtlMgr_LeaveBattle(BattleMgrWork* work) {
                 gSaveData.unk_3134 = 0x31;
                 MainOvlDisp_ReplaceTop(&tag, &OVERLAY_30_ID, func_ov030_020ae92c, (void*)&data_ov003_020d4f74, 0);
             } else {
-                gSaveData.unk_24B4 = 5;
+                gSaveData.fieldEntryReason = 5;
                 MainOvlDisp_ReplaceTop(&tag2, &OVERLAY_30_ID, func_ov030_020ae92c, NULL, 0);
             }
             return;
@@ -2142,7 +2142,7 @@ static void BtlMgr_LeaveRetry(BattleMgrWork* work) {
         case 0: {
             OverlayTag tag;
 
-            gSaveData.unk_24B4 = 2;
+            gSaveData.fieldEntryReason = 2;
             CriSndMgr_Stop(gSaveData.unk_313C);
             MainOvlDisp_ReplaceTop(&tag, &OVERLAY_30_ID, func_ov030_020ae92c, NULL, 0);
             return;
@@ -2151,7 +2151,7 @@ static void BtlMgr_LeaveRetry(BattleMgrWork* work) {
         case 3: {
             OverlayTag tag;
 
-            gSaveData.unk_24B4 = 4;
+            gSaveData.fieldEntryReason = 4;
             CriSndMgr_Stop(gSaveData.unk_313C);
             MainOvlDisp_ReplaceTop(&tag, &OVERLAY_30_ID, func_ov030_020ae92c, NULL, 0);
             return;

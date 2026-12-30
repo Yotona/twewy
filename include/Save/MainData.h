@@ -178,28 +178,27 @@ typedef struct MainData {
     /* 0x247C */ u32            unk_247C;
     /* 0x2480 */ u32            unk_2480;
     /* 0x2484 */ u32            unk_2484;
-    /* 0x2488 */ u32            unk_2488;
+    /* 0x2488 */ u32            isNormalPlay; // cleared by the debug field and event selects
     /* 0x248C */ s32            unk_248C;
     /* 0x2490 */ s32            unk_2490;
     /* 0x2494 */ s32            unk_2494;
-    /* 0x2498 */ s32            unk_2498;
-    /* 0x249C */ s32            unk_249C;
-    /* 0x24A0 */ s16*           unk_24A0;
-    /* 0x24A4 */ u32            unk_24A4;
-    /* 0x24A8 */ u16            unk_24A8;
-    /* 0x24AA */ char           unk_24AA[0x24AC - 0x24AA];
-    /* 0x24AC */ u32            unk_24AC;
-    /* 0x24B0 */ s16*           unk_24B0;
-    /* 0x24B4 */ u16            unk_24B4;
+    /* 0x2498 */ BOOL           isEventActive;     // whether an event is active, blocking player and menus
+    /* 0x249C */ s32            eventScriptPos;    // program counter for the current event script
+    /* 0x24A0 */ s16*           eventScript;       // pointer to the current event script
+    /* 0x24A4 */ u32            eventHumanIndex;   // NPC that was talked to
+    /* 0x24A8 */ s32            eventWaitCounter;
+    /* 0x24AC */ u32            eventReturnPos;    // eventScriptPos to resume after a subroutine script
+    /* 0x24B0 */ s16*           eventReturnScript; // eventScript to resume after a subroutine script
+    /* 0x24B4 */ u16            fieldEntryReason;  // 0 = event or area, 1 = phone menu, 2-5 = battle, 6-7 = Tin Pin
     /* 0x24B6 */ u16            unk_24B6;
-    /* 0x24B8 */ u32            unk_24B8;
-    /* 0x24BC */ u16            currentStoryEvent; // Most recently completed story event, for progress gating and rewards
+    /* 0x24B8 */ BOOL           isEventPending;    // currentEvent starts once the field is loaded
+    /* 0x24BC */ u16            currentEvent;      // the actively running/pending event
     /* 0x24BE */ u16            mailEvent;
     /* 0x24C0 */ u16            unk_24C0;
     /* 0x24C2 */ u16            unk_24C2;
-    /* 0x24C4 */ u32            unk_24C4;
-    /* 0x24C8 */ s32            unk_24C8[16];
-    /* 0x2508 */ s32            unk_2508[16]; // parallel to unk_24C8
+    /* 0x24C4 */ u32            selectedKeyword;       // index into keywords
+    /* 0x24C8 */ s32            keywords[16];
+    /* 0x2508 */ s32            keywordCategories[16]; // KeywordCategory
     /* 0x2548 */ s16            areaPopulation[44];
     /* 0x25A0 */ char           unk_25A0[0x2648 - 0x25A0];
     union {

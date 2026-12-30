@@ -48,13 +48,13 @@ static s32 Fld_Touch_RunTask(TaskPool* pool, Task* task, void* args, s32 stage);
 static const TaskHandle Tsk_Fld_Touch = {"Tsk_Fld_Touch", Fld_Touch_RunTask, sizeof(Ov030TouchData)};
 
 static const Ov030TouchPair Fld_Touch_AreaEvents[7] = {
-    { 6, 3},
-    { 9, 3},
-    {12, 3},
-    {15, 3},
-    {18, 3},
-    {21, 2},
-    {23, 1},
+    {EVENT_TOUCH_STROKE_HEAD_1, 3},
+    {EVENT_TOUCH_STROKE_NECK_1, 3},
+    {EVENT_TOUCH_STROKE_HAND_1, 3},
+    { EVENT_TOUCH_STROKE_LEG_1, 3},
+    {EVENT_TOUCH_STROKE_TAIL_1, 3},
+    {EVENT_TOUCH_STROKE_BASE_1, 2},
+    { EVENT_TOUCH_STROKE_OTHER, 1},
 };
 
 static const Ov030TouchRegion Fld_Touch_Areas[11] = {
@@ -208,17 +208,17 @@ static s32 Fld_Touch_RubArea(Ov030TouchData* arg0, s32 arg1) {
         if (entry->value >= 0x64) {
             Fld_Touch_ResetRubProgress(arg0);
             if (arg1 == 6) {
-                Field_SetTouchEventResult(4);
-                Field_SetTouchEventTarget(0x17);
+                Field_SetTouchEventResult(TOUCH_RESULT_SCRIPT);
+                Field_SetTouchEventTarget(EVENT_TOUCH_STROKE_OTHER);
             } else if (entry->count < Fld_Touch_AreaEvents[arg1].b) {
-                Field_SetTouchEventResult(4);
+                Field_SetTouchEventResult(TOUCH_RESULT_SCRIPT);
                 Field_SetTouchEventTarget((s16)(entry->count + Fld_Touch_AreaEvents[arg1].a));
                 entry->count += 1;
             } else if (arg1 == 5) {
-                Field_SetTouchEventResult(1);
+                Field_SetTouchEventResult(TOUCH_RESULT_COMPLETE);
                 arg0->unk48 = 1;
             } else {
-                Field_SetTouchEventResult(2);
+                Field_SetTouchEventResult(TOUCH_RESULT_COMPLETE_ALT);
                 arg0->unk48 = 1;
             }
         }
@@ -244,7 +244,7 @@ static s32 Fld_Touch_Update(TaskPool* pool, Task* task, void* args) {
         if (r5 != -1) {
             Fld_Touch_SelectSeal(pool, data, r5);
             if (r5 == 0) {
-                Field_SetTouchEventResult(3);
+                Field_SetTouchEventResult(TOUCH_RESULT_QUIT);
                 SndMgr_PlaySEWithPan(0xC4, 0xE2);
                 data->unk48 = 1;
             } else if (r5 == 1) {
@@ -252,16 +252,16 @@ static s32 Fld_Touch_Update(TaskPool* pool, Task* task, void* args) {
                 Fld_TouchCommand_SetCommand(EasyTask_GetTaskById(pool, data->taskIds[3]), 2);
                 Fld_TouchCursor_SetAnimation(EasyTask_GetTaskById(pool, data->taskIds[4]), 1);
                 if (data->unk1C != 1) {
-                    Field_SetTouchEventResult(4);
-                    Field_SetTouchEventTarget(0x19);
+                    Field_SetTouchEventResult(TOUCH_RESULT_SCRIPT);
+                    Field_SetTouchEventTarget(EVENT_TOUCH_SEARCH_SELECT);
                     SndMgr_PlaySEWithPan(0xC4, 0x23);
                 }
             } else if (r5 == 2) {
                 Fld_TouchCommand_SetCommand(EasyTask_GetTaskById(pool, data->taskIds[3]), 1);
                 Fld_TouchCursor_SetAnimation(EasyTask_GetTaskById(pool, data->taskIds[4]), 2);
                 if (data->unk1C != 2) {
-                    Field_SetTouchEventResult(4);
-                    Field_SetTouchEventTarget(5);
+                    Field_SetTouchEventResult(TOUCH_RESULT_SCRIPT);
+                    Field_SetTouchEventTarget(EVENT_TOUCH_STROKE_SELECT);
                     SndMgr_PlaySEWithPan(0xC4, 0xE2);
                 }
             }
@@ -273,15 +273,15 @@ static s32 Fld_Touch_Update(TaskPool* pool, Task* task, void* args) {
                 s16 id = Fld_Touch_GetTouchedArea();
 
                 if (id != data->unk4C) {
-                    Field_SetTouchEventResult(4);
-                    Field_SetTouchEventTarget((s16)(Fld_Touch_GetTouchedArea() + 0x1A));
+                    Field_SetTouchEventResult(TOUCH_RESULT_SCRIPT);
+                    Field_SetTouchEventTarget((s16)(Fld_Touch_GetTouchedArea() + EVENT_TOUCH_SEARCH_HEAD));
                 }
                 data->unk4C = Fld_Touch_GetTouchedArea();
             } else if (t0 == 2) {
                 r5 = Fld_Touch_GetTouchedArea();
                 if (r5 != data->unk4C && r5 != 6) {
-                    Field_SetTouchEventResult(4);
-                    Field_SetTouchEventTarget((s16)(r5 + 0x22));
+                    Field_SetTouchEventResult(TOUCH_RESULT_SCRIPT);
+                    Field_SetTouchEventTarget((s16)(r5 + EVENT_TOUCH_STROKE_BEGIN_HEAD));
                 }
                 data->unk4C = Fld_Touch_GetTouchedArea();
             }
@@ -304,11 +304,11 @@ static s32 Fld_Touch_Update(TaskPool* pool, Task* task, void* args) {
         data->unk44++;
         if (data->unk44 > 0x258) {
             data->unk44 = 0;
-            Field_SetTouchEventResult(4);
+            Field_SetTouchEventResult(TOUCH_RESULT_SCRIPT);
             if (data->unk1C == 2) {
-                Field_SetTouchEventTarget(0x18);
+                Field_SetTouchEventTarget(EVENT_TOUCH_STROKE_NOTOUCH);
             } else {
-                Field_SetTouchEventTarget(0x21);
+                Field_SetTouchEventTarget(EVENT_TOUCH_SEARCH_NOTOUCH);
             }
         }
     }

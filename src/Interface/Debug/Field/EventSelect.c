@@ -1956,7 +1956,7 @@ void func_ov030_020b131c(EventSelectObject* object) {
 
 void func_ov030_020b1330(EventSelectObject* object) {
     Field_ResetDayProgress();
-    gSaveData.unk_2488 = 0;
+    gSaveData.isNormalPlay = 0;
     Fld_Wall_SetAllExitStates(4);
     if (gSaveData.unk_26E4 >= data_ov030_020de334[gSaveData.unk_26E6].count) {
         gSaveData.unk_26E4 = 0;
@@ -2010,9 +2010,9 @@ void func_ov030_020b1450(EventSelectObject* object) {
 
     if (SysControl.buttonState.pressedButtons & INPUT_BUTTON_A) {
         func_ov030_020ae96c(gSaveData.fieldArea);
-        gSaveData.unk_24B4          = 0;
-        gSaveData.unk_24B8          = 1;
-        gSaveData.currentStoryEvent = data_ov030_020de334[gSaveData.unk_26E6].entries[gSaveData.unk_26E4].eventId;
+        gSaveData.fieldEntryReason = 0;
+        gSaveData.isEventPending   = 1;
+        gSaveData.currentEvent     = data_ov030_020de334[gSaveData.unk_26E6].entries[gSaveData.unk_26E4].eventId;
         MainOvlDisp_ReplaceTop(&tag, &OVERLAY_30_ID, func_ov030_020ae92c, NULL, PROCESS_STAGE_INIT);
     } else if (SysControl.buttonState.pressedButtons & INPUT_BUTTON_SELECT) {
         MainOvlDisp_Pop(&tag2);
