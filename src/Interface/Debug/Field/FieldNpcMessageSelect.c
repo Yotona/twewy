@@ -81,86 +81,51 @@ extern u8 func_ov030_020ca778(SysFont* arg0, s32 mesNo, s32 arg2, const u8* winK
 extern const TaskHandle Tsk_Task_Window;
 
 // Message range tables, defined in the field data blobs.
-extern const FldNpcMesRange FieldEncounterRangesByChapterGroup;
-extern const FldNpcMesRange data_ov030_020d990c;
-extern const FldNpcMesRange data_ov030_020d9914;
-extern const FldNpcMesRange data_ov030_020d991c;
-extern const FldNpcMesRange data_ov030_020da8e6;
-extern const FldNpcMesRange data_ov030_020da8f6;
-extern const FldNpcMesRange data_ov030_020da8fe;
-extern const FldNpcMesRange data_ov030_020da906;
-extern const FldNpcMesRange data_ov030_020da8ee;
-extern const FldNpcMesRange data_ov030_020da90e;
-extern const FldNpcMesRange FieldEncounterRangesByArea;
-extern const FldNpcMesRange data_ov030_020da916;
-extern const FldNpcMesRange data_ov030_020da91e;
-extern const FldNpcMesRange data_ov030_020da926;
-extern const FldNpcMesRange data_ov030_020da936;
-extern const FldNpcMesRange data_ov030_020da93e;
-extern const FldNpcMesRange data_ov030_020da946;
-extern const FldNpcMesRange data_ov030_020da94e;
-extern const FldNpcMesRange data_ov030_020da956;
-extern const FldNpcMesRange data_ov030_020da95e;
-extern const FldNpcMesRange data_ov030_020da966;
-extern const FldNpcMesRange data_ov030_020da96e;
-extern const FldNpcMesRange data_ov030_020da976;
-extern const FldNpcMesRange data_ov030_020da986;
-extern const FldNpcMesRange data_ov030_020da98e;
-extern const FldNpcMesRange FieldEncounterRangesByRank;
-extern const FldNpcMesRange data_ov030_020d9f32;
-extern const FldNpcMesRange data_ov030_020d9f3a;
-extern const FldNpcMesRange data_ov030_020d9f42;
-extern const FldNpcMesRange data_ov030_020d9f4a;
-extern const FldNpcMesRange data_ov030_020d9f52;
-extern const FldNpcMesRange data_ov030_020d9f5a;
-extern const FldNpcMesRange data_ov030_020d9f62;
-extern const FldNpcMesRange data_ov030_020d9f6a;
-extern const FldNpcMesRange data_ov030_020d9f72;
-extern const FldNpcMesRange data_ov030_020d9f7a;
-extern const FldNpcMesRange data_ov030_020d9f82;
-extern const FldNpcMesRange data_ov030_020d9f8a;
+extern const FldNpcMesRange FieldEncounterRangesByChapterGroup[4];
+extern const FldNpcMesRange FieldEncounterRangesByRank[13];
+extern const FldNpcMesRange FieldEncounterRangesByArea[23];
 
 static const char* FldNpcMesSelSequence = "Seq_FldNpcMesSel()";
 
 static const FldNpcMesEntry FldNpcMesSelTable[FLD_NPC_MES_COUNT] = {
-    [0]  = {        "SHIKI_FREE", &FieldEncounterRangesByChapterGroup},
-    [2]  = {         "BEAT_FREE",                &data_ov030_020d9914},
-    [1]  = {       "JOSHUA_FREE",                &data_ov030_020d990c},
-    [6]  = {         "MAP_ce003",                &data_ov030_020da8fe},
-    [3]  = {     "KAIKETSU_FREE",                &data_ov030_020d991c},
-    [7]  = {         "MAP_ce004",                &data_ov030_020da906},
-    [8]  = {         "MAP_no001",                &data_ov030_020da8ee},
-    [9]  = {         "MAP_no002",                &data_ov030_020da90e},
-    [10] = {         "MAP_no003",         &FieldEncounterRangesByArea},
-    [11] = {         "MAP_no004",                &data_ov030_020da916},
-    [5]  = {         "MAP_ce002",                &data_ov030_020da8f6},
-    [13] = {         "MAP_no006",                &data_ov030_020da926},
-    [14] = {         "MAP_no008",                &data_ov030_020da936},
-    [15] = {         "MAP_no009",                &data_ov030_020da93e},
-    [16] = {         "MAP_no010",                &data_ov030_020da946},
-    [17] = {         "MAP_ea001",                &data_ov030_020da94e},
-    [18] = {         "MAP_ea002",                &data_ov030_020da956},
-    [19] = {         "MAP_ea003",                &data_ov030_020da95e},
-    [20] = {         "MAP_so001",                &data_ov030_020da966},
-    [23] = {         "MAP_we003",                &data_ov030_020da986},
-    [21] = {         "MAP_so002",                &data_ov030_020da96e},
-    [4]  = {         "MAP_ce001",                &data_ov030_020da8e6},
-    [24] = {         "MAP_we004",                &data_ov030_020da98e},
-    [25] = {         "MUSRATTUS",         &FieldEncounterRangesByRank},
-    [12] = {         "MAP_no005",                &data_ov030_020da91e},
-    [27] = {        "TIGREPUNKS",                &data_ov030_020d9f3a},
-    [22] = {         "MAP_we001",                &data_ov030_020da976},
-    [29] = {     "DRAGONCOUTURE",                &data_ov030_020d9f4a},
-    [30] = {          "HIPSNAKE",                &data_ov030_020d9f52},
-    [26] = {                "DB",                &data_ov030_020d9f32},
-    [33] = {"JUPITEROFTHEMONKEY",                &data_ov030_020d9f6a},
-    [31] = {            "PEGASO",                &data_ov030_020d9f5a},
-    [28] = {    "LAPINANGELIQUE",                &data_ov030_020d9f42},
-    [34] = {          "PAVOREAL",                &data_ov030_020d9f72},
-    [32] = {     "SHEEPHEAVENLY",                &data_ov030_020d9f62},
-    [35] = {      "NATURALPUPPY",                &data_ov030_020d9f7a},
-    [36] = {          "WILDBOAR",                &data_ov030_020d9f82},
-    [37] = {            "GATITO",                &data_ov030_020d9f8a},
+    [0]  = {        "SHIKI_FREE", &FieldEncounterRangesByChapterGroup[0]},
+    [2]  = {         "BEAT_FREE", &FieldEncounterRangesByChapterGroup[2]},
+    [1]  = {       "JOSHUA_FREE", &FieldEncounterRangesByChapterGroup[1]},
+    [6]  = {         "MAP_ce003",         &FieldEncounterRangesByArea[4]},
+    [3]  = {     "KAIKETSU_FREE", &FieldEncounterRangesByChapterGroup[3]},
+    [7]  = {         "MAP_ce004",         &FieldEncounterRangesByArea[5]},
+    [8]  = {         "MAP_no001",         &FieldEncounterRangesByArea[2]},
+    [9]  = {         "MAP_no002",         &FieldEncounterRangesByArea[6]},
+    [10] = {         "MAP_no003",         &FieldEncounterRangesByArea[0]},
+    [11] = {         "MAP_no004",         &FieldEncounterRangesByArea[7]},
+    [5]  = {         "MAP_ce002",         &FieldEncounterRangesByArea[3]},
+    [13] = {         "MAP_no006",         &FieldEncounterRangesByArea[9]},
+    [14] = {         "MAP_no008",        &FieldEncounterRangesByArea[11]},
+    [15] = {         "MAP_no009",        &FieldEncounterRangesByArea[12]},
+    [16] = {         "MAP_no010",        &FieldEncounterRangesByArea[13]},
+    [17] = {         "MAP_ea001",        &FieldEncounterRangesByArea[14]},
+    [18] = {         "MAP_ea002",        &FieldEncounterRangesByArea[15]},
+    [19] = {         "MAP_ea003",        &FieldEncounterRangesByArea[16]},
+    [20] = {         "MAP_so001",        &FieldEncounterRangesByArea[17]},
+    [23] = {         "MAP_we003",        &FieldEncounterRangesByArea[21]},
+    [21] = {         "MAP_so002",        &FieldEncounterRangesByArea[18]},
+    [4]  = {         "MAP_ce001",         &FieldEncounterRangesByArea[1]},
+    [24] = {         "MAP_we004",        &FieldEncounterRangesByArea[22]},
+    [25] = {         "MUSRATTUS",         &FieldEncounterRangesByRank[0]},
+    [12] = {         "MAP_no005",         &FieldEncounterRangesByArea[8]},
+    [27] = {        "TIGREPUNKS",         &FieldEncounterRangesByRank[2]},
+    [22] = {         "MAP_we001",        &FieldEncounterRangesByArea[19]},
+    [29] = {     "DRAGONCOUTURE",         &FieldEncounterRangesByRank[4]},
+    [30] = {          "HIPSNAKE",         &FieldEncounterRangesByRank[5]},
+    [26] = {                "DB",         &FieldEncounterRangesByRank[1]},
+    [33] = {"JUPITEROFTHEMONKEY",         &FieldEncounterRangesByRank[8]},
+    [31] = {            "PEGASO",         &FieldEncounterRangesByRank[6]},
+    [28] = {    "LAPINANGELIQUE",         &FieldEncounterRangesByRank[3]},
+    [34] = {          "PAVOREAL",         &FieldEncounterRangesByRank[9]},
+    [32] = {     "SHEEPHEAVENLY",         &FieldEncounterRangesByRank[7]},
+    [35] = {      "NATURALPUPPY",        &FieldEncounterRangesByRank[10]},
+    [36] = {          "WILDBOAR",        &FieldEncounterRangesByRank[11]},
+    [37] = {            "GATITO",        &FieldEncounterRangesByRank[12]},
 };
 
 void FldNpcMesSel_CreateTextView(FldNpcMesSelObject* selObj) {

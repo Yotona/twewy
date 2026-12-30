@@ -4,6 +4,57 @@
 #include <nitro/types.h>
 
 typedef enum {
+    // Shared scripts
+    EVENT_BEGIN_SCENE = 0,
+    EVENT_KEYWORD_GET = 1, // show a new keyword
+    EVENT_ITEM_GET    = 2, // show a new item
+    EVENT_END_SCENE   = 3, // return to the field
+    EVENT_TOUCH_QUIT  = 4, // touch event closed by the player
+
+    // Touch events on the Hachiko statue
+    EVENT_TOUCH_STROKE_SELECT     = 5, // pat tool selected
+    EVENT_TOUCH_STROKE_HEAD_1     = 6, // rubbed an area; _2 and _3 follow on repeats
+    EVENT_TOUCH_STROKE_HEAD_2     = 7,
+    EVENT_TOUCH_STROKE_HEAD_3     = 8,
+    EVENT_TOUCH_STROKE_NECK_1     = 9,
+    EVENT_TOUCH_STROKE_NECK_2     = 10,
+    EVENT_TOUCH_STROKE_NECK_3     = 11, // same script as EVENT_TOUCH_STROKE_HEAD_3
+    EVENT_TOUCH_STROKE_HAND_1     = 12,
+    EVENT_TOUCH_STROKE_HAND_2     = 13,
+    EVENT_TOUCH_STROKE_HAND_3     = 14, // same script as EVENT_TOUCH_STROKE_HEAD_3
+    EVENT_TOUCH_STROKE_LEG_1      = 15,
+    EVENT_TOUCH_STROKE_LEG_2      = 16,
+    EVENT_TOUCH_STROKE_LEG_3      = 17, // same script as EVENT_TOUCH_STROKE_HEAD_3
+    EVENT_TOUCH_STROKE_TAIL_1     = 18,
+    EVENT_TOUCH_STROKE_TAIL_2     = 19,
+    EVENT_TOUCH_STROKE_TAIL_3     = 20, // same script as EVENT_TOUCH_STROKE_HEAD_3
+    EVENT_TOUCH_STROKE_BASE_1     = 21,
+    EVENT_TOUCH_STROKE_BASE_2     = 22, // the correct area
+    EVENT_TOUCH_STROKE_OTHER      = 23, // rubbed outside the statue
+    EVENT_TOUCH_STROKE_NOTOUCH    = 24, // left alone for a while
+    EVENT_TOUCH_SEARCH_SELECT     = 25, // examine tool selected
+    EVENT_TOUCH_SEARCH_HEAD       = 26,
+    EVENT_TOUCH_SEARCH_NECK       = 27,
+    EVENT_TOUCH_SEARCH_HAND       = 28,
+    EVENT_TOUCH_SEARCH_LEG        = 29,
+    EVENT_TOUCH_SEARCH_TAIL       = 30,
+    EVENT_TOUCH_SEARCH_BASE       = 31,
+    EVENT_TOUCH_SEARCH_OTHER      = 32,
+    EVENT_TOUCH_SEARCH_NOTOUCH    = 33,
+    EVENT_TOUCH_STROKE_BEGIN_HEAD = 34, // first touch of an area with the pat tool
+    EVENT_TOUCH_STROKE_BEGIN_NECK = 35,
+    EVENT_TOUCH_STROKE_BEGIN_HAND = 36,
+    EVENT_TOUCH_STROKE_BEGIN_LEG  = 37,
+    EVENT_TOUCH_STROKE_BEGIN_TAIL = 38,
+    EVENT_TOUCH_STROKE_BEGIN_BASE = 39,
+
+    // Bust shot tests, some of which open a touch event
+    EVENT_BUST_TEST_2  = 41,
+    EVENT_BUST_TEST_10 = 50,
+    EVENT_BUST_TEST_11 = 51,
+    EVENT_BUST_TEST_12 = 52,
+    EVENT_BUST_TEST_13 = 53,
+    EVENT_BUST_TEST_14 = 54,
 
     // Shiki, Day 1
     EVENT_SHIKI1_BEGIN_GAME          = 86,  // Shiki, Day 1, Begin the game
@@ -25,6 +76,8 @@ typedef enum {
     EVENT_SHIKI1_SECRET_BOX_HACHIKO  = 102, // Shiki, Day 1, Secret Box at Statue of Hachiko
 
     // Shiki, Day 2
+
+    EVENT_SHIKI2_POLISH_DONE = 131, // Shiki, Day 2, After the polishing touch event
 
     // Shiki, Day 3
 
@@ -104,6 +157,8 @@ typedef enum {
 
     EVENT_BEAT7_TRAIL_OF_THE_BYGONE = 762,  // Beat, Day 7, Trail of the Bygone, Inspect the trash heap
 
+    EVENT_BEAT7_KITANIJI_LAST_STAND = 778,  // Beat, Day 7, Kitaniji refuses to give up
+
     EVENT_BEAT7_SECRET_BOX_DOGENZAKA = 785, // Beat, Day 7, Secret Box at Dogenzaka
 
     // Another Day
@@ -181,48 +236,158 @@ typedef enum {
 
 struct FieldEventManager;
 
-s32 func_ov030_02084eb4(struct FieldEventManager* eventMgr);
-s32 func_ov030_02085cf8(struct FieldEventManager* arg0);
-s32 func_ov030_020876c8(struct FieldEventManager* arg0);
-s32 func_ov030_02089300(struct FieldEventManager* arg0);
-s32 func_ov030_0208aaf4(struct FieldEventManager* arg0);
-s32 func_ov030_0208c8a0(struct FieldEventManager* arg0);
-s32 func_ov030_0208ddfc(struct FieldEventManager* arg0);
-s32 func_ov030_0208ec3c(struct FieldEventManager* arg0);
-s32 func_ov030_0208faa4(struct FieldEventManager* arg0);
-s32 func_ov030_02091bc8(struct FieldEventManager* arg0);
-s32 func_ov030_02093db8(struct FieldEventManager* arg0);
-s32 func_ov030_0209585c(struct FieldEventManager* arg0);
-s32 func_ov030_0209716c(struct FieldEventManager* arg0);
-s32 func_ov030_02097f4c(struct FieldEventManager* arg0);
-s32 func_ov030_02098a30(struct FieldEventManager* arg0);
-s32 func_ov030_02099514(struct FieldEventManager* arg0);
-s32 func_ov030_0209a564(struct FieldEventManager* arg0);
-s32 func_ov030_0209bacc(struct FieldEventManager* arg0);
-s32 func_ov030_0209c680(struct FieldEventManager* arg0);
-s32 func_ov030_0209cff0(struct FieldEventManager* arg0);
-s32 func_ov030_0209dafc(struct FieldEventManager* arg0);
-s32 func_ov030_0209f0e8(struct FieldEventManager* arg0);
-s32 func_ov030_020a206c(struct FieldEventManager* arg0);
-s32 func_ov030_020a21a4(struct FieldEventManager* arg0);
-s32 func_ov030_020a2628(struct FieldEventManager* arg0);
-s32 func_ov030_020a2c20(struct FieldEventManager* arg0);
-s32 func_ov030_020a2de8(struct FieldEventManager* arg0);
-s32 func_ov030_020a306c(struct FieldEventManager* arg0);
-s32 func_ov030_020a30d4(struct FieldEventManager* arg0);
-s32 func_ov030_020a317c(struct FieldEventManager* arg0);
-s32 func_ov030_020a31bc(struct FieldEventManager* arg0);
-s32 func_ov030_020a333c(struct FieldEventManager* arg0);
-s32 func_ov030_020a3718(struct FieldEventManager* arg0);
-s32 func_ov030_020a3750(struct FieldEventManager* arg0);
-s32 func_ov030_020a3788(struct FieldEventManager* arg0);
-s32 func_ov030_020a37c0(struct FieldEventManager* arg0);
-s32 func_ov030_020a37f8(struct FieldEventManager* arg0);
-s32 func_ov030_020a3830(struct FieldEventManager* arg0);
-s32 func_ov030_020a3858(struct FieldEventManager* arg0);
-s32 func_ov030_020a3890(struct FieldEventManager* arg0);
-s32 func_ov030_020a38c8(struct FieldEventManager* arg0);
-s32 func_ov030_020a3900(struct FieldEventManager* arg0);
-s32 func_ov030_020a3938(struct FieldEventManager* arg0);
+s32  func_ov030_02084eb4(struct FieldEventManager* eventMgr);
+s32  func_ov030_02085cf8(struct FieldEventManager* arg0);
+s32  func_ov030_020876c8(struct FieldEventManager* arg0);
+s32  func_ov030_02089300(struct FieldEventManager* arg0);
+s32  func_ov030_0208aaf4(struct FieldEventManager* arg0);
+s32  func_ov030_0208c8a0(struct FieldEventManager* arg0);
+s32  func_ov030_0208ddfc(struct FieldEventManager* arg0);
+s32  func_ov030_0208ec3c(struct FieldEventManager* arg0);
+s32  func_ov030_0208faa4(struct FieldEventManager* arg0);
+s32  func_ov030_02091bc8(struct FieldEventManager* arg0);
+s32  func_ov030_02093db8(struct FieldEventManager* arg0);
+s32  func_ov030_0209585c(struct FieldEventManager* arg0);
+s32  func_ov030_0209716c(struct FieldEventManager* arg0);
+s32  func_ov030_02097f4c(struct FieldEventManager* arg0);
+s32  func_ov030_02098a30(struct FieldEventManager* arg0);
+s32  func_ov030_02099514(struct FieldEventManager* arg0);
+s32  func_ov030_0209a564(struct FieldEventManager* arg0);
+s32  func_ov030_0209bacc(struct FieldEventManager* arg0);
+s32  func_ov030_0209c680(struct FieldEventManager* arg0);
+s32  func_ov030_0209cff0(struct FieldEventManager* arg0);
+s32  func_ov030_0209dafc(struct FieldEventManager* arg0);
+s32  func_ov030_0209f0e8(struct FieldEventManager* arg0);
+s32  func_ov030_020a206c(struct FieldEventManager* arg0);
+s32  func_ov030_020a21a4(struct FieldEventManager* arg0);
+s32  func_ov030_020a2628(struct FieldEventManager* arg0);
+s32  func_ov030_020a2c20(struct FieldEventManager* arg0);
+s32  func_ov030_020a2de8(struct FieldEventManager* arg0);
+s32  func_ov030_020a306c(struct FieldEventManager* arg0);
+s32  func_ov030_020a30d4(struct FieldEventManager* arg0);
+s32  func_ov030_020a317c(struct FieldEventManager* arg0);
+s32  func_ov030_020a31bc(struct FieldEventManager* arg0);
+s32  func_ov030_020a333c(struct FieldEventManager* arg0);
+s32  func_ov030_020a3718(struct FieldEventManager* arg0);
+s32  func_ov030_020a3750(struct FieldEventManager* arg0);
+s32  func_ov030_020a3788(struct FieldEventManager* arg0);
+s32  func_ov030_020a37c0(struct FieldEventManager* arg0);
+s32  func_ov030_020a37f8(struct FieldEventManager* arg0);
+s32  func_ov030_020a3830(struct FieldEventManager* arg0);
+s32  func_ov030_020a3858(struct FieldEventManager* arg0);
+s32  func_ov030_020a3890(struct FieldEventManager* arg0);
+s32  func_ov030_020a38c8(struct FieldEventManager* arg0);
+s32  func_ov030_020a3900(struct FieldEventManager* arg0);
+s32  func_ov030_020a3938(struct FieldEventManager* arg0);
+s32  func_ov030_02084a2c(struct FieldEventManager* arg0);
+s32  func_ov030_02085508(struct FieldEventManager* arg0);
+s32  func_ov030_02086804(s32 arg0);
+s32  func_ov030_02088b60(struct FieldEventManager* arg0);
+s32  func_ov030_02089b28(s32 arg0);
+s32  func_ov030_0208b97c(s32 arg0);
+s32  func_ov030_0208d80c(struct FieldEventManager* arg0);
+s32  func_ov030_0208e7e4(struct FieldEventManager* arg0);
+s32  func_ov030_0208f288(struct FieldEventManager* arg0);
+s32  func_ov030_02090520(struct FieldEventManager* arg0);
+s32  func_ov030_02092d50(struct FieldEventManager* arg0);
+s32  func_ov030_02094bfc(struct FieldEventManager* arg0);
+s32  func_ov030_02096888(struct FieldEventManager* arg0);
+s32  func_ov030_02097acc(struct FieldEventManager* arg0);
+s32  func_ov030_02098604(struct FieldEventManager* arg0);
+s32  func_ov030_0209910c(struct FieldEventManager* arg0);
+s32  func_ov030_02099990(struct FieldEventManager* arg0);
+s32  func_ov030_0209b058(s32 arg0);
+s32  func_ov030_0209b724(void);
+s32  func_ov030_0209c208(s32 arg0);
+s32  func_ov030_0209cb70(s32 arg0);
+s32  func_ov030_0209d318(s32 arg0);
+s32  func_ov030_0209e314(struct FieldEventManager* arg0);
+s32  func_ov030_020a1ed0(struct FieldEventManager* arg0);
+s32  func_ov030_020a2120(struct FieldEventManager* eventMgr);
+s32  func_ov030_020a2268(struct FieldEventManager* arg0);
+s32  func_ov030_020a2a84(void);
+s32  func_ov030_020a2d54(void);
+s32  func_ov030_020a2fc4(void);
+s32  func_ov030_020a30cc(struct FieldEventManager* arg0);
+s32  func_ov030_020a3174(void);
+s32  func_ov030_020a31b4(void);
+s32  func_ov030_020a321c(s32 arg0);
+s32  func_ov030_020a36f0(s32 arg0);
+s32  func_ov030_020a3748(void);
+s32  func_ov030_020a3780(void);
+s32  func_ov030_020a37b8(void);
+s32  func_ov030_020a37f0(void);
+s32  func_ov030_020a3828(void);
+s32  func_ov030_020a3850(void);
+s32  func_ov030_020a3888(void);
+s32  func_ov030_020a38c0(void);
+s32  func_ov030_020a38f8(void);
+s32  func_ov030_020a3930(void);
+s32  func_ov030_020a3940(void);
+s32  func_ov030_020a3968(void);
+s32  func_ov030_020a39f8(void);
+s32  func_ov030_020a3bf8(void);
+s32  func_ov030_020a428c(void);
+s32  func_ov030_020a43d4(void);
+s32  func_ov030_020a44f4(void);
+s32  func_ov030_020a48d8(void);
+s32  func_ov030_020a49b8(void);
+s32  func_ov030_020a4a34(void);
+s32  func_ov030_020a4b98(void);
+s32  func_ov030_020a5040(void);
+s32  func_ov030_020a5608(void);
+s32  func_ov030_020a5964(void);
+s32  func_ov030_020a5b20(void);
+s32  func_ov030_020a5bd4(void);
+s32  func_ov030_020a5c68(void);
+s32  func_ov030_020a5dac(void);
+s32  func_ov030_020a5f64(void);
+s32  func_ov030_020a60fc(void);
+s32  func_ov030_020a61f0(void);
+s32  func_ov030_020a633c(void);
+s32  func_ov030_020a6374(void);
+s32  func_ov030_020a65f4(void);
+void func_ov030_02085480(void);
+void func_ov030_02086700(void);
+void func_ov030_02088a5c(void);
+void func_ov030_02089a40(void);
+void func_ov030_0208b87c(void);
+void func_ov030_0208d708(void);
+void func_ov030_0208e6e4(void);
+void func_ov030_0208f160(void);
+void func_ov030_0209041c(void);
+void func_ov030_02092c4c(void);
+void func_ov030_02094b08(void);
+void func_ov030_02096790(void);
+void func_ov030_020979d0(void);
+void func_ov030_02098500(void);
+void func_ov030_02099010(void);
+void func_ov030_02099858(void);
+void func_ov030_0209af50(void);
+void func_ov030_0209c0f4(void);
+void func_ov030_0209ca24(void);
+void func_ov030_0209d1d8(void);
+void func_ov030_0209e16c(void);
+void func_ov030_020a1ea8(void);
+void func_ov030_020a20f8(void);
+void func_ov030_020a2208(struct FieldEventManager* arg0);
+void func_ov030_020a2a44(void);
+void func_ov030_020a2d0c(void);
+void func_ov030_020a2f74(void);
+void func_ov030_020a30a4(void);
+void func_ov030_020a315c(void);
+void func_ov030_020a3184(void);
+void func_ov030_020a31c4(void);
+void func_ov030_020a36d8(void);
+void func_ov030_020a3720(void);
+void func_ov030_020a3758(void);
+void func_ov030_020a3790(void);
+void func_ov030_020a37c8(void);
+void func_ov030_020a3800(void);
+void func_ov030_020a3838(void);
+void func_ov030_020a3860(void);
+void func_ov030_020a3898(void);
+void func_ov030_020a38d0(void);
+void func_ov030_020a3908(void);
 
 #endif // FIELD_EVENT_EVENTS_H

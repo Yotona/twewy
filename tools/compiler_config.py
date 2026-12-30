@@ -76,6 +76,7 @@ COMPILER_CONFIGS: dict[Path, CompilerConfig] = {
         char="unsigned", ipa="function", exceptions=True, rtti=True
     ),
     Path("src/Interface/Debug/Mini108.c"): CompilerConfig(version="1.2/sp4", ipa=None),
+    Path("src/Field/Event/EventTables.c"): CompilerConfig(ipa="function"),
     Path("src/Field/Flash"): CompilerConfig(ipa="function", strings="noreuse"),
     Path("src/Field/Flash/SeqFlash.c"): DEFAULT_COMPILER_CONFIG,
 }

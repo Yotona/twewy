@@ -66,7 +66,7 @@ static const SpriteAnimation Fld_MapJumpArrow_Anim = {
     .frameInfoCallback = Fld_MapJumpArrow_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &Iden_FldDownScreen,
+    .binIden           = &Iden_FldScreens[0],
     .unk_18            = 2,
     .packIndex         = 3,
     .unk_1C            = 1,
@@ -146,7 +146,7 @@ static s32 Fld_MapJumpArrow_Init(TaskPool* pool, Task* task, void* args) {
 static s32 Fld_MapJumpArrow_Update(TaskPool* pool, Task* task, void* args) {
     MapJumpData* data = task->data;
 
-    if ((data->timer & 3) == 0 && gSaveData.unk_2498 == 0) {
+    if ((data->timer & 3) == 0 && gSaveData.isEventActive == FALSE) {
         Sprite_Update(&data->sprite);
     }
     data->timer = data->timer + 1;

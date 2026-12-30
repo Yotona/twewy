@@ -4,6 +4,7 @@
 #include "Engine/File/BinMgr.h"
 #include "Field/Event/EventManager.h"
 #include "Field/Tasks/Fld_Human.h"
+#include "Field/Tasks/Fld_Luck.h"
 
 // Walking routes of an area: NPCs spawn along one of `count` segments, in
 // either direction.
@@ -20,52 +21,59 @@ typedef struct {
     /* 0x6 */ u16 hi2;
 } FldEncounterRanges;
 
+// Exclusive upper pose id of each character's bust shots.
+typedef struct {
+    /* 0x00 */ s32 bounds[35];
+} FieldBustShotPoseTable; // Size: 0x8C
+
 typedef s32 (*FieldEventRewardFunc)(FieldEventManager*);
 
-extern s16                 data_ov030_020d9586[];
-extern s16                 data_ov030_020d9588[];
-extern s16                 data_ov030_020d958a[];
+extern const s16           EvScript_FocusReturn[1];
+extern const s16           EvScript_MsgPageReturn[1];
+extern const s16           EvScript_ScrollNextPageReturn[2];
 extern const BinIdentifier Iden_FldBG;
+extern const BinIdentifier Iden_FldCommonTxc;
 extern const BinIdentifier Iden_NpcCeparate;
 extern const BinIdentifier Iden_FldScan;
 extern const BinIdentifier Iden_FldTouch;
 extern const BinIdentifier Iden_ShopData;
-extern u16                 data_ov030_020d95c4[][2];
-extern void (*data_ov030_020d95dc[])(void*);
-extern const s16           FieldPresetCoords[];
-extern const BinIdentifier Iden_FldEventPacks[3];
-extern s32                 data_ov030_020d98ec[][2];
-extern FldEncounterRanges  FieldEncounterRangesByChapterGroup[]; // by chapter group
-extern s16                 data_ov030_020d9924[];
-extern const BinIdentifier Iden_FldDownScreen;
-extern const BinIdentifier Iden_FldUpBg;
-extern const BinIdentifier Iden_FldEncount;
-extern const u16           data_ov030_020d9964[];
-extern s32                 data_ov030_020d9acc;
-extern s32                 data_ov030_020d9af4;
-extern s32                 data_ov030_020d9b1c;
-extern s32                 data_ov030_020d9b44;
-extern s32                 data_ov030_020d9b6c;
-extern s32                 data_ov030_020d9b94;
-extern s32                 data_ov030_020d9bbc;
-extern s32                 data_ov030_020d9be4;
-extern s32                 data_ov030_020d9c0c;
-extern s16                 FieldRankLevelRanges[][2];
-extern s32                 data_ov030_020d9d34;
+extern const u16           FieldScriptedBattleEvents[3][2];
+extern void (*const FieldSeq_ProcessStages[3])(void*);
+extern const s16                FieldPresetCoords[11];
+extern const BinIdentifier      Iden_FldEventPacks[3];
+extern const s32                FieldPartnerTalkEvents[3][2];
+extern const FldEncounterRanges FieldEncounterRangesByChapterGroup[4]; // by chapter group
+extern const s16                FieldChapterGroupStoryEvents[16];
+// [0] down screen, [1] upper screen BG, [2] encounter symbols, [3] subtitles.
+extern const BinIdentifier Iden_FldScreens[4];
+extern const u16           FieldSingleBattleEncounters[18];
+extern const FldLuckEntry  FldLuckEntries_Event0108[2];
+extern const FldLuckEntry  FldLuckEntries_Event1081[2];
+extern const FldLuckEntry  FldLuckEntries_Event0222[2];
+extern const FldLuckEntry  FldLuckEntries_Event0234[2];
+extern const FldLuckEntry  FldLuckEntries_Event2090[2];
+extern const FldLuckEntry  FldLuckEntries_Event0658[2];
+extern const FldLuckEntry  FldLuckEntries_Event0671[2];
+extern const FldLuckEntry  FldLuckEntries_Event2197[2];
+extern const FldLuckEntry  FldLuckEntries_Event2087[2];
+extern const s16           FieldRankLevelRanges[13][2];
+extern const FldLuckEntry  FldLuckEntries_Event0680[3];
 // Per-area human spawn percentages (24 areas): [0] random spawns, [1] route spawns.
-extern const s16          FieldHumanSpawnPercents[24][2];
-extern FldEncounterRanges FieldEncounterRangesByRank[]; // by brand group
+extern const s16                FieldHumanSpawnPercents[24][2];
+extern const FldEncounterRanges FieldEncounterRangesByRank[13]; // by brand group
 // Fixed NPC placements of area 5: x, y (pixels), unk_08 (-1 = by brand ranking), unk_0A.
-extern s16 FieldArea5HumanPlacements[][4];
-extern s32 Field_AreaTitleKinds[];
-extern s32 (*const FieldChapterEventChecks[])(FieldEventManager*);
-extern const FieldEventRewardFunc data_ov030_020da618[44];
-extern const FieldEventRewardFunc data_ov030_020da6c8[];
-extern const s32                  data_ov030_020da778[44];
-extern FldEncounterRanges         FieldEncounterRangesByArea[]; // by area
+extern const s16                    FieldArea5HumanPlacements[14][4];
+extern const FieldBustShotPoseTable FieldBustShotPoseBounds;
+extern const s32                    Field_AreaTitleKinds[44];
+extern s32 (*const FieldChapterEventChecks[44])(FieldEventManager*);
+extern const FieldEventRewardFunc FieldChapterEventHandlers[44];
+extern const FieldEventRewardFunc FieldChapterPartnerTalks[44];
+extern const s32                  FieldAreaBattleBgs[44];
+extern const FldEncounterRanges   FieldEncounterRangesByArea[23]; // by area
 extern const FldAreaRoutes        FieldAreaRoutes[24];
-extern s32                        Field_AreaBgIndices[];
-extern s32                        Field_BrandBgIndices[];
-extern void*                      EventScripts[2207];
+extern const s32                  Field_AreaBgIndices[49];
+extern char*                      Field_SequenceName;
+extern s32                        Field_BrandBgIndices[13];
+extern const s16*                 EventScripts[2207];
 
 #endif // FIELD_EVENT_EVENTTABLES_H

@@ -502,10 +502,10 @@ static void OtuScene_SinglePlayerBoard_Play(TinPinSlammer_Scene* scene) {
             EasyTask_GetTaskData(&scene->pool2, stage->badgeIds[OtuScene_GetOwnPlayer(scene->multiplayer)]);
 
             if (stage->outcome == 1) {
-                gSaveData.unk_24B4 = 6;
+                gSaveData.fieldEntryReason = 6;
                 OtuStageDispatch_SetNext(&scene->stage, NULL);
             } else {
-                gSaveData.unk_24B4 = 7;
+                gSaveData.fieldEntryReason = 7;
                 OtuStageDispatch_SetNext(&scene->stage, NULL);
             }
         }

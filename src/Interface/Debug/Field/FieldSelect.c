@@ -246,7 +246,7 @@ void FieldSelect_HandleInput(FieldSelectObject* object) {
 
     if (SysControl.buttonState.pressedButtons & INPUT_BUTTON_A) {
         func_ov030_020ae96c(gSaveData.fieldArea);
-        gSaveData.unk_24B4 = 0;
+        gSaveData.fieldEntryReason = 0;
         if (gSaveData.unk_26EC != 0) {
             Fld_Wall_SetAllExitStates(4);
         } else {
@@ -375,11 +375,11 @@ void FieldStart_Init(void) {
 void FieldStart_Main(void) {
     gSaveData.unk_2484 = 1;
     Field_ResetDayProgress();
-    gSaveData.unk_2488  = 1;
-    gSaveData.unk_30FC  = 0;
-    gSaveData.unk_30FE  = -1;
-    gSaveData.unk_3100  = -1;
-    gSaveData.mailEvent = 0;
+    gSaveData.isNormalPlay = 1;
+    gSaveData.unk_30FC     = 0;
+    gSaveData.unk_30FE     = -1;
+    gSaveData.unk_3100     = -1;
+    gSaveData.mailEvent    = 0;
 
     if (gSaveData.chapter <= 6) {
         gSaveData.playerStats.activePartner = PARTNER_SHIKI;

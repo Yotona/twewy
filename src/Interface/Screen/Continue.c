@@ -311,9 +311,9 @@ static void Continue_ApplySelection(ContinueObject* contObj) {
 
         case 2: {
             if (gSaveData.unk_3140 & 2) {
-                gSaveData.unk_24B4 = 5;
+                gSaveData.fieldEntryReason = 5;
             } else {
-                gSaveData.unk_24B4 = 3;
+                gSaveData.fieldEntryReason = 3;
             }
             OverlayTag tag;
             MainOvlDisp_ReplaceTop(&tag, &OVERLAY_30_ID, &func_ov030_020ae92c, NULL, PROCESS_STAGE_INIT);

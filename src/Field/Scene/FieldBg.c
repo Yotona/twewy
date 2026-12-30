@@ -244,7 +244,7 @@ void FieldBg_LoadScanFrameSubBg0(FieldEventManager* mgr) {
 }
 
 void FieldBg_LoadDownScreenSubBg(FieldEventManager* mgr, s32 arg1) {
-    Data* pack       = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldDownScreen, 6, FALSE);
+    Data* pack       = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldScreens[0], 6, FALSE);
     void* charData   = Data_GetPackEntryData(pack, 1);
     void* screenData = Data_GetPackEntryData(pack, 2);
     void* palData;
@@ -274,7 +274,7 @@ static void FieldBg_SetTopBg(FieldEventManager* mgr, void* charData, void* scree
                              s32 palCount) {
     u32 charSize;
 
-    if (mgr->unk_21A5C != 0) {
+    if (mgr->topBgMode != 0) {
         BgResMgr_ReleaseScreen(g_BgResourceManagers[DISPLAY_SUB], mgr->unk_21A60);
         BgResMgr_ReleaseChar(g_BgResourceManagers[DISPLAY_SUB], mgr->unk_21A64);
         PaletteMgr_ReleaseResource(g_PaletteManagers[DISPLAY_SUB], mgr->unk_21A68);
@@ -304,13 +304,13 @@ static s32 FieldBg_GetBrandBgIndex(u8 arg0) {
 }
 
 static void FieldBg_LoadUpBg(FieldEventManager* mgr, s32 arg1) {
-    Data* pack       = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldUpBg, 1, FALSE);
+    Data* pack       = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldScreens[1], 1, FALSE);
     void* charData   = Data_GetPackEntryData(pack, 1);
     void* screenData = Data_GetPackEntryData(pack, 2);
     void* palData    = Data_GetPackEntryData(pack, 3);
 
     FieldBg_SetTopBgDefault(mgr, charData, screenData, palData, pack);
-    mgr->unk_21A5C = arg1;
+    mgr->topBgMode = arg1;
 }
 
 static void FieldBg_LoadScanTopBg(FieldEventManager* mgr, s32 arg1) {
@@ -320,7 +320,7 @@ static void FieldBg_LoadScanTopBg(FieldEventManager* mgr, s32 arg1) {
     void* palData    = Data_GetPackEntryData(pack, 14);
 
     FieldBg_SetTopBgDefault(mgr, charData, screenData, palData, pack);
-    mgr->unk_21A5C = arg1;
+    mgr->topBgMode = arg1;
 }
 
 static void FieldBg_LoadScanTopBgAlt(FieldEventManager* mgr, s32 arg1) {
@@ -330,7 +330,7 @@ static void FieldBg_LoadScanTopBgAlt(FieldEventManager* mgr, s32 arg1) {
     void* palData    = Data_GetPackEntryData(pack, 3);
 
     FieldBg_SetTopBgDefault(mgr, charData, screenData, palData, pack);
-    mgr->unk_21A5C = arg1;
+    mgr->topBgMode = arg1;
 }
 
 void FieldBg_LoadScanLevelSubBg1(FieldEventManager* mgr) {
@@ -386,7 +386,7 @@ void FieldBg_LoadScanLevelTopBg(FieldEventManager* mgr) {
     void* screenData;
     void* palData;
 
-    if (mgr->unk_21A5C == 8) {
+    if (mgr->topBgMode == 8) {
         return;
     }
     pack = DatMgr_LoadPackEntry(mgr->dataType, NULL, 0, &Iden_FldScan, 5, FALSE);
@@ -399,7 +399,7 @@ void FieldBg_LoadScanLevelTopBg(FieldEventManager* mgr) {
     }
     palData = Data_GetPackEntryData(pack, FieldBg_GetScanLevel(mgr->scanBgLevel) + 0xC);
     FieldBg_SetTopBgDefault(mgr, charData, screenData, palData, pack);
-    mgr->unk_21A5C = 8;
+    mgr->topBgMode = 8;
 }
 
 static void FieldBg_LoadShopData(void* buffer, s32 index) {
@@ -435,7 +435,7 @@ static void FieldBg_LoadShopBg(FieldEventManager* mgr) {
 
         FieldBg_SetTopBgDefault(mgr, charData, screenData, palData, pack);
     }
-    mgr->unk_21A5C = 2;
+    mgr->topBgMode = 2;
 }
 
 static void FieldBg_LoadEventPictureTopBg(FieldEventManager* mgr, s32 arg1) {
@@ -462,12 +462,12 @@ s32 FieldBg_AreTrendsVisible(void) {
 void FieldBg_LoadAreaBg(FieldEventManager* mgr, s32 arg1, s32 arg2) {
     if (arg2 == 0x47) {
         FieldBg_LoadEventPictureTopBg(mgr, 0);
-        mgr->unk_21A5C = arg1;
+        mgr->topBgMode = arg1;
         return;
     }
     if (arg2 == 0x48) {
         FieldBg_LoadEventPictureTopBg(mgr, 1);
-        mgr->unk_21A5C = arg1;
+        mgr->topBgMode = arg1;
         return;
     }
     s32 var_r5;
@@ -560,11 +560,11 @@ void FieldBg_LoadAreaBg(FieldEventManager* mgr, s32 arg1, s32 arg2) {
             FieldBg_SetTopBgDefault(mgr, charData, screenData, palData, pack);
         }
     }
-    mgr->unk_21A5C = arg1;
+    mgr->topBgMode = arg1;
 }
 
 void FieldBg_SetTopBgMode(FieldEventManager* mgr, s32 arg1) {
-    if (mgr->unk_21A5C == arg1) {
+    if (mgr->topBgMode == arg1) {
         return;
     }
     if (mgr->unk_21700 != -1) {
@@ -583,7 +583,7 @@ void FieldBg_SetTopBgMode(FieldEventManager* mgr, s32 arg1) {
         FieldBg_LoadUpBg(mgr, arg1);
         return;
     }
-    if (arg1 == 2 && mgr->unk_21D0C != 0) {
+    if (arg1 == 2 && mgr->shopEventActive) {
         FieldBg_LoadShopBg(mgr);
         return;
     }
@@ -689,9 +689,9 @@ void func_ov030_02084980(void) {
         FldGate_Set(0);
     }
     func_ov030_020ae96c(1);
-    gSaveData.unk_24B4          = 0;
-    gSaveData.unk_24B8          = 1;
-    gSaveData.currentStoryEvent = 0x8056;
+    gSaveData.fieldEntryReason = 0;
+    gSaveData.isEventPending   = 1;
+    gSaveData.currentEvent     = 0x8056;
     Fld_Wall_SetAllWallStates(0);
     gSaveData.unk_2648      = 3;
     gSaveData.unk_264A      = 3;

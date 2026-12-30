@@ -105,7 +105,7 @@ static s32 Fld_Human_Init(TaskPool* pool, Task* task, void* args) {
                 r2 = 5;
             }
         } else {
-            if (gSaveData.unk_2488 == 0) {
+            if (gSaveData.isNormalPlay == 0) {
                 if (SysControl.buttonState.currButtons & 0x800) {
                     obj->init.angle = 0xC000;
                 } else if (SysControl.buttonState.currButtons & 2) {
@@ -120,7 +120,7 @@ static s32 Fld_Human_Init(TaskPool* pool, Task* task, void* args) {
             }
             r2 = Fld_Human_AngleToAnim(obj->init.angle);
         }
-        if (gSaveData.unk_2488 == 0 && (SysControl.buttonState.currButtons & 0x300) == 0x300) {
+        if (gSaveData.isNormalPlay == 0 && (SysControl.buttonState.currButtons & 0x300) == 0x300) {
             obj->init.tpl.unk_0A = 0;
             r2                   = 5;
         }
@@ -488,7 +488,7 @@ static s32 Fld_Human_Update(TaskPool* pool, Task* task, void* args) {
         if (obj->flip != 0) {
             obj->affine.scaleX = obj->affine.scaleX * 0xFFFFFFFFu;
         }
-        if (gSaveData.unk_2498 == 0 && obj->init.tpl.unk_0A == 0) {
+        if (gSaveData.isEventActive == FALSE && obj->init.tpl.unk_0A == 0) {
             obj->unk_94 = (s16)(obj->unk_94 - 1);
             if (obj->unk_94 == 0) {
                 obj->unk_94 = (s16)(RNG_Next(0x258) + 0x258);

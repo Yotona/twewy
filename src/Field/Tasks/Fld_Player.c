@@ -260,7 +260,7 @@ static void Fld_Player_StateIdle(TaskPool* pool, Ov030Player* arg1) {
         arg1->unkE8 = -1;
         return;
     }
-    if (gSaveData.unk_2498 != 0) {
+    if (gSaveData.isEventActive != FALSE) {
         return;
     }
     arg1->unkD4 = 1;
@@ -271,7 +271,7 @@ static void Fld_Player_StateIdle(TaskPool* pool, Ov030Player* arg1) {
         FldChara_SetCell(&arg1->chara, 2, 1);
     } else if (state == 0xF8) {
         if (arg1->unkE8 == -1) {
-            if (func_ov030_020aad40() != 0 && gSaveData.unk_2488 != 0) {
+            if (func_ov030_020aad40() != 0 && gSaveData.isNormalPlay != 0) {
                 if (func_0202599c(1) != 0 && gSaveData.chapter != 0x15) {
 
                 } else {
@@ -481,7 +481,7 @@ static s32 Fld_Player_Update(TaskPool* pool, Task* task, void* args) {
     }
     obj->unkC8         = func_ov030_020aeca4(obj->pos->y);
     gSaveData.unk_2454 = obj->unkC8;
-    if (gSaveData.unk_2498 == 0) {
+    if (gSaveData.isEventActive == FALSE) {
         Sprite_Update(&obj->chara.sprite);
     }
     if (obj->unkA8 & 1) {
@@ -498,7 +498,7 @@ static s32 Fld_Player_Render(TaskPool* pool, Task* task, void* args) {
     s32          flip;
     s32          scale;
 
-    if (func_ov030_020af730() != 0 && gSaveData.unk_2498 == 0) {
+    if (func_ov030_020af730() != 0 && gSaveData.isEventActive == FALSE) {
         return 1;
     }
     if (obj->unkF0 != -1 && (s32)obj->unkA0 >= 5) {

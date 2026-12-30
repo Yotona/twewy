@@ -36,10 +36,19 @@ ItemCategory Inventory_GetCategory(u16 itemID);
 u16 Inventory_GetOpenPinStockpileCapacity(void);
 
 /**
+ * @brief How a pin is stored when it is added. Other items ignore it.
+ */
+enum {
+    ITEM_ADD_DEFAULT    = 0,
+    ITEM_ADD_STOCKPILED = 1, ///< Into the stockpile, at its base level
+    ITEM_ADD_MASTERED   = 2, ///< As a mastered pin
+};
+
+/**
  * @brief Check if a pin can be added to the inventory.
  *
  * @param itemID The global item ID of the pin to check.
- * @param arg1 Additional argument for the check (purpose still unknown).
+ * @param arg1 How the pin would be stored (ITEM_ADD_*).
  * @return TRUE if the pin can be added, FALSE otherwise.
  */
 BOOL Inventory_CanAddPin(u16 itemID, s32 arg1);
@@ -48,7 +57,7 @@ BOOL Inventory_CanAddPin(u16 itemID, s32 arg1);
  * @brief Add an item to the inventory if space is available.
  *
  * @param itemID The global item ID of the item to add.
- * @param arg1 Additional argument for the addition (purpose still unknown).
+ * @param arg1 How the item is stored if it is a pin (ITEM_ADD_*).
  * @return TRUE if the item was successfully added, FALSE otherwise.
  */
 BOOL Inventory_AddItem(u16 itemID, s32 arg1);

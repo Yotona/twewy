@@ -49,7 +49,7 @@ static const SpriteAnimation Fld_Wall_Anim = {
     .frameInfoCallback = Fld_Wall_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &Iden_FldDownScreen,
+    .binIden           = &Iden_FldScreens[0],
     .unk_18            = 2,
     .packIndex         = 9,
     .unk_1C            = 2,
@@ -84,8 +84,8 @@ void Field_ResetDayProgress(void) {
     if (gSaveData.unk_2484 == 0) {
         return;
     }
-    gSaveData.unk_2484 = 0;
-    gSaveData.unk_2488 = 0;
+    gSaveData.unk_2484     = 0;
+    gSaveData.isNormalPlay = 0;
     func_ov030_020b7ac8();
     i                  = 0;
     gSaveData.unk_26E4 = 0;
@@ -99,10 +99,10 @@ void Field_ResetDayProgress(void) {
     func_ov030_020aec38(4);
     func_ov030_020aec38(5);
     func_ov030_020aec38(7);
-    i                  = 0;
-    gSaveData.unk_24C4 = 0;
+    i                         = 0;
+    gSaveData.selectedKeyword = 0;
     do {
-        gSaveData.unk_24C8[i] = -1;
+        gSaveData.keywords[i] = -1;
         i++;
     } while (i < 0x10);
     gSaveData.noiseQuotaStep   = 0;

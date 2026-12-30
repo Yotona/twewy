@@ -161,7 +161,7 @@ void func_ov030_020af6d4(s32 mode) {
     FieldBg_SetTopBgMode(data_ov030_02109d60, mode);
 }
 
-void Field_SetTouchEventResult(s32 result) {
+void Field_SetTouchEventResult(TouchEventResult result) {
     data_ov030_02109d60->touchEventResult = result;
 }
 
@@ -270,7 +270,7 @@ static BOOL func_ov030_020af9b4(void) {
         return FALSE;
     }
     for (u32 i = 0; i < 17; i++) {
-        if (gSaveData.battleEncounters[0] == data_ov030_020d9964[i]) {
+        if (gSaveData.battleEncounters[0] == FieldSingleBattleEncounters[i]) {
             return TRUE;
         }
     }
@@ -504,7 +504,7 @@ s16 FieldTalk_GetKeywordCount(void) {
     s16 i;
 
     for (i = 0; i < 16; i++) {
-        if (gSaveData.unk_24C8[i] == -1) {
+        if (gSaveData.keywords[i] == -1) {
             return i;
         }
     }
@@ -512,14 +512,17 @@ s16 FieldTalk_GetKeywordCount(void) {
 }
 
 BOOL FieldEvent_IsDebugSkipHeld(void) {
-    if (gSaveData.unk_2498 == 0) {
+    if (gSaveData.isEventActive == FALSE) {
         return FALSE;
     }
-    if (!Inventory_HasRequiredQuantity(ITEM_STICKER_GAME_CLEARED, 1, 0)) {
+
+    if (Inventory_HasRequiredQuantity(ITEM_STICKER_GAME_CLEARED, 1, 0) == FALSE) {
         return FALSE;
     }
+
     if (SysControl.buttonState.holdButtons & (INPUT_BUTTON_L | INPUT_BUTTON_R)) {
         return TRUE;
     }
+
     return FALSE;
 }

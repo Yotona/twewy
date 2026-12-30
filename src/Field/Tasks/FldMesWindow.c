@@ -63,8 +63,13 @@ static s16 FldMesWindow_OffsetX(u32 arg0, s32 arg1) {
 }
 
 // Nonmatching
+#ifdef REGION_USA
 s32 FldMesWindow_Create(TaskPool* pool, s32 datSlot, s32 arg2, s16 arg3, s32 arg4, s16 arg5, s32 mesNo, u32 winKind, s16 arg8,
                         u8 arg9, u16 arg10, u16 arg11) {
+#else
+s32 FldMesWindow_Create(TaskPool* pool, s32 datSlot, s32 arg2, s16 arg3, s32 arg4, s16 arg5, s32 mesNo, u32 winKind, s16 arg8,
+                        u8 arg9, u16 arg10) {
+#endif
     FldMesTaskParam param;
     u32             id      = winKind;
     s32             flipped = 0;
@@ -75,25 +80,29 @@ s32 FldMesWindow_Create(TaskPool* pool, s32 datSlot, s32 arg2, s16 arg3, s32 arg
     param.unk_1B  = arg9;
     param.unk_20  = 0;
     param.unk_1C  = 0;
-    param.unk_14  = arg11;
-    if (winKind == 0x5D) {
+#ifdef REGION_USA
+    param.unk_14 = arg11;
+#else
+    param.unk_14 = 0;
+#endif
+    if (winKind == FLDMES_WINKIND_BUST_BUBBLE) {
         id      = 0xE;
         flipped = 1;
     }
 
-    if (id >= 0x1F) {
+    if (id >= FLDMES_WINKIND_ALT_FIRST) {
         param.unk_1C = 1;
-        id           = (u8)(id - 0x1F);
+        id           = (u8)(id - FLDMES_WINKIND_ALT_FIRST);
     }
     param.winKind = id;
-    if (id >= 0x16) {
+    if (id >= FLDMES_WINKIND_LARGE_FIRST) {
         if (arg2 < 0x80) {
-            if ((u8)id == 0x1A) {
-                param.winKind = 0x19;
-            } else if ((u8)id == 0x1C) {
-                param.winKind = 0x1B;
-            } else if ((u8)id == 0x1E) {
-                param.winKind = 0x1D;
+            if ((u8)id == FLDMES_WINKIND_LARGE_FIRST + 4) {
+                param.winKind = FLDMES_WINKIND_LARGE_FIRST + 3;
+            } else if ((u8)id == FLDMES_WINKIND_LARGE_FIRST + 6) {
+                param.winKind = FLDMES_WINKIND_LARGE_FIRST + 5;
+            } else if ((u8)id == FLDMES_WINKIND_LARGE_FIRST + 8) {
+                param.winKind = FLDMES_WINKIND_LARGE_FIRST + 7;
             }
         }
         param.unk_19 = 1;
@@ -138,10 +147,17 @@ s32 FldMesWindow_Create(TaskPool* pool, s32 datSlot, s32 arg2, s16 arg3, s32 arg
     return EasyTask_CreateTask(pool, &Task_Window, NULL, 0, NULL, &param);
 }
 
+#ifdef REGION_USA
 s32 FldMesWindow_CreateMessage(TaskPool* pool, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s32 arg6, u8 arg7, s16 arg8,
                                u8 arg9, u16 arg10) {
     return FldMesWindow_Create(pool, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, 1, arg10);
 }
+#else
+s32 FldMesWindow_CreateMessage(TaskPool* pool, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s32 arg6, u8 arg7, s16 arg8,
+                               u8 arg9) {
+    return FldMesWindow_Create(pool, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, 1);
+}
+#endif
 
 // Sets the entity sprite's rendering-mode bits (Unk_Bitfield.unk_10).
 void FldMesWindow_SetPriority(Task* task, s32 mode) {

@@ -238,24 +238,24 @@ static s32 Fld_ShinigamiCoin_TickFlickTimer(Ov030CoinSprite* arg0, Ov030CoinSpri
 static s32 Fld_ShinigamiCoin_UpdateMoveEvents(Ov030CoinSprite* arg0, Ov030CoinSprite* arg1) {
     if (arg1->unk6E == 0) {
         if (Fld_ShinigamiCoin_CheckStartMove(arg0, arg1) != 0) {
-            Field_SetTouchEventResult(5);
-            Field_SetTouchEventTarget(0);
+            Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+            Field_SetTouchEventTarget(COIN_CUE_MOVE);
             SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
         }
         if (Fld_ShinigamiCoin_CheckFlick(arg0, arg1) != 0) {
-            Field_SetTouchEventResult(5);
-            Field_SetTouchEventTarget(1);
+            Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+            Field_SetTouchEventTarget(COIN_CUE_FLICK);
             SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
         }
         if (Fld_ShinigamiCoin_CheckIdle(arg0, arg1) != 0) {
-            Field_SetTouchEventResult(5);
-            Field_SetTouchEventTarget(2);
+            Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+            Field_SetTouchEventTarget(COIN_CUE_IDLE);
             SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
         }
     }
     if (Fld_ShinigamiCoin_TickFlickTimer(arg0, arg1) != 0) {
-        Field_SetTouchEventResult(5);
-        Field_SetTouchEventTarget(0xC);
+        Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+        Field_SetTouchEventTarget(COIN_CUE_FLICK_END);
         SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
     }
     arg1->unk54 = arg0->sprite.posX;
@@ -271,51 +271,51 @@ static s32 Fld_ShinigamiCoin_UpdateRegionEvents(Ov030CoinSprite* arg0, Ov030Coin
             default:
                 break;
             case 2:
-                Field_SetTouchEventResult(5);
-                Field_SetTouchEventTarget(4);
+                Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+                Field_SetTouchEventTarget(COIN_CUE_ENTER_BLACK);
                 SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
                 break;
             case 1:
-                Field_SetTouchEventResult(5);
-                Field_SetTouchEventTarget(3);
+                Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+                Field_SetTouchEventTarget(COIN_CUE_ENTER_WHITE);
                 SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
                 break;
             case 0:
-                Field_SetTouchEventResult(5);
-                Field_SetTouchEventTarget(5);
+                Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+                Field_SetTouchEventTarget(COIN_CUE_ENTER_GATE);
                 SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
                 break;
             case 6:
-                Field_SetTouchEventResult(5);
-                Field_SetTouchEventTarget(0xA);
+                Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+                Field_SetTouchEventTarget(COIN_CUE_CHOOSE_BLACK);
                 SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
                 arg1->unk6E = 1;
                 break;
             case 5:
-                Field_SetTouchEventResult(5);
-                Field_SetTouchEventTarget(9);
+                Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+                Field_SetTouchEventTarget(COIN_CUE_CHOOSE_WHITE);
                 SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
                 arg1->unk6E = 1;
                 break;
             case 4:
-                Field_SetTouchEventResult(5);
-                Field_SetTouchEventTarget(0xB);
+                Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+                Field_SetTouchEventTarget(COIN_CUE_CHOOSE_GATE);
                 SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
                 arg1->unk6E = 1;
                 break;
             case 9:
-                Field_SetTouchEventResult(5);
-                Field_SetTouchEventTarget(7);
+                Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+                Field_SetTouchEventTarget(COIN_CUE_LEAVE_BLACK);
                 SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
                 break;
             case 8:
-                Field_SetTouchEventResult(5);
-                Field_SetTouchEventTarget(6);
+                Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+                Field_SetTouchEventTarget(COIN_CUE_LEAVE_WHITE);
                 SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
                 break;
             case 7:
-                Field_SetTouchEventResult(5);
-                Field_SetTouchEventTarget(8);
+                Field_SetTouchEventResult(TOUCH_RESULT_COIN);
+                Field_SetTouchEventTarget(COIN_CUE_LEAVE_GATE);
                 SndMgr_PlaySEWithPan(0xC4, arg0->sprite.posX);
                 break;
         }

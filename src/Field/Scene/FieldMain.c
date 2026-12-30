@@ -54,7 +54,7 @@ void FieldMain_StepFadeOutExit(FieldEventManager* mgr) {
 }
 
 void FieldMain_StepFadeBoth(FieldEventManager* mgr) {
-    EasyFade_FadeBothDisplays(FADER_INSTANT, mgr->targetBrightness, mgr->unk_21D12);
+    EasyFade_FadeBothDisplays(FADER_INSTANT, mgr->targetBrightness, mgr->fadeFrames);
     mgr->unk_21AC8 = 1;
     if (EasyFade_IsFading() == FALSE) {
         DebugOvlDisp_Pop();
@@ -65,7 +65,7 @@ void FieldMain_StepFadeMain(FieldEventManager* mgr) {
     if (FieldEvent_IsDebugSkipHeld() != 0) {
         EasyFade_FadeMainDisplay(FADER_INSTANT, mgr->targetBrightness, 1);
     } else {
-        EasyFade_FadeMainDisplay(FADER_INSTANT, mgr->targetBrightness, mgr->unk_21D12);
+        EasyFade_FadeMainDisplay(FADER_INSTANT, mgr->targetBrightness, mgr->fadeFrames);
     }
     mgr->unk_21AC8 = 1;
     if (EasyFade_IsFading() == FALSE) {
@@ -149,7 +149,7 @@ static void FieldMain_StepLoadArea(FieldEventManager* mgr) {
     DebugOvlDisp_Push((OverlayCB)FieldMain_StepEnterArea, mgr, 0);
     DebugOvlDisp_Push((OverlayCB)FieldMain_StepWait, mgr, 0);
     mgr->unk_21AAC = 24;
-    mgr->unk_21A5C = 10;
+    mgr->topBgMode = 10;
     FieldBg_SetTopBgMode(mgr, 1);
     FieldDebug_DrawAreaName();
     func_ov030_020c2f74();
@@ -175,7 +175,7 @@ void FieldMain_StepFadeInMain(FieldEventManager* mgr) {
     if (FieldEvent_IsDebugSkipHeld() != 0) {
         EasyFade_FadeMainDisplay(FADER_INSTANT, 0, 1);
     } else {
-        EasyFade_FadeMainDisplay(FADER_INSTANT, 0, mgr->unk_21D12);
+        EasyFade_FadeMainDisplay(FADER_INSTANT, 0, mgr->fadeFrames);
     }
     mgr->unk_21AC8 = 1;
     if (EasyFade_IsFading() == FALSE) {
@@ -185,7 +185,7 @@ void FieldMain_StepFadeInMain(FieldEventManager* mgr) {
 }
 
 void FieldMain_StepFadeInBoth(FieldEventManager* mgr) {
-    EasyFade_FadeBothDisplays(FADER_INSTANT, 0, mgr->unk_21D12);
+    EasyFade_FadeBothDisplays(FADER_INSTANT, 0, mgr->fadeFrames);
     mgr->unk_21AC8 = 1;
     if (EasyFade_IsFading() == FALSE) {
         mgr->unk_21AC8 = 0;
@@ -204,15 +204,15 @@ void FieldMain_StepWaitFade(FieldEventManager* mgr) {
 void FieldMain_StepStartUGFade(FieldEventManager* mgr) {
     mgr->unk_21AC8 = 1;
     FieldEvent_IsDebugSkipHeld();
-    EasyFade_FadeMainDisplay(FADER_INSTANT, 0, mgr->unk_21D12);
+    EasyFade_FadeMainDisplay(FADER_INSTANT, 0, mgr->fadeFrames);
     if (mgr->taskId_UGFade == -1) {
-        if (mgr->unk_21A5C != 9) {
+        if (mgr->topBgMode != 9) {
             mgr->taskId_UGFade = Fld_UGFade_CreateTask(&mgr->taskPool, 0x10, 0, &mgr->taskId_UGFade);
         } else {
             mgr->taskId_UGFade = Fld_UGFade_CreateTask(&mgr->taskPool, 1, 1, &mgr->taskId_UGFade);
         }
     }
-    EasyFade_FadeSubDisplay(FADER_INSTANT, 0, mgr->unk_21D12);
+    EasyFade_FadeSubDisplay(FADER_INSTANT, 0, mgr->fadeFrames);
     DebugOvlDisp_Pop();
     DebugOvlDisp_Push((OverlayCB)FieldMain_StepWaitFade, mgr, 0);
 }
@@ -221,15 +221,15 @@ void FieldMain_StepStartUGFadeWithBg(FieldEventManager* mgr) {
     FieldMain_StepStartUGFade(mgr);
     if (gSaveData.fieldArea == 5) {
         FieldBg_LoadAreaBg(mgr, 3, 5);
-        mgr->unk_21A5C = 2;
+        mgr->topBgMode = 2;
     }
 }
 
 void FieldMain_StepOpenEventPicture(FieldEventManager* mgr) {
     Field_LoadEventPicture(mgr);
     g_DisplaySettings.controls[DISPLAY_MAIN].layers = (g_DisplaySettings.controls[DISPLAY_MAIN].layers | 2) & ~1;
-    if (mgr->unk_216C8 == -1 && mgr->talkEventActive != 0) {
-        mgr->unk_216C8 = Fld_TalkEventTitle_CreateTask(&mgr->taskPool, mgr->dataType);
+    if (mgr->taskId_TalkTitle == -1 && mgr->talkEventActive != 0) {
+        mgr->taskId_TalkTitle = Fld_TalkEventTitle_CreateTask(&mgr->taskPool, mgr->dataType);
     }
     DebugOvlDisp_Pop();
 }
@@ -242,7 +242,7 @@ void FieldMain_StepSetup2D(FieldEventManager* mgr) {
 void FieldMain_StepOpenTouchEvent(FieldEventManager* mgr) {
     REG_POWER_CNT &= ~0x8000;
     // Bug: Can never execute
-    if (mgr->touchEventKind == 1 && mgr->touchEventKind == 2) {
+    if (mgr->touchEventKind == TOUCH_KIND_PAT && mgr->touchEventKind == TOUCH_KIND_PAT_EXAMINE_ONLY) {
         FieldBg_SetTopBgMode(mgr, 7);
     }
     Field_LoadTouchEventBg(mgr);
@@ -251,12 +251,12 @@ void FieldMain_StepOpenTouchEvent(FieldEventManager* mgr) {
 }
 
 void FieldMain_StepCloseEventPicture(FieldEventManager* mgr) {
-    func_ov030_020a6a68(mgr);
-    if (mgr->unk_216C8 != -1) {
-        EasyTask_DeleteTask(&mgr->taskPool, mgr->unk_216C8);
-        mgr->unk_216C8 = -1;
+    FldEvent_DeleteBubbles(mgr);
+    if (mgr->taskId_TalkTitle != -1) {
+        EasyTask_DeleteTask(&mgr->taskPool, mgr->taskId_TalkTitle);
+        mgr->taskId_TalkTitle = -1;
     }
-    if (mgr->unk_21AC4 != 0) {
+    if (mgr->fieldObjectsLoaded != 0) {
         Field_DestroyObjects(mgr);
     } else {
         Field_CloseEventPicture(mgr);
@@ -284,12 +284,12 @@ void FieldMain_StepCloseTouchEvent(FieldEventManager* mgr) {
     if (Fld_TouchShine_GetActiveCount() != 0) {
         return;
     }
-    func_ov030_020a6a68(mgr);
-    if (mgr->unk_216C8 != -1) {
-        EasyTask_DeleteTask(&mgr->taskPool, mgr->unk_216C8);
-        mgr->unk_216C8 = -1;
+    FldEvent_DeleteBubbles(mgr);
+    if (mgr->taskId_TalkTitle != -1) {
+        EasyTask_DeleteTask(&mgr->taskPool, mgr->taskId_TalkTitle);
+        mgr->taskId_TalkTitle = -1;
     }
-    if (mgr->touchEventKind != 3) {
+    if (mgr->touchEventKind != TOUCH_KIND_COIN) {
         Field_CloseEventPicture(mgr);
         DebugOvlDisp_Pop();
         DebugOvlDisp_Push((OverlayCB)FieldMain_StepSetup3D, mgr, 0);
@@ -304,7 +304,7 @@ void FieldMain_StepCloseTouchEvent(FieldEventManager* mgr) {
         }
         DebugOvlDisp_Pop();
     }
-    mgr->touchEventKind = 0;
+    mgr->touchEventKind = TOUCH_KIND_NONE;
     DebugOvlDisp_Push((OverlayCB)FieldMain_StepWait, mgr, 0);
     mgr->unk_21AAC = 2;
 }

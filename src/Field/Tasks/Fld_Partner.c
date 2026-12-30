@@ -234,7 +234,7 @@ static void Fld_Partner_StateIdle(TaskPool* pool, FldPartner* obj) {
         obj->taskId_0 = -1;
         return;
     }
-    if (gSaveData.unk_2498 != 0) {
+    if (gSaveData.isEventActive != FALSE) {
         return;
     }
     obj->unk_94 = 1;
@@ -427,7 +427,7 @@ static s32 Fld_Partner_Update(TaskPool* pool, Task* task, void* args) {
         obj->callback(pool, obj);
     }
     obj->unk_88 = func_ov030_020aeca4(obj->pos.y);
-    if (gSaveData.unk_2498 == 0) {
+    if (gSaveData.isEventActive == FALSE) {
         Sprite_Update(&obj->chara.sprite);
     }
     return 1;
@@ -441,7 +441,7 @@ static s32 Fld_Partner_Render(TaskPool* pool, Task* task, void* args) {
     s32         flip;
     s32         flags;
 
-    if (func_ov030_020af730() != 0 && gSaveData.unk_2498 == 0) {
+    if (func_ov030_020af730() != 0 && gSaveData.isEventActive == FALSE) {
         return 1;
     }
     if (Fld_Partner_IsPresent() == 0) {

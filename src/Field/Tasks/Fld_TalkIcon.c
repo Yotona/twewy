@@ -40,7 +40,7 @@ static const SpriteAnimation Fld_TalkIcon_Anim = {
     .frameInfoCallback = Fld_TalkIcon_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &Iden_FldDownScreen,
+    .binIden           = &Iden_FldScreens[0],
     .unk_18            = 2,
     .packIndex         = 2,
     .unk_1C            = 1,
@@ -73,7 +73,7 @@ static s32 Fld_TalkIcon_Init(TaskPool* pool, Task* task, void* args) {
     sprite->scale  = params->scale;
     sprite->height = params->height;
     Fld_TalkIcon_Load(&sprite->sprite, params);
-    if (SndMgr_IsSEPlaying((SndMgrSeIdx)0xC3) == 0 && gSaveData.unk_2498 == 0) {
+    if (SndMgr_IsSEPlaying((SndMgrSeIdx)0xC3) == 0 && gSaveData.isEventActive == FALSE) {
         SndMgr_StartPlayingSE((SndMgrSeIdx)0xC3);
     }
     return 1;

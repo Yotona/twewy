@@ -3,6 +3,15 @@
 
 #include "Engine/EasyTask.h"
 
+// Preset bust shot positions, resolved when the task uses them.
+enum {
+    BUST_X_OFF_LEFT  = -1021,
+    BUST_X_LEFT      = -1018,
+    BUST_X_RIGHT     = -1014,
+    BUST_X_OFF_RIGHT = -1011,
+    BUST_Y_MIDDLE    = -1009,
+};
+
 s32  Fld_BustShot_GetMoveInputDir(s32* out);
 s32  Fld_BustShot_CreateTask(TaskPool* pool, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7);
 void Fld_BustShot_SlideOut(Task* task, s32 arg1, s32 arg2);

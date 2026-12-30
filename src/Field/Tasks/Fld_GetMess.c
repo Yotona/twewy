@@ -43,7 +43,7 @@ static const SpriteAnimation Fld_GetMess_Anim = {
     .frameInfoCallback = Fld_GetMess_GetFrameInfo,
     .callbackArg       = 0,
     .owner             = NULL,
-    .binIden           = &Iden_FldDownScreen,
+    .binIden           = &Iden_FldScreens[0],
     .unk_18            = 2,
     .packIndex         = 11,
     .unk_1C            = 2,
@@ -143,7 +143,7 @@ static s32 Fld_GetMess_RunTask(TaskPool* pool, Task* task, void* args, s32 stage
     return stages.iter[stage](pool, task, args);
 }
 
-s32 Fld_GetMess_CreateTask(TaskPool* arg0, s32 arg1, s16 arg2, s16 arg3) {
+s32 Fld_GetMess_CreateTask(TaskPool* arg0, s32 arg1, u16 arg2, u16 arg3) {
     Fld_GetMess_Args args;
     args.unk_0 = arg1;
     args.unk_4 = arg2;

@@ -128,10 +128,10 @@ BOOL func_ov030_020af01c(void) {
     if (Fld_ScanArea_GetScale(EasyTask_GetTaskById(&field->taskPool, field->taskId_ScanArea))) {
         return FALSE;
     }
-    if (field->unk_21A5C == 1) {
+    if (field->topBgMode == 1) {
         return TRUE;
     }
-    return gSaveData.unk_2498 == 0;
+    return gSaveData.isEventActive == FALSE;
 }
 
 BOOL Field_IsIdle(void) {
@@ -146,7 +146,7 @@ BOOL Field_IsIdle(void) {
     if (Fld_ScanArea_GetScale(EasyTask_GetTaskById(&field->taskPool, field->taskId_ScanArea))) {
         return FALSE;
     }
-    if (gSaveData.unk_2498 != 0) {
+    if (gSaveData.isEventActive != FALSE) {
         return FALSE;
     }
     return field->exitRequest == 0;
@@ -201,5 +201,5 @@ s32 func_ov030_020af2fc(void) {
     if ((u32)area >= 44) {
         return 25;
     }
-    return data_ov030_020da778[area];
+    return FieldAreaBattleBgs[area];
 }

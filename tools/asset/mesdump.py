@@ -78,50 +78,17 @@ ICONS = [
 ]
 CONTROL.update({0x0226 + n: f"<ic_{name}>" for n, name in enumerate(ICONS)})
 
-# The font's code space (first glyph index, characters in glyph order)
-CHARMAP_RUNS = [
-    (0, "".join(chr(0x20 + n) for n in range(95))),  # ASCII 0x20..0x7E
-    (
-        95,
-        "あいうえおかがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもやゆよらりるれろわをん",
-    ),  # hiragana
-    (
-        178,
-        "ァィゥェォカガキギクグケゲコゴサザシジスズセゼソゾタダチヂツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤユヨラリルレロワヲン",
-    ),  # katakana
-    (
-        264,
-        "、。，．・：；？！゛゜´｀¨＾～‾＿ヽヾゝゞ〃仝々〆〇ゑゐゔ㐀㐁㐂㐃㐄㐅㐆㐇㐈㐉㐊㐋㐌㐍㐎㐏㐐㐑㐒㐓㐔㐕㐖㐗㐘㐙㐚㐛㐜㐝㐞㐟㐠㐡㐢㐣",
-    ),  # JP punctuation and symbols
-    (341, "ａｂｃ"),
-    (345, "ＡＢ"),
-    (350, "「ＡＢ」ａ｡ａ｢ａ｣"),
-    (359, "ａｩ｡"),
-    (364, "ａ｢ａ｣ａ､｡｢｡｣｡ａ｡ａ｢ａ｣ａ､｡"),
-    (390, "ａ｡｡｢‐"),
-    (421, "ａ｢ａ｣ａ､｡｢ａ｣ａ､"),
-    (427, "".join(chr(0xE000 + n) for n in range(29))),  # DS firmware pictographs
-    (456, ""),
-    (457, "　"),  # SYSFONT_GLYPH_WIDE_SPACE
-    # Past 457 SysFontDsCodeMap simply stops because it only has to cover what a DS
-    # owner name can contain. What follows after is fullwidth alphanumerics,
-    # e.g. ｱｲｳｴ, ｻﾀ, ﾗﾘﾞ and ﾔﾐﾁﾝ.
-    (458, "".join(chr(0xFF10 + n) for n in range(10))),  # ０..９
-    (468, "".join(chr(0xFF21 + n) for n in range(26))),  # Ａ..Ｚ
-    (494, "".join(chr(0xFF41 + n) for n in range(26))),  # ａ..ｚ
-    # The katakana prolonged sound mark, and what SysFont_WriteFx32 emits as the minus
-    # sign for a negative value (SYSFONT_GLYPH_MINUS). The sheet's other ー at 283
-    # occurs zero times in any ROM version, favoring this one in all instances.
-    (520, "ー"),  # ー
-]
+# The font's code space: glyph index -> character, one line per glyph.
+GLYPH_TABLE = Path(__file__).with_name("sysfont_glyphs.tsv")
 
 
 def load_charmap():
     """{glyph index: unicode char} for the whole known code space."""
     charmap = {}
-    for start, chars in CHARMAP_RUNS:
-        for n, ch in enumerate(chars):
-            charmap[start + n] = ch
+    for line in GLYPH_TABLE.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            index, char = line.split("\t", 1)
+            charmap[int(index)] = char
     return charmap
 
 

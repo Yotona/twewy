@@ -20,7 +20,7 @@ s32              func_ov030_020af618(void);
 void             Field_GetPlayerScreenPos(s16* out0, s16* out1);
 s32              Field_ResolvePresetCoord(s32 x);
 void             func_ov030_020af6d4(s32 mode);
-void             Field_SetTouchEventResult(s32 result);
+void             Field_SetTouchEventResult(TouchEventResult result);
 void             Field_SetTouchEventTarget(s16 target);
 s32              func_ov030_020af730(void);
 s32              func_ov030_020af748(void);
