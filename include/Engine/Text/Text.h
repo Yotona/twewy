@@ -82,7 +82,7 @@ typedef struct {
     /* 0x098 */ u32   unk_98;
     /* 0x09C */ u32   unk_9C;
     /* 0x0A0 */ char  unk_A0[0x70];
-    /* 0x100 */ u32   unk_110;
+    /* 0x110 */ u32   unk_110;
 } TextObject;
 
 /**
